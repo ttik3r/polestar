@@ -16,13 +16,13 @@
 -- the step card words them (UI.GoalLine, names in their kind's colour); done
 -- goals are ticked and muted, done and skipped steps muted whole, the step on
 -- screen on a lifted ground. A click looks at that step (GuideFrame.LookAt)
--- and returns to the card. It opens at the step on screen and is as tall as
--- its cards, up to the window's height cap. Works in every look and in
+-- and returns to the card. It opens at the step on screen and takes the
+-- room the card had, so the window keeps its height. Works in every look and in
 -- compact mode. A profession guide's skill ranges head their steps ("First
 -- Aid 40-75", the range the player's skill is in in the accent colour).
 --
 -- GuideFrame.Layout asks UI.StepList.Place(body, steps) for the frame and
--- stacks it with UI.StepList.Layout(width, room); the step number's click
+-- stacks it with UI.StepList.Layout(width, height); the step number's click
 -- calls UI.StepList.Toggle().
 
 local ADDON, ns = ...
@@ -39,7 +39,7 @@ local GAP = 4 -- between cards
 local PX, PT, PB = 8, 6, 7 -- a card's padding: sides, top, bottom
 local TAB_H = 14 -- the "N · title" line
 local ONE_H = 20 -- a finished step's one line
-local MIN_H = 120 -- the list's least height
+local MIN_H = 120 -- the list's height before its first layout
 local GLYPH = 13
 local MAX_LINES = 6 -- goal lines a card shows; the rest is one "+N more" line
 local LINE_GAP = 2
@@ -342,8 +342,9 @@ function SL.Fill()
 end
 
 -- Fill the cards and lay them out `width` wide, each as tall as its wrapped
--- lines; the list is as tall as its cards up to `room`. -> height
-function SL.Layout(width, room)
+-- lines; the list is `height` tall (the room the card had) and scrolls past
+-- it. -> height
+function SL.Layout(width, height)
 	SL.Fill()
 	local sc = SL.scroll
 	local first = SL.n > 0 and SL.rows[1].G[1]
@@ -397,7 +398,7 @@ function SL.Layout(width, room)
 		SL.top, SL.H = top, y
 	end
 	local y = SL.H or GAP
-	local view = min(y, max(MIN_H, room or y))
+	local view = height or y
 	SL.frame:SetHeight(view)
 	W.SetScrollContent(sc, y, view)
 	-- Opened: the step on screen (else the live one) at the top, the steps

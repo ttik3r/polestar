@@ -2428,7 +2428,11 @@ function GF.Layout()
 	local list = UI.StepList and UI.StepList.Place(body, state == "steps")
 	if list then
 		for _, f in ipairs({ card, after, along, GF.here, upnext, UI.JourneyPanel and UI.JourneyPanel.frame }) do f:Hide() end
-		y = stack(list, y, UI.StepList.Layout(width, min(capHeight(), roomAbove() or math.huge) - ((showStrip and TAB_H or 0) + NAV_H + PROG_H + y)))
+		-- It takes the room the card had, so the window keeps its height: the
+		-- body's height from the last layout, less what now sits above it,
+		-- within the cap.
+		local room = min(capHeight(), roomAbove() or math.huge) - ((showStrip and TAB_H or 0) + NAV_H + PROG_H + y)
+		y = stack(list, y, UI.StepList.Layout(width, max(1, min(room, body:GetHeight() - y))))
 	elseif state == "steps" then
 		fit.fixed = layoutCard(width)
 		fit.top = y

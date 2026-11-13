@@ -3,8 +3,8 @@
 //! card for a scrolling list of every step (the along step, which has no number, is left out). A card names its
 //! people and a line per goal as the step card words them, six at most then "+N more", wrapping and growing to fit;
 //! done goals and steps are ticked as progress comes in while it is open. The live step is marked; a click on a card
-//! looks at that step and closes the list, as do a second click on the step number and Escape. The list is in every
-//! look, the compact window too.
+//! looks at that step and closes the list, as do a second click on the step number and Escape. The list takes the
+//! room the card had, so the window keeps its height. The list is in every look, the compact window too.
 
 use forge_addontest::dsl::{compile_with, fixture_data, write_our_test_pack, TestPack};
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -209,7 +209,8 @@ fn the_step_number_opens_every_step_in_place_of_the_card_marks_the_live_one_and_
 	let (copen, cclicked) = (&compact["open"], &compact["clicked"]);
 	assert_eq!((copen["list"].clone(), copen["card"].clone()), (json!(true), json!(false)), "{copen}");
 	assert_eq!((copen["n"].clone(), copen["first"].clone()), (json!(4), json!("1 \u{b7} Deputy Willem")), "{copen}");
-	assert!(copen["h"].as_f64().unwrap() >= 120.0, "{copen}");
+	// As tall as the compact card it replaces (the window keeps its height: the test below).
+	assert!(copen["h"].as_f64().unwrap() > 60.0, "{copen}");
 	assert_eq!(compact["step"], 1);
 	assert_eq!((cclicked["list"].clone(), cclicked["card"].clone()), (json!(false), json!(true)), "{cclicked}");
 }
@@ -324,4 +325,65 @@ fn a_profession_guide_s_skill_ranges_head_their_cards_the_current_one_in_the_acc
 		"{}",
 		out[0]
 	);
+}
+
+/// The list takes the room the step card had: the guide window keeps its height while the list opens, stays open
+/// and closes, on a step with few goals and one with many, at a narrow and a wide width, and in compact mode.
+#[test]
+fn the_step_list_keeps_the_guide_window_s_height_as_it_opens_and_closes() {
+	let out = run_script(
+		r#"
+				stub.login()
+				stub.advance(0.5)
+				local GF = Polestar.UI.GuideFrame
+				local SL = Polestar.UI.StepList
+				local hit = GF.parts.nav.Steps.Hit
+				local function h() return math.floor(GF.frame:GetHeight() + 0.5) end
+				local function click() hit:GetScript("OnMouseUp")(hit, "LeftButton"); stub.advance(0.6) end
+				local function round(tag)
+					local o = { tag = tag, before = h() }
+					click()
+					o.list = SL.frame:IsShown()
+					o.open = h()
+					-- Progress while it is open: still the same height.
+					GF.Render()
+					stub.advance(0.3)
+					o.drawn = h()
+					click()
+					o.card = GF.parts.card:IsShown()
+					o.after = h()
+					emit(o)
+				end
+				round("few")
+				GF.LookAt(4)
+				stub.advance(0.5)
+				round("many")
+				Polestar.Set("ui.width", 260)
+				stub.advance(0.5)
+				round("narrow")
+				Polestar.Set("ui.width", 520)
+				stub.advance(0.5)
+				round("wide")
+				GF.LookAt(1)
+				stub.advance(0.5)
+				round("wide-few")
+				Polestar.Set("ui.compact", true)
+				stub.advance(0.5)
+				round("compact-few")
+				GF.LookAt(4)
+				stub.advance(0.5)
+				round("compact-many")"#,
+	);
+	let mut seen = Vec::new();
+	for o in &out {
+		let tag = o["tag"].as_str().unwrap();
+		assert_eq!((o["list"].clone(), o["card"].clone()), (json!(true), json!(true)), "{tag}: {o}");
+		assert_eq!(o["open"], o["before"], "{tag}: the window changed height as the list opened: {o}");
+		assert_eq!(o["drawn"], o["before"], "{tag}: the window changed height while the list was open: {o}");
+		assert_eq!(o["after"], o["before"], "{tag}: the window changed height as the list closed: {o}");
+		seen.push(o["before"].as_i64().unwrap());
+	}
+	// The cases differ: a step with many goals makes a taller window than one with few.
+	assert!(seen[1] > seen[0] && seen[6] > seen[5], "{seen:?}");
+	assert_eq!(out.len(), 7);
 }
