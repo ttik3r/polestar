@@ -457,13 +457,19 @@ emit({
 	left_out = P.StepAt(g2, k(3)),
 	feeder = P.StepKey(g2, 3):match("%.f1$") ~= nil,
 	offer = P.SyncOffer({ key = k(2), guide = G }) ~= nil,
-})"#,
+})
+-- On the feeder step, the party is told the registered step after it.
+E.GetGuide = function() return g2 end
+E.GetLiveStep = function() return 3 end
+local m = P.MyPos()
+emit({ m.step, m.key == k(4), m.hint })"#,
 	);
 	assert_eq!(
 		out[0],
 		json!({ "trimmed": true, "own": true, "left_out": 4, "feeder": true, "offer": true }),
 		"a step the plan trimmed keeps its registered key, so another character's request finds it; a step left out is found at the next kept one"
 	);
+	assert_eq!(out[1], json!([3, true, "2K|0|w7"]), "no other plan has the feeder step");
 }
 
 #[test]

@@ -704,7 +704,7 @@ local function sendQuests(ids, now, snapshot, asks)
 end
 
 -- Where you are: the active guide, its live step, the step's key
--- (Party.StepKey) and the versions (pos as Party.EncodePos and EncodeAt
+-- (Party.StepKey; on a feeder step, the next registered step's) and the versions (pos as Party.EncodePos and EncodeAt
 -- take it), or nil without a guide.
 function Party.MyPos()
 	local E = ns.Engine
@@ -713,9 +713,17 @@ function Party.MyPos()
 	local G = ns.Guides
 	local pack = g.pack and G and G.Pack and G.Pack(g.pack)
 	local step = E.GetLiveStep and E.GetLiveStep() or nil
-	return { step = step, key = step and Party.StepKey(g, step) or nil, addon = ns.version, pack = g.pack or "",
+	-- A feeder step (keysOf's ".f<n>", from another guide, put in for you)
+	-- is in no other plan but one like yours: the party is told the
+	-- registered step it comes before.
+	local at = step
+	while at and (Party.StepKey(g, at) or ""):find("%.f%d+$") do
+		at = g.steps[at + 1] and at + 1 or nil
+	end
+	at = at or step
+	return { step = step, key = at and Party.StepKey(g, at) or nil, addon = ns.version, pack = g.pack or "",
 		packVersion = pack and pack.version and tostring(pack.version) or "", guide = g.id,
-		hint = step and Party.EncodeHint(g, step) or nil }
+		hint = at and Party.EncodeHint(g, at) or nil }
 end
 
 local posSent -- the "1P|" and "2P|" texts the party last got from us
