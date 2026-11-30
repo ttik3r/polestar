@@ -983,7 +983,7 @@ local function forgetAll()
 	local had = next(members) ~= nil or next(roster) ~= nil or next(gone) ~= nil
 	roster, lastSent, members, owed, shared, askOwed, posSent, unitSent, doneSent = {}, {}, {}, nil, false, false, nil, nil, nil
 	gone, units, released, spoken, helloOwed, helloTries = {}, {}, {}, {}, false, 0
-	sync.asked, sync.heardAt, sync.why, sync.hint, peerVersion = {}, {}, {}, {}, {}
+	sync.asked, sync.heardAt, sync.why, sync.hint, sync.helloAt, peerVersion = {}, {}, {}, {}, nil, {}
 	if sync.pending then
 		sync.pending = nil
 		if StaticPopup_Hide then StaticPopup_Hide(SYNC_POPUP) end
@@ -1435,11 +1435,20 @@ end
 
 -- "Sync to my guide" (the party panel's button, /polestar party sync): asks
 -- every member who runs Polestar to move to your live step. Once per
--- SYNC_GAP; says in chat what happened. True when it went out.
+-- SYNC_GAP; says in chat what happened. True when it went out. With nobody
+-- heard yet it says hello again instead (once per SYNC_GAP).
 function Party.RequestSync()
 	local L = ns.L
 	if not grouped() or next(spoken) == nil then
 		ns.Print(L["No one else in your party has been heard running Polestar yet."])
+		-- A hello they missed (a loading screen when it went out) is said
+		-- again, once per SYNC_GAP: whoever answers is heard.
+		local now = GetTime()
+		if grouped() and (ns.Get("party.share") or ns.Get("party.show")) and not (sync.helloAt and now - sync.helloAt < SYNC_GAP)
+			and send({ Party.EncodeHello(false) }) == 1 then
+			sync.helloAt = now
+			ns.Print(L["Asked your party again: try once more in a few seconds."])
+		end
 		return false
 	end
 	local pos = Party.MyPos()

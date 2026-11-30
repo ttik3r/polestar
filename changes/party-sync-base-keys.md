@@ -14,3 +14,6 @@ section: players
   release, so some steps changed) is placed on your step with the same
   quests when their step is not in your copy, on the party line and for
   Sync to my guide, whose prompt then says your copies differ.
+- Party: Sync to my guide with nobody heard running Polestar yet asks the
+  party again (a member on a loading screen may have missed the first
+  hello), once every 30 seconds.

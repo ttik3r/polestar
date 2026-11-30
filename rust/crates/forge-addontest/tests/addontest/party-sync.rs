@@ -557,3 +557,31 @@ emit(texts())"#,
 	assert!(prompt.contains("Your copy of the guide differs from theirs: this is your step with the same quests."), "{prompt}");
 	assert_eq!(out[3], json!(["2A|x"]));
 }
+
+#[test]
+fn sync_with_nobody_heard_yet_says_hello_again_once_per_30_seconds() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+-- A new party where Ben missed our hello (a loading screen when it went out).
+p.disband()
+p.join("Ben")
+stub.advance(8)
+p.sent, stub.messages = {}, {}
+local first, again = P.RequestSync(), P.RequestSync()
+local sent = {}
+for _, s in ipairs(p.sent) do sent[#sent + 1] = s.text end
+emit({ first, again, sent, stub.messages })
+p.receive("Ben-TestRealm", "1Y|0.4.4")
+emit(P.RequestSync())"#,
+	);
+	assert_eq!(out[0][0], false);
+	assert_eq!(out[0][1], false);
+	let sent = out[0][2].as_array().unwrap();
+	assert_eq!(sent.len(), 1, "one hello, not one per press: {sent:?}");
+	assert!(sent[0].as_str().unwrap().starts_with("1H|"), "{sent:?}");
+	let said: Vec<&str> = out[0][3].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+	assert!(said.iter().any(|s| s.contains("Asked your party again: try once more in a few seconds.")), "{said:?}");
+	assert_eq!(out[1], true, "Ben answered: the sync goes out");
+}
