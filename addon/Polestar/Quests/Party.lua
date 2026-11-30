@@ -803,7 +803,8 @@ local function sendPos(force)
 		if send(msgs) ~= #msgs then
 			if posTries < POS_TRIES and C_Timer then
 				posTries = posTries + 1
-				ns.After(POS_RETRY, function() if not posPending then sendPos(true) end end)
+				-- Not forced: a place that went out meanwhile is not sent twice.
+				ns.After(POS_RETRY, function() if not posPending then sendPos(false) end end)
 			end
 			return
 		end
@@ -1016,7 +1017,9 @@ hintWanted = function(pos)
 		if not v or v ~= ns.version then return true end
 		local m = members[key]
 		local p = m and m.pos
-		if p and pos and p.pack == pos.pack and p.packVersion ~= pos.packVersion then return true end
+		-- Their place not heard yet (or showing off): their pack is unknown.
+		if not p then return true end
+		if pos and p.pack == pos.pack and p.packVersion ~= pos.packVersion then return true end
 	end
 	return false
 end

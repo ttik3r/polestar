@@ -3765,6 +3765,8 @@ local modalSerial = 0
 local function closeModal(accept)
 	local spec, serial = modal.psSpec, modalSerial
 	local fn = spec and (accept == "alt" and spec.onAlt or accept == true and spec.onAccept or (not accept and spec.onCancel))
+	-- Answered: a dialog its choice opens does not replace it (onReplaced).
+	modal.psAnswered = spec
 	local ok, err = true, nil
 	if fn then ok, err = pcall(fn) end
 	if modalSerial == serial then modal:Hide() end
@@ -3868,7 +3870,7 @@ function W.Modal(spec)
 	if not modal then buildModal() end
 	W.HideMenu()
 	local box = modal.Box
-	local old = modal:IsShown() and modal.psSpec or nil
+	local old = modal:IsShown() and modal.psSpec ~= modal.psAnswered and modal.psSpec or nil
 	modalSerial = modalSerial + 1
 	modal.psSpec = spec
 	local x = MODAL_PAD

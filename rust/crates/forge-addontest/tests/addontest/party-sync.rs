@@ -645,29 +645,37 @@ fn sync_your_place_carries_its_quest_hint_only_when_a_member_may_have_another_co
 		MAGE_ANA,
 		r#"
 Polestar.Set("party.share", true)
+-- No group hold: her place must not keep your step where it is.
+Polestar.Set("party.waitForGroup", false)
+-- Your release is Ana's (her answer said 0.3.6).
+Polestar.version = "0.3.6"
 local function place()
 	local out = {}
 	for _, s in ipairs(p.sent) do if s.text:match("^2[KP]|") or s.text:match("^1P|") then out[#out + 1] = s.text:sub(1, 3) end end
 	return out
 end
--- Ana said 0.3.6: another release than yours.
+-- Her place not heard yet: her pack version is unknown.
 p.sent = {}
 w.accept(783, {}, "A Threat Within")
 stub.advance(3)
 emit(place())
--- The same release as yours.
-Polestar.version = "0.3.6"
+-- Her place says your pack version too.
+local m = P.MyPos()
+p.receive("Ana-TestRealm", "1P|1|0.3.6|" .. m.pack .. "|" .. m.packVersion .. "|" .. G)
+stub.advance(1)
 p.sent = {}
 w.turnIn(783)
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 } }, "Kobold Camp Cleanup")
 stub.advance(3)
-emit(place())
+emit({ live = E.GetLiveStep(), place = place() })
 p.sent = {}
 P.RequestSync()
 emit(texts(true)[1]:sub(1, 3))"#,
 	);
-	assert_eq!(out[0], json!(["1P|", "2K|", "2P|"]));
-	let same: Vec<&str> = out[1].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
-	assert!(same.contains(&"2P|") && !same.contains(&"2K|"), "everyone on your release: the key alone: {same:?}");
+	assert_eq!(out[0], json!(["1P|", "2K|", "2P|"]), "her pack not known yet: with the hint");
+	assert_eq!(out[1]["live"], 3, "{}", out[1]);
+	let same: Vec<&str> = out[1]["place"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+	assert!(same.contains(&"2P|") && !same.contains(&"2K|"), "everyone on your release and pack: the key alone: {same:?}");
 	assert_eq!(out[2], "2K|", "a request always carries it");
 }
 
