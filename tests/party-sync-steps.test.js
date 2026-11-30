@@ -165,3 +165,17 @@ emit({ open = open, ok = ok, err = tostring(err), modal = W.ModalShown() })`, { 
 		assert.deepEqual(out, { open: true, ok: true, err: 'nil', modal: false });
 	});
 }
+
+test('the party panel names a member\'s Polestar release when it is not yours', () => {
+	const out = run(`
+local PP = Polestar.UI.PartyPanel
+Polestar.version = "0.4.4"
+p.receive("Ana-TestRealm", "1P|1|0.4.3|test|1|" .. G)
+local _, _, step = PP.RowText(P.Roster()[1])
+emit(step)
+p.receive("Ana-TestRealm", "1Y|0.4.4")
+_, _, step = PP.RowText(P.Roster()[1])
+emit(step)`);
+	assert.match(out[0], /Polestar 0\.4\.3/);
+	assert.doesNotMatch(out[1], /Polestar/, 'the same release: nothing said');
+});

@@ -2425,6 +2425,9 @@ function Party.Roster()
 				dead = (UnitIsDeadOrGhost and UnitIsDeadOrGhost(unit)) and true or false,
 				far = farAway(unit),
 			}
+			-- Another release than yours: their copies of your guides can differ.
+			local v = peerVersion[key]
+			if v and release(ns.version) and v ~= ns.version then row.version = v end
 			if m then
 				local p = m.pos
 				if p and g and p.guide == g.id then

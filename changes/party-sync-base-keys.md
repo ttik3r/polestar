@@ -29,3 +29,5 @@ section: players
 - Party: when the game holds back your step from the party (too many
   messages at once, or inside an instance), Polestar sends it again 10
   seconds later instead of leaving your party on your previous step.
+- Party: the party panel names a member's Polestar version when it is not
+  yours ("Polestar 0.4.3"), the usual reason your guides differ.
