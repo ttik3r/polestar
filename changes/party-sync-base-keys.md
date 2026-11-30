@@ -10,3 +10,7 @@ section: players
   don't have the guide or its pack is off, the guide isn't for their
   character, or their copy lacks your step) and, when you run different
   Polestar versions, both versions.
+- Party: a member on another version of your guide (another Polestar
+  release, so some steps changed) is placed on your step with the same
+  quests when their step is not in your copy, on the party line and for
+  Sync to my guide, whose prompt then says your copies differ.

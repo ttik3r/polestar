@@ -256,14 +256,14 @@ emit(pos)
 emit(at(3))
 -- What a 0.3.5 client makes of the new lines: nothing (each of its decoders drops them).
 local function drops(t) return P.Decode(t) == nil and P.DecodePos(t) == nil and P.DecodeUnit(t) == nil and P.DecodeHello(t) == nil end
-emit({ drops("2P|" .. at(3)), drops("2G|" .. at(3)), drops("2A|y") })"#
+emit({ drops("2P|" .. at(3)), drops("2G|" .. at(3)), drops("2A|y"), drops("2K|0|w7"), drops("2X|s") })"#
 		),
 	);
 	let pos = out[0].as_array().unwrap();
 	assert!(pos.len() >= 2, "{pos:?}");
 	assert!(pos[0].as_str().unwrap().starts_with("1P|3|"), "{pos:?}");
 	assert_eq!(pos[1], format!("2P|{}", out[1].as_str().unwrap()), "right after the number, the step's key");
-	assert_eq!(out[2], json!([true, true, true]));
+	assert_eq!(out[2], json!([true, true, true, true, true]));
 }
 
 #[test]
@@ -523,4 +523,37 @@ emit(stub.messages)"#
 	assert!(said[1].contains("Ana can't sync: their copy of your guide lacks your step."), "{said:?}");
 	assert!(!said[1].contains("They run Polestar"), "the same version: no note: {said:?}");
 	assert!(said[2].contains("Ben can't sync: your guide isn't for their character, or their copy lacks your step."), "no reason heard: {said:?}");
+}
+
+#[test]
+fn sync_a_member_on_another_version_of_the_guide_is_found_by_the_quests_of_her_step() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+local g = Polestar.Guides.Get(G)
+emit({ P.EncodeHint(g, 4), P.EncodeHint(g, 3), P.EncodeHint(g, 6) or false })
+-- Ana's copy is another version: her Kobolds step's key is not in yours.
+p.receive("Ana-TestRealm", "1P|7|0.4.3|" .. P.MyPos().pack .. "|0|" .. G)
+p.receive("Ana-TestRealm", "2K|0|w7")
+p.receive("Ana-TestRealm", "2P|deadbeef|" .. G)
+emit(line())
+p.sent = {}
+p.receive("Ana-TestRealm", "2K|0|w7")
+p.receive("Ana-TestRealm", "2G|deadbeef|" .. G)
+local pr = prompt()
+emit(pr and pr.args[1] or false)
+dialog().OnCancel(nil, pr.args[3], "clicked")
+-- An older client sends no hint: a key not in your copy can't be followed.
+stub.advance(31)
+p.sent = {}
+p.receive("Ana-TestRealm", "2G|deadbeef|" .. G)
+emit(texts())"#,
+	);
+	assert_eq!(out[0], json!(["2K|0|w7", "2K|1|w7", false]), "a step without quest work hints the next one with how far; none near the end: none");
+	assert!(out[1].as_str().unwrap().contains("Ana: 2 steps ahead"), "placed on your Kobolds step, the Warrior step not counted: {}", out[1]);
+	let prompt = out[2].as_str().unwrap();
+	assert!(prompt.contains("Their step: Kobolds"), "{prompt}");
+	assert!(prompt.contains("Your copy of the guide differs from theirs: this is your step with the same quests."), "{prompt}");
+	assert_eq!(out[3], json!(["2A|x"]));
 }

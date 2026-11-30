@@ -45,7 +45,11 @@
 -- "2X|<g|c|s>", which says why (no such guide shown, not for their
 -- character, no such step) and which older clients drop. Step keys of a
 -- guide the Engine planned for the character are its registered steps'
--- (keysOf), so two characters' plans agree. Accepting opens the guide
+-- (keysOf), so two characters' plans agree. Before every "2P|" and "2G|"
+-- goes "2K|<n>|<work>" (Party.EncodeHint: the step's quest work, or the
+-- next step's n steps on), which older clients drop: a member whose copy
+-- lacks the key (another version of the guide) finds the step by it
+-- (Party.StepByHint), and the prompt says so. Accepting opens the guide
 -- (another tab when needed) and skips the steps up to it (Engine.SkipUpTo);
 -- ticks and skips the member had stay. Once per SYNC_GAP seconds each way.
 --
@@ -457,6 +461,117 @@ function Party.StepAt(g, key)
 	return k and type(key) == "string" and k.at[key] or nil
 end
 
+-- A step's quest work for the "2K|" hint: "a<quest>" an accept, "t<quest>"
+-- a hand-in, "w<quest>" other work for it; once each, in goal order.
+local HINT_VERBS = { accept = "a", turnin = "t" }
+local hintCache = setmetatable({}, { __mode = "k" })
+local function questsOf(g)
+	local steps = type(g) == "table" and g.steps
+	if type(steps) ~= "table" then return nil end
+	local c = hintCache[steps]
+	if c then return c end
+	c = {}
+	for i, step in ipairs(steps) do
+		local list, seen = {}, {}
+		for _, goal in ipairs(type(step.goals) == "table" and step.goals or {}) do
+			local q = tonumber(goal.quest)
+			if q and q > 0 and q == math.floor(q) then
+				local x = (HINT_VERBS[goal.t] or "w") .. q
+				if not seen[x] then seen[x], list[#list + 1] = true, x end
+			end
+		end
+		c[i] = list
+	end
+	hintCache[steps] = c
+	return c
+end
+
+-- The "2K|" hint for step i of guide g, sent before its "2P|" or "2G|": what
+-- the step does, so a member whose copy lacks its key (another version of
+-- the guide) can still find it. A step with no quest work hints the next
+-- one that has some, up to HINT_LOOK steps on, with how far: "2K|<n>|<work>,
+-- ...". nil when none is that near. Cut to MAX_BYTES; MAX_QUESTS at most.
+local HINT_LOOK = 3
+function Party.EncodeHint(g, i)
+	local c = questsOf(g)
+	if not (c and tonumber(i)) then return nil end
+	for n = 0, HINT_LOOK do
+		local list = c[i + n]
+		if not list then return nil end
+		if #list > 0 then
+			local head = UNIT_VERSION .. "K|" .. n .. "|"
+			local parts, size = {}, #head
+			for _, x in ipairs(list) do
+				local extra = (#parts > 0 and 1 or 0) + #x
+				if #parts >= MAX_QUESTS or size + extra > Party.MAX_BYTES then break end
+				parts[#parts + 1], size = x, size + extra
+			end
+			return head .. concat(parts, ",")
+		end
+	end
+	return nil
+end
+
+-- The "2K|" message -> { ahead = n, work = { "a33", ... } }, or nil. What
+-- follows the list (a later version's "|...") is ignored.
+function Party.DecodeHint(text)
+	if type(text) ~= "string" then return nil end
+	local n, body, rest = text:match("^" .. UNIT_VERSION .. "K|(%d)|([atw%d,]+)(.*)$")
+	if not n or (rest ~= "" and rest:sub(1, 1) ~= "|") then return nil end
+	local work = {}
+	for x in (body .. ","):gmatch("([^,]*),") do
+		if not x:match("^[atw]%d+$") or #work >= MAX_QUESTS then return nil end
+		work[#work + 1] = x
+	end
+	return { ahead = tonumber(n), work = work }
+end
+
+-- The step of guide g that hint `hint` (Party.DecodeHint) names: the one
+-- whose quest work is most like it (at least half of the larger of the two
+-- in common), the nearest to step `near` (the member's number, when known)
+-- among equals, then back by the hint's `ahead`; nil when none is alike.
+function Party.StepByHint(g, hint, near)
+	local c = questsOf(g)
+	if not (c and type(hint) == "table" and type(hint.work) == "table" and #hint.work > 0) then return nil end
+	local want = {}
+	for _, x in ipairs(hint.work) do want[x] = true end
+	local best, bestScore, bestDist
+	for j, list in ipairs(c) do
+		if #list > 0 then
+			local same = 0
+			for _, x in ipairs(list) do
+				if want[x] then same = same + 1 end
+			end
+			local score = same / math.max(#list, #hint.work)
+			if same > 0 and score >= 0.5 then
+				local dist = tonumber(near) and math.abs(j - near) or j
+				if not best or score > bestScore or (score == bestScore and dist < bestDist) then
+					best, bestScore, bestDist = j, score, dist
+				end
+			end
+		end
+	end
+	if not best then return nil end
+	return math.max(1, best - (tonumber(hint.ahead) or 0))
+end
+
+-- The step of guide g a member's `at` ({ key, guide, hint, near }) is on:
+-- by its key, else by its hint (Party.StepByHint); and whether it took the
+-- hint. The hint's answer is kept on `at` for g's steps (the party line
+-- asks on every redraw).
+function Party.StepFor(g, at)
+	if type(at) ~= "table" then return nil end
+	local t = Party.StepAt(g, at.key)
+	if t then return t, false end
+	if not at.hint then return nil end
+	local steps = type(g) == "table" and g.steps
+	if at.hintSteps ~= steps then
+		at.hintSteps, at.hintStep = steps, Party.StepByHint(g, at.hint, at.near) or false
+	end
+	if at.hintStep then return at.hintStep, true end
+	return nil
+end
+
 -- Steps from step a to step b of guide g that are steps of their own for
 -- both you and `who` (a member's { class, race, faction }; Engine.
 -- StepHiddenFor): b's place minus a's, counting only those. Steps one of
@@ -599,7 +714,8 @@ function Party.MyPos()
 	local pack = g.pack and G and G.Pack and G.Pack(g.pack)
 	local step = E.GetLiveStep and E.GetLiveStep() or nil
 	return { step = step, key = step and Party.StepKey(g, step) or nil, addon = ns.version, pack = g.pack or "",
-		packVersion = pack and pack.version and tostring(pack.version) or "", guide = g.id }
+		packVersion = pack and pack.version and tostring(pack.version) or "", guide = g.id,
+		hint = step and Party.EncodeHint(g, step) or nil }
 end
 
 local posSent -- the "1P|" and "2P|" texts the party last got from us
@@ -659,7 +775,10 @@ local function sendPos(force)
 	local pos = Party.MyPos()
 	local text = Party.EncodePos(pos)
 	if not text then return end
-	local msgs = { text, Party.EncodeAt(pos) }
+	local msgs = { text }
+	-- The hint before the key: a member reads the key with it.
+	if pos.hint and Party.EncodeAt(pos) then msgs[#msgs + 1] = pos.hint end
+	msgs[#msgs + 1] = Party.EncodeAt(pos)
 	local all = concat(msgs, "\n")
 	if all ~= posSent or force then
 		if send(msgs) ~= #msgs then return end
@@ -854,7 +973,7 @@ end
 -- Sync to my guide: when we last asked and whom (answers count from them
 -- for ANSWER_WINDOW seconds), when each member last asked us, and the
 -- request on our prompt ({ key, name, at }).
-local sync = { asked = {}, heardAt = {}, why = {} }
+local sync = { asked = {}, heardAt = {}, why = {}, hint = {} }
 local SYNC_POPUP = "POLESTAR_PARTY_SYNC"
 -- Each member's Polestar version (a release's) as last heard, by roster
 -- key: a failed sync says it when it is not yours.
@@ -864,7 +983,7 @@ local function forgetAll()
 	local had = next(members) ~= nil or next(roster) ~= nil or next(gone) ~= nil
 	roster, lastSent, members, owed, shared, askOwed, posSent, unitSent, doneSent = {}, {}, {}, nil, false, false, nil, nil, nil
 	gone, units, released, spoken, helloOwed, helloTries = {}, {}, {}, {}, false, 0
-	sync.asked, sync.heardAt, sync.why, peerVersion = {}, {}, {}, {}
+	sync.asked, sync.heardAt, sync.why, sync.hint, peerVersion = {}, {}, {}, {}, {}
 	if sync.pending then
 		sync.pending = nil
 		if StaticPopup_Hide then StaticPopup_Hide(SYNC_POPUP) end
@@ -1099,12 +1218,12 @@ function Party.SyncOffer(at, who)
 	if not g then return nil, "g" end
 	local me = C.GetPlayerInfo()
 	if not (G.GuideMatches(g, me) or G.OtherStart(g, me)) then return nil, "c" end
-	local t = Party.StepAt(g, at.key)
+	local t, byHint = Party.StepFor(g, at)
 	if not t then return nil, "s" end
 	local cur = E.GetGuide()
 	local active = cur ~= nil and cur.id == g.id
 	local live = active and E.GetLiveStep() or nil
-	local offer = { guide = g, step = t, who = who, switch = not active, passed = {}, done = {} }
+	local offer = { guide = g, step = t, who = who, switch = not active, passed = {}, done = {}, byHint = byHint }
 	if live and Party.SharedSteps(g, live, t, who) == 0 then
 		offer.same = true
 		return offer
@@ -1170,6 +1289,7 @@ function Party.SyncPrompt(name, offer)
 	local title = step and step.title
 	if type(title) ~= "string" or title == "" then title = L["Step %d"]:format((E.StepNumberOf(offer.guide, offer.step))) end
 	lines[#lines + 1] = L["Their step: %s"]:format(title)
+	if offer.byHint then lines[#lines + 1] = L["Your copy of the guide differs from theirs: this is your step with the same quests."] end
 	if offer.ahead then lines[#lines + 1] = L["You're past their step: your guide stays where you are."] end
 	if #offer.passed > 0 then
 		lines[#lines + 1] = L["%s is past these, which you haven't done: %s"]:format(name, questList(offer.passed))
@@ -1268,7 +1388,7 @@ function Party.AcceptSync(req)
 		answer("n")
 		return false
 	end
-	local t = Party.StepAt(E.GetGuide(), req.at.key)
+	local t = Party.StepFor(E.GetGuide(), req.at)
 	-- The steps they do not have (your class's own) stay yours.
 	if t then E.SkipUpTo(t, function(step) return E.StepHiddenFor(step, req.who) end) end
 	answer("y")
@@ -1322,7 +1442,8 @@ function Party.RequestSync()
 		ns.Print(L["No one else in your party has been heard running Polestar yet."])
 		return false
 	end
-	local text = Party.EncodeAt(Party.MyPos(), true)
+	local pos = Party.MyPos()
+	local text = Party.EncodeAt(pos, true)
 	if not text then
 		ns.Print(L["You have no step to sync to: open a guide you haven't finished."])
 		return false
@@ -1333,7 +1454,8 @@ function Party.RequestSync()
 		ns.Print(wait == 1 and L["You asked a moment ago: wait 1 second."] or L["You asked a moment ago: wait %d seconds."]:format(wait))
 		return false
 	end
-	if send({ text }) ~= 1 then
+	local msgs = pos.hint and { pos.hint, text } or { text }
+	if send(msgs) ~= #msgs then
 		ns.Print(L["The game didn't send it: try again in a moment."])
 		return false
 	end
@@ -1392,15 +1514,26 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		if not ns.Get("party.show") then return end
 		-- Its "2P|" follows (a 0.3.5 member sends none): until then, the number.
 		local m = memberFor(key, short)
-		m.pos, m.at = pos, nil
+		m.pos, m.at, m.hint = pos, nil, nil
 		noticeVersion(key, short, pos.addon)
 		noticePack(short, pos)
 		progressChanged()
 		return
 	end
+	local hint = Party.DecodeHint(text)
+	if hint then
+		-- For the "2P|" or "2G|" right after it.
+		heard(key, false)
+		sync.hint[key] = hint
+		return
+	end
 	local at, request = Party.DecodeAt(text)
 	if at then
 		heard(key, false)
+		at.hint, sync.hint[key] = sync.hint[key], nil
+		local m = members[key]
+		local p = m and m.pos
+		if p and p.guide == at.guide then at.near = p.step end
 		if request then return onSyncRequest(key, short, at) end
 		if not ns.Get("party.show") then return end
 		memberFor(key, short).at = at
@@ -2021,7 +2154,7 @@ end
 local function theirStep(m, g, mine)
 	local at = m.at
 	if at and at.guide == g.id then
-		local i = Party.StepAt(g, at.key)
+		local i = Party.StepFor(g, at)
 		if i then return i end
 	end
 	local p = m.pos

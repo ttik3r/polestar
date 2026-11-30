@@ -7247,6 +7247,8 @@ Polestar.Party.EncodeRest(left) / DecodeRest(text)  -- "2B|<seconds left>", "2B|
 Polestar.Party.EncodeAt(pos, request) / DecodeAt(text)  -- "2P|<step key>|<guide id>" (where you are), "2G|" (sync request) -> at, request
 Polestar.Party.EncodeAnswer(code) / DecodeAnswer(text)  -- "2A|<y|n|x|=>": accepted, declined, cannot, already there
 Polestar.Party.EncodeWhy(code) / DecodeWhy(text)  -- "2X|<g|c|s>" before a "2A|x": no such guide shown, not for the character, no such step
+Polestar.Party.EncodeHint(g, i) / DecodeHint(text)  -- "2K|<n>|a<q>,t<q>,w<q>" before "2P|"/"2G|": the step's quest work (or the next step's, n on)
+Polestar.Party.StepByHint(g, hint, near) / StepFor(g, at)  -- the step with the most alike quest work (half at least), nearest `near`; key first, then hint
 Polestar.Party.StepKey(g, i) / StepAt(g, key)      -- a step's identity: the hash of its goals' kinds and ids, ".<n>" for the nth alike;
                                                    -- a planned guide (Engine feeders) keys by its registered steps, ".f<n>" for a feeder step
 Polestar.Party.SharedSteps(g, a, b, who) -> n       -- b's place minus a's, counting steps both you and `who` have (Engine.StepHiddenFor)
@@ -7371,7 +7373,9 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   you cannot follow (no such guide, not for your character, a copy without
   the step) answers "2X|<g|c|s>" then "x" and says which in chat, with both
   Polestar versions when they differ (older senders drop "2X|" and print the
-  generic line); one you are on already answers
+  generic line). A key your copy lacks (another version of the guide) is
+  looked up by the "2K|" hint sent before it, for the request and for the
+  party line, and the prompt says your copy differs; one you are on already answers
   "=" with no prompt. Accept (`Party.AcceptSync`) opens the guide
   (`Engine.OpenTab`) and calls `Engine.SkipUpTo(step)`: every open,
   applicable, unskipped step from the live step up to it skipped, ticks and
