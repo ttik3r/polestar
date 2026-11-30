@@ -24,4 +24,5 @@ section: players
   for bug reports about party sync.
 - Party: with the gamepad interface, a party member's Sync to my guide
   is no longer declined by itself. It asks in Polestar's own dialog, which
-  waits until you take it with the gamepad; B declines (#2206).
+  waits until you take it with the gamepad; B declines (thanks mechamaton,
+  #2206).
