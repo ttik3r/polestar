@@ -3853,16 +3853,18 @@ local function buildModal()
 	end)
 	s:HookScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
 	modal = s
-	-- The box, not the scrim, is the gamepad's window: its hints go under it
-	-- (the scrim's foot is the screen's). It opens and closes with the scrim.
+	-- The box shows and hides with the scrim, so it is shown only while the
+	-- dialog is; it, not the scrim, is the gamepad's window, so its hints go
+	-- under it (the scrim's foot is the screen's).
+	box:Hide()
+	s:HookScript("OnShow", function() box:Show() end)
+	s:HookScript("OnHide", function() box:Hide() end)
 	local G = ns.Gamepad
-	if G and G.Register and G.Open and G.Close then
+	if G and G.Register then
 		G.Register(box, {
 			unasked = function() return modal.psSpec ~= nil and modal.psSpec.unasked == true end,
 			back = function() closeModal(false) end,
 		})
-		s:HookScript("OnShow", function() G.Open(box) end)
-		s:HookScript("OnHide", function() G.Close(box) end)
 	end
 end
 
