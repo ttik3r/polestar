@@ -7430,6 +7430,35 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   (`Update.Covers`). Every member's Polestar version (the hello's, `1P|`'s)
   goes to `Update.NotePeer` ("Update notices", under UI).
 
+### Questie: what Polestar leaves to it — Quests/QuestieYield.lua
+
+Where Polestar and Questie would show the same thing, Polestar leaves it to
+Questie while Questie's own switch for it is on, so a player who turned
+Questie's off gets Polestar's back. Questie's settings are read from
+`Questie.db.profile` (its AceDB profile) and never written; none of its
+frames are touched. Without Questie, or before its profile exists, nothing
+yields. `QuestieYield.Yields(what)` is true when the overlap's setting is on
+(all `qol.*`, on by default, Integrations > Questie) and every Questie field
+named is on:
+
+- `tooltips` (`questieTooltips`): `enableTooltips`. Tooltips.lua adds no quest
+  lines at all.
+- `dropChance` (`questieDropChance`): `enableTooltips`, `enableTooltipDroprates`.
+- `npcTooltips` (`questieNpcTooltips`): `enableTooltips`, `showQuestsInNpcTooltip`.
+- `mapObjectives`, `minimapObjectives`, `mapTurnIns`, `minimapTurnIns`,
+  `mapAvailable`, `minimapAvailable` (`questieMarkers`): `enableMapIcons` or
+  `enableMiniMapIcons` with `enableObjectives`, `enableTurnins` or
+  `enableAvailable`. Tracker.lua's `layerOpts` leaves that layer off on that
+  map. Questie's switches are read at each publish: a change in Questie shows
+  at Polestar's next one.
+- `partyObjectives`, `partyLoot` (`questiePartyChat`): `questAnnounceObjectives`
+  or `questAnnounceItems`, with `questAnnounceChannel` "party" or "both".
+  PartyChat.lua drops its objectives line or its loot line; the ready line
+  stays (Questie announces objectives, not a quest ready to turn in).
+
+Nameplate icons are no overlap Polestar gives way on: the Questie section
+carries `qol.nameplateIcons` with a hint to turn Questie's off.
+
 ### Party chat: quest progress said in the party — Quests/PartyChat.lua
 
 The one part of group play every party member sees, Polestar or not: plain
