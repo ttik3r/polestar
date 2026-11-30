@@ -22,3 +22,6 @@ section: players
 - Party: `/polestar party debug` lists each member's Polestar version,
   their guide and step, and where that step is in your copy of the guide,
   for bug reports about party sync.
+- Party: with the gamepad interface, a party member's Sync to my guide
+  is no longer declined by itself. It asks in Polestar's own dialog, which
+  waits until you take it with the gamepad; B declines (#2206).

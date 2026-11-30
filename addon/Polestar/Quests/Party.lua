@@ -995,6 +995,7 @@ local function forgetAll()
 	if sync.pending then
 		sync.pending = nil
 		if StaticPopup_Hide then StaticPopup_Hide(SYNC_POPUP) end
+		if ourModal() then ns.Widgets.HideModal() end
 	end
 	if wantLive then wantLive() end
 	if had then progressChanged() end
@@ -1306,8 +1307,29 @@ function Party.SyncPrompt(name, offer)
 	return concat(lines, "\n\n")
 end
 
+-- With the gamepad interface the game's popups belong to its own focus
+-- (ns.GamepadUI): the prompt is Polestar's dialog instead (W.Modal, which the
+-- gamepad navigates; `unasked`, so it waits to be taken), unless another of
+-- Polestar's dialogs is up. -> whether it shows.
+local function ourModal()
+	local f = sync.modalFrame
+	return f ~= nil and f:IsShown() and f.psSpec ~= nil and f.psSpec == sync.modalSpec
+end
 local function showPrompt(text, req)
-	if ns.GamepadUI() or not (StaticPopupDialogs and StaticPopup_Show) then return false end
+	if ns.GamepadUI() then
+		local W = ns.Widgets
+		if not (W and W.Modal and W.ModalShown) or (W.ModalShown() and not ourModal()) then return false end
+		local spec = {
+			title = ns.L["Party"], text = text, unasked = true,
+			action = ACCEPT or ns.L["OK"], cancel = DECLINE or ns.L["Cancel"],
+			onAccept = function() Party.AcceptSync(req) end,
+			onCancel = function() Party.DeclineSync(req) end,
+		}
+		sync.modalSpec = spec
+		sync.modalFrame = W.Modal(spec)
+		return true
+	end
+	if not (StaticPopupDialogs and StaticPopup_Show) then return false end
 	StaticPopupDialogs[SYNC_POPUP] = StaticPopupDialogs[SYNC_POPUP] or {
 		text = "%s",
 		button1 = ACCEPT or YES,

@@ -5,6 +5,7 @@
 //! still placed. A member's "sync to my guide" is a prompt the player accepts (the guide moves to their step,
 //! opening it in a tab when needed; earlier ticks and skips stay, and one undo takes the sync back) or
 //! declines (nothing changes), from party members only, once per 30 s each way, with what the move passes.
+//! With the gamepad interface the prompt is Polestar's own dialog (W.Modal), which waits to be taken.
 
 use forge_addontest::dsl::{compile_with, fixture_data, write_our_test_pack};
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -127,6 +128,10 @@ stub.advance(1)
 "#;
 
 fn run(before: &str, ana: (&str, u32), script: &str) -> Vec<Value> {
+	run_stubs(before, ana, script, vec!["stub_world.lua", "stub_party.lua"])
+}
+
+fn run_stubs(before: &str, ana: (&str, u32), script: &str, stubs: Vec<&'static str>) -> Vec<Value> {
 	let data = fixture_data();
 	let r = compile_with(&[("northshire.guide", GUIDE), ("elsewhere.guide", OTHER), ("along.guide", ALONG)], &data, None);
 	let errors: Vec<String> = r.diag.errors().into_iter().map(forge_guide::diag::format).collect();
@@ -136,7 +141,7 @@ fn run(before: &str, ana: (&str, u32), script: &str) -> Vec<Value> {
 	let loads = format!("do local ns = {{}}\n{}\nend", lines.join("\n"));
 	let setup = SETUP.replace("ANA_CLASS", &format!("{:?}", ana.0)).replace("ANA_ID", &ana.1.to_string());
 	emitted(&RunAddon {
-		stubs: vec!["stub_world.lua", "stub_party.lua"],
+		stubs,
 		before: format!("{WORLD}\n{before}"),
 		addons: vec![Addon::name("Polestar")],
 		script: format!("{loads}\n{setup}\n{script}"),
@@ -324,21 +329,39 @@ emit({ live = E.GetLiveStep(), skipped = skipped() })"#,
 }
 
 #[test]
-fn sync_with_the_gamepad_interface_shows_no_prompt_and_declines_saying_why() {
-	let out = run(
+fn sync_with_the_gamepad_interface_asks_in_polestar_s_own_dialog_which_waits_to_be_taken() {
+	let out = run_stubs(
 		"\nEnum.InputDeviceInterfaceType = { Mkb = 0, Gamepad = 1 }\nC_InputInterfaceStyle = { GetCurrentStyle = function() return 1 end }",
 		MAGE_ANA,
 		r#"
+local W, GP = Polestar.Widgets, Polestar.Gamepad
 p.sent = {}
-stub.messages = {}
 p.receive("Ana-TestRealm", "2G|" .. at(4))
-emit({ gamepad = Polestar.GamepadUI(), prompt = prompt() ~= nil, live = E.GetLiveStep(), sent = texts(), said = stub.messages[#stub.messages] or false })"#,
+local f = _G.PolestarModal
+emit({ gamepad = Polestar.GamepadUI(), popup = prompt() ~= nil, shown = W.ModalShown(), text = f.Box.Text:GetText(), focused = GP.Focused(f) ~= nil, sent = texts() })
+-- The player takes it, then B: declined.
+emit({ GP.TakeWaiting(), GP.Focused(f) ~= nil })
+stub.press("PAD2")
+stub.advance(0.5)
+emit({ shown = W.ModalShown(), live = E.GetLiveStep(), sent = texts() })
+-- Another request, accepted.
+stub.advance(31)
+p.sent = {}
+p.receive("Ana-TestRealm", "2G|" .. at(4))
+f.Box.Action:Click()
+stub.advance(0.5)
+emit({ live = E.GetLiveStep(), sent = texts() })"#,
+		vec!["stub_world.lua", "stub_party.lua", "stub_gamepad.lua"],
 	);
 	assert_eq!(out[0]["gamepad"], true);
-	assert_eq!(out[0]["prompt"], false, "its focus owns the game's dialogs");
-	assert_eq!(out[0]["live"], 1);
-	assert_eq!(out[0]["sent"], json!(["2A|n"]));
-	assert!(out[0]["said"].as_str().unwrap().contains("Ana asked you to sync to their guide; that prompt can't show with the gamepad interface."), "{}", out[0]);
+	assert_eq!(out[0]["popup"], false, "the game's popups belong to the gamepad interface's focus");
+	assert_eq!(out[0]["shown"], true);
+	assert!(out[0]["text"].as_str().unwrap().starts_with("Ana asks you to sync to their guide."), "{}", out[0]);
+	assert_eq!(out[0]["focused"], false, "it showed on its own: it waits for the player to take the gamepad");
+	assert_eq!(out[0]["sent"], json!([]), "never answered for you");
+	assert_eq!(out[1], json!([true, true]));
+	assert_eq!(out[2], json!({ "shown": false, "live": 1, "sent": ["2A|n"] }));
+	assert_eq!(out[3], json!({ "live": 3, "sent": ["2A|y"] }), "accepted: up to her step, Llane (your Warrior step) kept");
 }
 
 #[test]

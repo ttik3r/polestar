@@ -957,6 +957,10 @@ reloads the UI when it changes). With it on, Polestar:
   (QoL/Flight; the node keeps its mark), no quest levels or "kept for"
   labels in the game's quest windows (Quests/QuestLevels, Quests/KeptFor,
   whose surfaces lay out windows the gamepad manages);
+- asks a party member's Sync to my guide in Polestar's own dialog
+  (`W.Modal`, which `Gamepad.Register` navigates; `unasked`, so it waits
+  until the player takes the gamepad, and B declines) instead of the game's
+  StaticPopup; with another Polestar dialog up, it declines and says why;
 - leaves the game's request dialogs for the player (QoL/Social) and the
   error-message setting off (QoL/Toggles, which writes the game's
   `BLACK_LISTED_MESSAGE_TYPES`);
@@ -7366,7 +7370,8 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   `/polestar party sync`): "2G|<step key>|<guide id>" to the party, once per
   30 s; answers ("2A|") from the members asked count for 5 minutes and are
   said in chat. A member's request, once per 30 s per member and never
-  accepted for the player, opens a StaticPopup (`POLESTAR_PARTY_SYNC`) from
+  accepted for the player, opens a StaticPopup (`POLESTAR_PARTY_SYNC`; with
+  the gamepad interface, Polestar's own dialog, see "Gamepad interface") from
   `Party.SyncOffer`: the guide to switch to when it is not the active one,
   their step, the turn-ins the move passes that you have not done ("Ana is
   past these"), and those you did already that the guide passes there. One

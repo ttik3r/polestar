@@ -3715,7 +3715,11 @@ end
 -- holds that word, in any case.
 --   W.Modal({ title, text, icon = glyph, action = label, danger = true,
 --             onAccept = fn, cancel = label, onCancel = fn,
---             alt = label, onAlt = fn, typeToConfirm = word }) -> the dialog
+--             alt = label, onAlt = fn, typeToConfirm = word,
+--             unasked = true }) -> the dialog
+-- The gamepad navigates it as one of Polestar's windows (Gamepad.Register;
+-- B cancels); `unasked`: it showed on its own (a party member's request), so
+-- over the game it waits for the player to take the gamepad (G.Open).
 --   W.HideModal(), W.ModalShown()
 ---------------------------------------------------------------------------
 
@@ -3845,6 +3849,13 @@ local function buildModal()
 	end)
 	s:HookScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
 	modal = s
+	local G = ns.Gamepad
+	if G and G.Register then
+		G.Register(s, {
+			unasked = function() return modal.psSpec ~= nil and modal.psSpec.unasked == true end,
+			back = function() closeModal(false) end,
+		})
+	end
 end
 
 function W.Modal(spec)
