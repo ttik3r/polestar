@@ -38,6 +38,12 @@ local L, LC = ns.L, ns.LC
 local ipairs, pairs, type, tonumber = ipairs, pairs, type, tonumber
 local concat = table.concat
 
+-- Whether Questie already announces this kind of line to the party (Quests/QuestieYield.lua).
+local function questie(what)
+	local Y = ns.QuestieYield
+	return Y and Y.Yields(what) or false
+end
+
 local PartyChat = {}
 ns.PartyChat = PartyChat
 
@@ -175,7 +181,7 @@ end
 local function flushBatch(q, b)
 	if batches[q] ~= b then return end
 	batches[q] = nil
-	if not logLive or #b == 0 then return end
+	if not logLive or #b == 0 or questie("partyObjectives") then return end
 	local link = ns.QuestChatText(q)
 	if link then say(PartyChat.ObjectivesLine(link, b)) end
 end
@@ -309,7 +315,7 @@ local function onLoot(_, msg)
 	ns.After(READ_DELAY, function()
 		if not lootLive then return end
 		local ql = ns.QuestChatText(q)
-		if ql then say(L["looted %s, which starts %s"]:format(link, ql)) end
+		if ql and not questie("partyLoot") then say(L["looted %s, which starts %s"]:format(link, ql)) end
 	end)
 end
 
