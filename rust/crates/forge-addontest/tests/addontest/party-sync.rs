@@ -670,3 +670,23 @@ emit(texts(true)[1]:sub(1, 3))"#,
 	assert!(same.contains(&"2P|") && !same.contains(&"2K|"), "everyone on your release: the key alone: {same:?}");
 	assert_eq!(out[2], "2K|", "a request always carries it");
 }
+
+#[test]
+fn sync_with_the_gamepad_interface_another_dialog_over_the_request_declines_it() {
+	let out = run_stubs(
+		"\nEnum.InputDeviceInterfaceType = { Mkb = 0, Gamepad = 1 }\nC_InputInterfaceStyle = { GetCurrentStyle = function() return 1 end }",
+		MAGE_ANA,
+		r#"
+p.sent = {}
+p.receive("Ana-TestRealm", "2G|" .. at(4))
+stub.advance(31)
+p.receive("Ana-TestRealm", "2G|" .. at(4))
+emit(texts())
+p.sent = {}
+Polestar.Widgets.Modal({ title = "Other", text = "Another question" })
+emit({ texts(), P.AcceptSync() })"#,
+		vec!["stub_world.lua", "stub_party.lua", "stub_gamepad.lua"],
+	);
+	assert_eq!(out[0], json!([]), "her newer request takes the dialog: the older one is not answered no");
+	assert_eq!(out[1], json!([["2A|n"], false]), "another dialog took its place: no, and nothing left to accept");
+}

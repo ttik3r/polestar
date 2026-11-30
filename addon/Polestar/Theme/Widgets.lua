@@ -3716,7 +3716,9 @@ end
 --   W.Modal({ title, text, icon = glyph, action = label, danger = true,
 --             onAccept = fn, cancel = label, onCancel = fn,
 --             alt = label, onAlt = fn, typeToConfirm = word,
---             unasked = true }) -> the dialog
+--             unasked = true, onReplaced = fn }) -> the dialog
+-- onReplaced: another W.Modal took the dialog while this one was up (its
+-- onCancel does not run then).
 -- The gamepad navigates it as one of Polestar's windows (Gamepad.Register;
 -- B cancels); `unasked`: it showed on its own (a party member's request), so
 -- over the game it waits for the player to take the gamepad (G.Open).
@@ -3866,6 +3868,7 @@ function W.Modal(spec)
 	if not modal then buildModal() end
 	W.HideMenu()
 	local box = modal.Box
+	local old = modal:IsShown() and modal.psSpec or nil
 	modalSerial = modalSerial + 1
 	modal.psSpec = spec
 	local x = MODAL_PAD
@@ -3918,6 +3921,10 @@ function W.Modal(spec)
 	modal:Show()
 	modal:Raise()
 	if spec.typeToConfirm then word:SetFocus() end
+	if old and old ~= spec and old.onReplaced then
+		local ok, err = pcall(old.onReplaced)
+		if not ok then geterrorhandler()(err) end
+	end
 	return modal
 end
 

@@ -1346,6 +1346,8 @@ local function showPrompt(text, req)
 			action = ACCEPT or ns.L["OK"], cancel = DECLINE or ns.L["Cancel"],
 			onAccept = function() Party.AcceptSync(req) end,
 			onCancel = function() Party.DeclineSync(req) end,
+			-- Another of Polestar's dialogs took its place: no.
+			onReplaced = function() Party.DeclineSync(req) end,
 		}
 		sync.modalSpec = spec
 		sync.modalFrame = W.Modal(spec)

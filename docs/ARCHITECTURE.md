@@ -960,7 +960,8 @@ reloads the UI when it changes). With it on, Polestar:
 - asks a party member's Sync to my guide in Polestar's own dialog
   (`W.Modal`, whose box `Gamepad.Register` navigates; `unasked`, so it waits
   until the player takes the gamepad, and B declines) instead of the game's
-  StaticPopup; with another Polestar dialog up, it declines and says why;
+  StaticPopup; with another Polestar dialog up, it declines and says why,
+  and another dialog taking its place declines it (`onReplaced`);
 - leaves the game's request dialogs for the player (QoL/Social) and the
   error-message setting off (QoL/Toggles, which writes the game's
   `BLACK_LISTED_MESSAGE_TYPES`);
