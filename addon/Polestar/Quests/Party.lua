@@ -28,7 +28,8 @@
 --
 -- Where you are: "1P|<live step>|<Polestar version>|<pack id>|<pack
 -- version>|<guide id>" (step 0: none), sent with sharing on when the live
--- step or guide changes (debounced) and with every snapshot. Clients that
+-- step or guide changes (debounced; one the client refused is tried again
+-- 10 s later, up to 5 times) and with every snapshot. Clients that
 -- predate it drop it as malformed. It gives a once-a-session notice when a
 -- member runs another Polestar version or a newer guide pack. Right after it goes
 -- "2P|<step key>|<guide id>" (Party.StepKey: the step by what it holds, not
