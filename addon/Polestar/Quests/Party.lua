@@ -983,6 +983,7 @@ end
 -- request on our prompt ({ key, name, at }).
 local sync = { asked = {}, heardAt = {}, why = {}, hint = {} }
 local SYNC_POPUP = "POLESTAR_PARTY_SYNC"
+local ourModal -- (below) whether the shown W.Modal is our sync prompt
 -- Each member's Polestar version (a release's) as last heard, by roster
 -- key: a failed sync says it when it is not yours.
 local peerVersion = {}
@@ -1311,7 +1312,7 @@ end
 -- (ns.GamepadUI): the prompt is Polestar's dialog instead (W.Modal, which the
 -- gamepad navigates; `unasked`, so it waits to be taken), unless another of
 -- Polestar's dialogs is up. -> whether it shows.
-local function ourModal()
+ourModal = function()
 	local f = sync.modalFrame
 	return f ~= nil and f:IsShown() and f.psSpec ~= nil and f.psSpec == sync.modalSpec
 end
@@ -1439,7 +1440,10 @@ end
 -- An answer to our request, from a member we asked within ANSWER_WINDOW.
 local function onSyncAnswer(key, name, code)
 	local at = sync.asked[key]
-	if not at or GetTime() - at > ANSWER_WINDOW then return end
+	if not at or GetTime() - at > ANSWER_WINDOW then
+		sync.why[key] = nil
+		return
+	end
 	sync.asked[key] = nil
 	local L = ns.L
 	local why = sync.why[key]

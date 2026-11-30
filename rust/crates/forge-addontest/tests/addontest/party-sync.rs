@@ -617,3 +617,21 @@ emit(P.RequestSync())"#,
 	assert!(said.iter().any(|s| s.contains("Asked your party again: try once more in a few seconds.")), "{said:?}");
 	assert_eq!(out[1], true, "Ben answered: the sync goes out");
 }
+
+#[test]
+fn sync_leaving_the_party_with_a_request_open_closes_it_without_an_error() {
+	for gamepad in [false, true] {
+		let before = if gamepad { "\nEnum.InputDeviceInterfaceType = { Mkb = 0, Gamepad = 1 }\nC_InputInterfaceStyle = { GetCurrentStyle = function() return 1 end }" } else { "" };
+		let out = run(
+			before,
+			MAGE_ANA,
+			r#"
+p.receive("Ana-TestRealm", "2G|" .. at(4))
+local open = prompt() ~= nil or Polestar.Widgets.ModalShown()
+local ok, err = pcall(p.disband)
+stub.advance(1)
+emit({ open = open, ok = ok, err = tostring(err), modal = Polestar.Widgets.ModalShown() })"#,
+		);
+		assert_eq!(out[0], json!({ "open": true, "ok": true, "err": "nil", "modal": false }), "gamepad {gamepad}");
+	}
+}
