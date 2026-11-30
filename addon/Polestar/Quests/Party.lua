@@ -2048,12 +2048,26 @@ function Party.Debug()
 	add(("sent %d, last %s result %s; received %d, from party members %d, last sender %s"):format(diag.sends, tostring(diag.lastSend),
 		tostring(diag.lastResult), diag.heard, diag.matched, tostring(diag.lastSender)))
 	local me = C.UnitFullName("player")
-	add(("you %s"):format(tostring(me)))
+	local pos = Party.MyPos()
+	add(("you %s, guide %s step %s key %s"):format(tostring(me), tostring(pos and pos.guide), tostring(pos and pos.step), tostring(pos and pos.key)))
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
 	local n = GetNumSubgroupMembers and GetNumSubgroupMembers() or 0
 	for i = 1, n do
 		local key = memberKey("party" .. i)
-		add(("party%d %s: in roster %s, spoke Polestar %s"):format(i, key == false and "(secret)" or tostring(key),
-			tostring(key and roster[key] ~= nil or false), tostring(key and spoken[key] or false)))
+		local line = ("party%d %s: in roster %s, spoke Polestar %s"):format(i, key == false and "(secret)" or tostring(key),
+			tostring(key and roster[key] ~= nil or false), tostring(key and spoken[key] or false))
+		-- Their version, guide and step key, and where that step is in your copy.
+		local m = key and members[key]
+		local at = m and m.at
+		if key and peerVersion[key] then line = line .. ", version " .. peerVersion[key] end
+		if at then
+			local t, byHint
+			if g and g.id == at.guide then t, byHint = Party.StepFor(g, at) end
+			line = line .. (", guide %s key %s, your step %s"):format(tostring(at.guide), tostring(at.key),
+				t and (byHint and (t .. " by its quests") or tostring(t)) or "none")
+		end
+		add(line)
 	end
 	return out
 end

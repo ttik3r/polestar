@@ -19,3 +19,6 @@ section: players
 - Party: Sync to my guide with nobody heard running Polestar yet asks the
   party again (a member on a loading screen may have missed the first
   hello), once every 30 seconds.
+- Party: `/polestar party debug` lists each member's Polestar version,
+  their guide and step, and where that step is in your copy of the guide,
+  for bug reports about party sync.

@@ -544,6 +544,7 @@ p.receive("Ana-TestRealm", "1P|7|0.4.3|" .. P.MyPos().pack .. "|0|" .. G)
 p.receive("Ana-TestRealm", "2K|0|w7")
 p.receive("Ana-TestRealm", "2P|deadbeef|" .. G)
 emit(line())
+emit(P.Debug())
 p.sent = {}
 p.receive("Ana-TestRealm", "2K|0|w7")
 p.receive("Ana-TestRealm", "2G|deadbeef|" .. G)
@@ -558,10 +559,12 @@ emit(texts())"#,
 	);
 	assert_eq!(out[0], json!(["2K|0|w7", "2K|1|w7", false]), "a step without quest work hints the next one with how far; none near the end: none");
 	assert!(out[1].as_str().unwrap().contains("Ana: 2 steps ahead"), "placed on your Kobolds step, the Warrior step not counted: {}", out[1]);
-	let prompt = out[2].as_str().unwrap();
+	let debug: Vec<&str> = out[2].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+	assert!(debug.iter().any(|l| l.contains("spoke Polestar true, version 0.4.3, guide forever/alliance/human/01-northshire key deadbeef, your step 4 by its quests")), "{debug:?}");
+	let prompt = out[3].as_str().unwrap();
 	assert!(prompt.contains("Their step: Kobolds"), "{prompt}");
 	assert!(prompt.contains("Your copy of the guide differs from theirs: this is your step with the same quests."), "{prompt}");
-	assert_eq!(out[3], json!(["2A|x"]));
+	assert_eq!(out[4], json!(["2A|x"]));
 }
 
 #[test]
