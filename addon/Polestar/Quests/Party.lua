@@ -1511,10 +1511,12 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 	if pos and ns.Update then ns.Update.NotePeer(pos.addon) end
 	if pos then
 		heard(key, false)
+		-- Its "2K|" and "2P|" follow: a hint from before is not theirs.
+		sync.hint[key] = nil
 		if not ns.Get("party.show") then return end
 		-- Its "2P|" follows (a 0.3.5 member sends none): until then, the number.
 		local m = memberFor(key, short)
-		m.pos, m.at, m.hint = pos, nil, nil
+		m.pos, m.at = pos, nil
 		noticeVersion(key, short, pos.addon)
 		noticePack(short, pos)
 		progressChanged()
