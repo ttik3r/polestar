@@ -48,3 +48,61 @@ test('Polestar leaves an overlap to Questie only while Questie shows it', () => 
 	});
 	assert.deepEqual(out[3], { untouched: true, plates: true });
 });
+
+// The guide window's collect goal ends in its item's drop chance (UI.GoalDropChance):
+// the goal's own mob first, else the range over droppers the data places; none while
+// Questie shows drop rates and Polestar leaves them to it.
+test('a collect goal shows its drop chance unless Questie shows drop rates', () => {
+	const fixture = require('node:path').join(__dirname, 'fixtures', 'questdb', 'expected');
+	const f = (n) => JSON.stringify(require('node:path').join(fixture, n).replace(/\\/g, '/'));
+	const out = runAddon({
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Core/LuaChunks.lua', 'Quests/QuestDB.lua', 'Quests/QuestieYield.lua'] }],
+		script: `
+		local Q = Polestar.QuestDB
+		dofile(${f('Items.lua')})
+		dofile(${f('Npcs.lua')})
+		Q.SetMeta({})
+		Q.IsRunning = function() return true end
+		-- Item 750 (Tough Wolf Meat): Young Wolf 299 at 80%, placed; two more, one placed at 5%, one never placed at 100%.
+		local function npc(id, placed)
+			local fields = { "'Mob " .. id, "1", "0", "1" }
+			if placed then fields[5], fields[6], fields[7] = "45.3", "30.3", "11" end
+			Q.AddChunk("npcs", id, id, string.char(10) .. id .. string.char(9) .. table.concat(fields, ";") .. string.char(10))
+		end
+		npc(901001, true); npc(901002, false)
+		Q.AddChunk("items", 901000, 901000, string.char(10) .. "901000" .. string.char(9) .. "'Pelt;3;299;80;901001;5;901002;100;0" .. string.char(10))
+		emit({ one = { Q.DropChanceRange(750) }, range = { Q.DropChanceRange(901000) }, own = { Q.DropChanceRange(901000, 901001) },
+			texts = { Q.ChanceText(20), Q.ChanceText(5, 80), Q.ChanceText(0.25), Q.ChanceText(4.5, 4.5) } })
+		`,
+	}).emitted;
+	assert.deepEqual(out[0], { one: [80, 80], range: [5, 80], own: [5, 5], texts: ['20%', '5–80%', '0.25%', '4.5%'] });
+});
+
+test('the goal line ends in the drop chance, and leaves it to Questie while Questie shows drop rates', () => {
+	const out = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `
+		local Q, UI = Polestar.QuestDB, Polestar.UI
+		Q.SetMeta({})
+		Q.IsRunning = function() return true end
+		Q.AddChunk("npcs", 299, 299, string.char(10) .. "299" .. string.char(9) .. "'Young Wolf;1429;0;1;45.3;30.3;11" .. string.char(10))
+		Q.AddChunk("items", 750, 750, string.char(10) .. "750" .. string.char(9) .. "'Tough Wolf Meat;1;299;20;0" .. string.char(10))
+		local goal = { t = "collect", item = 750, quest = 33, text = "Tough Wolf Meat", status = "active", progress = { cur = 3, max = 8 } }
+		local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+		emit(UI.GoalDropChance(goal) or false)
+		emit(plain(UI.GoalLine(goal)):find("· 20%", 1, true) ~= nil)
+		Questie = { db = { profile = { enableTooltips = true, enableTooltipDroprates = true } } }
+		emit(UI.GoalDropChance(goal) or false)
+		Polestar.Set("qol.questieDropChance", false)
+		emit(UI.GoalDropChance(goal) or false)
+		Polestar.Set("ui.goalDropChance", false)
+		emit(UI.GoalDropChance(goal) or false)
+		goal.status = "done"
+		Polestar.Set("ui.goalDropChance", true)
+		emit(plain(UI.GoalLine(goal)):find("%", 1, true) ~= nil)
+		`,
+	}).emitted;
+	assert.deepEqual(out, ['20%', true, false, '20%', false, false]);
+});
