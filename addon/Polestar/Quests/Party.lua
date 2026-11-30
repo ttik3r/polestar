@@ -729,6 +729,11 @@ end
 
 local posSent -- the "1P|" and "2P|" texts the party last got from us
 local posPending = false
+-- A place the client refused (its throttle, an instance's lockdown) is tried
+-- again POS_RETRY seconds later, up to POS_TRIES times: a member left on
+-- one step would otherwise show the party their step before, until the next.
+local POS_RETRY, POS_TRIES = 10, 5
+local posTries = 0
 
 -- What you did (the "2D|" message): the quests of the active guide's steps
 -- from DONE_BACK before the live step to DONE_AHEAD after it (the last
@@ -794,8 +799,14 @@ local function sendPos(force)
 	msgs[#msgs + 1] = Party.EncodeAt(pos)
 	local all = concat(msgs, "\n")
 	if all ~= posSent or force then
-		if send(msgs) ~= #msgs then return end
-		posSent = all
+		if send(msgs) ~= #msgs then
+			if posTries < POS_TRIES and C_Timer then
+				posTries = posTries + 1
+				ns.After(POS_RETRY, function() if not posPending then sendPos(true) end end)
+			end
+			return
+		end
+		posSent, posTries = all, 0
 	end
 	sendDone()
 end
@@ -1012,7 +1023,7 @@ end
 local function forgetAll()
 	local had = next(members) ~= nil or next(roster) ~= nil or next(gone) ~= nil
 	roster, lastSent, members, owed, shared, askOwed, posSent, unitSent, doneSent = {}, {}, {}, nil, false, false, nil, nil, nil
-	gone, units, released, spoken, helloOwed, helloTries = {}, {}, {}, {}, false, 0
+	gone, units, released, spoken, helloOwed, helloTries, posTries = {}, {}, {}, {}, false, 0, 0
 	sync.asked, sync.heardAt, sync.why, sync.hint, sync.helloAt, peerVersion = {}, {}, {}, {}, nil, {}
 	if sync.pending then
 		sync.pending = nil

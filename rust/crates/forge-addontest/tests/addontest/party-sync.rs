@@ -690,3 +690,33 @@ emit({ texts(), P.AcceptSync() })"#,
 	assert_eq!(out[0], json!([]), "her newer request takes the dialog: the older one is not answered no");
 	assert_eq!(out[1], json!([["2A|n"], false]), "another dialog took its place: no, and nothing left to accept");
 }
+
+#[test]
+fn sync_a_place_the_client_refused_goes_out_again_10_seconds_later_once_it_can() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+Polestar.Set("party.share", true)
+local function places()
+	local out = {}
+	for _, s in ipairs(p.sent) do if s.text:match("^1P|") then out[#out + 1] = s.text:match("^1P|(%d+)") end end
+	return out
+end
+p.result = Enum.SendAddonMessageResult.AddonMessageThrottle
+p.sent = {}
+w.accept(783, {}, "A Threat Within")
+stub.advance(3)
+emit(places())
+p.result = 0
+p.sent = {}
+stub.advance(11)
+emit(places())
+p.sent = {}
+stub.advance(30)
+emit(places())"#,
+	);
+	assert_eq!(out[0], json!(["2"]), "tried, refused");
+	assert_eq!(out[1], json!(["2"]), "tried again: the party has your step");
+	assert_eq!(out[2], json!([]), "once out, not again");
+}

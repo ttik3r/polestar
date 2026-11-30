@@ -26,3 +26,6 @@ section: players
   is no longer declined by itself. It asks in Polestar's own dialog, which
   waits until you take it with the gamepad; B declines (thanks mechamaton,
   #2206).
+- Party: when the game holds back your step from the party (too many
+  messages at once, or inside an instance), Polestar sends it again 10
+  seconds later instead of leaving your party on your previous step.
