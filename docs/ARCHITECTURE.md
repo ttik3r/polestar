@@ -7246,7 +7246,9 @@ Polestar.Party.EncodeDone(ids) / DecodeDone(text)  -- "2D|<quest>,<quest>,...": 
 Polestar.Party.EncodeRest(left) / DecodeRest(text)  -- "2B|<seconds left>", "2B|*" (on, no end), "2B|0" (ended) -> seconds | true | false; later fields ignored
 Polestar.Party.EncodeAt(pos, request) / DecodeAt(text)  -- "2P|<step key>|<guide id>" (where you are), "2G|" (sync request) -> at, request
 Polestar.Party.EncodeAnswer(code) / DecodeAnswer(text)  -- "2A|<y|n|x|=>": accepted, declined, cannot, already there
-Polestar.Party.StepKey(g, i) / StepAt(g, key)      -- a step's identity: the hash of its goals' kinds and ids, ".<n>" for the nth alike
+Polestar.Party.EncodeWhy(code) / DecodeWhy(text)  -- "2X|<g|c|s>" before a "2A|x": no such guide shown, not for the character, no such step
+Polestar.Party.StepKey(g, i) / StepAt(g, key)      -- a step's identity: the hash of its goals' kinds and ids, ".<n>" for the nth alike;
+                                                   -- a planned guide (Engine feeders) keys by its registered steps, ".f<n>" for a feeder step
 Polestar.Party.SharedSteps(g, a, b, who) -> n       -- b's place minus a's, counting steps both you and `who` have (Engine.StepHiddenFor)
 Polestar.Party.MyPos() -> { step, key, addon, pack, packVersion, guide } | nil
 Polestar.Party.MyUnit() -> { level, xp, class, race, version }
@@ -7367,7 +7369,9 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   their step, the turn-ins the move passes that you have not done ("Ana is
   past these"), and those you did already that the guide passes there. One
   you cannot follow (no such guide, not for your character, a copy without
-  the step) answers "x" and says so in chat; one you are on already answers
+  the step) answers "2X|<g|c|s>" then "x" and says which in chat, with both
+  Polestar versions when they differ (older senders drop "2X|" and print the
+  generic line); one you are on already answers
   "=" with no prompt. Accept (`Party.AcceptSync`) opens the guide
   (`Engine.OpenTab`) and calls `Engine.SkipUpTo(step)`: every open,
   applicable, unskipped step from the live step up to it skipped, ticks and

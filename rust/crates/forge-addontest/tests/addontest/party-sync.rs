@@ -423,3 +423,104 @@ emit(stub.messages)"#
 	assert!(said[1].contains("You asked a moment ago: wait 30 seconds."), "{said:?}");
 	assert!(said[2].contains("Ana synced to your guide."), "{said:?}");
 }
+
+#[test]
+fn sync_step_keys_of_a_guide_planned_for_the_character_are_its_registered_steps() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+local Gs = Polestar.Guides
+local base = Gs.Get(G)
+-- The Engine's plan for a character (Own.rebuilt): step 2 without its accept
+-- of quest 7, a feeder step after it, the Warrior step left out.
+local function copy(step, drop)
+	local c = {}
+	for k, v in pairs(step) do c[k] = v end
+	c.goals = {}
+	for _, goal in ipairs(step.goals) do
+		if goal.quest ~= drop then c.goals[#c.goals + 1] = goal end
+	end
+	return c
+end
+local g2 = {}
+for k, v in pairs(base) do if k ~= "steps" and k ~= "stepsSrc" then g2[k] = v end end
+local s = base.steps
+local feeder = { title = "Feeder", goals = { { t = "accept", quest = 9999 } }, feeder = "x", feederStep = 1 }
+g2.steps = { s[1], copy(s[2], 7), feeder, s[4], s[5], s[6] }
+g2.fromBase, g2.base = { [1] = 1, [2] = 2, [4] = 4, [5] = 5, [6] = 6 }, base
+Gs.Replace(G, g2)
+local k = function(i) return P.StepKey(base, i) end
+emit({
+	trimmed = P.StepKey(g2, 2) == k(2),
+	own = P.StepKey(g2, 4) == k(4),
+	left_out = P.StepAt(g2, k(3)),
+	feeder = P.StepKey(g2, 3):match("%.f1$") ~= nil,
+	offer = P.SyncOffer({ key = k(2), guide = G }) ~= nil,
+})"#,
+	);
+	assert_eq!(
+		out[0],
+		json!({ "trimmed": true, "own": true, "left_out": 4, "feeder": true, "offer": true }),
+		"a step the plan trimmed keeps its registered key, so another character's request finds it; a step left out is found at the next kept one"
+	);
+}
+
+#[test]
+fn sync_a_request_you_cannot_follow_says_why_before_its_no() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+local function sent()
+	local out = {}
+	for _, s in ipairs(p.sent) do
+		if s.text:match("^2[AXG]|") then out[#out + 1] = s.text end
+	end
+	return out
+end
+Polestar.version = "0.4.4"
+p.sent, stub.messages = {}, {}
+p.receive("Ana-TestRealm", "2G|1a2b3c|forever/alliance/human/01-nowhere")
+emit({ sent = sent(), said = stub.messages[#stub.messages] or false })
+stub.advance(31)
+p.sent, stub.messages = {}, {}
+p.receive("Ana-TestRealm", "2G|1a2b3c|" .. G)
+emit({ sent = sent(), said = stub.messages[#stub.messages] or false })"#,
+	);
+	assert_eq!(out[0]["sent"], json!(["2X|g", "2A|x"]));
+	let said = out[0]["said"].as_str().unwrap();
+	assert!(said.contains("Ana asked you to sync to their guide (forever/alliance/human/01-nowhere), but you don't have it, or its guide pack is off."), "{said}");
+	assert!(said.contains("They run Polestar 0.3.6; you run 0.4.4."), "her hello's version: {said}");
+	assert_eq!(out[1]["sent"], json!(["2X|s", "2A|x"]));
+	let said = out[1]["said"].as_str().unwrap();
+	assert!(said.contains("Ana asked you to sync to their guide, but your copy of it lacks their step."), "{said}");
+}
+
+#[test]
+fn sync_asking_says_why_a_member_cannot_follow_and_an_older_one_s_no_stays_as_it_was() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		&format!(
+			"{TO_KOBOLDS}{}",
+			r#"
+Polestar.version = "0.3.6"
+p.join("Ben")
+stub.advance(1)
+p.receive("Ben-TestRealm", "1Y|0.3.6")
+stub.advance(1)
+stub.messages = {}
+P.RequestSync()
+p.receive("Ana-TestRealm", "2X|s")
+p.receive("Ana-TestRealm", "2A|x")
+p.receive("Ben-TestRealm", "2A|x")
+emit(stub.messages)"#
+		),
+	);
+	let said: Vec<&str> = out[0].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+	assert_eq!(said.len(), 3, "{said:?}");
+	assert!(said[1].contains("Ana can't sync: their copy of your guide lacks your step."), "{said:?}");
+	assert!(!said[1].contains("They run Polestar"), "the same version: no note: {said:?}");
+	assert!(said[2].contains("Ben can't sync: your guide isn't for their character, or their copy lacks your step."), "no reason heard: {said:?}");
+}
