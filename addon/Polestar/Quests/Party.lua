@@ -47,7 +47,8 @@
 -- guide the Engine planned for the character are its registered steps'
 -- (keysOf), so two characters' plans agree. Before every "2P|" and "2G|"
 -- goes "2K|<n>|<work>" (Party.EncodeHint: the step's quest work, or the
--- next step's n steps on), which older clients drop: a member whose copy
+-- next step's n steps on; before "2P|" only while a member runs another
+-- release or pack version, hintWanted), which older clients drop: a member whose copy
 -- lacks the key (another version of the guide) finds the step by it
 -- (Party.StepByHint), and the prompt says so. Accepting opens the guide
 -- (another tab when needed) and skips the steps up to it (Engine.SkipUpTo);
@@ -776,6 +777,10 @@ end
 -- Our position to the party, unless it already has this one (`force`: with
 -- a snapshot, which a member who just joined needs): "1P|", then "2P|" when
 -- the live step has a key, then what we did ("2D|") when that changed.
+-- (below) whether a member may have another copy of your guide, so your
+-- place goes out with its "2K|" hint.
+local hintWanted
+
 local function sendPos(force)
 	posPending = false
 	if force then doneSent = nil end
@@ -785,7 +790,7 @@ local function sendPos(force)
 	if not text then return end
 	local msgs = { text }
 	-- The hint before the key: a member reads the key with it.
-	if pos.hint and Party.EncodeAt(pos) then msgs[#msgs + 1] = pos.hint end
+	if pos.hint and Party.EncodeAt(pos) and hintWanted(pos) then msgs[#msgs + 1] = pos.hint end
 	msgs[#msgs + 1] = Party.EncodeAt(pos)
 	local all = concat(msgs, "\n")
 	if all ~= posSent or force then
@@ -987,6 +992,22 @@ local ourModal -- (below) whether the shown W.Modal is our sync prompt
 -- Each member's Polestar version (a release's) as last heard, by roster
 -- key: a failed sync says it when it is not yours.
 local peerVersion = {}
+
+-- Whether your place's "2K|" hint is worth a message: some member who has
+-- spoken Polestar runs another release than yours, or one not heard yet,
+-- or another version of your guide's pack. With everyone on yours the key
+-- alone finds the step, and a snapshot's burst stays a message shorter
+-- (the client refuses addon messages past its throttle).
+hintWanted = function(pos)
+	for key in pairs(spoken) do
+		local v = peerVersion[key]
+		if not v or v ~= ns.version then return true end
+		local m = members[key]
+		local p = m and m.pos
+		if p and pos and p.pack == pos.pack and p.packVersion ~= pos.packVersion then return true end
+	end
+	return false
+end
 
 local function forgetAll()
 	local had = next(members) ~= nil or next(roster) ~= nil or next(gone) ~= nil

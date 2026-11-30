@@ -7379,7 +7379,8 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   the step) answers "2X|<g|c|s>" then "x" and says which in chat, with both
   Polestar versions when they differ (older senders drop "2X|" and print the
   generic line). A key your copy lacks (another version of the guide) is
-  looked up by the "2K|" hint sent before it, for the request and for the
+  looked up by the "2K|" hint sent before it (before "2P|" only while a
+  member runs another release or pack version), for the request and for the
   party line, and the prompt says your copy differs; one you are on already answers
   "=" with no prompt. Accept (`Party.AcceptSync`) opens the guide
   (`Engine.OpenTab`) and calls `Engine.SkipUpTo(step)`: every open,

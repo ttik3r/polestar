@@ -637,3 +637,35 @@ emit({ open = open, ok = ok, err = tostring(err), modal = Polestar.Widgets.Modal
 		assert_eq!(out[0], json!({ "open": true, "ok": true, "err": "nil", "modal": false }), "gamepad {gamepad}");
 	}
 }
+
+#[test]
+fn sync_your_place_carries_its_quest_hint_only_when_a_member_may_have_another_copy() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+Polestar.Set("party.share", true)
+local function place()
+	local out = {}
+	for _, s in ipairs(p.sent) do if s.text:match("^2[KP]|") or s.text:match("^1P|") then out[#out + 1] = s.text:sub(1, 3) end end
+	return out
+end
+-- Ana said 0.3.6: another release than yours.
+p.sent = {}
+w.accept(783, {}, "A Threat Within")
+stub.advance(3)
+emit(place())
+-- The same release as yours.
+Polestar.version = "0.3.6"
+p.sent = {}
+w.turnIn(783)
+stub.advance(3)
+emit(place())
+p.sent = {}
+P.RequestSync()
+emit(texts(true)[1]:sub(1, 3))"#,
+	);
+	assert_eq!(out[0], json!(["1P|", "2K|", "2P|"]));
+	assert_eq!(out[1], json!(["1P|", "2P|"]), "everyone on your release: the key alone");
+	assert_eq!(out[2], "2K|", "a request always carries it");
+}
