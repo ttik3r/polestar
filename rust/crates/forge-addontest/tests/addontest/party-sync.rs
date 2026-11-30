@@ -622,7 +622,8 @@ emit(P.RequestSync())"#,
 fn sync_leaving_the_party_with_a_request_open_closes_it_without_an_error() {
 	for gamepad in [false, true] {
 		let before = if gamepad { "\nEnum.InputDeviceInterfaceType = { Mkb = 0, Gamepad = 1 }\nC_InputInterfaceStyle = { GetCurrentStyle = function() return 1 end }" } else { "" };
-		let out = run(
+		let stubs = if gamepad { vec!["stub_world.lua", "stub_party.lua", "stub_gamepad.lua"] } else { vec!["stub_world.lua", "stub_party.lua"] };
+		let out = run_stubs(
 			before,
 			MAGE_ANA,
 			r#"
@@ -631,6 +632,7 @@ local open = prompt() ~= nil or Polestar.Widgets.ModalShown()
 local ok, err = pcall(p.disband)
 stub.advance(1)
 emit({ open = open, ok = ok, err = tostring(err), modal = Polestar.Widgets.ModalShown() })"#,
+			stubs,
 		);
 		assert_eq!(out[0], json!({ "open": true, "ok": true, "err": "nil", "modal": false }), "gamepad {gamepad}");
 	}
