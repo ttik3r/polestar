@@ -50,8 +50,8 @@ test('Polestar leaves an overlap to Questie only while Questie shows it', () => 
 });
 
 // The guide window's collect goal ends in its item's drop chance (UI.GoalDropChance):
-// the goal's own mob first, else the range over droppers the data places; none while
-// Questie shows drop rates and Polestar leaves them to it.
+// the goal's own mob first, else the range over droppers the data places; shown with
+// Questie too (nothing of Questie's in the guide window to duplicate).
 test('a collect goal shows its drop chance unless Questie shows drop rates', () => {
 	const fixture = require('node:path').join(__dirname, 'fixtures', 'questdb', 'expected');
 	const f = (n) => JSON.stringify(require('node:path').join(fixture, n).replace(/\\/g, '/'));
@@ -79,7 +79,7 @@ test('a collect goal shows its drop chance unless Questie shows drop rates', () 
 	assert.deepEqual(out[0], { one: [80, 80], range: [5, 80], own: [5, 5], texts: ['20%', '5–80%', '0.25%', '4.5%'] });
 });
 
-test('the goal line ends in the drop chance, and leaves it to Questie while Questie shows drop rates', () => {
+test('the goal line ends in the drop chance, with Questie showing drop rates too', () => {
 	const out = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
@@ -104,5 +104,5 @@ test('the goal line ends in the drop chance, and leaves it to Questie while Ques
 		emit(plain(UI.GoalLine(goal)):find("%", 1, true) ~= nil)
 		`,
 	}).emitted;
-	assert.deepEqual(out, ['20%', true, false, '20%', false, false]);
+	assert.deepEqual(out, ['20%', true, '20%', '20%', false, false]);
 });

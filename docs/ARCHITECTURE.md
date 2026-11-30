@@ -7460,7 +7460,7 @@ Nameplate icons are no overlap Polestar gives way on: the Questie section
 carries `qol.nameplateIcons` with a hint to turn Questie's off.
 
 The guide window's drop chance (`UI.GoalDropChance`, `ui.goalDropChance`, on)
-follows `dropChance` too: an open `collect` goal's line ends in
+shows with Questie too (Questie has nothing there to duplicate): an open `collect` goal's line ends in
 `· 20%` (textDim), from `QuestDB.DropChanceRange(item, goal.fromId)`: the
 goal's own mob when the item lists it, else the lowest and highest chance
 over the listed droppers the data places (`QuestDB.HasSpawns`; an unknown 0
