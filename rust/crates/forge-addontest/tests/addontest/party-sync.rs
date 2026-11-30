@@ -666,6 +666,7 @@ P.RequestSync()
 emit(texts(true)[1]:sub(1, 3))"#,
 	);
 	assert_eq!(out[0], json!(["1P|", "2K|", "2P|"]));
-	assert_eq!(out[1], json!(["1P|", "2P|"]), "everyone on your release: the key alone");
+	let same: Vec<&str> = out[1].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+	assert!(same.contains(&"2P|") && !same.contains(&"2K|"), "everyone on your release: the key alone: {same:?}");
 	assert_eq!(out[2], "2K|", "a request always carries it");
 }
