@@ -1342,8 +1342,10 @@ local function cantFollow(key, name, why, at)
 		text = L["%s asked you to sync to their guide (%s), but you don't have it, or its guide pack is off."]:format(name, (tostring(at and at.guide or "?"):gsub("|", "||")))
 	elseif why == "c" then
 		text = L["%s asked you to sync to their guide, but it isn't for your character."]:format(name)
-	else
+	elseif why == "s" then
 		text = L["%s asked you to sync to their guide, but your copy of it lacks their step."]:format(name)
+	else
+		text = L["%s asked you to sync to their guide, but it isn't for your character or your copy lacks their step."]:format(name)
 	end
 	return text .. versionNote(key)
 end
