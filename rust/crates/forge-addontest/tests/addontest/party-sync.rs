@@ -338,9 +338,9 @@ local W, GP = Polestar.Widgets, Polestar.Gamepad
 p.sent = {}
 p.receive("Ana-TestRealm", "2G|" .. at(4))
 local f = _G.PolestarModal
-emit({ gamepad = Polestar.GamepadUI(), popup = prompt() ~= nil, shown = W.ModalShown(), text = f.Box.Text:GetText(), focused = GP.Focused(f) ~= nil, sent = texts() })
+emit({ gamepad = Polestar.GamepadUI(), popup = prompt() ~= nil, shown = W.ModalShown(), text = f.Box.Text:GetText(), focused = GP.Focused(f.Box) ~= nil, sent = texts() })
 -- The player takes it, then B: declined.
-emit({ GP.TakeWaiting(), GP.Focused(f) ~= nil })
+emit({ GP.TakeWaiting(), GP.Focused(f.Box) ~= nil })
 stub.press("PAD2")
 stub.advance(0.5)
 emit({ shown = W.ModalShown(), live = E.GetLiveStep(), sent = texts() })

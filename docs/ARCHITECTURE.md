@@ -958,7 +958,7 @@ reloads the UI when it changes). With it on, Polestar:
   labels in the game's quest windows (Quests/QuestLevels, Quests/KeptFor,
   whose surfaces lay out windows the gamepad manages);
 - asks a party member's Sync to my guide in Polestar's own dialog
-  (`W.Modal`, which `Gamepad.Register` navigates; `unasked`, so it waits
+  (`W.Modal`, whose box `Gamepad.Register` navigates; `unasked`, so it waits
   until the player takes the gamepad, and B declines) instead of the game's
   StaticPopup; with another Polestar dialog up, it declines and says why;
 - leaves the game's request dialogs for the player (QoL/Social) and the
