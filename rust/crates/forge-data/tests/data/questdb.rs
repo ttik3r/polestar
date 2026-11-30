@@ -226,6 +226,25 @@ fn a_test_creature_is_no_drop_source() {
 	assert!(!out.db.npcs.contains_key(&1979) && !out.db.npcs.contains_key(&1980) && !out.db.npcs.contains_key(&1981), "no test creature pulled in");
 }
 
+// Centaur Ear (6067) lists six named centaurs no spawn puts in the world, at 100%, beside the thirty-odd Kolkar,
+// Magram, Gelkis and Maraudine players kill for Centaur Bounty: ranked by chance alone they took every capped slot,
+// so the Kolkar got no drop chance on their tooltip, no nameplate icon and no row in the target list.
+#[test]
+fn a_dropper_with_no_spawn_never_takes_a_capped_slot_from_one_players_meet() {
+	let dir = data_with("spawnless-droppers", |raw| {
+		let npcs = raw.get_mut("npcs.json").unwrap().as_object_mut().unwrap();
+		npcs.insert("1983".into(), json!({ "id": 1983, "name": "Summoned Wolf", "level": 2, "spawns": {} }));
+		npcs.insert("1984".into(), json!({ "id": 1984, "name": "Scripted Wolf", "level": 2 }));
+		let drops = raw.get_mut("items.json").unwrap()["750"]["drops"]["npc"].as_object_mut().unwrap();
+		drops.insert("1983".into(), json!(100));
+		drops.insert("1984".into(), json!(100));
+	});
+	let capped = build(&dir, &root(), &Options { max_droppers: 1, ..Options::default() }).unwrap();
+	assert_eq!(capped.db.items[&750][..4], vals(json!(["Tough Wolf Meat", 1, 299, 80]))[..], "the wolf with a spawn keeps the slot");
+	let room = build(&dir, &root(), &Options::default()).unwrap();
+	assert_eq!(room.db.items[&750][..8], vals(json!(["Tough Wolf Meat", 3, 299, 80, 1983, 100, 1984, 100]))[..], "spawnless ones follow when there is room");
+}
+
 // QuestieDB 1.1.5 lists object 7983211, which has no name, as a source of Flintfire's Shipment (quest 98321): the
 // addon reads every NPC and object record's name, so a nameless one reads a fallback and keeps its spawns (the pin).
 #[test]
@@ -238,7 +257,7 @@ fn a_nameless_dropper_reads_a_fallback_name() {
 		drops["object"].as_object_mut().unwrap().insert("7983211".into(), Value::Null);
 	});
 	let out = build(&dir, &root(), &Options::default()).unwrap();
-	assert_eq!(out.db.items[&750], vals(json!(["Tough Wolf Meat", 2, 1982, 95, 299, 80, 1, 7983211, 0])), "both stay sources");
+	assert_eq!(out.db.items[&750], vals(json!(["Tough Wolf Meat", 2, 299, 80, 1982, 95, 1, 7983211, 0])), "both stay sources, the one with a spawn first");
 	assert_eq!(out.db.npcs[&1982], vals(json!(["Unnamed creature"])));
 	assert_eq!(out.db.objects[&7983211], vals(json!(["Unnamed object"])));
 	for w in ["npc 1982", "object 7983211"] {

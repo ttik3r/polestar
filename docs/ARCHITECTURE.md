@@ -7161,8 +7161,9 @@ The rule. An item is an auction house buy when it is all of:
 3. **Not obtained on the way**: the whole count takes 20 kills or loots or
    more on average (count / drop chance; `LONG_FARM`), or nothing drops it. The
    chance is the best of the goal's own sources (`fromNpcs`, else `fromId`)
-   in the quest database's drop table, which keeps an item's 8 best
-   droppers: a creature past them drops it at most at the 8th's chance. A
+   in the quest database's drop table, which keeps an item's 40 best
+   droppers, those with a spawn first: a creature past them drops it at
+   most at the 40th's chance. A
    goal naming no source counts every source the data knows: the droppers,
    and objects yielding the item half the time or more (`NODE_CHANCE`), herb
    and ore nodes (trade goods subclasses 9 and 7) only for a character with

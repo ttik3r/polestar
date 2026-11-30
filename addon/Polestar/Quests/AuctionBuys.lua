@@ -65,7 +65,7 @@ ns.RegisterDefaults("qol", { auctionBuys = true })
 AB.LONG_FARM = 20 -- kills or loots on average: a farm this long is worth a trip to the auction house
 AB.NODE_CHANCE = 50 -- percent: an object yielding the item this often is a node or the quest's own object
 AB.AT_AUCTIONEER = 40 -- yards: a goal this close to an auctioneer sends the player to the auction house
-local MAX_DROPPERS = 8 -- forge data questdb keeps an item's 8 best droppers
+local MAX_DROPPERS = 40 -- forge data questdb keeps an item's 40 best droppers (placed ones first)
 local LOOKAHEAD = 40 -- steps searched for the quest a quest-less collect serves
 local QUEST_CLASS = 12
 -- Unbound (0), bind on equip (2), bind on use (3). Excludes bind on pickup (1),
