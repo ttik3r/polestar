@@ -8,13 +8,15 @@ use serde_json::Value;
 
 const DIAG: &str = "Polestar_Diagnostics";
 
-/// The addons the client lists, loaded, with their memory.
+/// The addons the client lists, loaded, with their memory; Blizzard_DebugTools is the client's own (secure), whose
+/// memory the client won't give.
 const ADDONS: &str = r#"
 stub.addons = {
 	{ name = "Polestar", loaded = true }, { name = "Polestar_Nav", loaded = true }, { name = "Polestar_Options", demand = true },
 	{ name = "Questie", loaded = true }, { name = "Polestar_Diagnostics", loaded = true },
+	{ name = "Blizzard_DebugTools", loaded = true, secure = true },
 }
-for _, n in ipairs({ "Polestar", "Polestar_Nav", "Questie", "Polestar_Diagnostics" }) do stub.addonsLoaded[n] = true end
+for _, n in ipairs({ "Polestar", "Polestar_Nav", "Questie", "Polestar_Diagnostics", "Blizzard_DebugTools" }) do stub.addonsLoaded[n] = true end
 stub.addonMemory = { Polestar = 18000, Polestar_Nav = 9000, Questie = 40000, Polestar_Diagnostics = 60 }
 "#;
 
@@ -127,6 +129,7 @@ fn a_session_records_frames_each_hitch_with_its_shares_and_events_and_the_addons
 	assert_eq!(addons["Polestar_Nav"]["over"]["50"], 1.0, "{}", addons["Polestar_Nav"]);
 	assert_eq!(addons["Polestar"]["over"]["100"], 1.0, "{}", addons["Polestar"]);
 	assert!(addons["Polestar_Options"].is_object(), "an addon loaded on demand is listed");
+	assert!(addons["Blizzard_DebugTools"].is_object() && addons["Blizzard_DebugTools"].get("kb").is_none(), "a secure addon listed without memory: {}", addons["Blizzard_DebugTools"]);
 }
 
 #[test]

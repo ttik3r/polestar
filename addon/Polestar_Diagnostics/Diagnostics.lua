@@ -32,8 +32,8 @@
 --   minutes = { { t, f = frames, max = ms, h = hitches, kb, a = KB allocated, fr = KB given back, map,
 --     combat, fly, top = { [addon] = ms a frame over the last 60 } }, ... }
 --   marks = { { t, what, detail }, ... }
---   addons = { [name] = { version, kb0, kb, kbMax (memory, KB), over = { [50] = frames, [100], [500],
---     [1000] } }, ... }
+--   addons = { [name] = { version, kb0, kb, kbMax (memory, KB; none for the client's own, secure addons, which
+--     the client won't count), over = { [50] = frames, [100], [500], [1000] } }, ... }
 
 local ADDON = ...
 
@@ -64,6 +64,7 @@ local row -- this minute's row
 local nextMemory = MEMORY_FIRST
 local polestar = {} -- Polestar's loaded addons but this one, for its share of a frame
 local overAtStart = {} -- addon -> { [50] = count, ... } when the session started
+local secure = {} -- the client's own addons loaded, whose memory GetAddOnMemoryUsage won't give
 local loggedIn, loading, combat, flying = false, false, false, false
 local zone
 -- What happened since the frame before: the events (the first EVENTS_KEPT), a loading screen, a zone change.
@@ -133,10 +134,14 @@ local function addonVersion(name)
 	return get and get(name, "Version") or nil
 end
 
--- An addon loaded: listed in the session, Polestar's counted in its share, its frame counts taken.
+-- An addon loaded: listed in the session, Polestar's counted in its share, its frame counts taken. The client's
+-- own addons (secure) are listed too, but GetAddOnMemoryUsage errors on them, so their memory is not read.
 local function noteAddon(name)
 	if session.addons[name] then return end
+	local info = C_AddOns and C_AddOns.GetAddOnInfo or GetAddOnInfo
+	local security = info and select(6, info(name))
 	session.addons[name] = { version = addonVersion(name) }
+	if security == "SECURE" then secure[name] = true end
 	if name ~= ADDON and name:find("^Polestar") then polestar[#polestar + 1] = name end
 	if profiler then
 		local at = {}
@@ -161,10 +166,12 @@ local function readMemory()
 	local t0 = profileStop()
 	UpdateAddOnMemoryUsage()
 	for name, a in pairs(session.addons) do
-		local kb = floor(GetAddOnMemoryUsage(name) or 0)
-		a.kb0 = a.kb0 or kb
-		a.kb = kb
-		if not a.kbMax or kb > a.kbMax then a.kbMax = kb end
+		if not secure[name] then
+			local kb = floor(GetAddOnMemoryUsage(name) or 0)
+			a.kb0 = a.kb0 or kb
+			a.kb = kb
+			if not a.kbMax or kb > a.kbMax then a.kbMax = kb end
+		end
 	end
 	mark("memory", round(profileStop() - t0, 0.1))
 end
