@@ -1541,7 +1541,10 @@ end
 -- "Sync to my guide" (the party panel's button, /polestar party sync): asks
 -- every member who runs Polestar to move to your live step. Once per
 -- SYNC_GAP; says in chat what happened. True when it went out. With nobody
--- heard yet it says hello again instead (once per SYNC_GAP).
+-- heard yet it says hello again instead (once per SYNC_GAP). A guide
+-- Polestar builds for your character ("lookup/<kind>/<id>": a dungeon's
+-- pick-up run, a Lookup guide, Free mode) is not asked for: the others'
+-- copies lack it, and theirs would hold other steps (#4787).
 function Party.RequestSync()
 	local L = ns.L
 	if not grouped() or next(spoken) == nil then
@@ -1557,6 +1560,11 @@ function Party.RequestSync()
 		return false
 	end
 	local pos = Party.MyPos()
+	local Lk = ns.Lookup
+	if pos and Lk and Lk.ParseGuideId and Lk.ParseGuideId(pos.guide) then
+		ns.Print(L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."])
+		return false
+	end
 	local text = Party.EncodeAt(pos, true)
 	if not text then
 		ns.Print(L["You have no step to sync to: open a guide you haven't finished."])

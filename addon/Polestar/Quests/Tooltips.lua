@@ -4,10 +4,12 @@
 --
 -- Tooltips go through Polestar.Hooks (Core/Hooks.lua, the one owner of the
 -- client's tooltip post-calls): UnitLines, ItemLines and ObjectLines, owner
--- "quests". The suite's quest line (agreed with Lookup): Hooks.AddLine(tt,
--- "<Quest>:", "<what> 3/8", quest colour, textDim or success once done), so
--- it reads "<Quest>: Kill Kobold Vermin 3/10" on the mob, "<Quest>: Large
--- Candle 3/8" on a mob or object that drops it, "<Quest>: 3/8" on the item.
+-- "quests". The suite's quest line is two lines: "<Quest>:" in the quest
+-- colour, then "<what> 3/8" indented under it in textDim (success once
+-- done), so it reads "<Quest>:" over "  Kill Kobold Vermin 3/10" on the mob,
+-- "  Large Candle 3/8" on a mob or object that drops it, "  3/8" on the item.
+-- One line with the two halves side by side made the tooltip as wide as
+-- both together (#4945); stacked, it is only as wide as the longer one.
 --
 -- Secret values: Forever can hand out unit GUIDs (and tooltip text) as secret
 -- values in combat. Hooks skips them; nameplates check with issecretvalue (via
@@ -27,7 +29,9 @@ end
 -- Tooltip lines
 ---------------------------------------------------------------------------
 
+-- The heading, then what it is about indented under it (#4945).
 -- While Q.TooltipQuests runs, the quests the lines name (no line is drawn).
+local INDENT = "  "
 local collect
 
 local function addLine(tt, left, right, lc, rc, q)
@@ -35,7 +39,8 @@ local function addLine(tt, left, right, lc, rc, q)
 		if q then collect[q] = true end
 		return
 	end
-	ns.Hooks.AddLine(tt, left, right, lc.r, lc.g, lc.b, rc.r, rc.g, rc.b)
+	ns.Hooks.AddLine(tt, left, nil, lc.r, lc.g, lc.b)
+	ns.Hooks.AddLine(tt, INDENT .. right, nil, rc.r, rc.g, rc.b)
 end
 
 -- The "New in Forever" mark after a quest's name (NewQuests.Mark), else "".
@@ -393,10 +398,8 @@ end
 
 -- The task's glyph and its tint (qol.nameplateIcons): a sword for a mob to
 -- kill, a bag for one that drops a quest item, as the guide's steps draw them.
--- With Questie installed, Questie's own sword and bag from its folder (the
--- ones its map and tooltips show), in their colours: nothing of it is copied.
+-- Always Polestar's own icons: nothing is read from another addon's folder.
 local TASK_ICON = { [1] = { "icon-kill", "danger" }, [2] = { "icon-collect", "quest" } }
-local QUESTIE_ICON = { [1] = "Interface\\AddOns\\Questie\\Icons\\slay", [2] = "Interface\\AddOns\\Questie\\Icons\\loot" }
 
 -- What a plate shows (qol.nameplateShow): the icon and the progress, one of them.
 local SHOWS = { both = true, icon = true, count = true }
@@ -715,13 +718,8 @@ local function updatePlate(unit)
 	-- Every objective on a nameplate is a mob to kill or loot: its task's glyph.
 	local shows = plateShows()
 	local T = ns.Theme
-	local questie = QUESTIE_ICON[o.kind] or QUESTIE_ICON[1]
 	if shows == "count" then
 		f.tex:Hide()
-	elseif ns.Compat.AddOnPresent("Questie") then
-		f.tex:SetTexture(questie)
-		f.tex:SetVertexColor(1, 1, 1, 1)
-		f.tex:Show()
 	elseif T and T.Media and T.Color then
 		local look = TASK_ICON[o.kind] or TASK_ICON[1]
 		f.tex:SetTexture(T.Media(look[1]))

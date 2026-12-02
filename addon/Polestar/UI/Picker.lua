@@ -2169,9 +2169,12 @@ local function renderDetails(byId, tabs, active)
 	local state, done, total = guideState(g.id)
 	local tabIndex, tab
 	for i, t in ipairs(tabs or {}) do if t.guideId == g.id then tabIndex, tab = i, t end end
+	-- What the guide holds for you (Engine.GuideTally): the tally over the buttons, and a guide
+	-- marked finished by hand says so, beside a tally that may say it isn't done.
+	local tally = E and E.GuideTally and E.GuideTally(g.id)
 	local label
 	if state == "done" then
-		label = L["Finished"]
+		label = tally and tally.marked and L["Marked as finished"] or L["Finished"]
 	elseif tab then
 		label = tab.stepIndex and string.format(L["Open in tab %d  \194\183  step %d of %d"], tabIndex, tab.stepNumber or tab.stepIndex, tab.stepTotal or tab.stepCount or 0)
 			or string.format(L["Open in tab %d"], tabIndex)
@@ -2249,6 +2252,7 @@ local function renderDetails(byId, tabs, active)
 	-- From here down (facts, credits, pitch, pros, cons) the pane scrolls
 	-- above the buttons, so a long reward list never runs under them. `at`
 	-- places a region at the pane's x and y in the scroll's content.
+	-- Over the tally's row (Mark as finished) and the buttons.
 	local bottom = DPAD + 32 + 16 + (E and E.SetGuideFinished and (24 + 10) or 0)
 	-- The scroll reaches SM past the facts on the left and top, so no glyph
 	-- overhang of a label or name is clipped by its edge.
@@ -2379,7 +2383,7 @@ local function renderDetails(byId, tabs, active)
 	end
 	if credits or source then y = y + 10 end
 
-	-- Pitch, pros, cons, over the tally's row and the buttons.
+	-- Pitch, pros, cons.
 	d.Scroll:ClearAllPoints()
 	d.Scroll:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD - SM, -y0)
 	d.Scroll:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD + 10, bottom)
@@ -2467,7 +2471,6 @@ local function renderDetails(byId, tabs, active)
 	end
 	-- The tally: steps done and skipped (open in a tab), else quests done and
 	-- steps skipped; Mark as finished or not, none for a guide open in a tab.
-	local tally = E and E.GuideTally and E.GuideTally(g.id)
 	local tallyText
 	if tally then
 		local bits = {}
