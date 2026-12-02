@@ -1289,14 +1289,15 @@ function C_AddOns.GetNumAddOns() return #stub.addons end
 -- reason "DEMAND_LOADED" ("DEP_DEMAND_LOADED": one it depends on loads on
 -- demand), as the client gives it: Blizzard_AddOnList draws such an addon as
 -- loadable for that reason alone and shows ADDON_DEMAND_LOADED as its status.
--- None and loadable once loaded.
+-- None and loadable once loaded. Security is "SECURE" for an entry with
+-- secure = true (the client's own Blizzard_ addons), else "INSECURE".
 function C_AddOns.GetAddOnInfo(key)
 	local a = addonEntry(key)
 	if not a then return nil, nil, nil, false, "MISSING", nil, false end
 	local reason = a.reason
 	if reason == nil and a.demand == true then reason = "DEMAND_LOADED" end
 	if (reason == "DEMAND_LOADED" or reason == "DEP_DEMAND_LOADED") and stub.addonsLoaded[a.name] then reason = nil end
-	return a.name, a.title or a.name, a.notes, reason == nil, reason, "INSECURE", false
+	return a.name, a.title or a.name, a.notes, reason == nil, reason, a.secure and "SECURE" or "INSECURE", false
 end
 -- ## LoadOnDemand: 1 (an entry with demand = true, or reason "DEMAND_LOADED").
 function C_AddOns.IsAddOnLoadOnDemand(name)
@@ -1321,7 +1322,7 @@ GetAddOnMetadata = C_AddOns.GetAddOnMetadata
 -- The client's count of an addon's memory (KiB), read when UpdateAddOnMemoryUsage
 -- runs: stub.addonMemory[name] when set (a number, or a function giving one),
 -- else for Polestar the whole Lua heap (the tests load it alone, as the memory
--- tests count it) and 0 for any other.
+-- tests count it) and 0 for any other. A secure addon's errors, as the client's does.
 stub.addonMemory = {}
 local memoryRead = {}
 function UpdateAddOnMemoryUsage()
@@ -1331,7 +1332,11 @@ function UpdateAddOnMemoryUsage()
 		memoryRead[name] = v or (name == "Polestar" and collectgarbage("count")) or 0
 	end
 end
-function GetAddOnMemoryUsage(name) return memoryRead[name] or 0 end
+function GetAddOnMemoryUsage(name)
+	local a = addonEntry(name)
+	if a and a.secure then error("GetAddOnMemoryUsage(): Cannot get memory usage for secure AddOns", 2) end
+	return memoryRead[name] or 0
+end
 
 ---------------------------------------------------------------------------
 -- SavedVariables round trip
