@@ -8848,6 +8848,9 @@ Polestar.QoL.Marks.Get(itemID) -> "junk" | "keep" | nil   -- the player's own ma
 Polestar.QoL.Marks.Set(itemID, mark)                      -- "junk", "keep" or nil; fires ITEM_MARKS(itemID, mark)
 Polestar.QoL.Marks.Protected(itemID) -> bool              -- marked keep, or QoL.Kept(itemID) (a later step needs it)
 Polestar.QoL.Marks.Junk(itemID) -> bool                   -- marked junk and not protected
+Polestar.QoL.Marks.List() -> { junk = { { id, link, needed } }, keep = { { id, link } } } -- by item ID; needed: a later step overrules the junk mark
+Polestar.QoL.Marks.Clear(kind) -> n                       -- "junk", "keep" or nil (all); how many marks went
+Polestar.QoL.Marks.Show()                                 -- the list in chat (/polestar marks, the Marked items button)
 Polestar.QoL.Space.Count() -> free, total                 -- slots of bags whose family is 0 (no quivers, soul or profession bags)
 Polestar.QoL.Space.Cheapest() -> { bag, slot, id, count, value, link } | nil
 Polestar.QoL.Space.SpareBag() -> { bag, slot, id, link, into } | nil -- a bag that takes any item, with a bag slot empty
@@ -8869,7 +8872,10 @@ Polestar.QoL.Space.Dismiss()                              -- the banner, until t
   they say to point at one. Key or click, `Hooks.RefreshItem` rebuilds the
   tooltip when it shows the marked item (`RefreshData`). The tooltip line
   comes from `Hooks.ItemLines` and names the bound key that clears the mark.
-  Per character, by item ID.
+  Per character, by item ID. `/polestar marks` and the Show button under Junk and
+  keep marks (Quality of Life > Vendors > Bags) list them in chat as links, junk
+  first, with a note on a junk mark a later step overrules; `/polestar marks
+  clear junk|keep|all` takes them off.
 - **Selling** (`QoL/Vendor.lua`): a slot sells when it is grey or marked
   junk, has a vendor price, and is not protected, needed by a quest, or a
   quest's item or quest starter (`Client.SlotQuest`, from
@@ -8877,8 +8883,11 @@ Polestar.QoL.Space.Dismiss()                              -- the banner, until t
   before it sells, as before.
 - **Junk to delete**: a grey item, or a junk-marked one of common quality or
   below (an uncommon one sells instead), never a protected one nor a quest's
-  item or quest starter (`Client.SlotQuest`). Cheapest by
-  vendor price × stack; no value is 0, an uncached price goes last.
+  item or quest starter (`Client.SlotQuest`). Cheapest by worth: the higher of
+  vendor price × stack and `Materials.Price(item, count)` (the auction price
+  for that many: a search the player made, else Auctionator's and the other
+  price addons that layer reads); no vendor value is 0, an uncached vendor price
+  goes last. `MATERIALS_PRICES` refreshes the pick.
 - **A spare bag first** (#2369; `qol.spareBag`, off by default: Quality of
   Life > Vendors > Bags, Equip a spare bag first): while the bags are low, a bag that takes
   any item (`Enum.ItemClass.Container`, subclass 0; never a soul,
@@ -8909,7 +8918,7 @@ Polestar.QoL.Space.Dismiss()                              -- the banner, until t
   clears both. Once per character (`bagButtonOwn`), a set moved before the
   bag button had its own spot hands it that old slot (the set's position
   plus 88), so it stays where it was on screen.
-- **Updates**: `BAG_UPDATE_DELAYED` and `ITEM_MARKS`, coalesced; the free
+- **Updates**: `BAG_UPDATE_DELAYED`, `ITEM_MARKS`, `MATERIALS_PRICES` and the step messages (`QoL.OnStep`: a later step's items are never junk), coalesced; the free
   count always, the cheapest junk only while the bags are low. `BAG_SPACE`
   goes out when the count, the junk or the armed state changes (the button
   and the guide window listen).

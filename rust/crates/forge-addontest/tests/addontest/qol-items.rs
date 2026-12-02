@@ -80,6 +80,79 @@ fn bag_space_counts_free_slots_of_ordinary_bags_only_and_the_bag_button_comes_up
 	assert_eq!(out[2], false, "off with qol.bagSpace");
 }
 
+// The Materials layer's price (Materials.Price: a search, Auctionator's, Forever Profiteer's, TSM's) counts as the
+// stack's worth when it is more than the merchant pays: the 3c shell that fetches 5s at the auction house is no
+// longer the cheapest junk, and the pick follows the price when a scan changes it.
+#[test]
+fn bag_space_worth_is_the_higher_of_the_vendor_and_the_auction_price_and_follows_new_prices() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S = QoL.Space
+		local auction = {}
+		local asked = {}
+		Polestar.Materials = { Price = function(id, count)
+			asked[#asked + 1] = id .. "x" .. count
+			return auction[id] and auction[id] * count or nil
+		end }
+		fill(0)
+		bagsChanged()
+		emit({ id = S.Junk().id, value = S.Junk().value })
+
+		auction[2] = 500
+		bagsChanged()
+		emit({ id = S.Junk().id, value = S.Junk().value })
+
+		auction[2] = nil
+		Polestar.Fire("MATERIALS_PRICES")
+		stub.advance(0.1)
+		emit({ id = S.Junk().id, value = S.Junk().value })
+
+		auction[1] = 100
+		Polestar.Fire("MATERIALS_PRICES")
+		stub.advance(0.1)
+		local j = S.Junk()
+		emit({ id = j.id, value = j.value, asked = asked[#asked] ~= nil })
+		set("bagSpace", false)
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], json!({ "id": 2, "value": 3 }), "no auction price: the shell sells for 3c");
+	assert_eq!(out[1], json!({ "id": 1, "value": 14 }), "the shell fetches 5s at the auction house, so the two fangs (14c) are cheaper");
+	assert_eq!(out[2], json!({ "id": 2, "value": 3 }), "a price update that drops it brings the shell back");
+	assert_eq!(out[3], json!({ "id": 2, "value": 3, "asked": true }), "the fangs' stack is priced for both (200c): the shell is cheaper again");
+}
+
+// The pick reads what a later step needs (QoL.Kept), which changes with the step, not with the bags: once the step
+// that needed the shell is done, the button offers the shell (3c) again instead of holding to the fangs (14c).
+#[test]
+fn bag_space_pick_follows_the_step_not_only_the_bags() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S = QoL.Space
+		QoL.Kept = function(id) if id == 2 then return 1 end end
+		fill(0)
+		bagsChanged()
+		emit(S.Junk().id)
+
+		QoL.Kept = nil
+		Polestar.Fire("STEP_CHANGED", 2)
+		stub.advance(0.1)
+		emit(S.Junk().id)
+
+		QoL.Kept = function(id) if id == 2 then return 1 end end
+		Polestar.Fire("GUIDE_CHANGED", "x")
+		stub.advance(0.1)
+		emit(S.Junk().id)
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], 1, "the step needs the shell: the fangs are offered");
+	assert_eq!(out[1], 2, "the step is done: the shell (3c) is the cheapest again");
+	assert_eq!(out[2], 1, "a new guide that needs it protects it again");
+}
+
 #[test]
 fn bag_button_deletes_only_on_a_second_press_within_five_seconds_and_only_the_item_it_armed() {
 	let out = run(&[
@@ -316,6 +389,56 @@ fn a_damaged_item_is_priced_at_what_the_merchant_pays_for_it_3997() {
 	.concat());
 	assert_eq!(out[0], json!({ "junk": 6, "value": 2 }), "the worn robe (2c) is cheaper than the shell (3c)");
 	assert_eq!(out[1], json!({ "money": 19, "said": true }), "two fangs (14c), the shell (3c) and the worn robe (2c)");
+}
+
+// /polestar marks (and the Show button under Junk and keep marks): what this character marked, junk then keep, each
+// as a link by item ID; a junk mark a later step overrules says so; `clear junk|keep|all` takes marks off.
+#[test]
+fn marks_command_lists_junk_then_keep_by_link_says_what_a_step_overrules_and_clears_by_kind() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local M = QoL.Marks
+		local function lines(from)
+			local out = {}
+			for i = from + 1, #stub.messages do out[#out + 1] = (stub.messages[i]:gsub("^|c%x+Polestar|r: ", ""):gsub("|c%x+(.-)|r", "%1")) end
+			return out
+		end
+		local function run(cmd)
+			local from = #stub.messages
+			Polestar.RunCommand(cmd)
+			return lines(from)
+		end
+		emit(run("marks")[1])
+
+		M.Set(3, "junk"); M.Set(1, "junk"); M.Set(2, "keep"); M.Set(5, "keep")
+		QoL.Kept = function(id) if id == 3 then return 1 end end
+		local listed = run("marks")
+		listed[#listed] = nil
+		emit(listed)
+
+		QoL.Kept = nil
+		emit({ run("marks clear junk")[1], M.Get(1) or false, M.Get(3) or false, M.Get(2) })
+		emit({ run("marks clear")[1], M.Get(2) })
+		emit({ run("marks clear all")[1], M.Get(2) or false, M.Get(5) or false })
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], "No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it.");
+	assert_eq!(
+		out[1],
+		json!([
+			"Marked as junk (2):",
+			"  |Hitem:1|h[Broken Fang]|h",
+			"  |Hitem:3|h[Linen Cloth]|h  kept for now: a later step needs it",
+			"Marked to keep (2):",
+			"  |Hitem:2|h[Cracked Shell]|h",
+			"  |Hitem:5|h[Jade Ring]|h"
+		])
+	);
+	assert_eq!(out[2], json!(["Cleared 2 marks.", false, false, "keep"]), "only the junk marks went");
+	assert_eq!(out[3], json!(["Say which marks to clear: /polestar marks clear junk, keep or all.", "keep"]), "no kind clears nothing");
+	assert_eq!(out[4], json!(["Cleared 2 marks.", false, false]));
 }
 
 #[test]
