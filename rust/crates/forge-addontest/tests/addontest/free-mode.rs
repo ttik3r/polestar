@@ -413,8 +413,8 @@ emit({ first = first, back = F.ReturnTitle() or false, menu = menu, tips = tips 
 	assert_eq!(text(&o["first"]["saved"]), "test/route");
 	assert_eq!(text(&o["first"]["after"]), "test/route", "Stop hands the arrow back to it");
 	assert_eq!(o["back"], false);
-	assert_eq!(strs(&o["menu"])[1], "Turn off Free mode", "the action, never a guide's name");
-	assert_eq!(strs(&o["tips"])[1], "Leaves you with no guide open: pick one under Guides.", "no guide to go back to");
+	assert_eq!(strs(&o["menu"])[2], "Turn off Free mode", "the action, never a guide's name");
+	assert_eq!(strs(&o["tips"])[2], "Leaves you with no guide open: pick one under Guides.", "no guide to go back to");
 }
 
 #[test]
@@ -439,7 +439,7 @@ emit({ first = first, titles = titles(), live = live() })
 fn the_guide_window_says_free_mode_once_puts_why_on_the_step_and_keeps_the_way_back_and_the_order_in_its_menu() {
 	// The whole addon: the empty window's link; on start one line saying Free mode is on (no links), gone once
 	// closed until the next start; why the first quest is first as one line under the step's header; the menu's
-	// Turn on / Turn off (the guide it goes back to in its tooltip) and the three orders; a quest line's
+	// Turn on / Turn off (the guide it goes back to in its tooltip) and the order in use, a click on to the next; a quest line's
 	// right-click rows (pin, leave out; no Skip, which skips the quest in every guide).
 	let out = run_with(
 		r#"
@@ -462,10 +462,10 @@ local text = GF.parts.banner.Text:GetText()
 local links = GF.parts.banner.Jump:IsShown() or GF.parts.banner.Later:IsShown()
 local view = E.GetStepView(E.GetStepIndex())
 local why = { chosen = view.chosen, shown = GF.parts.person.Why:IsShown() and GF.parts.person.Why:GetText() or false }
-local menuOn, checked, rowsOn, tipOff = {}, {}, {}, nil
+local menuOn, rowsOn, tipOff = {}, {}, nil
 for _, it in ipairs(F.MenuItems()) do
 	menuOn[#menuOn + 1] = it.text
-	if it.checked then checked[#checked + 1] = it.text end
+	if it.checked then menuOn[#menuOn] = it.text .. " (checked)" end
 	if it.text == "Turn off Free mode" then tipOff = it.tip end
 end
 for _, it in ipairs(F.RowItems(7001) or {}) do rowsOn[#rowsOn + 1] = it.text end
@@ -481,8 +481,11 @@ stub.advance(1)
 local after = E.GetGuide().id
 assert(F.Start())
 stub.advance(1)
-emit({ menuOff = menuOff, rowsOff = rowsOff, banner = kind, n = n, text = text, links = links, why = why, menuOn = menuOn, checked = checked,
-	tipOff = tipOff, rowsOn = rowsOn, closed = closed, after = after, again = GF.BannerNotice() or false })
+local order = F.MenuItems()[2]
+order.onClick()
+local cycled = { order.icon, F.Pick(), F.MenuItems()[2].text }
+emit({ menuOff = menuOff, rowsOff = rowsOff, banner = kind, n = n, text = text, links = links, why = why, menuOn = menuOn,
+	tipOff = tipOff, rowsOn = rowsOn, closed = closed, after = after, again = GF.BannerNotice() or false, cycled = cycled })
 "#,
 		&Opts { files: None, ..Default::default() },
 	);
@@ -494,9 +497,9 @@ emit({ menuOff = menuOff, rowsOff = rowsOff, banner = kind, n = n, text = text, 
 	assert_eq!(o["links"], false, "no Return or order links on it");
 	assert_eq!(text(&o["why"]["chosen"]), "Why first: nearest \u{b7} most XP for the trip");
 	assert_eq!(o["why"]["shown"], o["why"]["chosen"], "one dim line under the step's header");
-	assert_eq!(strs(&o["menuOn"]), ["Free mode page", "Turn off Free mode", "Order: balanced", "Order: nearest first", "Order: most XP a minute first"]);
+	assert_eq!(strs(&o["menuOn"]), ["Free mode settings", "Order: balanced", "Turn off Free mode"], "one order row, none checked");
 	assert_eq!(text(&o["tipOff"]), "Takes you back to Route", "the guide it goes back to, in its tooltip");
-	assert_eq!(strs(&o["checked"]), ["Order: balanced"]);
+	assert_eq!(strs(&o["cycled"]), ["reload", "near", "Order: nearest first"], "a click on the order row moves on to the next");
 	assert_eq!(strs(&o["rowsOn"]), ["Pin to the top", "Leave out of Free mode"]);
 	assert_ne!(o["closed"], "free", "closed: gone while Free mode stays on");
 	assert_eq!(text(&o["after"]), "test/route");
@@ -596,7 +599,7 @@ SlashCmdList.POLESTAR("free on")
 stub.advance(1)
 got.slashOnWord = kits()
 local items = F.MenuItems()
-items[2].onClick()
+items[#items].onClick()
 stub.advance(1)
 got.menuOff = kits()
 F.Toggle()
