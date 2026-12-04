@@ -101,12 +101,6 @@ do
 		{ kind = "toggle", key = "qol.nameplateIcons", ref = true, label = L["Polestar's nameplate icons"],
 			help = L["Polestar marks the mobs your quests need on their nameplates. Questie can draw its own: turn off Questie's nameplate icons in its options so each mob shows one."],
 			needs = questie },
-		-- Questing > Quests > Quest tooltips links here (that tab holds 22 settings at most).
-		{ kind = "toggle", key = "qol.questTooltipsQuestie", label = L["Replace Questie's quest lines"],
-			disabled = function() return not ns.Get("qol.questDB") or not ns.Get("qol.questTooltips") end,
-			search = "questie, duplicate, twice, double, hide questie",
-			needs = questie,
-			help = L["On mobs, items and objects, leave out Questie's lines for the quests these tooltips name, so each quest shows once. Questie's other lines stay, and in a group all of them do: they show your party's progress. Plater's nameplate quest lines come from Questie and leave out the same quests."] },
 	}
 	if ns.QuestieTurnIns then
 		controls[#controls + 1] = { kind = "toggle", key = "routePlan.questie", label = L["Show planned turn-ins in Questie"],
