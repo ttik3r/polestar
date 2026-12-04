@@ -79,7 +79,7 @@ test('a collect goal shows its drop chance unless Questie shows drop rates', () 
 	assert.deepEqual(out[0], { one: [80, 80], range: [5, 80], own: [5, 5], texts: ['20%', '5–80%', '0.25%', '4.5%'] });
 });
 
-test('the goal line ends in the drop chance, with Questie showing drop rates too', () => {
+test('the goal line puts the drop chance in front of its count, with Questie showing drop rates too', () => {
 	const out = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
@@ -92,7 +92,8 @@ test('the goal line ends in the drop chance, with Questie showing drop rates too
 		local goal = { t = "collect", item = 750, quest = 33, text = "Tough Wolf Meat", status = "active", progress = { cur = 3, max = 8 } }
 		local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 		emit(UI.GoalDropChance(goal) or false)
-		emit(plain(UI.GoalLine(goal)):find("· 20%", 1, true) ~= nil)
+		emit(plain(UI.GoalLine(goal)):find("20% · 3/8", 1, true) ~= nil)
+		emit(plain(UI.GoalLine(goal, nil, nil, true)):sub(-5) == "  20%")
 		Questie = { db = { profile = { enableTooltips = true, enableTooltipDroprates = true } } }
 		emit(UI.GoalDropChance(goal) or false)
 		Polestar.Set("qol.questieDropChance", false)
@@ -104,5 +105,5 @@ test('the goal line ends in the drop chance, with Questie showing drop rates too
 		emit(plain(UI.GoalLine(goal)):find("%", 1, true) ~= nil)
 		`,
 	}).emitted;
-	assert.deepEqual(out, ['20%', true, '20%', '20%', false, false]);
+	assert.deepEqual(out, ['20%', true, true, '20%', '20%', false, false]);
 });
