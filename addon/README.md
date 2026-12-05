@@ -280,7 +280,7 @@ never in saved variables.
 | `QuickSettings.lua` | `UI.QuickSettings` | Quick settings from the guide window's menu |
 | `Toasts.lua`, `Trackers.lua` | `UI.Toasts`, `UI.Trackers` | How the toasts and the small trackers look and when they show (their pages are in `Polestar_Options`) |
 | `Movers.lua` | `Movers` | `/polestar unlock` and `lock`; the Move frames mode itself is in `Polestar_Options` |
-| `GameMenu.lua` | `UI.GameMenu` | The Polestar button in the game menu (Esc) |
+| `GameMenu.lua` | `UI.GameMenu` | The Polestar and Polestar settings buttons in the game menu (Esc) |
 | `Gamepad.lua`, `GamepadGuide.lua` | `Gamepad` | Playing Polestar with a gamepad (adapted from Ding! by Yendi, GPL-3.0) |
 | `Import.lua` | `UI.Import` | Import a guide, a section of Settings > Community guides |
 | `FreeMode.lua` | `UI.ShowFreeMode` | The Free mode section of the hub (its page is in `Polestar_FreeMode`) |

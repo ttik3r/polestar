@@ -1,28 +1,31 @@
--- A "Polestar" button in the game menu (Esc), setting ui.gameMenuButton (on
--- by default, under Settings > Theme > Frames > Menus): it closes the menu and
--- opens the guide menu (SHOW_PICKER). It works in combat too.
+-- "Polestar" and "Polestar settings" buttons in the game menu (Esc), setting
+-- ui.gameMenuButton (on by default, under Settings > Theme > Frames > Menus):
+-- each closes the menu and opens a window, the guide menu (SHOW_PICKER, the
+-- settings window on a right click) or the settings window (SHOW_OPTIONS).
+-- They work in combat too, and sit together, one under the other (BUTTONS).
 --
 -- Where: in the addon section near the top (Fitz, 2026-11-09: not under
 -- "Return to Game"). Forever's menu (Blizzard_GameMenu) builds its buttons
 -- in InitButtons from a pool, then a vertical layout stacks every shown
 -- child by layoutIndex, a button's topPadding opening a section (Options,
 -- Shop | AddOns, Edit Mode, Support, Macros | Log Out, Exit Game | Return to
--- Game). Ours is our own child of the menu with a layoutIndex between Shop's
--- (Options' without a shop) and the next button's and a section's padding:
--- a small section of its own after Shop. With EllesmereUI's button shown
--- there (EllesmereUI, its standalone builds too, anchors its buttons below
--- Shop and moves the menu's buttons down to make room), ours goes right under EllesmereUI's last
--- button, and a spacer of ours in the layout keeps the room for it. With
--- ElvUI's button shown (ElvUI anchors it below Macros after each layout and
--- moves the menu's buttons by hand around it), ours goes right under ElvUI's,
--- our spacer after Macros: a row of its own that moves with its neighbours.
+-- Game). Ours are our own children of the menu with layoutIndexes between
+-- Shop's (Options' without a shop) and the next button's, the first with a
+-- section's padding: a small section of their own after Shop. With
+-- EllesmereUI's button shown there (EllesmereUI, its standalone builds too,
+-- anchors its buttons below Shop and moves the menu's buttons down to make
+-- room), ours go right under EllesmereUI's last button, and a spacer of ours
+-- in the layout keeps the room for them. With ElvUI's button shown (ElvUI
+-- anchors it below Macros after each layout and moves the menu's buttons by
+-- hand around it), ours go right under ElvUI's, our spacer after Macros: rows
+-- of their own that move with their neighbours.
 --
--- Look: ours is made from the menu's own button template (its buttonTemplate,
+-- Look: ours are made from the menu's own button template (its buttonTemplate,
 -- GameMenuFrameButtonTemplate: the plain client's red three-slice button),
--- so it looks like its neighbours. A skin that restyles the menu's pooled
+-- so they look like their neighbours. A skin that restyles the menu's pooled
 -- buttons (EllesmereUI's flat dark buttons) never reaches ours, so each time
 -- the menu opens, and each time it is laid out again (a skin that resizes its
--- buttons lays it out after), ours mirrors the button it follows, read only:
+-- buttons lays it out after), each of ours mirrors the button they follow, read only:
 -- its size, a template texture hidden there is hidden on ours, the label
 -- takes its font and colour, and a skinned neighbour (its three slices
 -- hidden) gets the skin's own button art when it set one (ClassicUI
@@ -36,16 +39,18 @@
 -- under UIParent and then set under the menu; the hook after InitButtons
 -- only reads the pool's buttons (their text, layoutIndex and size) and sets
 -- fields on our own frames; the menu's own Layout places them. A client
--- with no InitButtons (the older menu of fixed buttons) gets the button
+-- with no InitButtons (the older menu of fixed buttons) gets the buttons
 -- below the menu's bottom edge. Esc keeps closing the menu as before.
 --
--- With the gamepad interface (ns.GamepadUI) there is no button: its focus
+-- With the gamepad interface (ns.GamepadUI) there are no buttons: its focus
 -- owns the game menu, and a frame of ours in it would be one more to walk.
 --
--- Cost: two frames, made the first time the menu opens with the setting on.
+-- Cost: a frame per button and a spacer, made the first time the menu opens
+-- with the setting on.
 
 local ADDON, ns = ...
 local UI = ns.UI
+local L = ns.L
 
 ns.RegisterDefaults("ui", {
 	gameMenuButton = true,
@@ -57,8 +62,15 @@ UI.GameMenu = GameMenu
 local SECTION = 20 -- the menu's own section gap (MainMenuFrameMixin.AddSection)
 local GAP = 4 -- under EllesmereUI's last button, as its two buttons are apart
 
-local button, spacer, ref -- ref: the menu's button ours follows this opening
-local look -- our flat inset for a skinned menu: { frame, bg, edges, hl }
+-- Ours, top to bottom: the global name, the label, the window a click opens
+-- (nil: the guide menu, the settings window on a right click).
+local BUTTONS = {
+	{ name = "PolestarGameMenuButton", text = "Polestar" },
+	{ name = "PolestarGameMenuSettingsButton", text = L["Polestar settings"], event = "SHOW_OPTIONS" },
+}
+local buttons = {} -- made, as BUTTONS: buttons[i] for BUTTONS[i]
+local spacer, ref -- ref: the menu's button ours follow this opening
+local looks = {} -- our flat inset for a skinned menu, by button: { frame, bg, edges, hl }
 
 -- A way in that stays while Polestar is hidden: it brings Polestar back,
 -- then opens the guide menu (or `event`'s window: SHOW_OPTIONS for the
@@ -75,20 +87,26 @@ end
 local function wanted() return ns.Get("ui.gameMenuButton") and not ns.GamepadUI() end
 
 local function build(menu, template)
-	if button then return button end
-	button = CreateFrame("Button", "PolestarGameMenuButton", UIParent, template)
-	button:SetParent(menu)
-	button:SetSize(144, 21)
-	button:SetText("Polestar")
-	-- Left: the guide menu; right: the settings window.
-	button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	button:SetScript("OnClick", function(_, which)
-		ns.SetHidden(false)
-		if SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION then ns.PlaySound(SOUNDKIT.IG_MAINMENU_OPTION) end
-		GameMenu.Open(which == "RightButton" and "SHOW_OPTIONS" or nil)
-	end)
-	button:Hide()
-	return button
+	if buttons[1] then return buttons[1] end
+	for i, spec in ipairs(BUTTONS) do
+		local b = CreateFrame("Button", spec.name, UIParent, template)
+		b:SetParent(menu)
+		b:SetSize(144, 21)
+		b:SetText(spec.text)
+		b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+		b:SetScript("OnClick", function(_, which)
+			if SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION then ns.PlaySound(SOUNDKIT.IG_MAINMENU_OPTION) end
+			GameMenu.Open(spec.event or (which == "RightButton" and "SHOW_OPTIONS" or nil))
+		end)
+		b:Hide()
+		buttons[i] = b
+	end
+	return buttons[1]
+end
+
+local function hideAll()
+	for _, b in ipairs(buttons) do b:Hide() end
+	if spacer then spacer:Hide() end
 end
 
 -- The pooled button ours follows: the one labelled `text` if given, else
@@ -205,7 +223,7 @@ end
 -- Our flat inset: the skin's background and a 1px border, 2px inside the
 -- button (as the skinned neighbour's inset sits), a light hover.
 local function flatLook(b)
-	if look then return look end
+	if looks[b] then return looks[b] end
 	local f = CreateFrame("Frame", nil, UIParent)
 	f:SetParent(b)
 	f:SetPoint("TOPLEFT", b, "TOPLEFT", 2, -2)
@@ -224,8 +242,14 @@ local function flatLook(b)
 	local hl = b:CreateTexture(nil, "HIGHLIGHT")
 	hl:SetAllPoints(f)
 	hl:SetColorTexture(1, 1, 1, 0.1)
-	look = { frame = f, bg = bg, edges = edges, hl = hl }
+	local look = { frame = f, bg = bg, edges = edges, hl = hl }
+	looks[b] = look
 	return look
+end
+
+local function hideLook(b)
+	local l = looks[b]
+	if l then l.frame:Hide(); l.hl:Hide() end
 end
 
 -- The state art a skin set on the menu's button r over its faded slices
@@ -267,7 +291,7 @@ end
 
 -- Ours takes the look of the menu's button r (read only).
 function GameMenu.Mirror(b, r)
-	b, r = b or button, r or ref
+	b, r = b or buttons[1], r or ref
 	if not (b and r) then return end
 	-- Its size: a skin may size the menu's buttons after the menu made them
 	-- (ClassicUI Forever: 144 by 23, #2109).
@@ -280,7 +304,7 @@ function GameMenu.Mirror(b, r)
 	if S and pcall(S.HandleButton, S, b, nil, nil, nil, true) then
 		if type(b.backdrop) == "table" and type(b.backdrop.SetInside) == "function" then pcall(b.backdrop.SetInside, b.backdrop, nil, 1, 1) end
 		copyFont(b, r)
-		if look then look.frame:Hide(); look.hl:Hide() end
+		hideLook(b)
 		return
 	end
 	if skin and skinArt(r) then
@@ -290,12 +314,12 @@ function GameMenu.Mirror(b, r)
 		end
 		copyArt(b, r)
 		copyFont(b, r)
-		if look then look.frame:Hide(); look.hl:Hide() end
+		hideLook(b)
 		return
 	end
-	local theirs, n = textures(r), 0
+	local theirs, n, mine = textures(r), 0, looks[b]
 	for _, t in ipairs(textures(b)) do
-		if not (look and (t == look.hl)) then
+		if not (mine and (t == mine.hl)) then
 			n = n + 1
 			local other = theirs[n]
 			t:SetAlpha(skin and other and (other:GetAlpha() or 1) or 1)
@@ -303,7 +327,7 @@ function GameMenu.Mirror(b, r)
 	end
 	copyFont(b, r)
 	if not skin then
-		if look then look.frame:Hide(); look.hl:Hide() end
+		hideLook(b)
 		return
 	end
 	local l = flatLook(b)
@@ -319,24 +343,23 @@ function GameMenu.Mirror(b, r)
 	l.hl:Show()
 end
 
+-- Each of ours mirrors the menu's button they follow, while they show.
+local function mirrorAll()
+	if not (buttons[1] and buttons[1]:IsShown()) then return end
+	for _, b in ipairs(buttons) do GameMenu.Mirror(b, ref) end
+end
+
 -- After the menu's InitButtons, before its Layout: place ours for this opening.
 local function place(menu)
-	local b = button
-	if not wanted() then
-		if b then b:Hide() end
-		if spacer then spacer:Hide() end
-		return
-	end
+	if not wanted() then return hideAll() end
 	local after, index, nextIndex = anchorButton(menu)
-	if not after then
-		if b then b:Hide() end
-		if spacer then spacer:Hide() end
-		return
-	end
-	b = build(menu, type(menu.buttonTemplate) == "string" and menu.buttonTemplate or "MainMenuFrameButtonTemplate")
+	if not after then return hideAll() end
+	local first = build(menu, type(menu.buttonTemplate) == "string" and menu.buttonTemplate or "MainMenuFrameButtonTemplate")
 	ref = after
 	local w, h = after:GetWidth(), after:GetHeight()
-	if w and w > 0 and h and h > 0 then b:SetSize(w, h) end
+	if w and w > 0 and h and h > 0 then
+		for _, b in ipairs(buttons) do b:SetSize(w, h) end
+	end
 	local eui, gap = ellesmereLast(), GAP
 	if not eui and elvuiButton() and _G.MACROS ~= nil then
 		-- ElvUI's button sits right below Macros: ours right below it, our
@@ -344,8 +367,10 @@ local function place(menu)
 		local macros, i, n = anchorButton(menu, _G.MACROS)
 		if macros then eui, gap, index, nextIndex = elvuiButton(), 0, i, n end
 	end
-	local mid = index + (nextIndex - index) / 2
-	b:ClearAllPoints()
+	-- Ours share the room between the two layout indexes, in order, the
+	-- menu's own spacing between them.
+	local step = (nextIndex - index) / (#buttons + 1)
+	local spacing = type(menu.spacing) == "number" and menu.spacing or 0
 	if eui then
 		-- Under EllesmereUI's or ElvUI's button; our spacer holds our room in
 		-- the layout.
@@ -353,38 +378,46 @@ local function place(menu)
 			spacer = CreateFrame("Frame", nil, UIParent)
 			spacer:SetParent(menu)
 		end
-		spacer:SetSize(1, b:GetHeight() + gap)
-		spacer.layoutIndex, spacer.topPadding = mid, nil
+		spacer:SetSize(1, #buttons * first:GetHeight() + (#buttons - 1) * spacing + gap)
+		spacer.layoutIndex, spacer.topPadding = index + step, nil
 		spacer:Show()
-		b.layoutIndex, b.topPadding = nil, nil
-		b:SetPoint("TOP", eui, "BOTTOM", 0, -gap)
+		for i, b in ipairs(buttons) do
+			b.layoutIndex, b.topPadding = nil, nil
+			b:ClearAllPoints()
+			if i == 1 then b:SetPoint("TOP", eui, "BOTTOM", 0, -gap) else b:SetPoint("TOP", buttons[i - 1], "BOTTOM", 0, -spacing) end
+		end
 	else
 		if spacer then spacer:Hide() end
-		b.layoutIndex, b.topPadding = mid, SECTION
+		for i, b in ipairs(buttons) do
+			b:ClearAllPoints()
+			b.layoutIndex, b.topPadding = index + step * i, i == 1 and SECTION or nil
+		end
 	end
-	GameMenu.Mirror(b, after)
-	b:Show()
+	for _, b in ipairs(buttons) do
+		GameMenu.Mirror(b, after)
+		b:Show()
+	end
 end
 
--- The older menu (no InitButtons): our button below the menu's bottom edge.
+-- The older menu (no InitButtons): ours below the menu's bottom edge, one
+-- under the other as its own buttons are.
 function GameMenu.Refresh()
 	local menu = _G.GameMenuFrame
 	if not menu or GameMenu.managed then return end
-	if wanted() then
-		build(menu, "UIPanelButtonTemplate")
-		local ref = _G.GameMenuButtonContinue
-		local w, h = ref and ref:GetWidth() or 0, ref and ref:GetHeight() or 0
-		button:SetSize(w > 0 and w or 144, h > 0 and h or 21)
-		button:ClearAllPoints()
-		button:SetPoint("TOP", menu, "BOTTOM", 0, -4)
-		button:Show()
-	elseif button then
-		button:Hide()
+	if not wanted() then return hideAll() end
+	build(menu, "UIPanelButtonTemplate")
+	local cont = _G.GameMenuButtonContinue
+	local w, h = cont and cont:GetWidth() or 0, cont and cont:GetHeight() or 0
+	for i, b in ipairs(buttons) do
+		b:SetSize(w > 0 and w or 144, h > 0 and h or 21)
+		b:ClearAllPoints()
+		if i == 1 then b:SetPoint("TOP", menu, "BOTTOM", 0, -4) else b:SetPoint("TOP", buttons[i - 1], "BOTTOM", 0, -1) end
+		b:Show()
 	end
 end
 
--- The button, once made (nil before the menu first opened with it on).
-function GameMenu.Button() return button end
+-- The first button, once made (nil before the menu first opened with it on).
+function GameMenu.Button() return buttons[1] end
 function GameMenu.Spacer() return spacer end
 
 local function hook()
@@ -395,11 +428,11 @@ local function hook()
 	if type(rawget(menu, "InitButtons")) == "function" then
 		GameMenu.managed = true
 		hooksecurefunc(menu, "InitButtons", place)
-		menu:HookScript("OnShow", function() if button and button:IsShown() then GameMenu.Mirror() end end)
+		menu:HookScript("OnShow", mirrorAll)
 		-- A skin that resizes the menu's buttons lays the menu out again
-		-- (ClassicUI Forever): ours follows them then.
+		-- (ClassicUI Forever): ours follow them then.
 		if type(menu.Layout) == "function" then
-			hooksecurefunc(menu, "Layout", function() if button and button:IsShown() then GameMenu.Mirror() end end)
+			hooksecurefunc(menu, "Layout", mirrorAll)
 		end
 		return
 	end
@@ -411,10 +444,7 @@ end
 ns.On("SETTING_CHANGED", function(path)
 	if path ~= "ui.gameMenuButton" and path ~= "ui" and path ~= "" then return end
 	if not GameMenu.managed then return GameMenu.Refresh() end
-	if not wanted() then
-		if button then button:Hide() end
-		if spacer then spacer:Hide() end
-	end
+	if not wanted() then hideAll() end
 end)
 
 ns.OnLogin(hook)
