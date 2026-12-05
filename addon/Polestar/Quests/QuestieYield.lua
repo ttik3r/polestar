@@ -28,19 +28,25 @@ ns.RegisterDefaults("qol", {
 -- Overlap -> the Polestar setting, and the Questie profile fields that must all
 -- be on (a function: its own test of the profile).
 local function partyChannel(p)
-	return p.questAnnounceChannel == "party" or p.questAnnounceChannel == "both"
+	return not p.questieShutUp and (p.questAnnounceChannel == "party" or p.questAnnounceChannel == "both")
+end
+
+-- Questie adds no quest lines to tooltips while the group has more than 6
+-- members (its own rule), so there is nothing for Polestar to leave to it.
+local function smallGroup()
+	return not (GetNumGroupMembers and GetNumGroupMembers() > 6)
 end
 
 local OVERLAPS = {
-	tooltips = { "qol.questieTooltips", { "enableTooltips" } },
-	dropChance = { "qol.questieDropChance", { "enableTooltips", "enableTooltipDroprates" } },
-	npcTooltips = { "qol.questieNpcTooltips", { "enableTooltips", "showQuestsInNpcTooltip" } },
-	mapObjectives = { "qol.questieMarkers", { "enableMapIcons", "enableObjectives" } },
-	minimapObjectives = { "qol.questieMarkers", { "enableMiniMapIcons", "enableObjectives" } },
-	mapTurnIns = { "qol.questieMarkers", { "enableMapIcons", "enableTurnins" } },
-	minimapTurnIns = { "qol.questieMarkers", { "enableMiniMapIcons", "enableTurnins" } },
-	mapAvailable = { "qol.questieMarkers", { "enableMapIcons", "enableAvailable" } },
-	minimapAvailable = { "qol.questieMarkers", { "enableMiniMapIcons", "enableAvailable" } },
+	tooltips = { "qol.questieTooltips", { "enableTooltips", smallGroup } },
+	dropChance = { "qol.questieDropChance", { "enableTooltips", "enableTooltipDroprates", smallGroup } },
+	npcTooltips = { "qol.questieNpcTooltips", { "enableTooltips", "showQuestsInNpcTooltip", smallGroup } },
+	mapObjectives = { "qol.questieMarkers", { "enabled", "enableMapIcons", "enableObjectives" } },
+	minimapObjectives = { "qol.questieMarkers", { "enabled", "enableMiniMapIcons", "enableObjectives" } },
+	mapTurnIns = { "qol.questieMarkers", { "enabled", "enableMapIcons", "enableTurnins" } },
+	minimapTurnIns = { "qol.questieMarkers", { "enabled", "enableMiniMapIcons", "enableTurnins" } },
+	mapAvailable = { "qol.questieMarkers", { "enabled", "enableMapIcons", "enableAvailable", "showAvailableQuests" } },
+	minimapAvailable = { "qol.questieMarkers", { "enabled", "enableMiniMapIcons", "enableAvailable", "showAvailableQuests" } },
 	partyObjectives = { "qol.questiePartyChat", { "questAnnounceObjectives", partyChannel } },
 	partyLoot = { "qol.questiePartyChat", { "questAnnounceItems", partyChannel } },
 }
@@ -83,5 +89,5 @@ end
 -- Polestar's own nameplate icons).
 function Y.QuestieNameplates()
 	local p = Y.Profile()
-	return p and p.nameplateEnabled and true or false
+	return p and p.enabled and p.nameplateEnabled and true or false
 end

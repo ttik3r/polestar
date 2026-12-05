@@ -84,23 +84,23 @@ do
 	local function questie() return ns.Compat.AddOnPresent("Questie") end
 	local controls = {
 		{ kind = "toggle", key = "qol.questieTooltips", label = L["Hide Polestar's lines while Questie shows them"],
-			help = L["While Questie's tooltips are on, Polestar adds no quest lines of its own to mobs, items and objects. Turn Questie's off and Polestar's come back."],
+			help = L["While Questie's tooltips are on, Polestar leaves out the quest lines Questie shows too. Lines only Polestar has, like a quest ahead, stay. Turn Questie's off and Polestar's come back."],
 			search = "questie, tooltip, duplicate, twice", needs = questie },
 		{ kind = "toggle", key = "qol.questieDropChance", label = L["Leave drop chances to Questie"],
-			help = L["While Questie shows drop rates on its tooltips, Polestar's quest lines leave out their drop chance."],
+			help = L["While Questie shows drop rates on mob tooltips, Polestar's quest lines on mobs leave out their drop chance. Objects keep it."],
 			search = "questie, drop chance, drop rate, duplicate", needs = questie },
 		{ kind = "toggle", key = "qol.questieNpcTooltips", label = L["Leave NPC quests to Questie"],
 			help = L["While Questie lists an NPC's quests on its tooltip, Polestar leaves out the quests an NPC gives and takes."],
 			search = "questie, npc, quest giver, turn in, duplicate", needs = questie },
 		{ kind = "toggle", key = "qol.questieMarkers", label = L["Leave map markers to Questie"],
-			help = L["Polestar draws no objective, turn-in or available quest markers of a kind Questie already draws on that map or the minimap. Each follows Questie's own switch."],
+			help = L["Polestar draws no objective, turn-in or available quest markers of a kind Questie already draws on that map or the minimap. Each follows Questie's own switches, and Hide Questie brings Polestar's back."],
 			search = "questie, map, minimap, markers, icons, objectives, duplicate", needs = questie },
 		{ kind = "toggle", key = "qol.questiePartyChat", label = L["Leave party chat to Questie"],
-			help = L["While Questie announces objectives or looted quest items to your party, Polestar does not say them again. Polestar still says when a quest is ready to turn in."],
+			help = L["While Questie announces objectives or looted quest items to your party and is not muted, Polestar does not say them again. Polestar still says when a quest is ready to turn in."],
 			search = "questie, party, chat, announce, duplicate", needs = questie },
 		{ kind = "toggle", key = "qol.nameplateIcons", ref = true, label = L["Polestar's nameplate icons"],
 			help = L["Polestar marks the mobs your quests need on their nameplates. Questie can draw its own: turn off Questie's nameplate icons in its options so each mob shows one."],
-			needs = questie },
+			needs = function() return questie() and ns.QuestieYield.QuestieNameplates() end },
 	}
 	if ns.QuestieTurnIns then
 		controls[#controls + 1] = { kind = "toggle", key = "routePlan.questie", label = L["Show planned turn-ins in Questie"],

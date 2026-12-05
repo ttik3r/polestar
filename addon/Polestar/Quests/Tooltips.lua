@@ -27,8 +27,12 @@ local function questie(what)
 	return Y and Y.Yields(what) or false
 end
 
+-- Polestar's own switches only. Where Questie shows the same, the callbacks
+-- below leave out just that part (questie("tooltips")), so the hooks stay
+-- registered and Polestar's lines return on the next hover once Questie's
+-- tooltips are off.
 local function tooltipsOn()
-	return Q.IsRunning() and ns.Get("qol.questTooltips") and not questie("tooltips")
+	return Q.IsRunning() and ns.Get("qol.questTooltips")
 end
 
 ---------------------------------------------------------------------------
@@ -72,9 +76,10 @@ local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 			what = o.name .. " " .. what
 		end
 		-- On a mob that drops an item still needed, or an object it comes
-		-- out of: how often (qol.questDropChance), unless Questie says it.
+		-- out of: how often (qol.questDropChance). On a mob Questie shows its own
+		-- drop rate; on an object it does not.
 		if o.kind == 2 and not o.done and selfID and (selfKind == 1 or selfKind == 3) and ns.Get("qol.questDropChance")
-			and not questie("dropChance") then
+			and not (selfKind == 1 and questie("dropChance")) then
 			local chance = selfKind == 1 and Q.GetDropChance(o.id, selfID) or selfKind == 3 and Q.GetObjectDropChance(o.id, selfID)
 			if chance and chance > 0 then what = what .. "  " .. chanceText(chance) end
 		end
@@ -191,17 +196,21 @@ end
 -- Public so other tooltip paths (and tests) can ask for the same lines.
 function Q.AddUnitLines(tt, npcID)
 	if not (npcID and tooltipsOn()) then return 0 end
+	local added = addNpcQuestLines(tt, npcID)
+	if questie("tooltips") then return added end
 	return addObjectiveLines(tt, Q.ObjectivesForNpc(npcID), 1, npcID) + addObjectiveLines(tt, Q.ObjectivesForTalk(npcID), 5, npcID)
-		+ addNpcQuestLines(tt, npcID)
+		+ added
 end
 
 function Q.AddItemLines(tt, itemID)
 	if not (itemID and tooltipsOn()) then return 0 end
+	-- The ahead lines have no Questie equivalent: they always show.
+	if questie("tooltips") then return addAheadLines(tt, itemID) end
 	return addObjectiveLines(tt, Q.ObjectivesForItem(itemID), 2, itemID) + addAheadLines(tt, itemID) + addStartLines(tt, itemID)
 end
 
 function Q.AddObjectLines(tt, objectID, name)
-	if not tooltipsOn() then return 0 end
+	if not tooltipsOn() or questie("tooltips") then return 0 end
 	local list = objectID and Q.ObjectivesForObject(objectID)
 	if not list and name then list = Q.ObjectivesForObjectName(name) end
 	return addObjectiveLines(tt, list, 3, objectID, name)
@@ -224,7 +233,7 @@ local rowsOf -- the tooltip data that title belongs to
 local function hideQuestRow(_, kind, id, name, row, rowType, data)
 	-- Another tooltip: its rows start afresh, whatever the last one's title did.
 	if data ~= rowsOf then rowsOf, hidingRows = data, false end
-	if not (tooltipsOn() and ns.Get("qol.questTooltipsReplace")) or (IsInGroup and IsInGroup()) then
+	if not (tooltipsOn() and ns.Get("qol.questTooltipsReplace")) or questie("tooltips") or (IsInGroup and IsInGroup()) then
 		hidingRows = false
 		return false
 	end
@@ -697,6 +706,6 @@ end
 
 ns.On("SETTING_CHANGED", function(path)
 	if path == "qol.nameplateIconSide" or path == "qol" or path == "" then replaceIcons() end
-	if path == "qol.nameplateIcons" or path == "qol.questTooltips" or path == "qol.questieTooltips" or path == "qol.questDB" or path == "qol" or path == "" then refreshAll() end
+	if path == "qol.nameplateIcons" or path == "qol.questTooltips" or path == "qol.questDB" or path == "qol" or path == "" then refreshAll() end
 end)
 ns.On("POLESTAR_HIDDEN", refreshPlates)
