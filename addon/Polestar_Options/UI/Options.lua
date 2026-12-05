@@ -340,10 +340,10 @@ local BUILTIN = {
 					search = "flight path distance, flight master detour, flight path, flight master, taxi, detour, distance, out of the way, how far, seconds, getfp",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereFlights")) end },
 			} },
-		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
+		ns.SoundOption({ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
 			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
 			search = "chime, sound, audio, ding, alert",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
+			disabled = function() return not ns.Get("behavior.whileHere") end }),
 		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
 			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
 			search = "step key, target, targetexact, keybind, binding",
@@ -481,7 +481,7 @@ local BUILTIN = {
 		H({ kind = "toggle", key = "nav.arrowEta", label = L["Arrival time"], help = L["Estimated time under the distance."], search = "eta, time left, travel time, minutes, show arrival time" }),
 		{ kind = "dropdown", key = "nav.distanceUnit", label = L["Distances"], help = L["How the arrow, map tooltips, rares and the death helper show distances."], search = "units, yards, metres, meters, metric, distance, distances",
 			choices = { { value = "yards", label = L["Yards (the game's unit)"] }, { value = "metres", label = L["Metres"] } } },
-		H({ kind = "toggle", key = "nav.arrivalSound", label = L["Arrival sound"], help = L["A soft chime when you reach a waypoint."], search = "sound, chime, audio, ding, arrival sound" }),
+		H(ns.SoundOption({ kind = "toggle", key = "nav.arrivalSound", label = L["Arrival sound"], help = L["A soft chime when you reach a waypoint."], search = "sound, chime, audio, ding, arrival sound" })),
 		H({ kind = "button", button = L["Reset"], label = L["Reset arrow position"], help = L["Back to the top of the screen. Drag the arrow to move it."],
 			onClick = function() if ns.Nav and ns.Nav.ResetArrowPosition then ns.Nav.ResetArrowPosition() end end,
 			needs = function() return ns.Nav and ns.Nav.ResetArrowPosition end }),
@@ -994,8 +994,15 @@ add({ page = L["Guiding Stars"], key = "thanks", icon = "star", order = 80, subt
 add({ page = REC, key = "recorder", icon = "record", order = 90, subtitle = L["The data recorder for guide authors."], custom = buildRecorder }, true)
 add({ page = ABOUT, key = "about", icon = "info", order = 100, subtitle = L["Why Polestar exists, its commands and its credits."], custom = buildAbout }, true)
 -- Setup > General (key "language": the old key "general" still reaches Look > Guide window, ALIASES).
-add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows."],
+add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows, and its sounds."],
 	section = L["Language"], controls = { LANGUAGE } }, true)
+-- Every sound Polestar plays (ui.sounds, ns.PlaySound): each sound's own row is greyed out while it is off
+-- (ns.SoundOption); Alerts & toasts' Essentials holds them under a reference to it.
+add({ page = L["General"], key = "language", group = "setup", section = L["Sound"], controls = {
+	{ kind = "toggle", key = "ui.sounds", label = L["Sounds"], new = "0.4.5",
+		help = L["Every sound Polestar plays: the arrival chime, the alerts' sounds, While you're here, the class quest chime, the breath warning, the guide's end and Sky Jewels. Off: none plays, whatever each one's own switch says. The previews in these settings still play."],
+		search = "sound, sounds, audio, mute, mute all, silence, silent, quiet, no sound, chime, ding, all sounds, master sound, turn off sounds, volume" },
+} }, true)
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).
 add({ page = L["Profiles"], key = "profiles", icon = "layers", order = 64, group = "setup", tab = L["Profiles"],
@@ -1501,7 +1508,12 @@ local function whyOff(c)
 	-- A row that says why its own test turns it off (c.offWhy).
 	if c.offWhy and c.disabled then
 		local ok, off = pcall(c.disabled)
-		if ok and off then return type(c.offWhy) == "function" and c.offWhy() or c.offWhy end
+		if ok and off then
+			local why = c.offWhy
+			if type(why) == "function" then why = why() end
+			-- (A function's nil: not its own test that turns it off; the rest below say.)
+			if why then return why end
+		end
 	end
 	local s = c.psSection
 	if s and s.toggle ~= c and sectionOff(s) then return string.format(L["Turn on %s first."], labelOf(s.toggle) or "") end
