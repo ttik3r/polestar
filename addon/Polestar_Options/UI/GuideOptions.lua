@@ -83,7 +83,7 @@ end
 do
 	local function questie() return ns.Compat.AddOnPresent("Questie") end
 	local controls = {
-		{ kind = "toggle", key = "qol.questieTooltips", label = L["Leave quest tooltips to Questie"],
+		{ kind = "toggle", key = "qol.questieTooltips", label = L["Hide Polestar's lines while Questie shows them"],
 			help = L["While Questie's tooltips are on, Polestar adds no quest lines of its own to mobs, items and objects. Turn Questie's off and Polestar's come back."],
 			search = "questie, tooltip, duplicate, twice", needs = questie },
 		{ kind = "toggle", key = "qol.questieDropChance", label = L["Leave drop chances to Questie"],
