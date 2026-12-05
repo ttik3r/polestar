@@ -9,10 +9,12 @@ const { runAddon } = require('./helpers/lua');
 
 const PREFIX = '|cff4fd1c5Polestar|r: ';
 
-function run(script, char = 'PolestarCharDB = { schema = 1 }') {
+// full: the whole addon (its layouts, settings and windows) and the Atlas layout, else Core alone.
+const ATLAS = { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] };
+function run(script, { char = 'PolestarCharDB = { schema = 1 }', full = false } = {}) {
 	return runAddon({
 		stubs: ['stub_world.lua'],
-		addons: [{ name: 'Polestar', files: ['Core/Core.xml'] }],
+		addons: full ? ['Polestar', ATLAS] : [{ name: 'Polestar', files: ['Core/Core.xml'] }],
 		saved: {
 			Polestar: `PolestarDB = { schema = 1, welcomeSeen = 1, settings = { testx = { scale = 1.25 } },
 				profiles = { Raid = { testx = { scale = 0.8 } } } }
@@ -38,23 +40,80 @@ ${script}`,
 	}).emitted;
 }
 
+const BUILT_IN = ['atlas', 'free_mode', 'questie', 'setup_window', 'small_screen', 'tabs_right'];
+
 test('the registry takes a test with a valid name and a run, and lists them by name', () => {
 	const [, out] = run(`
 local T = Polestar.Test
 emit({
 	bad = { T.Register("Bad Name", { run = function() end }) },
 	off = { T.Register("off", { run = function() end }) },
+	clean = { T.Register("clean", { run = function() end }) },
 	norun = { T.Register("norun", {}) },
 	mode = { T.Register("mode", { profile = "other", run = function() end }) },
+	ready = { T.Register("ready", { ready = true, run = function() end }) },
 	ok = T.Register("atlas_card", { help = "Atlas", profile = "copy", run = function() end }),
 	list = T.List(),
 })`);
-	assert.equal(out.bad[0], false);
-	assert.equal(out.off[0], false);
-	assert.equal(out.norun[0], false);
-	assert.equal(out.mode[0], false);
+	for (const k of ['bad', 'off', 'clean', 'norun', 'mode', 'ready']) assert.equal(out[k][0], false, k);
 	assert.equal(out.ok, true);
-	assert.deepEqual(out.list.map((t) => t.name), ['atlas_card', 'setup_window']);
+	assert.deepEqual(out.list.map((t) => t.name), [...BUILT_IN, 'atlas_card'].sort());
+});
+
+test('a test this build cannot run says why and changes nothing; a run may add a line', () => {
+	const [, refused, s, noted] = run(`
+Polestar.Test.Register("needs", { ready = function() return nil, "Needs the feature." end, run = function() error("ran") end })
+Polestar.Test.Register("noted", { run = function() return "A note." end })
+emit(cmd("test needs"))
+emit(state())
+emit(cmd("test noted"))`);
+	assert.deepEqual(refused, [`${PREFIX}Needs the feature.`]);
+	assert.equal(s.active, 'Default');
+	assert.equal(s.from, false);
+	assert.ok(!s.profiles.includes('Test: needs'), 'no profile made');
+	assert.deepEqual(noted, [`${PREFIX}Test noted in profile Test: noted. /polestar test off goes back to Default.`, `${PREFIX}A note.`]);
+});
+
+test('test clean goes back and deletes every test profile, and only those', () => {
+	const [, cleaned, s, again] = run(`
+Polestar.Test.Register("other", { run = function() end })
+cmd("test setup_window")
+cmd("test other")
+emit(cmd("test clean"))
+emit(state())
+emit(cmd("test clean"))`);
+	assert.deepEqual(cleaned, [
+		`${PREFIX}Back on profile Default.`,
+		`${PREFIX}Deleted 2 test profiles: Test: other, Test: setup_window.`,
+	]);
+	assert.equal(s.active, 'Default');
+	assert.equal(s.from, false);
+	assert.deepEqual(s.profiles, ['Default', 'Raid']);
+	assert.deepEqual(again, [`${PREFIX}No test profiles to delete.`]);
+});
+
+test('built-in tests: small_screen scales the windows to a 768-tall screen; atlas takes the layout; the others need their branch', () => {
+	const [, small, atlas, refused] = run(`
+local said = cmd("test small_screen")
+emit({ said = said, picker = Polestar.Get("ui.pickerScale"), menu = Polestar.Get("ui.menuScale"), window = Polestar.Get("ui.scale"),
+	shown = PolestarPicker ~= nil and PolestarPicker:IsShown() })
+said = cmd("test atlas")
+emit({ said = said, layout = Polestar.Get("ui.layout"), picker = Polestar.Get("ui.pickerScale") })
+emit({ tabs = cmd("test tabs_right"), questie = cmd("test questie"), free = cmd("test free_mode"), active = Polestar.Profiles.Active() })`, { full: true });
+	// The fake screen is 1080 tall: 1080 / 768 = 1.41, at the sliders' 0.05 steps.
+	assert.equal(small.picker, 1.4);
+	assert.equal(small.menu, 1.4);
+	assert.equal(small.window, 1.4);
+	assert.equal(small.shown, true, 'the guide menu opens');
+	assert.equal(small.said[1], `${PREFIX}Guide menu and Settings at 140%, as a screen 768 tall shows them.`);
+	assert.equal(atlas.layout, 'atlas');
+	assert.equal(atlas.picker, 1, 'a fresh profile: the last test left nothing behind');
+	assert.deepEqual(refused, {
+		tabs: [`${PREFIX}This build has no tabs down the right side.`],
+		questie: [`${PREFIX}This build has no Questie switches.`],
+		free: [`${PREFIX}This build has no play styles.`],
+		active: 'Test: atlas',
+	});
 });
 
 test('setup_window: a fresh test profile, Install opens, and test off goes back with the real profile untouched', () => {
@@ -120,7 +179,7 @@ test("a character with its own profile goes back to it, and the account's stays"
 cmd("test setup_window")
 emit(state())
 cmd("test off")
-emit(state())`, 'PolestarCharDB = { schema = 1, profile = "Raid" }');
+emit(state())`, { char: 'PolestarCharDB = { schema = 1, profile = "Raid" }' });
 	assert.equal(during.active, 'Test: setup_window');
 	assert.deepEqual(during.from, { profile: 'Raid', own: 'Raid' });
 	assert.equal(after.active, 'Raid');
