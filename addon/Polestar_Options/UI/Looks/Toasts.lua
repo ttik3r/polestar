@@ -40,11 +40,12 @@ local function classChime()
 	end
 end
 
--- Play: each toast's own sound, when it is on.
+-- Play: each toast's own sound, when it is on (ui.sounds off too: the player
+-- asked to hear it).
 local SOUNDS = {
 	rare = function()
 		local R = ns.Rares
-		if R and R.PlaySound then R.PlaySound() end
+		if R and R.PlaySound then R.PlaySound(true) end
 	end,
 	transport = function()
 		local A = ns.Nav and ns.Nav.alerts
@@ -408,10 +409,12 @@ local function cardSection(tab, kind, what, opts)
 end
 
 local function raresOff() return not (ns.Get("rares.enabled") and ns.Get("rares.alerts")) end
--- Each sound with its speaker in the list: heard there without picking it.
+-- Each sound with its speaker in the list: heard there without picking it
+-- (ui.sounds off too).
+local function rarePreview(value) ns.Rares.PlaySoundOf(value, true) end
 local function rareSounds()
 	local out = {}
-	for i, s in ipairs(ns.Rares and ns.Rares.SOUNDS or {}) do out[i] = { value = s.value, label = s.label, preview = ns.Rares.PlaySoundOf } end
+	for i, s in ipairs(ns.Rares and ns.Rares.SOUNDS or {}) do out[i] = { value = s.value, label = s.label, preview = rarePreview } end
 	return out
 end
 local function rares() return ns.Rares end
@@ -426,9 +429,9 @@ register({ tab = RARE, section = L["Rare alert"], preview = function(view) retur
 	controls = {
 		Ref("slider", "rares.toastSeconds", { label = L["Stays for"], format = secs, disabled = raresOff, needs = rares }),
 		Ref("toggle", "rares.treasureAlerts", { label = L["Treasures"], disabled = raresOff, needs = rares }),
-		Ref("dropdown", "rares.soundKit", { label = L["Sound"], needs = rares,
+		Ref("dropdown", "rares.soundKit", ns.SoundOption({ label = L["Sound"], needs = rares,
 			disabled = function() return raresOff() or not ns.Get("rares.sound") end,
-			extras = { Ref("toggle", "rares.sound", { label = L["Play a sound"], disabled = raresOff }) } }),
+			extras = { Ref("toggle", "rares.sound", ns.SoundOption({ label = L["Play a sound"], disabled = raresOff })) } })),
 		Ref("toggle", "rares.combatAlerts", { label = L["Alert in combat"], disabled = raresOff, needs = rares }),
 	} })
 -- Where it goes: the movers (the line every alert may share is on Essentials).
@@ -481,9 +484,9 @@ register({ tab = TRANSPORT, section = L["Transport alert"], preview = function(v
 		{ kind = "slider", key = "toasts.transport.linger", label = L["Stays after"], min = 0, max = 30, step = 1, format = secs, new = NEW, disabled = bannerOff, child = true,
 			help = L["How long the banner stays once the boat, zeppelin or tram is in. Click it to dismiss it sooner."],
 			search = "duration, how long, seconds, time on screen, linger, stays, banner" },
-		H({ kind = "toggle", key = "nav.alertSound", label = L["Sound"],
+		H(ns.SoundOption({ kind = "toggle", key = "nav.alertSound", label = L["Sound"],
 			search = "sound, audio, bell, horn, play the transport's sound",
-			help = L["The ship's bell, the zeppelin's horn or the tram, on the Master channel so you hear it with the game in the background."] }),
+			help = L["The ship's bell, the zeppelin's horn or the tram, on the Master channel so you hear it with the game in the background."] })),
 		H({ kind = "toggle", key = "nav.alertFlash", label = L["Flash taskbar"],
 			search = "flash, taskbar, background, alt tab, flash the taskbar icon",
 			help = L["The game's icon flashes while the game is in the background."] }),
@@ -513,10 +516,10 @@ for _, c in ipairs({
 	{ kind = "toggle", key = "toasts.classcard.note", label = L["Note"], new = NEW,
 		help = L["The line under the trip: only you see the card, and the guide carries the quest."],
 		search = "note, only you see this, text, line, hint, class quest card" },
-	{ kind = "toggle", key = "ui.classCardSound", label = L["Chime"],
+	ns.SoundOption({ kind = "toggle", key = "ui.classCardSound", label = L["Chime"],
 		disabled = function() return not (UI.ClassCard and UI.ClassCard.GameSoundOn()) end,
 		search = "sound, chime, audio, class quest, heads up",
-		help = L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] },
+		help = L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] }),
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
 
@@ -575,7 +578,7 @@ if O and O.PresetCards and O.Ref then
 		local rare, boat = art.psRare, art.psBoat
 		O.WithSettings(values, function()
 			local lined = ns.Get("toasts.stack") and true or false
-			local silent = not (ns.Get("rares.sound") or ns.Get("nav.alertSound") or ns.Get("behavior.whileHereSound"))
+			local silent = not ns.Get("ui.sounds") or not (ns.Get("rares.sound") or ns.Get("nav.alertSound") or ns.Get("behavior.whileHereSound"))
 			art.psSilent:ClearAllPoints()
 			art.psSilent:SetPoint("BOTTOMRIGHT", art, "BOTTOMRIGHT", -6, 6)
 			art.psSilent:SetShown(silent)
@@ -634,9 +637,12 @@ if O and O.PresetCards and O.Ref then
 		R("toggle", "rares.alerts", { label = L["Rares"] }), R("toggle", "nav.alerts", { label = L["Transport"] }),
 		R("toggle", "dungeons.headsUp", { label = L["Dungeons"] }),
 	} })
+	-- Every sound (General's Sounds) first, each sound's own switch under it.
 	register({ tab = ESSENTIALS, section = L["Sound"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
-		R("dropdown", "rares.soundKit"), R("toggle", "nav.alertSound", { label = L["Transport sound"] }),
-		R("toggle", "ui.classCardSound", { label = L["Class quest chime"] }),
+		R("toggle", "ui.sounds"),
+		R("dropdown", "rares.soundKit", { child = true }), R("toggle", "nav.alertSound", { label = L["Transport sound"], child = true }),
+		R("toggle", "ui.classCardSound", { label = L["Class quest chime"], child = true }),
+		R("toggle", "nav.arrivalSound", { child = true }), R("toggle", "behavior.whileHereSound", { child = true }),
 	} })
 else
 	allAlerts()

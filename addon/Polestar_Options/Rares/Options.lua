@@ -15,10 +15,12 @@ local function off() return not Rares.Get("enabled") end
 local function alertsOff() return off() or not Rares.Get("alerts") end
 local function soundOff() return alertsOff() or not Rares.Get("sound") end
 
--- Each sound with its speaker in the list: heard there without picking it.
+-- Each sound with its speaker in the list: heard there without picking it,
+-- with ui.sounds off too (the player asked to hear it).
+local function preview(value) Rares.PlaySoundOf(value, true) end
 local function sounds()
 	local out = {}
-	for i, s in ipairs(Rares.SOUNDS) do out[i] = { value = s.value, label = s.label, preview = Rares.PlaySoundOf } end
+	for i, s in ipairs(Rares.SOUNDS) do out[i] = { value = s.value, label = s.label, preview = preview } end
 	return out
 end
 
@@ -59,13 +61,13 @@ register({
 				{ kind = "toggle", key = "rares.combatAlerts", label = L["Alert during combat"], disabled = alertsOff,
 					search = "combat, fight, in combat, visibility, alert in combat",
 					help = L["Off: an alert waits for the fight to end, if the rare was seen in the last minute."] },
-				{ kind = "toggle", key = "rares.sound", label = L["Play a sound"], disabled = alertsOff,
+				ns.SoundOption({ kind = "toggle", key = "rares.sound", label = L["Play a sound"], disabled = alertsOff,
 					search = "sound, audio, chime, ding, alert sound",
-					help = L["One sound with each alert."] },
+					help = L["One sound with each alert."] }),
 				-- Under Play a sound too (nested).
-				{ kind = "dropdown", key = "rares.soundKit", label = L["Sound"], choices = sounds, disabled = soundOff, child = true,
+				ns.SoundOption({ kind = "dropdown", key = "rares.soundKit", label = L["Sound"], choices = sounds, disabled = soundOff, child = true,
 					search = "sound, audio, chime, ding, alert sound, which sound",
-					help = L["Played through the Master channel."] },
+					help = L["Played through the Master channel."] }),
 			} },
 		{ kind = "toggle", key = "rares.founder", label = L["Say when Polestar's founder is nearby"], disabled = off,
 			search = "founder, fitz, wave, hello, say hi",
