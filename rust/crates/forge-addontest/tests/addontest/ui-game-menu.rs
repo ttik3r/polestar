@@ -1,5 +1,5 @@
-//! The "Polestar" button in the game menu (addon/Polestar/UI/GameMenu.lua, setting ui.gameMenuButton, on by
-//! default): it shows with the menu, opens the guide menu, closes the game menu, and touches nothing of
+//! The "Polestar" and "Polestar settings" buttons in the game menu (addon/Polestar/UI/GameMenu.lua, setting
+//! ui.gameMenuButton, on by default): they show with the menu, open the guide menu or the settings window, close the game menu, and touch nothing of
 //! Blizzard's. The menu here is the classic one (no InitButtons/AddButton): GameMenuFrame with its secure
 //! buttons, made by the client (the test's `before`), each layout method of the menu and its buttons
 //! recording a call made from addon code, the way the client blocks or taints one.
@@ -92,14 +92,17 @@ fn the_game_menu_shows_a_polestar_button_that_opens_the_guide_menu_and_closes_th
 		b:Click()
 		stub.inCombat = false
 		local after = { size = { GameMenuFrame:GetWidth(), GameMenuFrame:GetHeight() }, layout = layout() }
+		local s = PolestarGameMenuSettingsButton
+		local sp = { s:GetPoint(1) }
 		emit({ shown = shown, text = b:GetText(), parent = b:GetParent() == GameMenuFrame, anchor = anchor, hiddenWithMenu = hidden,
 			menuOpen = GameMenuFrame:IsShown(), picker = { pickerBefore, P.frame ~= nil and P.frame:IsShown() },
 			touched = table.concat(stub.menuTouched, " "), underGame = table.concat(stub.underGameFrames, " "), keys = keys == stub.menuKeys(), same = before.size[1] == after.size[1] and before.size[2] == after.size[2],
-			layout = { before.layout, after.layout } })"#);
+			layout = { before.layout, after.layout }, settings = { s:GetText(), s:GetParent() == GameMenuFrame, sp[1], sp[2] == b, sp[3] } })"#);
 	assert_eq!(out["shown"], true, "shown with the menu");
 	assert_eq!(out["text"], "Polestar");
 	assert_eq!(out["parent"], true, "under the menu, so it hides with it");
 	assert_eq!(out["anchor"], json!(["TOP", true, "BOTTOM"]), "below the menu's bottom edge");
+	assert_eq!(out["settings"], json!(["Polestar settings", true, "TOP", true, "BOTTOM"]), "Polestar settings right under it");
 	assert_eq!(out["hiddenWithMenu"], false);
 	assert_eq!(out["menuOpen"], false, "the click closes the game menu");
 	assert_eq!(out["picker"], json!([false, true]), "and opens the guide menu");
@@ -319,7 +322,7 @@ emit({ order = order, combat = combat, closed = not GameMenuFrame:IsShown(), pic
 #[test]
 fn on_forevers_menu_polestar_is_a_section_of_its_own_right_after_shop_in_combat_too() {
 	let out = run_forever(false, OPEN);
-	let order = "Options, Shop, Polestar +20, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20";
+	let order = "Options, Shop, Polestar +20, Polestar settings, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20";
 	assert_eq!(out["order"], order);
 	assert_eq!(out["combat"], order, "the same in combat");
 	assert_eq!(out["closed"], true, "the click closes the game menu");
@@ -335,8 +338,8 @@ fn on_forevers_menu_polestar_is_a_section_of_its_own_right_after_shop_in_combat_
 #[test]
 fn with_ellesmereui_polestar_comes_right_under_its_button_and_after_shop_in_combat_when_it_hides() {
 	let out = run_forever(true, OPEN);
-	assert_eq!(out["order"], "Options, Shop, EllesmereUI +12, Polestar +4, AddOns +13, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
-	assert_eq!(out["combat"], "Options, Shop, Polestar +20, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
+	assert_eq!(out["order"], "Options, Shop, EllesmereUI +12, Polestar +4, Polestar settings, AddOns +13, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
+	assert_eq!(out["combat"], "Options, Shop, Polestar +20, Polestar settings, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
 	assert_eq!(out["touched"], "");
 	assert_eq!(out["under"], "");
 	assert_eq!(out["kept"], true);
@@ -356,7 +359,7 @@ GameMenuFrame:Show()
 emit({ off = off, on = stub.order() })"#,
 	);
 	assert_eq!(out["off"], "Options, Shop, EllesmereUI +12, AddOns +13, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20", "EllesmereUI's own gap, as without Polestar");
-	assert_eq!(out["on"], "Options, Shop, EllesmereUI +12, Polestar +4, AddOns +13, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
+	assert_eq!(out["on"], "Options, Shop, EllesmereUI +12, Polestar +4, Polestar settings, AddOns +13, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
 }
 
 // NHDriver4 (#4014, EllesmereUI's Raid Frames standalone): EllesmereUI's button was drawn over Polestar's. The
@@ -372,8 +375,8 @@ fn with_a_standalone_ellesmereui_polestar_comes_right_under_its_button_4014() {
 		..Default::default()
 	})
 	.remove(0);
-	assert_eq!(out["order"], "Options, Shop, EllesmereUI +12, Polestar +4, AddOns +13, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
-	assert_eq!(out["combat"], "Options, Shop, Polestar +20, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
+	assert_eq!(out["order"], "Options, Shop, EllesmereUI +12, Polestar +4, Polestar settings, AddOns +13, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
+	assert_eq!(out["combat"], "Options, Shop, Polestar +20, Polestar settings, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
 	assert_eq!(out["touched"], "");
 	assert_eq!(out["under"], "");
 	assert_eq!(out["kept"], true);
@@ -391,7 +394,7 @@ fn a_standalone_ellesmereuis_own_settings_decide_whether_polestar_follows_its_bu
 		..Default::default()
 	})
 	.remove(0);
-	assert_eq!(out["order"], "Options, Shop, Polestar +20, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
+	assert_eq!(out["order"], "Options, Shop, Polestar +20, Polestar settings, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20");
 }
 
 // Ours mirrors a skinned Shop in a standalone's menu too: its colour and border from the standalone's own
@@ -476,7 +479,7 @@ end
 GameMenuFrame:Show()
 local shop
 for b in GameMenuFrame.buttonPool:EnumerateActive() do if b:GetText() == "Shop" then shop = b end end
-local open = { polestar = lookOf(PolestarGameMenuButton), shop = lookOf(shop) }
+local open = { polestar = lookOf(PolestarGameMenuButton), settings = lookOf(PolestarGameMenuSettingsButton), shop = lookOf(shop) }
 stub.inCombat = true
 GameMenuFrame:Hide() GameMenuFrame:Show()
 local combat = lookOf(PolestarGameMenuButton)
@@ -499,6 +502,7 @@ fn without_a_skin_the_button_is_the_menus_own_template_and_looks_like_shop() {
 	assert_eq!(p["size"], shop["size"]);
 	assert_eq!(out["touched"], "", "nothing of the menu's is laid out or restyled from addon code");
 	assert_eq!(out["kept"], true);
+	assert_eq!(out["open"]["settings"], *p, "Polestar settings looks as the Polestar button does");
 }
 
 // With EllesmereUI's skin, ours mirrors the skinned Shop: slices hidden, EllesmereUI's font, a flat inset in its
@@ -521,6 +525,7 @@ fn with_ellesmereuis_skin_the_button_mirrors_its_neighbours_flat_dark_look_in_co
 	assert_eq!(out["touched"], "", "nothing of the menu's is laid out or restyled from addon code");
 	assert_eq!(out["under"], "");
 	assert_eq!(out["kept"], true);
+	assert_eq!(out["open"]["settings"], *p, "Polestar settings mirrors Shop as the Polestar button does");
 }
 
 /// ClassicUI Forever's game menu (its Options/GameMenu.lua, read for this test, not copied): when the menu shows it
@@ -582,7 +587,7 @@ emit({ first = first, again = again, order = stub.order(), touched = table.conca
 	assert_eq!(out["first"]["shop"], want, "the stub skinned Shop");
 	assert_eq!(out["first"]["polestar"], want, "ours as Shop on the first opening");
 	assert_eq!(out["again"], want, "and on the next");
-	let order = "Options, Shop, Polestar +20, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20";
+	let order = "Options, Shop, Polestar +20, Polestar settings, AddOns +20, Edit Mode, Support, Macros, Log Out +20, Exit Game, Return to Game +20";
 	assert_eq!(out["first"]["order"], order, "laid out at the skin's size on the first opening");
 	assert_eq!(out["order"], order, "and on the next");
 	assert_eq!(out["touched"], "", "nothing of the menu's is laid out or restyled from addon code");
@@ -664,7 +669,7 @@ stub.inCombat = false
 emit({ open = open, combat = combat, touched = table.concat(stub.menuTouched, " "), under = table.concat(stub.underGameFrames, " "), kept = stub.pooledKept() })
 "#,
 	);
-	let order = "Options, Shop, AddOns +20, Edit Mode, Support, Macros, ElvUI, Polestar, Log Out +20, Exit Game, Return to Game +20";
+	let order = "Options, Shop, AddOns +20, Edit Mode, Support, Macros, ElvUI, Polestar, Polestar settings, Log Out +20, Exit Game, Return to Game +20";
 	assert_eq!(out["open"]["order"], order, "a row of its own right under ElvUI's button");
 	assert_eq!(out["combat"]["order"], order, "the same in combat");
 	let want = json!({ "slices": "hidden hidden hidden", "backdrop": true, "inside": [1, 1], "font": "FRIZQT__.TTF 16", "size": [200, 35] });
@@ -689,4 +694,25 @@ fn a_right_click_on_the_polestar_button_opens_the_settings_window() {
 			picker = P.frame ~= nil and P.frame:IsShown() })"#,
 	);
 	assert_eq!(out, json!({ "closed": true, "settings": true, "picker": false }));
+}
+
+// Jandro: a "Polestar settings" button next to the Polestar one; a click opens the settings window (and closes the
+// game menu), a right click too.
+#[test]
+fn the_polestar_settings_button_opens_the_settings_window() {
+	let out = run_forever(
+		false,
+		r#"
+		local P = Polestar.UI.Picker
+		local function state() return { closed = not GameMenuFrame:IsShown(), settings = PolestarOptions ~= nil and PolestarOptions:IsShown(), picker = P.frame ~= nil and P.frame:IsShown() } end
+		GameMenuFrame:Show()
+		PolestarGameMenuSettingsButton:Click()
+		local left = state()
+		if PolestarOptions then PolestarOptions:Hide() end
+		GameMenuFrame:Show()
+		PolestarGameMenuSettingsButton:Click("RightButton")
+		emit({ left = left, right = state() })"#,
+	);
+	let want = json!({ "closed": true, "settings": true, "picker": false });
+	assert_eq!(out, json!({ "left": want, "right": want }));
 }
