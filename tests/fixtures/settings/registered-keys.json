@@ -248,6 +248,7 @@
 	"nav.navRouting",
 	"nav.nearbyButton",
 	"nav.nearbyMenu",
+	"nav.pathlabRoute",
 	"nav.pinBacking",
 	"nav.pulseSeconds",
 	"nav.routeChevrons",

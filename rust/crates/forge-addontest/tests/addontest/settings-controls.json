@@ -2408,6 +2408,14 @@
    "at": [
     "Guide > Window > Dynamic Questing"
    ]
+  },
+  {
+   "id": "nav.pathlabRoute",
+   "kind": "toggle",
+   "label": "Let PathLab plan the route",
+   "at": [
+    "Integrations > PathLab"
+   ]
   }
  ],
  "0.4.4.2": [

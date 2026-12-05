@@ -5004,6 +5004,44 @@ Polestar.Nav.handoff.Yielding() -> bool  -- the option off and a journey not Pol
 Tested by `rust/crates/forge-addontest/tests/addontest/nav-handoff.rs` against a fake API written to its
 `docs/api.md` (v1.33.0: version 1, minor 3; and 1.34.0's version 2).
 
+### PathLab plans the route
+
+`Nav/PathLab.lua` (`Nav.pathlab`; loaded after `Nav/Handoff.lua`). With
+PathLab (JomDarbert, on CurseForge) loaded, its global `PathlabAPI` with
+`SetGoal` and `ClearGoal`, the option `nav.pathlabRoute` (off by default:
+Settings, Integrations, PathLab: "Let PathLab plan the route", greyed out
+while it is not loaded) hands it the way to Polestar's target. Every call is
+under `pcall`.
+
+```lua
+Polestar.Nav.RouteHandedOff() -> bool        -- (Nav.lua) Nav.HandedOff(), or a registered planner plans the route
+Polestar.Nav.RegisterRoutePlanner(fn)        -- (Nav.lua) fn() -> true while another addon plans the route
+Polestar.Nav.pathlab.Available() -> bool
+Polestar.Nav.pathlab.Planning() -> bool      -- on, loaded, and PathLab holds Polestar's target
+```
+
+- **What steps aside.** While `Nav.RouteHandedOff()`: the travel planner
+  plans no route (so no route lines, journey steps, travel button or leg
+  alerts), `Nav/Walk.lua` neither loads `Polestar_Nav` nor searches, and the
+  trail is cleared. The arrow stays and points straight at the target; pins,
+  the guide window, the TomTom and Blizzard mirrors and map clicks stay.
+  Polestar never writes PathLab's settings or touches its frames.
+- **The goal.** `SetGoal(uiMapID, x, y, label)` with the target's live map
+  point as 0-1 (`Nav.LiveCoords`), after the first `PLAYER_ENTERING_WORLD`,
+  sent again only when the point or label changes. `ClearGoal()` (only for a
+  goal Polestar set) when the target clears, Polestar is hidden
+  (`ns.ArrowHidden`), Shortest Path Forever's hand-off guides (it comes
+  first) or the option turns off.
+- **Refused.** A `SetGoal` that errors or returns `false`, a target with no
+  live point, or a goal with no route from `HasRoute()` 15 seconds out of
+  combat after the send (its goal must be within 20 yd of ground; the wait
+  restarts in combat, where it plans nothing; asked on Nav's tick), or a
+  `HasRoute` that errors: Polestar routes that target itself until the target
+  changes or the option is turned on again. Once it answered with a route the
+  goal stays PathLab's.
+
+Tested by `tests/nav-pathlab.test.js` against a stubbed `PathlabAPI` written to its CurseForge page.
+
 ### MapCanvas — drawing on Blizzard's map frames
 
 ```lua
