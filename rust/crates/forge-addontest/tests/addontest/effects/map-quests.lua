@@ -16,6 +16,15 @@ local function first(name) return layer(name)[1] or {} end
 local OBJECTIVES = { ["qol.mapObjectives"] = true }
 local AREAS = { ["qol.mapObjectives"] = true, ["qol.objectiveSpots"] = "areas" }
 local AVAILABLE = { ["qol.availableQuests"] = true }
+-- Questie installed and showing its objective icons on the map and the minimap (Quests/QuestieYield.lua).
+local function questie()
+	Questie = { db = { profile = { enabled = true, enableMapIcons = true, enableMiniMapIcons = true, enableObjectives = true,
+		enableTurnins = true, enableAvailable = true, showAvailableQuests = true } } }
+end
+local function questieGone()
+	Questie = nil
+	Polestar.Fire("SETTING_CHANGED", "qol.questieMarkers", nil)
+end
 return {
 	setup = function()
 		w, sq = stub.world, stub.quests
@@ -43,6 +52,9 @@ return {
 		-- Gathering Wood (level 3): grey for a level 10.
 		["qol.lowLevelQuests"] = { with = AVAILABLE, probe = function() return offers(18) end },
 		["qol.mapObjectives"] = function() return #layer("quests.objectives") end,
+		-- Questie draws them: Polestar's objectives layer is off on the world map; the switch off, it is on.
+		["qol.questieMarkers"] = { with = OBJECTIVES, prepare = function() questie(); Polestar.Fire("SETTING_CHANGED", "qol.questieMarkers", nil) end, cleanup = questieGone,
+			probe = function() local l = sq.pins.layers["quests.objectives"]; return l and l.opts.world or false end },
 		["qol.minimapObjectives"] = { with = OBJECTIVES, probe = function() local l = sq.pins.layers["quests.objectives"]; return l and l.opts.minimap or false end },
 		-- The Kobold Vermin's spots: markers, or their areas alone.
 		["qol.objectiveSpots"] = { with = OBJECTIVES, value = "areas", probe = function()

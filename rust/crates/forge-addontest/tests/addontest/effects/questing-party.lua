@@ -105,6 +105,11 @@ return {
 			return out
 		end },
 		["party.chat"] = finish,
+		-- Questie announcing objectives to the party and not muted: Polestar's objectives line is left out, the
+		-- ready line stays.
+		["qol.questiePartyChat"] = { prepare = function()
+			Questie = { db = { profile = { questAnnounceObjectives = true, questAnnounceItems = true, questAnnounceChannel = "party" } } }
+		end, cleanup = function() Questie = nil end, probe = finish },
 		["party.chatOnlyNeeded"] = finish,
 		-- Looting an item that starts a quest (the database's word): said in party chat.
 		["party.chatLoot"] = function()
