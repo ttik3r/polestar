@@ -21,14 +21,8 @@ local Q = ns.QuestDB
 local L = ns.L
 local type, pairs, ipairs = type, pairs, ipairs
 
--- Whether Polestar leaves overlap `what` to Questie now (Quests/QuestieYield.lua).
-local function questie(what)
-	local Y = ns.QuestieYield
-	return Y and Y.Yields(what) or false
-end
-
 local function tooltipsOn()
-	return Q.IsRunning() and ns.Get("qol.questTooltips") and not questie("tooltips")
+	return Q.IsRunning() and ns.Get("qol.questTooltips")
 end
 
 ---------------------------------------------------------------------------
@@ -85,7 +79,8 @@ end
 -- A drop chance in percent as text, written as the Lookup window writes its
 -- sources' chances (UI/Lookup.lua, Percent): "66%", "4.5%", "0.25%".
 local function chanceText(chance)
-	return Q.ChanceText(chance)
+	if chance >= 10 then return ("%d%%"):format(math.floor(chance + 0.5)) end
+	return (("%.2f"):format(chance):gsub("0+$", ""):gsub("%.$", "")) .. "%"
 end
 
 local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
@@ -105,9 +100,8 @@ local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 			what = o.name .. " " .. what
 		end
 		-- On a mob that drops an item still needed, or an object it comes
-		-- out of: how often (qol.questDropChance), unless Questie says it.
-		if o.kind == 2 and not o.done and selfID and (selfKind == 1 or selfKind == 3) and ns.Get("qol.questDropChance")
-			and not questie("dropChance") then
+		-- out of: how often (qol.questDropChance).
+		if o.kind == 2 and not o.done and selfID and (selfKind == 1 or selfKind == 3) and ns.Get("qol.questDropChance") then
 			local chance = selfKind == 1 and Q.GetDropChance(o.id, selfID) or selfKind == 3 and Q.GetObjectDropChance(o.id, selfID)
 			if chance and chance > 0 then what = what .. "  " .. chanceText(chance) end
 		end
@@ -237,7 +231,7 @@ end)
 -- "<Quest>: Turn in", then the quests it has for this character now, "Starts
 -- a quest: <Quest>" as on an item that starts one.
 local function addNpcQuestLines(tt, npcID)
-	if not ns.Get("qol.questTooltipsNpc") or questie("npcTooltips") then return 0 end
+	if not ns.Get("qol.questTooltipsNpc") then return 0 end
 	local qc, ok = Q.Color("quest"), Q.Color("success")
 	local added = 0
 	local taken = Q.TurnInsAt(npcID)
@@ -815,6 +809,6 @@ end
 ns.On("SETTING_CHANGED", function(path)
 	if path == "qol.nameplateIconSide" or path == "qol.nameplateShow" or path == "qol" or path == "" then replaceIcons() end
 	if path == "qol.nameplateShow" then refreshPlates() end
-	if path == "qol.nameplateIcons" or path == "qol.questTooltips" or path == "qol.questieTooltips" or path == "qol.questDB" or path == "qol" or path == "" then refreshAll() end
+	if path == "qol.nameplateIcons" or path == "qol.questTooltips" or path == "qol.questDB" or path == "qol" or path == "" then refreshAll() end
 end)
 ns.On("POLESTAR_HIDDEN", refreshPlates)

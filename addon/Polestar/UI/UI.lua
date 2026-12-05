@@ -35,7 +35,6 @@ ns.RegisterDefaults("ui", {
 	footAt = "goals", -- with heightMode "fixed": the progress bar right under the last goal ("goals") or on the window's edge ("edge")
 	heightMode = "fit", -- "fit": the window follows the step up to maxHeight; "fixed": it is always maxHeight tall; "auto": it grows into all the room on screen (under its top edge; with growUp, over its bottom one)
 	wholeStep = false, -- the card lists every goal of the step, finished ones kept, instead of one person at a time (#843)
-	goalDropChance = true, -- an open collect goal's count starts with how often its item drops ("Centaur Ear 20% · 3/15")
 	upcoming = 0, -- Up next is off by default (the reading flow names the next person instead)
 	upcomingOpen = false, -- when on, upcoming steps start listed instead of collapsed
 	showNotes = true,
@@ -1169,10 +1168,6 @@ end
 -- its own column: a profession guide's).
 function UI.GoalLine(goal, questHex, dungeon, noCount)
 	local plain = goal.status == "done" or goal.status == "skipped"
-	-- An open collect goal: how often its item drops (UI.GoalDropChance), in
-	-- front of its count ("20% · 3/8"); with no count, at the line's end.
-	local chance = not plain and UI.GoalDropChance(goal)
-	chance = chance and "|c" .. Theme.Hex("textDim") .. chance
 	local text = objectiveText(goal, goal.status ~= "skipped")
 	if not text then
 		text = plain and UI.MarkQuestName(goal, UI.PlainGoalText(goal), dungeon) or UI.GoalText(goal, questHex, dungeon)
@@ -1180,13 +1175,9 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 		if count and goal.status ~= "skipped" then
 			local p = goal.progress
 			local full = goal.status == "done" or (p.cur or 0) >= p.max
-			count = "|c" .. Theme.Hex(full and "success" or "text") .. count .. "|r"
-			-- The space after the dot stays outside the colours: UI.FitCounts breaks a line there, not inside "20% ·".
-			if chance then count, chance = chance .. " \194\183|r " .. count, nil end
-			text = text .. "  " .. count
+			text = text .. "  |c" .. Theme.Hex(full and "success" or "text") .. count .. "|r"
 		end
 	end
-	if chance then text = text .. "  " .. chance .. "|r" end
 	-- A timed quest's open goal: its time left (Quests/Timed.lua).
 	local timer = not plain and ns.Timed and ns.Timed.Badge(goal)
 	if timer then text = text .. "  " .. timer end
@@ -1196,18 +1187,6 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 		text = text .. "  |c" .. Theme.Hex("warning") .. L["optional"] .. "|r"
 	end
 	return text
-end
-
--- An open collect goal's drop chance as text ("20%", "5–40%"), or nil: with
--- ui.goalDropChance on and the quest database running. Shown with Questie too:
--- Questie has nothing in the guide window to duplicate. From the goal's own
--- mob (fromId) when the item lists it, else over the droppers the data places.
-function UI.GoalDropChance(goal)
-	if goal.t ~= "collect" or not goal.item or not ns.Get("ui.goalDropChance") then return nil end
-	local Q = ns.QuestDB
-	if not (Q and Q.IsRunning and Q.IsRunning() and Q.DropChanceRange) then return nil end
-	local lo, hi = Q.DropChanceRange(goal.item, type(goal.fromId) == "number" and goal.fromId or nil)
-	return lo and Q.ChanceText(lo, hi) or nil
 end
 
 -- A count ("0/6", "3/10", a party member's "2/6") never splits across lines:

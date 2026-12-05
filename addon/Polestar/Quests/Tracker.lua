@@ -1199,23 +1199,17 @@ end
 
 -- World map: each layer's own toggle. Minimap: qol.minimapObjectives for the
 -- objective layer; available quests and turn-ins also need their own toggle.
--- A layer Questie draws on that map is left to it (Quests/QuestieYield.lua).
-local function questie(what)
-	local Y = ns.QuestieYield
-	return Y and Y.Yields(what) or false
-end
-
 local function layerOpts(layer)
 	local mm = ns.Get("qol.minimapObjectives") and true or false
 	local world
 	if layer == LAYER_AVAILABLE then
 		world = ns.Get("qol.availableQuests") and true or false
-		return world and not questie("mapAvailable"), mm and world and not questie("minimapAvailable")
+		return world, mm and world
 	elseif layer == LAYER_TURNIN then
 		world = ns.Get("qol.turnInMarkers") and true or false
-		return world and not questie("mapTurnIns"), mm and world and not questie("minimapTurnIns")
+		return world, mm and world
 	end
-	return ns.Get("qol.mapObjectives") and not questie("mapObjectives") and true or false, mm and not questie("minimapObjectives")
+	return ns.Get("qol.mapObjectives") and true or false, mm
 end
 
 local function setting(key, default, lo, hi)
@@ -1509,7 +1503,7 @@ local WANT = { ["qol.questDB"] = true, ["qol.mapObjectives"] = true, ["qol.minim
 local FILTER = { ["qol.availableQuests"] = true, ["qol.lowLevelQuests"] = true, ["qol.questLevelWindow"] = true }
 local LOOK = { ["qol.mapObjectives"] = true, ["qol.minimapObjectives"] = true, ["qol.availableQuests"] = true,
 	["qol.turnInMarkers"] = true, ["qol.objectiveSpots"] = true, ["qol.objectiveAreaAlpha"] = true, ["qol.questMarkerSize"] = true,
-	["qol.guideHighlight"] = true, ["qol.guideDim"] = true, ["qol.questieMarkers"] = true }
+	["qol.guideHighlight"] = true, ["qol.guideDim"] = true }
 
 ns.On("SETTING_CHANGED", function(path)
 	if type(path) ~= "string" then return end
