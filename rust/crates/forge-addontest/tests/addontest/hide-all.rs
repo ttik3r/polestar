@@ -627,7 +627,6 @@ const MARKS: &[(&str, &str)] = &[
 	("Polestar/QoL/Restock.lua", "the Restock button under the merchant window"),
 	("Polestar/Nav/Bridges.lua", "the target mirrored to TomTom and the game's waypoint (with the arrow)"),
 	("Polestar/Nav/Handoff.lua", "the target handed to Shortest Path Forever (with the arrow)"),
-	("Polestar/Nav/PathLab.lua", "the target sent to PathLab (with the arrow)"),
 ];
 
 fn lua_files(dir: &Path) -> Vec<PathBuf> {

@@ -843,11 +843,13 @@ guides you there instead.
 
 **PathLab: an option.** With
 [PathLab](https://www.curseforge.com/wow/addons/pathlab-precision-pathfinding)
-loaded, **Let PathLab plan the route** (Options, Integrations, PathLab; off
-by default) sends each goal to PathLab, which plans the way there. Polestar's
-walking paths, route lines, trail, journey steps and travel button step aside;
-its arrow stays and points straight at the goal. If PathLab finds no way to a
-goal, Polestar plans that one itself.
+loaded, **Walk PathLab's paths** (Options, Integrations, PathLab; off by
+default) lets PathLab find the walking path of the leg you are on. Polestar
+still plans the trip: flights, boats and the journey steps stay. The arrow
+and Polestar's route lines on the map and the minimap follow PathLab's path;
+PathLab's own line can be turned off in PathLab's options ("Show on
+minimap"). If PathLab finds no way for a walk, Polestar finds that one
+itself. It needs **Walk real paths** on.
 
 </details>
 

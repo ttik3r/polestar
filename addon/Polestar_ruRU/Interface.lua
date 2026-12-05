@@ -4214,8 +4214,8 @@ L["ForeverDB's leveling builds, adapted to level 30"] = "Планы прокач
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Передать ведение Shortest Path Forever"
 L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "Стрелка, маршрут и путь Shortest Path Forever ведут к каждой цели. Стрелка Polestar, линии маршрута, шаги пути, кнопка пути, оповещения о транспорте, щелчки по карте и /way отключаются; окно гайда и метки на карте остаются. Выкл.: ведет Polestar и уступает только на время пути, начатого в Shortest Path Forever."
-L["Let PathLab plan the route"] = "Пусть PathLab прокладывает маршрут"
-L["PathLab plans the way to each goal, flights and boats included. Polestar's walking paths, route lines, trail, journey steps and travel button step aside; its arrow points straight at the goal. A goal PathLab finds no way to, Polestar routes itself."] = "PathLab прокладывает путь к каждой цели, включая полёты и корабли. Пешие пути Polestar, линии маршрута, след, шаги пути и кнопка пути отключаются; стрелка указывает прямо на цель. Если PathLab не находит пути к цели, маршрут прокладывает Polestar."
+L["Walk PathLab's paths"] = "Пути PathLab"
+L["The arrow and the route lines follow PathLab's path on the walk you are on, in place of Polestar's own. Polestar still plans the trip, flights and boats included. A walk PathLab finds no way for, Polestar walks itself. Needs Walk real paths."] = "Стрелка и линии маршрута следуют пути PathLab на текущем пешем участке вместо пути Polestar. Поездку, включая полёты и корабли, по-прежнему планирует Polestar. Участок, для которого PathLab не нашёл пути, Polestar прокладывает сам. Нужны «Реальные пути»."
 L["Greyed out: PathLab is not loaded."] = "Недоступно: PathLab не загружен."
 
 -- Core/Import.lua

@@ -2410,9 +2410,9 @@
    ]
   },
   {
-   "id": "nav.pathlabRoute",
+   "id": "nav.pathlabWalk",
    "kind": "toggle",
-   "label": "Let PathLab plan the route",
+   "label": "Walk PathLab's paths",
    "at": [
     "Integrations > PathLab"
    ]

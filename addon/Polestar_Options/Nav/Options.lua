@@ -112,17 +112,18 @@ if Nav.handoff then
 		},
 	})
 end
--- PathLab (Nav/PathLab.lua): Integrations > PathLab. Greyed out, saying so, while PathLab is not loaded.
+-- PathLab (Nav/PathLab.lua): Integrations > PathLab. Greyed out while PathLab is not loaded (saying so) or
+-- Walk real paths is off (its walks replace that engine's).
 if Nav.pathlab then
 	local P = Nav.pathlab
-	local help = L["PathLab plans the way to each goal, flights and boats included. Polestar's walking paths, route lines, trail, journey steps and travel button step aside; its arrow points straight at the goal. A goal PathLab finds no way to, Polestar routes itself."]
+	local help = L["The arrow and the route lines follow PathLab's path on the walk you are on, in place of Polestar's own. Polestar still plans the trip, flights and boats included. A walk PathLab finds no way for, Polestar walks itself. Needs Walk real paths."]
 	if not P.Available() then help = help .. " " .. L["Greyed out: PathLab is not loaded."] end
 	register({
 		page = L["Integrations"], section = "PathLab",
 		controls = {
-			{ kind = "toggle", key = "nav.pathlabRoute", label = L["Let PathLab plan the route"], help = help,
-				search = "pathlab, pathfinding, route addon",
-				disabled = function() return not P.Available() end },
+			{ kind = "toggle", key = "nav.pathlabWalk", label = L["Walk PathLab's paths"], help = help,
+				search = "pathlab, pathfinding, walking path, route lines",
+				disabled = function() return not P.Available() or not ns.Get("nav.navRouting") end },
 		},
 	})
 end

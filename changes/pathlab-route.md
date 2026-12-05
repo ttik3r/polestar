@@ -1,8 +1,8 @@
 ---
 section: players
 ---
-- PathLab can plan your route: with PathLab loaded, turn on "Let PathLab plan
-  the route" under Integrations, PathLab, and each goal goes to PathLab.
-  Polestar's route lines, trail, journey steps and travel button step aside
-  while its arrow keeps pointing at the goal; a goal PathLab finds no way to,
-  Polestar routes itself.
+- PathLab can walk your paths: with PathLab loaded, turn on "Walk PathLab's
+  paths" under Integrations, PathLab. The arrow and Polestar's route lines on
+  the map and the minimap follow PathLab's walking path for the leg you are
+  on, while Polestar still plans the trip, flights and boats included. A walk
+  PathLab finds no way for, Polestar finds itself.

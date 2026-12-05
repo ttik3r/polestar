@@ -29,14 +29,14 @@ local function fakeSpf()
 	function A.Estimate() return 60 end
 	ShortestPathForever = { API = A }
 end
--- PathLab's PathlabAPI (its CurseForge page, "For addon authors"): the goal it holds, routed at once.
+-- PathLab's PathlabAPI.FindWorldPath (Pathlab's Way.lua, "For addon authors"): a walk found at once, three points.
 local function fakePathlab()
-	pathlab = {}
-	PathlabAPI = {
-		SetGoal = function(map, x, y, title) pathlab.goal = { map = map, x = x, y = y, title = title } end,
-		ClearGoal = function() pathlab.goal = nil end,
-		HasRoute = function() if pathlab.goal then return true, 120 end return false end,
-	}
+	pathlab = { asked = 0 }
+	PathlabAPI = { version = 2, FindWorldPath = function(map, sx, sy, gx, gy, callback)
+		pathlab.asked = pathlab.asked + 1
+		callback({ map = map, kind = "walk", points = { { x = sx, y = sy }, { x = (sx + gx) / 2, y = sy }, { x = gx, y = gy } } })
+		return true
+	end }
 end
 -- Questie's tracker with one row: a quest ready to hand in (route-plan.rs).
 local function fakeQuestie()
@@ -125,11 +125,11 @@ return {
 			stub.advance(0.3)
 			return { handed = N.HandedOff(), journey = spf.owner or false, arrow = N.arrow.frame and N.arrow.frame:IsShown() or false }
 		end },
-		-- The guide's target sent to PathLab: it holds the goal, Polestar's route steps aside and the arrow stays. Its
-		-- API is faked here after the login (setup), as Shortest Path Forever's is.
-		["nav.pathlabRoute"] = { reload = false, probe = function()
+		-- The arrow's walks asked of PathLab: its find is the walking engine's source while on. Its API is faked here
+		-- after the login (setup), as Shortest Path Forever's is.
+		["nav.pathlabWalk"] = { reload = false, probe = function()
 			stub.advance(0.3)
-			return { planning = N.pathlab.Planning(), route = N.RouteHandedOff(), goal = pathlab.goal and pathlab.goal.title or false,
+			return { walking = N.pathlab.Walking(), source = N.walk.source ~= nil,
 				arrow = N.arrow.frame and N.arrow.frame:IsShown() or false }
 		end },
 		["routePlan.questie"] = function() return row.label:GetText() end,

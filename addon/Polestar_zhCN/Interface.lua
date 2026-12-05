@@ -4088,8 +4088,8 @@ L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB的练级方�
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "交由 Shortest Path Forever 导航"
 L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "由 Shortest Path Forever 的箭头、路线和行程带你前往每个目标。Polestar 的箭头、路线线条、行程步骤、旅行按钮、交通提醒、地图点击和 /way 将让位；指南窗口和地图标记保留。关闭：由 Polestar 导航，仅在你于 Shortest Path Forever 中开始的行程进行时让位。"
-L["Let PathLab plan the route"] = "让 PathLab 规划路线"
-L["PathLab plans the way to each goal, flights and boats included. Polestar's walking paths, route lines, trail, journey steps and travel button step aside; its arrow points straight at the goal. A goal PathLab finds no way to, Polestar routes itself."] = "由 PathLab 规划前往每个目标的路线，包括飞行和乘船。Polestar 的步行路径、路线线条、轨迹、行程步骤和旅行按钮将让位；箭头直接指向目标。PathLab 找不到路线的目标，由 Polestar 自行规划。"
+L["Walk PathLab's paths"] = "沿 PathLab 路径行走"
+L["The arrow and the route lines follow PathLab's path on the walk you are on, in place of Polestar's own. Polestar still plans the trip, flights and boats included. A walk PathLab finds no way for, Polestar walks itself. Needs Walk real paths."] = "当前步行路段上，箭头和路线线条沿 PathLab 的路径，而不是 Polestar 自己的路径。行程仍由 Polestar 规划，包括飞行和乘船。PathLab 找不到路径的路段，由 Polestar 自行寻路。需要开启“沿实际道路行走”。"
 L["Greyed out: PathLab is not loaded."] = "已置灰：PathLab 未加载。"
 
 -- Core/Import.lua
