@@ -92,14 +92,13 @@ emit(cmd("test clean"))`);
 	assert.deepEqual(again, [`${PREFIX}No test profiles to delete.`]);
 });
 
-test('built-in tests: small_screen scales the windows to a 768-tall screen; atlas takes the layout; the others need their branch', () => {
-	const [, small, atlas, refused] = run(`
+test('built-in tests: small_screen scales the windows to a 768-tall screen; atlas takes the layout', () => {
+	const [, small, atlas] = run(`
 local said = cmd("test small_screen")
 emit({ said = said, picker = Polestar.Get("ui.pickerScale"), menu = Polestar.Get("ui.menuScale"), window = Polestar.Get("ui.scale"),
 	shown = PolestarPicker ~= nil and PolestarPicker:IsShown() })
 said = cmd("test atlas")
-emit({ said = said, layout = Polestar.Get("ui.layout"), picker = Polestar.Get("ui.pickerScale") })
-emit({ tabs = cmd("test tabs_right"), questie = cmd("test questie"), free = cmd("test free_mode"), active = Polestar.Profiles.Active() })`, { full: true });
+emit({ said = said, layout = Polestar.Get("ui.layout"), picker = Polestar.Get("ui.pickerScale") })`, { full: true });
 	// The fake screen is 1080 tall: 1080 / 768 = 1.41, at the sliders' 0.05 steps.
 	assert.equal(small.picker, 1.4);
 	assert.equal(small.menu, 1.4);
@@ -108,11 +107,57 @@ emit({ tabs = cmd("test tabs_right"), questie = cmd("test questie"), free = cmd(
 	assert.equal(small.said[1], `${PREFIX}Guide menu and Settings at 140%, as a screen 768 tall shows them.`);
 	assert.equal(atlas.layout, 'atlas');
 	assert.equal(atlas.picker, 1, 'a fresh profile: the last test left nothing behind');
-	assert.deepEqual(refused, {
+});
+
+// The branches these tests need, made present or absent here, whichever the build has.
+const FEATURES = {
+	present: `
+local GF = Polestar.UI.GuideFrame
+GF.TabStyleReach = function(s) if s == "stripRight" then return 0, 0, 40 end return 0, 0 end
+Polestar.QuestieYield = Polestar.QuestieYield or {}
+Polestar.RegisterDefaults("qol", { questieTooltips = true })
+applied = nil
+Polestar.Automation.ApplyStyle = function(v) applied = v end`,
+	absent: `
+Polestar.UI.GuideFrame.TabStyleReach = function() return 0, 0 end
+Polestar.QuestieYield = nil
+Polestar.Automation.ApplyStyle = nil`,
+};
+
+test('tabs_right, questie and free_mode set up their feature where the build has it', () => {
+	const [, out] = run(`${FEATURES.present}
+opened = {}
+Polestar.On("SHOW_OPTIONS", function(page) opened[#opened + 1] = page end)
+Polestar.Set("qol.questieTooltips", false)
+local out = {}
+out.tabs = { said = cmd("test tabs_right"), style = Polestar.Get("guideWindow.tabStyle") }
+out.questie = { said = cmd("test questie"), tooltips = Polestar.Get("qol.questieTooltips"), active = Polestar.Profiles.Active() }
+out.free = { said = cmd("test free_mode"), applied = applied, active = Polestar.Profiles.Active() }
+cmd("test off")
+out.back = { active = Polestar.Profiles.Active(), tooltips = Polestar.Get("qol.questieTooltips") }
+out.opened = opened
+emit(out)`, { full: true });
+	assert.equal(out.tabs.said[0], `${PREFIX}Test tabs_right in profile Test: tabs_right. /polestar test off goes back to Default.`);
+	assert.equal(out.tabs.style, 'stripRight');
+	assert.equal(out.questie.active, 'Test: questie');
+	assert.equal(out.questie.tooltips, true, 'the Questie switch back at its default in the copy');
+	assert.equal(out.questie.said[1], `${PREFIX}Questie is not loaded: its switches change nothing until it is.`);
+	assert.equal(out.free.active, 'Test: free_mode');
+	assert.equal(out.free.applied, 'free');
+	assert.deepEqual(out.opened, ['integrations', 'quests']);
+	assert.deepEqual(out.back, { active: 'Default', tooltips: false }, 'your own switch as you had it');
+});
+
+test('tabs_right, questie and free_mode refuse where the build lacks their feature, and change nothing', () => {
+	const [, out] = run(`${FEATURES.absent}
+emit({ tabs = cmd("test tabs_right"), questie = cmd("test questie"), free = cmd("test free_mode"),
+	active = Polestar.Profiles.Active(), from = PolestarCharDB.testFrom or false })`, { full: true });
+	assert.deepEqual(out, {
 		tabs: [`${PREFIX}This build has no tabs down the right side.`],
 		questie: [`${PREFIX}This build has no Questie switches.`],
 		free: [`${PREFIX}This build has no play styles.`],
-		active: 'Test: atlas',
+		active: 'Default',
+		from: false,
 	});
 });
 
