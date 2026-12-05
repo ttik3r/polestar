@@ -804,6 +804,22 @@
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
+
+-- Machine-translated, to be reviewed (the Questie settings under Integrations, 5 Dec 2026): translated by an AI
+-- model (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Hide Polestar's lines while Questie shows them
+--   While Questie's tooltips are on, Polestar leaves out the quest lines Questie shows too. Lines only Polestar has, like a quest ahead, stay. Turn Questie's off and Polestar's come back.
+--   Leave drop chances to Questie
+--   While Questie shows drop rates on mob tooltips, Polestar's quest lines on mobs leave out their drop chance. Objects keep it.
+--   Leave NPC quests to Questie
+--   While Questie lists an NPC's quests on its tooltip, Polestar leaves out the quests an NPC gives and takes.
+--   Leave map markers to Questie
+--   Polestar draws no objective, turn-in or available quest markers of a kind Questie already draws on that map or the minimap. Each follows Questie's own switches, and Hide Questie brings Polestar's back.
+--   Leave party chat to Questie
+--   While Questie announces objectives or looted quest items to your party and is not muted, Polestar does not say them again. Polestar still says when a quest is ready to turn in.
+--   Polestar's nameplate icons
+--   Polestar marks the mobs your quests need on their nameplates. Questie can draw its own: turn off Questie's nameplate icons in its options so each mob shows one.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "ptBR") then return end
 local L = ns.L
@@ -3946,6 +3962,20 @@ L["Grey for your level"] = "Cinza para seu nível"
 L["Rare drop, slow"] = "Drop raro, lento"
 L["Low XP for the walk"] = "Pouca EXP pelo caminho"
 L["Good XP: worth keeping"] = "Boa EXP: vale manter"
+
+-- UI/GuideOptions.lua
+L["Hide Polestar's lines while Questie shows them"] = "Ocultar as linhas do Polestar enquanto o Questie as mostra"
+L["While Questie's tooltips are on, Polestar leaves out the quest lines Questie shows too. Lines only Polestar has, like a quest ahead, stay. Turn Questie's off and Polestar's come back."] = "Enquanto as dicas do Questie estiverem ativas, o Polestar omite as linhas de missão que o Questie também mostra. As linhas que só o Polestar tem, como uma missão à frente, ficam. Desative as do Questie e as do Polestar voltam."
+L["Leave drop chances to Questie"] = "Deixar a chance de saque para o Questie"
+L["While Questie shows drop rates on mob tooltips, Polestar's quest lines on mobs leave out their drop chance. Objects keep it."] = "Enquanto o Questie mostrar as chances de saque nas dicas de criaturas, as linhas de missão do Polestar em criaturas omitem a chance de saque. Objetos a mantêm."
+L["Leave NPC quests to Questie"] = "Deixar as missões de PNJs para o Questie"
+L["While Questie lists an NPC's quests on its tooltip, Polestar leaves out the quests an NPC gives and takes."] = "Enquanto o Questie listar as missões de um PNJ na sua dica, o Polestar omite as missões que um PNJ dá e recebe."
+L["Leave map markers to Questie"] = "Deixar os marcadores do mapa para o Questie"
+L["Polestar draws no objective, turn-in or available quest markers of a kind Questie already draws on that map or the minimap. Each follows Questie's own switches, and Hide Questie brings Polestar's back."] = "O Polestar não desenha marcadores de objetivo, entrega ou missão disponível de um tipo que o Questie já desenha naquele mapa ou no minimapa. Cada um segue as opções próprias do Questie, e \"Ocultar Questie\" traz de volta os do Polestar."
+L["Leave party chat to Questie"] = "Deixar o chat do grupo para o Questie"
+L["While Questie announces objectives or looted quest items to your party and is not muted, Polestar does not say them again. Polestar still says when a quest is ready to turn in."] = "Enquanto o Questie anunciar objetivos ou itens de missão saqueados ao seu grupo e não estiver silenciado, o Polestar não os repete. O Polestar continua avisando quando uma missão está pronta para entregar."
+L["Polestar's nameplate icons"] = "Ícones do Polestar nas placas de identificação"
+L["Polestar marks the mobs your quests need on their nameplates. Questie can draw its own: turn off Questie's nameplate icons in its options so each mob shows one."] = "O Polestar marca nas placas de identificação as criaturas de que suas missões precisam. O Questie pode desenhar os seus: desative os ícones nas placas de identificação do Questie nas opções dele para que cada criatura mostre um só."
 
 -- UI/QuestieTurnIns.lua
 L["Polestar: %s"] = "Polestar: %s"
