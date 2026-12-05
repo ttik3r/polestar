@@ -2668,11 +2668,11 @@ end
 -- The plan's p.walkDanger: the danger table at the player's level
 -- (Nav/Danger.lua), without the player's and the target's zones (as the
 -- engine's walks leave out their start's and goal's); nil when no zone
--- counts, and with routing off or the route planned by another addon
--- (Nav.RouteHandedOff; the engine, once loaded, stays: its zones would still
--- be read), so turning routing off brings back today's estimates at once.
+-- counts, and with routing off or handed to Shortest Path Forever (the
+-- engine, once loaded, stays: its zones would still be read), so turning
+-- routing off brings back today's estimates at once.
 local function walkDanger(pc, px, py, tc, tx, ty)
-	if not ns.Get("nav.navRouting") or Nav.RouteHandedOff() then return nil end
+	if not ns.Get("nav.navRouting") or Nav.HandedOff() then return nil end
 	local D = Nav.danger
 	local level = D and D.Level()
 	local danger = level and D.Table(level, D.ZoneAt(pc, px, py), D.ZoneAt(tc, tx, ty))
@@ -2769,8 +2769,8 @@ end
 -- A plan from where the player stands to the target, or nil; and where from.
 local function plan(target, held)
 	Travel.held = nil
-	-- Planned by another addon (Nav.RouteHandedOff: Shortest Path Forever, PathLab): no route here.
-	if not (target and ns.Get("nav.travel") and not Nav.RouteHandedOff() and #taxiList + #transports + #portals + #inns + pathCount + #crossEnds + #chains > 0) then return nil end
+	-- Handed to Shortest Path Forever (Nav/Handoff.lua): it plans the way; no route here.
+	if not (target and ns.Get("nav.travel") and not Nav.HandedOff() and #taxiList + #transports + #portals + #inns + pathCount + #crossEnds + #chains > 0) then return nil end
 	local tc, twx, twy, tz = Nav.GetTargetWorld()
 	local C = ns.Compat
 	local pc, px, py
@@ -3259,7 +3259,7 @@ end
 -- via's own way on to the work for good. -> faster, pending
 Travel.viaVerdicts = {} -- "via>work" -> { pc, px, py, direct, a, b }
 function Travel.ViaFaster(v, to, pc, px, py)
-	if not (ns.Get("nav.travel") and not Nav.RouteHandedOff()) then return false, false end
+	if not (ns.Get("nav.travel") and not Nav.HandedOff()) then return false, false end
 	local tc, twx, twy = pointWorld(to)
 	local key = format("%d:%.1f:%.1f>%d:%.1f:%.1f", v.c, v.wx, v.wy, tc, twx, twy)
 	local m = Travel.viaVerdicts[key]

@@ -511,7 +511,7 @@ local sampler
 
 local function linesDraw()
 	local R = ns.RouteLines
-	return R ~= nil and R.Shown ~= nil and R.Shown() and not Nav.RouteHandedOff()
+	return R ~= nil and R.Shown ~= nil and R.Shown() and not Nav.HandedOff()
 end
 
 local function sampleNow()

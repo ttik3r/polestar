@@ -4226,8 +4226,8 @@ L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB 레벨업 빌
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Shortest Path Forever에 안내 맡기기"
 L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "Shortest Path Forever의 화살표, 경로, 여정이 각 목표로 안내합니다. Polestar의 화살표, 경로선, 여정 단계, 이동 버튼, 교통수단 알림, 지도 클릭, /way는 물러나고 가이드 창과 지도 핀은 남습니다. 끄면: Polestar가 안내하며, Shortest Path Forever에서 시작한 여정이 진행되는 동안에만 물러납니다."
-L["Let PathLab plan the route"] = "PathLab이 경로 계획"
-L["PathLab plans the way to each goal, flights and boats included. Polestar's walking paths, route lines, trail, journey steps and travel button step aside; its arrow points straight at the goal. A goal PathLab finds no way to, Polestar routes itself."] = "PathLab이 비행 경로와 배를 포함해 각 목표까지의 길을 계획합니다. Polestar의 도보 경로, 경로선, 흔적, 여정 단계, 이동 버튼은 물러나고, 화살표는 목표를 똑바로 가리킵니다. PathLab이 길을 찾지 못한 목표는 Polestar가 직접 경로를 정합니다."
+L["Walk PathLab's paths"] = "PathLab 경로로 걷기"
+L["The arrow and the route lines follow PathLab's path on the walk you are on, in place of Polestar's own. Polestar still plans the trip, flights and boats included. A walk PathLab finds no way for, Polestar walks itself. Needs Walk real paths."] = "지금 걷는 구간에서 화살표와 경로선이 Polestar 대신 PathLab의 길을 따릅니다. 여정은 비행 경로와 배를 포함해 계속 Polestar가 계획합니다. PathLab이 길을 찾지 못한 구간은 Polestar가 직접 찾습니다. 실제 길로 걷기가 켜져 있어야 합니다."
 L["Greyed out: PathLab is not loaded."] = "비활성화됨: PathLab이 로드되지 않았습니다."
 
 -- Core/Import.lua

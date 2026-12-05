@@ -5015,43 +5015,44 @@ Polestar.Nav.handoff.Yielding() -> bool  -- the option off and a journey not Pol
 Tested by `rust/crates/forge-addontest/tests/addontest/nav-handoff.rs` against a fake API written to its
 `docs/api.md` (v1.33.0: version 1, minor 3; and 1.34.0's version 2).
 
-### PathLab plans the route
+### PathLab walks the paths
 
 `Nav/PathLab.lua` (`Nav.pathlab`; loaded after `Nav/Handoff.lua`). With
 PathLab (JomDarbert, on CurseForge) loaded, its global `PathlabAPI` with
-`SetGoal` and `ClearGoal`, the option `nav.pathlabRoute` (off by default:
-Settings, Integrations, PathLab: "Let PathLab plan the route", greyed out
-while it is not loaded) hands it the way to Polestar's target. Every call is
-under `pcall`.
+`FindWorldPath`, the option `nav.pathlabWalk` (off by default: Settings,
+Integrations, PathLab: "Walk PathLab's paths", greyed out while PathLab is
+not loaded or Walk real paths is off) makes PathLab the source of the
+arrow's walk. Every call is under `pcall`.
 
 ```lua
-Polestar.Nav.RouteHandedOff() -> bool        -- (Nav.lua) Nav.HandedOff(), or a registered planner plans the route
-Polestar.Nav.RegisterRoutePlanner(fn)        -- (Nav.lua) fn() -> true while another addon plans the route
-Polestar.Nav.pathlab.Available() -> bool
-Polestar.Nav.pathlab.Planning() -> bool      -- on, loaded, and PathLab holds Polestar's target
+Polestar.Nav.walk.SetSource(find)        -- (Walk.lua) find(c, px, py, gx, gy, done) -> true when it took the ask; nil: the engine's again
+Polestar.Nav.walk.FromSource() -> bool   -- the arrow's walk is the source's path
+Polestar.Nav.pathlab.Available() -> bool -- PathlabAPI.FindWorldPath is there
+Polestar.Nav.pathlab.Walking() -> bool   -- on and available: the source is set
 ```
 
-- **What steps aside.** While `Nav.RouteHandedOff()`: the travel planner
-  plans no route (so no route lines, journey steps, travel button or leg
-  alerts), `Nav/Walk.lua` neither loads `Polestar_Nav` nor searches, and the
-  trail is cleared. The arrow stays and points straight at the target; pins,
-  the guide window, the TomTom and Blizzard mirrors and map clicks stay.
-  Polestar never writes PathLab's settings or touches its frames.
-- **The goal.** `SetGoal(uiMapID, x, y, label)` with the target's live map
-  point as 0-1 (`Nav.LiveCoords`), after the first `PLAYER_ENTERING_WORLD`,
-  sent again only when the point or label changes. `ClearGoal()` (only for a
-  goal Polestar set) when the target clears, Polestar is hidden
-  (`ns.ArrowHidden`), Shortest Path Forever's hand-off guides (it comes
-  first) or the option turns off.
-- **Refused.** A `SetGoal` that errors or returns `false`, a target with no
-  live point, or a goal with no route from `HasRoute()` 15 seconds out of
-  combat after the send (its goal must be within 20 yd of ground; the wait
-  restarts in combat, where it plans nothing; asked on Nav's tick), or a
-  `HasRoute` that errors: Polestar routes that target itself until the target
-  changes or the option is turned on again. Once it answered with a route the
-  goal stays PathLab's.
+- **What stays Polestar's.** The travel planner plans the trip (flights,
+  boats, portals, the journey steps, the travel button, leg alerts, the auto
+  flight-master pick). `Polestar_Nav` stays loaded: it prices the walks
+  (`Walk.Measure`), searches the later walk legs (`pumpLegs`) and answers the
+  arrow's walk where PathLab does not.
+- **What is PathLab's.** The walk the arrow is on: `Walk`'s `ask` (a new
+  goal, a stray off the path) calls `FindWorldPath(continent, px, py, gx, gy,
+  cb)` in world yards (both use `C_Map.GetWorldPosFromMapPos`). Its points
+  become the arrow's path (`took`, then `Walk.Split`), so the arrow, its yards
+  left, the route lines on the world map and the minimap
+  (`Nav.GetRouteGeometry`) and the trail follow PathLab's path. The baked
+  first walk (`takeBaked`) is skipped while a source is set. The engine's
+  floor and checked-only asks (`Walk.checkedOnly`) stay the engine's.
+- **Refused.** `FindWorldPath` returning `false` or erroring, a callback with
+  no path, or none in 10 seconds (`C_Timer.After`): the engine searches that
+  goal (`Walk.refused`) until the goal changes; a late answer is dropped.
+- **Not touched.** Polestar never sets PathLab's goal (`SetGoal` would count
+  as the player's and stop PathLab following Polestar's target through
+  `Nav.API.Target`), writes its settings or touches its frames; PathLab's own
+  line on the map and minimap is its own option.
 
-Tested by `tests/nav-pathlab.test.js` against a stubbed `PathlabAPI` written to its CurseForge page.
+Tested by `tests/nav-pathlab.test.js` against a stubbed `PathlabAPI` written to its `Way.lua` API.
 
 ### MapCanvas — drawing on Blizzard's map frames
 

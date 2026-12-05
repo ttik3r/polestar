@@ -196,13 +196,20 @@
 --   Walk.FollowsGoto(target) -> true when the guide's last located goal before
 --     this target is a `goto` the player has reached (Engine.GoalDone)
 --   Walk.Clear()
+--   Walk.SetSource(find): another addon's paths for the arrow's walk (PathLab,
+--     Nav/PathLab.lua), in place of the engine's search; nil: the engine's again.
+--     find(c, px, py, gx, gy, done) -> true when it took the ask; done(points)
+--     once, points { { x, y }, ... } in world yards from the player to the goal,
+--     or nil: no way (the engine searches that goal until it changes; a late
+--     call is dropped). Only while the engine is on: it still prices the walks.
+--     Walk.FromSource() -> true when the arrow's walk is the source's path.
 --   Walk.Measure(c, x, y, water, places, goalZ): measure the walks into that target
 --     from the planner's places (one FindMany; Travel.Remeasured when in)
 --   Walk.Measured(c, x, y, water, goalZ) -> walkCost(c, wx, wy, start, fromZ) -> cost, yards | false | nil, or nil
 --   Walk.LegPath(from, to) -> yards along that later walk's searched path, its hubs | nil
 --   Nav.GetRouteGeometry() -> { legs = { { kind, pts = { { c, wx, wy }, ... },
---     current, choke }, ... } } or nil without a target or while another addon
---     plans the route (Nav.RouteHandedOff); NAV_ROUTE_GEOMETRY on change.
+--     current, choke }, ... } } or nil without a target or while handed off
+--     (Nav.HandedOff); NAV_ROUTE_GEOMETRY on change.
 --     kind: walk | flight | boat | zeppelin | airship | tram | portal | hearth | teleport | lift.
 --
 -- Every search goes with opts { waterWalking, profile, style, danger }: the
@@ -260,12 +267,11 @@ local function inCombat()
 end
 
 -- Load Polestar_Nav once (at login or later, never in combat: loading builds
--- about 26 MB of packed map strings), and never while another addon plans the
--- route instead (Nav.RouteHandedOff: Shortest Path Forever, PathLab): it walks
--- its own maps.
+-- about 26 MB of packed map strings), and never while Shortest Path Forever
+-- guides instead (Nav/Handoff.lua): it walks its own maps.
 local function load()
 	if Nav.Path or loadTried then return end
-	if inCombat() or Nav.RouteHandedOff() then return end
+	if inCombat() or Nav.HandedOff() then return end
 	loadTried = true
 	if ns.Data and ns.Data.Pack then pcall(ns.Data.Pack, PACK) end
 	local P = _G.Polestar_NavEngine
@@ -275,7 +281,7 @@ local function load()
 end
 
 local function engine()
-	if not ns.Get("nav.navRouting") or Nav.RouteHandedOff() then return nil end
+	if not ns.Get("nav.navRouting") or Nav.HandedOff() then return nil end
 	return Nav.Path
 end
 
@@ -502,6 +508,7 @@ end
 
 -- see: the line check (sight, below) to smooth the path with once (Nav/Follow.lua Follow.Smooth), or nil.
 local function took(points, see)
+	Walk.sourced = nil
 	local n = 0
 	local detail, boarding
 	for i = 1, #points do
@@ -1337,7 +1344,7 @@ end
 -- nil: it has (or routing is off); "routing": its answer is still to come; else
 -- why none was found ("unmapped": the arrow points straight and says so).
 function Walk.GroundStatus(c, x, y, z)
-	if not ns.Get("nav.navRouting") or Nav.RouteHandedOff() then return nil end
+	if not ns.Get("nav.navRouting") or Nav.HandedOff() then return nil end
 	if not Nav.Path then return loadTried and "unmapped" or "routing" end
 	if gc == c and gx and gzFor == (z or false) and (x-gx)^2 + (y-gy)^2 <= GOAL_MOVED^2 then
 		if count > 0 then return nil end
@@ -1384,6 +1391,8 @@ local function ask(P, pc, px, py, flat, terminal)
 	askedAt, failed = GetTime(), false
 	Walk.askX, Walk.askY = px, py
 	cancel()
+	-- Another addon walks it (Walk.SetSource: PathLab): its path; the engine searches a goal it finds no way to.
+	if not flat and not terminal and Walk.AskSource(pc, px, py) then return end
 	walked.Use(P, pc)
 	if P.Available and not P.Available(pc) then
 		-- Routing is on but this continent has no walking map. A clear
@@ -1559,6 +1568,48 @@ local function ask(P, pc, px, py, flat, terminal)
 			if type(h) == "table" then h.urgent = true end
 		end
 	end
+end
+
+-- Another addon's paths for the arrow's walk (Walk.SetSource; PathLab). Walk.source: its find; Walk.refused:
+-- { c, x, y }, the goal it found no way to (the engine's until the goal changes); Walk.sourced: the arrow's walk is
+-- its path. (Fields, not locals: the main chunk's locals are near Lua 5.1's 200.) The engine still prices the walks
+-- (Walk.Measure), searches the later legs' (pumpLegs) and gives the floors; the source answers the walk the arrow
+-- is on, from where the player stands, asked again as the engine's would be (a new goal, a stray).
+function Walk.SetSource(find)
+	if type(find) ~= "function" then find = nil end
+	if Walk.source == find then return end
+	Walk.source, Walk.refused = find, nil
+	Walk.Clear() -- the arrow's walk asked again, of the new source or the engine
+end
+
+function Walk.FromSource() return count > 0 and Walk.sourced == true end
+
+-- The arrow's walk to (gc, gx, gy) asked of the source -> true when it took the ask.
+function Walk.AskSource(pc, px, py)
+	local S, r = Walk.source, Walk.refused
+	if not S or Walk.checkedOnly or (r and r.c == gc and r.x == gx and r.y == gy) then return false end
+	local mine, answered = {}, false
+	token = mine
+	local ok, took_ = pcall(S, pc, px, py, gx, gy, function(points)
+		if token ~= mine then return end
+		token, answered = nil, true
+		if type(points) == "table" and #points >= 2 then
+			failed, Walk.blockedReason, hubs = false, nil, nil
+			took(points, nil)
+			Walk.sourced = true
+			landX, landY = px, py -- searched from here: the player may be well on by now (Walk.Aim catches up)
+			if Walk.Split then Walk.Split() end
+			changed()
+			pumpLegs()
+			return
+		end
+		Walk.refused = { c = gc, x = gx, y = gy }
+		local P = engine()
+		if P then ask(P, pc, px, py) end
+	end)
+	if answered or (ok and took_) then return true end
+	if token == mine then token = nil end
+	return false
 end
 
 -- One search for the planner, apart from the arrow's own: Travel's near walk
@@ -1765,7 +1816,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		askedAt = -huge
 		Walk.away.n, Walk.away.len, Walk.away.worst = 0, nil, nil
 		if had then changed() end
-		if checkedOnly or not takeBaked(pc, px, py) then
+		if checkedOnly or Walk.source or not takeBaked(pc, px, py) then
 			if P.Rush then P.Rush(true) end
 			ask(P, pc, px, py)
 		end
@@ -3261,7 +3312,7 @@ local function build(ground)
 end
 
 function Nav.GetRouteGeometry()
-	if not Nav.GetTarget() or Nav.RouteHandedOff() then return nil end
+	if not Nav.GetTarget() or Nav.HandedOff() then return nil end
 	local T = Nav.travel
 	local route = T and T.version or 0
 	local ground = Nav.CanDrawGroundApproach()
