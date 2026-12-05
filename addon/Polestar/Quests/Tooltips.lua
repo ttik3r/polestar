@@ -21,6 +21,16 @@ local Q = ns.QuestDB
 local L = ns.L
 local type, pairs, ipairs = type, pairs, ipairs
 
+-- Whether Polestar leaves overlap `what` to Questie now (Quests/QuestieYield.lua).
+local function questie(what)
+	local Y = ns.QuestieYield
+	return Y and Y.Yields(what) or false
+end
+
+-- Polestar's own switches only. Where Questie shows the same, the callbacks
+-- below leave out just that part (questie("tooltips")), so the hooks stay
+-- registered and Polestar's lines return on the next hover once Questie's
+-- tooltips are off.
 local function tooltipsOn()
 	return Q.IsRunning() and ns.Get("qol.questTooltips")
 end
@@ -99,8 +109,10 @@ local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 			what = o.name .. " " .. what
 		end
 		-- On a mob that drops an item still needed, or an object it comes
-		-- out of: how often (qol.questDropChance).
-		if o.kind == 2 and not o.done and selfID and (selfKind == 1 or selfKind == 3) and ns.Get("qol.questDropChance") then
+		-- out of: how often (qol.questDropChance). On a mob Questie shows its own
+		-- drop rate; on an object it does not.
+		if o.kind == 2 and not o.done and selfID and (selfKind == 1 or selfKind == 3) and ns.Get("qol.questDropChance")
+			and not (selfKind == 1 and questie("dropChance")) then
 			local chance = selfKind == 1 and Q.GetDropChance(o.id, selfID) or selfKind == 3 and Q.GetObjectDropChance(o.id, selfID)
 			if chance and chance > 0 then what = what .. "  " .. chanceText(chance) end
 		end
@@ -230,7 +242,7 @@ end)
 -- "<Quest>: Turn in", then the quests it has for this character now, "Starts
 -- a quest: <Quest>" as on an item that starts one.
 local function addNpcQuestLines(tt, npcID)
-	if not ns.Get("qol.questTooltipsNpc") then return 0 end
+	if not ns.Get("qol.questTooltipsNpc") or questie("npcTooltips") then return 0 end
 	local qc, ok = Q.Color("quest"), Q.Color("success")
 	local added = 0
 	local taken = Q.TurnInsAt(npcID)
@@ -255,19 +267,23 @@ end
 -- Public so other tooltip paths (and tests) can ask for the same lines.
 function Q.AddUnitLines(tt, npcID)
 	if not (npcID and tooltipsOn()) then return 0 end
+	local added = addNpcQuestLines(tt, npcID)
+	if questie("tooltips") then return added end
 	return addObjectiveLines(tt, Q.ObjectivesForNpc(npcID), 1, npcID) + addObjectiveLines(tt, Q.ObjectivesForTalk(npcID), 5, npcID)
-		+ addNpcQuestLines(tt, npcID)
+		+ added
 end
 
 function Q.AddItemLines(tt, itemID)
 	if not (itemID and tooltipsOn()) then return 0 end
+	-- The ahead lines have no Questie equivalent: they always show.
+	if questie("tooltips") then return addAheadLines(tt, itemID) end
 	local objectives = Q.ObjectivesForItem(itemID)
 	return addObjectiveLines(tt, objectives, 2, itemID) + addHandedLines(tt, itemID, objectives)
 		+ addAheadLines(tt, itemID) + addStartLines(tt, itemID)
 end
 
 function Q.AddObjectLines(tt, objectID, name)
-	if not tooltipsOn() then return 0 end
+	if not tooltipsOn() or questie("tooltips") then return 0 end
 	local list = objectID and Q.ObjectivesForObject(objectID)
 	if not list and name then list = Q.ObjectivesForObjectName(name) end
 	return addObjectiveLines(tt, list, 3, objectID, name)
@@ -290,7 +306,7 @@ local rowsOf -- the tooltip data that title belongs to
 local function hideQuestRow(_, kind, id, name, row, rowType, data)
 	-- Another tooltip: its rows start afresh, whatever the last one's title did.
 	if data ~= rowsOf then rowsOf, hidingRows = data, false end
-	if not (tooltipsOn() and ns.Get("qol.questTooltipsReplace")) or (IsInGroup and IsInGroup()) then
+	if not (tooltipsOn() and ns.Get("qol.questTooltipsReplace")) or questie("tooltips") or (IsInGroup and IsInGroup()) then
 		hidingRows = false
 		return false
 	end

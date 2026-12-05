@@ -1,7 +1,8 @@
 -- The guide window's modules' rows (docs/ARCHITECTURE.md, "Options
 -- registry"): the Gamepad page (UI/GamepadGuide.lua: button names, window
 -- navigation, hints, and a binding row per action), the journey's steps
--- (UI/JourneyPanel.lua) and Questie's planned turn-ins (UI/QuestieTurnIns.lua).
+-- (UI/JourneyPanel.lua) and the Questie section: what Polestar leaves to Questie
+-- (Quests/QuestieYield.lua) and Questie's planned turn-ins (UI/QuestieTurnIns.lua).
 -- Part of the settings' addon: none of it is in memory before the settings
 -- open.
 
@@ -75,11 +76,36 @@ if Nav and Nav.HandoffOption and UI and UI.JourneyPanel then
 	})
 end
 
--- Integrations > Questie, there only while Questie is installed.
-if ns.QuestieTurnIns then
-	register({ page = L["Integrations"], section = "Questie", controls = {
-		{ kind = "toggle", key = "routePlan.questie", label = L["Show planned turn-ins in Questie"],
+-- Integrations > Questie, there only while Questie is installed. Where both
+-- addons would show the same thing, Polestar leaves it to Questie while
+-- Questie's own switch for it is on (Quests/QuestieYield.lua); Questie's
+-- settings are read, never written.
+do
+	local function questie() return ns.Compat.AddOnPresent("Questie") end
+	local controls = {
+		{ kind = "toggle", key = "qol.questieTooltips", label = L["Hide Polestar's lines while Questie shows them"],
+			help = L["While Questie's tooltips are on, Polestar leaves out the quest lines Questie shows too. Lines only Polestar has, like a quest ahead, stay. Turn Questie's off and Polestar's come back."],
+			search = "questie, tooltip, duplicate, twice", needs = questie },
+		{ kind = "toggle", key = "qol.questieDropChance", label = L["Leave drop chances to Questie"],
+			help = L["While Questie shows drop rates on mob tooltips, Polestar's quest lines on mobs leave out their drop chance. Objects keep it."],
+			search = "questie, drop chance, drop rate, duplicate", needs = questie },
+		{ kind = "toggle", key = "qol.questieNpcTooltips", label = L["Leave NPC quests to Questie"],
+			help = L["While Questie lists an NPC's quests on its tooltip, Polestar leaves out the quests an NPC gives and takes."],
+			search = "questie, npc, quest giver, turn in, duplicate", needs = questie },
+		{ kind = "toggle", key = "qol.questieMarkers", label = L["Leave map markers to Questie"],
+			help = L["Polestar draws no objective, turn-in or available quest markers of a kind Questie already draws on that map or the minimap. Each follows Questie's own switches, and Hide Questie brings Polestar's back."],
+			search = "questie, map, minimap, markers, icons, objectives, duplicate", needs = questie },
+		{ kind = "toggle", key = "qol.questiePartyChat", label = L["Leave party chat to Questie"],
+			help = L["While Questie announces objectives or looted quest items to your party and is not muted, Polestar does not say them again. Polestar still says when a quest is ready to turn in."],
+			search = "questie, party, chat, announce, duplicate", needs = questie },
+		{ kind = "toggle", key = "qol.nameplateIcons", ref = true, label = L["Polestar's nameplate icons"],
+			help = L["Polestar marks the mobs your quests need on their nameplates. Questie can draw its own: turn off Questie's nameplate icons in its options so each mob shows one."],
+			needs = function() return questie() and ns.QuestieYield.QuestieNameplates() end },
+	}
+	if ns.QuestieTurnIns then
+		controls[#controls + 1] = { kind = "toggle", key = "routePlan.questie", label = L["Show planned turn-ins in Questie"],
 			help = L["Completed quests in Questie's tracker show their Polestar turn-in step. Earlier, skipped and unplanned hand-ins are flagged."],
-			needs = function() return ns.Compat.AddOnPresent("Questie") end },
-	} })
+			needs = questie }
+	end
+	register({ page = L["Integrations"], section = "Questie", controls = controls })
 end

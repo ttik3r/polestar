@@ -54,6 +54,11 @@ local function sale()
 	C.NumBags, C.NumSlots, C.SlotInfo = real[1], real[2], real[3]
 	return asked
 end
+-- Questie installed with its quest tooltips on (QuestieYield.lua reads Questie.db.profile on every hover).
+local function questie()
+	Questie = { db = { profile = { enabled = true, enableTooltips = true, enableTooltipDroprates = true, showQuestsInNpcTooltip = true } } }
+end
+local function questieGone() Questie = nil end
 return {
 	setup = function()
 		w, sq, ql, Q = stub.world, stub.quests, stub.questlog, Polestar.QuestDB
@@ -99,6 +104,13 @@ return {
 			return table.concat(sq.hoverUnit(6, nil, { { type = "QuestTitle", id = 7, leftText = "Kobold Camp Cleanup" }, { type = "QuestObjective", leftText = "3/10 Kobold Vermin slain" } }), " / ")
 		end,
 		["qol.questTooltipsNpc"] = function() return table.concat(sq.hoverUnit(196), " / ") end,
+		-- With Questie's tooltips on, a Kobold Vermin's tooltip leaves out Kobold Camp Cleanup's line (and shows it
+		-- with the switch off); with Polestar's own tooltip lines on, only the drop chance, then only the NPC lines.
+		["qol.questieTooltips"] = { prepare = questie, cleanup = questieGone, probe = function() return table.concat(sq.hoverUnit(6), " / ") end },
+		["qol.questieDropChance"] = { with = { ["qol.questieTooltips"] = false, ["qol.questDropChance"] = true }, prepare = questie, cleanup = questieGone,
+			probe = function() return table.concat(sq.hoverUnit(6), " / ") end },
+		["qol.questieNpcTooltips"] = { with = { ["qol.questieTooltips"] = false, ["qol.questTooltipsNpc"] = true }, prepare = questie, cleanup = questieGone,
+			probe = function() return table.concat(sq.hoverUnit(196), " / ") end },
 		["qol.questSellWarning"] = sale,
 		["qol.nameplateIcons"] = plate,
 		["qol.nameplateIconSide"] = { with = { ["qol.nameplateIcons"] = true }, value = "right", probe = plate },

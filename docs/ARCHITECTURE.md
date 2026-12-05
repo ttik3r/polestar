@@ -7634,6 +7634,50 @@ Polestar.Compat.SenderName(sender) / SenderIsUnit(sender, unit) / SenderIsMe(sen
   (`Update.Covers`). Every member's Polestar version (the hello's, `1P|`'s)
   goes to `Update.NotePeer` ("Update notices", under UI).
 
+### Questie: what Polestar leaves to it — Quests/QuestieYield.lua
+
+Where Polestar and Questie would show the same thing, Polestar leaves it to
+Questie while Questie's own switch for it is on, so a player who turned
+Questie's off gets Polestar's back. Questie's settings are read from
+`Questie.db.profile` (its AceDB profile) and never written; none of its
+frames are touched. Without Questie, or before its profile exists, nothing
+yields. `QuestieYield.Yields(what)` is true when the overlap's setting is on
+(all `qol.*`, on by default, Integrations > Questie) and every Questie field
+named is on:
+
+- `tooltips` (`questieTooltips`): `enableTooltips`, and a group of 6 or fewer
+  (Questie adds no quest lines to tooltips in a bigger group, so nothing
+  overlaps there; a Questie rule copied on purpose). Tooltips.lua's hooks
+  follow Polestar's own switches only, so they stay registered; the check sits
+  in the callbacks around the overlapping parts: objective lines and
+  quest-start lines on mobs, items and objects, and hiding the client's quest
+  rows (`qol.questTooltipsReplace`). The "ahead" lines ("<Quest>: 2/5 (not
+  accepted)") have no Questie equivalent and always show while Polestar's
+  tooltips are on. Questie's tooltips turned off bring Polestar's lines back
+  on the next hover.
+- `dropChance` (`questieDropChance`): `enableTooltips`, `enableTooltipDroprates`,
+  a group of 6 or fewer. Mob tooltips only: Questie documents drop rates on
+  mobs, so objects keep Polestar's chance.
+- `npcTooltips` (`questieNpcTooltips`): `enableTooltips`, `showQuestsInNpcTooltip`,
+  a group of 6 or fewer.
+- `mapObjectives`, `minimapObjectives`, `mapTurnIns`, `minimapTurnIns`,
+  `mapAvailable`, `minimapAvailable` (`questieMarkers`): `enabled` (Questie's
+  "Hide Questie" off) and `enableMapIcons` or `enableMiniMapIcons` with
+  `enableObjectives`, `enableTurnins` or `enableAvailable` (available also
+  `showAvailableQuests`). Tracker.lua's `layerOpts` leaves that layer off on
+  that map. Questie's switches are read at each publish: a change in Questie
+  shows at Polestar's next one.
+- `partyObjectives`, `partyLoot` (`questiePartyChat`): `questAnnounceObjectives`
+  or `questAnnounceItems`, with `questAnnounceChannel` "party" or "both" and
+  `questieShutUp` off. PartyChat.lua drops its objectives line or its loot
+  line; the ready line stays (Questie announces objectives, not a quest ready
+  to turn in).
+
+Nameplate icons are no overlap Polestar gives way on: the Questie section
+carries `qol.nameplateIcons` with a hint to turn Questie's off, shown only
+while Questie's nameplate icons are on (`QuestieNameplates()`: `enabled` and
+`nameplateEnabled`). No default changes.
+
 ### Party chat: quest progress said in the party — Quests/PartyChat.lua
 
 The one part of group play every party member sees, Polestar or not: plain
