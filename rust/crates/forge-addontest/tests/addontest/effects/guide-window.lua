@@ -70,5 +70,13 @@ return {
 			probe = function() return Polestar.Language.Get() end,
 			cleanup = function() Polestar.Widgets.HideModal() end,
 		},
+		-- Setup > General > Sounds: how many Polestar sounds play (every one goes through ns.PlaySound or
+		-- ns.PlaySoundFile, Core/Init.lua): a sound kit, as the guide's end chime, and a file, as While you're here's.
+		["ui.sounds"] = function()
+			local n = #stub.sounds
+			Polestar.PlaySound(878, "SFX")
+			Polestar.PlaySoundFile("Interface\\AddOns\\Polestar\\Media\\while-here.ogg", "SFX")
+			return #stub.sounds - n
+		end,
 	},
 }
