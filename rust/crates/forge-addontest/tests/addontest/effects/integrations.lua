@@ -1,11 +1,12 @@
 -- env: eui
 -- The Integrations page (Polestar_Options/UI/Options.lua: EllesmereUI, Spoken; Nav/Journey.lua: TomTom;
--- Nav/Handoff.lua: Shortest Path Forever; UI/QuestieTurnIns.lua: Questie), each with the addon it works with:
--- EllesmereUI installed before Polestar loads (theme.rs), Spoken Quests loaded, TomTom, Shortest Path Forever and
--- Questie's tracker faked from the APIs Polestar calls (nav-journey.rs, nav-handoff.rs, route-plan.rs), and a
--- guide loaded at an accept step with a quest ready to hand in.
+-- Nav/Handoff.lua: Shortest Path Forever; Nav/PathLab.lua: PathLab; UI/QuestieTurnIns.lua: Questie), each with the
+-- addon it works with: EllesmereUI installed before Polestar loads (theme.rs), Spoken Quests loaded, TomTom,
+-- Shortest Path Forever, PathLab and Questie's tracker faked from the APIs Polestar calls (nav-journey.rs,
+-- nav-handoff.rs, tests/nav-pathlab.test.js, route-plan.rs), and a guide loaded at an accept step with a quest ready
+-- to hand in.
 local w, T, N, GF
-local body, row, spf
+local body, row, spf, pathlab
 local function rgb(t) local r, g, b = t:GetVertexColor(); return { r, g, b } end
 -- Shortest Path Forever's API v1 (its docs/api.md), as nav-handoff.rs fakes it: the journey it guides.
 local function fakeSpf()
@@ -27,6 +28,15 @@ local function fakeSpf()
 	function A.Ended() return nil end
 	function A.Estimate() return 60 end
 	ShortestPathForever = { API = A }
+end
+-- PathLab's PathlabAPI (its CurseForge page, "For addon authors"): the goal it holds, routed at once.
+local function fakePathlab()
+	pathlab = {}
+	PathlabAPI = {
+		SetGoal = function(map, x, y, title) pathlab.goal = { map = map, x = x, y = y, title = title } end,
+		ClearGoal = function() pathlab.goal = nil end,
+		HasRoute = function() if pathlab.goal then return true, 120 end return false end,
+	}
 end
 -- Questie's tracker with one row: a quest ready to hand in (route-plan.rs).
 local function fakeQuestie()
@@ -63,6 +73,7 @@ return {
 		body:SetText("Hello")
 		stub.addonsLoaded.Spoken_Quests = true
 		fakeSpf()
+		fakePathlab()
 		fakeQuestie()
 	end,
 	settle = 0.3,
@@ -113,6 +124,13 @@ return {
 		["nav.spfHandoff"] = { reload = false, probe = function()
 			stub.advance(0.3)
 			return { handed = N.HandedOff(), journey = spf.owner or false, arrow = N.arrow.frame and N.arrow.frame:IsShown() or false }
+		end },
+		-- The guide's target sent to PathLab: it holds the goal, Polestar's route steps aside and the arrow stays. Its
+		-- API is faked here after the login (setup), as Shortest Path Forever's is.
+		["nav.pathlabRoute"] = { reload = false, probe = function()
+			stub.advance(0.3)
+			return { planning = N.pathlab.Planning(), route = N.RouteHandedOff(), goal = pathlab.goal and pathlab.goal.title or false,
+				arrow = N.arrow.frame and N.arrow.frame:IsShown() or false }
 		end },
 		["routePlan.questie"] = function() return row.label:GetText() end,
 	},

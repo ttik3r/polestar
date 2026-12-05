@@ -495,14 +495,34 @@ function Nav.GetTargetWorld()
 	return tC, tX, tY, tZ, tDock
 end
 
--- The hand-off to Shortest Path Forever began or ended (Nav/Handoff.lua): the
--- route is planned again and every module hears the same target anew, so its
--- arrow, lines and bridges show or step aside. Nothing is announced: the
--- target itself did not change.
+-- The hand-off to Shortest Path Forever (Nav/Handoff.lua), or another addon's
+-- route planning (Nav.RouteHandedOff), began or ended: the route is planned
+-- again and every module hears the same target anew, so its arrow, lines and
+-- bridges show or step aside. Nothing is announced: the target itself did not
+-- change.
 function Nav.Reapply()
 	local T = Nav.travel
 	if T and T.Replan then T.Replan() end
 	notify("OnTarget", target)
+end
+
+-- Another addon plans the way to the target (PathLab: Nav/PathLab.lua): the
+-- travel planner, the walking engine, the route lines and the trail step
+-- aside; the arrow stays and points straight at the target. A planner calls
+-- Nav.Reapply() when its answer flips.
+--   Nav.RegisterRoutePlanner(fn)   fn() -> true while that addon plans the route
+--   Nav.RouteHandedOff() -> bool   one of them plans it, or Shortest Path Forever guides (Nav.HandedOff)
+local routePlanners = {}
+function Nav.RegisterRoutePlanner(fn)
+	routePlanners[#routePlanners + 1] = fn
+end
+
+function Nav.RouteHandedOff()
+	if Nav.HandedOff and Nav.HandedOff() then return true end
+	for i = 1, #routePlanners do
+		if routePlanners[i]() then return true end
+	end
+	return false
 end
 
 -- A point's coordinates in the live (Forever) frame of its own map, for

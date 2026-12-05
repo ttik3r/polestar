@@ -201,8 +201,8 @@
 --   Walk.Measured(c, x, y, water, goalZ) -> walkCost(c, wx, wy, start, fromZ) -> cost, yards | false | nil, or nil
 --   Walk.LegPath(from, to) -> yards along that later walk's searched path, its hubs | nil
 --   Nav.GetRouteGeometry() -> { legs = { { kind, pts = { { c, wx, wy }, ... },
---     current, choke }, ... } } or nil without a target or while handed off
---     (Nav.HandedOff); NAV_ROUTE_GEOMETRY on change.
+--     current, choke }, ... } } or nil without a target or while another addon
+--     plans the route (Nav.RouteHandedOff); NAV_ROUTE_GEOMETRY on change.
 --     kind: walk | flight | boat | zeppelin | airship | tram | portal | hearth | teleport | lift.
 --
 -- Every search goes with opts { waterWalking, profile, style, danger }: the
@@ -260,11 +260,12 @@ local function inCombat()
 end
 
 -- Load Polestar_Nav once (at login or later, never in combat: loading builds
--- about 26 MB of packed map strings), and never while Shortest Path Forever
--- guides instead (Nav/Handoff.lua): it walks its own maps.
+-- about 26 MB of packed map strings), and never while another addon plans the
+-- route instead (Nav.RouteHandedOff: Shortest Path Forever, PathLab): it walks
+-- its own maps.
 local function load()
 	if Nav.Path or loadTried then return end
-	if inCombat() or Nav.HandedOff() then return end
+	if inCombat() or Nav.RouteHandedOff() then return end
 	loadTried = true
 	if ns.Data and ns.Data.Pack then pcall(ns.Data.Pack, PACK) end
 	local P = _G.Polestar_NavEngine
@@ -274,7 +275,7 @@ local function load()
 end
 
 local function engine()
-	if not ns.Get("nav.navRouting") or Nav.HandedOff() then return nil end
+	if not ns.Get("nav.navRouting") or Nav.RouteHandedOff() then return nil end
 	return Nav.Path
 end
 
@@ -1336,7 +1337,7 @@ end
 -- nil: it has (or routing is off); "routing": its answer is still to come; else
 -- why none was found ("unmapped": the arrow points straight and says so).
 function Walk.GroundStatus(c, x, y, z)
-	if not ns.Get("nav.navRouting") or Nav.HandedOff() then return nil end
+	if not ns.Get("nav.navRouting") or Nav.RouteHandedOff() then return nil end
 	if not Nav.Path then return loadTried and "unmapped" or "routing" end
 	if gc == c and gx and gzFor == (z or false) and (x-gx)^2 + (y-gy)^2 <= GOAL_MOVED^2 then
 		if count > 0 then return nil end
@@ -3260,7 +3261,7 @@ local function build(ground)
 end
 
 function Nav.GetRouteGeometry()
-	if not Nav.GetTarget() or Nav.HandedOff() then return nil end
+	if not Nav.GetTarget() or Nav.RouteHandedOff() then return nil end
 	local T = Nav.travel
 	local route = T and T.version or 0
 	local ground = Nav.CanDrawGroundApproach()

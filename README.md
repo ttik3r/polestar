@@ -841,6 +841,14 @@ while it runs, and guides again when it ends. If Shortest Path Forever
 finds no way to a goal, or turns its journeys off, Polestar's own arrow
 guides you there instead.
 
+**PathLab: an option.** With
+[PathLab](https://www.curseforge.com/wow/addons/pathlab-precision-pathfinding)
+loaded, **Let PathLab plan the route** (Options, Integrations, PathLab; off
+by default) sends each goal to PathLab, which plans the way there. Polestar's
+walking paths, route lines, trail, journey steps and travel button step aside;
+its arrow stays and points straight at the goal. If PathLab finds no way to a
+goal, Polestar plans that one itself.
+
 </details>
 
 ### Quests and the map

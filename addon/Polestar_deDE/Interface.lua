@@ -3861,6 +3861,9 @@ L["Not open on Forever yet: the attunement is ready for when it opens."] = "Auf 
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Führung an Shortest Path Forever abgeben"
 L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "Pfeil, Route und Reise von Shortest Path Forever führen dich zu jedem Ziel. Polestars Pfeil, Routenlinien, Reiseschritte, Reise-Button, Transport-Alarme, Kartenklicks und /way treten zur Seite; das Guide-Fenster und die Kartenmarkierungen bleiben. Aus: Polestar führt und tritt nur zur Seite, solange eine Reise läuft, die du in Shortest Path Forever gestartet hast."
+L["Let PathLab plan the route"] = "PathLab die Route planen lassen"
+L["PathLab plans the way to each goal, flights and boats included. Polestar's walking paths, route lines, trail, journey steps and travel button step aside; its arrow points straight at the goal. A goal PathLab finds no way to, Polestar routes itself."] = "PathLab plant den Weg zu jedem Ziel, Flugrouten und Schiffe inklusive. Polestars Laufwege, Routenlinien, Spur, Reiseschritte und Reise-Button treten zur Seite; sein Pfeil zeigt direkt aufs Ziel. Ein Ziel, zu dem PathLab keinen Weg findet, routet Polestar selbst."
+L["Greyed out: PathLab is not loaded."] = "Ausgegraut: PathLab ist nicht geladen."
 
 -- Theme/Theme.lua
 L["Halo"] = "Halo"
