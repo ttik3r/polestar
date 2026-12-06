@@ -16,7 +16,7 @@ local function alertsOff() return off() or not Rares.Get("alerts") end
 local function soundOff() return alertsOff() or not Rares.Get("sound") end
 
 -- Each sound with its speaker in the list: heard there without picking it,
--- with ui.sounds off too (the player asked to hear it).
+-- with ui.disableSounds on too (the player asked to hear it).
 local function preview(value) Rares.PlaySoundOf(value, true) end
 local function sounds()
 	local out = {}

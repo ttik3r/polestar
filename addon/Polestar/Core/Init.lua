@@ -621,12 +621,12 @@ local function loadHidden()
 end
 
 -- Polestar's sounds, each tied to something it shows, go through these:
--- silent while ui.sounds has them all off (UI/UI.lua), while Polestar is
+-- silent while ui.disableSounds is on (UI/UI.lua), while Polestar is
 -- hidden, and an `arrow` sound (the arrival chime) while hiding takes the
 -- arrow. The settings' previews play past them. -> the client's answer,
 -- false when silent
 local function silent(arrow)
-	if ns.Get("ui.sounds") == false then return true end
+	if ns.Get("ui.disableSounds") then return true end
 	if arrow then return ns.ArrowHidden() end
 	return hidden
 end
@@ -642,13 +642,13 @@ function ns.PlaySoundFile(file, channel, arrow)
 end
 
 -- A sound's own row in the settings (Polestar_Options): greyed out while
--- ui.sounds has every sound off, its tooltip saying where that switch is;
+-- ui.disableSounds is on, its tooltip saying where that switch is;
 -- its own `disabled` and `offWhy` still count. -> c
 function ns.SoundOption(c)
 	local was, why = c.disabled, c.offWhy
-	c.disabled = function() return ns.Get("ui.sounds") == false or (was ~= nil and was()) or false end
+	c.disabled = function() return ns.Get("ui.disableSounds") and true or (was ~= nil and was()) or false end
 	c.offWhy = function()
-		if ns.Get("ui.sounds") == false then return string.format(L["Turn on %s first."], L["General"] .. " \226\128\186 " .. L["Sounds"]) end
+		if ns.Get("ui.disableSounds") then return string.format(L["Turn off %s first."], L["General"] .. " \226\128\186 " .. L["Disable Polestar sounds"]) end
 		if type(why) == "function" then return why() end
 		return why
 	end
