@@ -436,7 +436,7 @@ Rares.Context = context
 
 -- One of Rares.SOUNDS by its value, through the Master channel (the
 -- settings' sound list plays its choices with it). Silent while Polestar is
--- hidden or ui.sounds is off (ns.PlaySound), unless `preview`: the player
+-- hidden or ui.disableSounds is on (ns.PlaySound), unless `preview`: the player
 -- asked to hear it in the settings.
 function Rares.PlaySoundOf(value, preview)
 	for _, s in ipairs(Rares.SOUNDS) do

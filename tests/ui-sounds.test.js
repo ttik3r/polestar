@@ -1,8 +1,9 @@
 'use strict';
-// One switch for every Polestar sound (ui.sounds, Setup > General > Sounds):
+// One switch for every Polestar sound (ui.disableSounds, Setup > General >
+// Disable Polestar sounds):
 // ns.PlaySound and ns.PlaySoundFile (addon/Polestar/Core/Init.lua), which
-// every sound goes through, stay silent while it is off and play while it is
-// on; each sound's own row is greyed out under it, saying where it is
+// every sound goes through, stay silent while it is on and play while it is
+// off; each sound's own row is greyed out under it, saying where it is
 // (ns.SoundOption); the settings' previews still play. Against the real
 // addon's modules and the fakes of tests/lua/stub_ui.lua.
 
@@ -40,22 +41,22 @@ function run(script) {
 	}).emitted;
 }
 
-test('every Polestar sound plays while Sounds is on and none while it is off', () => {
+test('every Polestar sound plays while Disable Polestar sounds is off and none while it is on', () => {
 	const [out] = run(`
 		local on = all()
-		P.Set("ui.sounds", false)
+		P.Set("ui.disableSounds", true)
 		local off = all()
 		local said = P.PlaySound(878, "SFX")
-		P.Set("ui.sounds", nil)
-		emit({ default = P.GetDefault("ui.sounds"), on = on, off = off, said = said, back = all() })`);
-	assert.equal(out.default, true, 'on by default');
+		P.Set("ui.disableSounds", nil)
+		emit({ default = P.GetDefault("ui.disableSounds"), on = on, off = off, said = said, back = all() })`);
+	assert.equal(out.default, false, 'sounds play by default');
 	assert.equal(out.on, 3);
-	assert.equal(out.off, 0, 'silent while off, the arrow\'s chime too');
+	assert.equal(out.off, 0, 'silent while disabled, the arrow\'s chime too');
 	assert.equal(out.said, false, 'ns.PlaySound says it played nothing');
 	assert.equal(out.back, 3, 'back on, they play again');
 });
 
-test('a sound\'s own switch still counts while Sounds is on', () => {
+test('a sound\'s own switch still counts while Polestar sounds are on', () => {
 	const [out] = run(`
 		local R = P.Rares
 		local on = heard(function() R.PlaySound() end)
@@ -65,10 +66,10 @@ test('a sound\'s own switch still counts while Sounds is on', () => {
 	assert.equal(out.own, 0);
 });
 
-test('the settings\' previews still play with Sounds off; the rare alert itself does not', () => {
+test('the settings\' previews still play with Polestar sounds disabled; the rare alert itself does not', () => {
 	const [out] = run(`
 		local R = P.Rares
-		P.Set("ui.sounds", false)
+		P.Set("ui.disableSounds", true)
 		emit({
 			alert = heard(function() R.PlaySound() end),
 			preview = heard(function() R.PlaySound(true) end),
@@ -79,10 +80,10 @@ test('the settings\' previews still play with Sounds off; the rare alert itself 
 	assert.equal(out.choice, 1, 'a sound list\'s speaker');
 });
 
-test('Sounds lives on Setup > General, search finds it, and each sound\'s row greys out under it, saying where', () => {
+test('Disable Polestar sounds lives on Setup > General, search finds it, and each sound\'s row greys out under it, saying where', () => {
 	const [out] = run(`
 		local O, K = P.UI.Options, P.UI.Options.Kit
-		local home = O.HomeControl("ui.sounds")
+		local home = O.HomeControl("ui.disableSounds")
 		local function state()
 			local t = {}
 			for _, key in ipairs(${JSON.stringify(ROWS).replace(/\[/g, '{').replace(/\]/g, '}')}) do
@@ -92,23 +93,24 @@ test('Sounds lives on Setup > General, search finds it, and each sound\'s row gr
 			return t
 		end
 		local found = {}
-		for _, q in ipairs({ "mute", "sounds", "silence" }) do
+		for _, q in ipairs({ "mute", "sounds", "silence", "disable" }) do
 			for _, g in ipairs(O.Search(q)) do
-				for _, c in ipairs(g.controls) do if rawget(c, "key") == "ui.sounds" then found[q] = true end end
+				for _, c in ipairs(g.controls) do if rawget(c, "key") == "ui.disableSounds" then found[q] = true end end
 			end
 		end
 		P.Set("rares.enabled", true); P.Set("rares.alerts", true)
 		local on = state()
-		P.Set("ui.sounds", false)
+		P.Set("ui.disableSounds", true)
 		local off = state()
 		emit({ page = home and home.page.key, section = home and home.section, found = found, on = on, off = off })`);
 	assert.equal(out.page, 'language', 'Setup > General');
 	assert.equal(out.section, 'Sound');
-	assert.deepEqual(out.found, { mute: true, sounds: true, silence: true });
+	assert.deepEqual(out.found, { mute: true, sounds: true, silence: true, disable: true });
+	const why = 'Turn off General \u203a Disable Polestar sounds first.';
 	for (const key of ROWS) {
-		assert.equal(out.off[key].off, true, `${key} greyed out while Sounds is off`);
-		assert.equal(out.off[key].why, 'Turn on General \u203a Sounds first.', `${key} says where Sounds is`);
-		assert.notEqual(out.on[key].why, 'Turn on General \u203a Sounds first.', `${key} says nothing of Sounds while it is on`);
+		assert.equal(out.off[key].off, true, `${key} greyed out while Polestar sounds are disabled`);
+		assert.equal(out.off[key].why, why, `${key} says where the switch is`);
+		assert.notEqual(out.on[key].why, why, `${key} says nothing of it while sounds play`);
 	}
 	assert.equal(out.on['nav.arrivalSound'].off, false, 'on, the arrival sound is free to change');
 });
