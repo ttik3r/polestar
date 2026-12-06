@@ -40,8 +40,8 @@ local function classChime()
 	end
 end
 
--- Play: each toast's own sound, when it is on (ui.sounds off too: the player
--- asked to hear it).
+-- Play: each toast's own sound, when it is on (ui.disableSounds on too: the
+-- player asked to hear it).
 local SOUNDS = {
 	rare = function()
 		local R = ns.Rares
@@ -410,7 +410,7 @@ end
 
 local function raresOff() return not (ns.Get("rares.enabled") and ns.Get("rares.alerts")) end
 -- Each sound with its speaker in the list: heard there without picking it
--- (ui.sounds off too).
+-- (ui.disableSounds on too).
 local function rarePreview(value) ns.Rares.PlaySoundOf(value, true) end
 local function rareSounds()
 	local out = {}
@@ -578,7 +578,7 @@ if O and O.PresetCards and O.Ref then
 		local rare, boat = art.psRare, art.psBoat
 		O.WithSettings(values, function()
 			local lined = ns.Get("toasts.stack") and true or false
-			local silent = not ns.Get("ui.sounds") or not (ns.Get("rares.sound") or ns.Get("nav.alertSound") or ns.Get("behavior.whileHereSound"))
+			local silent = ns.Get("ui.disableSounds") or not (ns.Get("rares.sound") or ns.Get("nav.alertSound") or ns.Get("behavior.whileHereSound"))
 			art.psSilent:ClearAllPoints()
 			art.psSilent:SetPoint("BOTTOMRIGHT", art, "BOTTOMRIGHT", -6, 6)
 			art.psSilent:SetShown(silent)
@@ -637,12 +637,12 @@ if O and O.PresetCards and O.Ref then
 		R("toggle", "rares.alerts", { label = L["Rares"] }), R("toggle", "nav.alerts", { label = L["Transport"] }),
 		R("toggle", "dungeons.headsUp", { label = L["Dungeons"] }),
 	} })
-	-- Every sound (General's Sounds) first, each sound's own switch under it.
+	-- Every sound's switch (General's Disable Polestar sounds) first, each sound's own switch after it.
 	register({ tab = ESSENTIALS, section = L["Sound"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
-		R("toggle", "ui.sounds"),
-		R("dropdown", "rares.soundKit", { child = true }), R("toggle", "nav.alertSound", { label = L["Transport sound"], child = true }),
-		R("toggle", "ui.classCardSound", { label = L["Card chime"], child = true }),
-		R("toggle", "nav.arrivalSound", { child = true }), R("toggle", "behavior.whileHereSound", { child = true }),
+		R("toggle", "ui.disableSounds"),
+		R("dropdown", "rares.soundKit"), R("toggle", "nav.alertSound", { label = L["Transport sound"] }),
+		R("toggle", "ui.classCardSound", { label = L["Card chime"] }),
+		R("toggle", "nav.arrivalSound"), R("toggle", "behavior.whileHereSound"),
 	} })
 else
 	allAlerts()
