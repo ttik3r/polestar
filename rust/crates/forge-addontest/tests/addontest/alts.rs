@@ -629,3 +629,72 @@ local e = c["Testchar Brightwood-Test Realm"]
 emit({ key = Alts.Key(), old = c["Testchar-Test Realm"] == nil, entryKey = e and e.key, name = e and e.name, current = Alts.IsCurrent(e) })"#);
 	assert_eq!(out, json!({ "key": "Testchar Brightwood-Test Realm", "old": true, "entryKey": "Testchar Brightwood-Test Realm", "name": "Testchar Brightwood", "current": true }));
 }
+
+/// The playing character's entry as saved `hours` before the login, resting or not, with `rested` XP; then the
+/// login write. `extra` runs before it (a client override).
+fn login_after(hours: u32, resting: bool, rested: u32, xp: u32, extra: &str) -> Value {
+	run(&format!(
+		r#"
+local key, now = Alts.Key(), Polestar.Compat.Now()
+local at = now - {hours} * 3600
+PolestarDB.alts = {{ chars = {{ [key] = {{ key = key, level = 18, xp = {xp}, xpMax = 4000, rested = {rested}, resting = {resting}, seen = at, restedAt = at }} }} }}
+{extra}
+stub.advance(6)
+local e = PolestarDB.alts.chars[key]
+emit({{ rest = e.restScale, away = e.awayScale, cap = e.restCap, rested = e.rested }})"#
+	))
+}
+
+#[test]
+fn a_login_learns_the_characters_rest_rate_in_an_inn_and_away() {
+	// The client gives 1840 (WORLD). Classic's 8 hours: 200 in an inn, 50 away.
+	let inn = login_after(8, true, 1600, 1000, "");
+	assert_eq!(inn["rest"], 1.2, "240 gained against Classic's 200 (Well Rested 5/5)");
+	assert!(nil(inn.get("away")));
+	assert_eq!(inn["rested"], 1840, "the entry then takes the client's figure");
+	let away = login_after(8, false, 1765, 1000, "");
+	assert_eq!(away["away"], 1.5, "75 gained against Classic's 50");
+	assert!(nil(away.get("rest")));
+}
+
+#[test]
+fn no_rate_is_learned_when_xp_moved_the_time_was_short_or_the_rested_xp_reached_the_cap() {
+	for (why, out) in [
+		("XP moved", login_after(8, true, 1600, 900, "")),
+		("an hour offline", login_after(1, true, 1815, 1000, "")),
+		("no more rested than saved", login_after(8, true, 1840, 1000, "")),
+		("at Classic's cap", login_after(80, true, 5000, 1000, "GetXPExhaustion = function() return 6000 end")),
+		("another rested source", login_after(8, true, 100, 1000, "")),
+	] {
+		assert!(nil(out.get("rest")) && nil(out.get("away")), "{why}: {out}");
+	}
+}
+
+#[test]
+fn rested_xp_above_classics_cap_teaches_the_characters_cap_and_the_projection_and_row_use_it() {
+	let out = login_after(0, true, 7000, 1000, "GetXPExhaustion = function() return 7200 end");
+	assert_eq!(out["cap"], 1.8);
+	let p = run(r#"
+local H = 3600
+local function at8(e) e.level, e.xpMax, e.seen = 20, 4000, 1000 return math.floor(Alts.ProjectRested(e, 1000 + 8 * H) + 0.5) end
+emit({
+	scaled = at8({ rested = 0, resting = true, restScale = 1.2 }),
+	awayFromInnRate = at8({ rested = 0, restScale = 1.2 }),
+	away = at8({ rested = 0, awayScale = 1.5, restScale = 1.2 }),
+	capped = math.floor(Alts.ProjectRested({ level = 20, xpMax = 4000, rested = 7000, seen = 1000, resting = true, restCap = 1.8 }, 1000 + 400 * 24 * H) + 0.5),
+})"#);
+	assert_eq!(p["scaled"], 240);
+	assert_eq!(p["awayFromInnRate"], 60, "away with only the inn rate learned: Classic's away rate times it");
+	assert_eq!(p["away"], 75);
+	assert_eq!(p["capped"], 7200, "1.8 levels");
+	let ui = run_ui(
+		r#"
+stub.advance(6)
+local now = Polestar.Compat.Now()
+PolestarDB.alts.chars["Full-Test Realm"] = { key = "Full-Test Realm", name = "Full", realm = "Test Realm", class = "ROGUE", race = "Human", seen = now - 3600, level = 20, xp = 100, xpMax = 4000, rested = 7200, resting = true, restCap = 1.8 }
+Polestar.Fire("SHOW_ALTS")
+local V = Polestar.UI.AltsSection
+for i, key in ipairs(V.Shown().keys) do if key == "Full-Test Realm" then emit(V.Shown().rested[i]) end end"#,
+	);
+	assert_eq!(ui, "Fully rested (1.8 levels)");
+}
