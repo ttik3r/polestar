@@ -996,12 +996,12 @@ add({ page = ABOUT, key = "about", icon = "info", order = 100, subtitle = L["Why
 -- Setup > General (key "language": the old key "general" still reaches Look > Guide window, ALIASES).
 add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows, and its sounds."],
 	section = L["Language"], controls = { LANGUAGE } }, true)
--- Every sound Polestar plays (ui.sounds, ns.PlaySound): each sound's own row is greyed out while it is off
--- (ns.SoundOption); Alerts & toasts' Essentials holds them under a reference to it.
+-- Every sound Polestar plays (ui.disableSounds, ns.PlaySound): each sound's own row is greyed out while it is on
+-- (ns.SoundOption); Alerts & toasts' Essentials lists it above them.
 add({ page = L["General"], key = "language", group = "setup", section = L["Sound"], controls = {
-	{ kind = "toggle", key = "ui.sounds", label = L["Sounds"], new = "0.4.5",
-		help = L["Every sound Polestar plays: the arrival chime, the alerts' sounds, While you're here, the class quest chime, the breath warning, the guide's end and Sky Jewels. Off: none plays, whatever each one's own switch says. The previews in these settings still play."],
-		search = "sound, sounds, audio, mute, mute all, silence, silent, quiet, no sound, chime, ding, all sounds, master sound, turn off sounds, volume" },
+	{ kind = "toggle", key = "ui.disableSounds", label = L["Disable Polestar sounds"], new = "0.4.5",
+		help = L["Silences every sound Polestar plays: the arrival chime, the alerts' sounds, While you're here, the class quest chime, the breath warning, the guide's end and Sky Jewels, whatever each one's own switch says. The previews in these settings still play."],
+		search = "sound, sounds, audio, mute, mute all, silence, silent, quiet, no sound, chime, ding, all sounds, master sound, turn off sounds, disable, disable sounds, disable polestar sounds, volume" },
 } }, true)
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).
