@@ -172,7 +172,8 @@ end
 
 local function restedText(e, rested, current)
 	if not rested or rested <= 0 or not e.xpMax or e.xpMax <= 0 then return "" end
-	if rested >= Alts.REST_CAP * e.xpMax - 1 then return format(L["Fully rested (%s levels)"], ns.Decimal(Alts.REST_CAP, 1)) end
+	local cap = Alts.RestCap(e)
+	if rested >= cap * e.xpMax - 1 then return format(L["Fully rested (%s levels)"], ns.Decimal(cap, 1)) end
 	if not current and not e.resting then
 		return format(L["+%d%% \194\183 not at an inn, slower"], floor(rested / e.xpMax * 100 + 0.5))
 	end

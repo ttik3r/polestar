@@ -13,6 +13,9 @@
 --   Alts.Forget(key) -> true | false (the current character is never forgotten)
 --   Alts.ProjectRested(entry, now) -> rested XP now, from its logout (pure)
 --   Alts.Rested(entry, now) -> that, or the live value for the current character
+--   Alts.RestCap(entry) -> levels of rested XP the character can hold
+--   Alts.LearnRest(entry, rested, level, xp, now) -> the rate learned from a
+--     login, into the entry (below)
 --   Alts.IsCurrent(entry), Alts.MaxLevel(), Alts.Enabled()
 --
 -- When it writes: in the world, at login (after five seconds), on level-ups,
@@ -30,7 +33,10 @@
 -- read keeps its saved value.
 --
 -- An entry: name, realm, class (file token), race, faction, level, xp, xpMax,
--- rested (XP, absent when none), resting (in an inn or city), zone, bind,
+-- rested (XP, absent when none), restedAt (server time of that read),
+-- restScale and awayScale (this character's rested rate in and out of an inn
+-- or city, against Classic's), restCap (levels: the most rested XP seen above
+-- Classic's cap), resting (in an inn or city), zone, bind,
 -- money (copper), profs { [skillLine] = rank }, tabs { { id, title, step,
 -- count, complete } } with active (the tab index), mats { [itemID] = count }
 -- (the profession guides' materials held in the bags, bank and mail:
@@ -45,11 +51,14 @@ local L = ns.L
 local Alts = {}
 ns.Alts = Alts
 
--- Classic's rested rules. Forever's rates are unverified: these are the
--- Classic numbers, and a character logged out away from an inn is a rough guess.
+-- Classic's rested rules, the base each character's learned rate scales
+-- (Alts.LearnRest): Forever's rates and Legacy talents such as Well Rested
+-- show in the scale, not here.
 local REST_PER_8H = 0.05 -- of a level's XP, per 8 hours logged out in an inn or city
 local AWAY_FACTOR = 0.25 -- of that, anywhere else
-local REST_CAP = 1.5 -- levels of rested XP at most
+local REST_CAP = 1.5 -- levels of rested XP at most, until a character shows more
+local SAMPLE_HOURS = 2 -- offline time a rate sample needs
+local SCALE_MAX = 4 -- a faster sample had another rested source (an item), not the rate
 local DEFAULT_MAX_LEVEL = 60
 local DELAY = 10 -- seconds between writes while the frequent events fire
 local LOGIN_DELAY = 5 -- the guide tabs exist by then
@@ -160,6 +169,47 @@ local function liveRested()
 	return type(v) == "number" and v > 0 and v or nil
 end
 
+-- When an entry's rested XP builds from: the read itself while resting (rest
+-- builds online in an inn or city too), else the logout.
+local function restFrom(entry)
+	if entry.resting and entry.restedAt then return entry.restedAt end
+	return entry.seen
+end
+
+function Alts.RestCap(entry)
+	local c = type(entry) == "table" and entry.restCap
+	return type(c) == "number" and c > REST_CAP and c or REST_CAP
+end
+
+-- The character's rate against Classic's: its own where it logged out, else
+-- the other one (a Legacy talent speeds both), else Classic's.
+local function restScale(entry)
+	local s
+	if entry.resting then s = entry.restScale or entry.awayScale else s = entry.awayScale or entry.restScale end
+	return type(s) == "number" and s or 1
+end
+
+-- At a login, the rested XP the client gives against the entry saved before
+-- it: the gain over the time between, as a scale on Classic's rate, kept as
+-- restScale (logged out in an inn or city) or awayScale. Only when nothing
+-- else moved the rested XP (same level and XP, more rested than saved), below
+-- every cap it might have reached and after SAMPLE_HOURS at least.
+function Alts.LearnRest(entry, rested, level, xp, at)
+	if type(entry) ~= "table" or type(rested) ~= "number" or rested <= 0 then return end
+	local xpMax = entry.xpMax
+	if not (xpMax and xpMax > 0) or entry.level ~= level or entry.xp ~= xp then return end
+	if rested >= Alts.RestCap(entry) * xpMax - 1 then return end
+	local from = restFrom(entry)
+	local hours = from and (at - from) / 3600 or 0
+	if hours < SAMPLE_HOURS then return end
+	local scale = (rested - (entry.rested or 0)) / (xpMax * REST_PER_8H * (entry.resting and 1 or AWAY_FACTOR) * hours / 8)
+	if scale <= 0 or scale > SCALE_MAX then return end
+	scale = math.floor(scale * 100 + 0.5) / 100
+	if entry.resting then entry.restScale = scale else entry.awayScale = scale end
+end
+
+local learned = false -- this session's first write has tried Alts.LearnRest
+
 -- The professions with a rank, or nil when none reads (the saved ones then stay).
 local function professions()
 	local out
@@ -256,19 +306,27 @@ function Alts.Write(silent, touch)
 		store[key] = e
 	end
 	e.key = key
-	e.seen = Compat.Now()
+	local at = Compat.Now()
+	local rested = liveRested()
+	local level = number(UnitLevel and UnitLevel("player"))
+	local xpMax = number(UnitXPMax and UnitXPMax("player"))
+	local xp = number(UnitXP and UnitXP("player"))
+	if not learned then
+		learned = true
+		Alts.LearnRest(e, rested, level, xp, at)
+	end
+	e.seen = at
 	do
 		local resting = Compat.Readable(IsResting and IsResting())
 		if resting ~= nil then e.resting = resting and true or nil end
-		e.rested = liveRested()
+		e.rested, e.restedAt = rested, at
 		e.name, e.realm = name, info.realm or e.realm
 		e.class, e.race = info.class or e.class, info.race or e.race
 		e.faction = Compat.GetPlayerFaction() or e.faction
-		local level = number(UnitLevel and UnitLevel("player"))
 		if level and level >= 1 then e.level = level end
-		local xpMax = number(UnitXPMax and UnitXPMax("player"))
-		local xp = number(UnitXP and UnitXP("player"))
 		if xp and xpMax and (xpMax > 0 or (e.level or 0) >= maxLevel()) then e.xp, e.xpMax = xp, xpMax end
+		-- More than the cap known: the character's cap is higher (Well Rested).
+		if rested and e.xpMax and e.xpMax > 0 and rested > Alts.RestCap(e) * e.xpMax then e.restCap = rested / e.xpMax end
 		e.zone = zoneName() or e.zone
 		e.bind = Compat.GetBindLocation() or e.bind
 		local money = number(GetMoney and GetMoney())
@@ -333,14 +391,14 @@ end
 
 -- Rested XP a character logged out at entry.seen has by `now`: gaining
 -- REST_PER_8H of a level per 8 hours in an inn or city, AWAY_FACTOR of that
--- elsewhere, up to REST_CAP levels. nil at the level cap.
+-- elsewhere, times its learned scale, up to its cap. nil at the level cap.
 function Alts.ProjectRested(entry, at)
 	if type(entry) ~= "table" or not entry.xpMax or entry.xpMax <= 0 then return nil end
 	if (entry.level or 0) >= maxLevel() then return nil end
 	local rested = entry.rested or 0
-	local hours = max(0, (at or Compat.Now()) - (entry.seen or at or 0)) / 3600
-	local rate = REST_PER_8H * (entry.resting and 1 or AWAY_FACTOR)
-	return min(REST_CAP * entry.xpMax, rested + entry.xpMax * rate * hours / 8)
+	local hours = max(0, (at or Compat.Now()) - (restFrom(entry) or at or 0)) / 3600
+	local rate = REST_PER_8H * (entry.resting and 1 or AWAY_FACTOR) * restScale(entry)
+	return min(Alts.RestCap(entry) * entry.xpMax, rested + entry.xpMax * rate * hours / 8)
 end
 
 local function isCurrent(entry)

@@ -12079,11 +12079,14 @@ Polestar.Alts.Forget(key) -> boolean                        -- never the playing
 Polestar.Alts.Write(silent, touch) -> boolean               -- the playing character's entry (touch: only `seen`); false with alts.enabled off
 Polestar.Alts.ProjectRested(entry, now) -> xp | nil         -- no saved state; nil at the level cap (now defaults to the server time)
 Polestar.Alts.Rested(entry, now) -> xp | nil                -- live for the playing character, else projected
+Polestar.Alts.RestCap(entry) -> levels                      -- the learned cap, else 1.5
+Polestar.Alts.LearnRest(entry, rested, level, xp, now)     -- the login's rate sample into the entry
 Polestar.Alts.IsCurrent(entry), Polestar.Alts.MaxLevel(), Polestar.Alts.Enabled()
 ```
 
 - **Store.** `PolestarDB.alts.chars["Name-Realm"]`, one small entry per
   character: name, realm, class, race, faction, level, xp, xpMax, rested,
+  restedAt, restScale, awayScale, restCap,
   resting, zone, bind, money, profs (skill line to rank), tabs (up to six
   `{ id, title, step, count, complete }` from `Engine.GetTabs`) with `active`,
   mats (item to count: the profession guides' materials in its bags, bank and
@@ -12113,8 +12116,18 @@ Polestar.Alts.IsCurrent(entry), Polestar.Alts.MaxLevel(), Polestar.Alts.Enabled(
   off: no events registered, no writes; saved entries are still listed, and
   can be forgotten.
 - **Rested XP.** `ProjectRested` uses Classic's rules as named constants
-  (`REST_PER_8H`, `AWAY_FACTOR`, `REST_CAP`); Forever's rates are unverified,
-  so an alt's figure is an estimate.
+  (`REST_PER_8H`, `AWAY_FACTOR`, `REST_CAP`) as the base, scaled per
+  character by what its logins show (`LearnRest`, on the session's first
+  write): the client's rested XP against the saved figure and the time since
+  (`restedAt` while resting, rest builds online in an inn or city too; else
+  the logout) gives `restScale` (logged out in an inn or city) or `awayScale`
+  (elsewhere), the other one standing in until it has its own. A sample needs
+  the same level and XP, more rested XP than saved, two hours at least, a
+  scale up to 4 (more is another rested source) and the rested XP below
+  every cap it might have reached. Rested XP above the cap known teaches
+  `restCap` (levels). Forever's rates and the Legacy talent Well Rested both
+  show in the scale and the cap; until a character has a sample its figure
+  is Classic's estimate.
 - **Section.** One `Button` row per character (so the gamepad can focus it),
   sorted by `alts.sort` (the hub tabs: Last played, Most rested, Level); the
   sidebar has an entry per character, which selects and scrolls to its row; the instance count, in the subtitle, is `Maps.GetInstanceStatus()`.
