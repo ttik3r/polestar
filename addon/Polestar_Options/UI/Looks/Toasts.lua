@@ -516,10 +516,10 @@ for _, c in ipairs({
 	{ kind = "toggle", key = "toasts.classcard.note", label = L["Note"], new = NEW,
 		help = L["The line under the trip: only you see the card, and the guide carries the quest."],
 		search = "note, only you see this, text, line, hint, class quest card" },
-	{ kind = "toggle", key = "ui.classCardSound", label = L["Card chime"],
+	ns.SoundOption({ kind = "toggle", key = "ui.classCardSound", label = L["Card chime"],
 		disabled = function() return not (UI.ClassCard and UI.ClassCard.GameSoundOn()) end,
 		search = "sound, chime, audio, class quest, heads up, heads-up card, dungeon card",
-		help = L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] },
+		help = L["A short chime when a heads-up card shows over the guide window (a dungeon opening up, auction house buys, a newer Polestar), and the first time a class quest chain's card shows in the guide window. The level-up spells and old ranks cards stay quiet. Off while the game's sound effects are off."] }),
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
 
@@ -642,6 +642,7 @@ if O and O.PresetCards and O.Ref then
 		R("toggle", "ui.disableSounds"),
 		R("dropdown", "rares.soundKit"), R("toggle", "nav.alertSound", { label = L["Transport sound"] }),
 		R("toggle", "ui.classCardSound", { label = L["Card chime"] }),
+		R("toggle", "nav.arrivalSound"), R("toggle", "behavior.whileHereSound"),
 	} })
 else
 	allAlerts()
