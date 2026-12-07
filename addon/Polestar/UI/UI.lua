@@ -388,7 +388,9 @@ local PICKER_ONLY = { Favorites = true, Lookup = true }
 -- The guides Polestar plans as it goes that wear a glyph of their own, by
 -- planner kind (Lookup.GuideId): Free mode the running figure, the hand-in
 -- route the "?" of a quest to hand in.
-local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin" }
+-- Several dungeons' pick-up and hand-in guides (Dungeons.PickupsGuide, HandinsGuide) wear the dungeon mark, as one
+-- dungeon's do (their `dungeon` field: UI.CategoryIcon).
+local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin", pickups = "icon-dungeon", handins = "icon-dungeon" }
 
 -- A guide's own glyph (on its tab and in the window's header), or nil: a
 -- guide id, a guide, or none for the guide in the window.
@@ -1296,6 +1298,18 @@ function UI.LeftOutGuide(q)
 	local Lk = ns.Lookup
 	if not (Lk and Lk.Guide and type(q) == "number") then return end
 	if not Lk.Guide("quest", q) and Lk.Show then Lk.Show(nil, "quest", q) end
+end
+
+-- "Unskip it" where a prerequisite was skipped (Engine.LeftOutHere, #4505).
+-- Step and goal indices belong to the guide that supplied the row.
+function UI.UnskipLeftOut(fix)
+	local E = ns.Engine
+	if not E then return end
+	if not fix.step then return E.SkipQuest and E.SkipQuest(fix.quest, false) end
+	local guide = E.GetGuide and E.GetGuide()
+	if not guide or guide.id ~= fix.guide then return end
+	if fix.goal then return E.SkipGoal and E.SkipGoal(fix.step, fix.goal, false) end
+	return E.Unskip and E.Unskip(fix.step)
 end
 
 -- The groups of a step view (docs/ARCHITECTURE.md, "Focus: one person at a
