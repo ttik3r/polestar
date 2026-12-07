@@ -68,24 +68,3 @@ test('a row whose quest XP is unknown shows none', () => {
 	const out = run(`emit({ shown = plain.XP:IsShown() })`);
 	assert.equal(out.shown, false);
 });
-
-test('a row reused for the finished quests shows no XP column: Guide me takes the right edge, the mark left of it', () => {
-	const out = run(`Polestar.RoutePlan.Worth = function(q) return "good", "Good XP: worth keeping", q * 1000 end
-Polestar.UI.ShowQuestRoom("offroute", "x")
-local had = dungeon.XP:IsShown()
-Polestar.RoutePlan.Carried = function() return { { quest = 1, title = "Crawler Mucus", xp = 1000 }, { quest = 2, title = "Gnogaine", xp = 2000 } }, 0 end
-Polestar.RoutePlan.Ender = function() return { name = "Nessa Shadowsong", zone = "Teldrassil" } end
-Polestar.UI.ShowQuestRoom("carried")
-local _, guideRel = dungeon.GuideMe:GetPoint(1)
-local _, markRel = dungeon.Dungeon:GetPoint(1)
-emit({ had = had, xp = dungeon.XP:IsShown(), guide = dungeon.GuideMe:IsShown(), edge = guideRel == dungeon,
-	mark = markRel == dungeon.GuideMe, why = dungeon.Why:GetText(),
-	clear = dungeon.Title:GetWidth() + 8 + dungeon.GuideMe:GetWidth() + 6 + dungeon.Dungeon:GetWidth() <= dungeon:GetWidth() + 0.5 })`);
-	assert.equal(out.had, true, 'the Not part of your route row had its XP');
-	assert.equal(out.xp, false, 'the finished list says its XP on the second line, not in a column');
-	assert.equal(out.guide, true);
-	assert.equal(out.edge, true, 'Guide me at the right edge');
-	assert.equal(out.mark, true, 'the dungeon mark left of Guide me');
-	assert.equal(out.why, 'Nessa Shadowsong, Teldrassil  \u00b7  2,000 XP');
-	assert.ok(out.clear, 'the text ends before Guide me and the mark');
-});

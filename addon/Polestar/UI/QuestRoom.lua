@@ -186,16 +186,15 @@ local function row(i)
 	r.Why:SetPoint("TOPLEFT", r.Title, "BOTTOMLEFT", 0, -2)
 	r.Why:SetJustifyH("LEFT")
 	r.Why:SetWordWrap(false)
-	r.GuideMe = W.IconButton(r, "icon-goto", 24, L["Guide me to this hand-in"], function()
-		if UI.GuideCarried(r.psQuest) then F:Hide() end
-	end)
-	r.GuideMe.psPadLabel = r.GuideMe.psTip
-	-- The XP the quest gives (worthWhy), where known: in the right column,
-	-- left of the dungeon button and Abandon.
+	-- The XP the quest gives (worthWhy), where known: left of the row's buttons.
 	r.XP = W.Text(r, "note", "textDim")
 	r.XP:SetJustifyH("RIGHT")
 	r.XP:SetWordWrap(false)
 	r.XP:Hide()
+	r.GuideMe = W.IconButton(r, "icon-goto", 24, L["Guide me to this hand-in"], function()
+		if UI.GuideCarried(r.psQuest) then F:Hide() end
+	end)
+	r.GuideMe.psPadLabel = r.GuideMe.psTip
 	r.Abandon = W.Button(r, L["Abandon"], function(self)
 		if not ns.Compat.AskAbandonQuest(self.psQuest) then ns.Print(L["Abandon it from your quest log."]) end
 	end, { ghost = true, danger = true, height = 24 })
@@ -299,8 +298,7 @@ function UI.LayoutQuestRoom()
 		r:SetWidth(rowW)
 		r.Title:SetText(u.title or ("#" .. u.quest))
 		r.psTip = nil
-		local known = false
-		local xp
+		local xp, known = nil, false
 		if mode == "later" then
 			-- A later guide hands it in: kept, no Abandon.
 			r.Why:SetText(laterWhy(u))
@@ -335,7 +333,7 @@ function UI.LayoutQuestRoom()
 		-- The visible buttons, right to left: on the finished-quest lists the
 		-- quest's Guide me (only where its hand-in's place is known: no arrow
 		-- that leads nowhere) takes the right edge and other icons go to its
-		-- left, then Abandon. Both lines fit to the left of them all.
+		-- left, then Abandon. The XP left of them all; both lines fit to its left.
 		dungeonButton(r, u.quest)
 		r.GuideMe:SetShown(carried and known)
 		local right, buttonW = nil, 0
@@ -346,8 +344,6 @@ function UI.LayoutQuestRoom()
 				right, buttonW = b, buttonW + b:GetWidth() + (buttonW > 0 and 6 or 8)
 			end
 		end
-		local textW = rowW - buttonW
-		-- The XP left of the leftmost button (the dungeon mark, else Abandon), else at the row's end.
 		r.XP:ClearAllPoints()
 		r.XP:SetText(xp or "")
 		r.XP:SetShown(xp ~= nil)
@@ -355,8 +351,9 @@ function UI.LayoutQuestRoom()
 			if right then r.XP:SetPoint("RIGHT", right, "LEFT", -8, 0) else r.XP:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
 			local xpW = math.ceil(r.XP:GetStringWidth())
 			r.XP:SetWidth(xpW)
-			textW = textW - xpW - 8
+			buttonW = buttonW + xpW + 8
 		end
+		local textW = rowW - buttonW
 		r.Title:SetWidth(textW)
 		r.Why:SetWidth(textW)
 		r.Abandon.psQuest, r.psQuest = u.quest, u.quest
