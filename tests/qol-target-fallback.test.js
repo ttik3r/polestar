@@ -511,3 +511,27 @@ test('walking into the radius of the step\'s NPC puts it before the Along the wa
 	`);
 	assert.deepEqual(rows.map(outcome), [['Sunscale Lashtail', 8, 1], ['Gazlowe', 1, 1]]);
 });
+
+test('a visible listed mob takes priority in the button macro without moving the trip NPC row', () => {
+	const [before, visible, gone] = run(`
+		set("targetSimple", false)
+		q.Nav.Trip = function() return { npc = { name = "Harick Boulderdrum" } } end
+		q.step({ { t = "kill", target = "Skeletal Fiend" } })
+		local function press()
+			world(unit("Harick Boulderdrum"), unit("Skeletal Fiend", true))
+			q.keyClick(PolestarTargetButton)
+			emit({ B.rows[1].Name:GetText(), q.target.name })
+			q.target = false
+		end
+		press()
+		q.units.nameplate2 = { name = "Skeletal Fiend" }
+		stub.fire("NAME_PLATE_UNIT_ADDED", "nameplate2"); stub.runTimers()
+		press()
+		q.units.nameplate2 = nil
+		stub.fire("NAME_PLATE_UNIT_REMOVED", "nameplate2"); stub.runTimers()
+		press()
+	`);
+	assert.deepEqual(before, ['Harick Boulderdrum', 'Harick Boulderdrum']);
+	assert.deepEqual(visible, ['Harick Boulderdrum', 'Skeletal Fiend']);
+	assert.deepEqual(gone, before);
+});
