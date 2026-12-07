@@ -440,7 +440,7 @@ emit({ first = first, titles = titles(), live = live() })
 #[test]
 fn the_guide_window_puts_why_on_the_step_and_keeps_the_way_back_and_the_order_in_its_menu() {
 	// The whole addon: the empty window's link; why the first quest is first as one line under the step's header; the menu's
-	// Turn on / Turn off (the guide it goes back to in its tooltip) and the three orders; a quest line's
+	// Turn on / Turn off (the guide it goes back to in its tooltip) and the order in use, a click on to the next; a quest line's
 	// right-click rows (pin, leave out; no Skip, which skips the quest in every guide).
 	let out = run_with(
 		r#"
@@ -470,7 +470,12 @@ for _, it in ipairs(F.RowItems(7001) or {}) do rowsOn[#rowsOn + 1] = it.text end
 F.Stop()
 stub.advance(1)
 local after = E.GetGuide().id
-emit({ menuOff = menuOff, rowsOff = rowsOff, why = why, menuOn = menuOn, checked = checked, tipOff = tipOff, rowsOn = rowsOn, after = after })
+assert(F.Start())
+stub.advance(1)
+local order = F.MenuItems()[2]
+order.onClick()
+local cycled = { order.icon, F.Pick(), F.MenuItems()[2].text }
+emit({ menuOff = menuOff, rowsOff = rowsOff, why = why, menuOn = menuOn, tipOff = tipOff, rowsOn = rowsOn, after = after, cycled = cycled })
 "#,
 		&Opts { files: None, ..Default::default() },
 	);

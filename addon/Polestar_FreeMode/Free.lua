@@ -1289,17 +1289,15 @@ function Free.MenuItems()
 		return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
 			onClick = function() Free.Toggle() end } }
 	end
-	local items = {}
-	items[1] = { text = L["Free mode page"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
-		onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end }
-	local back = Free.ReturnTitle()
-	items[2] = { text = L["Turn off Free mode"], icon = "close", onClick = Free.Stop,
-		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
-	local rule = Free.Pick()
 	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"],
 		xp = Free.Maxed() and L["Order: best rewards first"] or L["Order: most XP a minute first"] }
-	for _, r in ipairs(Free.ORDERS) do
-		items[#items + 1] = { text = ORDER_ROW[r], icon = "sliders", checked = r == rule, tip = Free.PickRule(r), onClick = function() Free.SetPick(r) end }
+	local order = { icon = "reload", keepOpen = true }
+	local function show(rule) order.rule, order.text, order.tip = rule, ORDER_ROW[rule], Free.PickRule(rule) end
+	show(Free.Pick())
+	order.onClick = function()
+		local rule = Free.NextPick(order.rule)
+		Free.SetPick(rule)
+		show(rule)
 	end
 	local items = {
 		{ text = L["Free mode settings"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
