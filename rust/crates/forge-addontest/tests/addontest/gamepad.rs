@@ -920,7 +920,7 @@ fn installs_helper_tiles_the_d_pad_reaches_them_and_a_switches_one() {
 }
 
 // Make room in your quest log with a log of thirty quests (UI/QuestRoom.lua): its rows scroll inside the window,
-// and the d-pad walking down them to the last row's Abandon scrolls the list so the focus stays in sight.
+// and the d-pad walking down them to the last row scrolls the list so the focus stays in sight.
 #[test]
 fn make_room_with_a_full_log_the_d_pad_reaches_the_last_row_and_the_list_scrolls_to_keep_it_in_sight() {
 	let out = run(r#"
@@ -931,7 +931,7 @@ fn make_room_with_a_full_log_the_d_pad_reaches_the_last_row_and_the_list_scrolls
 		UI.ShowQuestRoom()
 		stub.advance(0.3)
 		local F = PolestarQuestRoom
-		local last = F.rows[30].Abandon
+		local last = F.rows[30].Check
 		local reached = false
 		for _ = 1, 60 do
 			if G.Focused(F) == last then reached = true break end
