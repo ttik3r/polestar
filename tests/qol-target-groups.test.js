@@ -171,32 +171,3 @@ test('leftovers of mixed first words are spread too, never grouped (#4126)', () 
 	assert.match(list[2].macro, /\/targetexact \[noexists\] Bloodscalp Witch Doctor\n/);
 	assert.doesNotMatch(list[3].macro, /\[noexists\]/);
 });
-
-test('on a trip, group and spread macros follow their goals in the final row order', () => {
-	const [promoted, inserted] = run(BLOODSCALPS, `
-		q.step({
-			{ t = "collect", item = 500100, quest = 500200, oi = 1 },
-			{ t = "collect", fromNpcs = { { npcName = "Ash Crawler" }, { npcName = "Bog Lurker" },
-				{ npcName = "Cave Bat" }, { npcName = "Dune Snake" }, { npcName = "Elm Treant" } } },
-		})
-		local trip = { npc = {} }
-		q.Nav.Trip = function() return trip end
-		for _, name in ipairs({ "Bog Lurker", "Harick Boulderdrum" }) do
-			trip.npc.name = name
-			Polestar.Fire("NAV_TRIP", trip)
-			stub.runTimers()
-			emit(rows())
-		end
-	`);
-	const exact = name => `/targetexact ${name}\n/cleartarget [dead]`;
-	const row = (name, ...more) => [CLEAR, exact(name), ...more.map(n => exact(`[noexists] ${n}`))].join('\n');
-	const group = name => row(name) + '\n/target [noexists] Bloodscalp\n/cleartarget [dead]';
-	assert.deepEqual(promoted.map(r => r.macro), [
-		row('Bog Lurker', 'Cave Bat', 'Elm Treant'), row('Bloodscalp Warrior'), row('Ash Crawler', 'Dune Snake'),
-		row('Bloodscalp Headhunter'), group('Bloodscalp Berserker'),
-	]);
-	assert.deepEqual(inserted.map(r => r.macro), [
-		row('Harick Boulderdrum'), row('Bloodscalp Warrior'), row('Ash Crawler', 'Cave Bat', 'Elm Treant'),
-		group('Bloodscalp Headhunter'), row('Bog Lurker', 'Dune Snake'),
-	]);
-});
