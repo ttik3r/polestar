@@ -207,7 +207,9 @@ function UI.GuideWindowScene(band)
 		paintFade(self.Fade)
 	end
 	local G = UI.GuideFrame.Copy(c, SAMPLE)
-	c.Copy, c.Window = G, G.frame
+	local box = CreateFrame("Frame", nil, c)
+	box:EnableMouse(false)
+	c.Copy, c.Window, c.WindowBox = G, G.frame, box
 
 	-- Every setting applied to the copy anew and its sample drawn; the parts
 	-- it made since take their hotspots and lights.
@@ -230,10 +232,10 @@ function UI.GuideWindowScene(band)
 		local F = G.frame
 		-- What a layout hangs under the window (G.Below) is in the box too.
 		local w, y = F:GetWidth(), F:GetHeight() + (G.Below and G.Below() or 0)
-		-- Tabs drawn outside the window (guideWindow.tabStyle "edge", "strip", "stripRight") keep their room in the box.
-		local ol, ot, oR = G.TabsOutside()
+		-- Tabs drawn outside the window (guideWindow.tabStyle "edge", "strip") keep their room in the box.
+		local ol, ot = G.TabsOutside()
 		local s = (tonumber(ns.Get("ui.scale")) or 1) * band:TrueScale()
-		local k = s * min(1, (width - 32) / ((w + ol + oR) * s))
+		local k = s * min(1, (width - 32) / ((w + ol) * s))
 		local room = (self.psHeight - 8) / k - ot
 		local placed = G.Placed()
 		local at, rowsFoot = {}, 0
@@ -250,9 +252,16 @@ function UI.GuideWindowScene(band)
 			drop = rawget(self, "psTopAligned") and 0 or (room - y) / 2
 		end
 		local snap = ns.UI.Preview.Snap
+		local fx = snap(F, (width / k - w - ol) / 2 + ol)
+		local fy = snap(F, scroll - drop - ot)
 		F:SetScale(k)
 		F:ClearAllPoints()
-		F:SetPoint("TOPLEFT", self, "TOPLEFT", snap(F, (width / k - w - ol - oR) / 2 + ol), snap(F, scroll - drop - ot))
+		F:SetPoint("TOPLEFT", self, "TOPLEFT", fx, fy)
+		local top = min(0, fy * k)
+		local bottom = max(-self.psHeight, fy * k - F:GetHeight() * k)
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", self, "TOPLEFT", fx * k, top)
+		box:SetSize(max(1, w * k), max(1, top - bottom))
 		self.psScale, self.psScroll = k, scroll
 		local seen = scroll + self.psHeight / k
 		for _, p in ipairs(placed) do
@@ -328,7 +337,7 @@ function UI.GuideWindowScene(band)
 			bars[#bars + 1] = b.Label
 			bars[#bars + 1] = b.Range
 		end
-		local window, moving = { F }, { person }
+		local window, moving = { c.WindowBox or F }, { person }
 		for _, r in ipairs(rows) do moving[#moving + 1] = r end
 		local details = { P.after.Text }
 		for _, s in ipairs(subs) do details[#details + 1] = s end
@@ -366,7 +375,7 @@ function UI.GuideWindowScene(band)
 			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
 			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
-			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = texts, ["ui.notesOpen"] = { P.tip },
+			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
 			-- The cards stand round the window: the window lights.
 			["guideWindow.cardsPlace"] = window,
@@ -427,9 +436,9 @@ local function buildPreview(view)
 		local s = (tonumber(ns.Get("ui.scale")) or 1) * self:TrueScale()
 		-- Drawn first: its natural size at its own scale.
 		G:Draw()
-		local ol, ot, oR = G.Copy.TabsOutside()
+		local ol, ot = G.Copy.TabsOutside()
 		local below = G.Copy.Below and G.Copy.Below() or 0
-		local winW, winH = (G.Window:GetWidth() + ol + oR) * s, (G.Window:GetHeight() + ot + below) * s
+		local winW, winH = (G.Window:GetWidth() + ol) * s, (G.Window:GetHeight() + ot + below) * s
 		local room = self.psRoom and max(60, self.psRoom - 2 * P.BAND_PAD - P.LINE_GAP - P.LINE_H) or winH + 8
 		-- Whole: its height and the 8 its crop keeps under it, smaller to fit
 		-- the room (the band scales it, down to 60%); taller still, the room, cut.
@@ -649,8 +658,8 @@ local SPECS = {
 			help = L["When another open tab's next step is close, a card above the step names that tab. Click it to switch."],
 			search = "other tab, nearby, close, switch tab, tabs, alert, card" },
 		{ kind = "dropdown", key = "guideWindow.tabStyle", label = L["Tab style"], new = "0.4.0", disabled = offKey("tabs"),
-			help = L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left or right side. Default follows the layout."],
-			search = "tab style, tabs, switcher, dropdown, edge tabs, side strip, vertical tabs, title menu, right side, left side, default",
+			help = L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout."],
+			search = "tab style, tabs, switcher, dropdown, edge tabs, side strip, vertical tabs, title menu, default",
 			-- Default: nothing saved, so the layout's style shows (Atlas: down the
 			-- left side) and follows the layout when it changes.
 			get = function()
@@ -663,14 +672,14 @@ local SPECS = {
 			choices = function()
 				local names = {
 					underline = L["Above the step bar"], switcher = L["Title menu"],
-					edge = L["On the top edge"], strip = L["Down the left side"], stripRight = L["Down the right side"],
+					edge = L["On the top edge"], strip = L["Down the left side"],
 				}
 				local def = ns.GetDefault("guideWindow.tabStyle")
 				local d = names[def]
 				-- The default's own style is Default: picked by name it would save
 				-- nothing (ns.Set keeps no default) and read back as Default.
 				local list = { { value = "default", label = d and string.format(L["Default (%s)"], d) or L["Default"] } }
-				for _, v in ipairs({ "underline", "switcher", "edge", "strip", "stripRight" }) do
+				for _, v in ipairs({ "underline", "switcher", "edge", "strip" }) do
 					if v ~= def then list[#list + 1] = { value = v, label = names[v] } end
 				end
 				return list
@@ -712,9 +721,6 @@ local SPECS = {
 		{ kind = "toggle", key = "ui.wholeStep", label = L["Show the whole step"],
 			help = L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."],
 			search = "whole step, every goal, all goals, one person at a time, hub, expand" },
-		{ kind = "toggle", key = "ui.goalDropChance", label = L["Drop chance on goals"],
-			help = L["A goal to collect a quest item shows how often it drops, in front of its count: \"Centaur Ear 20% · 3/15\"."],
-			search = "drop chance, drop rate, loot chance, percent, collect, quest item" },
 		{ kind = "toggle", key = "guideWindow.foldDone", label = L["Fold finished goals"], new = "0.4.4",
 			-- Only a layout that keeps finished goals in place (its defaults name it) offers it.
 			disabled = function()
