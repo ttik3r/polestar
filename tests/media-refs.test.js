@@ -1,8 +1,7 @@
 'use strict';
 // Every texture shipped in addon/Polestar/Media is used: its name appears in
-// the Lua, XML or TOC of the addon or of a folder that draws with core's
-// Media (Polestar_Options, the settings window; Polestar_FreeMode), as a
-// quoted name or the end of a path, or it
+// the Lua, XML or TOC of the addon, of the settings window (Polestar_Options)
+// or of Free mode (Polestar_FreeMode), both of which draw with core's Media, as a quoted name or the end of a path, or it
 // is a goal verb's icon, which Theme.lua builds as "icon-" .. verb, or a
 // profession's glyph, which UI.lua builds as "prof-" .. name from
 // UI.PROFESSION_GLYPH (the guide tabs, the arrow's rest glyph), or a map
