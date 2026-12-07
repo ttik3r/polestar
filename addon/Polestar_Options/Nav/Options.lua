@@ -1,8 +1,8 @@
 -- The Nav modules' rows (docs/ARCHITECTURE.md, "Options registry"), in the
--- modules' order (Nav/Nav.xml): Journey, Nearby, Alerts, Handoff, PathLab.
+-- modules' order (Nav/Nav.xml): Journey, Nearby, Alerts, Handoff.
 -- Guide > Arrow & routes (Routes, Along the route, Getting around), their
 -- references on Quality of Life > Travel > Hearth and travel, and Integrations
--- (TomTom, Shortest Path Forever, PathLab). The travel button (Prompts) sits beside
+-- (TomTom, Shortest Path Forever). The travel button (Prompts) sits beside
 -- the action set's Hearthstone, on the Buttons page, Questing > Buttons and
 -- Hearth and travel (QoL/Options.lua). Part of
 -- the settings' addon: none of it is in memory before the settings open.
@@ -109,21 +109,6 @@ if Nav.handoff then
 			{ kind = "toggle", key = "nav.spfHandoff", label = L["Hand guiding to Shortest Path Forever"],
 				help = L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."],
 				needs = Nav.handoff.Available },
-		},
-	})
-end
--- PathLab (Nav/PathLab.lua): Integrations > PathLab. Greyed out while PathLab is not loaded (saying so) or
--- Walk real paths is off (its walks replace that engine's).
-if Nav.pathlab then
-	local P = Nav.pathlab
-	local help = L["The arrow and the route lines follow PathLab's path on the walk you are on, in place of Polestar's own. Polestar still plans the trip, flights and boats included. A walk PathLab finds no way for, Polestar walks itself. Needs Walk real paths."]
-	if not P.Available() then help = help .. " " .. L["Greyed out: PathLab is not loaded."] end
-	register({
-		page = L["Integrations"], section = "PathLab",
-		controls = {
-			{ kind = "toggle", key = "nav.pathlabWalk", label = L["Walk PathLab's paths"], help = help,
-				search = "pathlab, pathfinding, walking path, route lines",
-				disabled = function() return not P.Available() or not ns.Get("nav.navRouting") end },
 		},
 	})
 end

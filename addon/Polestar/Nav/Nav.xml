@@ -26,5 +26,4 @@
 	<Script file="Prompts.lua"/>
 	<Script file="Alerts.lua"/>
 	<Script file="Handoff.lua"/>
-	<Script file="PathLab.lua"/>
 </Ui>

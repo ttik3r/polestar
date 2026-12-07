@@ -4202,9 +4202,6 @@ L["ForeverDB's leveling builds, adapted to level 30"] = "ForeverDB 的練等配�
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "交由 Shortest Path Forever 導引"
 L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "由 Shortest Path Forever 的箭頭、路線與旅程帶你前往每個目標。Polestar 的箭頭、路線線條、旅程步驟、旅行按鈕、交通提醒、地圖點擊與 /way 會讓開；指南視窗與地圖標記保留。關閉：由 Polestar 導引，僅在你於 Shortest Path Forever 中開始的旅程進行時讓開。"
-L["Walk PathLab's paths"] = "走 PathLab 的路徑"
-L["The arrow and the route lines follow PathLab's path on the walk you are on, in place of Polestar's own. Polestar still plans the trip, flights and boats included. A walk PathLab finds no way for, Polestar walks itself. Needs Walk real paths."] = "目前步行路段上，箭頭與路線線條沿 PathLab 的路徑，而非 Polestar 自己的路徑。旅程仍由 Polestar 規劃，包括飛行與乘船。PathLab 找不到路徑的路段，由 Polestar 自行尋路。需要開啟「走實際路徑」。"
-L["Greyed out: PathLab is not loaded."] = "已變灰：PathLab 未載入。"
 
 -- Core/Import.lua
 L["Imported"] = "已匯入"

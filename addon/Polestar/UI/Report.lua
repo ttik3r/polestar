@@ -297,8 +297,7 @@ end
 -- How the arrow is set to route, so a pathing report says which router and
 -- style it came from: the route style (nav.routeStyle) as its setting's own
 -- word, then only the settings that differ from the defaults (walking maps
--- off, the travel planner off, guiding handed to Shortest Path Forever, the
--- arrow's walks asked of PathLab,
+-- off, the travel planner off, guiding handed to Shortest Path Forever,
 -- paused, "armed" or "inside"). The words stay English, like "yd":
 -- whoever fixes the bug reads them. After the Where line, so the bug bot
 -- still finds Arrow and Where by position.
@@ -309,7 +308,6 @@ local function routesLine()
 	if ns.Get("nav.travel") == false then parts[#parts + 1] = "travel planner off" end
 	local N = ns.Nav
 	if N and N.HandedOff and N.HandedOff() then parts[#parts + 1] = "handed to Shortest Path Forever" end
-	if N and N.pathlab and N.pathlab.Walking() then parts[#parts + 1] = "walks by PathLab" end
 	-- Paused (Core/Init.lua): the arrow drops the guide's waypoint meanwhile.
 	local paused = ns.Paused and ns.Paused()
 	if paused then parts[#parts + 1] = "paused " .. paused end

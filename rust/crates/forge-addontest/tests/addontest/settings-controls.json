@@ -2408,14 +2408,6 @@
    "at": [
     "Guide > Window > Dynamic Questing"
    ]
-  },
-  {
-   "id": "nav.pathlabWalk",
-   "kind": "toggle",
-   "label": "Walk PathLab's paths",
-   "at": [
-    "Integrations > PathLab"
-   ]
   }
  ],
  "0.4.4.2": [

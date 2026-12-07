@@ -4214,9 +4214,6 @@ L["ForeverDB's leveling builds, adapted to level 30"] = "Builds de montée en ni
 -- Nav/Handoff.lua
 L["Hand guiding to Shortest Path Forever"] = "Confier le guidage à Shortest Path Forever"
 L["Shortest Path Forever's arrow, route and journey take you to each goal. Polestar's arrow, route lines, journey steps, travel button, transport alerts, map clicks and /way step aside; the guide window and map pins stay. Off: Polestar guides, and steps aside only while a journey you started in Shortest Path Forever runs."] = "La flèche, l'itinéraire et le trajet de Shortest Path Forever vous mènent à chaque objectif. La flèche de Polestar, ses lignes d'itinéraire, les étapes du trajet, le bouton de voyage, les alertes de transport, les clics sur la carte et /way s'effacent ; la fenêtre du guide et les marques de la carte restent. Désactivé : Polestar guide, et ne s'efface que pendant un trajet lancé dans Shortest Path Forever."
-L["Walk PathLab's paths"] = "Suivre les chemins de PathLab"
-L["The arrow and the route lines follow PathLab's path on the walk you are on, in place of Polestar's own. Polestar still plans the trip, flights and boats included. A walk PathLab finds no way for, Polestar walks itself. Needs Walk real paths."] = "La flèche et les lignes d'itinéraire suivent le chemin de PathLab sur la marche en cours, à la place de celui de Polestar. Polestar planifie toujours le trajet, vols et bateaux compris. Pour une marche sans chemin dans PathLab, Polestar cherche lui-même. Nécessite Suivre les vrais chemins."
-L["Greyed out: PathLab is not loaded."] = "Grisé : PathLab n'est pas chargé."
 
 -- Core/Import.lua
 L["Imported"] = "Importés"

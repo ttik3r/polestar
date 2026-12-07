@@ -1,12 +1,11 @@
 -- env: eui
 -- The Integrations page (Polestar_Options/UI/Options.lua: EllesmereUI, Spoken; Nav/Journey.lua: TomTom;
--- Nav/Handoff.lua: Shortest Path Forever; Nav/PathLab.lua: PathLab; UI/QuestieTurnIns.lua: Questie), each with the
--- addon it works with: EllesmereUI installed before Polestar loads (theme.rs), Spoken Quests loaded, TomTom,
--- Shortest Path Forever, PathLab and Questie's tracker faked from the APIs Polestar calls (nav-journey.rs,
--- nav-handoff.rs, tests/nav-pathlab.test.js, route-plan.rs), and a guide loaded at an accept step with a quest ready
--- to hand in.
+-- Nav/Handoff.lua: Shortest Path Forever; UI/QuestieTurnIns.lua: Questie), each with the addon it works with:
+-- EllesmereUI installed before Polestar loads (theme.rs), Spoken Quests loaded, TomTom, Shortest Path Forever and
+-- Questie's tracker faked from the APIs Polestar calls (nav-journey.rs, nav-handoff.rs, route-plan.rs), and a
+-- guide loaded at an accept step with a quest ready to hand in.
 local w, T, N, GF
-local body, row, spf, pathlab
+local body, row, spf
 local function rgb(t) local r, g, b = t:GetVertexColor(); return { r, g, b } end
 -- Shortest Path Forever's API v1 (its docs/api.md), as nav-handoff.rs fakes it: the journey it guides.
 local function fakeSpf()
@@ -28,15 +27,6 @@ local function fakeSpf()
 	function A.Ended() return nil end
 	function A.Estimate() return 60 end
 	ShortestPathForever = { API = A }
-end
--- PathLab's PathlabAPI.FindWorldPath (Pathlab's Way.lua, "For addon authors"): a walk found at once, three points.
-local function fakePathlab()
-	pathlab = { asked = 0 }
-	PathlabAPI = { version = 2, FindWorldPath = function(map, sx, sy, gx, gy, callback)
-		pathlab.asked = pathlab.asked + 1
-		callback({ map = map, kind = "walk", points = { { x = sx, y = sy }, { x = (sx + gx) / 2, y = sy }, { x = gx, y = gy } } })
-		return true
-	end }
 end
 -- Questie's tracker with one row: a quest ready to hand in (route-plan.rs).
 local function fakeQuestie()
@@ -73,7 +63,6 @@ return {
 		body:SetText("Hello")
 		stub.addonsLoaded.Spoken_Quests = true
 		fakeSpf()
-		fakePathlab()
 		fakeQuestie()
 	end,
 	settle = 0.3,
@@ -124,13 +113,6 @@ return {
 		["nav.spfHandoff"] = { reload = false, probe = function()
 			stub.advance(0.3)
 			return { handed = N.HandedOff(), journey = spf.owner or false, arrow = N.arrow.frame and N.arrow.frame:IsShown() or false }
-		end },
-		-- The arrow's walks asked of PathLab: its find is the walking engine's source while on. Its API is faked here
-		-- after the login (setup), as Shortest Path Forever's is.
-		["nav.pathlabWalk"] = { reload = false, probe = function()
-			stub.advance(0.3)
-			return { walking = N.pathlab.Walking(), source = N.walk.source ~= nil,
-				arrow = N.arrow.frame and N.arrow.frame:IsShown() or false }
 		end },
 		["routePlan.questie"] = function() return row.label:GetText() end,
 	},
