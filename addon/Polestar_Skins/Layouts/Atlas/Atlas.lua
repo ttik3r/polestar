@@ -87,8 +87,6 @@ function Core.goalProgress(goal)
 	local p = goal.progress
 	return p and p.max and (p.cur or 0) .. "/" .. p.max or nil
 end
--- An open collect goal's drop chance ("20%", "5–40%"; UI.GoalDropChance), or nil.
-function Core.goalDropChance(goal) local u = ui(); return u and u.GoalDropChance and u.GoalDropChance(goal) or nil end
 function Core.questTitle(quest) local u = ui(); return u and u.QuestTitle and u.QuestTitle(quest) or nil end
 function Core.mapName(map) local u = ui(); return u and u.MapName and u.MapName(map) or nil end
 -- A place's name as the window gives it (UI.PlaceName: never a continent's for a place with no zone map of its own).
@@ -2536,9 +2534,7 @@ local function rowBack(row)
 		own._font, own._set = nil, nil
 	end
 	if own.count then own.count:Hide() end
-	if own.chance then own.chance:Hide() end
 	row.psLevelWidth, row.psRightMin, row.psSkinCount, row.psSkinCountInset = nil, nil, nil, nil
-	row.psSkinCountUnder = nil
 	if own._single then
 		row.Text:SetWordWrap(true)
 		row.Text:SetMaxLines(2)
@@ -2561,11 +2557,21 @@ onLeave(function(parts)
 end)
 
 -- Sub-text `sub` without its line `line` (both as shown, colours aside):
--- nil when nothing is left.
+-- nil when nothing is left. A line that starts with it and goes on (the
+-- spots line, then the drop chance: UI.GoalSubline) keeps the rest, its
+-- first letter raised.
 local function dropLine(sub, line)
 	local want, out = plainText(line), {}
+	local sep = "  \194\183  "
 	for l in (sub .. "\n"):gmatch("(.-)\n") do
-		if plainText(l) ~= want then out[#out + 1] = l end
+		local p = plainText(l)
+		if p:sub(1, #want + #sep) == want .. sep then
+			local rest = p:sub(#want + #sep + 1)
+			local first = rest:match("^[%z\1-\127\194-\244][\128-\191]*") or ""
+			out[#out + 1] = Core.upper(first) .. rest:sub(#first + 1)
+		elseif p ~= want then
+			out[#out + 1] = l
+		end
 	end
 	return #out > 0 and table.concat(out, "\n") or nil
 end
@@ -2638,9 +2644,8 @@ end
 local function countColumn(row, goal, info)
 	local own = store(row)
 	-- A reused row keeps no count, nor room for one, it no longer shows.
-	row.psRightMin, row.psSkinCountUnder = nil, nil
+	row.psRightMin = nil
 	if own.count then own.count:Hide() end
-	if own.chance then own.chance:Hide() end
 	if row.Check and row.Check:IsShown() then
 		row.Check:SetAlpha(0)
 		row.Check:Disable()
@@ -2656,12 +2661,6 @@ local function countColumn(row, goal, info)
 		count = (not info.skipped and row.psCountText) or oneCount(goal, info)
 		if row.psCountText and row.psCountCol then row.psCountCol:Hide() end
 		if not count then return end
-	end
-	-- An open collect goal's drop chance (UI.GoalDropChance) leaves the line too: under the count, smaller.
-	local chance = Core.goalDropChance(goal)
-	if chance then
-		local left, n = text:gsub("%s*|c%x%x%x%x%x%x%x%x" .. chance:gsub("%p", "%%%0") .. "[^|]*|r", "", 1)
-		if n > 0 then row.Text:SetText(left) else chance = nil end
 	end
 	if not own.count then
 		own.count = row:CreateFontString(nil, "OVERLAY")
@@ -2681,20 +2680,6 @@ local function countColumn(row, goal, info)
 	own.count:SetPoint("TOP", row.Text, "TOP", 0, 0)
 	own.count:SetPoint("RIGHT", row, "RIGHT", -right, 0)
 	own.count:Show()
-	if chance then
-		if not own.chance then
-			own.chance = row:CreateFontString(nil, "OVERLAY")
-			own.chance:SetJustifyH("RIGHT")
-		end
-		Theme.Font(own.chance, "small")
-		own.chance:SetText(chance)
-		own.chance:SetTextColor(Theme.Color("textDim"))
-		own.chance:ClearAllPoints()
-		own.chance:SetPoint("TOPRIGHT", own.count, "BOTTOMRIGHT", 0, -1)
-		own.chance:Show()
-		-- Polestar's row layout (GF.MeasureRow) widens the column to it and grows the row where it hangs below.
-		row.psSkinCountUnder = own.chance
-	end
 	row.psSkinCount, row.psSkinCountInset = own.count, right
 end
 
@@ -2716,11 +2701,11 @@ on("guideRow", function(row, goal, info)
 end)
 
 -- After the rows are laid out: "Other" (the next spot) in the count's
--- column, on the line under the count (under its drop chance when shown).
+-- column, on the line under the count.
 on("guideLayout", function(parts)
 	for _, row in ipairs(parts.rows or {}) do
 		local own = stores[row]
-		local count = own and ((own.chance and own.chance:IsShown() and own.chance) or own.count)
+		local count = own and own.count
 		local alt = row.Alt
 		if row:IsShown() and alt and alt:IsShown() and alt.Icon then
 			local inset = (alt:GetWidth() - alt.Icon:GetWidth()) / 2
