@@ -1888,40 +1888,6 @@ function TL.extras(n)
 	end
 end
 
--- On the way to an NPC the player picked (Nav.Trip's npc: a nearby service
--- such as Repair, a trainer), that NPC first among the names, as an NPC
--- goal's (#4872): the arrow leads there, so the target button and the list
--- name it. A name already there moves to the front; a new one takes the
--- last place when the names are full.
-function TL.tripFirst()
-	local Nav = ns.Nav
-	local trip = Nav and Nav.Trip and Nav.Trip()
-	local who = trip and trip.npc
-	-- In the client's language by its id where Polestar.Names has it (a
-	-- nearby service's name is the Codex's).
-	local N = ns.Names
-	local name = who and ((who.id and N and N.Npc and N.Npc(who.id)) or who.name)
-	if not Buttons.MacroSafeName(name) then return end
-	local n, at = #names, nil
-	for k = 1, n do
-		if names[k] == name then at = k end
-	end
-	if not at then
-		at = math.min(n + 1, TL.cap)
-		names[at], nameVerb[at], nameNpc[at], nameSpecial[at] = name, "talk", who.id, false
-		-- No goal of its own: no names left over for its row.
-		TL.goalOf[at] = nil
-		TL.more[at] = wipe(TL.more[at] or {})
-		TL.moreMark[at] = wipe(TL.moreMark[at] or {})
-		if TL.keep and not TL.info[name] then TL.info[name] = { npc = who.id } end
-	end
-	for _, list in ipairs({ names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark, TL.goalOf }) do
-		local v = list[at]
-		for k = at, 2, -1 do list[k] = list[k - 1] end
-		list[1] = v
-	end
-end
-
 -- TL.group[k]: the word name k's row stands for with the rest of its goal,
 -- or false. A goal with more kinds than the list has rows (eleven creatures
 -- drop Bloodscalp Ears, #4842) leaves the rest to ride on its rows (#4126),
@@ -1992,6 +1958,41 @@ function TL.spread(g, k)
 		local j = rows[(p - 1) % m + 1]
 		local at = #more[j] + 1
 		more[j][at], marks[j][at] = names[p], flags[p]
+	end
+end
+
+-- On the way to an NPC the player picked (Nav.Trip's npc: a nearby service
+-- such as Repair, a trainer), that NPC first among the names, as an NPC
+-- goal's (#4872): the arrow leads there, so the target button and the list
+-- name it. A name already there moves to the front; a new one takes the
+-- last place when the names are full.
+function TL.tripFirst()
+	local Nav = ns.Nav
+	local trip = Nav and Nav.Trip and Nav.Trip()
+	local who = trip and trip.npc
+	-- In the client's language by its id where Polestar.Names has it (a
+	-- nearby service's name is the Codex's).
+	local N = ns.Names
+	local name = who and ((who.id and N and N.Npc and N.Npc(who.id)) or who.name)
+	if not Buttons.MacroSafeName(name) then return end
+	local n, at = #names, nil
+	for k = 1, n do
+		if names[k] == name then at = k end
+	end
+	if not at then
+		at = math.min(n + 1, TL.cap)
+		names[at], nameVerb[at], nameNpc[at], nameSpecial[at] = name, "talk", who.id, false
+		-- No goal of its own: no names left over for its row.
+		TL.more[at] = wipe(TL.more[at] or {})
+		TL.moreMark[at] = wipe(TL.moreMark[at] or {})
+		if TL.keep and not TL.info[name] then TL.info[name] = { npc = who.id } end
+		TL.group[at] = false
+	end
+	-- TL.group too: TL.groups ran on the names in their old order.
+	for _, list in ipairs({ names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark, TL.group }) do
+		local v = list[at]
+		for k = at, 2, -1 do list[k] = list[k - 1] end
+		list[1] = v
 	end
 end
 
@@ -2132,8 +2133,8 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		local firstStepNpc = aimedNpc and goalNames[1][1] and 2 or 1
 		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark, TL.goalOf) end
 	end
-	if npcs then TL.tripFirst() end
 	TL.groups(names, #names)
+	if npcs then TL.tripFirst() end
 	TL.keep = false
 	return names, nameVerb, nameNpc, nameSpecial, TL.more
 end
