@@ -545,19 +545,6 @@ local SPECS = {
 		{ kind = "slider", key = "guideWindow.padding", label = L["Padding"], min = -6, max = 16, step = 1, format = signedPx, new = NEW,
 			help = L["Room between the window's edges and its text, on top of the skin's."],
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
-		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
-			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
-		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
-			disabled = function() return not ns.Get("ui.compact") end,
-			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
-			search = "party, group, sync, wait, go on without them, compact mode, party line" },
-		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
-			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."],
-			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
-		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], child = true, new = "0.4.5",
-			disabled = function() return not ns.Get("ui.minimal") end,
-			help = L["In super compact each goal stands on a rounded pill of its own over the world, with no window behind it."],
-			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
 	} },
 	{ page = PAGE, tab = L["Window"], section = L["Behaviour"], controls = {
 		{ kind = "dropdown", key = "ui.combat", label = L["In combat"], help = L["What the window does while you fight."],
@@ -903,6 +890,24 @@ local SPECS = {
 			help = L["The line above the progress bar: on pace for a level by a step, or how far behind the route you are."],
 			search = "pace, on pace, behind, level by step, xp line, progress text, hide pace" },
 	} },
+	-- Compact, the two smaller modes of the window, each with what it keeps.
+	{ page = PAGE, tab = L["Compact"], tabIcon = "compact", section = L["Compact"], controls = {
+		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
+			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.compact") end,
+			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, party line" },
+	} },
+	{ page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = {
+		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
+			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."],
+			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
+		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.minimal") end,
+			help = L["In super compact each goal stands on a rounded pill of its own over the world, with no window behind it."],
+			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
+	} },
 }
 
 ---------------------------------------------------------------------------
@@ -1015,7 +1020,7 @@ if O and O.PresetCards and O.Ref then
 					help = L["How the window is put together. Your mode, skin and settings stay as they are; a layout you leave gives the window back as it was."] }),
 				O.SetupCards({ draw = drawSetupCard }),
 			} },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Mode"],
+		{ page = PAGE, tab = ESSENTIALS, section = L["Mode"], jump = { tab = L["Compact"], section = L["Compact"] },
 			controls = { O.PresetCards({ label = L["Mode"], presets = MODES,
 				help = L["How much of the window shows, in any layout. Right-click goes back to Full."],
 				search = "mode, full, compact, super compact, minimal, smaller window, smallest, one line" }) } },
@@ -1028,6 +1033,21 @@ if O and O.PresetCards and O.Ref then
 				R("dropdown", "ui.combat"), R("dropdown", "ui.instance") } },
 	}
 	for _, spec in ipairs(list) do SPECS[#SPECS + 1] = spec end
+	-- Atlas, right after Essentials and only while Atlas is the layout: the
+	-- settings only it (or a layout like it) offers, each a reference to its
+	-- row on Parts.
+	local function atlasOn()
+		local T = ns.Theme
+		return T and T.LayoutId and T.LayoutId() == "atlas" or false
+	end
+	local ATLAS = L["Atlas"]
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = ESSENTIALS, tabIcon = "layers", section = L["Cards"], shown = atlasOn,
+		jump = { tab = L["Parts"], section = L["Panels & cards"] },
+		controls = { R("dropdown", "guideWindow.cardsPlace"), R("toggle", "guideWindow.optional"), R("toggle", "guideWindow.whileHere"),
+			R("toggle", "guideWindow.alongTheWay"), R("toggle", "guideWindow.party") } }
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, section = L["Step & journey"], shown = atlasOn,
+		controls = { R("toggle", "guideWindow.foldDone"), R("slider", "guideWindow.lastSteps"), R("dropdown", "guideWindow.journeyStyle"),
+			R("dropdown", "guideWindow.tabStyle") } }
 end
 
 for _, spec in ipairs(SPECS) do

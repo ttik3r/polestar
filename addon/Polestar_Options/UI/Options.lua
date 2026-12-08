@@ -160,6 +160,18 @@ local function add(spec, builtin)
 		end
 		table.insert(p.tabs, 1, tab)
 	end
+	-- after = a tab's name: the tab stands right after that one (Atlas after
+	-- Essentials), wherever it was registered.
+	if spec.after and not tab.lead then
+		for i, t in ipairs(p.tabs) do
+			if t == tab then table.remove(p.tabs, i) break end
+		end
+		local at = #p.tabs + 1
+		for i, t in ipairs(p.tabs) do
+			if t.name == spec.after then at = i + 1 break end
+		end
+		table.insert(p.tabs, at, tab)
+	end
 	-- preview(host) -> frame with :Layout(width) -> height: the tab's live
 	-- preview, pinned over its rows (W.ShellPreview).
 	if spec.preview then tab.preview = spec.preview end
@@ -1159,7 +1171,8 @@ local function makeControl(parent, c)
 		w = W.Dropdown(parent, labelOf(c), c.key, choices, c.help, nil, opts)
 	elseif c.kind == "cards" then
 		local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
-		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid,
+			onCardRight = c.onCardRight })
 	elseif c.kind == "text" then
 		w = W.TextRow(parent, labelOf(c), c.key, c.help, { get = c.get, set = c.set, tip = c.tip })
 	elseif c.kind == "color" then
