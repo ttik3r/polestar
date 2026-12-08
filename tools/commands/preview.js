@@ -149,6 +149,35 @@ M.barContainers = { C }
 Polestar.QoL.XPMark.Refresh()`;
 }
 
+// The XP bar's completed quest XP (QoL/QuestXP.lua): four quests ready to hand in at level 54, 41,000 of 112,800 XP;
+// Blackrock Depths' two left out from the bar's right-click menu. open: "menu" (right-clicked) or "tooltip" (hovered).
+function questXPScene(open) {
+	return `${xpBarScene(55, 0.36)}
+UnitLevel = function() return 54 end
+local ids = { 4136, 4201, 3981, 4241 }
+local titles = { [4136] = "Ribbly Screwspigot", [4201] = "The Love Potion", [3981] = "Commander Gor'shak", [4241] = "Marshal Windsor" }
+local rewards = { [4136] = 5450, [4201] = 5450, [3981] = 4350, [4241] = 5450 }
+C_QuestLog = C_QuestLog or {}
+UnitXP = function() return 41000 end
+UnitXPMax = function() return 112800 end
+C_QuestLog.GetNumQuestLogEntries = function() return #ids end
+C_QuestLog.GetInfo = function(i) return { questID = ids[i], title = titles[ids[i]] } end
+C_QuestLog.IsOnQuest = function(id) return titles[id] ~= nil end
+C_QuestLog.ReadyForTurnIn = function(id) return titles[id] ~= nil end
+C_QuestLog.GetTitleForQuestID = function(id) return titles[id] end
+C_QuestLog.GetQuestObjectives = function() return {} end
+GetQuestLogRewardXP = function(id) return rewards[id] end
+GetAppropriateTooltip = function() return GameTooltip end
+local bar = StatusTrackingBarManager.barContainers[1].bars[4]
+local P = Polestar.QoL.QuestXP
+Polestar.QoL.QuestXP.frame = nil
+P.Refresh()
+P.frame:SetSize(565, 11)
+Polestar.QoL.XPMark.Refresh()
+P.SetCounted(3981, false); P.SetCounted(4241, false)
+${open === 'menu' ? 'stub.RunScript(bar, "OnMouseUp", "RightButton")' : 'preview.enableTooltips(); stub.RunScript(bar, "OnEnter")'}`;
+}
+
 const FONT_FILES = ['OpenSans-Regular.ttf', 'OpenSans-Bold.ttf', 'Inter-Regular.ttf', 'Inter-Medium.ttf', 'Inter-SemiBold.ttf', 'FiraSans-Regular.ttf', 'FiraSans-Medium.ttf', 'FiraSans-SemiBold.ttf'];
 // Fonts the preview cannot ship (EllesmereUI's, the client's) are set in the
 // nearest Inter weight; widths are measured in the same face that is drawn.
@@ -1549,6 +1578,20 @@ Polestar.UI.GuideFrame.UpdateXP()`;
 }
 const ATLAS = [{ name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
 const GUIDE_CARDS = ['PolestarGuideFrame', 'PolestarGuideFrameCards'];
+// A long step under a small height cap (#3007): nine goals, the last current, a long tip kept open, five steps of
+// Up next; Maximum height at 20 % of the screen.
+const CAP_SCENE = `local function G(t, f) f.t = t; return f end
+local goals = {}
+for i = 1, 9 do goals[i] = G("kill", { verb = "Kill", subject = "Mottled Boar " .. i, subjectKind = "npc", npc = 3098 + i, progress = { cur = 0, max = 8 }, status = i == 9 and "active" or "pending" }) end
+local steps = { { title = "Valley of Trials", goals = goals, note = "Kobolds wander the mine entrance. Pull them one at a time; the vermin hit softly but come in pairs. Keep the boars' tusks for the next camp, and sell the rest in Razor Hill." } }
+for i = 2, 8 do steps[i] = { title = "Later step " .. i, goals = { G("kill", { verb = "Kill", subject = "Boar " .. i, subjectKind = "npc", npc = 3000 + i, status = "pending" }) } } end
+uistub.guides["test/cap"] = { id = "test/cap", pack = "guides", title = "Durotar", faction = "Horde", category = "Leveling", minLevel = 1, maxLevel = 12, zone = 1411, zoneName = "Durotar", author = "Polestar", version = 1, steps = steps }
+table.insert(uistub.order, "test/cap")
+Polestar.Set("ui.upcoming", 5)
+Polestar.Set("ui.notesOpen", true)
+Polestar.Set("ui.maxHeight", 0.2)
+uistub.setGuide("test/cap", 1)
+stub.advance(1)`;
 // The farm spots' and towns' names (the preview's maps have none of their own).
 const KIND_MAPS = `local KIND_MAPS = { [1433] = "Redridge Mountains", [1431] = "Duskwood", [1453] = "Stormwind City" }
 local mapName = Polestar.Compat.GetMapName
@@ -1904,6 +1947,14 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 			trackerPanel(trackerFloat(`Polestar.Set("trackers.dungeon.scale", ${s})`)),
 			trackerPanel(trackerDocked(`Polestar.Set("ui.scale", ${s})`), GUIDE),
 		]),
+	},
+	{
+		file: 'guide-height-cap.svg',
+		title: 'Guide window at a small Maximum height (20 % of the screen) on a long step, its tip open and Up next: the whole window keeps to the cap, the body scrolled to the current goal, its bar at the right; Standard, then the Atlas layout (#3007)',
+		panels: [
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: CAP_SCENE },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${CAP_SCENE}` },
+		],
 	},
 	{
 		file: 'guide-left-out.svg',
@@ -2744,6 +2795,14 @@ Polestar.UI.Picker.SetCategory("Leveling"); Polestar.UI.Picker.Select("forever/h
 			{ roots: ['StatusTrackingBarManager'], files: REWARD_FILES, script: xpBarScene(7, 0.62) },
 			{ roots: ['StatusTrackingBarManager'], files: REWARD_FILES, script: xpBarScene(10, 0.3) },
 			{ files: MODULE_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("qualityoflife"); Polestar.UI.Options.Select("qualityoflife", "Trackers")' },
+		],
+	},
+	{
+		file: 'xp-bar-quests.svg',
+		title: "The game's XP bar with the XP of completed quests: right-clicked, the menu of the ready quests with two Blackrock Depths ones left out; hovered, the tooltip's totals without them",
+		panels: [
+			{ roots: ['StatusTrackingBarManager', 'PolestarMenu'], files: REWARD_FILES, script: questXPScene('menu') },
+			{ roots: ['StatusTrackingBarManager', 'GameTooltip'], files: REWARD_FILES, script: questXPScene('tooltip') },
 		],
 	},
 	{

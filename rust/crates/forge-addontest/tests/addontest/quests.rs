@@ -1358,6 +1358,42 @@ emit(Q.NameplateIcons())
 	assert_eq!(out[2], json!({}), "empty");
 }
 
+// #4386 (gidi_, Grim Message): the quest's only objective is placing the pike; the twenty Witherbark Skulls it takes
+// are an item it uses, collected on the guide step's own `collect` (no quest), so the trolls had no nameplate icon.
+// While the step still collects an item a quest in the log uses without asking for it, the mobs that drop it are
+// marked for that quest, counted as the step counts them, until the collect is done.
+#[test]
+fn nameplate_icons_mark_the_droppers_of_an_item_the_step_collects_for_a_quest_that_uses_it_4386() {
+	let data = data_with(|raw| {
+		raw.get_mut("quests.json").unwrap()["95302"] = json!({ "id": 95302, "title": "Grim Note", "level": 5, "start": { "npc": [197], "object": [], "item": [] }, "end": { "npc": [197], "object": [] },
+			"pre": [], "excl": [], "requiredItems": [750], "objectives": [{ "type": "event", "count": 1, "text": "Place the note" }] });
+	});
+	let db = build_db(data.path());
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/grim", pack = "test", title = "Grim", minLevel = 1, maxLevel = 6,
+	steps = { { title = "Wolves", goals = { { t = "collect", item = 750, count = 5, itemName = "Tough Wolf Meat" }, { t = "complete", quest = 95302, title = "Grim Note" } } } } })
+w.accept(95302, { { text = "Place the note", type = "event", required = 1 } })
+Polestar.Engine.SetGuide("test/grim")
+stub.advance(0.3)
+sq.addPlate("nameplate1", 299)
+sq.addPlate("nameplate2", 6)
+emit(Q.NameplateIcons())
+emit(sq.hoverUnit(299))
+w.addItem(750, 5)
+stub.advance(0.6)
+emit(Q.NameplateIcons())
+"#,
+		"w.complete({ 783 }); w.titles[95302] = \"Grim Note\"",
+	);
+	assert_eq!(out[0], json!(["nameplate1"]), "the Young Wolf drops the meat; the Kobold Vermin does not");
+	assert!(out[1].to_string().contains("Tough Wolf Meat 0/5"), "its tooltip names the item and the step's count: {}", out[1]);
+	assert_eq!(out[2], json!({}), "no mark once the step has them all");
+}
+
 // #4745: Defenders of Darrowshire asks you to talk to Darrowshire Spirits, which are not in the world: each rises
 // where a Cannibal Ghoul, Gibbering Ghoul or Diseased Flayer dies. Nothing marked those, so players had nothing to
 // look for. A public mechanics step's `raises` ties the creature to the objective (`raisedBy` in the quest
@@ -2034,6 +2070,69 @@ emit(look().opts)
 	assert!(areas(only_areas).iter().all(|a| truthy(&a["only"]) && truthy(&a["accent"])));
 	// Minimap markers off: the layer and its areas leave the minimap.
 	assert_eq!(out[6]["minimap"], false);
+}
+
+#[test]
+fn overlapping_witherbark_sources_share_a_compact_marker_and_keep_the_camp_area() {
+	let data = data_with(|raw| {
+		let npcs = raw.get_mut("npcs.json").unwrap();
+		let base = npcs["40"].clone();
+		// The small Hammerfall clusters are at 74.1,45.7, 74.1,45.8 and 74.2,45.9 in the packed data.
+		for (id, name, camp_x, x, y) in [(2552, "Witherbark Troll", 66.0, 74.1, 45.7), (2553, "Witherbark Shadowcaster", 68.0, 74.1, 45.8), (2556, "Witherbark Headhunter", 70.0, 74.2, 45.9)] {
+			let mut npc = base.clone();
+			npc["id"] = json!(id);
+			npc["name"] = json!(name);
+			npc["spawns"] = json!({ "1417": { "f": "e", "pts": [[camp_x, 80.0], [x, y]] } });
+			npcs[id.to_string()] = npc;
+		}
+		let items = raw.get_mut("items.json").unwrap();
+		items["4503"] = json!({ "id": 4503, "name": "Witherbark Tusk", "drops": { "npc": { "2552": 37, "2553": 13, "2556": 28 }, "object": {} }, "vendors": [] });
+		let quests = raw.get_mut("quests.json").unwrap();
+		let mut quest = quests["60"].clone();
+		quest["id"] = json!(691);
+		quest["title"] = json!("Worth Its Weight in Gold");
+		quest["zone"] = json!(1417);
+		quest["objectives"] = json!([{ "type": "item", "id": 4503, "count": 10, "text": "Witherbark Tusk" }]);
+		quests["691"] = quest;
+		raw.get_mut("map-frames.json").unwrap()["era"]["1417"] = json!({ "c": 0, "left": -866.667, "right": -4466.667, "top": -133.333, "bottom": -2533.333 });
+	});
+	let out = run(
+		&build_db(data.path()),
+		&format!(
+			r#"{SPOTS_LOOK}
+w.accept(691, {{ {{ text = "Witherbark Tusk", type = "item", required = 10 }} }})
+stub.advance(0.3)
+local _, x, y = Polestar.Compat.MapToWorld(1417, 74.1, 45.8, "e")
+for _, p in ipairs(layer("quests.objectives")) do
+	if p.spots and math.abs(p.wx - x) < 15 and math.abs(p.wy - y) < 15 then
+		emit({{ p.size, p.minimapSize, p.spots, p.header, sq.pinTooltip(p) }})
+	end
+end
+emit(look())
+emit(#Q.GetMarkers(1417, "objectives"))
+Polestar.Set("qol.objectiveSpots", "icons"); stub.advance(0.3)
+emit(look())
+Polestar.Set("qol.objectiveSpots", "areas"); stub.advance(0.3)
+emit(look())
+"#
+		),
+		r#"w.addMap(1417, { name = "Arathi Highlands", c = 0, left = -866.667, right = -4466.667, top = -133.333, bottom = -2533.333 })
+w.moveTo(1417, 74, 46)
+w.titles[691] = "Worth Its Weight in Gold""#,
+	);
+	let compact = arr(&out[0]);
+	assert_eq!(&compact[..3], &[json!(12), json!(10.5), json!(3)]);
+	for name in ["Witherbark Troll", "Witherbark Shadowcaster", "Witherbark Headhunter"] {
+		assert!(compact[3].as_str().unwrap().contains(name));
+	}
+	assert!(arr(&compact[4]).iter().any(|line| *line == "Worth Its Weight in Gold"));
+	assert_eq!(arr(&out[1]["icons"]).len(), 2, "the compact spot and the village camp each have a marker");
+	assert_eq!(arr(&out[1]["areas"]).len(), 1, "only the larger village camp draws an area by default");
+	assert_eq!(out[2], json!(6), "the source clusters are all still in the quest data");
+	assert_eq!(arr(&out[3]["icons"]).len(), 6, "Icons mode draws every spot");
+	assert!(arr(&out[3]["areas"]).is_empty());
+	assert!(arr(&out[4]["icons"]).is_empty());
+	assert_eq!(arr(&out[4]["areas"]).len(), 2, "Areas mode still shows both regions");
 }
 
 #[test]
