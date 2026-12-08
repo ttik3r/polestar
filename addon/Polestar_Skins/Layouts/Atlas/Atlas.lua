@@ -384,7 +384,6 @@ onLeave(function(parts)
 	if not parts.window then return end
 	parts.window.psBelow = nil
 	seam(parts.window, nil, false)
-	Theme.VeilReach(parts.window, { top = 0, bottom = 0 })
 end)
 
 -- Right to left from the menu: Report and Nearby where the player shows
@@ -1016,9 +1015,8 @@ local function backing(stack, i)
 		b = CreateFrame("Frame", nil, stack)
 		-- Painted as the guide window is (a window flagged psGuide): a game
 		-- look's GUIDE frame, a skin's own guide painter. "guide" is no paint
-		-- kind, so it fell to the house panel in every look. In Halo it sits
-		-- on the window's veil (guideLayout: Theme.VeilReach).
-		b.psGuide, b.psNoShadow, b.psOnWindowVeil = true, true, true
+		-- kind, so it fell to the house panel in every look.
+		b.psGuide, b.psNoShadow = true, true
 		Theme.Skin(b, "window")
 		b:SetFrameLevel(stack:GetFrameLevel())
 		b.Close = closeButton(b)
@@ -2286,9 +2284,8 @@ local function layoutBottom(parts, journey, foot)
 		local b = CreateFrame("Frame", nil, window)
 		b:SetHeight(1)
 		-- The window's own kit (and its psGuide ground), so the Journey
-		-- reads as the window going on, not a panel under it; in Halo on the
-		-- window's veil (guideLayout).
-		b.psGuide, b.psOnWindowVeil = true, true
+		-- reads as the window going on, not a panel under it.
+		b.psGuide = true
 		Theme.Skin(b, "window")
 		own.bottom = b
 	end
@@ -2355,16 +2352,6 @@ on("guideLayout", function(parts)
 	layoutStack(parts)
 	layoutBottom(parts, journey, foot)
 	Core.anchorStack(parts.window)
-	-- Halo: one veil under the window and its cards, above and below (the
-	-- cards wear none of their own: two soft edges darkened the gaps).
-	local window = parts.window
-	local own = store(window)
-	local stack = own.stack
-	local above = stack and stack:IsShown() and not Core.cardsBelow()
-	Theme.VeilReach(window, {
-		top = above and ((own.stackAt or 0) + (stack:GetHeight() or 0)) or 0,
-		bottom = tonumber(window.psBelow) or 0,
-	})
 end)
 
 -- The folded header follows the leg you are on, once a second with the panel.

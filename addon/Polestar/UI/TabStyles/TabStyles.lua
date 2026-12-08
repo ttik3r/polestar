@@ -253,7 +253,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		if own.side then return own.side end
 		local s = CreateFrame("Frame", nil, F)
 		s:SetWidth(SIDE_W)
-		s.psOnWindowVeil = true
 		windowPaint(s, function() return s.psRight and 3 or 4 end)
 		s.tabs = {}
 		s.Add = iconTab(s, "add", "strip")
@@ -563,8 +562,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		for _, b in ipairs(s.tabs) do ground(b) end
 		ground(s.Add)
 		ground(s)
-		-- The window's veil (Halo) laid under the strip, over its whole height.
-		Theme.VeilReach(F, { left = right and 0 or SIDE_W - seam, right = right and SIDE_W - seam or 0 })
 		s:Show()
 		local on = active and s.tabs[active]
 		if on and on:IsShown() then cutBeside(on, right) else uncut() end
@@ -657,7 +654,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local side = style == "strip" or style == "stripRight"
 		if style == "switcher" then renderSwitch(tabs, active) else hide(own.switch) end
 		if style == "edge" then renderEdge(tabs, active) else hide(own.edge); uncut() end
-		if side then renderSide(tabs, active, style == "stripRight") else hide(own.side); Theme.VeilReach(F, { left = 0, right = 0 }); if style ~= "edge" then uncut() end end
+		if side then renderSide(tabs, active, style == "stripRight") else hide(own.side); if style ~= "edge" then uncut() end end
 	end
 
 	-- Whether the cursor is on the tabs drawn outside the window (GF.Watch:

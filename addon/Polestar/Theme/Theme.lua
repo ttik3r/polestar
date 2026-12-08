@@ -2364,22 +2364,15 @@ ns.House = nil
 
 -- The soft veil: Media/UI/veil-soft (64 px, its 24 px edge fading to clear)
 -- in nine slices, laid 24 units out from the frame so the frame itself sits
--- on the solid middle, and further out on a side by what stands there on the
--- window's veil (frame.psVeilReach: Theme.VeilReach). Tinted with `token` at
--- `alpha`.
-local function placeVeil(frame, v)
-	local OUT, at = 24, frame.psVeilReach or {}
-	v:ClearAllPoints()
-	v:SetPoint("TOPLEFT", frame, "TOPLEFT", -OUT - (at.left or 0), OUT + (at.top or 0))
-	v:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", OUT + (at.right or 0), -OUT - (at.bottom or 0))
-end
-
+-- on the solid middle. Tinted with `token` at `alpha`.
 local function veilFor(frame)
 	local VEIL_OUT, VEIL_SLICE = 24, 24 / 64
 	local v = frame.psSkin.veil
 	if v then return v end
 	v = CreateFrame("Frame", nil, frame)
 	v:SetFrameLevel(math.max(0, frame:GetFrameLevel() - 1))
+	v:SetPoint("TOPLEFT", frame, "TOPLEFT", -VEIL_OUT, VEIL_OUT)
+	v:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", VEIL_OUT, -VEIL_OUT)
 	local tex, a, b = Theme.Media("veil-soft"), VEIL_SLICE, 1 - VEIL_SLICE
 	-- { point, relative point x/y in slices, texcoords }
 	local cells = {
@@ -2408,40 +2401,14 @@ local function veilFor(frame)
 	return v
 end
 
--- A frame on its window's veil (psOnWindowVeil: Theme.VeilReach) shows none of its own.
 local function showVeil(frame, token, alpha, own)
-	if frame.psOnWindowVeil then
-		local d = rawget(frame, "psSkin")
-		if d and d.veil then d.veil:Hide() end
-		return
-	end
 	local v = veilFor(frame)
 	local r, g, b, a = Theme.Color(token)
 	if isColor(own) then r, g, b = own[1], own[2], own[3] end
 	a = alpha or a
 	for i = 1, #v.parts do v.parts[i]:SetVertexColor(r, g, b, a) end
-	placeVeil(frame, v)
 	v:Show()
 	return v
-end
-
--- A window's veil laid further out on its sides (`reach`: { left, right,
--- top, bottom } in units, the sides given replaced, the others kept), under
--- frames of its own that stand outside it: the guide window's side tab strip
--- (UI/TabStyles), a layout's cards above and below it (Atlas). Those frames
--- are marked psOnWindowVeil before their first paint and wear no veil of
--- their own, whose soft edge over the window's would show as a dark band
--- between the two.
-function Theme.VeilReach(f, reach)
-	local at = f.psVeilReach or {}
-	local moved = false
-	for k, n in pairs(reach) do
-		if at[k] ~= n then at[k], moved = n, true end
-	end
-	f.psVeilReach = at
-	if not moved then return end
-	local d = rawget(f, "psSkin")
-	if d and d.veil then placeVeil(f, d.veil) end
 end
 
 -- A two-colour fill: vertical (top, bottom), the gradients of Blizzard's
