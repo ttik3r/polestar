@@ -2364,15 +2364,22 @@ ns.House = nil
 
 -- The soft veil: Media/UI/veil-soft (64 px, its 24 px edge fading to clear)
 -- in nine slices, laid 24 units out from the frame so the frame itself sits
--- on the solid middle. Tinted with `token` at `alpha`.
+-- on the solid middle, and further out on a side a column of the window's
+-- stands on (frame.psVeilLeft, psVeilRight: Theme.VeilReach). Tinted with
+-- `token` at `alpha`.
+local function placeVeil(frame, v)
+	local OUT = 24
+	v:ClearAllPoints()
+	v:SetPoint("TOPLEFT", frame, "TOPLEFT", -OUT - (frame.psVeilLeft or 0), OUT)
+	v:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", OUT + (frame.psVeilRight or 0), -OUT)
+end
+
 local function veilFor(frame)
 	local VEIL_OUT, VEIL_SLICE = 24, 24 / 64
 	local v = frame.psSkin.veil
 	if v then return v end
 	v = CreateFrame("Frame", nil, frame)
 	v:SetFrameLevel(math.max(0, frame:GetFrameLevel() - 1))
-	v:SetPoint("TOPLEFT", frame, "TOPLEFT", -VEIL_OUT, VEIL_OUT)
-	v:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", VEIL_OUT, -VEIL_OUT)
 	local tex, a, b = Theme.Media("veil-soft"), VEIL_SLICE, 1 - VEIL_SLICE
 	-- { point, relative point x/y in slices, texcoords }
 	local cells = {
@@ -2407,8 +2414,21 @@ local function showVeil(frame, token, alpha, own)
 	if isColor(own) then r, g, b = own[1], own[2], own[3] end
 	a = alpha or a
 	for i = 1, #v.parts do v.parts[i]:SetVertexColor(r, g, b, a) end
+	placeVeil(frame, v)
 	v:Show()
 	return v
+end
+
+-- A window's veil laid `left` and `right` units further out on those sides,
+-- under a column of its own that stands outside it (the guide window's side
+-- tab strip, UI/TabStyles): the column sits on the window's veil and wears
+-- none of its own, whose soft edge over the window's would show as a dark
+-- band between the two.
+function Theme.VeilReach(f, left, right)
+	if f.psVeilLeft == left and f.psVeilRight == right then return end
+	f.psVeilLeft, f.psVeilRight = left, right
+	local d = rawget(f, "psSkin")
+	if d and d.veil then placeVeil(f, d.veil) end
 end
 
 -- A two-colour fill: vertical (top, bottom), the gradients of Blizzard's
