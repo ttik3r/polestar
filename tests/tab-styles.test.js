@@ -153,6 +153,54 @@ test('the right side strip stands outside the right edge, joined to the window; 
 	}
 });
 
+// A skin whose window ground is a soft veil (Halo): the side strip wears no
+// veil of its own, whose soft edge over the window's showed as a dark band;
+// the window's veil reaches out under the strip instead, on the strip's side,
+// and back to its own edges with another style.
+test('in a veiled skin the side strip sits on the window\'s veil, on either side', () => {
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\)[\s\S]*$/, `
+Polestar.RegisterGuide({ id = "test/tabs2", pack = "test", title = "Tabs two", minLevel = 1, maxLevel = 20,
+	steps = { { goals = { { t = "accept", quest = 33, title = "Wolves Across the Border" } } } } })
+Polestar.Engine.OpenTab("test/tabs2", false)
+stub.advance(0.6)
+local function reach()
+	local v = F.psSkin and F.psSkin.veil
+	if not (v and v:IsShown()) then return nil end
+	local left, right
+	for i = 1, v:GetNumPoints() do
+		local p, _, _, x = v:GetPoint(i)
+		if p == "TOPLEFT" then left = -x elseif p == "BOTTOMRIGHT" then right = x end
+	end
+	return { left, right }
+end
+local res = {}
+for _, c in ipairs(Polestar.Theme.SkinChoices()) do
+	Polestar.Set("ui.skin", c.value)
+	local r = { skin = c.value }
+	for _, tabs in ipairs({ "strip", "stripRight", "underline" }) do
+		Polestar.Set("guideWindow.tabStyle", tabs); draw()
+		local s = GF.TabStyleFrames().side
+		local sv = s and rawget(s, "psSkin") and s.psSkin.veil
+		r[tabs] = { own = sv ~= nil and sv:IsShown(), reach = reach() }
+	end
+	res[#res + 1] = r
+end
+emit(res)`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script }).emitted;
+	const veiled = out.filter((r) => r.underline.reach);
+	assert.ok(veiled.some((r) => r.skin === 'halo'), `Halo wears a veil: ${JSON.stringify(out.map((r) => r.skin))}`);
+	for (const r of out) {
+		assert.equal(r.strip.own, false, `${r.skin}: no veil of the strip's own (left)`);
+		assert.equal(r.stripRight.own, false, `${r.skin}: no veil of the strip's own (right)`);
+	}
+	for (const r of veiled) {
+		const [l, rr] = r.underline.reach;
+		assert.equal(l, rr, `${r.skin}: the veil's own reach is the same on both sides`);
+		assert.deepEqual(r.strip.reach, [l + 33, rr], `${r.skin}: under the left strip`);
+		assert.deepEqual(r.stripRight.reach, [l, rr + 33], `${r.skin}: under the right strip`);
+	}
+});
+
 // Compact mode keeps the player's tab style: the strip down either side stands
 // as the edge tabs above the window, edge and the switcher stay; underline
 // gives way to the slim strip, and only with two guides open.
