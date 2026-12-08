@@ -8,9 +8,10 @@
 --
 -- When What's new opens with the section, the guide window's setup is saved
 -- as a look snapshot, "Before Atlas (<date>)", that stays in Settings >
--- Guide window > Presets either way (the section says so); a snapshot that
--- matches the setup already is used again, not taken twice. The ✕ or Escape
--- put the snapshot back, so nothing changes by accident; What's new's
+-- Guide window > Essentials, under Layout, either way (the section says
+-- so); a snapshot that matches the setup already is used again, not taken
+-- twice. The ✕ or Escape put the snapshot back, so nothing changes by
+-- accident; What's new's
 -- buttons (Keep this, Open the guide list) keep what is showing. Standard is
 -- Polestar's own layout and Atlas the new one, whatever the player had: the
 -- one they had is marked "(your current)", and picking it puts their whole
@@ -26,7 +27,7 @@
 -- fresh install never sees the section at login: Install's look step offers
 -- the same choice (UI/Welcome.lua). Per account: PolestarDB.layoutCardSeen.
 --
--- Look snapshots (also taken by the Presets row before a card replaces the
+-- Look snapshots (also taken by the Layout row before a card replaces the
 -- player's own look, Polestar_Options/UI/Presets.lua): the stored values of
 -- every guide window setting (LC.SnapshotKeys: the guideWindow section, the
 -- ui keys of the window, the layout's own defaults' keys), account-wide in
@@ -69,7 +70,7 @@ LC.STYLES = STYLES
 ---------------------------------------------------------------------------
 
 -- The window's ui keys besides its own section (guideWindow.*): where it is,
--- its size, scale, skin, layout and the looks the Presets row sets.
+-- its size, scale, skin, layout and its mode.
 local UI_KEYS = { "ui.layout", "ui.skin", "ui.pos", "ui.scale", "ui.width", "ui.compact", "ui.minimal", "ui.style", "ui.backing",
 	"ui.growUp", "ui.upcoming", "ui.upcomingOpen", "ui.showNotes" }
 
@@ -274,7 +275,7 @@ function LC.Section(parent)
 	S.Arrow = centred(S, "small", "textDim")
 	S.Arrow:SetText(L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."])
 	S.Saved = centred(S, "small", "textDim")
-	S.Saved:SetText(L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets."])
+	S.Saved:SetText(L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Essentials."])
 	S.NoWindow = centred(S, "small", "warning")
 	S.NoWindow:SetText(L["The guide window is hidden: open it to see each choice on your guide."])
 	S.Credit = centred(S, "small", "textMuted")
