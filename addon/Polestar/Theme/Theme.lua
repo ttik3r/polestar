@@ -2364,14 +2364,14 @@ ns.House = nil
 
 -- The soft veil: Media/UI/veil-soft (64 px, its 24 px edge fading to clear)
 -- in nine slices, laid 24 units out from the frame so the frame itself sits
--- on the solid middle, and further out on a side a column of the window's
--- stands on (frame.psVeilLeft, psVeilRight: Theme.VeilReach). Tinted with
--- `token` at `alpha`.
+-- on the solid middle, and further out on a side by what stands there on the
+-- window's veil (frame.psVeilReach: Theme.VeilReach). Tinted with `token` at
+-- `alpha`.
 local function placeVeil(frame, v)
-	local OUT = 24
+	local OUT, at = 24, frame.psVeilReach or {}
 	v:ClearAllPoints()
-	v:SetPoint("TOPLEFT", frame, "TOPLEFT", -OUT - (frame.psVeilLeft or 0), OUT)
-	v:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", OUT + (frame.psVeilRight or 0), -OUT)
+	v:SetPoint("TOPLEFT", frame, "TOPLEFT", -OUT - (at.left or 0), OUT + (at.top or 0))
+	v:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", OUT + (at.right or 0), -OUT - (at.bottom or 0))
 end
 
 local function veilFor(frame)
@@ -2408,7 +2408,13 @@ local function veilFor(frame)
 	return v
 end
 
+-- A frame on its window's veil (psOnWindowVeil: Theme.VeilReach) shows none of its own.
 local function showVeil(frame, token, alpha, own)
+	if frame.psOnWindowVeil then
+		local d = rawget(frame, "psSkin")
+		if d and d.veil then d.veil:Hide() end
+		return
+	end
 	local v = veilFor(frame)
 	local r, g, b, a = Theme.Color(token)
 	if isColor(own) then r, g, b = own[1], own[2], own[3] end
@@ -2419,14 +2425,21 @@ local function showVeil(frame, token, alpha, own)
 	return v
 end
 
--- A window's veil laid `left` and `right` units further out on those sides,
--- under a column of its own that stands outside it (the guide window's side
--- tab strip, UI/TabStyles): the column sits on the window's veil and wears
--- none of its own, whose soft edge over the window's would show as a dark
--- band between the two.
-function Theme.VeilReach(f, left, right)
-	if f.psVeilLeft == left and f.psVeilRight == right then return end
-	f.psVeilLeft, f.psVeilRight = left, right
+-- A window's veil laid further out on its sides (`reach`: { left, right,
+-- top, bottom } in units, the sides given replaced, the others kept), under
+-- frames of its own that stand outside it: the guide window's side tab strip
+-- (UI/TabStyles), a layout's cards above and below it (Atlas). Those frames
+-- are marked psOnWindowVeil before their first paint and wear no veil of
+-- their own, whose soft edge over the window's would show as a dark band
+-- between the two.
+function Theme.VeilReach(f, reach)
+	local at = f.psVeilReach or {}
+	local moved = false
+	for k, n in pairs(reach) do
+		if at[k] ~= n then at[k], moved = n, true end
+	end
+	f.psVeilReach = at
+	if not moved then return end
 	local d = rawget(f, "psSkin")
 	if d and d.veil then placeVeil(f, d.veil) end
 end

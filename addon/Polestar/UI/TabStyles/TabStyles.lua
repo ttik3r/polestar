@@ -78,10 +78,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			if e then for _, i in ipairs(FOOT_EDGES[side] or {}) do if e[i] then e[i]:SetAlpha(0) end end end
 			local sd = rawget(x, "psShadow")
 			if sd then sd:Hide() end
-			-- The side strip wears no veil of its own (Halo's soft ground): it
-			-- sits on the window's, laid out under it (Theme.VeilReach).
-			local veil = x.psOnWindowVeil and skin and skin.veil
-			if veil then veil:Hide() end
 			-- A game look's own frame (its chat rim, meter or bronze line) open
 			-- on that side too, so the tab runs into the window's frame and
 			-- does not stand beside it as a box of its own.
@@ -568,7 +564,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		ground(s.Add)
 		ground(s)
 		-- The window's veil (Halo) laid under the strip, over its whole height.
-		Theme.VeilReach(F, right and 0 or SIDE_W - seam, right and SIDE_W - seam or 0)
+		Theme.VeilReach(F, { left = right and 0 or SIDE_W - seam, right = right and SIDE_W - seam or 0 })
 		s:Show()
 		local on = active and s.tabs[active]
 		if on and on:IsShown() then cutBeside(on, right) else uncut() end
@@ -661,7 +657,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local side = style == "strip" or style == "stripRight"
 		if style == "switcher" then renderSwitch(tabs, active) else hide(own.switch) end
 		if style == "edge" then renderEdge(tabs, active) else hide(own.edge); uncut() end
-		if side then renderSide(tabs, active, style == "stripRight") else hide(own.side); Theme.VeilReach(F, 0, 0); if style ~= "edge" then uncut() end end
+		if side then renderSide(tabs, active, style == "stripRight") else hide(own.side); Theme.VeilReach(F, { left = 0, right = 0 }); if style ~= "edge" then uncut() end end
 	end
 
 	-- Whether the cursor is on the tabs drawn outside the window (GF.Watch:

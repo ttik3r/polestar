@@ -897,6 +897,41 @@ test('under Atlas Along the way is a card above the window: no heading in it, th
 	assert.ok(out.cards >= 2, `cards above: ${out.cards}`);
 });
 
+// Halo: the cards above the window sit on the window's one veil, which
+// reaches up over them; a soft veil of their own over the window's darkened
+// the gap between them.
+test('under Atlas in Halo the cards above wear no veil, the window\'s reaches over them', () => {
+	const script = OUTSIDE('atlas').replace(/local stack = \{\}[\s\S]*$/, `
+Polestar.Set("ui.skin", "halo")
+draw()
+local win = parts.window
+local cards, own, stackH = 0, 0, 0
+for _, c in ipairs({ win:GetChildren() }) do
+	if rawget(c, "cards") and c:IsShown() then
+		stackH = c:GetHeight()
+		for _, b in ipairs(c.cards) do
+			if b:IsShown() then
+				cards = cards + 1
+				local d = rawget(b, "psSkin")
+				if d and d.veil and d.veil:IsShown() then own = own + 1 end
+			end
+		end
+	end
+end
+local v = win.psSkin and win.psSkin.veil
+local top
+for i = 1, (v and v:GetNumPoints() or 0) do
+	local p, _, _, _, y = v:GetPoint(i)
+	if p == "TOPLEFT" then top = y - 24 end
+end
+emit({ cards = cards, own = own, stackH = stackH, shown = v ~= nil and v:IsShown(), top = top or false })`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)], script }).emitted;
+	assert.ok(out.cards >= 2, `cards above: ${JSON.stringify(out)}`);
+	assert.equal(out.own, 0, 'no card wears a veil of its own');
+	assert.equal(out.shown, true, 'the window wears its veil');
+	assert.ok(out.top > out.stackH && out.top <= out.stackH + 20, `the window's veil reaches over the cards and their gap: ${JSON.stringify(out)}`);
+});
+
 test('under Atlas the Looking ahead banner stays in the window as a strip, with no ×', () => {
 	const out = outside('atlas');
 	assert.deepEqual(out.banner.slice(0, 3), [true, true, 'away']);
