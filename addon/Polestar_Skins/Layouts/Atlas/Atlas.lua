@@ -1563,7 +1563,10 @@ local function bannerLook(banner, mode)
 		local w = windowOf(banner)
 		local bare = w and w.psBare
 		banner.psTint:SetShown(strip and not bare)
-		banner.psEdge:SetShown(strip)
+		-- The pill bar's banner on a pill (GF.PillBare): the pill's rim stands for the edge.
+		local G = P.UI and P.UI.GuideFrame
+		local pill = G and w ~= nil and w == G.frame and G.PillBare and G.PillBare()
+		banner.psEdge:SetShown(strip and not pill)
 	end
 	local role = strip and BANNER_ROLE[banner.psKind] or "accent"
 	if W and W.Color then
@@ -1683,8 +1686,9 @@ end
 -- step as in Polestar's own layout.
 local opt = setmetatable({}, { __mode = "k" }) -- window -> { step, goals, notes, sig }
 
+-- Super compact keeps them in the window, where it shows the goal in front of the player alone: no Optional card.
 local function takesOut(goal)
-	return (goal.optional or goal.t == "note") and Core.on("optional") or false
+	return (goal.optional or goal.t == "note") and Core.on("optional") and not Core.setting("ui.minimal") or false
 end
 on("guideTakes", function(goal) return takesOut(goal) or nil end)
 
@@ -1950,6 +1954,15 @@ end
 
 on("guidePlace", function(name, part, width, height)
 	if name == "here" then
+		-- Super compact: While you're here is one line whose rows open on Polestar's list (GF.HerePop); Polestar
+		-- places and paints it (GF.HereLook: its panel, edge and heading, which hereLook gives back solid).
+		if Core.setting("ui.minimal") then
+			hereLook(part, false)
+			hereRowsBack(part)
+			local G = frame()
+			if G and G.HereLook then G.HereLook() end
+			return nil
+		end
 		hereLook(part, true)
 		local h = math.max(1, hereRows(part, height))
 		part:SetHeight(h)
@@ -2456,11 +2469,15 @@ local function stepHeader(person, width)
 	own.titleTop, own.lift = top, full and AIR_LINE or 0
 	-- The area sits on the title's row, at the right edge, when both keep whole there (the area up to 45% of the
 	-- row); else it is a line under the title (a profession step's "Disenchant: Professions tab (K by default)").
+	-- The pill bar's star stands at the title row's right (Polestar's placeMini): the title keeps clear of it, the
+	-- area goes under.
+	local G = frame()
+	local star = (G and G.PillOn and G.PillOn()) and pad + 4 + 24 + 4 + 1 + 6 or 0
 	local whereW, below = 0, false
 	if person.Where:IsShown() then
 		local whereFull = math.ceil(person.Where:GetUnboundedStringWidth() + 1)
 		local nameFull = math.ceil(person.Name:GetUnboundedStringWidth() + 1)
-		if whereFull <= math.floor(width * 0.45) and nameFull + 10 + whereFull <= width then
+		if star == 0 and whereFull <= math.floor(width * 0.45) and nameFull + 10 + whereFull <= width then
 			whereW = whereFull
 			person.Where:SetWidth(whereW)
 			person.Where:SetJustifyH("RIGHT")
@@ -2469,13 +2486,13 @@ local function stepHeader(person, width)
 			below = true
 			Theme.Font(person.Where, "small")
 			person.Where:SetTextColor(Theme.Color("textMuted"))
-			person.Where:SetWidth(width)
+			person.Where:SetWidth(width - star)
 			person.Where:SetJustifyH("LEFT")
 		end
 	end
 	person.Name:ClearAllPoints()
 	person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", pad, -top)
-	person.Name:SetWidth(width - (whereW > 0 and whereW + 10 or 0))
+	person.Name:SetWidth(width - star - (whereW > 0 and whereW + 10 or 0))
 	if whereW > 0 then
 		person.Where:ClearAllPoints()
 		person.Where:SetPoint("TOP", person.Name, "TOP", 0, 0)
@@ -2491,7 +2508,7 @@ local function stepHeader(person, width)
 		above = person.Where
 	end
 	if person.Why:IsShown() then
-		person.Why:SetWidth(width)
+		person.Why:SetWidth(width - star)
 		person.Why:ClearAllPoints()
 		person.Why:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
 		h = h + 3 + person.Why:GetStringHeight()
@@ -2798,9 +2815,10 @@ local FADE = { 0.9, 0.65, 0.4 } -- the steps ahead, fainter further on
 
 local function onRail() return has("guideInset") end
 
+-- Super compact has no step header for the rail's node: the goal stands at the window's edge.
 on("guideInset", function(name)
 	if not onRail() then return nil end
-	if name == "card" then return CARD_X end
+	if name == "card" then return not Core.setting("ui.minimal") and CARD_X or nil end
 	if name == "upnext" then return UP_X end
 end)
 
@@ -3191,7 +3209,8 @@ local function rail(parts)
 	local G = frame()
 	local title = G and G.TitleRow and G.TitleRow() or nil
 	local head = person and not person:IsShown() and title or nil
-	if not (onRail() and person and (head or person:IsShown()) and parent and parent:IsShown() and person.Name) then
+	-- Super compact sets the card at the window's edge (guideInset): no rail there.
+	if Core.setting("ui.minimal") or not (onRail() and person and (head or person:IsShown()) and parent and parent:IsShown() and person.Name) then
 		layer:Hide()
 		railMark(person, nil)
 		for _, r in ipairs(upRows(parts.upnext)) do numColumn(r, false) end

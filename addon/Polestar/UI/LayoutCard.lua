@@ -73,7 +73,7 @@ LC.STYLES = STYLES
 
 -- The window's ui keys besides its own section (guideWindow.*): where it is,
 -- its size, scale, skin, layout and its mode.
-local UI_KEYS = { "ui.layout", "ui.skin", "ui.pos", "ui.scale", "ui.width", "ui.compact", "ui.minimal", "ui.style", "ui.backing",
+local UI_KEYS = { "ui.layout", "ui.skin", "ui.pos", "ui.scale", "ui.width", "ui.compact", "ui.minimal", "ui.minimalPill", "ui.style", "ui.backing",
 	"ui.growUp", "ui.upcoming", "ui.upcomingOpen", "ui.showNotes" }
 
 local function same(a, b)
