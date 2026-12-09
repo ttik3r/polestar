@@ -801,6 +801,7 @@ local actorSource, actorGuide, actor
 function play.installSim(source)
 	actorSource = source
 end
+function play.simSource() return actorSource end
 
 local function actorFor(G)
 	if actor and actorGuide == G then return actor end
