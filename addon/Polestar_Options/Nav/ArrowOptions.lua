@@ -47,7 +47,7 @@ local Ref = W.Ref
 -- its real size, a label under each. Look: on its way, closing in (the near
 -- colour), arrived (its ring breathing while it shows), in combat (the
 -- combat opacity); Text one dial on its way, its distance, label and time
--- lines.
+-- lines; Dedicated theme on its way, closing in, arrived.
 local STATE = {
 	travel = { state = "travel", angle = 0.6, dist = 420, eta = 95, label = L["On its way"] },
 	near = { state = "travel", angle = -0.3, dist = 40, eta = 9, label = L["Closing in"], near = true },
@@ -57,6 +57,7 @@ local STATE = {
 local TABS = {
 	look = { "travel", "near", "arrived", "combat" },
 	text = { "travel" },
+	theme = { "travel", "near", "arrived" },
 }
 -- What each setting lights on a band: kind -> the parts of its dials.
 local LIGHTS = {
@@ -173,6 +174,7 @@ end
 
 local function buildLookBand(view) return buildBand(view, "look") end
 local function buildTextBand(view) return buildBand(view, "text") end
+local function buildThemeBand(view) return buildBand(view, "theme") end
 -- The previews, for the tests: ArrowPreview(parent) the Look tab's (every
 -- state), ArrowTextPreview the Text tab's -> f.
 Nav.ArrowPreview = buildLookBand
@@ -337,18 +339,6 @@ local SPECS = {
 			help = L["How quickly the arrow swings round to a new direction. Only its movement on screen: where it points is the same."],
 			choices = { { value = "snappy", label = L["Snappy"] }, { value = "smooth", label = L["Smooth"] }, { value = "gentle", label = L["Gentle"] } } },
 	} },
-	-- The arrow in a skin of its own: its colours, dart, glow and fonts; the windows, pins and route lines keep theirs.
-	{ page = PAGE, tab = L["Look"], section = L["Theme"], controls = {
-		{ kind = "cards", key = "nav.arrowTheme", label = L["Skin"], wide = true, new = "0.4.5",
-			search = "arrow theme, arrow skin, arrow look, different skin, own skin, arrow colours, halo, hearth, blizzard, classic, forever",
-			help = L["The skin the arrow is drawn in: its colours, dart, glow and text. The windows' (the default), or another, so the arrow keeps one look whatever skin the windows wear."],
-			choices = themeChoices },
-		{ kind = "dropdown", key = "nav.arrowScheme", label = L["Scheme"], new = "0.4.5",
-			search = "arrow scheme, arrow colour scheme, dusk, night, graphite, darker arrow",
-			help = L["The colour scheme the arrow is drawn in, on Polestar's own look: the windows' (the default), or another. A skin that brings its own colours greys this out."],
-			disabled = schemeOff,
-			choices = schemeChoices },
-	} },
 	{ page = PAGE, tab = L["Look"], section = L["Arrival"], controls = {
 		{ kind = "color", key = "nav.arrowRingColor", label = L["Ring colour"], new = NEW,
 			search = "ring colour, arrived colour, check colour, arrival ring, circle",
@@ -458,6 +448,19 @@ local SPECS = {
 					search = "backing opacity, backing transparency, plate opacity, darker, lighter",
 					help = L["How dark the plate is."] },
 			} },
+	} },
+	-- Dedicated theme: the arrow in a skin of its own (its colours, dart, glow
+	-- and fonts); the windows, pins and route lines keep theirs.
+	{ page = PAGE, tab = L["Dedicated theme"], section = L["Theme"], preview = buildThemeBand, controls = {
+		{ kind = "cards", key = "nav.arrowTheme", label = L["Skin"], wide = true, new = "0.4.5",
+			search = "arrow theme, arrow skin, arrow look, dedicated theme, different skin, own skin, arrow colours, halo, hearth, blizzard, classic, forever",
+			help = L["The skin the arrow is drawn in: its colours, dart, glow and text. The windows' (the default), or another, so the arrow keeps one look whatever skin the windows wear."],
+			choices = themeChoices },
+		{ kind = "dropdown", key = "nav.arrowScheme", label = L["Scheme"], new = "0.4.5",
+			search = "arrow scheme, arrow colour scheme, dusk, night, graphite, darker arrow",
+			help = L["The colour scheme the arrow is drawn in, on Polestar's own look: the windows' (the default), or another. A skin that brings its own colours greys this out."],
+			disabled = schemeOff,
+			choices = schemeChoices },
 	} },
 }
 
