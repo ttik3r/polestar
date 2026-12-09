@@ -160,7 +160,7 @@ fn a_reference_writes_its_home_setting_shows_where_it_lives_and_search_finds_onl
 	assert_eq!(out["cog"], false, "no cog on Essentials");
 	assert_eq!(out["tipHelp"], true, "the home's help is the tooltip");
 	let where_ = out["tipWhere"].as_str().unwrap();
-	assert!(where_.starts_with("Guide window  \u{b7}  Window  \u{b7}  "), "the tooltip says where it lives: {where_}");
+	assert_eq!(where_, "Guide window  \u{b7}  Window", "the tooltip says where it lives (its Window section named once): {where_}");
 	let found = out["found"].as_array().unwrap();
 	assert_eq!(found.len(), 1, "search lists the home row alone: {found:?}");
 	assert_eq!(found[0], where_, "under the home's own place");
@@ -250,7 +250,9 @@ fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once
 			end
 		end
 		emit({ bad = table.concat(bad, "\n"), n = n })"#);
-	assert!(out["n"].as_f64().unwrap() >= 19.0, "the pages' presets: {}", out["n"]);
+	// The guide window's four presets (Standard, Compact, Transparent, Large text) went; its Essentials has a Layout
+	// card (Default) and two Mode cards (Full, Compact) in their place.
+	assert!(out["n"].as_f64().unwrap() >= 18.0, "the pages' presets: {}", out["n"]);
 	assert_eq!(out["bad"], "", "presets:\n{}", out["bad"].as_str().unwrap_or_default());
 }
 
