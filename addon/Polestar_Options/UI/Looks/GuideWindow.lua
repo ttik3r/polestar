@@ -891,7 +891,7 @@ local SPECS = {
 			search = "pace, on pace, behind, level by step, xp line, progress text, hide pace" },
 	} },
 	-- Compact, the two smaller modes of the window, each with what it keeps.
-	{ page = PAGE, tab = L["Compact"], tabIcon = "compact", section = L["Compact"], controls = {
+	{ page = PAGE, tab = L["Compact"], tabIcon = "compact", section = L["Compact"], preview = buildPreview, controls = {
 		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
 			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
 		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
@@ -1035,7 +1035,7 @@ if O and O.PresetCards and O.Ref then
 		return T and T.LayoutId and T.LayoutId() == "atlas" or false
 	end
 	local ATLAS = L["Atlas"]
-	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = ESSENTIALS, tabIcon = "layers", section = L["Cards"], shown = atlasOn,
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = ESSENTIALS, tabIcon = "layers", section = L["Cards"], shown = atlasOn, preview = buildPreview,
 		jump = { tab = L["Parts"], section = L["Panels & cards"] },
 		controls = { R("dropdown", "guideWindow.cardsPlace"), R("toggle", "guideWindow.optional"), R("toggle", "guideWindow.whileHere"),
 			R("toggle", "guideWindow.alongTheWay"), R("toggle", "guideWindow.party") } }
