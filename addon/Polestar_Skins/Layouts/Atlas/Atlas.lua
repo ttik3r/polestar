@@ -1690,7 +1690,7 @@ local opt = setmetatable({}, { __mode = "k" }) -- window -> { step, goals, notes
 local function takesOut(goal)
 	return (goal.optional or goal.t == "note") and Core.on("optional") and not Core.setting("ui.minimal") or false
 end
-on("guideTakes", function(goal) return takesOut(goal) or nil end)
+on("guideTakes", function(goal) return Core.on("optional") and takesOut(goal) or nil end)
 
 local function optCard(stack)
 	if stack.opt then return stack.opt end
@@ -1796,7 +1796,7 @@ local function fillOptional(view, parts)
 	local G = frame()
 	local covers = G and G.RegionCovers
 	for _, goal in ipairs(view and view.goals or {}) do
-		if goal.status ~= "na" and not goal.folded and takesOut(goal) and not (covers and covers(view, goal.index)) then
+		if goal.status ~= "na" and not goal.folded and Core.on("optional") and takesOut(goal) and not (covers and covers(view, goal.index)) then
 			local list = goal.t == "note" and o.notes or o.goals
 			list[#list + 1] = goal
 			sig[#sig + 1] = goal.index .. (goal.status or "") .. (goal.dismissed and "d" or "")

@@ -546,6 +546,22 @@ local SPECS = {
 			help = L["Room between the window's edges and its text, on top of the skin's."],
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 	} },
+	-- Compact, the smaller window, a tab of its own after Parts.
+	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["Compact"], preview = buildPreview, controls = {
+		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
+			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.compact") end,
+			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, party line" },
+		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
+			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."],
+			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
+		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], child = true, new = "0.4.5",
+			disabled = function() return not ns.Get("ui.minimal") end,
+			help = L["In super compact each goal stands on a rounded pill of its own over the world, with no window behind it."],
+			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
+	} },
 	{ page = PAGE, tab = L["Window"], section = L["Behaviour"], controls = {
 		{ kind = "dropdown", key = "ui.combat", label = L["In combat"], help = L["What the window does while you fight."],
 			search = "hide in combat, fade in combat, fighting, visibility",
@@ -890,32 +906,15 @@ local SPECS = {
 			help = L["The line above the progress bar: on pace for a level by a step, or how far behind the route you are."],
 			search = "pace, on pace, behind, level by step, xp line, progress text, hide pace" },
 	} },
-	-- Compact, the two smaller modes of the window, each with what it keeps.
-	{ page = PAGE, tab = L["Compact"], tabIcon = "compact", section = L["Compact"], preview = buildPreview, controls = {
-		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
-			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
-		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
-			disabled = function() return not ns.Get("ui.compact") end,
-			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
-			search = "party, group, sync, wait, go on without them, compact mode, party line" },
-	} },
-	{ page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = {
-		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
-			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."],
-			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
-		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], child = true, new = "0.4.5",
-			disabled = function() return not ns.Get("ui.minimal") end,
-			help = L["In super compact each goal stands on a rounded pill of its own over the world, with no window behind it."],
-			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
-	} },
 }
 
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab), the window from the outside in: its
 -- layout (Polestar's own, Default, or an installed one such as Atlas, as
--- picture cards) and under it its mode (full, compact, super compact); the
--- saved setups, with Save this setup; then the settings players change most,
--- each a reference to its row on Window. The look is Theme's.
+-- picture cards) and under it its mode (full, compact, super compact where
+-- the window has it); the saved setups, with Save this setup; then the
+-- settings players change most, each a reference to its row on Window. The
+-- look is Theme's.
 ---------------------------------------------------------------------------
 
 local O = UI.Options
@@ -1008,9 +1007,20 @@ if O and O.PresetCards and O.Ref then
 			help = L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] },
 		{ value = "compact", label = L["Compact"], set = { ["ui.compact"] = true }, draw = drawModeCard,
 			help = L["Only the header and the current step's goals."] },
-		{ value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
-			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] },
 	}
+	-- Super compact, while the window has that mode: its ui.minimal row, on the Compact tab.
+	local function hasRow(key)
+		for _, spec in ipairs(SPECS) do
+			for _, c in ipairs(spec.controls or {}) do
+				if c.key == key then return true end
+			end
+		end
+		return false
+	end
+	if hasRow("ui.minimal") then
+		MODES[#MODES + 1] = { value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
+			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] }
+	end
 	local ESSENTIALS = L["Essentials"]
 	local list = {
 		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Layout"], preview = buildPreview,
