@@ -3203,7 +3203,6 @@ L["Keeps every setting as it is. Install opens again from Settings, or with /pol
 L["Finish"] = "Concluir"
 L["Polestar Install"] = "Instalação do Polestar"
 L["Simple target button"] = "Botão de alvo simples"
-L["In your route: the guide takes you to it. Bring a group."] = "Na sua rota: o guia leva você até ela. Leve um grupo."
 L["Point at a look to see it here; click it to wear it."] = "Passe o cursor sobre um tema para vê-lo aqui; clique para usá-lo."
 L["Built in"] = "Incluídos"
 L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."] = "Deixa de fora as missões cinzas e as que ficaram para trás e dão menos que todo o XP quando voltar a elas custa mais tempo do que rendem. Uma missão que ainda dá todo o XP fica, assim como uma de que uma missão posterior precisa. A janela do guia diz o que deixou de fora."

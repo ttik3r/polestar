@@ -3284,7 +3284,6 @@ L["Keeps every setting as it is. Install opens again from Settings, or with /pol
 L["Finish"] = "完成"
 L["Polestar Install"] = "Polestar 安裝精靈"
 L["Simple target button"] = "簡易目標按鈕"
-L["In your route: the guide takes you to it. Bring a group."] = "在你的路線中：指南會帶你過去。請組好小隊。"
 L["Point at a look to see it here; click it to wear it."] = "將滑鼠指向一個皮膚即可在此預覽；點擊即可套用。"
 L["Built in"] = "內建"
 L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."] = "略過灰色任務，以及身後經驗不滿額、且回頭去做花的時間比所得更多的任務。仍給滿額經驗的任務會保留，後續任務需要的任務也會保留。指南視窗會說明略過了什麼。"

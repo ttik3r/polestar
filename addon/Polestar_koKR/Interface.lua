@@ -3284,7 +3284,6 @@ L["Keeps every setting as it is. Install opens again from Settings, or with /pol
 L["Finish"] = "완료"
 L["Polestar Install"] = "Polestar 설치"
 L["Simple target button"] = "단순 대상 버튼"
-L["In your route: the guide takes you to it. Bring a group."] = "경로에 포함: 가이드가 안내합니다. 파티를 꾸리십시오."
 L["Point at a look to see it here; click it to wear it."] = "스킨에 마우스를 올리면 여기에서 미리 보고, 클릭하면 적용합니다."
 L["Built in"] = "기본 제공"
 L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."] = "회색 퀘스트와, 지나온 퀘스트 중 경험치를 다 주지 않으면서 되돌아가는 시간이 얻는 것보다 큰 퀘스트를 제외합니다. 경험치를 모두 주는 퀘스트와 이후 퀘스트에 필요한 퀘스트는 남습니다. 가이드 창에서 무엇을 제외했는지 알려 줍니다."

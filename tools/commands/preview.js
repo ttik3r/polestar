@@ -20,6 +20,7 @@ const PREVIEW_HEADER = header('svg', 'preview', "the addon's Lua and the client 
 const FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Gear/Gear.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.xml', 'UI/UI.xml'];
 // Install's Targeting and Helpers pages show only with QoL loaded (the settings they write).
 const WELCOME_FILES = [...FILES, 'QoL/QoL.xml'];
+// The route lines loaded before the UI, for the ground trail scenes.
 const WELCOME_ROUTE_FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/Nav.xml', 'Maps/FlightPaths.lua', 'Maps/RouteStrokes.lua', 'Maps/RouteSparkle.lua', 'Maps/RouteLines.lua', ...FILES.slice(2)];
 // The reward panel scenes also run QoL, which owns the marks.
 const REWARD_FILES = [...FILES, 'QoL/QoL.xml'];

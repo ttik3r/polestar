@@ -444,12 +444,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Label = GF.Text(b, "label", "textDim")
 			b.Label:SetPoint("LEFT", b, "LEFT", 0, 0)
 			b.Label:SetText(c[1])
-			b:SetScript("OnClick", function()
+			b:SetScript("OnClick", ns.Hook("click GuideFrameBanner b", function()
 				groupNextSeen()
 				-- Always skip / Always do answer this quest too (Own.groupAnswer): the route moves on.
 				if c[2] then ns.Set("behavior.groupQuests", c[2]) end
 				GF.Layout()
-			end)
+			end))
 			b:SetScript("OnEnter", function(self) W.Color(self.Label, "text"); GF.HoverIn() end)
 			b:SetScript("OnLeave", function(self) W.Color(self.Label, "textDim") end)
 			row.links[i] = b
