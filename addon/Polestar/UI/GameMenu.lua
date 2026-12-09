@@ -95,11 +95,11 @@ local function build(menu, template)
 		b:SetSize(144, 21)
 		b:SetText(spec.text)
 		b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		b:SetScript("OnClick", function(_, which)
+		b:SetScript("OnClick", ns.Hook("click GameMenu button", function(_, which)
 			ns.SetHidden(false)
 			if ns.Get("ui.gameMenuSound") and SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION then ns.PlaySound(SOUNDKIT.IG_MAINMENU_OPTION) end
 			GameMenu.Open(spec.event or (which == "RightButton" and "SHOW_OPTIONS" or nil))
-		end)
+		end))
 		b:Hide()
 		buttons[i] = b
 	end
@@ -429,12 +429,12 @@ local function hook()
 	-- The menu's own layout methods are its mixin's, copied into its table.
 	if type(rawget(menu, "InitButtons")) == "function" then
 		GameMenu.managed = true
-		hooksecurefunc(menu, "InitButtons", place)
+		hooksecurefunc(menu, "InitButtons", ns.Hook("hook InitButtons GameMenu", place))
 		menu:HookScript("OnShow", mirrorAll)
 		-- A skin that resizes the menu's buttons lays the menu out again
 		-- (ClassicUI Forever): ours follow them then.
 		if type(menu.Layout) == "function" then
-			hooksecurefunc(menu, "Layout", mirrorAll)
+			hooksecurefunc(menu, "Layout", ns.Hook("hook Layout GameMenu", mirrorAll))
 		end
 		return
 	end
