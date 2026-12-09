@@ -52,6 +52,32 @@ async function beatUntil(play, f, pred, cap = 600) {
 
 const questIds = (f) => f.state.quests.map((q) => q.id);
 const dist = (p, w) => Math.hypot(p.x - w.x, p.y - w.y);
+const luaList = (ids) => JSON.stringify(ids).replace('[', '{').replace(/]$/, '}');
+const world = async (play, expr) => {
+	const r = await play.session.call(`return ${expr}`);
+	assert.ok(r.ok, r.error);
+	return r.value;
+};
+
+// The steps of these guides that wait only on a level goal with no map: [{ id, step, goal, level, frac }].
+async function levelOnlySteps(play, guides) {
+	const r = await play.session.call(`local out = {}
+for _, id in ipairs(${luaList(guides.map((x) => x.id))}) do
+	local g = Polestar.Guides.Get(id)
+	for s, st in ipairs(g and g.steps or {}) do
+		local only
+		for gi, x in ipairs(st.goals) do
+			if not x.optional and x.t ~= "note" then
+				if only == nil and x.t == "level" and not x.map then only = gi else only = false end
+			end
+		end
+		if only then out[#out + 1] = { id = id, step = s, goal = only, level = st.goals[only].level, frac = st.goals[only].frac } end
+	end
+end
+return out`);
+	assert.ok(r.ok, r.error);
+	return Array.isArray(r.value) ? r.value : [];
+}
 
 test('a walk beat gets nearer the waypoint', { skip, timeout: 120000 }, async () => {
 	await withStarter(async (play, f) => {
@@ -131,21 +157,9 @@ test('a goal with no place is done without walking', { skip, timeout: 120000 }, 
 	await withStarter(async (play, f, guides) => {
 		// A step of this faction's Leveling guides that waits only on a level goal with no map.
 		const mine = guides.filter((x) => x.faction === f.state.player.faction && x.cat === 'Leveling');
-		const r = await play.session.call(`for _, id in ipairs(${JSON.stringify(mine.map((x) => x.id)).replace('[', '{').replace(/]$/, '}')}) do
-	local g = Polestar.Guides.Get(id)
-	for s, st in ipairs(g and g.steps or {}) do
-		local only
-		for gi, x in ipairs(st.goals) do
-			if not x.optional and x.t ~= "note" then
-				if only == nil and x.t == "level" and not x.map then only = gi else only = false end
-			end
-		end
-		if only then return { id = id, step = s, goal = only } end
-	end
-end`);
-		assert.ok(r.ok, r.error);
-		if (!r.value) { t.skip('no step of only a level goal without a map in this data'); return; }
-		const { id, step, goal } = r.value;
+		const [found] = await levelOnlySteps(play, mine);
+		if (!found) { t.skip('no step of only a level goal without a map in this data'); return; }
+		const { id, step, goal } = found;
 		await act(play.url, { type: 'level', level: mine.find((x) => x.id === id).lo || 1 });
 		await act(play.url, { type: 'loadGuide', guide: id });
 		f = await act(play.url, { type: 'gotoStep', step });
@@ -180,5 +194,80 @@ return out`);
 			if (result !== 'advanced') break;
 		}
 		assert.equal(result, 'complete', `${g.id} (${g.count} steps): ${JSON.stringify(f.result)}`);
+	});
+});
+
+test('XP fills the level bar of the level the player is at, however it was set', { skip, timeout: 120000 }, async (t) => {
+	await withStarter(async (play, f, guides) => {
+		const mine = guides.filter((x) => x.faction === f.state.player.faction && x.cat === 'Leveling');
+		// On the step at the guide's start level (the first such step this character's class can look at); then the
+		// level goes up with no XP state of its own, as the session's level action and simulate's level act leave
+		// it: the bar (xpMax) stays the level-1 one.
+		let found;
+		for (const c of (await levelOnlySteps(play, mine)).filter((x) => x.level > 2)) {
+			await act(play.url, { type: 'level', level: mine.find((x) => x.id === c.id).lo || 1 });
+			await act(play.url, { type: 'loadGuide', guide: c.id });
+			f = await act(play.url, { type: 'gotoStep', step: c.step });
+			if (f.state.guide.id === c.id && f.state.guide.step === c.step) { found = c; break; }
+		}
+		if (!found) { t.skip('no step of only a level goal above level 2 without a map for this character'); return; }
+		const { level } = found;
+		const start = level - 1;
+		assert.ok((await play.session.call(`stub.world.level = ${start}`)).ok);
+		assert.equal(await world(play, 'stub.world.xpMax'), 400);
+		const bar = (l) => world(play, `Polestar.Levels.LEVEL_XP[${l}]`);
+		// Up to 8 beats over the last level: the first one is an eighth of its bar.
+		let b = await act(play.url, { type: 'fakeBeat' });
+		assert.equal(b.result.kind, 'xp', JSON.stringify(b.result));
+		assert.equal(b.state.player.level, start, 'no early level-up');
+		assert.ok(await world(play, 'stub.world.xp') < await bar(start));
+		for (let n = 0; n < 8 && b.result.kind !== 'level'; n++) b = await act(play.url, { type: 'fakeBeat' });
+		assert.equal(b.result.kind, 'level', JSON.stringify(b.result));
+		assert.equal(b.state.player.level, level);
+		const want = found.frac ? Math.ceil(found.frac * await bar(level)) : 0;
+		// The cap has no bar of its own: the XP state keeps the last one's, with nothing in it.
+		assert.deepEqual(await world(play, '{ stub.world.xp, stub.world.xpMax }'), [want, (await bar(level)) || (await bar(start))]);
+	});
+});
+
+test('a step with nothing left to do that does not move on is stuck', { skip, timeout: 120000 }, async () => {
+	await withStarter(async (play) => {
+		// Every goal reads done in the step's view while the engine keeps the step.
+		const r = await play.session.call(`local E = Polestar.Engine
+play.__realView = E.GetStepView
+E.GetStepView = function(i)
+	local v = play.__realView(i)
+	if not v then return v end
+	local goals = {}
+	for gi, g in ipairs(v.goals) do
+		local c = {}
+		for k, x in pairs(g) do c[k] = x end
+		c.status = "done"
+		goals[gi] = c
+	end
+	local out = {}
+	for k, x in pairs(v) do out[k] = x end
+	out.goals = goals
+	return out
+end`);
+		assert.ok(r.ok, r.error);
+		try {
+			const b = await act(play.url, { type: 'fakeBeat' });
+			assert.equal(b.result.result, 'stuck', JSON.stringify(b.result));
+		} finally {
+			await play.session.call('Polestar.Engine.GetStepView = play.__realView; play.__realView = nil');
+		}
+	});
+});
+
+test('loading a guide closes the quest panel the fake player left open', { skip, timeout: 120000 }, async () => {
+	await withStarter(async (play, f, guides) => {
+		// Without auto-accept the detail panel stays open until the accept beat.
+		await act(play.url, { type: 'set', path: 'behavior.autoAccept', value: false });
+		await beatUntil(play, f, (x) => x.result.kind === 'panel' && x.state.guide.goals[x.result.goal - 1].t === 'accept');
+		assert.equal(await world(play, 'stub.world.frame and stub.world.frame.kind'), 'detail');
+		const other = guides.find((x) => x.faction === f.state.player.faction && x.cat === 'Leveling' && x.id !== f.state.guide.id);
+		await act(play.url, { type: 'loadGuide', guide: other.id });
+		assert.equal(await world(play, 'stub.world.frame == nil'), true);
 	});
 });

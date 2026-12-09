@@ -33,7 +33,9 @@ end
 -- skipped: the step's goals passed over ({ G = id, step, [goal] = true }).
 local cur, skipped
 
+-- Forgets the goal in hand; a quest panel its next beat would have closed is closed now.
 function fake.reset()
+	if cur and cur.hold then stub.world.close() end
 	cur, skipped = nil, nil
 end
 
@@ -64,17 +66,19 @@ local function questXP(G, q)
 	end
 end
 
--- Adds XP, levelling up at each bar it passes.
+-- Adds XP, levelling up at each bar it passes. The bar is the level's (LEVEL_XP), whatever set the level last,
+-- and the XP state is the new level's before PLAYER_LEVEL_UP fires.
 local function gainXP(n)
 	local w, LX = stub.world, Polestar.Levels.LEVEL_XP
 	local xp = w.xp + n
-	while LX[w.level] and xp >= w.xpMax do
-		xp = xp - w.xpMax
+	while LX[w.level] and xp >= LX[w.level] do
+		xp = xp - LX[w.level]
+		local bar = LX[w.level + 1]
+		w.xp, w.xpMax = bar and xp < bar and xp or 0, bar or w.xpMax
 		w.setLevel(w.level + 1)
-		w.xpMax = LX[w.level] or w.xpMax
 	end
 	if not LX[w.level] then xp = 0 end
-	w.setXP(xp, w.xpMax)
+	w.setXP(xp, LX[w.level] or w.xpMax)
 end
 
 -- XP from where the player is to `level` and `xp` into it.
@@ -313,14 +317,18 @@ local function play1(E, G, i)
 	-- finished the goal (and moved the step) on the panel's event.
 	if cur and not (cur.hold and cur.G == G.id)
 		and (cur.G ~= G.id or cur.step ~= i or not counts(view.goals[cur.goal])) then
+		if cur.hold then stub.world.close() end
 		cur = nil
 	end
 	if not cur then
 		local g, allSkipped = pick(E, G, i)
 		if not g then
 			if allSkipped then return beatOut("skip", "Every goal here waits on a quest not in the log", i, nil, "stuck") end
+			-- Nothing left to do: the step moves on now, or never (play.doGoal's and simulate's stuck).
 			stub.advance(PAUSE)
-			return beatOut("tick", "Step done", i)
+			local now = E.GetGuide()
+			local still = now and now.id == G.id and E.GetStepIndex() == i
+			return beatOut("tick", still and "Step done but it does not move on" or "Step done", i, nil, still and "stuck" or nil)
 		end
 		local r = G.steps[i].goals[g.index]
 		if unplayable(g, r) then

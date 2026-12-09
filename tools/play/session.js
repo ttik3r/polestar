@@ -477,7 +477,7 @@ end`);
 			case 'gotoStep': return `Polestar.Engine.Goto(${n(a.step, 1)})`;
 			case 'prevStep': return 'Polestar.Engine.Prev()';
 			case 'nextStep': return 'Polestar.Engine.Next()';
-			case 'loadGuide': return `Polestar.Engine.SetGuide(${luaString(String(a.guide))})`;
+			case 'loadGuide': return `play.fake.reset(); Polestar.Engine.SetGuide(${luaString(String(a.guide))})`;
 			case 'tip': return 'local p = Polestar.UI.GuideFrame.parts; if p and p.tip and p.tip.shown then p.tip:Click() end';
 			case 'time': return `stub.advance(${Math.max(0, Math.min(3600, n(a.seconds, 60)))})`;
 			case 'level': return `stub.world.setLevel(${Math.max(1, Math.min(60, Math.round(n(a.level, 1))))})`;
