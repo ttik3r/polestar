@@ -78,6 +78,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		return table.concat(fold, "\n"), n
 	end
 
+	-- Super compact on a step: the menu button (Polestar's star) inside the first goal's row at its right edge, on
+	-- its middle; the tick box and the row's other buttons left of it, one glyph gap (MINI_GAP) between each.
+	local MINI_BTN = 24
+	GF.MINI_GAP = 8
+	function GF.StarInRow() return GF.Minimal() and GF.State() == "steps" end
+
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
@@ -156,7 +162,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The pill bar (UI/GuideFramePill.lua): a step with no goals shows its header, on a pill with the gear.
 		local pill = GF.PillOn()
 		if person:IsShown() then
-			local nameW = cw - ICON - 10 - (pill and (4 + 24 + 4 + 1 + 6) or 0)
+			local nameW = cw - ICON - 10 - (GF.StarInRow() and (4 + MINI_BTN + 6) or 0)
 			person.Name:SetWidth(nameW)
 			person.Where:SetWidth(nameW)
 			person.Why:SetWidth(nameW)
@@ -191,9 +197,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		goals:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
 		goals.Child:SetWidth(width)
 		local prev = goals.Child
-		-- The pill bar (UI/GuideFramePill.lua): each goal on its pill, PILL_GAP apart, its glyph a size up; the
-		-- first goal keeps room by its tick box for the gear and its hairline (placeMini).
-		local gearAt
+		-- The pill bar (UI/GuideFramePill.lua): each goal on its pill, PILL_GAP apart, its glyph a size up. Super
+		-- compact: the first goal keeps the room from its right edge to its tick box (the star's glyph and a gap) for
+		-- the menu button (placeMini).
+		local starAt
+		local starRoom = GF.StarInRow() and (PAD - 3 + MINI_BTN - (MINI_BTN - GF.mini.Menu.Icon:GetWidth()) / 2 + GF.MINI_GAP)
 		for i = 1, area.n do
 			local f = area.items[i]
 			local h
@@ -203,8 +211,9 @@ ns.UI.GuideFrame.Part(function(GF)
 				inset, h = twoLines(f.Text, CARD.lineH)
 				f.Text:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -inset)
 			else
-				f.psMiniRoom = pill and not gearAt and (4 + 24 + 4 + 1 + 6) or nil
-				if f.psMiniRoom then gearAt = f end
+				f.psMiniRoom = starRoom and not starAt and starRoom or nil
+				if f.psMiniRoom then starAt = f end
+				f.psCheckMid = GF.Minimal() or nil
 				if pill then
 					f.Icon:SetSize(ICON + 4, ICON + 4)
 					f.psPillIcon = true
@@ -230,7 +239,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			prev = f
 		end
-		GF.pillGear = gearAt
+		GF.starRow = starAt
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
 			-- A profession guide's tip is always open (UI/GuideFrame.lua).
@@ -704,76 +713,39 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h > 0 and floor(h + 0.5) or 0
 	end
 
-	-- Super compact (ui.minimal): the gear (the window's menu) and, while While you're here shows, its fold, right
-	-- of the step's goals with a hairline before them, on the first goal's line; a step with no goals has them
-	-- at its card's top. With no step card (no guide, the guide's end, the step list) they stand in a row of
-	-- their own over the body (gearRow), clear of a banner's × and the list. miniRoom: their room off the card's
-	-- width (0, and hidden, out of the mode); placeMini places them once the card stands.
-	local MINI_BTN = 24
-	local function miniFold() return GF.here:IsShown() and GF.State() == "steps" and not GF.PillOn() end
+	-- Super compact (ui.minimal): the menu button (Polestar's star); on a step, in the first goal's row (GF.StarInRow)
+	-- or the step header's. With no step card (no guide, the guide's end, the step list) it stands in a row of its
+	-- own over the body (gearRow), clear of a banner's × and the list. miniRoom: its room off the card's width (0,
+	-- and hidden, out of the mode); placeMini places it once the card stands.
 	local function miniRoom(on)
 		local m = GF.mini
 		if not on then
 			m:Hide()
 			return 0
 		end
-		-- The pill bar keeps the gear inside the first goal's pill (layoutCard's psMiniRoom).
-		if GF.PillOn() and GF.State() == "steps" then return 0 end
-		return 1 + 4 + MINI_BTN + (miniFold() and MINI_BTN or 0) + 6
+		if GF.StarInRow() then return 0 end
+		return 4 + MINI_BTN + 6
 	end
 	local function placeMini()
 		local m = GF.mini
-		local fold = miniFold()
-		local folded = GF.HereFolded()
-		m.Fold:SetShown(fold)
-		W.SetIcon(m.Fold, folded and "chevron-down" or "chevron-up")
-		m.Fold.psTip = folded and ns.L["Show While you're here"] or ns.L["Fold While you're here"]
-		m.Rule:ClearAllPoints()
 		m.Menu:ClearAllPoints()
-		m.Fold:ClearAllPoints()
-		-- The pill bar's menu button is Polestar's star in the accent, a size over the gear's glyph.
-		local star = GF.PillOn()
-		if (m.Menu.psIconName == "emblem") ~= star then
-			W.SetIcon(m.Menu, star and "emblem" or "gear")
-			W.SetIconState(m.Menu, star)
-			local gs = star and 16 or floor(MINI_BTN * 0.6 + 0.5)
-			m.Menu.Icon:SetSize(gs, gs)
-		end
-		local onGoals = card:IsShown() and area.n > 0
-		local pillRow = onGoals and GF.PillOn() and GF.pillGear
-		if pillRow then
-			-- The pill bar: the menu button left of the first goal's tick box, a short hairline before it, on the
-			-- pill's middle as the tick box.
-			local check = pillRow.Check
-			if check:IsShown() then
-				m.Menu:SetPoint("RIGHT", check, "LEFT", -4, 0)
-			else
-				m.Menu:SetPoint("RIGHT", pillRow, "RIGHT", -(PAD - 3), 0)
-			end
-			m.Rule:SetPoint("RIGHT", m.Menu, "LEFT", -4, 0)
-			m.Rule:SetHeight(16)
-		elseif card:IsShown() and GF.PillOn() then
-			-- The pill bar with no goal rows: the gear in the step header's pill, by its glyph; else at the card's
-			-- top right, inside it.
+		local starRow = card:IsShown() and area.n > 0 and GF.starRow
+		if starRow then
+			-- At the first goal's right edge, on its middle, the tick box left of it (measureRow).
+			m.Menu:SetPoint("RIGHT", starRow, "RIGHT", -(PAD - 3), 0)
+		elseif card:IsShown() and GF.StarInRow() then
+			-- A step with no goal rows: in the step header, by its glyph; else at the card's top right, inside it.
 			if person:IsShown() then
 				local _, _, _, _, iconY = person.Icon:GetPoint(1)
 				m.Menu:SetPoint("RIGHT", person, "TOPRIGHT", -(PAD - 3), (iconY or 0) - person.Icon:GetHeight() / 2)
 			else
 				m.Menu:SetPoint("TOPRIGHT", card, "TOPRIGHT", -(PAD - 3), 0)
 			end
-		elseif onGoals then
-			local h1 = max(MINI_BTN, floor((area.h[1] or MINI_BTN) + 0.5))
-			m.Rule:SetPoint("TOPLEFT", goals, "TOPRIGHT", 0, -4)
-			m.Rule:SetHeight(h1 - 8)
-			-- The gear on the first goal's first line, with its glyph and tick box (GF.GlyphY).
-			m.Menu:SetPoint("LEFT", goals, "TOPRIGHT", 1 + 4, -GF.GlyphY())
 		elseif card:IsShown() then
-			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 1 + 4, 0)
+			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
 		else
-			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -(6 + (fold and MINI_BTN or 0)), -6)
+			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -6, -6)
 		end
-		m.Rule:SetShown(onGoals)
-		m.Fold:SetPoint("LEFT", m.Menu, "RIGHT", 0, 0)
 		m:Show()
 	end
 

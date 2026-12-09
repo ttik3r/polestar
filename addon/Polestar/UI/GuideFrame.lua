@@ -506,15 +506,22 @@ GF.Part(function(GF)
 		-- The pill bar marks the live goal with its pill's rim (UI/GuideFramePill.lua).
 		on = on and not (GF.PillOn and GF.PillOn()) and true or false
 		local mark = r.Mark
+		-- Super compact: the goal's row is the window, so the mark stands in from its edge and short of its
+		-- corners, inside a rounded window (Lanterns' 12px corner on a 24px bar).
+		local inset = (on and minimal()) and 3 or 0
+		if on and mark.psInset ~= inset then
+			mark.psInset = inset
+			mark:ClearAllPoints()
+			mark:SetPoint("TOPLEFT", r, "TOPLEFT", inset, -3 - inset)
+			mark:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", inset, 3 + inset)
+		end
 		mark:SetShown(on)
 		local lit = mark.psLit
 		if on and not lit and litShare() then
 			lit = r:CreateTexture(nil, "BACKGROUND", nil, 1)
 			lit:SetTexture(Theme.Media("white"))
-			local _, _, _, _, top = mark:GetPoint(1)
-			local _, _, _, _, bottom = mark:GetPoint(2)
-			lit:SetPoint("TOPLEFT", r, "TOPLEFT", 0, top)
-			lit:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", 0, bottom)
+			lit:SetPoint("TOPLEFT", r, "TOPLEFT", 0, -3)
+			lit:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", 0, 3)
 			mark.psLit = lit
 			GF.PaintMark(mark)
 		end
@@ -990,7 +997,7 @@ GF.Part(function(GF)
 		W.Hover(r.Skip, 0.7)
 		r.Skip.Label = T(r.Skip, "small", "textDim")
 		r.Skip.Label:SetPoint("CENTER", r.Skip, "CENTER", 0, 0)
-		r.Skip:SetScript("OnClick", function() skipGoal(r) end)
+		r.Skip:SetScript("OnClick", ns.Hook("click GuideFrame r.Skip", function() skipGoal(r) end))
 		r.Skip:SetScript("OnEnter", function(b)
 			W.Color(b.Label, "text")
 			local goal = r.psGoal
@@ -1011,10 +1018,10 @@ GF.Part(function(GF)
 		W.Hover(r.Share, 0.7)
 		r.Share.Label = T(r.Share, "small", "textDim")
 		r.Share.Label:SetPoint("CENTER", r.Share, "CENTER", 0, 0)
-		r.Share:SetScript("OnClick", function(b)
+		r.Share:SetScript("OnClick", ns.Hook("click GuideFrame r.Share", function(b)
 			local P, goal = ns.Party, r.psGoal
 			if P and goal and goal.quest then P.Share(goal.quest) end
-		end)
+		end))
 		r.Share:SetScript("OnEnter", function(b)
 			W.Color(b.Label, "text")
 			W.Tooltip(b, "ANCHOR_TOP", L["Share with your party"], { L["Not on it: %s"]:format(table.concat(b.psNames or {}, ", ")) })
@@ -1059,7 +1066,7 @@ GF.Part(function(GF)
 			GF.HoverIn()
 		end
 		r.Alt:Hide()
-		r:SetScript("OnClick", rowClick)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", rowClick))
 		r:SetScript("OnEnter", rowEnter)
 		r:SetScript("OnLeave", rowLeave)
 		return r
@@ -1392,50 +1399,66 @@ GF.Part(function(GF)
 
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
-		-- The pill bar (r.psPillIcon, GuideFrameLayout): the glyph, the tick box and the buttons by it on the
-		-- pill's middle, not its first line; back on the first line when it goes.
+		-- The pill bar (r.psPillIcon, GuideFrameLayout): the glyph on the pill's middle, not its first line; back on
+		-- the first line when it goes. Super compact (r.psCheckMid, either bar): the tick box on the row's middle too.
 		local mid = r.psPillIcon
 		if mid or r.psPillMid then
 			r.Icon:ClearAllPoints()
 			if mid then
 				r.Icon:SetPoint("CENTER", r, "LEFT", PAD + ICON / 2, 0)
-				r.Check:ClearAllPoints()
-				r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN), 0)
 			else
 				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
-				placeCheck(r)
 			end
 			r.psPillMid = mid
 		end
+		-- Super compact's goal with the star in it (r.psMiniRoom: the room from the row's right edge to its tick box,
+		-- GuideFrameLayout): the tick box there, the row's other buttons GF.MINI_GAP left of it.
+		local star = r.psMiniRoom
+		local checkMid = mid or r.psCheckMid
+		if checkMid or r.psCheckMidOn then
+			r.Check:ClearAllPoints()
+			if checkMid then
+				r.Check:SetPoint("RIGHT", r, "RIGHT", -(star or (PAD - 3 + CHECK_IN)), 0)
+			else
+				placeCheck(r)
+			end
+			r.psCheckMidOn = checkMid
+		end
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
 		local right = PAD
-		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
-		-- The pill bar's gear and its hairline, between the text and the tick box (GuideFrameLayout's placeMini).
-		if r.psMiniRoom then right = right + r.psMiniRoom end
+		if star then
+			right = star + (r.Check:IsShown() and CHECK + GF.MINI_GAP or 4)
+		elseif r.Check:IsShown() then
+			right = right + CHECK + 4 + CHECK_IN
+		end
+		local finder = r.psFinder and r.psFinder:IsShown()
+		local buttons = r.Skip:IsShown() or r.Share:IsShown() or r.Alt:IsShown() or finder
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
-		-- before Skip and Share, so they sit left of it, not on it.
-		if r.psRightMin and r.psRightMin > right and (r.Skip:IsShown() or r.Share:IsShown()) then right = r.psRightMin end
-		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before Skip and Share, so they sit left
+		-- before the buttons, so they sit left of it, not on it.
+		if r.psRightMin and r.psRightMin > right and buttons then right = r.psRightMin end
+		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before the buttons, so they sit left
 		-- of it, never on it (a region's button there moves the count left of itself, below).
 		local sc = r.psSkinCount
-		if sc and sc:IsShown() and (r.Skip:IsShown() or r.Share:IsShown()) then
+		if sc and sc:IsShown() and buttons then
 			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
 		end
 		if r.Skip:IsShown() then
-			atEdge(r, r.Skip, right - 4, -3 - ROW_PAD, mid)
+			atEdge(r, r.Skip, right - 4, -3 - ROW_PAD, checkMid)
 			right = right + r.Skip:GetWidth() + 2
 		end
 		if r.Share:IsShown() then
-			atEdge(r, r.Share, right - 4, -3 - ROW_PAD, mid)
+			atEdge(r, r.Share, right - 4, -3 - ROW_PAD, checkMid)
 			right = right + r.Share:GetWidth() + 2
 		end
+		-- "Other" and the group finder's button: 4 past their width, so the count beside them (the text's end, or
+		-- its column) never touches one.
 		if r.Alt:IsShown() then
-			atEdge(r, r.Alt, right - 4, -2 - ROW_PAD, mid)
-			right = right + 20
+			atEdge(r, r.Alt, right - 4, -2 - ROW_PAD, checkMid)
+			right = right + r.Alt:GetWidth() + 4
 		end
-		if r.psFinder and r.psFinder:IsShown() then
-			atEdge(r, r.psFinder, right - 4, -2 - ROW_PAD, mid)
-			right = right + 20
+		if finder then
+			atEdge(r, r.psFinder, right - 4, -2 - ROW_PAD, checkMid)
+			right = right + r.psFinder:GetWidth() + 4
 		end
 		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
 		-- button at the edge (GuideFrameKindCraft's rowButton) with r.psButtonRight.
@@ -1994,7 +2017,7 @@ GF.Part(function(GF)
 			l.Chevron:SetSize(10, 10)
 			l.Chevron:SetPoint("CENTER", l, "TOPRIGHT", -PAD - 5, -lh / 2)
 			W.Color(l.Chevron, "textMuted")
-			l:SetScript("OnClick", lineClick)
+			l:SetScript("OnClick", ns.Hook("click GuideFrame l", lineClick))
 			l:SetScript("OnEnter", lineEnter)
 			l:SetScript("OnLeave", lineLeave)
 			-- The off-route line's × (psRoom): a button over its glyph that
@@ -2002,7 +2025,7 @@ GF.Part(function(GF)
 			l.Close = CreateFrame("Button", nil, l)
 			l.Close:SetSize(ICON + 6, lh)
 			l.Close:SetPoint("CENTER", l.Icon, "CENTER", 0, 0)
-			l.Close:SetScript("OnClick", function() GF.DismissOffRoute() end)
+			l.Close:SetScript("OnClick", ns.Hook("click GuideFrame l.Close", function() GF.DismissOffRoute() end))
 			l.Close:SetScript("OnEnter", function(self)
 				W.Color(l.Icon, "text")
 				W.Tooltip(self, "ANCHOR_TOP", L["Close"], { L["Hides this line until more quests are off your route."] })
@@ -2339,10 +2362,10 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
-		r:SetScript("OnClick", function(self)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self)
 			local E = Engine()
 			if E and E.Goto and self.psIndex then E.Goto(self.psIndex) end
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			W.Tooltip(self, tooltipAnchor(), self.psSummary or "", { { L["Click to jump to this step"], Theme.Accent() } })
 			GF.HoverIn()
@@ -2397,7 +2420,7 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self, button)
 			local E = Engine()
 			-- A quest's row (psQuest): a middle-click shows it in the quest log, a shift-click links it in chat (#2545).
 			if ns.QuestRowClick and ns.QuestRowClick(self.psQuest, button) then return end
@@ -2427,7 +2450,7 @@ GF.Part(function(GF)
 				return
 			end
 			if E and E.AimAlong and self.psStep then E.AimAlong(self.psStep, self.psGoal) end
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			local lines = {}
 			if self.psPlace then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
@@ -2905,10 +2928,10 @@ GF.Part(function(GF)
 		r.Text:SetJustifyH("LEFT")
 		r.Text:SetWordWrap(false)
 		r:SetAlpha(0.7)
-		r:SetScript("OnClick", function(self)
+		r:SetScript("OnClick", ns.Hook("click GuideFrame r", function(self)
 			local E = Engine()
 			if E and E.Goto and self.psIndex then E.Goto(self.psIndex) end
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			W.Tooltip(self, tooltipAnchor(), self.psTitle or "", { { L["Click to jump to this step"], Theme.Accent() } })
 			GF.HoverIn()
@@ -3417,7 +3440,18 @@ GF.Part(function(GF)
 		-- of the focus, else its first open optional one) takes the accent; it
 		-- is the goal the arrow leads to. The header stands for its "Go to".
 		-- `rec`: the goal's fold, while it folds.
+		-- Super compact: one goal, the one in front of the player (the current goal); when the current goal has no
+		-- row here (a class card's accept, a goal a skin takes), the first goal shown (miniFirst, added after).
+		local mini = minimal()
+		local miniFirst, miniAny
 		local function addRow(goal, who, aside, rec)
+			if mini then
+				if n > 0 then return end
+				if not miniAny and view.current and goal.index ~= view.current then
+					miniFirst = miniFirst or { goal = goal, who = who, aside = aside, rec = rec }
+					return
+				end
+			end
 			n = n + 1
 			local r = goalRow(n)
 			local last = model.last[goal.index]
@@ -3438,7 +3472,8 @@ GF.Part(function(GF)
 			if escort then escortSaid = true end
 			if finder then finderSaid = true end
 			if goal.quest and goal.oi and goal.status ~= "skipped" then missingSaid[goal.quest] = true end
-			GF.ShowMark(r, goal.status ~= "done" and goal.status ~= "skipped" and isTarget(goal, t) and not person.Mark:IsShown())
+			-- Super compact hides the header under a goal: the goal takes the mark.
+			GF.ShowMark(r, goal.status ~= "done" and goal.status ~= "skipped" and isTarget(goal, t) and (mini or not person.Mark:IsShown()))
 			r.psFold = rec
 			if rec then
 				rec.row = r
@@ -3533,9 +3568,8 @@ GF.Part(function(GF)
 			return nil
 		end
 		fold.grow = nil
-		-- Super compact: the goals in front of the player now and nothing else: no "Then:" lines for the
+		-- Super compact: the goal in front of the player now and nothing else: no "Then:" lines for the
 		-- persons after, no line for those before, no "✓ N done", no grind hints or left-out lines.
-		local mini = minimal()
 		if wholeStep() or not focus then
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
@@ -3747,6 +3781,10 @@ GF.Part(function(GF)
 					for i = shown + 1, #later do groupLine(later[i]) end
 				end
 			end
+		end
+		if mini and n == 0 and miniFirst then
+			miniAny = true
+			addRow(miniFirst.goal, miniFirst.who, miniFirst.aside, miniFirst.rec)
 		end
 		-- What the route leaves out here (#2634, Engine.LeftOutHere): one dim
 		-- line, "N left out here", on the live window with guideWindow.leftOut
@@ -4060,7 +4098,7 @@ GF.Part(function(GF)
 		for i = 1, #rows do
 			local r = rows[i]
 			if r:IsShown() and r.psGoal then
-				GF.ShowMark(r, r.psGoal.status ~= "done" and r.psGoal.status ~= "skipped" and isTarget(r.psGoal, t) and not person.Mark:IsShown())
+				GF.ShowMark(r, r.psGoal.status ~= "done" and r.psGoal.status ~= "skipped" and isTarget(r.psGoal, t) and (minimal() or not person.Mark:IsShown()))
 			end
 		end
 	end
@@ -4194,10 +4232,10 @@ GF.Part(function(GF)
 		W.Painter(nav.Close, function(b) Theme.Border(b, Theme.Color("closeEdge")) end)
 		nav.Close:SetScript("OnEnter", function(self) W.Tooltip(self, tooltipAnchor(), L["Hide window"]) end)
 		nav.Close:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-		nav.Close:SetScript("OnClick", function()
+		nav.Close:SetScript("OnClick", ns.Hook("click GuideFrame nav.Close", function()
 			ns.Set("ui.shown", false)
 			ns.Print(L["Guide window hidden. Type /polestar to bring it back."])
-		end)
+		end))
 		nav.Close:Hide()
 		nav.Steps = CreateFrame("Frame", nil, nav)
 		nav.Steps:SetSize(100, 24)
@@ -4271,7 +4309,7 @@ GF.Part(function(GF)
 		all.Label = GF.SizeAs(T(all, "small", "textDim"), "bar")
 		all.Label:SetPoint("LEFT", all.Icon, "RIGHT", 4, 0)
 		all.Label:SetText(L["Unskip all"])
-		all:SetScript("OnClick", function() GF.AskUnskipAll() end)
+		all:SetScript("OnClick", ns.Hook("click GuideFrame all", function() GF.AskUnskipAll() end))
 		all:SetScript("OnEnter", function(self)
 			W.Color(self.Icon, "text")
 			W.Color(self.Label, "text")
@@ -4297,7 +4335,7 @@ GF.Part(function(GF)
 		skip.Label:SetPoint("LEFT", skip.Icon, "RIGHT", 5, 0)
 		skip.Label:SetText(L["Skip"])
 		skip:SetWidth(floor(7 + 11 + 5 + skip.Label:GetStringWidth() + 8 + 0.5))
-		skip:SetScript("OnClick", function() GF.SkipStep() end)
+		skip:SetScript("OnClick", ns.Hook("click GuideFrame skip", function() GF.SkipStep() end))
 		skip:SetScript("OnEnter", function(self)
 			if self:IsEnabled() then
 				W.Color(self.Icon, "text")
@@ -4451,7 +4489,7 @@ GF.Part(function(GF)
 		-- first open goal as a click on that goal's line does, so the arrow keeps
 		-- moving on through the goal's spots (#1653: a point picked by hand there
 		-- held the arrow on one spot); anywhere else, a plain point.
-		person:SetScript("OnClick", function(self)
+		person:SetScript("OnClick", ns.Hook("click GuideFrame person", function(self)
 			local group, goal = self.psGroup, nil
 			for _, gi in ipairs(group and view and group.goals or {}) do
 				local g = view.goals[gi]
@@ -4461,7 +4499,7 @@ GF.Part(function(GF)
 				end
 			end
 			if not GF.AimGoal(goal) then pointAt(self.psPlace, self.psLabel) end
-		end)
+		end))
 		person:SetScript("OnEnter", personEnter)
 		person:SetScript("OnLeave", personLeave)
 		person:SetScript("OnHide", personLeave)
@@ -4480,12 +4518,12 @@ GF.Part(function(GF)
 		tip.Image:Hide()
 		tip.Toggle:EnableMouse(false)
 		tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, -3)
-		tip:SetScript("OnClick", function()
+		tip:SetScript("OnClick", ns.Hook("click GuideFrame tip", function()
 			if tip.psLine then return end
 			tipOpen = not tipOpen
 			W.SetIcon(tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
 			GF.Layout()
-		end)
+		end))
 		tip:SetScript("OnEnter", function()
 			GF.HoverIn()
 		end)
@@ -4535,7 +4573,7 @@ GF.Part(function(GF)
 		toggle.Icon:SetPoint("RIGHT", toggle, "RIGHT", -PAD, 0)
 		toggle.Icon:SetTexture(Theme.Media("chevron-down"))
 		W.Color(toggle.Icon, "textMuted")
-		toggle:SetScript("OnClick", function() ns.Set("ui.upcomingOpen", not upcomingOpen()) end)
+		toggle:SetScript("OnClick", ns.Hook("click GuideFrame toggle", function() ns.Set("ui.upcomingOpen", not upcomingOpen()) end))
 		toggle:SetScript("OnEnter", function(self) W.Color(self.Label, "textDim"); GF.HoverIn() end)
 		toggle:SetScript("OnLeave", function(self) W.Color(self.Label, "textMuted") end)
 		upnext.Toggle = toggle
@@ -4566,6 +4604,12 @@ GF.Part(function(GF)
 		xp.Rest:SetJustifyH("LEFT")
 		xp.Rest:SetWordWrap(false)
 		xp.Rest:Hide()
+		-- Quest XP's menu (QoL/QuestXP.lua: which completed quests count) on a right-click, as on the game's XP bar,
+		-- for a UI that draws its own XP bars with no clicks; the tooltip says so only while it would open.
+		local function questXP()
+			local P = ns.QoL and ns.QoL.QuestXP
+			return P and P.CanChoose and P.CanChoose() and P or nil
+		end
 		xp:SetScript("OnEnter", function(self)
 			local summary = self.psLine and GF.XPSummary and GF.XPSummary(self.psStats) or nil
 			if summary or self.psLine then
@@ -4573,11 +4617,16 @@ GF.Part(function(GF)
 				for _, l in ipairs({ self.psLine or false, self.psRest or false, summary or false }) do
 					if l then lines[#lines + 1] = l end
 				end
+				if questXP() then lines[#lines + 1] = L["Right-click to choose which quests count"] end
 				W.Tooltip(self, tooltipAnchor(), L["Experience"], lines)
 			end
 			GF.HoverIn()
 		end)
 		xp:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+		xp:SetScript("OnMouseUp", function(self, button)
+			local P = button == "RightButton" and questXP()
+			if P then P.ShowMenu(self) end
+		end)
 		xp:Hide()
 		GF.xp = xp
 
@@ -4603,9 +4652,9 @@ GF.Part(function(GF)
 		party.Text:SetPoint("RIGHT", party, "RIGHT", -PAD, 0)
 		party.Text:SetJustifyH("LEFT")
 		party.Text:SetWordWrap(false)
-		party:SetScript("OnClick", function()
+		party:SetScript("OnClick", ns.Hook("click GuideFrame party", function()
 			if UI.PartyPanel then UI.PartyPanel.Toggle() end
-		end)
+		end))
 		party:SetScript("OnEnter", function(self)
 			W.Tooltip(self, tooltipAnchor(), L["Party"], { L["Click to show or hide the party panel."] })
 			GF.HoverIn()
@@ -4639,7 +4688,7 @@ GF.Part(function(GF)
 		banner.Item:SetPoint("BOTTOMRIGHT", banner.Text, "BOTTOMRIGHT", 0, 0)
 		banner.Item:SetScript("OnEnter", function(self) W.ItemTip(self, self.psItem); GF.HoverIn() end)
 		banner.Item:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-		banner.Item:SetScript("OnClick", function(self) W.ItemClick(self.psItem) end)
+		banner.Item:SetScript("OnClick", ns.Hook("click GuideFrame banner.Item", function(self) W.ItemClick(self.psItem) end))
 		banner.Item:Hide()
 		banner.Jump = CreateFrame("Button", nil, banner)
 		banner.Jump:SetHeight(18)
@@ -4648,14 +4697,14 @@ GF.Part(function(GF)
 		banner.Jump.Arrow = W.Tex(banner.Jump, "ARTWORK", "chevron-right", "accent")
 		banner.Jump.Arrow:SetSize(11, 11)
 		banner.Jump.Arrow:SetPoint("LEFT", banner.Jump.Label, "RIGHT", 3, 0)
-		banner.Jump:SetScript("OnClick", function() GF.TakeBanner() end)
+		banner.Jump:SetScript("OnClick", ns.Hook("click GuideFrame banner.Jump", function() GF.TakeBanner() end))
 		banner.Jump:SetScript("OnEnter", function(self) W.Color(self.Label, "text"); GF.HoverIn() end)
 		banner.Jump:SetScript("OnLeave", function(self) W.Color(self.Label, "accent") end)
 		banner.Later = CreateFrame("Button", nil, banner)
 		banner.Later:SetHeight(18)
 		banner.Later.Label = T(banner.Later, "label", "textDim")
 		banner.Later.Label:SetPoint("LEFT", banner.Later, "LEFT", 0, 0)
-		banner.Later:SetScript("OnClick", function() GF.LaterBanner() end)
+		banner.Later:SetScript("OnClick", ns.Hook("click GuideFrame banner.Later", function() GF.LaterBanner() end))
 		banner.Later:SetScript("OnEnter", function(self) W.Color(self.Label, "text"); GF.HoverIn() end)
 		banner.Later:SetScript("OnLeave", function(self) W.Color(self.Label, "textDim") end)
 		-- A 12px glyph in a 24px target, centred where the old 18px one sat.
@@ -4727,17 +4776,15 @@ GF.Part(function(GF)
 		grip:SetScript("OnHide", GF.ResizeStop)
 		GF.grip = grip
 		chrome[#chrome + 1] = grip
-		-- Super compact (ui.minimal, placed by GuideFrameLayout.lua placeMini): no bars, so the window's menu sits behind a gear right of the
-		-- step's goals, a hairline before it, the While you're here fold beside it while that panel shows; the
+		-- Super compact (ui.minimal, placed by GuideFrameLayout.lua placeMini): no bars, so the window's menu sits behind
+		-- Polestar's star (in the accent, a size over the gear's glyph) right of the step's goal and its tick box; the
 		-- window itself moves the window then, with no bar left to drag.
 		local mini = CreateFrame("Frame", nil, F)
 		mini:SetAllPoints(F)
 		mini:SetFrameLevel(F:GetFrameLevel() + 10)
-		mini.Rule = W.Divider(mini, true)
-		mini.Menu = hoverable(W.IconButton(mini, "gear", 24, L["Menu"], GF.OpenMenu))
-		mini.Fold = hoverable(W.IconButton(mini, "chevron-up", 24, L["Fold While you're here"], function()
-			ns.Set("ui.hereFolded", not ns.Get("ui.hereFolded"))
-		end))
+		mini.Menu = hoverable(W.IconButton(mini, "emblem", 24, L["Menu"], GF.OpenMenu))
+		W.SetIconState(mini.Menu, true)
+		mini.Menu.Icon:SetSize(20, 20)
 		mini:Hide()
 		GF.mini = mini
 		chrome[#chrome + 1] = mini
@@ -4800,12 +4847,14 @@ GF.Part(function(GF)
 				-- click targets the row's mob or NPC, then points the arrow there.
 				-- Only a row whole inside the body's area: past the cap, or a
 				-- window kept on the screen, the body scrolls in it (sizeWindow).
+				-- Super compact's list (here.Pop) stands outside the body: its rows while it shows.
 				local here = GF.here
 				local bb, bt = GF.bodyView:GetBottom(), GF.bodyView:GetTop()
 				for _, r in ipairs(here and here:IsShown() and here.Rows or {}) do
 					local v = r.psView
 					local rb, rt = r:GetBottom(), r:GetTop()
-					if r:IsShown() and v and r.psAt and rb and bb and rb >= bb - 0.5 and rt <= bt + 0.5 then
+					local inBody = r:GetParent() ~= here.Pop and rb and bb and rb >= bb - 0.5 and rt <= bt + 0.5
+					if r:IsVisible() and v and r.psAt and (inBody or r:GetParent() == here.Pop) then
 						entries[#entries + 1] = { owner = r, region = r, wholeRow = true, goal = v, right = true,
 							controls = { r.Close }, raw = E and E.AlongGoal and E.AlongGoal(v.step, v.index) or nil }
 					end
