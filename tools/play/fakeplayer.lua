@@ -376,6 +376,15 @@ end
 function fake.beat()
 	local E = Polestar.Engine
 	local G, i = E.GetGuide(), E.GetStepIndex()
+	-- A quest panel left open when its event ended the guide (auto turn-in of the last quest): its closing beat
+	-- (the turn-in line and its XP) runs before the guide's end is told.
+	if cur and cur.hold and not (G and i and G.id == cur.G) then
+		local kind, text, again, hold = cur.queue[1]()
+		if not again then table.remove(cur.queue, 1) end
+		cur.hold = hold
+		play.syncZone()
+		return beatOut(kind, text, cur.step, cur.goal, "complete")
+	end
 	if not G then
 		fake.reset()
 		return beatOut("tick", "No guide", nil, nil, "noguide")
@@ -388,7 +397,9 @@ function fake.beat()
 	play.syncZone()
 	if out.result == "beat" then
 		local now = E.GetGuide()
-		if not (now and now.id == G.id and E.GetStepIndex()) then out.result = "complete"
+		if not (now and now.id == G.id and E.GetStepIndex()) then
+			-- A panel still open gets its closing beat first; that beat tells the guide's end.
+			if not (cur and cur.hold) then out.result = "complete" end
 		elseif E.GetStepIndex() ~= i then out.result = "advanced" end
 	end
 	return out

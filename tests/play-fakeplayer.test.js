@@ -194,6 +194,8 @@ return out`);
 			if (result !== 'advanced') break;
 		}
 		assert.equal(result, 'complete', `${g.id} (${g.count} steps): ${JSON.stringify(f.result)}`);
+		// A guide that ends on a turn-in ends on its turn-in beat, not on the reward panel before it.
+		assert.notEqual(f.result.kind, 'panel', `${g.id}: ${JSON.stringify(f.result)}`);
 	});
 });
 
