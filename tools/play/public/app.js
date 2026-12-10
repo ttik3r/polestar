@@ -442,8 +442,10 @@
 	// Fake player: one fakeBeat at a time; the next is sent after the last one drew.
 	let fakePlaying = false;
 	let fakeTimer = null;
+	let fakeRun = 0;
 	function fakePause() {
 		fakePlaying = false;
+		fakeRun++;
 		clearTimeout(fakeTimer);
 		$('#fake-play').textContent = 'Play';
 	}
@@ -451,7 +453,7 @@
 		if (!r || !r.text) return;
 		const ol = $('#fake-log');
 		const li = document.createElement('li');
-		li.className = r.kind || '';
+		li.className = r.result === 'stuck' ? 'stuck' : r.kind || '';
 		const n = document.createElement('span');
 		n.className = 'step';
 		n.textContent = r.step != null ? `${r.step}` : '';
@@ -467,21 +469,21 @@
 		if (r.result === 'stuck') showNotice(`The fake player is stuck on step ${r.step}: ${r.text}`, true);
 		else if (r.result === 'complete') showNotice('Guide played to its end.');
 		else if (r.result === 'noguide') showNotice('No guide is loaded.', true);
-		if (frame.errors && frame.errors.length) { fakePause(); return null; }
+		if (frame.errors && frame.errors.length) { fakePause(); showNotice('The fake player stopped: a Lua error was raised.', true); return null; }
 		return r.result;
 	}
-	async function fakeTick() {
+	async function fakeTick(run) {
 		const res = await fakeOnce('fakeBeat');
-		if (!fakePlaying) return;
+		if (run !== fakeRun || !fakePlaying) return;
 		if (res !== 'beat' && res !== 'advanced') { fakePause(); return; }
 		const speed = $('#fake-speed').value;
-		fakeTimer = setTimeout(fakeTick, speed === 'max' ? 0 : 1000 / Number(speed));
+		fakeTimer = setTimeout(() => fakeTick(run), speed === 'max' ? 0 : 1000 / Number(speed));
 	}
 	$('#fake-play').addEventListener('click', () => {
 		if (fakePlaying) { fakePause(); return; }
 		fakePlaying = true;
 		$('#fake-play').textContent = 'Pause';
-		fakeTick();
+		fakeTick(++fakeRun);
 	});
 	$('#fake-beat').addEventListener('click', () => { fakePause(); fakeOnce('fakeBeat'); });
 	$('#fake-step').addEventListener('click', () => { fakePause(); fakeOnce('fakeStep'); });
