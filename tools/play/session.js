@@ -209,7 +209,7 @@ function hitMap(layout) {
 // ---------------------------------------------------------------------------
 // The session
 
-const ADVANCE = { hover: 0.25, leave: 0.25, dragMove: 0.05, dragStart: 0.05, render: 0, default: 0.4 };
+const ADVANCE = { hover: 0.25, leave: 0.25, dragMove: 0.05, dragStart: 0.05, render: 0, fakeBeat: 0.1, fakeStep: 0.1, default: 0.4 };
 
 class Session {
 	// stubs: more client stubs (file names in tests/lua, or absolute paths),
@@ -317,6 +317,7 @@ C_Map.GetMapArtID = function(id) local m = ART[id]; return m and m.artID end`);
 		if (this.config.eui) lines.push('stub.withEllesmere()');
 		dof(path.join(__dirname, 'driver.lua'));
 		lines.push(`play.installSim(${luaString(simActSource())})`);
+		dof(path.join(__dirname, 'fakeplayer.lua'));
 		// The character, then their world as they left it.
 		const home = HOME[ch.race] || HOME.Human;
 		const zone = d.zones.find((z) => z.id === home[0]);
@@ -471,10 +472,12 @@ end`);
 			case 'goal': return 'return play.doGoal()';
 			case 'step': return 'return play.playStep()';
 			case 'guide': return 'return play.playGuide()';
+			case 'fakeBeat': return 'return play.fake.beat()';
+			case 'fakeStep': return 'return play.fake.toStep()';
 			case 'gotoStep': return `Polestar.Engine.Goto(${n(a.step, 1)})`;
 			case 'prevStep': return 'Polestar.Engine.Prev()';
 			case 'nextStep': return 'Polestar.Engine.Next()';
-			case 'loadGuide': return `Polestar.Engine.SetGuide(${luaString(String(a.guide))})`;
+			case 'loadGuide': return `play.fake.reset(); Polestar.Engine.SetGuide(${luaString(String(a.guide))})`;
 			case 'tip': return 'local p = Polestar.UI.GuideFrame.parts; if p and p.tip and p.tip.shown then p.tip:Click() end';
 			case 'time': return `stub.advance(${Math.max(0, Math.min(3600, n(a.seconds, 60)))})`;
 			case 'level': return `stub.world.setLevel(${Math.max(1, Math.min(60, Math.round(n(a.level, 1))))})`;
@@ -557,7 +560,7 @@ E.Goto(i)`;
 		const t0 = process.hrtime.bigint();
 		const code = this.actionLua(action);
 		const dt = action.type === 'time' ? 0.1 : (ADVANCE[action.type] ?? ADVANCE.default);
-		const timeout = action.type === 'guide' || action.state === 'route' ? 180000 : this.timeoutMs;
+		const timeout = action.type === 'guide' || action.type === 'fakeStep' || action.state === 'route' ? 180000 : this.timeoutMs;
 		const reply = await this.call(`local r = (function() ${code}\nend)()
 local snap = play.snapshot(${dt}, ${this.errorSeq})
 snap.result = r
