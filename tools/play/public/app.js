@@ -122,7 +122,7 @@
 		if (frame.errors && frame.errors.length) showErrors(frame.errors);
 		if (frame.notice) showNotice(frame.notice, /stopped|crash/i.test(frame.notice));
 		if (frame.actionError) showNotice(`That did not run: ${frame.actionError.split('\n')[0]}`, true);
-		if (frame.result && typeof frame.result === 'string') reportResult(action, frame.result);
+		if (typeof frame.result === 'string') reportResult(action, frame.result);
 		syncPanel();
 		syncWorld();
 		syncChat();
@@ -438,6 +438,54 @@
 		if (r.text) showCopy('Import string', `${id}: paste it on the Import page in game (/polestar import).`, r.text);
 		else showCopy('No import string', `${id} cannot go in an import string.`, r.error || 'unknown error');
 	});
+
+	// Fake player: one fakeBeat at a time; the next is sent after the last one drew.
+	let fakePlaying = false;
+	let fakeTimer = null;
+	function fakePause() {
+		fakePlaying = false;
+		clearTimeout(fakeTimer);
+		$('#fake-play').textContent = 'Play';
+	}
+	function fakeLog(r) {
+		if (!r || !r.text) return;
+		const ol = $('#fake-log');
+		const li = document.createElement('li');
+		li.className = r.kind || '';
+		const n = document.createElement('span');
+		n.className = 'step';
+		n.textContent = r.step != null ? `${r.step}` : '';
+		li.append(n, document.createTextNode(r.text));
+		ol.prepend(li);
+		while (ol.children.length > 30) ol.lastChild.remove();
+	}
+	async function fakeOnce(type) {
+		const frame = await act({ type });
+		const r = frame && frame.result;
+		if (!r || typeof r !== 'object') return null;
+		fakeLog(r);
+		if (r.result === 'stuck') showNotice(`The fake player is stuck on step ${r.step}: ${r.text}`, true);
+		else if (r.result === 'complete') showNotice('Guide played to its end.');
+		else if (r.result === 'noguide') showNotice('No guide is loaded.', true);
+		if (frame.errors && frame.errors.length) { fakePause(); return null; }
+		return r.result;
+	}
+	async function fakeTick() {
+		const res = await fakeOnce('fakeBeat');
+		if (!fakePlaying) return;
+		if (res !== 'beat' && res !== 'advanced') { fakePause(); return; }
+		const speed = $('#fake-speed').value;
+		fakeTimer = setTimeout(fakeTick, speed === 'max' ? 0 : 1000 / Number(speed));
+	}
+	$('#fake-play').addEventListener('click', () => {
+		if (fakePlaying) { fakePause(); return; }
+		fakePlaying = true;
+		$('#fake-play').textContent = 'Pause';
+		fakeTick();
+	});
+	$('#fake-beat').addEventListener('click', () => { fakePause(); fakeOnce('fakeBeat'); });
+	$('#fake-step').addEventListener('click', () => { fakePause(); fakeOnce('fakeStep'); });
+	for (const id of ['#guide-load', '#restart', '#reload', '#ch-new']) $(id).addEventListener('click', fakePause);
 
 	// Windows
 	document.addEventListener('click', (e) => {

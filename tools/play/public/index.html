@@ -94,6 +94,20 @@
 				<button type="button" data-act="step">Play to end of step</button>
 				<button type="button" data-act="guide" title="Plays every remaining goal; can take a few seconds">Play to end of guide</button>
 			</div>
+			<p class="sub">Fake player</p>
+			<div class="actions">
+				<button type="button" class="primary" id="fake-play">Play</button>
+				<select id="fake-speed" title="Events per second">
+					<option value="1">1/s</option>
+					<option value="2" selected>2/s</option>
+					<option value="4">4/s</option>
+					<option value="8">8/s</option>
+					<option value="max">Max</option>
+				</select>
+				<button type="button" id="fake-beat">Next event</button>
+				<button type="button" id="fake-step">Next step</button>
+			</div>
+			<ol id="fake-log" class="fake-log"></ol>
 			<p class="sub">Show the guide window</p>
 			<div class="actions">
 				<button type="button" data-state="doneStep">A done step</button>
