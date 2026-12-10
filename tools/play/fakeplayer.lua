@@ -283,26 +283,6 @@ local function beatOut(kind, text, i, gi, result)
 	return { kind = kind, text = text, step = i, goal = gi, result = result or "beat" }
 end
 
--- The goal to play on step i: the arrow's while it points at this step, else the first open one; nil and
--- whether every open goal was skipped.
-local function pick(E, G, i)
-	local view = E.GetStepView(i)
-	if not (skipped and skipped.G == G.id and skipped.step == i) then skipped = { G = G.id, step = i } end
-	local wp = E.GetWaypoint()
-	if wp and wp.stepIndex == i then
-		local g = view.goals[wp.goalIndex]
-		if counts(g) and not skipped[g.index] then return g end
-	end
-	local any = false
-	for _, g in ipairs(view.goals) do
-		if counts(g) then
-			any = true
-			if not skipped[g.index] then return g end
-		end
-	end
-	return nil, any
-end
-
 -- A quest goal the player cannot work on here: its quest neither in the log nor turned in. A direct turn-in
 -- (a give-item quest, handed in without ever being taken) needs no log entry.
 local function unplayable(g, r)
@@ -310,14 +290,35 @@ local function unplayable(g, r)
 	return q and g.t ~= "accept" and not (g.t == "turnin" and r.direct) and not w.log[q] and not w.completed[q]
 end
 
+-- The goal to play on step i: the arrow's while it points at this step, else the first open one; nil and
+-- whether every open goal was skipped. A skip holds only while its goal still cannot be played: a goal skipped
+-- before its quest's accept is played once the quest is taken.
+local function pick(E, G, i)
+	local view = E.GetStepView(i)
+	if not (skipped and skipped.G == G.id and skipped.step == i) then skipped = { G = G.id, step = i } end
+	local goals = G.steps[i].goals
+	local function passed(g) return skipped[g.index] and unplayable(g, goals[g.index]) end
+	local wp = E.GetWaypoint()
+	if wp and wp.stepIndex == i then
+		local g = view.goals[wp.goalIndex]
+		if counts(g) and not passed(g) then return g end
+	end
+	local any = false
+	for _, g in ipairs(view.goals) do
+		if counts(g) then
+			any = true
+			if not passed(g) then return g end
+		end
+	end
+	return nil, any
+end
+
 -- The guide is known by its id: the engine rebuilds its table as the character changes.
 local function play1(E, G, i)
 	local view = E.GetStepView(i)
 	-- An open quest panel is always closed by its next beat, even after Polestar's auto-accept or auto-turn-in
-	-- finished the goal (and moved the step) on the panel's event.
-	if cur and not (cur.hold and cur.G == G.id)
-		and (cur.G ~= G.id or cur.step ~= i or not counts(view.goals[cur.goal])) then
-		if cur.hold then stub.world.close() end
+	-- finished the goal (and moved the step, or ended the guide) on the panel's event.
+	if cur and not cur.hold and (cur.G ~= G.id or cur.step ~= i or not counts(view.goals[cur.goal])) then
 		cur = nil
 	end
 	if not cur then
@@ -359,6 +360,15 @@ local function play1(E, G, i)
 		E.ToggleGoal(i, gi)
 		stub.advance(PAUSE)
 		return beatOut("tick", "Tick: " .. goalText(cur.open), i, gi)
+	end
+	-- Some goals are done on a later tick (a goto's arrival check): one wait before giving up.
+	if not cur.waited then
+		cur.waited = true
+		stub.advance(PAUSE)
+		local now = E.GetGuide()
+		if not (now and now.id == G.id and E.GetStepIndex() == i and counts(E.GetStepView(i).goals[gi])) then
+			return beatOut("tick", "Done: " .. goalText(cur.open), i, gi)
+		end
 	end
 	return beatOut("tick", "Stuck on: " .. goalText(cur.open), i, gi, "stuck")
 end

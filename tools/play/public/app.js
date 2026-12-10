@@ -473,11 +473,13 @@
 		return r.result;
 	}
 	async function fakeTick(run) {
+		// The speed is beats per second: the wait is what is left of the beat's slot after its request and draw.
+		const t0 = performance.now();
 		const res = await fakeOnce('fakeBeat');
 		if (run !== fakeRun || !fakePlaying) return;
 		if (res !== 'beat' && res !== 'advanced') { fakePause(); return; }
 		const speed = $('#fake-speed').value;
-		fakeTimer = setTimeout(() => fakeTick(run), speed === 'max' ? 0 : 1000 / Number(speed));
+		fakeTimer = setTimeout(() => fakeTick(run), speed === 'max' ? 0 : Math.max(0, 1000 / Number(speed) - (performance.now() - t0)));
 	}
 	$('#fake-play').addEventListener('click', () => {
 		if (fakePlaying) { fakePause(); return; }

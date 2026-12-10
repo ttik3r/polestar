@@ -92,7 +92,7 @@ test('a walk beat gets nearer the waypoint', { skip, timeout: 120000 }, async ()
 
 test('an accept is the panel, then the quest in the log', { skip, timeout: 120000 }, async () => {
 	await withStarter(async (play, f) => {
-		const { f: panel, before } = await beatUntil(play, f, (x) => x.result.kind === 'panel' && x.state.guide.goals[x.result.goal - 1].t === 'accept');
+		const { f: panel, before } = await beatUntil(play, f, (x) => x.result.kind === 'panel' && x.result.step === x.state.guide.step && x.state.guide.goals[x.result.goal - 1].t === 'accept');
 		// Polestar may auto-accept on the panel's QUEST_DETAIL: the quest counts from before the panel.
 		const had = questIds(before);
 		assert.equal(panel.result.step, before.state.guide.step);
@@ -131,7 +131,7 @@ test('a kill objective counts 1..N in order', { skip, timeout: 120000 }, async (
 test('a turn-in completes the quest and the step moves on', { skip, timeout: 120000 }, async () => {
 	await withStarter(async (play, f) => {
 		// The reward panel, then the reward: Polestar may turn it in on the panel's QUEST_COMPLETE already.
-		const { f: panel, before } = await beatUntil(play, f, (x) => x.result.kind === 'panel' && x.state.guide.goals[x.result.goal - 1].t === 'turnin');
+		const { f: panel, before } = await beatUntil(play, f, (x) => x.result.kind === 'panel' && x.result.step === x.state.guide.step && x.state.guide.goals[x.result.goal - 1].t === 'turnin');
 		const after = await act(play.url, { type: 'fakeBeat' });
 		assert.equal(after.result.kind, 'turnin', JSON.stringify(after.result));
 		assert.equal(after.result.goal, panel.result.goal);
@@ -264,10 +264,34 @@ test('loading a guide closes the quest panel the fake player left open', { skip,
 	await withStarter(async (play, f, guides) => {
 		// Without auto-accept the detail panel stays open until the accept beat.
 		await act(play.url, { type: 'set', path: 'behavior.autoAccept', value: false });
-		await beatUntil(play, f, (x) => x.result.kind === 'panel' && x.state.guide.goals[x.result.goal - 1].t === 'accept');
+		await beatUntil(play, f, (x) => x.result.kind === 'panel' && x.result.step === x.state.guide.step && x.state.guide.goals[x.result.goal - 1].t === 'accept');
 		assert.equal(await world(play, 'stub.world.frame and stub.world.frame.kind'), 'detail');
 		const other = guides.find((x) => x.faction === f.state.player.faction && x.cat === 'Leveling' && x.id !== f.state.guide.id);
 		await act(play.url, { type: 'loadGuide', guide: other.id });
 		assert.equal(await world(play, 'stub.world.frame == nil'), true);
+	});
+});
+
+test('a goal skipped before its quest is taken is played once the quest is in the log', { skip, timeout: 120000 }, async (t) => {
+	await withStarter(async (play, f, guides) => {
+		// Loch Modan's step 14 has its arrow on a collect goal before the goal that accepts its quest.
+		const g = guides.find((x) => x.faction === f.state.player.faction && x.cat === 'Leveling' && /loch-modan/.test(x.id));
+		if (!g) { t.skip('no Loch Modan guide in this data'); return; }
+		await act(play.url, { type: 'level', level: g.lo || 1 });
+		await act(play.url, { type: 'loadGuide', guide: g.id });
+		// Played from the guide's start: a skip beat, then a beat on that goal, then the step moves on.
+		let skippedAt = null;
+		let replayed = false;
+		for (let n = 0; n < 1500; n++) {
+			const b = await act(play.url, { type: 'fakeBeat' });
+			const r = b.result;
+			assert.notEqual(r.result, 'stuck', JSON.stringify(r));
+			assert.ok(['beat', 'advanced'].includes(r.result), JSON.stringify(r));
+			if (r.kind === 'skip' && r.goal && !skippedAt) skippedAt = { step: r.step, goal: r.goal };
+			else if (skippedAt && r.step === skippedAt.step && r.goal === skippedAt.goal && r.kind !== 'skip') replayed = true;
+			if (replayed && b.state.guide.step !== skippedAt.step) return;
+			if (skippedAt && !replayed && b.state.guide.step !== skippedAt.step) skippedAt = null; // that skip stood
+		}
+		assert.fail(`no skipped goal was played later in ${g.id}: ${JSON.stringify(skippedAt)}`);
 	});
 });
