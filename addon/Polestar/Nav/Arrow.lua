@@ -196,10 +196,10 @@ local function readLook(t)
 	t.labelWidth = clamp(ns.Get("nav.arrowLabelWidth"), 120, 400, LABEL_WIDTH)
 	t.backing = ns.Get("nav.arrowBacking") and true or false
 	t.backingAlpha = clamp(ns.Get("nav.arrowBackingAlpha"), 0, 1, 0.5)
+	t.metric = ns.Get("nav.distanceUnit") == "metres"
 	local theme, scheme = ns.Get("nav.arrowTheme"), ns.Get("nav.arrowScheme")
 	t.theme = type(theme) == "string" and theme ~= "" and theme or nil
 	t.scheme = type(scheme) == "string" and scheme ~= "" and scheme or nil
-	t.metric = ns.Get("nav.distanceUnit") == "metres"
 	return t
 end
 
