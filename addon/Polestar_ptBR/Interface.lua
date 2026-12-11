@@ -1969,6 +1969,7 @@ L["1 earlier level saved: /polestar xp all"] = "1 nível anterior salvo: /polest
 L["%d earlier levels saved: /polestar xp all"] = "%d níveis anteriores salvos: /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "Nenhum nível concluído salvo ainda: cada nível é salvo quando você alcança o seguinte."
 L["%d levels: %s, %s, %s"] = "%d níveis: %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "Dinheiro insuficiente para consertar (%s)."
@@ -2212,6 +2213,8 @@ L["One-Hand"] = "Uma Mão"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Mostra a XP de missões concluídas que você pode entregar na barra de XP do jogo e na dica dela. Clique com o botão direito na barra para escolher quais missões contam."
 -- L["Play style"] = ""
 -- L["Sets the switches below in one go. Free mode turns off accepting, turning in and the NPC chat helpers; Guided puts them back. Free mode itself starts from its own page."] = ""
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Só Aliança"
@@ -2909,6 +2912,11 @@ L["%d steps skipped"] = "%d etapas puladas"
 L["Takes the guide's check off the list."] = "Remove a verificação do guia da lista."
 L["Moved on before its end? The list shows it finished."] = "Seguiu adiante antes do fim? A lista a mostra como concluída."
 L["The guides window only: its scale and its text size. Right-click resets the scale."] = "Apenas a janela de guias: sua escala e o tamanho do texto. Clique direito redefine a escala."
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "Mascote"
@@ -3777,6 +3785,8 @@ L["Turkish"] = "Turco"
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Aviso do raide"
