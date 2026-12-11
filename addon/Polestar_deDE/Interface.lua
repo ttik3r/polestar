@@ -6628,7 +6628,6 @@ L["Change it later with %s"] = "Später änderbar mit %s"
 -- L["When Polestar's arrow brings you close to an objective of a kill, named, loot or group quest.\n\nOn: the panel opens (once per step), so Find a group is one click away. Nothing is sent.\nOff: you open the panel yourself.\n\nDefault: off."] = ""
 -- L["Keep searching until someone is found"] = ""
 -- L["After your click on Find a group, while nobody is found.\n\nOn: the search is asked again every 10 s, for up to 5 minutes, until someone is found. Stop ends it.\nOff: it is asked once; with nobody found after 10 s, the search is over.\n\nDefault: off."] = ""
--- L["Starts the search for your quests."] = ""
 -- L["Opens or closes the group finder's panel."] = ""
 -- L["All languages"] = ""
 -- L["Which players you see, by the language of their game.\n\nOn: everyone, whatever is ticked below.\nOff: only the languages ticked below (your own by default).\n\nDefault: off."] = ""
@@ -6671,10 +6670,11 @@ L["Change it later with %s"] = "Später änderbar mit %s"
 -- L["Say"] = ""
 -- L["Yell"] = ""
 -- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
--- L["When another player searches for a quest you also have.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
 -- L["Same zone only"] = ""
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["Starts the search for the quest on your current step."] = ""
 
 -- UI/TrainerPanel.lua
 -- L["Lower rank kept on your bars"] = ""
@@ -6762,7 +6762,6 @@ L["Change it later with %s"] = "Später änderbar mit %s"
 -- Comm.lua
 -- L["Searching is off inside an instance."] = ""
 -- L["Wait %d s before searching again."] = ""
--- L["No quest to search for: kill, named, loot or group quests in progress."] = ""
 -- L["The finder's channel cannot send right now. Try /polestar finder test."] = ""
 -- L["Search sent on %s for %d quest(s)."] = ""
 -- L["No one found in 5 minutes: no more asking. Press Find a group to try again."] = ""
@@ -6824,7 +6823,6 @@ L["Change it later with %s"] = "Später änderbar mit %s"
 -- L["Hide the players found (%d)"] = ""
 -- L["Show the players found (%d)"] = ""
 -- L["Searching… asked again every 10 s until someone is found, for up to 5 minutes."] = ""
--- L["No one found yet. Players who search for your quests later show up here."] = ""
 -- L["No one yet. Press Find a group."] = ""
 -- L["Says this line in %s (at most once a minute, only on your click):"] = ""
 -- L["No quest to announce."] = ""
@@ -6834,7 +6832,6 @@ L["Change it later with %s"] = "Später änderbar mit %s"
 -- L["Leave"] = ""
 -- L["Leaves the group without a word."] = ""
 -- L["The finder's channel is not working: type /polestar finder test to check it."] = ""
--- L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
 
 -- UI/PartyBox.lua
 -- L["Quests done"] = ""
@@ -6881,9 +6878,20 @@ L["Rare alert sound"] = "Ton des Rare-Alarms"
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] = ""
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
+
+-- Gear/Weights.lua
+-- L["Feral (Bear)"] = ""
 
 -- Gear/Weights.lua
 -- L["Feral (Bear)"] = ""
