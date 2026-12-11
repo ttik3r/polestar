@@ -1162,9 +1162,9 @@ local function minimapSparkles(owner, runList, froms, pc, px, py, radius, facing
 		d.now, d.perYard, d.px, d.py, d.radius, d.square, d.width, d.height, d.half = now, perYard, px, py, radius, square, width, height, half
 		local margin = st.size * size / 2 / half
 		d.inset = 1 - margin
-		-- A cropped square map: its shown part, in halves of the face.
-		local cropX, cropY = square and (cropX or 0) / half or 0, square and (cropY or 0) / half or 0
-		d.limX, d.limY = width / (2 * half) - margin - cropX, (height > 0 and height / (2 * half) or 1) - margin - cropY
+		-- A cropped square map's shown part: cropX, cropY off its reach, in half-side units.
+		local offX, offY = square and (cropX or 0) / half or 0, square and (cropY or 0) / half or 0
+		d.limX, d.limY = width / (2 * half) - margin - offX, (height > 0 and height / (2 * half) or 1) - margin - offY
 		d.cosine, d.sine = cos(facing or 0), sin(facing or 0)
 		-- Only the stretches near the player: the face, turned any way, lies
 		-- within radius * hypot(spanX, spanY), and a sparkle on it up to its jitter off the run.

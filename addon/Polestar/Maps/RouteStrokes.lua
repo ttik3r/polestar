@@ -631,10 +631,10 @@ end
 --            laterAlpha, tail, dash            as the world map's (no chevrons here) }
 ---------------------------------------------------------------------------
 
--- mmCropX, mmCropY: what a cropped square map leaves off each side and top/bottom, in halves of the face.
 local mmSquare, mmInset, mmWithin, mmLine, mmGap, mmHalf, mmSpanX, mmSpanY, mmCropX, mmCropY
 local mmC, mmX, mmY, mmRadius, mmCos, mmSin
 
+-- A square map's reach keeps off a cropped map's hidden sides (mmCropX, mmCropY).
 local function ClipMinimap(x, y, dx, dy, inset, square)
 	if square then
 		local margin = 1 - inset
@@ -716,7 +716,7 @@ function Strokes.Minimap(buffer, paths, view)
 	mmHalf = side / 2
 	mmSpanX, mmSpanY = width / side, height / side
 	mmSquare = view.square
-	-- A cropped square map: its shown part, as a share of the face's half.
+	-- A cropped square map: what its shown part leaves off, in half-side units.
 	mmCropX = mmSquare and (view.cropX or 0) / mmHalf or 0
 	mmCropY = mmSquare and (view.cropY or 0) / mmHalf or 0
 	mmInset = 1 - border / side
