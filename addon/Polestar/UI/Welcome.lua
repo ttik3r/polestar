@@ -24,7 +24,8 @@
 --   2. playstyle (How you level, Full Polestar only): Guided Routes vs
 --      Free Mode visual preview cards (Core/Automation.lua). When Guided
 --      Routes is active, a compact Group quests (Ask / Do / Skip) control
---      strip sits cleanly underneath.
+--      strip sits cleanly underneath, then Group Finder (On / Off,
+--      groupFinder.enabled; its autoReply stays in Settings).
 --   3. route (Pathing, both Full Polestar and Polestar Lite): live
 --      interactive Elwynn Forest map demo (Northshire Abbey to Westfall
 --      bridge) showing Fastest / Balanced (Recommended) / Roads with a
@@ -420,6 +421,11 @@ local function groupQuestsShown()
 	return ns.GetDefault("behavior.groupQuests") ~= nil
 end
 
+-- Group Finder (Quests/GroupFinder.lua): while the door registered its defaults.
+local function groupFinderShown()
+	return ns.GetDefault("groupFinder.enabled") ~= nil
+end
+
 ---------------------------------------------------------------------------
 -- Segmented pill control (Group quests, Dungeons, Targeting, Class Spec)
 -- Clean inline bar with a label + live hint on the left and a unified
@@ -719,13 +725,17 @@ local function layPicks(pk, y)
 	local pad = 14
 	local titleX = pad + 14 + 8
 	local bodyH = 0
+	local availW = max(40, w - titleX - pad)
 	for _, c in ipairs(pk.cards) do
 		paintPick(c)
 		local chip = rawget(c, "Chip")
 		local chipW = chip and chip:IsShown() and (chip:GetWidth() + 8) or 0
-		c.Title:SetWidth(max(40, w - titleX - pad - chipW))
+		-- A title the chip would cut short keeps its whole width and takes the chip under it.
+		c.psChipBelow = chipW > 0 and W.TextWidth(c.Title) + chipW > availW
+		c.Title:SetWidth(c.psChipBelow and availW or max(40, availW - chipW))
 		c.Desc:SetWidth(max(40, w - pad * 2))
-		local h = max(18, floor(c.Title:GetStringHeight() + 0.5)) + 6 + floor(c.Desc:GetStringHeight() + 0.5)
+		local h = max(18, floor(c.Title:GetStringHeight() + 0.5)) + (c.psChipBelow and (W.CHIP_H + 4) or 0) + 6
+			+ floor(c.Desc:GetStringHeight() + 0.5)
 		bodyH = max(bodyH, h)
 	end
 	local cardH = 8 + MEDIA_H + 12 + bodyH + pad
@@ -738,13 +748,19 @@ local function layPicks(pk, y)
 		c.Ring:SetPoint("CENTER", c, "TOPLEFT", pad + 7, -(ty + 9))
 		c.Title:ClearAllPoints()
 		c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -ty)
+		local titleH = max(18, floor(c.Title:GetStringHeight() + 0.5))
 		local chip = rawget(c, "Chip")
 		if chip then
 			chip:ClearAllPoints()
-			chip:SetPoint("RIGHT", c, "TOPRIGHT", -pad, -(ty + 9))
+			if c.psChipBelow then
+				chip:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -(ty + titleH + 4))
+				titleH = titleH + W.CHIP_H + 4
+			else
+				chip:SetPoint("RIGHT", c, "TOPRIGHT", -pad, -(ty + 9))
+			end
 		end
 		c.Desc:ClearAllPoints()
-		c.Desc:SetPoint("TOPLEFT", c, "TOPLEFT", pad, -(ty + max(18, floor(c.Title:GetStringHeight() + 0.5)) + 6))
+		c.Desc:SetPoint("TOPLEFT", c, "TOPLEFT", pad, -(ty + titleH + 6))
 	end
 	return y + cardH
 end
@@ -1036,6 +1052,23 @@ PAGES[#PAGES + 1] = {
 				}
 			end,
 		})
+		F.GroupFinder = segControl(p, {
+			label = L["Group Finder"],
+			hint = function(v)
+				if v == "on" then return L["Finds players on the same quest and offers a group."] end
+				return L["No group search; turn it on in Settings any time."]
+			end,
+			get = function() return ns.Get("groupFinder.enabled") and "on" or "off" end,
+			set = function(v)
+				if v == nil then ns.Set("groupFinder.enabled", nil) else ns.Set("groupFinder.enabled", v == "on") end
+			end,
+			choices = function()
+				return {
+					{ value = "on", label = L["On"] },
+					{ value = "off", label = L["Off"] },
+				}
+			end,
+		})
 		F.Dungeons = segControl(p, {
 			label = L["Dungeons in route"],
 			hint = function(v)
@@ -1078,9 +1111,10 @@ PAGES[#PAGES + 1] = {
 		local y = layPicks(F.Picks.playstyle, 0)
 		local guided = not isFreeStyle()
 		local showGQ = guided and groupQuestsShown()
+		local showGF = groupFinderShown()
 		local showDG = guided and dungeonsShown()
 		local showSpec = gearSpecShown()
-		local showStrip = showGQ or showDG or showSpec
+		local showStrip = showGQ or showGF or showDG or showSpec
 		p.StripRule:SetShown(showStrip)
 		if showStrip then
 			y = y + 16
@@ -1095,6 +1129,12 @@ PAGES[#PAGES + 1] = {
 			else
 				laySeg(F.GroupQuests, y, false)
 			end
+			if showGF then
+				y = laySeg(F.GroupFinder, any and (y + 12) or y, true)
+				any = true
+			else
+				laySeg(F.GroupFinder, y, false)
+			end
 			if showDG then
 				y = laySeg(F.Dungeons, any and (y + 12) or y, true)
 				any = true
@@ -1108,6 +1148,7 @@ PAGES[#PAGES + 1] = {
 			end
 		else
 			laySeg(F.GroupQuests, y, false)
+			laySeg(F.GroupFinder, y, false)
 			laySeg(F.Dungeons, y, false)
 			laySeg(F.PlayGearSpec, y, false)
 		end
