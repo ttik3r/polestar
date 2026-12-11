@@ -7,7 +7,8 @@
 -- and painted by the arrow's own code (Arrow.BuildDial / Arrow.PaintDial) at
 -- their real size, in the states that tab's settings change, with the
 -- current values: Look on its way, closing in, arrived and in combat; Text
--- one dial with its distance, label and time lines. The
+-- one dial with its distance, label and time lines; Dedicated theme on its
+-- way, closing in and arrived. The
 -- band has no target, no sampling and no Nav hook, and never touches the
 -- live arrow; it runs an OnUpdate only while shown and the arrival
 -- animates. Nothing is built until the page first shows.

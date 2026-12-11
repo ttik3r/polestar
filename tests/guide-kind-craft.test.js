@@ -119,17 +119,6 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 		'away from an Auction House the button leads the arrow there');
 });
 
-test('the Auction House way names the addon its price came from; a search of the player\'s own reads "at your last search"', () => {
-	const out = run(`TSM_API = { GetCustomPriceValue = function(_, s) if s == "i:2592" then return 10 end end }`, `${GET_ROWS}
-GF.Layout(); stub.advance(1)
-local tsm = getRows()[3].sub
-Polestar.Materials.NoteSearch(2592, { { price = 12, quantity = 500 } })
-E.RequestUpdate(); stub.advance(1); GF.Layout(); stub.advance(1)
-emit({ tsm = tsm, search = getRows()[3].sub, money = Polestar.MoneyText(197 * 10), own = Polestar.MoneyText(197 * 12) })`);
-	assert.equal(out.tsm, `197 more, about ${out.money} from TSM`);
-	assert.equal(out.search, `197 more, about ${out.own} at your last search`);
-});
-
 // Super compact: the skill is a plain line right over the goal, out of the card, as the journey's: its glyph and
 // name, the value and the cap at the right edge, and under them a bar the whole width. The card holds the get step
 // alone: the star on its right edge on its middle, the item's count a glyph gap (8) before the star's glyph, at the
@@ -179,6 +168,17 @@ emit(res)`);
 	assert.deepEqual([out.slim.card, out.slim.meter, out.slim.get], ['square', false, false], 'the slim bar: one square ground, the card\'s; the skill\'s line on none');
 	assert.deepEqual([out.pill.card, out.pill.meter, out.pill.get], ['round', false, false], 'the pill bar: one pill, the card\'s; the skill\'s line on none');
 	assert.equal(out.full, true, 'the full window: the skill line in the card again');
+});
+
+test('the Auction House way names the addon its price came from; a search of the player\'s own reads "at your last search"', () => {
+	const out = run(`TSM_API = { GetCustomPriceValue = function(_, s) if s == "i:2592" then return 10 end end }`, `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local tsm = getRows()[3].sub
+Polestar.Materials.NoteSearch(2592, { { price = 12, quantity = 500 } })
+E.RequestUpdate(); stub.advance(1); GF.Layout(); stub.advance(1)
+emit({ tsm = tsm, search = getRows()[3].sub, money = Polestar.MoneyText(197 * 10), own = Polestar.MoneyText(197 * 12) })`);
+	assert.equal(out.tsm, `197 more, about ${out.money} from TSM`);
+	assert.equal(out.search, `197 more, about ${out.own} at your last search`);
 });
 
 test('a way row\'s click picks it: the item takes that way, the arrow follows its goal, and the pick is kept', () => {
