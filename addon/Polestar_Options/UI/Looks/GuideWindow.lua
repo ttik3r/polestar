@@ -162,6 +162,7 @@ do
 		RestParts = function() return nil end,
 		Target = function() return TARGET end,
 	}
+	UI.GuideWindowSample = SAMPLE
 end
 
 -- The guide window as a part of a band: a copy of it, drawn by the window's

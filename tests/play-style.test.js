@@ -1,7 +1,7 @@
 'use strict';
 // Play styles (addon/Polestar/Core/Automation.lua): Guided (the defaults) and
 // Free mode (accepting, turning in and the NPCs' chat left to the player), as
-// Install's Questing page (UI/Welcome.lua) and the Questing page's
+// Install's "How you play" page (UI/Welcome.lua) and the Questing page's
 // Play style dropdown (Polestar_Options/QoL/Options.lua) pick them. Against
 // the real addon and the fakes of tests/lua/.
 
@@ -41,7 +41,7 @@ emit(r)`,
 	assert.equal(out.stored, 0, 'Guided stores nothing: a later default still reaches the player');
 });
 
-test('Install\'s Questing page offers the play style; a Free mode pick writes its settings, stays on the page and the last page starts Free mode, not the guide', () => {
+test('Install Step 2 asks how you level; a Free Mode pick writes its settings, turns to Helpers and the last page starts Free Mode, not the guide', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
@@ -51,56 +51,52 @@ local UI, Free = Polestar.UI, Polestar.Free
 local toggled, started = 0, 0
 Free.Toggle = function() toggled = toggled + 1 end
 Polestar.Engine.StartGuide = function() started = started + 1 end
-UI.Welcome.Show("questing")
+UI.Welcome.Show("playstyle")
 stub.advance(0.5)
 local F = UI.Welcome.frame
 local r = { pages = {} }
-r.title = UI.Welcome.Page()
-local pk
-for _, g in ipairs(F.Groups) do
-	if g.spec.title == "How do you want to level?" then pk = g end
+r.title = select(4, UI.Welcome.Page())
+local pk = F.Picks.playstyle
+for _, c in ipairs(pk.cards) do
+	if c:IsShown() then r.pages[#r.pages + 1] = c.Title:GetText() end
 end
 for _, c in ipairs(pk.cards) do
-	if c:IsShown() then r.pages[#r.pages + 1] = c.Name:GetText() end
-end
-for _, c in ipairs(pk.cards) do
-	if c.psValue == "free" then c:Click() end
+	if c.psPick == "free" then c:Click() end
 end
 r.settings = snap()
 r.chosen = pk.cards[2].psSelected
-stub.advance(0.5)
+F.Next:Click()
 r.after = UI.Welcome.Page()
 -- On to the last page; a switch on the way back on does not undo the pick.
 Polestar.Set("behavior.autoAccept", true)
-local n = 0
-while UI.Welcome.Page() ~= "finish" and n < 12 do
-	F.Next:Click()
-	stub.advance(0.5)
-	n = n + 1
-end
-stub.advance(0.5)
+UI.Welcome.Show("playstyle")
+pk.cards[2]:Click()
+F.Next:Click()
+F.Next:Click()
+F.Next:Click()
 r.last = UI.Welcome.Page()
 r.start, r.startShown = F.Start.Label:GetText(), F.Start:IsShown()
 F.Start:Click()
 r.closed, r.toggled, r.started = not F:IsShown(), toggled, started
--- A new showing starts with no pick: the last page offers the guide again.
+-- A new showing starts with no pick and Guided settings: the last page offers Start playing again.
+Polestar.Automation.ApplyStyle("guided")
 UI.Welcome.Show("finish")
 stub.advance(0.5)
 r.again = F.Start.Label:GetText()
 emit(r)`,
 	}).emitted;
-	assert.equal(out.title, 'questing');
-	assert.deepEqual(out.pages, ['Guided', 'Free mode']);
+	assert.equal(out.title, 'How do you want to level?');
+	assert.deepEqual(out.pages, ['Guided Routes', 'Free Mode']);
 	assert.equal(out.chosen, true, 'the pick shows chosen');
-	assert.equal(out.after, 'questing', 'a pick leaves the page where it is');
+	assert.equal(out.after, 'route', 'the pick turns to Pathing');
 	assert.equal(out.last, 'finish');
 	assert.deepEqual(out.settings, all(false));
-	assert.equal(out.start, 'Start Free mode');
+	assert.equal(out.start, 'Start Free Mode');
 	assert.equal(out.startShown, true);
 	assert.equal(out.closed, true);
-	assert.equal(out.toggled, 1, 'Start Free mode turns Free mode on');
+	assert.equal(out.toggled, 1, 'Start Free Mode turns Free Mode on');
 	assert.equal(out.started, 0, 'and starts no guide');
-	assert.notEqual(out.again, 'Start Free mode');
+	assert.notEqual(out.again, 'Start Free Mode');
 });
 
 test('Settings > Questing has the Play style dropdown: the style in use, Custom while none matches, a pick writes it, a reset leaves other pages alone', () => {
