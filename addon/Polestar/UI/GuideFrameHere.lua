@@ -32,7 +32,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_TINT = 0.22
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
-		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
+		local raised, clear = Theme.House("raised"), transparent()
 		-- Super compact (either bar): no panel; the heading is a dim line and the rows plain text (GF.LayoutHere).
 		local plain = GF.Minimal and GF.Minimal()
 		if plain then raised, clear = false, true end

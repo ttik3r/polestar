@@ -332,18 +332,12 @@ GF.Part(function(GF)
 	local function minimal() return ns.Get("ui.minimal") and true or false end
 	local function compact() return (ns.Get("ui.compact") or minimal()) and true or false end
 	local function transparent() return ns.Get("ui.style") == "transparent" end
-	-- True when the guide window floats over the world with no solid ground:
-	-- the transparent style, or the pill bar on a step (GF.PillBare: its plain
-	-- lines stand on the world).
-	function GF.OnWorld()
-		return transparent() or (GF.PillBare and GF.PillBare()) or false
-	end
 
-	-- A string that follows the window's style (outlined when on the world).
+	-- A string that follows the window's style (outlined when transparent).
 	local function T(parent, role, color, layer)
 		local fs = W.Text(parent, role, color, layer)
 		texts[#texts + 1] = fs
-		if F and GF.OnWorld() then Theme.SetOutline(fs, GF.Outline()) end
+		if F and transparent() then Theme.SetOutline(fs, GF.Outline()) end
 		return fs
 	end
 	GF.Text = T -- for the panels other files place in the window (UI/JourneyPanel.lua)
