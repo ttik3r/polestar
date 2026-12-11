@@ -2287,6 +2287,7 @@ L["Nothing matches."] = "No hay coincidencias."
 L["Type %s to go ahead."] = "Escribe %s para continuar."
 L["Reset to default"] = "Restablecer valor predeterminado"
 L["Reset to default (%s)"] = "Restablecer valor predeterminado (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Ya está seleccionado: cópialo con Ctrl+C (Cmd+C en Mac) y luego presiona Escape."
@@ -3970,6 +3971,7 @@ L["Settings"] = "Configuración"
 L["Polestar is paused: right-click to resume"] = "Polestar está en pausa: clic derecho para reanudar"
 L["Pause"] = "Pausar"
 -- L["Go to…"] = ""
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Cruceta arriba"

@@ -1340,6 +1340,7 @@ L["Nothing matches."] = "Aucun résultat."
 L["Type %s to go ahead."] = "Tapez « %s » pour continuer."
 L["Reset to default"] = "Rétablir par défaut"
 L["Reset to default (%s)"] = "Rétablir par défaut (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "Point de passage"
@@ -4093,6 +4094,7 @@ L["Settings"] = "Réglages"
 L["Polestar is paused: right-click to resume"] = "Polestar est en pause : clic droit pour reprendre"
 L["Pause"] = "Pause"
 -- L["Go to…"] = ""
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Croix haut"

@@ -1334,6 +1334,7 @@ L["Nothing matches."] = "沒有符合的項目。"
 L["Type %s to go ahead."] = "輸入「%s」以繼續。"
 L["Reset to default"] = "重置為預設值"
 L["Reset to default (%s)"] = "重置為預設值（%s）"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "路徑點"
@@ -4087,6 +4088,7 @@ L["Settings"] = "設定"
 L["Polestar is paused: right-click to resume"] = "Polestar 已暫停：右鍵點擊以恢復"
 L["Pause"] = "暫停"
 L["Go to…"] = "前往…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "方向鍵上"

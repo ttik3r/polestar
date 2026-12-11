@@ -1262,6 +1262,7 @@ L["Nothing matches."] = "Keine Treffer."
 L["Type %s to go ahead."] = "Gib „%s“ ein, um fortzufahren."
 L["Reset to default"] = "Auf Standard zurücksetzen"
 L["Reset to default (%s)"] = "Auf Standard zurücksetzen (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Bereits markiert: Kopiere es mit Strg+C (Cmd+C auf dem Mac) und drück dann Esc."
@@ -3657,6 +3658,7 @@ L["Settings"] = "Einstellungen"
 L["Polestar is paused: right-click to resume"] = "Polestar ist pausiert: Rechtsklick zum Fortsetzen"
 L["Pause"] = "Pausieren"
 -- L["Go to…"] = ""
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Steuerkreuz oben"

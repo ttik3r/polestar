@@ -578,6 +578,7 @@ L["Nothing matches."] = "Eşleşen bir şey yok."
 L["Type %s to go ahead."] = "Devam etmek için %s yaz."
 L["Reset to default"] = "Varsayılana sıfırla"
 L["Reset to default (%s)"] = "Varsayılana sıfırla (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Senin için seçildi: Ctrl+C ile kopyala (Mac'te Cmd+C), sonra Escape'e bas."
@@ -2975,6 +2976,7 @@ L["Settings"] = "Ayarlar"
 L["Polestar is paused: right-click to resume"] = "Polestar duraklatıldı: devam ettirmek için sağ tıkla"
 L["Pause"] = "Duraklat"
 L["Go to…"] = "Git…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "D-pad yukarı"

@@ -1317,6 +1317,7 @@ L["Nothing matches."] = "Ничего не найдено."
 L["Type %s to go ahead."] = "Введите «%s», чтобы продолжить."
 L["Reset to default"] = "Сбросить по умолчанию"
 L["Reset to default (%s)"] = "Сбросить по умолчанию (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "Путевая точка"
@@ -4071,6 +4072,7 @@ L["Settings"] = "Настройки"
 L["Polestar is paused: right-click to resume"] = "Polestar на паузе: правый щелчок, чтобы продолжить"
 L["Pause"] = "Пауза"
 L["Go to…"] = "Перейти к…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Крестовина вверх"

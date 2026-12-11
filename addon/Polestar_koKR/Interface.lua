@@ -1334,6 +1334,7 @@ L["Nothing matches."] = "일치하는 항목이 없습니다."
 L["Type %s to go ahead."] = "계속하려면 '%s'(이)라고 입력하십시오."
 L["Reset to default"] = "기본값으로 초기화"
 L["Reset to default (%s)"] = "기본값으로 초기화 (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- Nav/Nav.lua
 L["Waypoint"] = "경유지"
@@ -4087,6 +4088,7 @@ L["Settings"] = "설정"
 L["Polestar is paused: right-click to resume"] = "Polestar 일시 정지 중: 우클릭하여 다시 시작"
 L["Pause"] = "일시 정지"
 L["Go to…"] = "이동…"
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "방향 패드 위"
