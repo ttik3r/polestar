@@ -524,9 +524,11 @@ local function paintCard(card)
 	card:SetAlpha(card.psOff and 0.45 or 1)
 end
 
+-- The pointer repaints the card in the look it is drawn in (the settings
+-- window's house style, #5976).
 local function cardEnter(card)
 	card.psHover = true
-	paintCard(card)
+	Theme.Within(card, paintCard, card)
 	simpleTip(card)
 	if card.Remove and card.psRemove then card.Remove:Show() end
 	local row = card.psRow
@@ -537,7 +539,7 @@ local function cardLeave(card)
 	-- Onto its trash button: still the card's hover.
 	if card.Remove and card.Remove:IsShown() and card.Remove:IsMouseOver() then return end
 	card.psHover = nil
-	paintCard(card)
+	Theme.Within(card, paintCard, card)
 	hideTip(card)
 	if card.Remove then card.Remove:Hide() end
 	local row = card.psRow

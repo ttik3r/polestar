@@ -1875,7 +1875,8 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 
 // A click picks the look: its card alone wears the 2px accent edge and the check; the card under the pointer takes a
 // lighter edge and its name in the text colour, and gives them back when the pointer leaves. Our skins' folder's
-// looks are on More looks, Polestar's own on the Skin row.
+// looks are on More looks, Polestar's own on the Skin row. The cards are drawn in the settings
+// window's house style (#5976): the accent is the one read where they stand, the pointer's repaint too.
 #[test]
 fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 	let out = run_all_cards(
@@ -1883,7 +1884,7 @@ fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 		local function edge(c) return { hexOf({ c.psBorder[1]:GetVertexColor() }), c.psBorderSize, c.Check:IsShown() } end
 		local mine = more.psCardBy
 		mine.vellum:Click("LeftButton")
-		local out = { skin = T.SkinId(), vellum = edge(mine.vellum), polestar = edge(by.polestar), accent = hexOf({ T.Accent() }) }
+		local out = { skin = T.SkinId(), vellum = edge(mine.vellum), polestar = edge(by.polestar), accent = hexOf({ T.ColorIn(mine.vellum, "accent") }) }
 		local rest = edge(mine.beacon)
 		mine.beacon:GetScript("OnEnter")(mine.beacon)
 		out.hover = { edge(mine.beacon), hexOf({ mine.beacon.Name:GetTextColor() }) }
