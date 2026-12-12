@@ -4170,20 +4170,6 @@ L["Rare drop, slow"] = "Редкая добыча, долго"
 L["Low XP for the walk"] = "Мало опыта за путь"
 L["Good XP: worth keeping"] = "Много опыта: стоит оставить"
 
--- UI/GuideOptions.lua
-L["Hide Polestar's lines while Questie shows them"] = "Скрывать строки Polestar, пока их показывает Questie"
-L["While Questie's tooltips are on, Polestar leaves out the quest lines Questie shows too. Lines only Polestar has, like a quest ahead, stay. Turn Questie's off and Polestar's come back."] = "Пока подсказки Questie включены, Polestar не добавляет строки заданий, которые показывает и Questie. Строки, которые есть только у Polestar, например о задании впереди, остаются. Выключите подсказки Questie, и строки Polestar вернутся."
-L["Leave drop chances to Questie"] = "Оставить шанс добычи Questie"
-L["While Questie shows drop rates on mob tooltips, Polestar's quest lines on mobs leave out their drop chance. Objects keep it."] = "Пока Questie показывает шанс добычи в подсказках мобов, строки заданий Polestar на мобах не показывают шанс добычи. На объектах он остаётся."
-L["Leave NPC quests to Questie"] = "Оставить задания NPC Questie"
-L["While Questie lists an NPC's quests on its tooltip, Polestar leaves out the quests an NPC gives and takes."] = "Пока Questie перечисляет задания NPC в своей подсказке, Polestar не показывает задания, которые NPC выдаёт и принимает."
-L["Leave map markers to Questie"] = "Оставить метки на карте Questie"
-L["Polestar draws no objective, turn-in or available quest markers of a kind Questie already draws on that map or the minimap. Each follows Questie's own switches, and Hide Questie brings Polestar's back."] = "Polestar не рисует метки целей, сдачи и доступных заданий того вида, который Questie уже рисует на этой карте или миникарте. Каждый вид следует собственным переключателям Questie, а «Скрыть Questie» возвращает метки Polestar."
-L["Leave party chat to Questie"] = "Оставить чат группы Questie"
-L["While Questie announces objectives or looted quest items to your party and is not muted, Polestar does not say them again. Polestar still says when a quest is ready to turn in."] = "Пока Questie сообщает вашей группе о целях или найденных предметах заданий и не отключён, Polestar не повторяет их. Polestar по-прежнему сообщает, когда задание можно сдать."
-L["Polestar's nameplate icons"] = "Значки Polestar на индикаторах"
-L["Polestar marks the mobs your quests need on their nameplates. Questie can draw its own: turn off Questie's nameplate icons in its options so each mob shows one."] = "Polestar отмечает на индикаторах мобов, нужных вашим заданиям. Questie может рисовать свои значки: отключите значки Questie на индикаторах в его настройках, чтобы у каждого моба был один."
-
 -- UI/QuestieTurnIns.lua
 L["Polestar: %s"] = "Polestar: %s"
 L["Show planned turn-ins in Questie"] = "Показывать запланированные сдачи в Questie"

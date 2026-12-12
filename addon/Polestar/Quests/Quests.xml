@@ -2,7 +2,6 @@
 	<Script file="NewQuests.lua"/>
 	<Script file="NewQuestIds.lua"/>
 	<Script file="QuestDB.lua"/>
-	<Script file="QuestieYield.lua"/>
 	<Script file="Tracker.lua"/>
 	<Script file="Tooltips.lua"/>
 	<Script file="BagMarks.lua"/>
