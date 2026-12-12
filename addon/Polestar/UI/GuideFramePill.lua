@@ -102,10 +102,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- Frame f on a pill (on), lit for the live goal, or off it. Called when f is laid out: the corners follow its
-	-- height then.
+	-- height then. The transparent style draws none in any look: the goal is outlined text on the world.
 	function GF.Pill(f, on, lit)
 		local p = rawget(f, "psPill")
-		if not on then
+		if not on or GF.Transparent() then
 			if p then
 				show(p.rim, false)
 				show(p.ground, false)
