@@ -724,6 +724,43 @@ emit(res)`) }).emitted.at(-1);
 	}
 });
 
+// Super compact's tick box is the house box with its tick in every game look, not the look's check box art (Classic's
+// dark square at the goal's right end); the full window gets the art back.
+test('super compact draws the goal\'s tick box plain in every game look, the art back in the full window', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local function box()
+	GF.Render(); GF.Layout(); stub.advance(1)
+	local d = GF.rows[1].Check.psSkin
+	local k = d.kit
+	return { art = k and k.check and k.check:IsShown() or false, box = d.box and d.box:IsShown() or false }
+end
+local res = {}
+for _, skin in ipairs({ "classic", "blizzard", "forever" }) do
+	Polestar.Set("ui.minimal", false)
+	Polestar.Set("ui.skin", skin)
+	res[skin .. "/full"] = box()
+	Polestar.Set("ui.minimal", true)
+	res[skin .. "/slim"] = box()
+	Polestar.Set("ui.minimalPill", true)
+	res[skin .. "/pill"] = box()
+	Polestar.Set("ui.minimalPill", false)
+	Polestar.Set("ui.minimal", false)
+	res[skin .. "/back"] = box()
+end
+emit(res)`) }).emitted.at(-1);
+	for (const skin of ['classic', 'blizzard', 'forever']) {
+		for (const bar of ['slim', 'pill']) {
+			assert.deepEqual(out[`${skin}/${bar}`], { art: false, box: true }, `${skin}, ${bar} bar: the house tick box, no check box art`);
+		}
+		assert.equal(out[`${skin}/back`].box, false, `${skin}: out of super compact the house box goes`);
+	}
+	for (const skin of ['classic', 'blizzard']) {
+		for (const at of ['full', 'back']) {
+			assert.deepEqual(out[`${skin}/${at}`], { art: true, box: false }, `${skin}, the full window (${at}): the look's check box art`);
+		}
+	}
+});
+
 // Super compact's and the transparent style's buttons are their glyph alone in every look: Classic's red close art
 // comes off While you're here's and the banner's ×, and comes back with the standard style.
 test('super compact and the transparent style draw their close buttons as the plain glyph, not a game look\'s art', () => {

@@ -1088,9 +1088,34 @@ local function field(f, kit)
 	P.hoverWash(f):SetVertexColor(1, 1, 1, 0)
 end
 
+-- A frame marked psPlainIcons (the guide window in super compact or the transparent style, its bare card:
+-- W.PlainIcons) wants its icon buttons as their glyph alone and its tick boxes as the house box, in every look:
+-- no kit art on the world.
+local function plainIcons(b)
+	local p = b
+	while p do
+		if rawget(p, "psPlainIcons") then return true end
+		p = p.GetParent and p:GetParent()
+	end
+	return false
+end
+
 local function checkbox(f, kit)
 	P.house.checkbox(f)
 	local d = f.psSkin
+	-- Under a plain-icons frame (super compact, the transparent style) the house box and its tick, no game art.
+	if plainIcons(f) then
+		hideKey(f, "check")
+		hideKey(f, "checkLit")
+		if d.check then
+			d.check:SetTexture(Theme.Media("check"))
+			d.check:SetTexCoord(0, 1, 0, 1)
+			d.check:SetBlendMode("BLEND")
+			d.check:SetSize(12, 12)
+			if f.GetChecked then d.check:SetShown(f:GetChecked() and true or false) end
+		end
+		return
+	end
 	d.box:Hide()
 	local box = tex(f, "check", "ARTWORK", 0)
 	-- The art (30 x 29 with its glow) at 26 x 25 on the Settings panel's 18
@@ -1273,17 +1298,6 @@ local function veil(icon, hidden)
 	icon.psVeiled = hidden or nil
 	icon:SetAlpha(hidden and 0 or 1)
 	if not hidden and ns.Widgets then ns.Widgets.Recolor(icon) end
-end
-
--- A frame marked psPlainIcons (the guide window in super compact or the transparent style, its bare card:
--- W.PlainIcons) wants its icon buttons as their glyph alone, in every look: no kit art on the world.
-local function plainIcons(b)
-	local p = b
-	while p do
-		if rawget(p, "psPlainIcons") then return true end
-		p = p.GetParent and p:GetParent()
-	end
-	return false
 end
 
 -- An icon button in a kit: the close art, a plate under the glyph (or, in
