@@ -546,26 +546,19 @@ local SPECS = {
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 	} },
 	-- Compact, the smaller window, a tab of its own after Parts.
-	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["Compact"], controls = {
-		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
-			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
-		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
-			disabled = function() return not ns.Get("ui.compact") end,
-			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
-			search = "party, group, sync, wait, go on without them, compact mode, party line" },
-		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
-			help = L["Only what to do now: the goal in front of you on a bar of its own, with While you're here and the notices as plain text by it; no tabs, step bar or progress bar. Polestar's star on the bar opens the window's menu; drag the bar to move it."],
-			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
-		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], child = true, new = "0.4.5",
-			disabled = function() return not ns.Get("ui.minimal") end,
+	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["General"], controls = {
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line"], new = "0.4.5",
+			help = L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, compact window, super compact, minimal, small, smaller window, simple, mini nav, party line" },
+	} },
+	{ page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = {
+		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], new = "0.4.5",
 			help = L["In super compact the goal's bar is rounded into a pill; off, its corners are square."],
-			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
-		{ kind = "toggle", key = "ui.minimalDetailTip", label = L["Hide details"], child = true, new = "0.4.5",
-			disabled = function() return not ns.Get("ui.minimal") end,
+			search = "super compact, super compact window, minimal, mini, smallest, one line, current step only, no tabs, no skip, hide step bar, pill, capsule, rounded, bar, super compact, no window, no background, floating" },
+		{ kind = "toggle", key = "ui.minimalDetailTip", label = L["Hide details"], new = "0.4.5",
 			help = L["In super compact the dim line under the goal (the quest it starts or is for, where its item drops, its drop chance, the guide's note) moves into the goal's tooltip, so the bar holds the goal alone. Warnings stay on the bar."],
 			search = "details, detail line, second line, sub line, subline, note, hover, tooltip, hide, clean, super compact" },
-		{ kind = "order", key = "ui.minimalOrder", label = L["Order"], child = true, new = "0.4.5", wide = true,
-			disabled = function() return not ns.Get("ui.minimal") end,
+		{ kind = "order", key = "ui.minimalOrder", label = L["Order"], new = "0.4.5", wide = true,
 			help = L["What the super compact window shows over and under the goal, top to bottom. The goal stays put: drag a line or use its arrows to move it over or under the goal; its eye hides it or shows it again. A notice the guide waits on still shows. Growing upward puts everything over the goal, the lines under it mirrored."],
 			items = {
 				{ value = "otherTab", text = L["Other tab"],
@@ -928,34 +921,6 @@ local SPECS = {
 	} },
 }
 
--- The Compact tab: each mode's switch (ui.compact; ui.minimal, where the
--- window has super compact) in its section's header, the rows under it
--- greyed while it is off. Super compact's rows (ui.minimal and the ones
--- after it) a section of their own.
-local function switchFirst(spec)
-	local rows = spec.controls
-	spec.toggle = table.remove(rows, 1)
-	for _, c in ipairs(rows) do c.child = nil end
-end
-for i, spec in ipairs(SPECS) do
-	if spec.tab == L["Compact"] and spec.section == L["Compact"] then
-		local rows = spec.controls
-		for j, c in ipairs(rows) do
-			if c.key == "ui.minimal" then
-				local moved = {}
-				for k = j, #rows do moved[#moved + 1] = rows[k] end
-				for k = #rows, j, -1 do rows[k] = nil end
-				local super = { page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = moved }
-				switchFirst(super)
-				table.insert(SPECS, i + 1, super)
-				break
-			end
-		end
-		switchFirst(spec)
-		break
-	end
-end
-
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab), the window from the outside in: its
 -- layout (Polestar's own, Default, or an installed one such as Atlas, as
@@ -1059,7 +1024,7 @@ if O and O.PresetCards and O.Ref then
 		{ value = "compact", label = L["Compact"], set = { ["ui.compact"] = true }, draw = drawModeCard,
 			help = L["Only the header and the current step's goals."] },
 	}
-	-- Super compact, while the window has that mode: its ui.minimal switch, on the Compact tab.
+	-- Super compact, while the window has that mode: its Pill bar row (ui.minimalPill) on the Compact tab.
 	local function hasRow(key)
 		for _, spec in ipairs(SPECS) do
 			if spec.toggle and spec.toggle.key == key then return true end
@@ -1070,7 +1035,7 @@ if O and O.PresetCards and O.Ref then
 		return false
 	end
 	-- Super compact is still in alpha: its card carries the Alpha tag.
-	if hasRow("ui.minimal") then
+	if hasRow("ui.minimalPill") then
 		MODES[#MODES + 1] = { value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
 			tag = L["Alpha"], tagTip = L["Alpha: super compact is new and may still change."],
 			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] }
