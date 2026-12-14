@@ -126,8 +126,6 @@ return {
 	["{quest:94879}, for later in this guide"] = "{quest:94879}, pour plus tard dans ce guide",
 	-- {npc:259863} Cassandra Wheeler · {quest:95330} Love Thy Neighbor · {area:16736} Turner's Logging Camp
 	["{npc:259863}, by the inn: {quest:95330}, for {area:16736} later in this guide"] = "{npc:259863}, près de l'auberge : {quest:95330}, pour {area:16736} plus tard dans ce guide",
-	-- {npc:257595} Barracks Master Harlan
-	["{npc:257595}, at the inn"] = "{npc:257595}, à l'auberge",
 
 	-- Step 26: The cathedral
 	["The cathedral"] = "La cathédrale",
@@ -551,12 +549,12 @@ return {
 	["Plant a {item:268505} on the northern ship"] = "Posez une {item:268505} sur le navire du nord",
 
 	-- Step 105: Powderfuse Port
-	-- {area:16724} Farholde Keep
-	["Down to the port to hand in Whizzbuzz's ship jobs, then head back to {area:16724} (your Hearthstone is set at {area:16724}'s inn)."] = "",
+	-- {area:16724} Farholde Keep · {area:144} Thelsamar · {zone:1418} Badlands
+	["Down to the port to hand in Whizzbuzz's ship jobs, then ride back to {area:16724} (keep your Hearthstone at {area:144} for the {zone:1418} guide)."] = "",
 
 	-- Step 106: Farholde Keep
 	-- {area:16724} Farholde Keep · {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall
-	["Your Hearthstone is set at {area:16724}'s inn: hearth back to the inn, then turn in to {npc:260070} on the way in and {npc:257558} and {npc:257591} in the keep."] = "",
+	["Back to {area:16724}: turn in to {npc:260070} on the way in, then {npc:257558} and {npc:257591} in the keep."] = "",
 
 	-- Step 108: Demar Brant
 	-- {quest:94893} Delivering Closure · {npc:278088} Abigail Lawson · {zone:1453} Stormwind
@@ -643,6 +641,7 @@ return {
 	-- ["the {object:707245} poster"] = "l'affiche {object:707245}",
 	-- ["{item:17028}, from {npc:272437}"] = "{item:17028}, auprès de {npc:272437}",
 	-- ["{item:268505}, the southern ship"] = "{item:268505}, le navire sud",
+	-- ["{npc:257595}, at the inn"] = "{npc:257595}, à l'auberge",
 	-- ["{npc:260026} waits beside the road east of the pass."] = "{npc:260026} attend au bord de la route à l'est du col.",
 	-- ["{npc:262031} keeps the old cathedral at the south-west corner of {area:16724}. The bats roost in its upper floor; {npc:272437} hands out the holy candles beside it; the graves are in the chapel graveyard.\n{npc:271742}, an elite of level 53, stands in the cathedral: he leaves you be, so never attack him, and pull the bats away from him."] = "{npc:262031} garde la vieille cathédrale, au coin sud-ouest de {area:16724}. Les chauves-souris nichent à son étage supérieur ; {npc:272437} distribue les bougies sacrées à côté ; les tombes se trouvent dans le cimetière de la chapelle.\n{npc:271742}, un élite de niveau 53, se tient dans la cathédrale : il vous laisse tranquille, ne l'attaquez donc jamais et éloignez les chauves-souris de lui.",
 	-- ["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop, so loot five first"] = "{object:621813}, à l'ouest de la ferme d'Elbrim : chaque tombe demande un des {item:266148} que les Twilight Raiders laissent tomber, récupérez-en cinq d'abord",

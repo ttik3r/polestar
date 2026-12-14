@@ -1,7 +1,0 @@
----
-section: players
----
-- Class guides: fixed misplaced level walls in Horde Call of Air, Horde Succubus and Incubus, and Skyborne Call of Fire; fixed Tyr's Watch quest order, Blade of Cunning race filtering, Bear Form travel, and Dungeon Set 2 level brackets and group-summon goals (#6069); expanded Darkreaver to Alliance Dwarf Shamans; added the Rogue level-50 Zul'Farrak guide (#6233).
-- Reputation guides: fixed Stormwind Stockade map coordinates, direct cloth and badge turn-ins across 11 faction guides, Darkspear Islands exclusive quest tips and repeatable marks, Blood and Thunder prerequisites in Orgrimmar and Darkspear Trolls, Centaur Clans coordinates, Merchant's Favor writs, and outdated level-penalty tips; added High Order and Windshapers guides (#6204).
-- Collectibles guides: fixed Deathcharger entrance coordinates, Mechanical Chicken farm targets and turn-in gates, Human mount exclusivity, Crimson Whelpling elite warnings, Alliance Paladin Charger diamond steps, and mount/pet notes; added Forsaken Paladin Charger, Tiny Azure Whelpling, Minfernal, and Spawn of Grubthor guides.
-- Professions, Miscellaneous, and Legacy guides: split Alliance and Horde Faction Banners and added Flint and Tinder in Camping, removed crossed-faction duplicate Tribal Leatherworking vendor steps, fixed Fishing/Cooking Nat Pagle zones and Clamlette Surprise gating, fixed Lockpicking level gates, added Horde Library Books quests and Ataeric, and updated Legacy Challenges boss tracking and raid notes.

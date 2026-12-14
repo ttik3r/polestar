@@ -850,3 +850,26 @@ test('a repeat of a quest\'s recipe or a trainer\'s recipe buys nothing (#5299)'
 		['Craft 10 Potion Ones until 50', ['craft 1001 until 50']],
 	]);
 });
+
+test('Alchemy Artisan catch-up learn steps use Artisan trainers (#5858)', { skip }, () => {
+	const text = read('alchemy');
+	const sections = new Map();
+	let sec = null;
+	for (const l of text.split('\n')) {
+		if (l.startsWith('section ')) sections.set((sec = l.slice(8)), []);
+		else if (sec) sections.get(sec).push(l.trim());
+	}
+	for (const [name, spell] of [['Alchemy 260-265', 11465], ['Alchemy 265-300', 17551]]) {
+		const lines = sections.get(name) || [];
+		const learn = lines.find((l) => l.startsWith(`learn ${spell} `));
+		assert.ok(learn, `${name}: has catch-up learn for ${spell}`);
+		assert.equal(learn, `learn ${spell} npc 7948,259585,1386`, `${name}: uses Artisan Alchemy trainers`);
+	}
+});
+
+test('Patterned Bronze Bracers sections ensure Coarse Grinding Stone is available (#5907)', { skip }, () => {
+	const text = read('blacksmithing');
+	assert.ok(text.includes('when !has 3478 x10\n  when !knows 3326'), '95-100 Patterned Bronze Bracers catches up Coarse Grinding Stone (x10)');
+	assert.ok(text.includes('craft 3326 x10'), '95-100 Patterned Bronze Bracers crafts Coarse Grinding Stone when short');
+	assert.ok(text.includes('when !has 3478 x20'), '115-125 Patterned Bronze Bracers catches up Coarse Grinding Stone (x20)');
+});

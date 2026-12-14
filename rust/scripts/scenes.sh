@@ -40,6 +40,10 @@ unpack() { # <zip> <AddOns folder>: the zip and its optional Recorder zip beside
 	unzip -q "$z" -d "$out" || { echo "scenes: FAIL could not unpack $z"; exit 1; }
 	opt=$(dirname "$z")/$(basename "$z" | sed 's/^Polestar-/Polestar_Recorder-/')
 	[ -f "$opt" ] && unzip -q -o "$opt" -d "$out"
+	if [ ! -f "$out/Polestar_Arcade/Polestar_Arcade.toc" ] && [ -f "addon/Polestar_Arcade/Polestar_Arcade.toc" ]; then
+		mkdir -p "$out/Polestar_Arcade"
+		tar -C addon/Polestar_Arcade --exclude=.git -cf - . | tar -C "$out/Polestar_Arcade" -xf -
+	fi
 	return 0
 }
 if [ -n "$zip" ]; then

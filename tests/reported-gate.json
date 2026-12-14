@@ -2196,6 +2196,76 @@
 		"5880": {"same": 5753},
 		"5945": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quests.rs", "test": "a_mob_whose_objective_line_does_not_name_it_reads_as_the_quest_log_words_it_not_kill_5945" }
+		] },
+		"2309": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "druid_can_use_polearms_2855_and_rogue_can_use_1h_axes_and_fist_weapons_2309"}
+		] },
+		"2865": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-upgrades.rs", "test": "issue_2865_with_no_upgrade_or_no_flbis_the_reward_pick_is_the_best_sell_price_usable_or_not"}
+		] },
+		"3964": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/alts.rs", "test": "characters_page_shows_attunement_progress_and_does_not_load_codex_at_login_3964"}
+		] },
+		"4083": { "tests": [
+			{"cargo": "forge-i18n", "target": "i18n", "file": "rust/crates/forge-i18n/tests/i18n/leaks.rs", "test": "a_backlog_entry_lets_its_own_text_through_and_no_other"}
+		] },
+		"4840": { "tests": [
+			{"node": "tests/sky-jewels.test.js", "test": "Sky Jewels Retry level puts the current level back at its move limit"}
+		] },
+		"5018": { "tests": [
+			{"node": "tests/materials-prices.test.js", "test": "the newer of Auctionator and Forever Profiteer wins (whole days compared at their midpoint); one with no age loses"},
+			{"node": "tests/materials-prices.test.js", "test": "TSM prefers DBMarket and falls back to DBMinBuyout; a sold-out Profiteer price or a broken addon is skipped"},
+			{"node": "tests/materials-prices.test.js", "test": "Auctionator.API.v1 provided by Forever Price Broker without Auctionator loaded is labelled broker"}
+		] },
+		"5196": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-travel-steps.rs", "test": "a_flight_before_a_zeppelin_names_the_next_crossing_to_silverpine_5196"}
+		] },
+		"5482": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-train-row-faction.rs", "test": "an_alliance_characters_train_row_is_the_stormwind_trainer_never_the_horde_ones_in_undercity_5944"},
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-train-row-faction.rs", "test": "a_horde_characters_train_row_is_the_undercity_trainer_5944"}
+		] },
+		"5654": {"same": 5435},
+		"5781": { "tests": [
+			{"node": "tests/quest-xp.test.js", "test": "hooks EllesmereUI Action Bars XP bar (EllesmereEAB_XPBar) for overlay, guide mark, tooltip, right-click, vertical fill, click-through, and Lite Mode"},
+			{"node": "tests/quest-xp.test.js", "test": "hooks ElvUI, Bartender4, and NDui XP bars and ignores inactive ElvUI holders"}
+		] },
+		"5825": { "tests": [
+			{"node": "tests/skin-forever.test.js", "test": "Forever guide window: black ground in the bronze line, outlined tabs, plates and the lit goal; none of it with Transparent on"}
+		] },
+		"5830": {"same": 5825},
+		"5834": {"same": 5825},
+		"5853": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/theme.rs", "test": "russian_korean_or_chinese_shown_on_another_client_draws_in_the_game_font_for_that_language"}
+		] },
+		"5883": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_plan_hiding_already_known_filter_never_suggests_trained_spells_5883"}
+		] },
+		"5901": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-disenchant.rs", "test": "turning_off_disenchant_tooltip_hides_the_line"}
+		] },
+		"5948": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_prioritizes_and_labels_mobs_that_credit_multiple_open_objectives_5948"},
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_kill_and_collect_pair_shows_multi_badge_and_arrow_first_stays_lead_5948"}
+		] },
+		"5988": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gamepad.rs", "test": "binding_rows_capture_mouse_wheel_and_extra_mouse_buttons"}
+		] },
+		"6018": { "tests": [
+			{"node": "tests/guide-menu.test.js", "test": "super compact: the gear opens the menu, the header rows are back in it, and Compact mode switches it off"},
+			{"node": "tests/guide-kind-craft.test.js", "test": "super compact: the skill is a plain line with its bar right over the get step, which is the pill alone"}
+		] },
+		"6069": { "tests": [
+			{"node": "tests/audit-class-guides.test.js", "test": "P1-4 & P1-6: All 9 Dungeon Set 2 guides hold at level 59 for 84147, stay monotonic (59->60), and mark group summon uses + consumed 22046 optional"}
+		] },
+		"6090": { "tests": [
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-thanks.rs", "test": "rank_numbers_fit_past_99_in_all_three_columns_and_shrink_back"}
+		] },
+		"6130": { "tests": [
+			{"node": "tests/quest-details-menu.test.js", "test": "native quest menu modifiers wait until combat and Gamepad UI are inactive"},
+			{"node": "tests/quest-details-menu.test.js", "test": "quest details offer Polestar actions for the selected quest when menu use is allowed"}
+		] },
+		"6342": { "tests": [
+			{"node": "tests/data-corrections.test.js", "test": "Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)"}
 		] }
 	},
 	"seedDrift": {
@@ -2203,7 +2273,6 @@
 		"forever/alliance/dwarf/01-dun-morogh.guide: Tom's report: the arrow reaches the Grizzled Den through its mouth at 42.57,54.68": "The guides-reported case for the Grizzled Den's mouth (tests/guides-reported-routes.test.js CAVES, the 0.4.0 level tidy) now takes Frosthowl's fish on the shipments' one visit through the same mouth; the seed still asserts the earlier second visit from Brewnall.",
 		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: Grik'nir comes after Anvilmar, and the journal and Nori's mug are handed in on one camp visit": "The guides-reported case of the same name follows the 0.4.0 Dun Morogh order of each start's own guide and passes; the seed still asserts the shared dwarf-gnome guide's order.",
 		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: Sten's quests and the class letter are taken before Balir, then Anvilmar is entered once": "The guides-reported case of the same name reads the class letters per class in the per-race guides and passes; the seed still looks for the shared guide's letter accept.",
-		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: Kharanos is done outside first (Eric before Tharek), then the distillery, training last": "The guides-reported case of the same name follows the 0.4.0 Kharanos stop and passes; the seed still asserts the shared guide's bind step.",
 		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: The Reports is taken from Senir with Frostmane Hold and handed to the senator on the way to the tram": "The guides-reported case of the same name follows the 0.4.0 way to the tram and passes; the seed still looks for the shared guide's Deeprun Tram step.",
 		"forever/alliance/dwarf/01-dun-morogh.guide: thmastin's report: kills on the way are counted on the way and finished after": "The guides-reported case of the same name follows the 0.4.0 steps for Rime's Wrath and Treacherous Cold and passes; the seed still asserts the shared guide's step.",
 		"Phear's report: a kill or collect leads to the camp that holds its mobs, not a stray one or two far from it": "The guides-reported case of the same name lists the Minion's Scourgestones in the guides that take them since 0.4.0 (Eastern Plaguelands for the Horde) and passes; the seed still looks for them in the Alliance Winterspring guide.",

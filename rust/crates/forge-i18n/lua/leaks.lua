@@ -326,14 +326,14 @@ function A.hookPolestar()
 		for i, e in ipairs(C.ideas or {}) do e.name = P("p", i) end
 	end
 	local Names = ns.Names
-	-- A name Names had none for, with the Codex's English when it has one.
-	local function missed(kind, id)
+	-- A name Names had none for, with the Codex's English when it has one (or the caller's fallback).
+	local function missed(kind, id, fallback)
 		local key = kind .. ":" .. tostring(id)
 		if type(nmiss[key]) == "string" then return end
 		local C = ns.Codex
 		local ok, en = false, nil
 		if C and C.Name and C.IsLoaded and C.IsLoaded() then ok, en = pcall(C.Name, kind, id) end
-		nmiss[key] = (ok and type(en) == "string" and en ~= "") and en or true
+		nmiss[key] = (ok and type(en) == "string" and en ~= "") and en or (type(fallback) == "string" and fallback ~= "" and fallback) or true
 	end
 	for _, kind in ipairs({ "Quest", "Npc", "Object", "Item", "Spell", "Faction", "Instance", "Area", "Taxi", "Encounter" }) do
 		local f = Names[kind]
@@ -348,9 +348,9 @@ function A.hookPolestar()
 	end
 	for _, fn in ipairs({ "Get", "Cached" }) do
 		local f = Names[fn]
-		Names[fn] = function(kind, id, ...)
-			local v = f(kind, id, ...)
-			if v == nil and kind and id ~= nil then missed(tostring(kind), id) else shown(v) end
+		Names[fn] = function(kind, id, fallback, ...)
+			local v = f(kind, id, fallback, ...)
+			if v == nil and kind and id ~= nil then missed(tostring(kind), id, fn == "Get" and fallback or nil) else shown(v) end
 			return v
 		end
 	end

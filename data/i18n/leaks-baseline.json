@@ -11,193 +11,11 @@
 	},
 	"entries": {
 		"deDE": {
-			"backlog:{quests}: the quest links. {progress}: the quest links with what is left, e.g. [The Defias Brotherhood] 4/12 Defias Pillager slain. Empty: never sent.": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:0 of 1 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 2 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 3 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 4 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 5 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 6 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 10 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 11 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 12 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 16 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 17 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 18 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"lookup",
-					"picker"
-				]
-			},
-			"backlog:0 of 19 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 20 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 22 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 29 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 32 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 33 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 36 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 38 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker",
-					"rares"
-				]
-			},
-			"backlog:0 of 40 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 49 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 50 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
 			"backlog:Alcaz Prison": {
 				"reason": "backlog",
 				"scenes": [
 					"dungeons",
 					"picker"
-				]
-			},
-			"backlog:Announce": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce in": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce my search": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Ask to join": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Ask to join message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
 				]
 			},
 			"backlog:Beute · The Drowned City": {
@@ -206,394 +24,11 @@
 					"lookup"
 				]
 			},
-			"backlog:Blackmaw Hold": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"picker"
-				]
-			},
-			"backlog:Card chime": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Cards": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Chinese (Simplified)": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Chinese (Traditional)": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Choose it to pick up its quests on one route with the other dungeons you choose.": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"picker"
-				]
-			},
-			"backlog:Class trainer panel": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Click an item for a guide": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Comes back at with Argentumdämmerung: „ “": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
-			"backlog:Comes back at with Brut Nozdormus: „ “": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
-			"backlog:Comes back at with Stamm der Zandalar: „ “": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
-			"backlog:Comes back at with Zirkel des Cenarius: „ “": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
-			"backlog:Crafting": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:Danger lines": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Dock to window": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Every sound Polestar plays, each with its own switch.": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Find a group": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Flow toward goal": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Gathering": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:Goodbye": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Goodbye and leave": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Goodbye message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group and dungeon quests": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group automatically (same quest)": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group Finder": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group Finder panel": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group formed": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Hand in their quests": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"picker"
-				]
-			},
-			"backlog:Hello message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Icon and progress": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:in Krol'dok Stronghold": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
-			"backlog:Invite": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Invite message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Italian": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Keep searching until someone is found": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Krol'dok Stronghold": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"picker"
-				]
-			},
-			"backlog:Let others find me when they search": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Liminal Passage tips": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Mark as finished": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"lookup",
-					"picker",
-					"rares"
-				]
-			},
-			"backlog:Message box": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Messages": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Most sparkles shown": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Moved on before its end? The list shows it finished.": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:Nameplate shows": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Offer to say hello": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:One-Hand": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Only first in a group": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Paired guides": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:Party line in compact mode": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Pick up their quests": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"picker"
-				]
-			},
-			"backlog:PolestarTarget macro": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Portuguese": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Replace enchants without asking": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Require Ctrl+Alt-click": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Say goodbye when I leave": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Say hello": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Say hello to the group": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Set aside gold for riding": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Show Announce": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Show others my distance": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Spanish": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:The Drowned City": {
 				"reason": "backlog",
 				"scenes": [
 					"dungeons",
 					"picker"
-				]
-			},
-			"backlog:The guides window only: its scale and its text size. Right-click resets the scale.": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"lookup",
-					"picker",
-					"rares"
 				]
 			},
 			"backlog:The Shaper's Terrace": {
@@ -609,53 +44,19 @@
 					"lookup"
 				]
 			},
-			"backlog:Toast for a new suggestion": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Turkish": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Unskip all": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"guide",
-					"lookup",
-					"options",
-					"picker",
-					"rares"
-				]
-			},
-			"backlog:Whisper when I ask to join": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Whisper when I invite": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Will say, for example:": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"encounter:228": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
 				"english": "Lord Roccor"
+			},
+			"encounter:232": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Lord Incendius"
 			},
 			"encounter:239": {
 				"reason": "no-source",
@@ -1367,6 +768,14 @@
 				],
 				"english": "Thunder Bluff"
 			},
+			"instance:3039": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons",
+					"picker"
+				],
+				"english": "Krol'dok Stronghold"
+			},
 			"item:1529": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -1394,6 +803,13 @@
 					"guides"
 				],
 				"english": "Feralas Ahi"
+			},
+			"item:284214": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Minfernal"
 			},
 			"npc:61": {
 				"reason": "no-source",
@@ -1712,13 +1128,6 @@
 				],
 				"english": "Demisette Cloyce"
 			},
-			"npc:462": {
-				"reason": "no-source",
-				"scenes": [
-					"rares"
-				],
-				"english": "Vultros"
-			},
 			"npc:469": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -1869,20 +1278,6 @@
 					"lookup"
 				],
 				"english": "Rhahk'Zor"
-			},
-			"npc:646": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Mr. Smite"
-			},
-			"npc:647": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Captain Greenskin"
 			},
 			"npc:658": {
 				"reason": "same-as-english",
@@ -2397,13 +1792,6 @@
 				],
 				"english": "Pilot Bellowfiz"
 			},
-			"npc:1380": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Saean"
-			},
 			"npc:1398": {
 				"reason": "no-source",
 				"scenes": [
@@ -2500,8 +1888,9 @@
 				"english": "Gretchen Dedmar"
 			},
 			"npc:1571": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
+					"dungeons",
 					"guides"
 				],
 				"english": "Shellei Brondir"
@@ -2668,9 +2057,11 @@
 				"english": "Lord Maldazzar"
 			},
 			"npc:1850": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
-					"guides"
+					"guides",
+					"picker",
+					"rares"
 				],
 				"english": "Putridius"
 			},
@@ -2983,13 +2374,6 @@
 				],
 				"english": "Merideth Carlson"
 			},
-			"npc:2361": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Tamara Armstrong"
-			},
 			"npc:2381": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -3140,6 +2524,13 @@
 					"guides"
 				],
 				"english": "Nimboya"
+			},
+			"npc:2504": {
+				"reason": "no-source",
+				"scenes": [
+					"guide"
+				],
+				"english": "Donyal Tovald"
 			},
 			"npc:2519": {
 				"reason": "same-as-english",
@@ -3381,7 +2772,7 @@
 				"english": "Lotwil Veriatus"
 			},
 			"npc:2931": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
 					"picker",
 					"rares",
@@ -3805,13 +3196,6 @@
 				],
 				"english": "Magar"
 			},
-			"npc:3366": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Tamar"
-			},
 			"npc:3368": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -4098,13 +3482,6 @@
 				],
 				"english": "Onu"
 			},
-			"npc:3644": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Cerellean Whiteclaw"
-			},
 			"npc:3650": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -4132,13 +3509,6 @@
 					"guides"
 				],
 				"english": "Ilkrud Magthrull"
-			},
-			"npc:3666": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Wizbang Cranktoggle"
 			},
 			"npc:3667": {
 				"reason": "same-as-english",
@@ -4740,13 +4110,6 @@
 				],
 				"english": "Nazeer Bloodpike"
 			},
-			"npc:4830": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:4831": {
 				"reason": "no-source",
 				"scenes": [
@@ -4908,13 +4271,6 @@
 					"lookup"
 				],
 				"english": "Garyl"
-			},
-			"npc:5189": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Thrumn"
 			},
 			"npc:5190": {
 				"reason": "no-source",
@@ -5787,13 +5143,6 @@
 				],
 				"english": "Krom Stoutarm"
 			},
-			"npc:6301": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gorbold Steelhand"
-			},
 			"npc:6306": {
 				"reason": "no-source",
 				"scenes": [
@@ -5889,7 +5238,7 @@
 				"english": "Andron Gant"
 			},
 			"npc:6546": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
 					"dungeons",
 					"guides"
@@ -6715,6 +6064,13 @@
 					"dungeons"
 				],
 				"english": "Gershala Nightwhisper"
+			},
+			"npc:9017": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Lord Incendius"
 			},
 			"npc:9023": {
 				"reason": "no-source",
@@ -8498,10 +7854,11 @@
 				"english": "Kroshius"
 			},
 			"npc:14470": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
 					"dungeons",
-					"guides"
+					"guides",
+					"picker"
 				],
 				"english": "Impsy"
 			},
@@ -8649,9 +8006,10 @@
 				"english": "Hansel Heavyhands"
 			},
 			"npc:14637": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
-					"guides"
+					"guides",
+					"picker"
 				],
 				"english": "Zorbin Fandazzle"
 			},
@@ -9237,13 +8595,6 @@
 				],
 				"english": "Carrodin"
 			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:214101": {
 				"reason": "no-source",
 				"scenes": [
@@ -9324,54 +8675,12 @@
 				],
 				"english": "Shazzrah"
 			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
-			"npc:228437": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:232670": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
 			"npc:235903": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
 				"english": "Ekkal"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:244808": {
 				"reason": "same-as-english",
@@ -10995,12 +10304,6 @@
 					"picker"
 				]
 			},
-			"backlog:Your own pet at 10: three practice tames with a Fusta de domador teach , then .": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
 			"backlog:Zul'Farrak Mallet": {
 				"reason": "backlog",
 				"scenes": [
@@ -11714,6 +11017,20 @@
 				],
 				"english": "Weevil K. Neevil"
 			},
+			"item:284214": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Minfernal"
+			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
+			},
 			"npc:66": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -11855,13 +11172,6 @@
 					"guides"
 				],
 				"english": "Demisette Cloyce"
-			},
-			"npc:462": {
-				"reason": "no-source",
-				"scenes": [
-					"rares"
-				],
-				"english": "Vultros"
 			},
 			"npc:472": {
 				"reason": "no-source",
@@ -12212,13 +11522,6 @@
 				],
 				"english": "Adam"
 			},
-			"npc:1380": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Saean"
-			},
 			"npc:1414": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -12266,8 +11569,9 @@
 				"english": "Caitlin Grassman"
 			},
 			"npc:1571": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
+					"dungeons",
 					"guides"
 				],
 				"english": "Shellei Brondir"
@@ -12511,13 +11815,6 @@
 				],
 				"english": "Merideth Carlson"
 			},
-			"npc:2361": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Tamara Armstrong"
-			},
 			"npc:2381": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -12626,6 +11923,13 @@
 					"guides"
 				],
 				"english": "Deeg"
+			},
+			"npc:2504": {
+				"reason": "no-source",
+				"scenes": [
+					"guide"
+				],
+				"english": "Donyal Tovald"
 			},
 			"npc:2519": {
 				"reason": "same-as-english",
@@ -12944,13 +12248,6 @@
 					"guides"
 				],
 				"english": "Sorek"
-			},
-			"npc:3366": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Tamar"
 			},
 			"npc:3368": {
 				"reason": "same-as-english",
@@ -13555,13 +12852,6 @@
 				],
 				"english": "Garyl"
 			},
-			"npc:5189": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Thrumn"
-			},
 			"npc:5191": {
 				"reason": "no-source",
 				"scenes": [
@@ -13983,13 +13273,6 @@
 				],
 				"english": "Klannoc Macleod"
 			},
-			"npc:6243": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gelihast"
-			},
 			"npc:6247": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -14107,9 +13390,11 @@
 				"english": "Fenwick Thatros"
 			},
 			"npc:6583": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
-					"guides"
+					"guides",
+					"picker",
+					"rares"
 				],
 				"english": "Gruff"
 			},
@@ -15019,13 +14304,6 @@
 					"guides"
 				],
 				"english": "Balnazzar"
-			},
-			"npc:10929": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Haleh"
 			},
 			"npc:10977": {
 				"reason": "same-as-english",
@@ -16234,13 +15512,6 @@
 				],
 				"english": "Carrodin"
 			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:214101": {
 				"reason": "no-source",
 				"scenes": [
@@ -16321,41 +15592,6 @@
 				],
 				"english": "Pix Xizzix"
 			},
-			"npc:228433": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Baron Geddon"
-			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
-			"npc:228437": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:232670": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
 			"npc:235903": {
 				"reason": "no-source",
 				"scenes": [
@@ -16369,20 +15605,6 @@
 					"dungeons"
 				],
 				"english": "Commander Truesong"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:246252": {
 				"reason": "no-source",
@@ -17511,159 +16733,7 @@
 			}
 		},
 		"esMX": {
-			"backlog:{quests}: the quest links. {progress}: the quest links with what is left, e.g. [The Defias Brotherhood] 4/12 Defias Pillager slain. Empty: never sent.": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:0 of 1 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 2 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 3 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 4 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 5 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 6 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 10 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 11 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 12 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 16 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 17 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 18 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"lookup",
-					"picker"
-				]
-			},
-			"backlog:0 of 19 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 20 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 22 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 29 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 32 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 33 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 36 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 38 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker",
-					"rares"
-				]
-			},
-			"backlog:0 of 40 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 49 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 50 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
 			"backlog:2 hours": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:A pause outside a dungeon lasts": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -17674,42 +16744,6 @@
 				"scenes": [
 					"dungeons",
 					"picker"
-				]
-			},
-			"backlog:Announce": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce in": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce my search": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Ask to join": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Ask to join message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
 				]
 			},
 			"backlog:Blackmaw Hold": {
@@ -17734,19 +16768,8 @@
 			"backlog:Cards": {
 				"reason": "backlog",
 				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Chinese (Simplified)": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Chinese (Traditional)": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
+					"options",
+					"picker"
 				]
 			},
 			"backlog:Choose it to pick up its quests on one route with the other dungeons you choose.": {
@@ -17804,12 +16827,6 @@
 					"options"
 				]
 			},
-			"backlog:dentro de Krol'dok Stronghold": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
 			"backlog:Dock to window": {
 				"reason": "backlog",
 				"scenes": [
@@ -17817,12 +16834,6 @@
 				]
 			},
 			"backlog:Every sound Polestar plays, each with its own switch.": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Find a group": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -17840,55 +16851,7 @@
 					"picker"
 				]
 			},
-			"backlog:General (zone)": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Goodbye": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Goodbye and leave": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Goodbye message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Group and dungeon quests": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group automatically (same quest)": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group Finder": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group Finder panel": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Group formed": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -17901,56 +16864,7 @@
 					"picker"
 				]
 			},
-			"backlog:Hello": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Hello message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Icon and progress": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Invite": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Invite message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Italian": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Keep searching until someone is found": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Krol'dok Stronghold": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"picker"
-				]
-			},
-			"backlog:Let others find me when they search": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -17977,18 +16891,6 @@
 					"options"
 				]
 			},
-			"backlog:Message box": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Messages": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Most sparkles shown": {
 				"reason": "backlog",
 				"scenes": [
@@ -18007,12 +16909,6 @@
 					"options"
 				]
 			},
-			"backlog:Offer to say hello": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:One-Hand": {
 				"reason": "backlog",
 				"scenes": [
@@ -18020,12 +16916,6 @@
 				]
 			},
 			"backlog:Only first in a group": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Open the finder near my quest": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -18043,12 +16933,6 @@
 					"picker"
 				]
 			},
-			"backlog:Party line in compact mode": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Pick up their quests": {
 				"reason": "backlog",
 				"scenes": [
@@ -18057,12 +16941,6 @@
 				]
 			},
 			"backlog:PolestarTarget macro": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Portuguese": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -18080,49 +16958,7 @@
 					"options"
 				]
 			},
-			"backlog:Say goodbye when I leave": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Say hello": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Say hello to the group": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Search languages": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Set aside gold for riding": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Show Announce": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Show others my distance": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Spanish": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -18163,12 +16999,6 @@
 					"options"
 				]
 			},
-			"backlog:Tooltips": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Turkish": {
 				"reason": "backlog",
 				"scenes": [
@@ -18184,24 +17014,6 @@
 					"options",
 					"picker",
 					"rares"
-				]
-			},
-			"backlog:Whisper when I ask to join": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Whisper when I invite": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Will say, for example:": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
 				]
 			},
 			"backlog:Zul'Farrak Mallet": {
@@ -18613,13 +17425,6 @@
 				],
 				"english": "Nar'gurk"
 			},
-			"encounter:3451": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Overseer Mugg"
-			},
 			"encounter:3474": {
 				"reason": "no-source",
 				"scenes": [
@@ -18705,6 +17510,20 @@
 					"guides"
 				],
 				"english": "Draco-Incarcinatrix 900"
+			},
+			"item:284214": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Minfernal"
+			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
 			},
 			"npc:66": {
 				"reason": "same-as-english",
@@ -18848,13 +17667,6 @@
 					"guides"
 				],
 				"english": "Demisette Cloyce"
-			},
-			"npc:462": {
-				"reason": "no-source",
-				"scenes": [
-					"rares"
-				],
-				"english": "Vultros"
 			},
 			"npc:472": {
 				"reason": "no-source",
@@ -19225,13 +18037,6 @@
 				],
 				"english": "Adam"
 			},
-			"npc:1380": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Saean"
-			},
 			"npc:1416": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -19278,8 +18083,9 @@
 				"english": "Gretchen Dedmar"
 			},
 			"npc:1571": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
+					"dungeons",
 					"guides"
 				],
 				"english": "Shellei Brondir"
@@ -19624,6 +18430,13 @@
 				],
 				"english": "Deeg"
 			},
+			"npc:2504": {
+				"reason": "no-source",
+				"scenes": [
+					"guide"
+				],
+				"english": "Donyal Tovald"
+			},
 			"npc:2519": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -19771,7 +18584,7 @@
 				"english": "Lotwil Veriatus"
 			},
 			"npc:2931": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
 					"picker",
 					"rares",
@@ -20581,13 +19394,6 @@
 				],
 				"english": "Garyl"
 			},
-			"npc:5189": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Thrumn"
-			},
 			"npc:5191": {
 				"reason": "no-source",
 				"scenes": [
@@ -21109,7 +19915,7 @@
 				"english": "Andron Gant"
 			},
 			"npc:6546": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
 					"dungeons",
 					"guides"
@@ -22015,13 +20821,6 @@
 					"guides"
 				],
 				"english": "Balnazzar"
-			},
-			"npc:10929": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Haleh"
 			},
 			"npc:10977": {
 				"reason": "same-as-english",
@@ -24986,147 +23785,7 @@
 					"options"
 				]
 			},
-			"backlog:0 of 1 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 2 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 3 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 4 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 5 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 6 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 10 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 11 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 12 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 16 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 17 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 18 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"lookup",
-					"picker"
-				]
-			},
-			"backlog:0 of 19 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 20 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 22 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 29 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 32 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 33 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 36 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 38 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker",
-					"rares"
-				]
-			},
-			"backlog:0 of 40 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:0 of 50 quests done": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
-				]
-			},
 			"backlog:2 hours": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:A pause outside a dungeon lasts": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -25146,30 +23805,6 @@
 				]
 			},
 			"backlog:All languages": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce in": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Announce my search": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -25233,7 +23868,8 @@
 			"backlog:Cards": {
 				"reason": "backlog",
 				"scenes": [
-					"options"
+					"options",
+					"picker"
 				]
 			},
 			"backlog:Chinese (Simplified)": {
@@ -25391,12 +24027,6 @@
 				"reason": "backlog",
 				"scenes": [
 					"options"
-				]
-			},
-			"backlog:dans Krol'dok Stronghold": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
 				]
 			},
 			"backlog:Dock to window": {
@@ -25717,12 +24347,6 @@
 					"options"
 				]
 			},
-			"backlog:Group Finder": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Group Finder panel": {
 				"reason": "backlog",
 				"scenes": [
@@ -25790,18 +24414,6 @@
 					"options"
 				]
 			},
-			"backlog:Invite": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Invite message": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:It teaches Artisan Secourisme.": {
 				"reason": "backlog",
 				"scenes": [
@@ -25838,13 +24450,6 @@
 					"options"
 				]
 			},
-			"backlog:Krol'dok Stronghold": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons",
-					"picker"
-				]
-			},
 			"backlog:Learn": {
 				"reason": "backlog",
 				"scenes": [
@@ -25873,12 +24478,6 @@
 				]
 			},
 			"backlog:Marked items": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
-			"backlog:Message box": {
 				"reason": "backlog",
 				"scenes": [
 					"options"
@@ -25942,12 +24541,6 @@
 				"reason": "backlog",
 				"scenes": [
 					"guide"
-				]
-			},
-			"backlog:Party line in compact mode": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
 				]
 			},
 			"backlog:per": {
@@ -26124,12 +24717,6 @@
 					"options"
 				]
 			},
-			"backlog:Tooltips": {
-				"reason": "backlog",
-				"scenes": [
-					"options"
-				]
-			},
 			"backlog:Train Journeyman Secourisme": {
 				"reason": "backlog",
 				"scenes": [
@@ -26187,12 +24774,6 @@
 				"reason": "backlog",
 				"scenes": [
 					"options"
-				]
-			},
-			"backlog:Your own pet at 10: three practice tames with a Bâtonnet de domptage teach , then .": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
 				]
 			},
 			"encounter:244": {
@@ -26753,6 +25334,20 @@
 				],
 				"english": "Incendrites"
 			},
+			"item:284214": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Minfernal"
+			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
+			},
 			"npc:66": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -26985,13 +25580,6 @@
 				],
 				"english": "Demisette Cloyce"
 			},
-			"npc:462": {
-				"reason": "no-source",
-				"scenes": [
-					"rares"
-				],
-				"english": "Vultros"
-			},
 			"npc:469": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -27109,13 +25697,6 @@
 					"lookup"
 				],
 				"english": "Edwin VanCleef"
-			},
-			"npc:644": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Rhahk'Zor"
 			},
 			"npc:658": {
 				"reason": "same-as-english",
@@ -27235,13 +25816,6 @@
 					"guides"
 				],
 				"english": "Lars"
-			},
-			"npc:894": {
-				"reason": "no-source",
-				"scenes": [
-					"guide"
-				],
-				"english": "Homer Stonefield"
 			},
 			"npc:911": {
 				"reason": "no-source",
@@ -27542,13 +26116,6 @@
 				],
 				"english": "Beldin Steelgrill"
 			},
-			"npc:1380": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Saean"
-			},
 			"npc:1383": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -27639,13 +26206,6 @@
 				],
 				"english": "Caitlin Grassman"
 			},
-			"npc:1483": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Murphy West"
-			},
 			"npc:1500": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -27661,8 +26221,9 @@
 				"english": "Gretchen Dedmar"
 			},
 			"npc:1571": {
-				"reason": "same-as-english",
+				"reason": "no-source",
 				"scenes": [
+					"dungeons",
 					"guides"
 				],
 				"english": "Shellei Brondir"
@@ -27804,6 +26365,14 @@
 					"guides"
 				],
 				"english": "Magtoor"
+			},
+			"npc:1850": {
+				"reason": "no-source",
+				"scenes": [
+					"picker",
+					"rares"
+				],
+				"english": "Putridius"
 			},
 			"npc:1872": {
 				"reason": "same-as-english",
@@ -28078,13 +26647,6 @@
 				],
 				"english": "Merideth Carlson"
 			},
-			"npc:2361": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Tamara Armstrong"
-			},
 			"npc:2381": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -28212,6 +26774,13 @@
 					"guides"
 				],
 				"english": "Baron Revilgaz"
+			},
+			"npc:2504": {
+				"reason": "no-source",
+				"scenes": [
+					"guide"
+				],
+				"english": "Donyal Tovald"
 			},
 			"npc:2519": {
 				"reason": "same-as-english",
@@ -28898,13 +27467,6 @@
 				],
 				"english": "Ogunaro Wolfrunner"
 			},
-			"npc:3366": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Tamar"
-			},
 			"npc:3368": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -29187,13 +27749,6 @@
 				],
 				"english": "Onu"
 			},
-			"npc:3644": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Cerellean Whiteclaw"
-			},
 			"npc:3649": {
 				"reason": "no-source",
 				"scenes": [
@@ -29229,13 +27784,6 @@
 					"guides"
 				],
 				"english": "Ilkrud Magthrull"
-			},
-			"npc:3666": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Wizbang Cranktoggle"
 			},
 			"npc:3667": {
 				"reason": "same-as-english",
@@ -29943,13 +28491,6 @@
 					"lookup"
 				],
 				"english": "Garyl"
-			},
-			"npc:5189": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Thrumn"
 			},
 			"npc:5190": {
 				"reason": "no-source",
@@ -30812,13 +29353,6 @@
 					"guides"
 				],
 				"english": "Krom Stoutarm"
-			},
-			"npc:6301": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gorbold Steelhand"
 			},
 			"npc:6306": {
 				"reason": "no-source",
@@ -32850,13 +31384,6 @@
 				],
 				"english": "Grish Longrunner"
 			},
-			"npc:12580": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Reginald Windsor"
-			},
 			"npc:12596": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -33090,20 +31617,6 @@
 				],
 				"english": "Cavindra"
 			},
-			"npc:13738": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Veng"
-			},
-			"npc:13739": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Maraudos"
-			},
 			"npc:14018": {
 				"reason": "no-source",
 				"scenes": [
@@ -33224,6 +31737,13 @@
 					"dungeons"
 				],
 				"english": "Lethtendris"
+			},
+			"npc:14338": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Knot Thimblejack"
 			},
 			"npc:14344": {
 				"reason": "no-source",
@@ -33486,6 +32006,13 @@
 					"guides"
 				],
 				"english": "Hansel Heavyhands"
+			},
+			"npc:14637": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Zorbin Fandazzle"
 			},
 			"npc:14684": {
 				"reason": "no-source",
@@ -33999,13 +32526,6 @@
 				],
 				"english": "Carrodin"
 			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:214101": {
 				"reason": "no-source",
 				"scenes": [
@@ -34093,34 +32613,6 @@
 				],
 				"english": "Shazzrah"
 			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
-			"npc:228437": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:232670": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
 			"npc:235903": {
 				"reason": "no-source",
 				"scenes": [
@@ -34134,20 +32626,6 @@
 					"dungeons"
 				],
 				"english": "Commander Truesong"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:246349": {
 				"reason": "same-as-english",
@@ -34317,6 +32795,13 @@
 					"guides"
 				],
 				"english": "Norvin Alderman"
+			},
+			"npc:252166": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Thimble"
 			},
 			"npc:253201": {
 				"reason": "no-source",
@@ -34914,6 +33399,13 @@
 				],
 				"english": "Hall of Arms"
 			},
+			"object:142180": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Jintha'Alor Altar"
+			},
 			"object:174793": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -35043,6 +33535,12 @@
 				],
 				"english": "Fishing Trap"
 			},
+			"text:Danger": {
+				"reason": "kept-english",
+				"scenes": [
+					"options"
+				]
+			},
 			"text:Ensuite : Radley et Durgen": {
 				"reason": "kept-english",
 				"scenes": [
@@ -35107,12 +33605,6 @@
 				]
 			},
 			"backlog:and a Weapon": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:at 12, the paladin's resurrection: an easy chain through your capital and its home zone.": {
 				"reason": "backlog",
 				"scenes": [
 					"picker"
@@ -35229,12 +33721,6 @@
 					"guide"
 				]
 			},
-			"backlog:Still short of fifteen? Defias Trappers camp in the fields just west of .": {
-				"reason": "backlog",
-				"scenes": [
-					"guide"
-				]
-			},
 			"backlog:Still short of three? Young Fleshrippers circle the fields north-west of .": {
 				"reason": "backlog",
 				"scenes": [
@@ -35245,18 +33731,6 @@
 				"reason": "backlog",
 				"scenes": [
 					"picker"
-				]
-			},
-			"backlog:The assassins' guild: Forever's new rogue quests, then Syndicate kills and Heavy Junkboxes to Exalted.": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
-			"backlog:The boat docks west of the village: 셀렐리안 화이트클로 waits where the pier meets the shore. Go up to 툰드리스 윈드위버 at the north end of the village first, then down the main street to the inn. The flight master stands on the hill south of the inn. 위즈뱅 크랭크토글 stands upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart.": {
-				"reason": "backlog",
-				"scenes": [
-					"dungeons"
 				]
 			},
 			"backlog:The murlocs": {
@@ -35284,12 +33758,6 @@
 					"picker"
 				]
 			},
-			"backlog:Your own pet at 10: three practice tames with a 조련용 막대 teach , then .": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
 			"backlog:Zul'Farrak Mallet": {
 				"reason": "backlog",
 				"scenes": [
@@ -35300,12 +33768,6 @@
 				"reason": "backlog",
 				"scenes": [
 					"guide"
-				]
-			},
-			"backlog:라벤홀트 암살단 reputation (no vendor or reward in Forever's data)": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
 				]
 			},
 			"backlog:직업 퀘스트 가능: and a Weapon (Alliance) 긴 연계: 6개 퀘스트, 2개 지역 · 12의 정예 몹: 파티를 꾸리십시오 10레벨에 와(과) , , 중에서 고르는 한손 무기 하나.": {
@@ -35571,6 +34033,13 @@
 				],
 				"english": "Vitrix"
 			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
+			},
 			"npc:14242": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -35699,13 +34168,6 @@
 				],
 				"english": "Carrodin"
 			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:212753": {
 				"reason": "no-source",
 				"scenes": [
@@ -35804,110 +34266,12 @@
 				],
 				"english": "Pix Xizzix"
 			},
-			"npc:228429": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Lucifron"
-			},
-			"npc:228430": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Magmadar"
-			},
-			"npc:228431": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gehennas"
-			},
-			"npc:228432": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Garr"
-			},
-			"npc:228433": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Baron Geddon"
-			},
-			"npc:228434": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Shazzrah"
-			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
-			"npc:228437": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:228438": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ragnaros"
-			},
-			"npc:232587": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Nefarian"
-			},
-			"npc:232670": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
 			"npc:235903": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
 				"english": "Ekkal"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:243046": {
 				"reason": "no-source",
@@ -36107,13 +34471,6 @@
 					"dungeons"
 				],
 				"english": "Overseer Wrex"
-			},
-			"npc:255699": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Lordaeron Captain"
 			},
 			"npc:255702": {
 				"reason": "no-source",
@@ -36835,6 +35192,13 @@
 				],
 				"english": "Hall of Arms"
 			},
+			"object:142180": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Jintha'Alor Altar"
+			},
 			"object:174797": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -37352,6 +35716,12 @@
 					"dungeons"
 				]
 			},
+			"text:파티 찾기: 같은 퀘스트를 진행 중인 Polestar 사용자를 클릭 한 번으로 찾고 파티를 맺습니다. 켜짐: 검색할 수 있으며 파티 찾기가 전용 채널에 참가합니다. 채널은 대화창에 숨겨져 있지만 공개 채널이므로 누구나 참가해 검색 정보(이름, 레벨, 직업, 지역, 퀘스트)를 볼 수 있습니다. 꺼짐: 아무것도 보내지 않고 응답하지 않습니다. 기본값: 켜짐. 명령어: /polestar finder (패널), search, stop, announce, test (채널 확인), debug.": {
+				"reason": "kept-english",
+				"scenes": [
+					"options"
+				]
+			},
 			"text:해적 야영지로 돌아가세요. 장화는 야영지 남쪽 끝의 드리즐릭 잡화상자 표시 상자에, 렌즈는 그 바로 동쪽의 Fragile 상자에 있습니다.": {
 				"reason": "kept-english",
 				"scenes": [
@@ -37390,12 +35760,6 @@
 			}
 		},
 		"ptBR": {
-			"backlog:Your own pet at 10: three practice tames with a Bastão de Adestramento teach , then .": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
 			"backlog:Zul'Farrak Mallet": {
 				"reason": "backlog",
 				"scenes": [
@@ -37874,6 +36238,20 @@
 				],
 				"english": "Jade"
 			},
+			"item:284214": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Minfernal"
+			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
+			},
 			"npc:265": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -37940,13 +36318,6 @@
 					"guides"
 				],
 				"english": "Drusilla La Salle"
-			},
-			"npc:462": {
-				"reason": "no-source",
-				"scenes": [
-					"rares"
-				],
-				"english": "Vultros"
 			},
 			"npc:482": {
 				"reason": "same-as-english",
@@ -38144,13 +36515,6 @@
 					"guides"
 				],
 				"english": "Georgio Bolero"
-			},
-			"npc:1380": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Saean"
 			},
 			"npc:1416": {
 				"reason": "same-as-english",
@@ -39022,13 +37386,6 @@
 				],
 				"english": "Vincent Hyal"
 			},
-			"npc:5189": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Thrumn"
-			},
 			"npc:5191": {
 				"reason": "no-source",
 				"scenes": [
@@ -39319,13 +37676,6 @@
 					"guides"
 				],
 				"english": "Klannoc Macleod"
-			},
-			"npc:6243": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gelihast"
 			},
 			"npc:6247": {
 				"reason": "same-as-english",
@@ -40017,13 +38367,6 @@
 				],
 				"english": "Balnazzar"
 			},
-			"npc:10929": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Haleh"
-			},
 			"npc:10977": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -40663,6 +39006,13 @@
 				],
 				"english": "Archmage Lan'dalock"
 			},
+			"npc:31439": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Archmage Timear"
+			},
 			"npc:185333": {
 				"reason": "no-source",
 				"scenes": [
@@ -40767,13 +39117,6 @@
 				],
 				"english": "Carrodin"
 			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:212753": {
 				"reason": "no-source",
 				"scenes": [
@@ -40861,27 +39204,6 @@
 				],
 				"english": "Pix Xizzix"
 			},
-			"npc:228429": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Lucifron"
-			},
-			"npc:228431": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gehennas"
-			},
-			"npc:228433": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Baron Geddon"
-			},
 			"npc:228434": {
 				"reason": "no-source",
 				"scenes": [
@@ -40889,40 +39211,12 @@
 				],
 				"english": "Shazzrah"
 			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
 			"npc:235903": {
 				"reason": "no-source",
 				"scenes": [
 					"dungeons"
 				],
 				"english": "Ekkal"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:243254": {
 				"reason": "no-source",
@@ -42015,13 +40309,6 @@
 				],
 				"english": "Dark Iron"
 			},
-			"object:153462": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Large Solid Chest"
-			},
 			"object:172957": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -42636,6 +40923,13 @@
 				],
 				"english": "Vitrix"
 			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
+			},
 			"npc:210995": {
 				"reason": "no-source",
 				"scenes": [
@@ -42656,13 +40950,6 @@
 					"dungeons"
 				],
 				"english": "Gemela"
-			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
 			},
 			"npc:214101": {
 				"reason": "no-source",
@@ -42730,90 +41017,6 @@
 				],
 				"english": "Zopilote"
 			},
-			"npc:228429": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Lucifron"
-			},
-			"npc:228430": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Magmadar"
-			},
-			"npc:228431": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gehennas"
-			},
-			"npc:228432": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Garr"
-			},
-			"npc:228433": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Baron Geddon"
-			},
-			"npc:228434": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Shazzrah"
-			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
-			"npc:228437": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:228438": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ragnaros"
-			},
-			"npc:232587": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Nefarian"
-			},
-			"npc:232670": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
 			"npc:235903": {
 				"reason": "no-source",
 				"scenes": [
@@ -42827,20 +41030,6 @@
 					"dungeons"
 				],
 				"english": "Commander Truesong"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:246252": {
 				"reason": "no-source",
@@ -43260,6 +41449,13 @@
 				],
 				"english": "Super Hogger"
 			},
+			"object:142180": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Jintha'Alor Altar"
+			},
 			"object:175371": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -43526,6 +41722,12 @@
 					"dungeons"
 				]
 			},
+			"text:Поиск группы: игроки на ваших заданиях с Polestar, которых можно найти и пригласить в один клик. Вкл.: вы можете искать, и поиск подключается к своему каналу. Канал скрыт из чата, но публичен: любой может войти в него и видеть ваши запросы (имя, уровень, класс, зона и задания). Выкл.: ничего не отправляет и никому не отвечает. По умолчанию: вкл. Команды: /polestar finder (панель), search, stop, announce, test (проверка канала), debug.": {
+				"reason": "kept-english",
+				"scenes": [
+					"options"
+				]
+			},
 			"text:Призывает Лина Забытого, скрытого босса, у круга призыва в Underbelly Даларана, в маленькой комнате за Атрексием Могильным Рыцарем. Черный фолиант лежит на столе вверх по лестнице за Верховным магом Аругалом в Крепости Темного Клыка; используйте его у Ambermill Leyline Focus, синего кристалла рядом с Верховным магом Атаериком в ратуше Янтарной мельницы, и он станет Фолиантом Даларана.": {
 				"reason": "kept-english",
 				"scenes": [
@@ -43778,6 +41980,13 @@
 				],
 				"english": "Vitrix"
 			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
+			},
 			"npc:2756": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -43906,13 +42115,6 @@
 				],
 				"english": "Carrodin"
 			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:214101": {
 				"reason": "no-source",
 				"scenes": [
@@ -43982,104 +42184,6 @@
 					"dungeons"
 				],
 				"english": "Pix Xizzix"
-			},
-			"npc:228429": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Lucifron"
-			},
-			"npc:228430": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Magmadar"
-			},
-			"npc:228431": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gehennas"
-			},
-			"npc:228432": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Garr"
-			},
-			"npc:228433": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Baron Geddon"
-			},
-			"npc:228434": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Shazzrah"
-			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
-			"npc:228437": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:228438": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ragnaros"
-			},
-			"npc:232587": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Nefarian"
-			},
-			"npc:232670": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:243046": {
 				"reason": "no-source",
@@ -44328,13 +42432,6 @@
 					"dungeons"
 				],
 				"english": "Overseer Wrex"
-			},
-			"npc:255699": {
-				"reason": "no-source",
-				"scenes": [
-					"lookup"
-				],
-				"english": "Lordaeron Captain"
 			},
 			"npc:255702": {
 				"reason": "no-source",
@@ -45075,6 +43172,13 @@
 				],
 				"english": "Tattered Chest"
 			},
+			"object:142180": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Jintha'Alor Altar"
+			},
 			"object:175371": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -45507,12 +43611,6 @@
 					"picker"
 				]
 			},
-			"backlog:Your own pet at 10: three practice tames with a 馴獸棒 teach , then .": {
-				"reason": "backlog",
-				"scenes": [
-					"picker"
-				]
-			},
 			"backlog:Zul'Farrak Mallet": {
 				"reason": "backlog",
 				"scenes": [
@@ -45736,6 +43834,13 @@
 				],
 				"english": "Vitrix"
 			},
+			"item:286604": {
+				"reason": "no-source",
+				"scenes": [
+					"picker"
+				],
+				"english": "Spawn of Grubthor"
+			},
 			"npc:14242": {
 				"reason": "same-as-english",
 				"scenes": [
@@ -45843,13 +43948,6 @@
 				],
 				"english": "Carrodin"
 			},
-			"npc:212159": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Old Serra'kis"
-			},
 			"npc:212753": {
 				"reason": "no-source",
 				"scenes": [
@@ -45947,104 +44045,6 @@
 					"slash"
 				],
 				"english": "Tyrant of the Hive"
-			},
-			"npc:228429": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Lucifron"
-			},
-			"npc:228430": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Magmadar"
-			},
-			"npc:228431": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Gehennas"
-			},
-			"npc:228432": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Garr"
-			},
-			"npc:228433": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Baron Geddon"
-			},
-			"npc:228434": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Shazzrah"
-			},
-			"npc:228435": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Golemagg the Incinerator"
-			},
-			"npc:228436": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Sulfuron Harbinger"
-			},
-			"npc:228437": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:228438": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Ragnaros"
-			},
-			"npc:232587": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Nefarian"
-			},
-			"npc:232670": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Majordomo Executus"
-			},
-			"npc:242499": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "Highlord Mograine"
-			},
-			"npc:242867": {
-				"reason": "no-source",
-				"scenes": [
-					"dungeons"
-				],
-				"english": "The Will of the Ashbringer"
 			},
 			"npc:243046": {
 				"reason": "no-source",
@@ -46947,6 +44947,13 @@
 					"guides"
 				],
 				"english": "Brazier of Everfount"
+			},
+			"object:142180": {
+				"reason": "no-source",
+				"scenes": [
+					"dungeons"
+				],
+				"english": "Jintha'Alor Altar"
 			},
 			"object:151286": {
 				"reason": "same-as-english",

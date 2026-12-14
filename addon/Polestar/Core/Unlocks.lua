@@ -92,12 +92,10 @@ local function push(map, q, e)
 	list[#list + 1] = e
 end
 
--- A guide's accepts and turn-ins, as index entries.
-local function read(Guides, g, player, pace)
+-- Extracts a guide's accept/turn-in index entries from already-read steps.
+local function extract(Guides, g, steps, fromSource)
 	local out = {}
 	local deferred = Guides.StepsDeferred(g)
-	if deferred and not Guides.GuideMatches(g, player) then return out end
-	local steps, fromSource = Guides.ReadSteps(g, MARKS, pace)
 	-- Steps just read from the source: what an entry keeps of them is escaped
 	-- as a guide's steps are when read in (a table they share, once).
 	local seen = fromSource and {}
@@ -112,6 +110,22 @@ local function read(Guides, g, player, pace)
 		end
 	end
 	return out
+end
+
+-- A guide's accepts and turn-ins, as index entries.
+local function read(Guides, g, player, pace)
+	if Guides.StepsDeferred(g) and not Guides.GuideMatches(g, player) then return {} end
+	local steps, fromSource = Guides.ReadSteps(g, MARKS, pace)
+	return extract(Guides, g, steps, fromSource)
+end
+
+-- Shares steps already unpacked by QuestGuides so deferred guides are not
+-- compiled and executed twice after login.
+function Unlocks.SeedSteps(g, steps, fromSource)
+	if not g or entriesOf[g] then return end
+	local Guides = ns.Guides
+	if not Guides then return end
+	entriesOf[g] = extract(Guides, g, steps, fromSource)
 end
 
 local function build()
@@ -198,8 +212,17 @@ ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 		ns.After(0, step)
 	end
 end)
+local function startAfterLogin()
+	if index or building then return end
+	local QG = ns.QuestGuides
+	if QG and QG.IsBuilding and QG.IsBuilding() then
+		ns.After(0.2, startAfterLogin)
+		return
+	end
+	Unlocks.Rebuild()
+end
 ns.OnLogin(function()
-	ns.After(START, function() if not (index or building) then Unlocks.Rebuild() end end)
+	ns.After(START, startAfterLogin)
 end)
 
 -- One ask's context: the character, the guide index and, when loaded, the

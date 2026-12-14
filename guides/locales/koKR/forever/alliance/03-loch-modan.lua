@@ -363,7 +363,7 @@ return {
 
 	-- Step 63: The Deadmines quests
 	-- {area:1581} The Deadmines
-	["{area:1581} quests"] = "",
+	["{area:1581} quests"] = "{area:1581} 퀘스트",
 	-- {area:1581} The Deadmines · {npc:234} Gryan Stoutmantle · {npc:639} Edwin VanCleef · {npc:820} Scout Riell · {quest:214} Red Silk Bandanas
 	-- was: ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "북쪽 {npc:234}에게 돌아가십시오. {area:1581} 공략을 위해 그가 {npc:639}을(를) 쫓으라고 보내며, 탑 꼭대기 그의 옆에 있는 {npc:820}은(는) {quest:214}을(를) 원합니다. 아직 파티가 없다면 지금 구하십시오."
 	["For your {area:1581} run, {npc:234} sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "",

@@ -86,14 +86,22 @@ for _, key in ipairs({ ${keys.map((k) => JSON.stringify(k)).join(', ')} }) do
 			first = first or (g.map and g)
 		end
 		local p = i > 1 and last(def.steps[i - 1].goals)
-		-- Two quests of one name from one giver stay apart (a step never shows one title twice at a giver).
+		-- Two quests of one name from one giver stay apart (a step never shows one title twice at a giver),
+		-- and steps with different group gates stay apart (#5090).
 		local twice = false
 		for _, a in ipairs(i > 1 and def.steps[i - 1].goals or {}) do
 			for _, g in ipairs(s.goals) do
 				if a.t == "accept" and g.t == "accept" and a.title == g.title and a.quest ~= g.quest then twice = true end
 			end
 		end
-		if onlyAccepts and not twice and p and first and p.map == first.map and math.abs(p.x - first.x) < 0.5 and math.abs(p.y - first.y) < 0.5 then
+		local function groupGate(w)
+			local ids = {}
+			for _, p in ipairs(w or {}) do if p.k == "group" then ids[#ids + 1] = tostring(p.q) end end
+			table.sort(ids)
+			return table.concat(ids, ",")
+		end
+		local sameGate = i <= 1 or groupGate(def.steps[i - 1].when) == groupGate(s.when)
+		if onlyAccepts and not twice and sameGate and p and first and p.map == first.map and math.abs(p.x - first.x) < 0.5 and math.abs(p.y - first.y) < 0.5 then
 			out.split[#out.split + 1] = key .. " " .. (i - 1) .. "-" .. i .. " " .. tostring(s.title)
 		end
 		local turn, take = false, false

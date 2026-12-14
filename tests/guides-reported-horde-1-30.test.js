@@ -1349,26 +1349,22 @@ test('Level fit (#977): the Rogues\' Venture Co. tower (drones 25, Gallywix a 23
 // the inn wedged between two goals at one NPC at the Crossroads (Mankrik), Sun
 // Rock (Maggran Earthbinder) and Tarren Mill (Apothecary Lydon).
 test("Bill's report (#1004): a town's bind never sends you back to the giver you just left", { skip }, () => {
-	for (const [guide, place, before] of [
-		// (Sun Rock Retreat's bind left the Barrens & Stonetalon guide with the Horde 21-30 audit: Stonetalon is its last half.)
-		['forever/horde/06-hillsbrad-foothills.guide', 'Tarren Mill', [496, 493]],
-	]) {
+	// (Sun Rock Retreat's bind left 04-the-barrens in the Horde 21-30 audit, and 06-hillsbrad-foothills's unused Tarren Mill bind
+	// left so the Crossroads bind carries back to Kalimdor; the 30-32 Tarren Mill revisit keeps its bind after Lydon's accepts.)
+	const horde = allGuides().filter((g) => g.startsWith('forever/horde/'));
+	let checked = 0;
+	for (const guide of horde) {
 		const list = goals(guide);
-		const visit = list.find(({ goal }) => ['accept', 'turnin'].includes(goal.t) && goal.quest === before[before.length - 1]);
-		assert.ok(visit, `${guide}: quest ${before[before.length - 1]} is in the guide`);
-		const bind = list.findIndex(({ step, goal }) => step === visit.step && goal.t === 'sethome' && goal.location === place);
-		assert.ok(bind >= 0, `${guide}: the bind at ${place} is in the step of quest ${before[before.length - 1]}`);
-		const bindStep = visit.step;
-		for (const q of before) {
-			const i = list.findIndex(({ step, goal }) => step === bindStep && goal.t !== 'sethome' && goal.quest === q && ['accept', 'turnin'].includes(goal.t));
-			assert.ok(i >= 0 && i < bind, `${guide}: quest ${q} at ${place} comes before the bind there`);
-		}
-		// No NPC on both sides of the bind in its step.
-		const inStep = list.map((e, i) => [e, i]).filter(([{ step }]) => step === bindStep);
-		const npcsBefore = new Set(inStep.filter(([, i]) => i < bind).map(([{ goal }]) => goal.npc).filter(Boolean));
-		const back = inStep.filter(([, i]) => i > bind).map(([{ goal }]) => goal).filter((g) => g.npc && npcsBefore.has(g.npc));
-		assert.deepEqual(back.map((g) => `${g.t} ${g.quest} (${g.npcName})`), [], `${guide}: back to an NPC of the step after binding at ${place}`);
+		list.forEach(({ step, goal }, bind) => {
+			if (goal.t !== 'sethome') return;
+			checked++;
+			const inStep = list.map((e, i) => [e, i]).filter(([{ step: s }]) => s === step);
+			const npcsBefore = new Set(inStep.filter(([, i]) => i < bind).map(([{ goal: g }]) => g.npc).filter(Boolean));
+			const back = inStep.filter(([, i]) => i > bind).map(([{ goal: g }]) => g).filter((g) => g.npc && npcsBefore.has(g.npc));
+			assert.deepEqual(back.map((g) => `${g.t} ${g.quest} (${g.npcName})`), [], `${guide}: back to an NPC of the step after binding at ${goal.location}`);
+		});
 	}
+	assert.ok(checked >= 15, `checked Horde sethome steps (${checked})`);
 });
 
 
@@ -1892,11 +1888,14 @@ test(`${STONETALON}: thin-data audit: The Tortured Soul's step says to pull the 
 });
 
 
-// Final route review, Horde 1-30: a second Tarren Mill bind step (from the arrival at the end of the previous guide)
-// stood between Lydon's hand-ins and Hillsbrad Fields, and the Undercity step told Skyborne to fly from the Crossroads.
-test('forever/horde/06-hillsbrad-foothills.guide: final route review: one Tarren Mill bind, the Undercity tip fits the trip', { skip }, () => {
+// Final route review, Horde 1-30: a duplicate Tarren Mill bind step was removed (and later the remaining unused
+// Tarren Mill bind left 06-hillsbrad-foothills so the Crossroads bind carries back to Kalimdor), and the Undercity
+// tip fits the trip.
+test('forever/horde/06-hillsbrad-foothills.guide: final route review: no Tarren Mill bind, the Undercity tip fits the trip', { skip }, () => {
 	const list = goals('forever/horde/06-hillsbrad-foothills.guide');
-	assert.equal(list.filter(({ goal }) => goal.t === 'sethome' && goal.location === 'Tarren Mill').length, 1, 'one bind at Tarren Mill');
+	assert.equal(list.filter(({ goal }) => goal.t === 'sethome' && goal.location === 'Tarren Mill').length, 0, 'no bind at Tarren Mill on the 23-25 pass');
+	const revisit = goals('forever/horde/30-40/01-hillsbrad-foothills.guide');
+	assert.equal(revisit.filter(({ goal }) => goal.t === 'sethome' && goal.location === 'Tarren Mill').length, 1, 'one bind at Tarren Mill on the 30-32 revisit');
 	// Alessandro Luca and Doctor Martin Felben (beside Faranell) are both on the Undercity visit: the guide walked past
 	// Luca and left Prompt Potion Runner for a visit thirty levels later.
 	// Since the Horde 12-30 re-chain this Undercity visit, Sylvanas with it, is at the end of the Silverpine stay (03).

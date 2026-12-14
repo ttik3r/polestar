@@ -7,7 +7,7 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	["High Order Reputation"] = "",
+	["High Order Reputation"] = "高階聖團聲望",
 	-- {npc:276170} Belanaa Windveil · {area:279} Dalaran · {zone:2521} Zephras Isle
 	["Cloth donations at {npc:276170} outside {area:279} and the optional {zone:2521} quest hubs, all paying full reputation at any level in Forever."] = "",
 	-- {faction:2779} High Order

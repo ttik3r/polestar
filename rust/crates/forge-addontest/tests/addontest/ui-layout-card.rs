@@ -93,7 +93,7 @@ fn after_an_update_it_shows_once_in_what_s_new_the_buttons_switch_the_real_windo
 	// The next login, with what this one saved.
 	let again = run_with(
 		"stub.advance(10)\nemit({ shown = PolestarWhatsNew ~= nil and PolestarWhatsNew:IsShown() })",
-		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.5\", layoutCardSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
+		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.5.0\", layoutCardSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
 	);
 	assert_eq!(again["shown"], false, "once per account");
 }
@@ -140,7 +140,7 @@ fn an_account_that_already_chose_gets_the_newer_notes_without_the_section() {
 	);
 	assert_eq!(
 		json!([out["shown"], out["section"], out["title"], out["button"], out["snaps"]]),
-		json!([true, false, "What's new in Polestar 0.4.5", "Got it", 0]),
+		json!([true, false, "What's new in Polestar 0.5.0", "Got it", 0]),
 		"the newer notes, without the choice already made"
 	);
 	assert!(out["view"].as_f64().unwrap() > 200.0, "the notes take the window, not the 200 px they get under the section: {}", out["view"]);
@@ -158,7 +158,7 @@ fn an_account_that_never_chose_gets_the_choice_once_under_the_newer_notes() {
 		emit({ first = first, seen = PolestarDB.layoutCardSeen, again = card() })"#,
 		Some("PolestarDB = { schema = 1, welcomeSeen = 1, whatsNewSeen = \"0.4.3\", settings = {} }\nPolestarCharDB = { schema = 1, welcomeSeen = 1 }"),
 	);
-	assert_eq!(out["first"], json!([true, "What's new in Polestar 0.4.5"]), "the choice, under the newer notes");
+	assert_eq!(out["first"], json!([true, "What's new in Polestar 0.5.0"]), "the choice, under the newer notes");
 	assert_eq!(out["seen"], "0.4.3", "made");
 	assert_eq!(out["again"], false, "not offered again");
 }

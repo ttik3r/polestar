@@ -124,7 +124,6 @@ step Layo Starstrike
 
 step Cenarion Hold
   tip Ride west from Valor's Rest to the walled hold in the middle of the desert. Beetix Ficklespragg stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
-  sethome "Cenarion Hold"
   accept 8277                         -- Beetix Ficklespragg
   turnin 8276                         -- Windcaller Proudhorn
   accept 8280
@@ -133,7 +132,7 @@ step Cenarion Hold
 
 step Calandrath
   when skill Cooking 285
-  tip Cooks with 285 Cooking or more: Calandrath, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later.
+  tip Cooks with 285 Cooking or more: Calandrath, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later.
   accept 8307                         -- Calandrath: Desert Recipe
 
 step Silithus: kill these as you meet them

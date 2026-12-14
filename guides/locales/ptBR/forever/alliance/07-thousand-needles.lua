@@ -7,8 +7,6 @@
 -- The comments are rewritten by sync.
 return {
 	-- Step 2: Darkshire
-	-- {npc:6790} Innkeeper Trelayne
-	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, Taberna Corvo Escarlate",
 	-- {npc:840} Watcher Backus · {area:42} Darkshire
 	["{npc:840}, at the north entrance of town; walks around {area:42}: look inside the circle on the map"] = "{npc:840}, na entrada norte da cidade; anda por {area:42}: procure dentro do círculo no mapa",
 
@@ -106,8 +104,8 @@ return {
 	-- Step 20: Back to Darkshire
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "De volta a {area:42}",
-	-- {area:42} Darkshire · {npc:311} Sven Yorgen · {zone:1431} Duskwood
-	["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "Use a Pedra de Regresso para voltar a {area:42} (vinculada no início deste guia): o acampamento de {npc:311} fica no extremo oeste de {zone:1431}.",
+	-- {area:42} Darkshire · {area:150} Menethil Harbor
+	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "",
 	-- {npc:263} Lord Ello Ebonlocke
 	["{npc:263}, in the town hall"] = "{npc:263}, na prefeitura",
 	-- {npc:268} Sirra Von'Indi
@@ -157,6 +155,7 @@ return {
 	-- ["From Theramore follow the road west out of Dustwallow into the {zone:1413} and south along it; give {area:378} a wide berth. {area:485} at the {zone:1413}' south end takes you down into {zone:1441}. The journal lies at the foot of the lift."] = "De Theramore, siga a estrada para o oeste, saindo do Pântano Vadeoso para {zone:1413}, e desça para o sul por ela; mantenha distância de {area:378}. {area:485}, no extremo sul de {zone:1413}, leva você para baixo, até {zone:1441}. O diário fica ao pé do elevador.",
 	-- ["From {npc:352} in {zone:1453}"] = "De {npc:352}, em {zone:1453}",
 	-- ["Head south-west from {area:42} to the ogre mound. {object:119} sits in the camp at its entrance; Splinter Fist ogres guard it."] = "Siga para sudoeste, de {area:42}, até a Gruta de Vul'Gol. {object:119} fica no acampamento da entrada; ogros Punhalasca o guardam.",
+	-- ["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "Use a Pedra de Regresso para voltar a {area:42} (vinculada no início deste guia): o acampamento de {npc:311} fica no extremo oeste de {zone:1431}.",
 	-- ["Her house stands on the hill south-east of {area:42}."] = "A casa dela fica na colina a sudeste de {area:42}.",
 	-- ["Nightbane Shadow Weavers"] = "Tece-sombras Nocturnos",
 	-- ["Nightbane Vile Fangs and the {npc:511}"] = "Presas Torpes Nocturnos e {npc:511}",
@@ -197,6 +196,7 @@ return {
 	-- ["{npc:4454}: for Martek in the {zone:1418}, later"] = "{npc:4454}: para Martek, em {zone:1418}, mais tarde",
 	-- ["{npc:661}, by {npc:633}'s house"] = "{npc:661}, junto à casa de {npc:633}",
 	-- ["{npc:663}, by the town hall"] = "{npc:663}, junto à prefeitura",
+	-- ["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, Taberna Corvo Escarlate",
 	-- ["{npc:840}, at the north entrance of town"] = "{npc:840}, na entrada norte da cidade",
 	-- ["{object:19868} lies all over the flats. Scorpid Reavers, Sparkleshell Tortoises and Saltstone Basilisks roam the north half, Crystalhides, Scorpid Terrors and Snappers the middle, and the Gazers (34-35, five levels above you: one at a time) the far south. Vultures circle over all of it."] = "{object:19868} está espalhado por toda a planície. Aniquiladores Escorpídeos, Tartarugas Quelobrilho e Basiliscos Sal-gema vagam pela metade norte; Cristaldermes, Terrores Escorpídeos e Tartaliscas, pelo meio; e os Observadores (34-35, cinco níveis acima de você: um de cada vez), pelo extremo sul. Abutres sobrevoam tudo.",
 	-- ["{quest:1738}: in {zone:1440}, on the way to {zone:1443}"] = "{quest:1738}: em {zone:1440}, no caminho para {zone:1443}",

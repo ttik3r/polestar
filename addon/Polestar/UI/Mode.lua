@@ -352,18 +352,25 @@ local function layoutCard(c, width)
 
 	local y = 8 + STAGE_H + 12
 	local titleX = PAD + 14 + 8
+	local fullTitleW = max(40, width - titleX - PAD)
+	local chipShown = c.Chip:IsShown()
+	local chipW = chipShown and (c.Chip:GetWidth() + 8) or 0
+	local titleNeed = W.TextWidth(c.Title)
+	local sameRow = (not chipShown) or (titleNeed + chipW <= fullTitleW)
 	c.Ring:ClearAllPoints()
 	c.Ring:SetPoint("CENTER", c, "TOPLEFT", PAD + 7, -(y + 9))
 	c.Title:ClearAllPoints()
 	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -y)
-	local below = fitTitle(c, width)
+	c.Title:SetWidth(sameRow and max(40, fullTitleW - chipW) or fullTitleW)
 	y = y + max(18, floor(c.Title:GetStringHeight() + 0.5))
-	c.Chip:ClearAllPoints()
-	if below then
-		c.Chip:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -(y + 4))
-		y = y + 4 + W.CHIP_H
-	else
-		c.Chip:SetPoint("RIGHT", c, "TOPRIGHT", -PAD, -(8 + STAGE_H + 12 + 9))
+	if chipShown then
+		c.Chip:ClearAllPoints()
+		if sameRow then
+			c.Chip:SetPoint("RIGHT", c, "TOPRIGHT", -PAD, -(8 + STAGE_H + 12 + 9))
+		else
+			c.Chip:SetPoint("TOPLEFT", c, "TOPLEFT", titleX, -(y + 4))
+			y = y + 4 + W.CHIP_H
+		end
 	end
 	y = y + 5
 

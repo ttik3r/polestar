@@ -9,7 +9,7 @@ return {
 	-- Guide
 	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
 	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Zuerst {area:976}, dann {zone:1451}, Un'Goro und zurück nach {zone:1446}."
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "",
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "Zuerst {area:976}, dann {zone:1451}, Krater von Un'Goro und zurück nach {zone:1446} und {zone:1454}.",
 
 	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
@@ -86,7 +86,8 @@ return {
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
-	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Köche mit 285 {skill:185} oder mehr: {npc:15174}, der Wirt, bei dem du gerade deinen Ruhestein gebunden hast, will vom Sandwurm-Rezept des Twilight's Hammer hören; das Kochbuch liegt im Außenposten westlich des Hold, wohin dieser Führer später führt.",
+	-- was: ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Köche mit 285 {skill:185} oder mehr: {npc:15174}, der Wirt, bei dem du gerade deinen Ruhestein gebunden hast, will vom Sandwurm-Rezept des Twilight's Hammer hören; das Kochbuch liegt im Außenposten westlich des Hold, wohin dieser Führer später führt."
+	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "",
 
 	-- Step 18: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
@@ -297,6 +298,7 @@ return {
 	-- ["Careful: Un'Goro Gorillas (level 50-51) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Vorsicht: Un'Goro Gorillas (Stufe 50-51) rufen Verbündete im Umkreis von 20 yd zu Hilfe, sobald sie auf 25% Gesundheit fallen. In der Gegend gibt es eine Höhle voller Affen, und ein Kampf dort bringt viele Adds.",
 	-- ["Collect twenty Encrypted Twilight Texts from the cultists here, ten for {npc:15306} and ten for Ortell."] = "Sammle zwanzig Encrypted Twilight Texts von den Kultisten hier, zehn für {npc:15306} und zehn für Ortell.",
 	-- ["Collect twenty Encrypted Twilight Texts from the cultists here, ten for {npc:15306} and ten for Ortell. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "Sammle zwanzig Verschlüsselte Texte der Twilight von den Kultisten hier, zehn für {npc:15306} und zehn für Ortell. Hol sie dir von den Rächern der Twilight und Geolords; lass die Flamereavers und Stonecallers (59-60) in Ruhe.",
+	-- ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Köche mit 285 {skill:185} oder mehr: {npc:15174}, der Wirt, bei dem du gerade deinen Ruhestein gebunden hast, will vom Sandwurm-Rezept des Twilight's Hammer hören; das Kochbuch liegt im Außenposten westlich des Hold, wohin dieser Führer später führt.",
 	-- ["Diseased Grizzlies"] = "Kranke Grizzlys",
 	-- ["Dithers offers {item:14619} ({quest:838}). Skip it."] = "Dithers bietet {item:14619} an ({quest:838}). Überspring sie.",
 	-- ["Dredge Strikers"] = "Baggerschläger",

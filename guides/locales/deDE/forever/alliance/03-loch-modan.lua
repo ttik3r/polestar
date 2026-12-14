@@ -362,7 +362,7 @@ return {
 
 	-- Step 63: The Deadmines quests
 	-- {area:1581} The Deadmines
-	["{area:1581} quests"] = "",
+	["{area:1581} quests"] = "Quests für {area:1581}",
 	-- {area:1581} The Deadmines · {npc:234} Gryan Stoutmantle · {npc:639} Edwin VanCleef · {npc:820} Scout Riell · {quest:214} Red Silk Bandanas
 	-- was: ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Zurück nach Norden zu {npc:234}. Für deinen Run durch {area:1581} schickt er dich danach hinter {npc:639} her, und {npc:820} neben ihm oben auf dem Turm will {quest:214}. Such dir jetzt eine Gruppe, falls du noch keine hast."
 	["For your {area:1581} run, {npc:234} sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "",

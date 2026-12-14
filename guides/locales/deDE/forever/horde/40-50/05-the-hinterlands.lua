@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {area:16727} Powderfuse Port · {zone:1427} Searing Gorge · {zone:1425} The Hinterlands · {zone:1434} Stranglethorn Vale
-	["{area:16727} and {zone:1427} first, then the {zone:1425} and {zone:1434}."] = "",
+	["{area:16727} and {zone:1427} first, then the {zone:1425} and {zone:1434}."] = "Zuerst {area:16727} und {zone:1427}, dann {zone:1425} und {zone:1434}.",
 
 	-- Step 1: Boat to Powderfuse Port
 	-- {area:16727} Powderfuse Port

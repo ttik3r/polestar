@@ -10,32 +10,40 @@ return {
 	-- {item:219343} Filcher's Cowl · {npc:6707} Fahrad · {area:978} Zul'Farrak
 	["{item:219343} and experience from {npc:6707}'s solo {area:978} job (49-50), following C's earlier jobs."] = "",
 
-	-- Step 1: Fahrad at Ravenholdt Manor
+	-- Step 1: Prerequisite: The Eye of Bhossca
+	-- {quest:78699} The Eye of Bhossca
+	["Prerequisite: {quest:78699}"] = "",
+	-- {npc:6707} Fahrad · {quest:78699} The Eye of Bhossca · {object:410369} Dead Drop · {area:204} Pyrewood Village
+	["{npc:6707}'s job only unlocks after you finish {quest:78699} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78699}\" class guide first."] = "",
+	-- {quest:78699} The Eye of Bhossca
+	["Finish {quest:78699} first"] = "",
+
+	-- Step 2: Fahrad at Ravenholdt Manor
 	-- {npc:6707} Fahrad · {area:3486} Ravenholdt Manor
 	["{npc:6707} at {area:3486}"] = "",
-	-- {quest:80526} Fool Me Twice · {item:210183} Horn of Xelthos · {item:210953} Eye of Bhossca · {area:272} Tarren Mill · {area:271} Southshore · {area:3486} Ravenholdt Manor · {area:275} Durnholde Keep · {zone:1416} Alterac Mountains · {npc:6707} Fahrad
-	["{quest:80526} opens after a letter arrives in a capital city's mailbox once you have finished C's earlier jobs (The {item:210183} and The {item:210953}): check a capital mailbox before making the trip. Horde fly to {area:272}, Alliance to {area:271}; the trail to {area:3486} starts behind the plateau north of {area:275} and climbs through a small tunnel into {zone:1416}. Do not attack anyone at the manor. {npc:6707} stands upstairs inside."] = "",
+	-- {quest:80526} Fool Me Twice · {item:210183} Horn of Xelthos · {quest:78699} The Eye of Bhossca · {area:272} Tarren Mill · {area:271} Southshore · {area:3486} Ravenholdt Manor · {area:275} Durnholde Keep · {zone:1416} Alterac Mountains · {npc:6707} Fahrad
+	["{quest:80526} opens after a letter arrives in a capital city's mailbox once you have finished C's earlier jobs (The {item:210183} and {quest:78699}): check a capital mailbox before making the trip. Horde fly to {area:272}, Alliance to {area:271}; the trail to {area:3486} starts behind the plateau north of {area:275} and climbs through a small tunnel into {zone:1416}. Do not attack anyone at the manor. {npc:6707} stands upstairs inside."] = "",
 	-- {npc:6707} Fahrad
 	["{npc:6707}, after the letter arrives in a capital mailbox"] = "",
 
-	-- Step 2: Zul'Farrak: Talisman of Kazdor
+	-- Step 3: Zul'Farrak: Talisman of Kazdor
 	-- {area:978} Zul'Farrak · {zone:1446} Tanaris · {area:976} Gadgetzan · {object:433596} Spellbound War Chest (no name in this language: may be words) · {item:217609} Talisman of Kazdor · {item:5140} Flash Powder
 	["{area:978} lies in north-western {zone:1446} (fly to {area:976} and ride north-west). This job must be completed alone, out of any group: stealth inside the dungeon to the {object:433596} and loot the {item:217609}. Bring Vanish and {item:5140} in case a pull goes wrong."] = "",
 	-- {item:217609} Talisman of Kazdor · {object:433596} Spellbound War Chest (no name in this language: may be words) · {area:978} Zul'Farrak
 	["{item:217609}, from the {object:433596} inside {area:978}"] = "",
 
-	-- Step 3: Ravenholdt Manor: Best Laid Plans
+	-- Step 4: Ravenholdt Manor: Best Laid Plans
 	-- {npc:6707} Fahrad · {area:3486} Ravenholdt Manor · {item:217609} Talisman of Kazdor · {npc:6777} Zan Shivsproket · {item:217737} Modified Talisman
 	["Return to {npc:6707} upstairs at {area:3486}, then carry the {item:217609} down to {npc:6777} in the basement. Zan hands you the {item:217737} for Caius' dead drop."] = "",
 	-- {npc:6777} Zan Shivsproket
 	["{npc:6777}, basement"] = "",
 
-	-- Step 4: Caius' dead drop
+	-- Step 5: Caius' dead drop
 	["Caius' dead drop"] = "",
 	-- {item:217737} Modified Talisman · {object:410369} Dead Drop · {area:204} Pyrewood Village · {zone:1421} Silverpine Forest · {area:236} Shadowfang Keep · {quest:80454} One Last Drop · {quest:80455} Biding Our Time
 	["Take the {item:217737} to the {object:410369} chest near {area:204} in southern {zone:1421}, just south of {area:236}. Hand in {quest:80454} there, then take {quest:80455} from the same chest."] = "",
 
-	-- Step 5: Report to Fahrad
+	-- Step 6: Report to Fahrad
 	-- {npc:6707} Fahrad
 	["Report to {npc:6707}"] = "",
 	-- {npc:6707} Fahrad · {area:3486} Ravenholdt Manor

@@ -55,7 +55,7 @@ return {
 	["{npc:3429}, on the tower"] = "{npc:3429}, en la torre",
 
 	-- Step 10: The Demon Seed
-	-- {area:384} Dreadmist Peak · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire · {object:3524} Demon Seed (no name in this language: may be words)
+	-- {area:384} Dreadmist Peak · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire · {object:3524} Demon Seed
 	["Head north from the Crossroads up onto {area:384} while your {item:4986} is active: fight through the Burning Blade cultists (10-14) to the {object:3525} at the top and destroy the {object:3524}."] = "",
 	-- {object:3525} Altar of Fire · {area:384} Dreadmist Peak
 	["{object:3525}, on {area:384}"] = "",

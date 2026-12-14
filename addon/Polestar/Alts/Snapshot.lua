@@ -193,6 +193,7 @@ local function professions()
 end
 
 local SIDE = { Alliance = "A", Horde = "H" }
+local attunesDirty = true
 
 -- Done and total open attunements/keys for this character's faction, or nil
 -- when Dungeons / Codex is not ready (load: true may load the Codex, used when
@@ -375,8 +376,13 @@ function Alts.Write(silent, touch, loadAttunes)
 		local tabs, active = tabList()
 		if tabs then e.tabs, e.active = tabs, active end
 		copySplits(e)
-		local att = attunementSummary(loadAttunes)
-		if att then e.attunes = att end
+		if loadAttunes or attunesDirty or e.attunes == nil then
+			local att = attunementSummary(loadAttunes)
+			if att then
+				e.attunes = att
+				attunesDirty = false
+			end
+		end
 	end
 	if not silent then ns.Fire("ALTS_UPDATED") end
 	return true
@@ -617,20 +623,32 @@ end
 -- Writing as the character plays
 ---------------------------------------------------------------------------
 
-local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY", "SKILL_LINES_CHANGED", "QUEST_TURNED_IN" }
+local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY", "SKILL_LINES_CHANGED" }
+local ATTUNE_EVENTS = { "QUEST_TURNED_IN" }
 local REQUESTS = { "PLAYER_CAMPING", "PLAYER_QUITING" } -- the player asked to leave: still in the world
 local started, tabsHandle, matsHandle, codexHandle = false, nil, nil, nil
+
+local function onAttuneChange()
+	attunesDirty = true
+	later()
+end
+
+local function onLeaveRequest()
+	attunesDirty = true
+	now()
+end
 
 -- Listening only while alts.enabled is on.
 local function start()
 	if started then return end
 	started = true
 	for _, ev in ipairs(EVENTS) do ns.RegisterEvent(ev, later) end
+	for _, ev in ipairs(ATTUNE_EVENTS) do ns.RegisterEvent(ev, onAttuneChange) end
 	tabsHandle = ns.On("TABS_CHANGED", later)
 	matsHandle = ns.On("MATERIALS_COUNTS", later)
-	codexHandle = ns.On("CODEX_LOADED", later)
+	codexHandle = ns.On("CODEX_LOADED", onAttuneChange)
 	ns.RegisterEvent("PLAYER_UPDATE_RESTING", now) -- an inn entered and left within seconds still counts
-	for _, ev in ipairs(REQUESTS) do ns.RegisterEvent(ev, now) end -- an event this client lacks is skipped
+	for _, ev in ipairs(REQUESTS) do ns.RegisterEvent(ev, onLeaveRequest) end -- an event this client lacks is skipped
 	ns.RegisterEvent("PLAYER_LEAVING_WORLD", leaving)
 	ns.RegisterEvent("PLAYER_LOGOUT", leaving)
 end
@@ -640,11 +658,12 @@ local function stop()
 	started = false
 	gen, pending = gen + 1, false
 	for _, ev in ipairs(EVENTS) do ns.UnregisterEvent(ev, later) end
+	for _, ev in ipairs(ATTUNE_EVENTS) do ns.UnregisterEvent(ev, onAttuneChange) end
 	ns.Off(tabsHandle)
 	ns.Off(matsHandle)
 	ns.Off(codexHandle)
 	ns.UnregisterEvent("PLAYER_UPDATE_RESTING", now)
-	for _, ev in ipairs(REQUESTS) do ns.UnregisterEvent(ev, now) end
+	for _, ev in ipairs(REQUESTS) do ns.UnregisterEvent(ev, onLeaveRequest) end
 	ns.UnregisterEvent("PLAYER_LEAVING_WORLD", leaving)
 	ns.UnregisterEvent("PLAYER_LOGOUT", leaving)
 end

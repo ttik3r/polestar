@@ -740,8 +740,8 @@ return {
 	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "",
 
 	-- Step 171: Fly to Everlook
-	-- {npc:41861} Fayran Elthas · {area:2255} Everlook
-	["{npc:41861} flies you to {area:2255}."] = "",
+	-- {area:2255} Everlook · {npc:41861} Fayran Elthas
+	["Hearth back to {area:2255} (still bound from the start of this guide), or fly there with {npc:41861}."] = "",
 
 	-- Step 172: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {zone:1452} Winterspring

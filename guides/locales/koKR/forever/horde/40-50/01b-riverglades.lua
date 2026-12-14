@@ -128,8 +128,8 @@ return {
 	["East to {area:16735}, the Alliance farm by the river: the farmhands work the fields and the feed satchels lie by the barns. {area:16744}, the Alliance outpost on the road, has guards: pass south of it.\nCareful: {npc:263380}, an elite (level 42), hunts along the river by the farm: keep an eye on the riverbank."] = "동쪽으로 강가의 얼라이언스 농장 {area:16735}(으)로 가세요. 농장 일꾼이 밭에서 일하고 사료 가방은 헛간 옆에 있습니다. 길가의 얼라이언스 전초기지 {area:16744}에는 경비병이 있으니 남쪽으로 지나가세요.\n주의: 정예인 {npc:263380}(42레벨)이(가) 농장 옆 강을 따라 사냥합니다. 강가를 잘 살피세요.",
 
 	-- Step 27: Rog'mar
-	-- {area:16743} Rog'mar · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
-	["Back to {area:16743}, where your Hearthstone is set: {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "귀환석이 설정된 {area:16743}(으)로 돌아가세요. 먼저 요새 서쪽의 {npc:263190}, 그다음 요새를 지나 동쪽으로 가며 {npc:256418}, 화톳불 옆의 {npc:256655}, {npc:256657}, {npc:258031}에게 가세요.",
+	-- {area:16743} Rog'mar · {area:117} Grom'gol Base Camp · {zone:1444} Feralas · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
+	["Ride back to {area:16743} (keep your Hearthstone at {area:117} for the {zone:1444} guide): {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "",
 	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
 	-- was: ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}: {quest:95033}, {zone:1444} 가이드에서 {area:1099}의 {npc:8115}에게"
 	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "",
@@ -445,14 +445,13 @@ return {
 
 	-- Step 92: Rog'mar
 	-- {area:16743} Rog'mar · {area:16726} Bolder'ok · {npc:256418} Krom'rosh · {npc:255829} Clugfist · {npc:258570} Da'grosh
-	-- was: ["Back to {area:16743} from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "항구에서 귀환석이 설정된 {area:16743}(으)로 돌아가세요. 요새 중앙의 {npc:256418}: {npc:255829}의 전갈을 들으면 서쪽에 있는 자신의 전사 {npc:258570}을(를) 찾게 합니다."
-	["Back to {area:16743}: from {area:16726} south-west down the river, or from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "",
+	["Back to {area:16743}: from {area:16726} south-west down the river, or west from the port. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "",
 	-- {quest:94744} The Wayward Warrior · {npc:258570} Da'grosh · {area:16723} Sunnyglade
 	["{quest:94744}: for {npc:258570}, west of {area:16723}"] = "{quest:94744}: {area:16723} 서쪽의 {npc:258570}에게",
 
 	-- Step 94: Fly to Kargath
 	-- {npc:258570} Da'grosh · {npc:256899} Chogg'Zac · {zone:2548} Riverglades · {area:16743} Rog'mar · {npc:255993} Grakna · {area:340} Kargath · {area:3} Badlands
-	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Back to {area:16743} from the port, where your Hearthstone is set: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "",
+	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Ride back to {area:16743} from the port: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "",
 
 	-- Step 95: Da'grosh
 	-- {area:16743} Rog'mar · {area:16723} Sunnyglade · {area:16685} Twilight's Shroud · {npc:258570} Da'grosh · {npc:256418} Krom'rosh
@@ -522,6 +521,7 @@ return {
 	-- ["Back to the port, from the north pier west through the docks."] = "북쪽 부두에서 서쪽으로 선착장을 지나 항구로 돌아가십시오.",
 	-- ["Back to the port."] = "항구로 돌아가십시오.",
 	-- ["Back to {area:16743} from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "항구에서 귀환석이 설정된 {area:16743}(으)로 돌아가세요. 요새 중앙의 {npc:256418}: {npc:255829}의 전갈을 들으면 서쪽에 있는 자신의 전사 {npc:258570}을(를) 찾게 합니다.",
+	-- ["Back to {area:16743}, where your Hearthstone is set: {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "귀환석이 설정된 {area:16743}(으)로 돌아가세요. 먼저 요새 서쪽의 {npc:263190}, 그다음 요새를 지나 동쪽으로 가며 {npc:256418}, 화톳불 옆의 {npc:256655}, {npc:256657}, {npc:258031}에게 가세요.",
 	-- ["Careful: {npc:256899}, the two-headed ogre at the western edge of {area:16723}, is an elite (level 41): grouping up is advised under 43. Clear the cultists around him first and come in with full health and mana: recorded players of 42-43 killed him alone. {npc:255829}'s quests in {area:16726} wait on this one: skip him and {quest:95420}, the {area:16726} quests and {npc:258570}'s camp in the west go with him (about 21,000 XP); the guide then leaves them out."] = "주의: {area:16723} 서쪽 끝의 머리 둘 달린 오우거 {npc:256899}은(는) 정예(41레벨)입니다. 43레벨 미만이라면 파티를 권장합니다. 주변 신도들을 먼저 처리하고 생명력과 마나를 가득 채운 채 덤비세요. 42-43레벨 플레이어가 혼자 처치한 기록이 있습니다. {area:16726}에서 받는 {npc:255829}의 퀘스트가 이것에 달려 있습니다. 그를 건너뛰면 {quest:95420}, {area:16726} 퀘스트, 서쪽의 {npc:258570} 야영지도 함께 빠지며(약 21,000 경험치), 이후 가이드에서 제외됩니다.",
 	-- ["Down to the port."] = "항구로 내려가십시오.",
 	-- ["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him."] = "절벽을 따라 동쪽으로 해적 야영지 맨 끝까지 가십시오. {npc:260390}이(가) 물가에, 그 옆에 {npc:260391}이(가) 있습니다.",

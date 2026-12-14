@@ -128,8 +128,8 @@ return {
 	["East to {area:16735}, the Alliance farm by the river: the farmhands work the fields and the feed satchels lie by the barns. {area:16744}, the Alliance outpost on the road, has guards: pass south of it.\nCareful: {npc:263380}, an elite (level 42), hunts along the river by the farm: keep an eye on the riverbank."] = "À l'est jusqu'à {area:16735}, la ferme de l'Alliance près de la rivière : les ouvriers agricoles travaillent aux champs et les sacoches de fourrage se trouvent près des granges. {area:16744}, l'avant-poste de l'Alliance sur la route, est gardé : passez au sud.\nAttention : {npc:263380}, un élite (niveau 42), chasse le long de la rivière près de la ferme : surveillez la berge.",
 
 	-- Step 27: Rog'mar
-	-- {area:16743} Rog'mar · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
-	["Back to {area:16743}, where your Hearthstone is set: {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "Retournez à {area:16743}, où votre Pierre de foyer est liée : d'abord {npc:263190} du côté ouest du fort, puis {npc:256418}, {npc:256655} près du feu de cuisine, {npc:256657} et {npc:258031} en traversant le fort vers l'est.",
+	-- {area:16743} Rog'mar · {area:117} Grom'gol Base Camp · {zone:1444} Feralas · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
+	["Ride back to {area:16743} (keep your Hearthstone at {area:117} for the {zone:1444} guide): {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "",
 	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
 	-- was: ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190} : {quest:95033}, pour {npc:8115} au {area:1099} dans le guide de {zone:1444}"
 	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "",
@@ -445,14 +445,13 @@ return {
 
 	-- Step 92: Rog'mar
 	-- {area:16743} Rog'mar · {area:16726} Bolder'ok · {npc:256418} Krom'rosh · {npc:255829} Clugfist · {npc:258570} Da'grosh
-	-- was: ["Back to {area:16743} from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "Retournez du port à {area:16743}, où votre Pierre de foyer est liée. {npc:256418}, au milieu du fort : le message de {npc:255829} l'incite à chercher {npc:258570}, son guerrier parti à l'ouest."
-	["Back to {area:16743}: from {area:16726} south-west down the river, or from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "",
+	["Back to {area:16743}: from {area:16726} south-west down the river, or west from the port. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "",
 	-- {quest:94744} The Wayward Warrior · {npc:258570} Da'grosh · {area:16723} Sunnyglade
 	["{quest:94744}: for {npc:258570}, west of {area:16723}"] = "{quest:94744} : pour {npc:258570}, à l'ouest de {area:16723}",
 
 	-- Step 94: Fly to Kargath
 	-- {npc:258570} Da'grosh · {npc:256899} Chogg'Zac · {zone:2548} Riverglades · {area:16743} Rog'mar · {npc:255993} Grakna · {area:340} Kargath · {area:3} Badlands
-	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Back to {area:16743} from the port, where your Hearthstone is set: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "",
+	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Ride back to {area:16743} from the port: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "",
 
 	-- Step 95: Da'grosh
 	-- {area:16743} Rog'mar · {area:16723} Sunnyglade · {area:16685} Twilight's Shroud · {npc:258570} Da'grosh · {npc:256418} Krom'rosh
@@ -522,6 +521,7 @@ return {
 	-- ["Back to the port, from the north pier west through the docks."] = "Retournez au port, depuis la jetée nord vers l'ouest à travers les quais.",
 	-- ["Back to the port."] = "Retournez au port.",
 	-- ["Back to {area:16743} from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "Retournez du port à {area:16743}, où votre Pierre de foyer est liée. {npc:256418}, au milieu du fort : le message de {npc:255829} l'incite à chercher {npc:258570}, son guerrier parti à l'ouest.",
+	-- ["Back to {area:16743}, where your Hearthstone is set: {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "Retournez à {area:16743}, où votre Pierre de foyer est liée : d'abord {npc:263190} du côté ouest du fort, puis {npc:256418}, {npc:256655} près du feu de cuisine, {npc:256657} et {npc:258031} en traversant le fort vers l'est.",
 	-- ["Careful: {npc:256899}, the two-headed ogre at the western edge of {area:16723}, is an elite (level 41): grouping up is advised under 43. Clear the cultists around him first and come in with full health and mana: recorded players of 42-43 killed him alone. {npc:255829}'s quests in {area:16726} wait on this one: skip him and {quest:95420}, the {area:16726} quests and {npc:258570}'s camp in the west go with him (about 21,000 XP); the guide then leaves them out."] = "Attention : {npc:256899}, l'ogre à deux têtes à la lisière ouest de {area:16723}, est un élite (niveau 41) : un groupe est conseillé sous le niveau 43. Éliminez d'abord les cultistes autour de lui et engagez avec toute votre vie et votre mana : des joueurs de niveau 42-43 l'ont tué seuls. Les quêtes de {npc:255829} à {area:16726} en dépendent : si vous le passez, {quest:95420}, les quêtes de {area:16726} et le camp de {npc:258570} à l'ouest sautent aussi (environ 21 000 PX) ; le guide les omet alors.",
 	-- ["Down to the port."] = "Descendez au port.",
 	-- ["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him."] = "Vers l'est le long des falaises jusqu'au bout du camp des pirates : {npc:260390} attend au bord de l'eau, {npc:260391} à côté de lui.",

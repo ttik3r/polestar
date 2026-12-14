@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1446} Tanaris
-	["{zone:1446} & South-west Azshara"] = "",
+	["{zone:1446} & South-west Azshara"] = "{zone:1446}與艾薩拉西南部",
 
 	-- Step 2: Mirage Raceway
 	-- {area:2240} Mirage Raceway · {area:439} Shimmering Flats · {zone:1441} Thousand Needles · {npc:4454} Fizzle Brassbolts · {npc:4630} Pozzik · {npc:4709} Zamek · {quest:1137} News for Fizzle

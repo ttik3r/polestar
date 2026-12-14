@@ -110,6 +110,25 @@ function ZA.Create(parent, width, height, ground, fadeShare)
 	return a
 end
 
+-- Dissolves the painting itself to transparent at its bottom edge using the
+-- band alpha mask instead of painting an opaque ground gradient over it, so
+-- hero banners merge seamlessly into graded/textured skin window surfaces.
+function ZA.SoftFade(a)
+	if not (a and a.CreateMaskTexture) then return false end
+	if not a.psMask then
+		local m = a:CreateMaskTexture()
+		m:SetTexture(Theme.Media("band"), "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+		m:SetAllPoints(a)
+		a.psMask = m
+	end
+	if a.Fade then a.Fade:Hide() end
+	if a.Rule then a.Rule:Hide() end
+	for _, t in ipairs(a.Tiles) do if t.AddMaskTexture then t:AddMaskTexture(a.psMask) end end
+	for _, t in ipairs(a.Shapes) do if t.AddMaskTexture then t:AddMaskTexture(a.psMask) end end
+	if a.psPic and a.psPic.AddMaskTexture then a.psPic:AddMaskTexture(a.psMask) end
+	return true
+end
+
 -- The client's first art layer for a map and its tile textures, or nil.
 local function artLayer(uiMapID)
 	local M = C_Map
@@ -155,6 +174,7 @@ local function acquire(a, pool, n, sub)
 	local t = pool[n]
 	if not t then
 		t = a.Canvas:CreateTexture(nil, "BACKGROUND", nil, sub)
+		if a.psMask and t.AddMaskTexture then t:AddMaskTexture(a.psMask) end
 		pool[n] = t
 	end
 	return t
@@ -329,6 +349,7 @@ function ZA.Picture(a, pic)
 	if not t then
 		t = a.Canvas:CreateTexture(nil, "BACKGROUND")
 		t:SetAllPoints(a)
+		if a.psMask and t.AddMaskTexture then t:AddMaskTexture(a.psMask) end
 		a.psPic = t
 	end
 	-- One texture-coordinate unit across is sw on screen, one down sh.

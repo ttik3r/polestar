@@ -11027,6 +11027,7 @@ R("object", 31, 142075, [[
 3239	Benedicts Truhe
 3240	Schwanzpeitscher-Eier
 3290	Gestohlener Vorratssack
+3524	Die Dämonensaat
 3525	Der Altar des Feuers
 3640	Potenter Pilz
 3642	Kolkars Beute
@@ -11327,14 +11328,13 @@ R("object", 31, 142075, [[
 140971	Gahz’ridian
 141596	Hexendoktors Truhe
 141853	Violetter Tragan
-141891	Razelikhs Träne
 141931	Hippogryphen-Ei
 141979	Antiker Schatz
 141980	Geisterhafte Schließkassette
 142071	Ei-O-Mat
 142075	Briefkasten
 ]])
-R("object", 142076, 179914, [[
+R("object", 142076, 179910, [[
 
 142076	Claras frische Äpfel
 142088	Schrifttafel des Willens
@@ -11554,6 +11554,7 @@ R("object", 142076, 179914, [[
 173047	Briefkasten
 173161	Dunkeldornen-Lodge
 173221	Briefkasten
+173222	Auktionshaus Orgrimmar
 173232	Schmiedekunstpläne
 173234	Schmiedekunstpläne
 173265	Hölzernes Plumpsklo
@@ -11739,6 +11740,7 @@ R("object", 142076, 179914, [[
 177287	Unvollendetes Gemälde
 177289	Geißelkessel
 177388	Brühschlammbedecktes reiches Thoriumvorkommen
+177404	Altar von Elune
 177464	Großer Termitenhügel
 177491	Termitenfass
 177524	Blubbernder Felsspalt
@@ -11834,11 +11836,11 @@ R("object", 142076, 179914, [[
 179896	Briefkasten
 179908	Slagtrees verlorene Werkzeuge
 179910	Lards Picknickkorb
+]])
+R("object", 179913, 701788, [[
+
 179913	Zu den Waffen!
 179914	Knochenhaufen
-]])
-R("object", 179915, 701788, [[
-
 179915	Schädelhaufen
 179922	Gefäß mit besudelten Blut
 180024	Geheimnisvolle Schatztruhe aus den Todesminen

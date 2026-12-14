@@ -12219,7 +12219,7 @@ R("npc", 271012, 276793, [[
 276790	Égua Alazã
 276793	Cavalo de Guerra Descarnado Ocre
 ]])
-R("object", 31, 142707, [[
+R("object", 31, 142706, [[
 
 31	Estátua de Leão Antiga
 32	Baú Afundado
@@ -12409,6 +12409,7 @@ R("object", 31, 142707, [[
 3239	Baú do Bento
 3240	Ovos de Açoitacauda
 3290	Saco de Suprimentos Roubado
+3524	A Semente Demoníaca
 3525	O Altar de Fogo
 3640	Cogumelo Carregado
 3642	Butim de Kolkar
@@ -12720,10 +12721,10 @@ R("object", 31, 142707, [[
 142704	Garrafa de Peçonha
 142705	Garrafa de Peçonha
 142706	Garrafa de Peçonha
-142707	Garrafa de Peçonha
 ]])
-R("object", 142708, 181346, [[
+R("object", 142707, 181345, [[
 
+142707	Garrafa de Peçonha
 142708	Garrafa de Peçonha
 142710	Garrafa de Peçonha
 142711	Garrafa de Peçonha
@@ -13223,10 +13224,10 @@ R("object", 142708, 181346, [[
 181343	Chama de Un'Goro
 181344	Chama da Barreira do Inferno
 181345	Chama das Terras Agrestes
-181346	Chama do Gládio Cruel
 ]])
-R("object", 181347, 696264, [[
+R("object", 181346, 696264, [[
 
+181346	Chama do Gládio Cruel
 181347	Chama do Pico da Rocha Negra
 181348	Chama de Stratholme
 181349	Chama de Scolomântia

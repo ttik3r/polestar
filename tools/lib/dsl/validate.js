@@ -753,10 +753,11 @@ function validateGuides(guides, data, diag) {
 						const pq = data.quest(p);
 						return pq && pq.title ? `${p} (${pq.title})` : String(p);
 					};
-					for (const p of all.filter((p) => !turnedIn.has(p) && takeable(p))) {
+					const gatedOn = (p) => (step.when || []).some((w) => !w.neg && w.k === 'turnedin' && [].concat(w.q).map(Number).includes(p));
+					for (const p of all.filter((p) => !turnedIn.has(p) && !gatedOn(p) && takeable(p))) {
 						diag.warn(file, ln, `quest ${goal.quest} needs ${name(p)} turned in first, but the chain never turns it in`);
 					}
-					if (any.length && !any.some((p) => turnedIn.has(p))) {
+					if (any.length && !any.some((p) => turnedIn.has(p) || gatedOn(p))) {
 						const open = any.filter(takeable).map(name);
 						if (open.length === 1) {
 							diag.warn(file, ln, `quest ${goal.quest} needs ${open[0]} turned in first, but the chain never turns it in`);
