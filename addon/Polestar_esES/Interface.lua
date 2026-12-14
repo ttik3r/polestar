@@ -2229,6 +2229,7 @@ L["One-Hand"] = "Una mano"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Muestra la PX de las misiones completadas que puedes entregar en la barra de PX del juego y en su descripción. Haz clic derecho en la barra para elegir qué misiones cuentan."
 L["Disenchanting on item tooltips"] = "Desencantar en descripciones de objetos"
 -- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
+-- L["Disenchanting on item tooltips"] = ""
 -- L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = ""
 -- L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = ""
 -- L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = ""
@@ -6770,10 +6771,6 @@ L["%s, %s and %s"] = "%s, %s y %s"
 -- L["Veins"] = ""
 -- L["Pools"] = ""
 -- L["Fish"] = ""
-
--- QoL/Disenchant.lua
-L["%s (or %s)"] = "%s (o %s)"
-L["Disenchants into: %s"] = "Se desencanta en: %s"
 
 -- Quests/QuestGuides.lua
 L["picks up"] = "recoge"

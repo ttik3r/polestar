@@ -321,22 +321,24 @@ do
 		["qol.itemMarks"] = function()
 			return { title = title(nm("item", 7073, "Broken Fang"), GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
 		end,
-		["qol.disenchantTooltip"] = function()
-			return { title = title(nm("item", 4314, "Double-stitched Woolen Shoulders"), UNCOMMON), lines = {
-				own(QoL.DisenchantText and QoL.DisenchantText(4, 2, 20) or string.format(L["Disenchants into: %s"], "2\226\128\1473 " .. nm("item", 10940, "Strange Dust")), nil, "textDim") } }
-		end,
 	}
+	-- The disenchant block as QoL/Disenchant.lua writes it, for every one of its rows, or its header alone with Hide details.
+	local function disenchantSample()
+		local lines = {}
+		for _, l in ipairs(QoL.DisenchantLines(4, 2, 20, QoL.On("disenchantHideDetails")) or {}) do lines[#lines + 1] = own(l[1], l[2], "textDim", "text") end
+		return { title = title(nm("item", 4314, "Double-stitched Woolen Shoulders"), UNCOMMON), lines = lines }
+	end
 	-- Whether a setting's home is registered in this build: the talent plan's
 	-- only while it is out (Talents.SOON); every other always.
 	local function homed(key)
 		if key:find("^talents%.") then return ns.Talents ~= nil and not ns.Talents.SOON end
 		return true
 	end
-	-- The references of `list` ({ key, child }) whose home is registered.
+	-- The references of `list` ({ key, child, kind }) whose home is registered.
 	local function refs(list)
 		local out = {}
 		for _, e in ipairs(list) do
-			if homed(e[1]) then out[#out + 1] = Ref("toggle", e[1], { essentials = true, child = e[2] or nil, sample = SAMPLES[e[1]] }) end
+			if homed(e[1]) then out[#out + 1] = Ref(e[3] or "toggle", e[1], { essentials = true, child = e[2] or nil, sample = SAMPLES[e[1]] }) end
 		end
 		return out
 	end
@@ -349,7 +351,21 @@ do
 	-- Items, mounts and the talent plan in one section: a section of one row
 	-- breaks the page's layout rules (ui_options).
 	section(L["Items"], { { "gear.tooltip" }, { "gear.pickTooltip" }, { "lookup.tooltip" }, { "qol.itemMarks" },
-		{ "qol.disenchantTooltip" }, { "lookup.mounts" }, { "talents.tooltip" } })
+		{ "lookup.mounts" },
+		{ "talents.tooltip" } })
+	register(QOL, L["Tooltips"], L["Disenchanting"], {
+		{ kind = "toggle", key = "qol.disenchantTooltip", sample = disenchantSample, label = L["Disenchanting on item tooltips"],
+			help = L["Shows on uncommon and rare gear tooltips what disenchanting it gives: each material with its count and chance, and its worth when a price source has one."],
+			search = "disenchant, disenchanting, enchanting, dust, essence, shard, tooltip, item tooltip, professions, price, value, worth" },
+		{ kind = "toggle", key = "qol.disenchantHideDetails", label = L["Hide details"], child = true, sample = disenchantSample, disabled = function() return not QoL.On("disenchantTooltip") end,
+			help = L["Only the Disenchant line and its total worth, without a row for each result."],
+			search = "disenchant, details, compact, rows, materials, dust, essence, shard" },
+		{ kind = "dropdown", key = "qol.disenchantWho", label = L["Show it"], child = true, sample = disenchantSample, disabled = function() return not QoL.On("disenchantTooltip") end,
+			help = L["A character with Enchanting always sees it. Without Enchanting: never, on items that are not soulbound yet (an enchanter alt can take them), or on every item."],
+			search = "disenchant, enchanter alt, alt, boe, bind on equip, soulbound, enchanting, dust, essence, shard",
+			choices = { { value = "enchanting", label = L["Only with Enchanting"] }, { value = "boe", label = L["Also BoE items for an enchanter alt"] },
+				{ value = "always", label = L["Always"] } } },
+	})
 end
 
 -- Flight masters, after the flight timer (Maps/Options.lua). The route's
@@ -569,7 +585,4 @@ register(QOL, L["Game"], L["Game options"], {
 	{ kind = "toggle", key = "qol.autoReplaceEnchant", label = L["Replace enchants without asking"],
 		help = L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."],
 		search = "enchant, enchanting, replace enchant, overwrite, confirm, scroll, professions" },
-	{ kind = "toggle", key = "qol.disenchantTooltip", label = L["Disenchanting on item tooltips"],
-		help = L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."],
-		search = "disenchant, disenchanting, enchanting, dust, essence, shard, tooltip, item tooltip, professions" },
 })

@@ -2088,6 +2088,7 @@ L["One-Hand"] = "单手"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "在游戏的经验条及其鼠标提示中显示可交还的已完成任务的经验值。右键点击经验条可选择计入哪些任务。"
 L["Disenchanting on item tooltips"] = "在物品提示中显示分解信息"
 -- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
+-- L["Disenchanting on item tooltips"] = ""
 -- L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = ""
 -- L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = ""
 -- L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = ""
@@ -6631,10 +6632,6 @@ L["%s, %s and %s"] = "%s、%s和%s"
 -- L["Veins"] = ""
 -- L["Pools"] = ""
 -- L["Fish"] = ""
-
--- QoL/Disenchant.lua
-L["%s (or %s)"] = "%s（或%s）"
-L["Disenchants into: %s"] = "分解为：%s"
 
 -- Quests/QuestGuides.lua
 L["picks up"] = "接取"
