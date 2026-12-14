@@ -1355,7 +1355,12 @@ GF.Part(function(GF)
 			info = {}
 			r.psRowInfo = info
 		end
-		info.current, info.done, info.skipped, info.aimed = current and true or false, done, skipped, r.psAimed
+		-- The pill bar's goal stands on its own ground and rim (UI/GuideFramePill.lua). A skin's live-goal band and
+		-- edge bar (its guideRow draws them for info.current) would square it off, so on a pill the skin is never
+		-- told the goal is current; info.pill says why.
+		local pill = GF.PillRound and GF.PillRound() or false
+		info.pill = pill
+		info.current, info.done, info.skipped, info.aimed = current and not pill and true or false, done, skipped, r.psAimed
 		GF.Hook("guideRow", r, goal, info)
 	end
 	-- A region's goal row (GF.NewGoalRow) painted as the goals area paints one:
