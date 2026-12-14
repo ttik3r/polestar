@@ -1872,8 +1872,8 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 
 // A click picks the look: its card alone wears the 2px accent edge and the check; the card under the pointer takes a
 // lighter edge and its name in the text colour, and gives them back when the pointer leaves. Our skins' folder's
-// looks are on More looks, Polestar's own on the Skin row. The cards are drawn in the settings
-// window's house style (#5976): the accent is the one read where they stand, the pointer's repaint too.
+// looks are on More looks, Polestar's own on the Skin row. The cards are drawn in the settings window's house style
+// (#5976): the accent is the one read where they stand, the pointer's repaint too.
 #[test]
 fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 	let out = run_all_cards(

@@ -541,7 +541,7 @@ local function setBgPreset(v)
 		return
 	end
 	local p = BG_PRESET_BY_KEY[v]
-	if isKnownScheme(v) and not (Theme.SkinScheme and Theme.SkinScheme()) then
+	if isKnownScheme(v) and not (Theme.SkinScheme and Theme.Live(Theme.SkinScheme)) then
 		ns.Set("ui.bgColor", nil)
 		ns.Set("ui.scheme", v)
 		return

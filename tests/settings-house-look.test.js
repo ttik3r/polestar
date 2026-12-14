@@ -25,27 +25,30 @@ function run(skin) {
 			Polestar.Set("ui.shown", true)
 			Polestar.UI.ShowOptions()
 			O.Select("theme")
-			-- Every skinned frame under the window, as housed or not (a preview);
-			-- a picture card's art draws its own skin (the skin picker's).
+			-- Every skinned frame under the window, as housed or not (a preview). The
+			-- Theme page's card art is left out: a picture card there draws its own
+			-- skin (the skin picker's). The Guide window page's previews are its
+			-- cards' pictures, the guide window in the skin in use: those shown count.
 			local looks = { housed = {}, preview = {} }
-			local function walk(f, n)
+			local function walk(f, n, cards)
 				if n > 40 then return end
 				local d = rawget(f, "psSkin")
-				if d and d.skin then
+				if d and d.skin and (not cards or f:IsVisible()) then
 					local t = Theme.Housed(f) and looks.housed or looks.preview
 					t[d.skin] = (t[d.skin] or 0) + 1
 				end
 				local art = rawget(f, "Art")
 				for _, c in ipairs({ f:GetChildren() }) do
-					if c ~= art then walk(c, n + 1) end
+					if cards or c ~= art then walk(c, n + 1, cards) end
 				end
 			end
-			walk(O.frame, 0)
-			-- The guide window's copies (the preview, the layout cards' pictures) in the skin in use.
+			walk(O.frame, 0, false)
+			-- The guide window's copies (the layout cards' pictures) in the skin in use.
 			O.Select("guidewindow")
 			stub.advance(0.5)
 			stub.fire("UI_SCALE_CHANGED")
 			stub.advance(0.5)
+			walk(O.frame, 0, true)
 			local copies = {}
 			local function guides(f, n)
 				if n > 40 then return end

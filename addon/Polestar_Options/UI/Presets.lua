@@ -528,8 +528,11 @@ function O.SetupCards(opts)
 						values[k] = v
 					end
 					draw = function(art)
+						-- In the skin in use, on its ground, as the preset cards' (#5976).
+						ns.Theme.HouseScope(art, false)
+						if not art.psSkinGround then art.psSkinGround = W.Fill(art, "bg", "BACKGROUND", -8) end
 						local function go()
-							opts.draw(art, snap, values)
+							ns.Theme.Live(opts.draw, art, snap, values)
 							if W.DisableMouseTree then W.DisableMouseTree(art) end
 						end
 						arts[art] = { go = go, all = true }

@@ -2411,10 +2411,8 @@ function Dot.undo(fs)
 	if type(text) == "string" and text:find(Dot.CHAR, 1, true) then fs:SetText((text:gsub(Dot.CHAR, "-"))) end
 end
 
-local function paintFont(fs, role, force)
-	-- A string in the settings window: its look's face and shadow (Theme.HouseScope).
-	local need = Theme.HouseNeed(fs)
-	if need then return Theme.DrawFor(need, paintFont, fs, role, force) end
+-- A string's face and shadow in the look drawn.
+local function paintFontAs(fs, role, force)
 	local scope = Fonts.scopeOf(fs)
 	local path, size, flags
 	if scope then path, size, flags = Theme.FontSpec(role, Theme.TextScale(scope)) else path, size, flags = fontSpec(role) end
@@ -2435,6 +2433,13 @@ local function paintFont(fs, role, force)
 	if changed then textAgain(fs) end
 	Dot.undo(fs)
 	if Fonts.clearStale then Fonts.clearStale(fs) end
+end
+
+local function paintFont(fs, role, force)
+	-- A string in the settings window: its look's face and shadow (Theme.HouseScope).
+	local need = Theme.HouseNeed(fs)
+	if need then return Theme.DrawFor(need, paintFontAs, fs, role, force) end
+	return paintFontAs(fs, role, force)
 end
 
 -- New text in another script than the font drawn (a name in Chinese, #353):
