@@ -884,7 +884,6 @@ ok, msg = Theme.RegisterSkin("rose_pine", {
 		padSelect    = "#e2a8a424",
 	},
 	media = {
-		medallion = CHROME .. "emblem-compass",
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",
 		arrowParticle = CHROME .. "arrow-particle",

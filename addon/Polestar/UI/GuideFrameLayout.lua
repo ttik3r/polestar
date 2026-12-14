@@ -37,7 +37,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		return hidden[k] or false
 	end
 	-- The notices the guide stops and waits on (UI/GuideFrameBanner.lua): shown with Notices hidden.
-	local NOTICE_WAITS = { lost = true, group = true, dungeon = true }
+	local NOTICE_WAITS = { lost = true, group = true, dungeon = true, headsup = true }
 
 	-- The guide kinds' regions super compact stands right over the goal, out of its card, plain (GF.LiftRegions): a
 	-- profession's or reputation's meter (UI/GuideFrameKindCraft.lua); a dungeon step's place and level warning, on
@@ -924,7 +924,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- With no guide open, only the tab just closed (its Reopen) and a newer
 		-- Polestar show.
 		local kind, notice = bannerNotice()
-		if kind and ((state ~= "noguide" and state ~= "noguides") or kind == "closedTab" or kind == "update")
+		if kind and ((state ~= "noguide" and state ~= "noguides") or kind == "closedTab" or kind == "update" or kind == "headsup")
 			and not (hidden.notice and not NOTICE_WAITS[kind]) then
 			banner:Show()
 		else

@@ -669,6 +669,10 @@ fn a_face_not_loaded_at_first_paint_draws_its_strings_once_set_again_a_frame_lat
 			fs:SetText("Innkeeper Heather")
 			return fs
 		end
+		-- Already in the world past the login loading screen (behind the loading
+		-- screen, Fonts.ready waits until LOADING_SCREEN_DISABLED; see #6380).
+		stub.fire("LOADING_SCREEN_DISABLED")
+		stub.advance(3.5)
 		-- Aurora: its Inter, through the theme.
 		Polestar.Set("ui.skin", "aurora")
 		local aurora = watch(UIParent:CreateFontString())

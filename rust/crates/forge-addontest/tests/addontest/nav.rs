@@ -1140,6 +1140,7 @@ fn each_game_look_draws_its_own_arrow_and_map_pins_from_the_client_s_art_and_pol
 				edge = A.dartEdge:IsShown(), edgeTint = rgb(A.dartEdge), medal = file(pin.medal), medalAtlas = pin.medal:GetAtlas() or false,
 				size = string.format("%.1fx%.1f", w, h), medalScale = string.format("%.2f", mw / pin.medalPx) }
 		end
+		Polestar.Set("nav.mapIcons", "medallion")
 		local out = {}
 		target(300, 400)
 		stub.advance(0.2)

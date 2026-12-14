@@ -565,6 +565,7 @@ local function bgPresetChoices()
 end
 
 local function skinGroup(c)
+	if c.group == "legacy" then return L["Old looks"] end
 	if c.group == "game" then return L["Game looks"] end
 	if c.group == "class" then return L["Class looks"] end
 	if c.group == "polestar" then return L["Polestar looks"] end
@@ -573,19 +574,36 @@ local function skinGroup(c)
 end
 
 -- The skins as cards: curated Polestar / Class / Game looks, or (extraAddons)
--- community skins from third-party addons.
+-- older Polestar looks ("Old looks") and community skins from third-party addons.
 local function skinList(extraAddons)
 	local list = {}
 	local drawFn = Theme.DrawSkinSwatch or Theme.DrawSkinCard
-	for _, c in ipairs(Theme.SkinChoices()) do
-		local isExtra = (c.addon ~= nil and not c.group)
+	local choices = Theme.SkinChoices()
+	local hasLegacy = false
+	if extraAddons then
+		for _, c in ipairs(choices) do
+			if c.group == "legacy" then hasLegacy = true break end
+		end
+	end
+	for _, c in ipairs(choices) do
+		local isLegacy = (c.group == "legacy")
+		local isThirdParty = (c.addon ~= nil and not c.group)
+		local isExtra = isLegacy or isThirdParty
 		if isExtra == extraAddons then
 			local tip = c.desc
-			if c.addon and isExtra then
+			if c.addon and isThirdParty then
 				local from = string.format(L["From the addon %s"], c.addon)
 				tip = tip and (tip .. "\n" .. from) or from
 			end
-			list[#list + 1] = { value = c.value, label = c.text, tip = tip, group = not extraAddons and skinGroup(c) or nil,
+			local grp
+			if not extraAddons then
+				grp = skinGroup(c)
+			elseif isLegacy then
+				grp = L["Old looks"]
+			elseif hasLegacy then
+				grp = L["More looks"]
+			end
+			list[#list + 1] = { value = c.value, label = c.text, tip = tip, group = grp,
 				draw = skinCards and function(card, v) drawFn(card, v) end or nil }
 		end
 	end
@@ -602,7 +620,12 @@ local function hasExtraSkins()
 	local I = ns.ThemeInternal
 	if I and I.SKINS then
 		for _, s in pairs(I.SKINS) do
-			if s.addon and not s.group then return true end
+			if s.addon then return true end
+		end
+	end
+	if Theme.InstalledSkins then
+		for _, rec in ipairs(Theme.InstalledSkins()) do
+			if not rec.reason then return true end
 		end
 	end
 	if ns.UI and ns.UI.Options and ns.UI.Options.page and ns.UI.Options.page.key == "theme" then
@@ -661,12 +684,11 @@ local SPECS = {
 			needs = presetShown, disabled = function() return not presetApplied() end,
 			onClick = function() Theme.UndoSkinPreset() end },
 	} },
-	-- The skins from addons, under the main ones on smaller cards; shown
-	-- while one is installed.
+	-- Older Polestar looks and skins from third-party addons, under the main ones.
 	{ page = PAGE, tab = L["Skin"], section = L["More looks"], controls = {
-		{ kind = skinCards and "cards" or "dropdown", label = L["More looks"], wide = true, art = skinCards and SMALL_ART or nil,
-			search = "more skins, addon skins, skin addon, other looks, theme",
-			help = L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."],
+		{ kind = skinCards and "cards" or "dropdown", label = L["More looks"], wide = true, art = skinCards and CARD_ART or nil,
+			search = "more skins, old looks, legacy, classic polestar, addon skins, skin addon, other looks, theme, polestar, halo, hearth, vellum, lumen, beacon, aurora, hairline, umbra, waymark, lanterns, sheen, atlas",
+			help = L["Older Polestar looks and skins from other addons. A click puts one on; right-click goes back to the default look."],
 			needs = hasExtraSkins,
 			get = function() return Theme.ChosenSkinId() end,
 			set = function(v) ns.Set("ui.skin", v) end,

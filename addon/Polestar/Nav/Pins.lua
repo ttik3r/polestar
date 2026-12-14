@@ -552,10 +552,10 @@ function Pins.Pulse(f, on)
 end
 
 -- The icon pack (nav.mapIcons): the medallion under every map mark
--- (Media/Map/medallion-<pack>), or "bare" for the glyphs alone. "skin", the
--- default, takes the skin's: Polestar's, Halo's, or Hearth's for Hearth and
+-- (Media/Map/medallion-<pack>), or "bare" (the default) for the glyphs alone.
+-- "skin" takes the skin's: Polestar's, Halo's, or Hearth's for Hearth and
 -- the game's own looks.
-ns.RegisterDefaults("nav", { mapIcons = "skin", minimapIconSize = 1 })
+ns.RegisterDefaults("nav", { mapIcons = "bare", minimapIconSize = 1 })
 local MEDALS = {
 	polestar = MAP_MEDIA .. "medallion-polestar", halo = MAP_MEDIA .. "medallion-halo", hearth = MAP_MEDIA .. "medallion-hearth",
 }

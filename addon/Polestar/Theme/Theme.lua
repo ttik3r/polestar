@@ -245,19 +245,17 @@ local CURATED = {
 		class_shaman = "class", class_mage = "class", class_warlock = "class",
 		forever = "game", blizzard = "game", classic = "game",
 	},
+	legacy = {
+		"polestar", "halo", "hearth",
+		"vellum", "lumen", "beacon", "aurora", "hairline",
+		"umbra", "waymark", "lanterns", "sheen", "atlas",
+	},
 	upgrade = {
-		polestar = "celestial",
-		halo = "halo_craft",
-		hearth = "folio",
 		forever_craft = "forever",
 		blizzard_craft = "blizzard",
 		classic_craft = "classic",
 	},
-	retired = {
-		vellum = true, lumen = true, beacon = true, aurora = true, hairline = true,
-		umbra = true, waymark = true, lanterns = true, sheen = true, atlas = true,
-		forever_craft = true, blizzard_craft = true, classic_craft = true,
-	},
+	retired = {},
 }
 Theme.SKIN_UPGRADE = CURATED.upgrade
 -- Skins hidden from the picker while their issues are fixed. A saved value
@@ -743,43 +741,55 @@ end
 
 
 -- The skin choices for the options: curated looks in order (Polestar looks,
--- then Game looks), followed by any remaining built-ins not superseded by an
--- upgraded skin addon, and then any third-party community skins.
+-- Class looks, then Game looks), followed by the older Polestar looks
+-- ("legacy") and any third-party community skins. When Polestar_Skins is not
+-- loaded, the built-in looks stay in the primary order.
 -- -> { { value, text, addon?, desc?, author?, group? } }
 function Theme.SkinChoices()
 	if Theme.LoadInstalledSkins then Theme.LoadInstalledSkins() end
 	local out, added = {}, {}
-	local function addChoice(id)
+	local function addChoice(id, groupOverride)
 		if added[id] then return end
 		local s = SKINS[id]
 		if not (s and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then return end
 		added[id] = true
 		local own = s.builtin or s.addon == "Polestar"
+		local grp = groupOverride or (own and CURATED.group[id]) or nil
 		if s.builtin then
-			out[#out + 1] = { value = id, text = s.label(), group = CURATED.group[id] }
+			out[#out + 1] = { value = id, text = s.label(), group = grp }
 		else
 			out[#out + 1] = {
 				value = id, text = s.name, addon = s.addon,
-				desc = s.desc, author = s.author, group = own and CURATED.group[id] or nil,
+				desc = s.desc, author = s.author, group = grp,
 			}
 		end
 	end
+	local hasCurated = false
 	for _, id in ipairs(CURATED.order) do
 		if CURATED.group[id] ~= "game" then
 			local s = SKINS[id]
-			if s and (s.builtin or s.addon == "Polestar") then addChoice(id) end
+			if s and (s.builtin or s.addon == "Polestar") then
+				hasCurated = true
+				addChoice(id)
+			end
 		end
 	end
-	for _, id in ipairs(Theme.SKIN_ORDER) do
-		local s = SKINS[id]
-		if s and s.builtin and not GAME_SKINS[id] then
-			local up = CURATED.upgrade[id]
-			local superseded = up and SKINS[up] and not FAILED[up] and not Theme._testShowHidden
-			if not superseded then addChoice(id) end
+	if not hasCurated then
+		for _, id in ipairs(Theme.SKIN_ORDER) do
+			local s = SKINS[id]
+			if s and s.builtin and not GAME_SKINS[id] then
+				addChoice(id)
+			end
 		end
 	end
 	for _, id in ipairs(CURATED.order) do
 		if CURATED.group[id] == "game" then addChoice(id) end
+	end
+	for _, id in ipairs(CURATED.legacy) do
+		local s = SKINS[id]
+		if s and ((hasCurated and s.builtin) or s.addon == "Polestar") then
+			addChoice(id, "legacy")
+		end
 	end
 	for _, id in ipairs(Theme.SKIN_ORDER) do
 		local up = CURATED.upgrade[id]
@@ -2207,6 +2217,8 @@ local function textAgain(fs)
 	end
 end
 
+local fonted = setmetatable({}, { __mode = "k" }) -- fontString -> role
+
 -- A face shipped in an addon's folder (Polestar's own, a skin's, EllesmereUI's)
 -- may not be loaded yet where the first string takes it, at the first login
 -- of a session: the text set in it stays blank until it is set again (#4560).
@@ -2217,21 +2229,25 @@ end
 -- would run its search.
 -- Behind the loading screen of a login or reload that frame is not always
 -- enough: the faces load while it shows, and at a first login most of the
--- guide window's text stayed blank until a tab switch set it again (#5293).
--- So every string that takes an addon's face before the loading screen goes
--- (LOADING_SCREEN_DISABLED, the first after the addon loads) is set again
--- once it has gone: a frame later, and once more Fonts.SETTLE seconds on.
-Fonts.ready = {} -- addon font file -> true: its first frame has passed
+-- guide window's text stayed blank until a tab switch set it again (#5293,
+-- #6380). So no addon face is marked ready while the loading screen is up,
+-- and once it has gone (LOADING_SCREEN_DISABLED, the first after the addon
+-- loads) every early string and every visible FontString in an addon face is
+-- set again: a frame later, Fonts.SETTLE seconds on, and once more at
+-- Fonts.SETTLE_FINAL (in case the first frame after login hitched past
+-- Fonts.SETTLE).
+Fonts.ready = {} -- addon font file -> true: its first frame after loading has passed
 Fonts.waiting = {} -- addon font file -> true: strings wait for it
 Fonts.strings = setmetatable({}, { __mode = "k" }) -- fontString -> true: its text to set again
 Fonts.queued = false
 Fonts.loading = true -- the loading screen the addon loaded behind has not gone yet
 Fonts.early = setmetatable({}, { __mode = "k" }) -- fontString -> true: took an addon face behind it
 Fonts.SETTLE = 1
+Fonts.SETTLE_FINAL = 3
 function Fonts.again()
 	Fonts.queued = false
 	for path in pairs(Fonts.waiting) do
-		Fonts.ready[path] = true
+		if not Fonts.loading then Fonts.ready[path] = true end
 		Fonts.waiting[path] = nil
 	end
 	local waiting = Fonts.strings
@@ -2252,21 +2268,33 @@ function Fonts.later(fs, path)
 	Fonts.waiting[path] = true
 	Fonts.strings[fs] = true
 end
--- The strings that took an addon face behind the loading screen, set again.
+-- The strings that took an addon face behind the loading screen, plus every
+-- visible Theme.Font string in an addon face (deferred hidden windows shown
+-- after loading, or rows built on first render), set again once each.
 function Fonts.afterLoading()
-	for fs in pairs(Fonts.early) do
+	local early = Fonts.early
+	for fs in pairs(early) do
 		if fs.GetObjectType and fs:GetObjectType() == "FontString" then textAgain(fs) end
 	end
+	for fs in pairs(fonted) do
+		if not early[fs] and fs.GetObjectType and fs:GetObjectType() == "FontString"
+			and (not fs.IsVisible or fs:IsVisible()) and fs.GetFont then
+			local path = fs:GetFont()
+			if type(path) == "string" and path:find("^Interface\\AddOns\\") then textAgain(fs) end
+		end
+	end
+end
+function Fonts.finishLoading()
+	Fonts.afterLoading()
+	for fs in pairs(Fonts.early) do Fonts.early[fs] = nil end
 end
 function Fonts.loaded()
 	if not Fonts.loading then return end
 	Fonts.loading = false
 	if not (C_Timer and C_Timer.After) then return end
 	ns.After(0, Fonts.afterLoading)
-	ns.After(Fonts.SETTLE, function()
-		Fonts.afterLoading()
-		Fonts.early = setmetatable({}, { __mode = "k" })
-	end)
+	ns.After(Fonts.SETTLE, Fonts.afterLoading)
+	ns.After(Fonts.SETTLE_FINAL, Fonts.finishLoading)
 end
 if ns.RegisterEvent then ns.RegisterEvent("LOADING_SCREEN_DISABLED", Fonts.loaded) end
 
@@ -2291,7 +2319,6 @@ function Theme.SetFace(fs, path, size, flags, force)
 	return true
 end
 
-local fonted = setmetatable({}, { __mode = "k" }) -- fontString -> role
 local outlined = setmetatable({}, { __mode = "k" }) -- fontString -> true | "thick"
 local scaled = setmetatable({}, { __mode = "k" }) -- fontString -> its own size against its role's
 local flat = setmetatable({}, { __mode = "k" }) -- fontString -> true: no drop shadow

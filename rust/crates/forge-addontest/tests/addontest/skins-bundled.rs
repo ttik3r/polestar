@@ -7,7 +7,7 @@
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::Value;
 
-// Curated bundled skins (18) plus legacy retired skins (9), all in Polestar_Skins/Skins.
+// Curated bundled skins (18) plus restored legacy skins (9), all in Polestar_Skins/Skins.
 // Also read by ui-switch.rs.
 const CURATED_IDS: &[&str] = &[
 	"celestial",
@@ -88,11 +88,8 @@ local out = {{ notes = {{}}, skins = {{}} }}
 for _, l in ipairs(Polestar.DebugLog(800)) do
 	if tostring(l):find("(Polestar)", 1, true) then out.notes[#out.notes + 1] = tostring(l) end
 end
-local listed, listedHidden = {{}}, {{}}
-for _, c in ipairs(T.SkinChoices()) do listed[c.value] = c.addon or false end
-T._testShowHidden = true
-for _, c in ipairs(T.SkinChoices()) do listedHidden[c.value] = c.addon or false end
-T._testShowHidden = false
+local listed, groups = {{}}, {{}}
+for _, c in ipairs(T.SkinChoices()) do listed[c.value] = c.addon or false; groups[c.value] = c.group or false end
 Polestar.Set("ui.shown", true)
 local function paint()
 	Polestar.UI.GuideFrame.Layout()
@@ -109,7 +106,7 @@ for _, s in ipairs(SKINS) do
 		out.skins[#out.skins + 1] = {{
 			key = s.id .. (v and ("/" .. v) or ""),
 			listed = listed[s.id] or false,
-			listedHidden = listedHidden[s.id] or false,
+			group = groups[s.id] or false,
 			inUse = T.SkinId() == s.id,
 			failed = info and info.failed or false,
 			legible = T.Legibility(T.Palette()) >= 1,
@@ -138,11 +135,11 @@ fn every_bundled_skin_registers_as_given_and_paints_polestar_in_each_variant_wit
 		let key = s["key"].as_str().unwrap();
 		let id = key.split('/').next().unwrap();
 		let addon = SKINS.iter().find(|(i, _, _)| *i == id).unwrap().1;
+		assert_eq!(s["listed"], addon, "{key}: listed in the picker with its addon");
 		if CURATED_IDS.contains(&id) {
-			assert_eq!(s["listed"], addon, "{key}: curated skin in the picker with its addon");
+			assert!(matches!(s["group"].as_str(), Some("polestar" | "class")), "{key}: curated skin group: {}", s["group"]);
 		} else {
-			assert_eq!(s["listed"], false, "{key}: retired skin hidden from the default picker");
-			assert_eq!(s["listedHidden"], addon, "{key}: retired skin still listed under _testShowHidden");
+			assert_eq!(s["group"], "legacy", "{key}: legacy skin grouped under Old looks");
 		}
 		assert_eq!(s["inUse"], true, "{key}: in use once picked");
 		assert_eq!(s["failed"], false, "{key}: a painter or hook raised");

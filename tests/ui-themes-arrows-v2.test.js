@@ -49,10 +49,17 @@ test('all 18 folded skins register cleanly inside Polestar_Skins with 3D arrows 
 			local Theme = Polestar.Theme
 			local choices = Theme.SkinChoices()
 			local ids = {}
+			local curatedCount = 0
+			local legacyCount = 0
 			local arrow3dCount = 0
 			local fxById = {}
 			for _, c in ipairs(choices) do
 				ids[#ids + 1] = c.value
+				if c.group == "legacy" then
+					legacyCount = legacyCount + 1
+				else
+					curatedCount = curatedCount + 1
+				end
 				if Theme.SkinHasArrow3d(c.value) then
 					arrow3dCount = arrow3dCount + 1
 					Theme.DrawAs(c.value, nil, function()
@@ -60,10 +67,12 @@ test('all 18 folded skins register cleanly inside Polestar_Skins with 3D arrows 
 					end)
 				end
 			end
-			emit({ count = #ids, ids = ids, arrow3dCount = arrow3dCount, fxById = fxById })`,
+			emit({ count = #ids, curatedCount = curatedCount, legacyCount = legacyCount, ids = ids, arrow3dCount = arrow3dCount, fxById = fxById })`,
 	}).emitted;
 
-	assert.equal(out.count, 21, '21 curated themes (9 Polestar + 9 Class + 3 Game)');
+	assert.equal(out.curatedCount, 21, '21 curated themes (9 Polestar + 9 Class + 3 Game)');
+	assert.equal(out.legacyCount, 3, '3 built-in legacy looks (polestar, halo, hearth)');
+	assert.equal(out.count, 24, '21 curated + 3 built-in legacy themes');
 	assert.equal(out.arrow3dCount, 18, 'all 18 crafted skins expose media.arrow3d');
 	for (const [, id, fx] of SKINS_18) {
 		assert.equal(out.fxById[id], fx, `${id} declares expected arrowFx (${fx})`);

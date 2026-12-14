@@ -1805,7 +1805,7 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 	let out = run_all_cards(
 		r##"
 		local ids, mine = {}, {}
-		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value; if not c.addon or c.group then mine[c.value] = true end end
+		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value; if c.group ~= "legacy" and (not c.addon or c.group) then mine[c.value] = true end end
 		local function rowOf(id) return mine[id] and row or more end
 		local cards = {}
 		for _, id in ipairs(ids) do
@@ -1850,9 +1850,9 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 		end
 		local main, small = {}, {}
 		for _, width in ipairs({ 560, 720, 980 }) do main[#main + 1] = grid(row, width); small[#small + 1] = grid(more, width) end
-		emit({ count = #ids, cards = cards, heads = headsOf(row), moreHeads = #headsOf(more), main = main, small = small })"##,
+		emit({ count = #ids, cards = cards, heads = headsOf(row), moreHeads = headsOf(more), main = main, small = small })"##,
 	);
-	assert_eq!(out["count"], 22, "the 9 Polestar looks, 9 Class looks, 3 Game looks, and the example");
+	assert_eq!(out["count"], 35, "the 9 Polestar looks, 9 Class looks, 3 Game looks, 13 Old looks, and the example");
 	for c in out["cards"].as_array().unwrap() {
 		let id = c["id"].as_str().unwrap();
 		assert_eq!(c["shown"], true, "{id}: its card");
@@ -1860,7 +1860,7 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 		assert!(!c["name"].as_str().unwrap_or("").is_empty(), "{id}: labelled");
 	}
 	assert_eq!(out["heads"], json!(["Polestar looks", "Class looks", "Game looks"]), "the main row: Polestar's looks, Class looks, then the game's");
-	assert_eq!(out["moreHeads"], 0, "More looks: its section's title alone");
+	assert_eq!(out["moreHeads"], json!(["Old looks", "More looks"]), "More looks: Old looks, then third-party addon skins");
 	let g = |k: &str, i: usize| json!([out[k][i]["fits"], out[k][i]["overlap"]]);
 	for i in 0..3 {
 		assert_eq!(g("main", i), json!([true, false]), "main grid {i} fits without overlap");
@@ -1888,6 +1888,10 @@ fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 		by.obsidian:GetScript("OnLeave")(by.obsidian)
 		out.left = edge(by.obsidian)
 		out.rest = rest
+		extra.hearth:Click("LeftButton")
+		out.legacySkin = T.SkinId()
+		out.hearth = edge(extra.hearth)
+		out.legacyAccent = hexOf({ T.Accent() })
 		extra.moonlit:Click("LeftButton")
 		out.addonSkin = T.SkinId()
 		out.moonlit = edge(extra.moonlit)
@@ -1899,6 +1903,8 @@ fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 	assert_eq!(out["celestial"][2], false, "no check on another card");
 	assert_ne!(out["hover"][0][0], out["rest"][0], "under the pointer: a lighter edge");
 	assert_eq!(out["left"], out["rest"], "back when the pointer leaves");
+	assert_eq!(out["legacySkin"], "hearth");
+	assert_eq!(out["hearth"], json!([out["legacyAccent"].clone(), 2, true]), "an Old looks card on More looks picks the look too");
 	assert_eq!(out["addonSkin"], "moonlit");
 	assert_eq!(out["moonlit"], json!([out["addonAccent"].clone(), 2, true]), "a third-party skin card on More looks picks the look too");
 }

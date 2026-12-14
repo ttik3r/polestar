@@ -2174,6 +2174,7 @@ do
 	-- (with or without Polestar_Skins); class looks and other addons' skins
 	-- stay in Settings, Theme.
 	local function isCuratedLook(ch)
+		if ch.group == "legacy" then return false end
 		return ch.group == "polestar" or ch.group == "game" or not ch.addon
 	end
 

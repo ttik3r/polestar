@@ -756,6 +756,8 @@ fn map_marks_sit_in_the_icon_pack_s_medallion_with_their_ring_dashed_ring_badge_
 			return r
 		end
 		local r = {}
+		r.defaultBare = draw({ at(20, 20, { icon = "map:kill", size = 16 }) })[1]
+		Polestar.Set("nav.mapIcons", "skin")
 		r.plain = draw({ at(20, 20, { icon = "map:kill", size = 16, backdrop = true }) })[1]
 		r.kit = draw({ at(20, 20, { icon = "map:rare", size = 15, ring = { 1, 0.5, 0.3, 1 }, ring2 = { 1, 0.5, 0.3, 1 }, glow = true, badge = "?" }) })[1]
 		r.focus = draw({ at(20, 20, { icon = "map:quest-turnin", size = 12, state = "focus" }) })[1]
@@ -770,6 +772,7 @@ fn map_marks_sit_in_the_icon_pack_s_medallion_with_their_ring_dashed_ring_badge_
 		local f = Pins.GetMinimapFrames("marks")[1]
 		r.edge.pointer = f.edge:IsShown()
 		emit(r)"#);
+	assert_eq!(out["defaultBare"]["medal"], false, "default nav.mapIcons is bare: no medallion");
 	assert_eq!(
 		out["plain"],
 		json!({ "w": 16, "medal": "polestar", "medalW": 22, "glyph": "icon-kill", "glyphW": 18, "ring": false, "ring2": false, "glow": false, "badge": false, "a": 1, "back": false }),

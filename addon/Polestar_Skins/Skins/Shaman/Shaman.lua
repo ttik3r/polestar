@@ -884,7 +884,6 @@ ok, msg = Theme.RegisterSkin("class_shaman", {
 		padSelect    = "#5ebbc424",
 	},
 	media = {
-		medallion = CHROME .. "emblem-compass",
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",
 		arrowParticle = CHROME .. "arrow-particle",

@@ -1248,7 +1248,6 @@ ok, msg = Theme.RegisterSkin("obsidian", {
 		padSelect    = "#e6c36c22",
 	},
 	media = {
-		medallion = CHROME .. "emblem-compass",
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",
 		arrowParticle = CHROME .. "arrow-particle",

@@ -1248,7 +1248,6 @@ ok, msg = Theme.RegisterSkin("folio", {
 		padSelect    = "#e2b14e26",
 	},
 	media = {
-		medallion = CHROME .. "emblem-compass",
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",
 		arrowParticle = CHROME .. "arrow-particle",

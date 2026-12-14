@@ -1304,7 +1304,6 @@ ok, msg = Theme.RegisterSkin("celestial", {
 		padSelect    = "#e5b85826",
 	},
 	media = {
-		medallion = CHROME .. "emblem-compass",
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",
 		arrowParticle = CHROME .. "arrow-particle",

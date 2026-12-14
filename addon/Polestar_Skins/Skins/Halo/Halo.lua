@@ -818,7 +818,6 @@ ok, msg = Theme.RegisterSkin("halo_craft", {
 		padSelect    = "#f0c86924",
 	},
 	media = {
-		medallion = CHROME .. "emblem-compass",
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",
 		arrowParticle = CHROME .. "arrow-particle",
