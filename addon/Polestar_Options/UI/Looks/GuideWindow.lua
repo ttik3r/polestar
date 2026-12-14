@@ -547,14 +547,19 @@ local SPECS = {
 	} },
 	-- Compact, the smaller window, a tab of its own after Parts.
 	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["General"], controls = {
+		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
+			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
 		{ kind = "toggle", key = "ui.compactParty", label = L["Party line"], new = "0.4.5",
 			help = L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."],
-			search = "party, group, sync, wait, go on without them, compact mode, compact window, super compact, minimal, small, smaller window, simple, mini nav, party line" },
+			search = "party, group, sync, wait, go on without them, compact mode, party line" },
 	} },
 	{ page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = {
+		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
+			help = L["Only what to do now: the goal in front of you on a bar of its own, with While you're here and the notices as plain text by it; no tabs, step bar or progress bar. Polestar's star on the bar opens the window's menu; drag the bar to move it."],
+			search = "super compact, minimal, mini, smallest, pill, one line, current step only, no tabs, no skip, hide step bar" },
 		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], new = "0.4.5",
 			help = L["In super compact the goal's bar is rounded into a pill; off, its corners are square."],
-			search = "super compact, super compact window, minimal, mini, smallest, one line, current step only, no tabs, no skip, hide step bar, pill, capsule, rounded, bar, super compact, no window, no background, floating" },
+			search = "pill, capsule, rounded, bar, super compact, no window, no background, floating" },
 		{ kind = "toggle", key = "ui.minimalDetailTip", label = L["Hide details"], new = "0.4.5",
 			help = L["In super compact the dim line under the goal (the quest it starts or is for, where its item drops, its drop chance, the guide's note) moves into the goal's tooltip, so the bar holds the goal alone. Warnings stay on the bar."],
 			search = "details, detail line, second line, sub line, subline, note, hover, tooltip, hide, clean, super compact" },
@@ -1024,7 +1029,7 @@ if O and O.PresetCards and O.Ref then
 		{ value = "compact", label = L["Compact"], set = { ["ui.compact"] = true }, draw = drawModeCard,
 			help = L["Only the header and the current step's goals."] },
 	}
-	-- Super compact, while the window has that mode: its Pill bar row (ui.minimalPill) on the Compact tab.
+	-- Super compact, while the window has that mode: its ui.minimal row, on the Compact tab.
 	local function hasRow(key)
 		for _, spec in ipairs(SPECS) do
 			if spec.toggle and spec.toggle.key == key then return true end
@@ -1035,7 +1040,7 @@ if O and O.PresetCards and O.Ref then
 		return false
 	end
 	-- Super compact is still in alpha: its card carries the Alpha tag.
-	if hasRow("ui.minimalPill") then
+	if hasRow("ui.minimal") then
 		MODES[#MODES + 1] = { value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
 			tag = L["Alpha"], tagTip = L["Alpha: super compact is new and may still change."],
 			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] }

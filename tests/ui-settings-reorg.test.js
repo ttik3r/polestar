@@ -471,6 +471,7 @@ test('the renamed labels read in plain words', () => {
 		'toasts.headsup.seconds': 'Stays for',
 		'toasts.whilehere.seconds': 'Suggestion stays for',
 		'update.probe': "Check my party's Polestar version",
+		'ui.compact': 'Compact window',
 		'toasts.headsup.compact': 'Compact card',
 		'guideWindow.leftOut': 'Skipped quests line',
 		'ui.opacity': 'Whole window opacity',
