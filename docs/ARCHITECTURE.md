@@ -1607,7 +1607,7 @@ Polestar.Data.Info(name) -> { loaded, reason, memoryKB }
 Polestar.Data.CheckInstall() -> missing, stale, retired   -- stale: "name version" of every Polestar_* folder (loaded or not, Polestar_Recorder and Polestar_Arcade aside) whose known version differs from Polestar's
 Polestar.Data.InstallLine() -> string|nil   -- a mixed install in one English line for the report ("mixed: Polestar 0.3.5, Polestar_Guides 0.3.4")
 
-Polestar.Hooks.ItemLines(owner, fn(tooltip, link, itemID))       -- GameTooltip, ItemRefTooltip
+Polestar.Hooks.ItemLines(owner, fn(tooltip, link, itemID, data)) -- GameTooltip, ItemRefTooltip; data: the tooltip's data, nil without TooltipDataProcessor
 Polestar.Hooks.UnitLines(owner, fn(tooltip, unit))               -- GameTooltip
 Polestar.Hooks.ObjectLines(owner, fn(tooltip, objectID, name))   -- GameTooltip; either may be nil
 Polestar.Hooks.QuestRows(owner, fn(tooltip, kind, id, name, row, rowType, data) -> true)  -- the client's own quest rows on a unit or object tooltip, each before it is drawn; true leaves it out
@@ -9731,21 +9731,30 @@ Polestar.QoL.Rest.Refresh(force)                      -- read the aura and the b
 
 ```lua
 Polestar.QoL.DisenchantLoot(classID, quality, itemLevel) -> { { item, chance, min, max }, ... } | nil   -- best first
-Polestar.QoL.DisenchantText(classID, quality, itemLevel) -> text | nil
-Polestar.QoL.DisenchantLine(itemID, link?) -> text | nil                                                 -- for this character
+Polestar.QoL.DisenchantLines(classID, quality, itemLevel, chances?) -> { { left, right? }, ... } | nil  -- header first
+Polestar.QoL.DisenchantSoulbound(itemID, data?) -> bool                                                -- bound to whoever has it
+Polestar.QoL.DisenchantShows(itemID, data?) -> bool                                                    -- qol.disenchantWho
+Polestar.QoL.DisenchantFor(itemID, link?, data?) -> lines | nil                                        -- for this character
 ```
 
-- **What** (Hooks.ItemLines owner "disenchant"): an uncommon or rare weapon
-  or armour's tooltip says what an Enchanter gets, "Disenchants into: 1–2
-  Strange Dust (or 1–2 Lesser Magic Essence)", for a character with
-  Enchanting (`Compat.GetSkillRank(333)`): the likeliest result with its
-  count range, and the next when it has `QoL.DISENCHANT_ALSO` (15) percent
-  or more.
+- **What** (Hooks.ItemLines owner "disenchant", `qol.disenchantTooltip`): an
+  uncommon or rare weapon or armour's tooltip gets "Disenchant (estimate)",
+  then a row per result, best first: icon, name in its quality's colour,
+  count range ("1–2x") and chance ("80%"; `qol.disenchantHideDetails` leaves only the header).
+- **Worth**: with a price (`Materials.Price`: Polestar's auction search,
+  Auctionator, Forever Profiteer or TSM) a row's right side is price ×
+  chance × middle count, and the header's the sum, shown only when every
+  row has a price.
+- **Who** (`qol.disenchantWho`): a character with Enchanting
+  (`Compat.GetSkillRank(333)`) always; else "enchanting" never, "boe" (the
+  default) items not soulbound (not bind on pickup, `Compat.ItemBinding`,
+  and no ItemBinding line in the tooltip's data reading `ITEM_SOULBOUND`),
+  "always" every item.
 - **The table** is the client's ItemDisenchantLoot (item class, quality and
   item level band) with each band's loot from the server's templates
   (`data/disenchant.json`; the Lua copy in QoL/Disenchant.lua is kept equal
-  by a test). No Enchanting, another class or quality, or an item level no
-  band covers: no line.
+  by a test). Another class or quality, or an item level no band covers: no
+  block.
 
 ### Items kept for later — QoL/Keep, asks the Engine
 

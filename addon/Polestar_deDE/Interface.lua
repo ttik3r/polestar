@@ -2965,7 +2965,6 @@ L["Set aside gold for riding"] = "Gold für die Reitkunst zurücklegen"
 L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."] = "Im Klassenlehrer-Fenster wird dein Gold mit der Reitausbildung verglichen (100 g auf Stufe 40, 1.000 g auf Stufe 60). Das erste Reittier ist nach der Ausbildung kostenlos."
 L["One-Hand"] = "Einhand"
 L["Disenchanting on item tooltips"] = "Entzauberung in Gegenstands-Tooltips"
-L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = "Für Charaktere mit Verzauberkunst: Zeigt in den Tooltips ungewöhnlicher und seltener Ausrüstung, was ihre Entzauberung ergibt."
 -- L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = ""
 -- L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = ""
 -- L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = ""
@@ -6531,10 +6530,6 @@ L["Herbs"] = "Kräuter"
 L["Veins"] = "Vorkommen"
 L["Pools"] = "Fischschwärme"
 L["Fish"] = "Fische"
-
--- QoL/Disenchant.lua
-L["%s (or %s)"] = "%s (oder %s)"
-L["Disenchants into: %s"] = "Entzaubert zu: %s"
 
 -- Quests/QuestGuides.lua
 L["picks up"] = "nimmt an"

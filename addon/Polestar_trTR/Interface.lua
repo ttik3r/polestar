@@ -2299,7 +2299,6 @@ L["Lists the quests in your log the route doesn't need: those it never hands in,
 L["One-Hand"] = "Tek el"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Teslim edebileceğin tamamlanmış görevlerden gelecek XP'yi oyunun XP çubuğunda ve ipucunda gösterir. Hangi görevlerin sayılacağını seçmek için çubuğa sağ tıkla."
 -- L["Disenchanting on item tooltips"] = ""
--- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 -- L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = ""
 -- L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = ""
 -- L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = ""
@@ -5851,10 +5850,6 @@ L["%s, %s and %s"] = "%s, %s ve %s"
 -- L["Veins"] = ""
 -- L["Pools"] = ""
 -- L["Fish"] = ""
-
--- QoL/Disenchant.lua
-L["%s (or %s)"] = "%s (ya da %s)"
-L["Disenchants into: %s"] = "Disenchant edince çıkan: %s"
 
 -- Quests/QuestGuides.lua
 L["picks up"] = "alır"

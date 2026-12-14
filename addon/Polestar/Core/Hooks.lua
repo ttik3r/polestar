@@ -3,7 +3,8 @@
 -- Contract: docs/ARCHITECTURE.md, "Core services: Data, Hooks, Search" and
 -- "Lookup".
 --
---   Hooks.ItemLines(owner, fn(tooltip, link, itemID))   -- item tooltips (GameTooltip, ItemRefTooltip)
+--   Hooks.ItemLines(owner, fn(tooltip, link, itemID, data))   -- item tooltips (GameTooltip, ItemRefTooltip); data the
+--       tooltip's data (its lines), nil on a client without TooltipDataProcessor
 --   Hooks.UnitLines(owner, fn(tooltip, unit))           -- unit tooltips (GameTooltip)
 --   Hooks.ObjectLines(owner, fn(tooltip, objectID, name)) -- game object tooltips (GameTooltip);
 --       objectID and name may each be nil (never both)
@@ -212,7 +213,7 @@ local function itemTooltip(tooltip, data)
 	local link = linkOf(tooltip)
 	if not id then id = idOfLink(link) end
 	if not id then return 0 end
-	return decorate("item", tooltip, link or id, link, id)
+	return decorate("item", tooltip, link or id, link, id, data)
 end
 Hooks.OnItemTooltip = itemTooltip
 

@@ -1,8 +1,8 @@
-//! An uncommon or rare weapon or armour's tooltip says what disenchanting it gives, for a character with
-//! Enchanting (QoL/Disenchant.lua, docs/ARCHITECTURE.md "Disenchanting result on the tooltip"): the likeliest
-//! result with its count range and the next one when it comes up often. No line without Enchanting, for a grey,
-//! white or epic item, for a trade good, or for an item level the table has no band for. The Lua table is the
-//! same as data/disenchant.json.
+//! An uncommon or rare weapon or armour's tooltip shows what disenchanting it gives (QoL/Disenchant.lua,
+//! docs/ARCHITECTURE.md "Disenchanting result on the tooltip"): "Disenchant (estimate)", then each result with its
+//! count range and chance. A character with Enchanting always sees it; with qol.disenchantWho "enchanting" nobody
+//! else does. Nothing for a grey, white or epic item, for a trade good, or for an item level the table has no band
+//! for. The Lua table is the same as data/disenchant.json.
 
 use forge_addontest::run::addons_dir;
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -32,13 +32,15 @@ item(10940, "Seltsamer Staub", 7, 1, 1)
 
 const SCRIPT: &str = r#"
 local P, QoL = Polestar, Polestar.QoL
+-- The block: its header and every line after it.
 local function lines(id)
 	GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
 	GameTooltip:ClearLines()
 	P.Hooks.OnItemTooltip(GameTooltip, { id = id })
-	local out = {}
+	local out, on = {}, false
 	for _, l in ipairs(GameTooltip.lines) do
-		if l:find("Disenchants into", 1, true) or l:find("Zerlegt", 1, true) then out[#out + 1] = l end
+		if l:find("Disenchant (estimate)", 1, true) then on = true end
+		if on then out[#out + 1] = l end
 	end
 	return table.concat(out, "\n")
 end
@@ -48,6 +50,7 @@ local function all()
 	for _, id in ipairs(ids) do out[tostring(id)] = lines(id) end
 	return out
 end
+P.Set("qol.disenchantWho", "enchanting")
 local seen = { without = all() }
 stub.world.learnSkill(333, "Enchanting", 1, 75)
 seen.with = all()
@@ -72,28 +75,29 @@ fn run() -> Value {
 #[test]
 fn an_enchanter_sees_what_a_green_or_blue_weapon_or_armour_disenchants_into_and_nobody_else_does() {
 	let out = run();
-	// Without Enchanting: nothing, whatever the item.
+	// Without Enchanting, on "Only with Enchanting": nothing, whatever the item.
 	for (id, l) in out["without"].as_object().unwrap() {
-		assert_eq!(l, "", "item {id}: no line without Enchanting");
+		assert_eq!(l, "", "item {id}: no block without Enchanting");
 	}
 	let with = &out["with"];
-	// Green armour: mostly dust (Strange Dust under the client's own name), the essence as the other result.
-	assert_eq!(with["9001"], "Disenchants into: 1\u{2013}2 Seltsamer Staub (or 1\u{2013}2 Lesser Magic Essence)");
+	// Green armour: mostly dust (Strange Dust under the client's own name, with its icon), the essence as the other
+	// result.
+	assert_eq!(with["9001"], "Disenchant (estimate)\n  |T134400:0|t Seltsamer Staub 1\u{2013}2x 80%\n  Lesser Magic Essence 1\u{2013}2x 20%");
 	// A green weapon: mostly essence.
-	assert_eq!(with["9002"], "Disenchants into: 1\u{2013}2 Lesser Magic Essence (or 1\u{2013}2 Seltsamer Staub)");
-	// A blue: a shard, nothing else worth naming.
-	assert_eq!(with["9003"], "Disenchants into: 1 Large Glimmering Shard");
+	assert_eq!(with["9002"], "Disenchant (estimate)\n  Lesser Magic Essence 1\u{2013}2x 80%\n  |T134400:0|t Seltsamer Staub 1\u{2013}2x 20%");
+	// A blue: a shard.
+	assert_eq!(with["9003"], "Disenchant (estimate)\n  Large Glimmering Shard 1x 100%");
 	// A blue below the rare bands the server has: the inferred shard.
-	assert_eq!(with["9012"], "Disenchants into: 1 Small Glimmering Shard");
-	// A band whose second result is the 15% one, and a weapon band whose other result is dust.
-	assert_eq!(with["9010"], "Disenchants into: 4\u{2013}6 Seltsamer Staub (or 1\u{2013}2 Lesser Astral Essence)");
-	assert_eq!(with["9011"], "Disenchants into: 1\u{2013}2 Lesser Eternal Essence (or 2\u{2013}5 Dream Dust)");
-	// No line: grey, white and epic items, a gem, an item level past the bands (3 is below the first band), and a
+	assert_eq!(with["9012"], "Disenchant (estimate)\n  Small Glimmering Shard 1x 100%");
+	// Bands of three results, the shard the least likely.
+	assert_eq!(with["9010"], "Disenchant (estimate)\n  |T134400:0|t Seltsamer Staub 4\u{2013}6x 75%\n  Lesser Astral Essence 1\u{2013}2x 15%\n  Small Glimmering Shard 1x 10%");
+	assert_eq!(with["9011"], "Disenchant (estimate)\n  Lesser Eternal Essence 1\u{2013}2x 75%\n  Dream Dust 2\u{2013}5x 22%\n  Small Brilliant Shard 1x 3%");
+	// Nothing: grey, white and epic items, a gem, an item level past the bands (3 is below the first band), and a
 	// green shirt and a blue tabard, armour that Disenchant does not take (#5935).
 	for id in ["9004", "9005", "9006", "9007", "9009", "9013", "9014"] {
 		assert_eq!(with[id], "", "item {id}: nothing to say");
 	}
-	assert_eq!(with["9008"], "Disenchants into: 2\u{2013}5 Illusion Dust (or 2\u{2013}3 Greater Eternal Essence)", "the top band");
+	assert_eq!(with["9008"], "Disenchant (estimate)\n  Illusion Dust 2\u{2013}5x 75%\n  Greater Eternal Essence 2\u{2013}3x 20%\n  Large Brilliant Shard 1x 5%", "the top band");
 }
 
 // The Lua table in QoL/Disenchant.lua is the table in data/disenchant.json, band for band.
@@ -138,7 +142,7 @@ P.Set("ui.skin", "vellum")
 stub.advance(0.3)
 local seen, add = {}, GameTooltip.AddLine
 GameTooltip.AddLine = function(self, text, r, g, b, ...)
-	if tostring(text):find("Disenchants into", 1, true) then seen[#seen + 1] = { r, g, b } end
+	if tostring(text):find("Disenchant (estimate)", 1, true) then seen[#seen + 1] = { r, g, b } end
 	return add(self, text, r, g, b, ...)
 end
 GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
@@ -152,13 +156,13 @@ emit({ seen = seen, tip = { tr, tg, tb }, own = { cr, cg, cb } })
 		..Default::default()
 	})
 	.remove(0);
-	assert_eq!(out["seen"].as_array().map(Vec::len), Some(1), "one disenchant line: {out}");
+	assert_eq!(out["seen"].as_array().map(Vec::len), Some(1), "one disenchant header: {out}");
 	assert_eq!(out["seen"][0], out["tip"], "the tooltip's lifted ink: {out}");
 	assert_ne!(out["tip"], out["own"], "Vellum's own dim ink, which would not read there: {out}");
 }
 
 #[test]
-fn turning_off_disenchant_tooltip_hides_the_line() {
+fn turning_off_disenchant_tooltip_hides_the_block() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: ITEMS.into(),
@@ -172,7 +176,7 @@ local function line()
 	GameTooltip:ClearLines()
 	P.Hooks.OnItemTooltip(GameTooltip, { id = 9001 })
 	for _, l in ipairs(GameTooltip.lines) do
-		if l:find("Disenchants into", 1, true) then return l end
+		if l:find("Disenchant (estimate)", 1, true) then return l end
 	end
 	return ""
 end
@@ -188,7 +192,7 @@ emit({ default = P.GetDefault("qol.disenchantTooltip"), on = on, off = off, back
 	})
 	.remove(0);
 	assert_eq!(out["default"], true);
-	assert_eq!(out["on"], "Disenchants into: 1\u{2013}2 Seltsamer Staub (or 1\u{2013}2 Lesser Magic Essence)");
+	assert_eq!(out["on"], "Disenchant (estimate)");
 	assert_eq!(out["off"], "", "hidden when qol.disenchantTooltip is off");
 	assert_eq!(out["back"], out["on"], "restored when turned back on");
 }
