@@ -179,3 +179,12 @@ dialog menu { display: flex; justify-content: flex-end; margin: 12px 0 0; paddin
 @media (prefers-reduced-motion: reduce) {
 	* { transition: none !important; }
 }
+
+.fake-log { list-style: none; margin: 6px 0 0; padding: 0; max-height: 12lh; overflow-y: auto; font-size: 12px; }
+.fake-log li { display: flex; gap: 6px; align-items: baseline; padding: 1px 0; }
+.fake-log li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.fake-log .accept::before, .fake-log .turnin::before { background: #e0b84a; }
+.fake-log .progress::before, .fake-log .loot::before { background: #5cb85c; }
+.fake-log .level::before { background: #4a90e0; }
+.fake-log .stuck::before { background: #d9534f; }
+.fake-log .step { color: var(--muted); }

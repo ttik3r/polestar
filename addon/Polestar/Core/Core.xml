@@ -33,6 +33,7 @@
 	<Script file="Unlocks.lua"/>
 	<Script file="Automation.lua"/>
 	<Script file="Commands.lua"/>
+	<Script file="Test.lua"/>
 	<Script file="Pause.lua"/>
 	<Script file="Update.lua"/>
 	<Script file="Perf.lua"/>
