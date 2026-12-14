@@ -1262,6 +1262,8 @@ do
 		c.Look:SetPoint("TOPLEFT", c, "TOPLEFT", 5, -5)
 		c.Look:SetPoint("TOPRIGHT", c, "TOPRIGHT", -5, -5)
 		c.Look:SetHeight(PREVIEW_H)
+		c.Look:EnableMouse(false)
+		c.Look:EnableMouseWheel(false)
 		c.Ground = solid(c.Look, "BACKGROUND", 0)
 		c.Ground:SetAllPoints(c.Look)
 		c.Marks, c.Shadows = {}, {}
@@ -2161,6 +2163,13 @@ do
 		return Theme.SkinId and Theme.SkinId() or Theme.SkinKey()
 	end
 
+	-- Install's curated looks: Polestar and Game looks, and the built-ins
+	-- (with or without Polestar_Skins); class looks and other addons' skins
+	-- stay in Settings, Theme.
+	local function isCuratedLook(ch)
+		return ch.group == "polestar" or ch.group == "game" or not ch.addon
+	end
+
 	local function atlasAvailable()
 		if Theme.LayoutInfo and Theme.LayoutInfo("atlas") then return true end
 		for _, lp in ipairs(Theme.LayoutPresets and Theme.LayoutPresets() or {}) do
@@ -2299,6 +2308,8 @@ do
 		r.Art = CreateFrame("Frame", nil, r)
 		r.Art:SetPoint("TOPLEFT", r, "TOPLEFT", 4, -4)
 		r.Art:SetSize(w - 8, thumbH)
+		r.Art:EnableMouse(false)
+		r.Art:EnableMouseWheel(false)
 		if r.Art.SetClipsChildren then r.Art:SetClipsChildren(true) end
 		r.Name = W.Text(r, "small", "textDim")
 		r.Name:SetPoint("TOPLEFT", r.Art, "BOTTOMLEFT", 2, 0)
@@ -2409,6 +2420,10 @@ do
 			p.BuiltTitle:SetText(L["Skins"])
 			p.PackTitle = W.Text(p, "caption", "textMuted")
 			p.PackTitle:SetText(L["Skin pack looks"])
+			-- Class looks and third-party skins stay in Settings, Theme (a
+			-- non-curated look already in use is pinned for this showing).
+			p.MoreLooks = para(p, "note", "textMuted", CW, 2)
+			p.MoreLooks:SetText(L["Class looks and more options are in Settings, Theme."])
 
 			F.WindowStyle = optionGroup(p, {
 				title = L["Window style"],
@@ -2464,11 +2479,22 @@ do
 			sy = isHouse and laySchemes(p, LOOK_SIDE_X, sy, sideW, true, 3) or laySchemes(p, LOOK_SIDE_X, sy, sideW, false, 3) + p.PreviewHint:GetStringHeight()
 
 			local y = max(PREVIEW_ART_H, sy) + 14
-			-- Built-in 6 skins + skin pack looks when loaded.
+			-- Built-in skins, then the skin pack's curated looks (a non-curated
+			-- look in use stays pinned for this showing), then a line on the others.
 			local choices = looksLoaded and Theme.SkinChoices() or {}
-			local builtins, pack = {}, {}
+			local using = lookInUse()
 			for _, ch in ipairs(choices) do
-				if ch.addon then pack[#pack + 1] = ch else builtins[#builtins + 1] = ch end
+				if ch.value == using and not isCuratedLook(ch) then p.psPinnedLook = using end
+			end
+			local builtins, pack, more = {}, {}, false
+			for _, ch in ipairs(choices) do
+				if not isCuratedLook(ch) and ch.value ~= p.psPinnedLook then
+					more = true
+				elseif ch.addon then
+					pack[#pack + 1] = ch
+				else
+					builtins[#builtins + 1] = ch
+				end
 			end
 			local top = y
 			p.BuiltTitle:SetShown(#builtins > 0)
@@ -2486,6 +2512,7 @@ do
 					if Theme.DrawSkinCard and r.psDrawn ~= ch.value then
 						r.psDrawn = ch.value
 						pcall(Theme.DrawSkinCard, r.Art, ch.value, nil, true)
+						if W.DisableMouseTree then W.DisableMouseTree(r.Art) end
 					end
 					r:Show()
 					paintLookRow(r)
@@ -2510,6 +2537,7 @@ do
 					if Theme.DrawSkinCard and r.psDrawn ~= ch.value then
 						r.psDrawn = ch.value
 						pcall(Theme.DrawSkinCard, r.Art, ch.value, nil, true)
+						if W.DisableMouseTree then W.DisableMouseTree(r.Art) end
 					end
 					r:Show()
 					paintLookRow(r)
@@ -2517,6 +2545,11 @@ do
 				y = y + math.ceil(#pack / PACK_COLS) * (PACK_H + LOOK_GAP) - LOOK_GAP + 8
 			end
 			for k = #pack + 1, #F.PackSkins do F.PackSkins[k]:Hide() end
+			p.MoreLooks:SetShown(more)
+			if more then
+				place(p.MoreLooks, 0, y)
+				y = y + p.MoreLooks:GetStringHeight() + 12
+			end
 
 			y = layGroup(F.WindowStyle, y + 4, true)
 			if gamepadShown() then
@@ -3169,6 +3202,7 @@ local function build()
 		ns.CharState().welcomeSeen = SEEN
 		ns.DB().welcomeSeen = SEEN
 		pending = nil
+		if F.LookPage then F.LookPage.psPinnedLook = nil end
 		ns.Fire("WELCOME_CLOSED")
 	end)
 	ns.CloseOnEscape("PolestarWelcome")
@@ -3486,8 +3520,9 @@ end)
 ns.On("ROUTE_CHOICE", yieldToRouteChoice)
 ns.On("SHOW_WELCOME", function(page) WEL.Show(page) end)
 
-ns.On("SETTING_CHANGED", function(path)
+ns.On("SETTING_CHANGED", function(path, _, reason)
 	if not (F and F:IsShown()) then return end
+	if path == "" and reason == "mode" then return end
 	if (path == "ui.mode" or path == "ui" or path == "") and F.ModePicker then
 		F.ModePicker:Refresh()
 		rerenderLive()
@@ -3517,20 +3552,38 @@ ns.On("SETTING_CHANGED", function(path)
 	end
 	for _, g in ipairs(F.Groups) do
 		for _, c in ipairs(g.cards) do
-			if c:IsShown() then paintOption(c) end
+			if c:IsVisible() then paintOption(c) end
 		end
 	end
-	for _, r in ipairs(F.Skins or {}) do
-		if r:IsShown() then paintLookRow(r) end
-	end
-	for _, r in ipairs(F.PackSkins or {}) do
-		if r:IsShown() then paintLookRow(r) end
+	if path == "ui.skin" or path == "ui" or path == "" then
+		for _, r in ipairs(F.Skins or {}) do
+			if r:IsVisible() then paintLookRow(r) end
+		end
+		for _, r in ipairs(F.PackSkins or {}) do
+			if r:IsVisible() then paintLookRow(r) end
+		end
 	end
 end)
 
+-- A new look or scheme measures every page anew in its fonts; hidden, the
+-- dots repaint. A skin switch whose fonts did not move only re-lays out the
+-- Look page.
 Theme.OnChanged(function()
 	if not F then return end
 	if F:IsShown() and not F.psRendering then
+		local internal = ns.ThemeInternal
+		if internal and internal.skinOnly and internal.fontsMoved == false then
+			if current == "look" then
+				local P = F.pages.look
+				for _, pg in ipairs(PAGES) do
+					if pg.key == "look" and P then
+						pg.layout(P, 0)
+						break
+					end
+				end
+			end
+			return
+		end
 		F.psRendering = true
 		local ok, err = pcall(render)
 		F.psRendering = nil

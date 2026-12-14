@@ -69,7 +69,7 @@ return {
 	-- {area:279} Dalaran
 	["Skyboat from {area:279}"] = "{area:279}'dan gök gemisi",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487}, {zone:2521}'da öğretilir. Hâlâ adadaysan bunu atla; değilse {area:279}'ın kuzey tarafından gök gemisine bin.",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "{zone:2521}'a gök gemisi",
 
@@ -77,7 +77,7 @@ return {
 	-- {zone:1456} Thunder Bluff
 	["Skyboat from {zone:1456}"] = "{zone:1456}'tan gök gemisi",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487}, {zone:2521}'da öğretilir. Hâlâ adadaysan bunu atla; değilse {zone:1456}'un kuzeyinde, {area:17045}'nun güneyindeki uçurumlardan gök gemisine bin.",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "",
 
 	-- Step 22: Lotheluum Starbreeze
 	-- {npc:252359} Lotheluum Starbreeze · {area:16638} Valanaar
@@ -107,15 +107,25 @@ return {
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:18960} Teleport: Moonglade
 	["{npc:3033} trains druids in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "{npc:3033}, asansörlerin doğusundaki ip köprülerin ötesinde, {area:1639}'daki druid kulübesinde druid'leri eğitir. Sonraki görevle birlikte sana {spell:18960} öğretir (Spellbook'unda, Balance sekmesinde kalır).",
 
-	-- Step 28: Child of Nature
+	-- Step 28: Skycutter to Dalaran
+	-- {area:279} Dalaran
+	["Skycutter to {area:279}"] = "",
+	-- {npc:270459} Alfina Nightgaze · {area:279} Dalaran · {zone:2521} Zephras Isle · {area:16638} Valanaar
+	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "",
+
+	-- Step 29: Child of Nature
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:2521} Zephras Isle · {npc:2543} Archmage Ansirem Runeweaver
 	["{npc:270459} stands beside {npc:259084} and the Skyborne Portal, west of {area:279}, where the skycutter from {zone:2521} lands. {npc:2543} offers the same quest."] = "{npc:270459}, {area:279}'ın batısında, {zone:2521}'dan gelen skycutter'ın indiği yerde, {npc:259084} ile Skyborne Portal'ın yanında durur. {npc:2543} de aynı görevi verir.",
 
-	-- Step 29: Sheldras Moontree
+	-- Step 30: Sheldras Moontree
 	-- {zone:1453} Stormwind · {npc:5504} Sheldras Moontree · {spell:18960} Teleport: Moonglade
 	["The Skyborne Portal takes you to {zone:1453}. {npc:5504} is the city's druid trainer (the arrow points at him); he teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "Skyborne Portal seni {zone:1453}'e götürür. {npc:5504} şehrin druid eğitmenidir (ok onu gösterir); sonraki görevle birlikte sana {spell:18960} öğretir (Spellbook'unda, Balance sekmesinde kalır).",
 
-	-- Step 30: Dendrite Starblaze
+	-- Step 31: Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:493} Moonglade · {npc:12740} Faustron · {npc:10897} Sindrayl
 	["Cast {spell:18960}: it lands you beside the building where {npc:11802} stands upstairs, in {area:2361}. Learn the {area:493} flight path while you are here ({npc:12740} for the Horde, south-west of the lake; {npc:10897} for the Alliance, south of it)."] = "{spell:18960} kullan: seni {area:2361}'da, {npc:11802}'in üst katında durduğu binanın yanına indirir. Buradayken {area:493} uçuş noktasını öğren (Horde için {npc:12740}, gölün güneybatısında; Alliance için {npc:10897}, gölün güneyinde).",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487}, {zone:2521}'da öğretilir. Hâlâ adadaysan bunu atla; değilse {zone:1456}'un kuzeyinde, {area:17045}'nun güneyindeki uçurumlardan gök gemisine bin.",
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487}, {zone:2521}'da öğretilir. Hâlâ adadaysan bunu atla; değilse {area:279}'ın kuzey tarafından gök gemisine bin.",
 }

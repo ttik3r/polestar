@@ -537,6 +537,17 @@ fn public_how_accept(public: &V, quest_id: f64) -> Option<String> {
 	public_facts(public, quest_id, true)
 }
 
+/// Interface keys for the Codex tips, with the same grouping and ordering as the packed quests.
+pub fn quest_tip_keys(public: &V) -> Vec<String> {
+	let mut tips = Vec::new();
+	for key in public.get("quests").keys() {
+		let id = str_to_num(&key);
+		tips.extend(public_how_accept(public, id));
+		tips.extend(public_how(public, id));
+	}
+	tips
+}
+
 fn public_facts(public: &V, quest_id: f64, accept: bool) -> Option<String> {
 	let mut steps: Vec<(f64, String)> = mechanics_entry(public, quest_id)
 		.get("steps")
@@ -2507,6 +2518,12 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			let pre = forge_guide::prereqs::codex_prereqs(&q, &quest_of);
 			o.set("pre", pre.get("all"));
 			o.set("preAny", pre.get("any"));
+			// Active-in-log prerequisites (PrevQuestID < 0: offered only while held, never before taking
+			// them and never after handing them in; #6157: Chief Engineer Scooty while on Rig Wars).
+			let active_pre: Vec<V> = q.get("activePre").items().into_iter().filter(|p| p.as_num().is_some_and(|n| n > 0.0 && n != idf)).collect();
+			if !active_pre.is_empty() {
+				o.set("activePre", V::from(active_pre));
+			}
 			// The quests whose taking closes it for good (a breadcrumb's target, an exclusive quest), so Lookup's
 			// accept passes it once one is taken (#1996: The Greenwarden after Tramping Paws).
 			let closed: Vec<V> = forge_guide::prereqs::closed_by_of(&V::str(&ids), quests_in).into_iter().map(V::Num).collect();

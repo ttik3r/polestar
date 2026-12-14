@@ -136,13 +136,28 @@ function placeName(goal) {
 }
 
 // A goal's area ID, or undefined: the one area its place name stands for, in
-// the zone of its map when it has one.
+// the zone of its map when it has one. For `enter`, when an instance map holds
+// two areas with the same name (City of Dalaran: 16544 RuinsofDalaran, which
+// owns the dungeon's subareas, vs 16560 CityofDalaran), take the parent area.
 function goalArea(data, goal) {
 	const name = placeName(goal);
 	if (!name || !data.areas) return undefined;
 	const zone = goal.map !== undefined ? data.zone(goal.map) : null;
 	const area = areaNamed(data.areas, name, zone && zone.areaId);
-	return area ? area.id : undefined;
+	if (area) return area.id;
+	if (goal.t === 'enter') {
+		const list = data.areas.byName.get(name.trim().toLowerCase()) || [];
+		if (list.length > 1) {
+			const c = list[0].c;
+			if (c !== 0 && c !== 1 && list.every((a) => a.c === c)) {
+				const parents = new Set();
+				for (const a of data.areas.byId.values()) if (a.parent) parents.add(a.parent);
+				const primary = list.filter((a) => parents.has(a.id));
+				if (primary.length === 1) return primary[0].id;
+			}
+		}
+	}
+	return undefined;
 }
 
 // A getfp's or fly's taxi node ID, or undefined: the node of its flight master

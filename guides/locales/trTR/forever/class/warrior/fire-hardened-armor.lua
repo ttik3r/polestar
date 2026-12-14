@@ -106,4 +106,7 @@ return {
 	["The {quest:1708} grows on the sea floor just south of {area:150}, by the murloc huts and a wrecked boat: eight there and two south-east of the harbor, each back in 3 minutes, so you will wait for respawns to reach 20. The murlocs can net you underwater: watch your breath, and a {item:5996} removes the risk."] = "{quest:1708}, {area:150}'ın hemen güneyinde, murloc kulübelerinin ve batık bir teknenin yanında deniz tabanında yetişir: orada sekiz, limanın güneydoğusunda iki tane var, her biri 3 dakikada geri gelir, bu yüzden 20'ye ulaşmak için yeniden doğmalarını bekleyeceksin. Murloc'lar su altında sana ağ atabilir: nefesine dikkat et, bir {item:5996} bu riski ortadan kaldırır.",
 	-- {item:6848} Searing Coral · {quest:1708} Iron Coral
 	["{item:6848}, from {quest:1708}"] = "{item:6848}, {quest:1708}'dan",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The {area:98}"] = "{area:98}",
 }

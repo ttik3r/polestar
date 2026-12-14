@@ -117,9 +117,9 @@ return {
 	-- Step 15: Gelkis: Test Your Theory
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "Гелкис: {quest:93045}",
-	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
+	-- {npc:5397} Uthek the Wise · {item:256057} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
 	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "По данным заданий: {npc:5397} дает вам свой посох и {item:6071}. Соедините их в {item:256061}, отнесите его к месту ритуала у пруда чуть восточнее деревни и снимите проклятие с предмета {item:255945}. Затем снова на восток к NPC {npc:253177}."
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
+	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "снимите проклятие с предмета {item:255945} у пруда",
 
@@ -151,8 +151,10 @@ return {
 	-- {area:16675} Magram Front · {area:16676} Outcast Hideaway · {npc:254040} Rokren · {npc:253177} Nerlokh
 	-- plural, as words: Outcast Necrokhans = {npc:253275} Outcast Necrokhan
 	["From the quest data: walk into the Magram camp at the {area:16675}, then south-west into the {area:16676}, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there {npc:254040}, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell {npc:253177}."] = "По данным заданий: войдите в лагерь Маграм ({area:16675}), затем на юго-запад: {area:16676}, где стоят на страже некроханы изгнанников, элитные, 45-го уровня. В палатке там {npc:254040}, Гелкис в плену у изгнанников, просит вывести его: проводите его из убежища, затем сообщите NPC {npc:253177}.",
-	-- {npc:254040} Rokren
-	["escort {npc:254040} out of the hideaway"] = "проводите NPC {npc:254040} из убежища",
+	-- {npc:254040} Rokren · {area:16676} Outcast Hideaway
+	["Escort {npc:254040} out of the {area:16676}"] = "",
+	-- {area:16676} Outcast Hideaway
+	["investigate the {area:16676}"] = "",
 
 	-- Step 20: Gelkis: Nerlokh's last order
 	-- {npc:253177} Nerlokh
@@ -212,6 +214,8 @@ return {
 	-- {quest:1371} Gizmo for Warug · {npc:253139} Gorhak · {quest:92811} Economic Warfare · {quest:93224} Carved Centaur Totems · {zone:1443} Desolace · {npc:5398} Warug · {quest:92743} A Conqueror's Crown · {item:254392} Conqueror's Helm · {zone:1418} Badlands · {quest:92841} Valley of Bones
 	-- plural, as words: Greater Shadow Protection Potions = {item:13459} Greater Shadow Protection Potion · Massive Iron Axes = {item:3855} Massive Iron Axe
 	["Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with {quest:1371}), so 2,000 to 3,000 to go. {npc:253139}'s {quest:92811} takes 5 {quest:93224} for 750, again and again; the Maraudine centaurs (level 36-40) of western {zone:1443} drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). {npc:5398}'s {quest:92743} (1,000) is no craft order: he wants a {item:254392} from a crypt in the {zone:1418}, and Forever's quest pages put it in his chain before the {quest:92841}, so bring it before you reach Honored. Legacy Diplomat adds up to 10%."] = "От «Дружелюбия» до «Уважения» – 6000; после заданий племени у вас около 3000 из них (4000 с заданием {quest:1371}), так что осталось от 2000 до 3000. {quest:92811} от NPC {npc:253139} принимает 5 {quest:93224} за 750, снова и снова; их роняют кентавры из племени Мародин (36-40 уровень) на западе зоны {zone:1443}, а тотемы не становятся персональными, так что другой источник – аукцион. Убийства Гелкис дают по 20, но по данным Forever об убийствах они перестают засчитываться в конце «Дружелюбия», за 1 до «Уважения». При «Дружелюбии» в деревне есть два заказа на изготовление по 1000: 3 сильных зелья защиты от темной магии для Mirda и 2 массивных железных топора для Grolkar (кузнечное дело). {quest:92743} от NPC {npc:5398} (1000) – не заказ на изготовление: ему нужен {item:254392} из склепа в зоне {zone:1418}, и по страницам заданий Forever он стоит в его цепочке перед заданием {quest:92841}, так что принесите его до «Уважения». «Дипломат» из Наследия добавляет до 10%.",
+	-- {item:254392} Conqueror's Helm · {zone:1418} Badlands
+	["{item:254392}, in a crypt in the {zone:1418}"] = "",
 
 	-- Step 29: Magram: Warug sends you to the valley
 	-- {npc:5398} Warug
@@ -248,6 +252,8 @@ return {
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
 	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "",
+	-- {npc:253136} Orgrul
+	["on the hill just east of {npc:253136}'s post"] = "",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "Хорошо проклятые кости: новорожденные опустошители-отрекшиеся",
 
@@ -325,5 +331,6 @@ return {
 	-- ["From the quest data: south-east of {npc:253136}, in the heart of the valley, the Magram keep Gelkis Captives: kill five. The {npc:253446} there are failed summons stuck in the ground: raise ten with the Enhanced Necromancy Staff Orgrul gave you, and kill the ones that fight back. Corpsefeeders, elite and level 45, walk the valley and attack anyone; the Magram Necrokhans, elite too, leave a friend of the Magram alone."] = "По данным заданий: к юго-востоку от NPC {npc:253136}, в сердце долины, Маграм держат пленников Гелкис: убейте пятерых. {npc:253446} там – неудавшиеся призывы, застрявшие в земле: поднимите десять улучшенным некромантским посохом, который дал вам Оргрул, и убейте тех, что сопротивляются. Трупоеды, элитные, 45-го уровня, ходят по долине и нападают на всех; некроханы Маграм, тоже элитные, не трогают друзей Маграм.",
 	-- ["From the quest data: {npc:253136} gives you a {item:254870}. He laid out two skeletons on the hill just east of his post: put the staff to use there, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "По данным заданий: {npc:253136} дает вам {item:254870}. Он разложил два скелета на холме чуть восточнее своего поста: используйте там посох, и новорожденные опустошители-отрекшиеся дадут хорошо проклятые кости.",
 	-- ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "По данным заданий: {npc:5397} дает вам свой посох и {item:6071}. Соедините их в {item:256061}, отнесите его к месту ритуала у пруда чуть восточнее деревни и снимите проклятие с предмета {item:255945}. Затем снова на восток к NPC {npc:253177}.",
+	-- ["escort {npc:254040} out of the hideaway"] = "проводите NPC {npc:254040} из убежища",
 	-- ["three Tears of Theradras"] = "три Слезы Терадраса",
 }

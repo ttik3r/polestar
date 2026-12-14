@@ -35,7 +35,7 @@ Mode.SPECS = {
 		tagline = L["Travel light: just the guide, the map, and the arrow pointing the way."],
 		items = {
 			{ on = true, text = L["Hand-tuned routes, live pathing and golden arrow"] },
-			{ on = true, text = L["Clean map pins and terrain route lines"] },
+			{ on = true, text = L["Dungeons, Attunements and guide map pins"] },
 			{ on = false, text = L["Zero popups, automation or extra clutter"] },
 		},
 	},
@@ -277,6 +277,10 @@ local function buildCard(parent, spec, index, opts, onPick)
 		local want = button == "RightButton" and "full" or self.psValue
 		onPick(want, button)
 	end))
+	if W.DisableMouseTree then
+		W.DisableMouseTree(c.Stage)
+		W.DisableMouseTree(c.Chip)
+	end
 	return c
 end
 

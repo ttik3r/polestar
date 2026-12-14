@@ -192,6 +192,8 @@ pub fn place_name(goal: &V) -> Option<String> {
 }
 
 /// A goal's area ID, or Undef.
+/// For `enter`, when an instance map holds two areas with the same name (City of Dalaran: 16544
+/// RuinsofDalaran, which owns the dungeon's subareas, vs 16560 CityofDalaran), take the parent area.
 pub fn goal_area(data: &Data, goal: &V) -> V {
 	let Some(name) = place_name(goal) else { return V::Undef };
 	if name.is_empty() || !data.areas.truthy() {
@@ -201,10 +203,29 @@ pub fn goal_area(data: &Data, goal: &V) -> V {
 	let zone_area = if zone.truthy() { zone.get("areaId") } else { zone };
 	let area = area_named(&data.areas, &V::str(&name), &zone_area);
 	if area.truthy() {
-		area.get("id")
-	} else {
-		V::Undef
+		return area.get("id");
 	}
+	if goal.get("t").as_str() == Some("enter") {
+		let list = data.areas.get("byName").get(&name.trim().to_lowercase()).items();
+		if list.len() > 1 {
+			if let Some(c) = list[0].get("c").as_num().filter(|&c| c != 0.0 && c != 1.0) {
+				if list.iter().all(|a| a.get("c").as_num() == Some(c)) {
+					let by_id = data.areas.get("byId");
+					let primary: Vec<V> = list
+						.into_iter()
+						.filter(|a| {
+							let id = a.get("id");
+							by_id.values().iter().any(|b| b.get("parent").strict_eq(&id))
+						})
+						.collect();
+					if primary.len() == 1 {
+						return primary[0].get("id");
+					}
+				}
+			}
+		}
+	}
+	V::Undef
 }
 
 /// A getfp's or fly's taxi node ID, or Undef: never a class's own flight master (`learnable`), which teaches no

@@ -1719,7 +1719,7 @@ ns.On("SETTING_CHANGED", function(path)
 	if now == lastLite then return end
 	lastLite = now
 	ns.Fire("MODE_CHANGED", now)
-	if path ~= "" then ns.Fire("SETTING_CHANGED", "", nil) end
+	if path ~= "" then ns.Fire("SETTING_CHANGED", "", nil, "mode") end
 end)
 function ns.Notice(...)
 	if ns.Get("ui.chatMessages") == false then return end

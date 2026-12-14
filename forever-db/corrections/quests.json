@@ -5423,15 +5423,25 @@
 	},
 	"80526": {
 		"set": {
-			"byLetter": true
+			"byLetter": true,
+			"pre": [
+				78699
+			],
+			"preAny": [
+				78699
+			]
 		},
 		"source": [
 			{
 				"kind": "in-game-check",
 				"ref": "#5228 (Besmer, 0.4.4.2): a level 49 Skyborne Rogue with C's jobs (The Horn of Xelthos 78307, The Eye of Bhossca 78699) handed in was not offered Fool Me Twice by Fahrad; after a visit to a capital city a letter arrived in the mailbox, and only then did Fahrad offer it. The minimum level of 45 in the data is right"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-12-08): 8 Rogues accepted Fool Me Twice (80526) and The Talisman of Kazdor (80411) at levels 45 to 51 (three at level 45, confirming minLevel 45); all 5 recorded from below level 30 had completed The Eye of Bhossca (78699) first, while 2 Rogues recorded from below level 26 who skipped 78699 were not offered 80526 at levels 49 to 60 (#6233)"
 			}
 		],
-		"note": "Fool Me Twice (Fahrad, Ravenholdt Manor; it leads to The Talisman of Kazdor 80411 in Zul'Farrak) comes after a letter, like C's jobs before it: once the earlier Rogue class quests are done, the letter arrives in the mailbox on the next visit to a capital city, and only then does Fahrad offer it. No game call tells whether the letter has come, so Zul'Farrak's pick-up guide and the combined dungeon pick-ups sent rogues to Ravenholdt with nothing to take; the flag puts that on the accept."
+		"note": "Fool Me Twice (Fahrad, Ravenholdt Manor; it leads to The Talisman of Kazdor 80411 in Zul'Farrak) requires The Eye of Bhossca (78699) and comes after a letter, like C's jobs before it: once the earlier Rogue class quests are done (minLevel 45, verified in recordings), the letter arrives in the mailbox on the next visit to a capital city, and only then does Fahrad offer it. Without pre 78699, Zul'Farrak's pick-up guide routed Rogues who had not finished the Scarlet Monastery job to Ravenholdt Manor (#6233)."
 	},
 	"78830": {
 		"set": {
@@ -12634,24 +12644,28 @@
 	},
 	"2842": {
 		"set": {
+			"minLevel": 25,
 			"pre": [],
-			"preAny": []
+			"preAny": [],
+			"activePre": [
+				2841
+			]
 		},
 		"source": [
 			{
 				"kind": "tdb",
-				"ref": "quest_template_addon PrevQuestID -2841 (taken while Rig Wars is in the log)"
+				"ref": "quest_template_addon PrevQuestID -2841 (taken while Rig Wars, minLevel 25, is in the log)"
 			},
 			{
 				"kind": "cmangos",
-				"ref": "classic-db quest_template PrevQuestId -2841"
+				"ref": "classic-db quest_template PrevQuestId -2841, MinLevel 25"
 			},
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (to 2026-11-08): 2 people took Chief Engineer Scooty (2842) with Rig Wars (2841) still in the log, none after handing it in"
+				"ref": "players' in-game recordings (to 2026-11-08): 2 people took Chief Engineer Scooty (2842) with Rig Wars (2841) still in the log, none after handing it in (#6157)"
 			}
 		],
-		"note": "Chief Engineer Scooty is offered while Rig Wars is in the log, not after it is handed in: both world databases give the prerequisite as in the log, and players took it that way. The merged data read it as a hand-in; the corrections cannot name a quest that must be in the log, so the prerequisite is dropped."
+		"note": "Chief Engineer Scooty is offered while Rig Wars (2841, minLevel 25) is in the log, not after it is handed in: both world databases give the prerequisite as in the log, and players took it that way. Setting minLevel 25 and activePre [2841] keeps Gnomeregan's pick-up guide from offering it before Rig Wars is taken or after it is handed in (#6157)."
 	},
 	"79362": {
 		"set": {
@@ -24367,5 +24381,17 @@
 		"note": "Mechanical Repair Kits (7897) gives 100 Darkmoon Faire reputation per hand-in on Forever, from the server data's own row and the same-tier turn-ins players recorded; the public database said 250, the Classic amount." },
 	"7938": { "set": {"zone": 1436, "rewards": {"items": [19425], "choices": [], "money": null}},
 		"source": [{"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): quest_template 7938 RewardItem1 19425 (Mysterious Lockbox) x1"}, {"kind": "recording", "ref": "players' in-game recordings (to 2026-12-07): the other three fortune quests (7937, 7944, 7945) offered the Mysterious Lockbox (19425) at the accept, 4 people"}, {"kind": "questie", "ref": "QuestieDB: 7938's objective text, \"Travel to the Deadmines in Westfall and seek out your fortune\""}],
-		"note": "Your Fortune Awaits You... (7938, Sayge's fortune #24) rewards a Mysterious Lockbox, like the other three fortune quests, and is done in the Deadmines in Westfall. The data had no reward and no zone for it." }
+		"note": "Your Fortune Awaits You... (7938, Sayge's fortune #24) rewards a Mysterious Lockbox, like the other three fortune quests, and is done in the Deadmines in Westfall. The data had no reward and no zone for it." },
+	"90789": { "set": {"minLevel": 60, "classes": 128, "next": 9364, "xp": 6600},
+		"source": [{"kind": "factoruide", "ref": "Factoruide (eg_link, questie, collector): quest 90789 minLevel 60, classes 128 (Mage), xp observed in game 6600"}, {"kind": "recording", "ref": "players' in-game recordings: Scalebeard (90789) and Fragmented Magic (9364) replace Warlord Krellian (9362) in Xylem's Mage Polymorph: Pig chain (#6036)"}],
+		"note": "Scalebeard (90789) is Archmage Xylem's level 60 Mage quest leading into Fragmented Magic (9364) on Forever (#6036). The merged data left minLevel, classes, next and xp unset." },
+	"92812": { "set": {"races": null, "objectives": [{"type": "item", "id": 254432, "count": 5, "text": "Carved Centaur Totem"}]},
+		"source": [{"kind": "eg", "ref": "EG Link live client data (Factoruide): quest 92812 has no race restriction (raw 0, both factions) and asks for 5 Carved Centaur Totems (254432)"}, {"kind": "factoruide", "ref": "Forever quest data: Economic Warfare (92812) at Molkar (npc 253140) has side 3 (both factions), reqrace 0"}],
+		"note": "Economic Warfare (92812, Gelkis Clan at Molkar) is open to both Alliance and Horde and asks for 5 Carved Centaur Totems, matching the rest of the Gelkis chain (93044, 93045). The merged data had Horde-only races and no item count." },
+	"99199": { "set": {"races": 8589934770, "next": 99200, "objectives": [{"type": "item", "id": 14047, "count": 60, "text": "Runecloth"}], "xp": 6600, "direct": true},
+		"source": [{"kind": "eg", "ref": "EG Link live client data (Factoruide): quest 99199 races 8589934770 (Horde), item 14047 x60, xp observed 6600, at Oura Stormspinner (npc 276171)"}, {"kind": "factoruide", "ref": "Factoruide: Windshapers cloth donation chain 99196-99200 (Horde, faction 2778)"}],
+		"note": "A Donation of Runecloth (99199, Windshapers at Oura Stormspinner in Mulgore) is a Horde one-talk cloth donation for 60 Runecloth leading to Additional Runecloth (99200). The merged data had Alliance races (4294967373), Alliance follow-up 99195, and no item count or direct flag." },
+	"99200": { "set": {"races": 8589934770, "objectives": [{"type": "item", "id": 14047, "count": 20, "text": "Runecloth"}], "direct": true},
+		"source": [{"kind": "eg", "ref": "EG Link live client data (Factoruide): quest 99200 races 8589934770 (Horde), item 14047 x20, at Oura Stormspinner (npc 276171)"}, {"kind": "factoruide", "ref": "Factoruide: Windshapers repeatable Runecloth donation 99200 (Horde, faction 2778)"}],
+		"note": "Additional Runecloth (99200, Windshapers at Oura Stormspinner in Mulgore) is a Horde repeatable one-talk cloth donation for 20 Runecloth. The merged data had Alliance races (4294967373) and no item count or direct flag." }
 }

@@ -502,3 +502,160 @@ test('the side strip cut first made after the transparent style keeps the left l
 	for (const a of out.cut.pieces) assert.equal(a, out.first, 'each piece at the line\'s own alpha');
 	assert.equal(out.whole, out.first, 'whole again with the underline style, at its own alpha');
 });
+
+// The + (new tab) button in both strip (Atlas side strip) and edge styles:
+// in Standard style it has a visible backing matching its skin (individual
+// floating tile on curated skins where the strip container is bare; window /
+// kit backing on House and Game skins; individual window-painted tab on edge
+// in every skin) and a high-contrast + glyph in the skin's "icon" / "iconHover"
+// colours; when six tabs are open it disables and dims to 0.35 without
+// lighting up on hover; in Transparent style it drops its backing cleanly.
+test('strip and edge + buttons have visible backing, icon contrast, disabled dimming, and transparent parity across skins', () => {
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\); draw\(\)[\s\S]*$/, `
+for i = 2, 6 do
+	Polestar.RegisterGuide({ id = "test/tabs" .. i, pack = "test", title = "Tabs " .. i, minLevel = 1, maxLevel = 20,
+		steps = { { goals = { { t = "accept", quest = 30 + i, title = "Quest " .. i } } } } })
+end
+Polestar.Theme._testShowHidden = true
+local Theme = Polestar.Theme
+local function hasBg(f)
+	if not (f and f:IsShown()) then return false end
+	for _, r in ipairs({ f:GetRegions() }) do
+		if r:GetObjectType() == "Texture" and r:IsShown() and r:GetDrawLayer() == "BACKGROUND" then
+			local a = r:GetAlpha() * (select(4, r:GetVertexColor()) or 1)
+			if a > 0.5 then return true end
+		end
+	end
+	for _, c in ipairs({ f:GetChildren() }) do
+		if c:IsShown() and c.GetObjectType and c:GetObjectType() == "Frame" and not c.psStyle and hasBg(c) then
+			return true
+		end
+	end
+	return false
+end
+local function hasPainted(f)
+	if not (f and f:IsShown()) then return false end
+	for _, r in ipairs({ f:GetRegions() }) do
+		if r:GetObjectType() == "Texture" and r:IsShown() and (r:GetDrawLayer() == "BACKGROUND" or r:GetDrawLayer() == "BORDER") then
+			local a = r:GetAlpha() * (select(4, r:GetVertexColor()) or 1)
+			if a > 0.01 then return true end
+		end
+	end
+	for _, c in ipairs({ f:GetChildren() }) do
+		if c:IsShown() and c.GetObjectType and c:GetObjectType() == "Frame" and not c.psStyle and hasPainted(c) then
+			return true
+		end
+	end
+	return false
+end
+local function rgba(t)
+	local r, g, b, a = t:GetVertexColor()
+	return { math.floor((r or 0) * 1000 + 0.5), math.floor((g or 0) * 1000 + 0.5), math.floor((b or 0) * 1000 + 0.5), math.floor((a or 0) * 1000 + 0.5) }
+end
+local function tok(name, alpha)
+	local r, g, b, a = Theme.Color(name)
+	return { math.floor((r or 0) * 1000 + 0.5), math.floor((g or 0) * 1000 + 0.5), math.floor((b or 0) * 1000 + 0.5), math.floor((alpha or a or 1) * 1000 + 0.5) }
+end
+local SKINS = {
+	"polestar", "halo", "hearth", "forever", "blizzard", "classic",
+	"celestial", "folio", "tactical", "obsidian", "halo_craft",
+	"ember", "forest", "mocha", "nord", "rose_pine",
+	"class_hunter", "class_mage", "class_paladin", "class_priest",
+	"class_rogue", "class_shaman", "class_warlock", "class_warrior",
+}
+local res = {}
+for _, skin in ipairs(SKINS) do
+	Polestar.Set("ui.skin", skin)
+	Polestar.Set("ui.style", "standard")
+	for _, tabs in ipairs({ "strip", "edge" }) do
+		Polestar.Set("guideWindow.tabStyle", tabs); draw(); draw()
+		local fr = GF.TabStyleFrames()
+		local holder = tabs == "strip" and fr.side or fr.edge
+		local add = holder.Add
+		local restColor = rgba(add.Icon)
+		local wantRest = tok("icon", 1)
+		local hoverScript = add:GetScript("OnEnter")
+		local leaveScript = add:GetScript("OnLeave")
+		hoverScript(add)
+		local hoverColor = rgba(add.Icon)
+		local wantHover = tok("iconHover", 1)
+		leaveScript(add)
+		local afterLeave = rgba(add.Icon)
+		local selfBg = hasBg(add)
+		local holderBg = tabs == "strip" and hasBg(holder) or false
+		local noShadow = not (rawget(add, "psShadow") and add.psShadow:IsShown())
+		local activeSkin = Theme.SkinId()
+		Polestar.Set("ui.style", "transparent"); draw(); draw()
+		local transPainted = hasPainted(add) or (tabs == "strip" and hasPainted(holder))
+		local transRest = rgba(add.Icon)
+		Polestar.Set("ui.style", "standard"); draw(); draw()
+		res[#res + 1] = {
+			skin = skin, activeSkin = activeSkin, tabs = tabs,
+			selfBg = selfBg, holderBg = holderBg, noShadow = noShadow,
+			restMatch = restColor[1] == wantRest[1] and restColor[2] == wantRest[2] and restColor[3] == wantRest[3] and restColor[4] == wantRest[4],
+			hoverMatch = hoverColor[1] == wantHover[1] and hoverColor[2] == wantHover[2] and hoverColor[3] == wantHover[3] and hoverColor[4] == wantHover[4],
+			leaveMatch = afterLeave[1] == wantRest[1] and afterLeave[2] == wantRest[2] and afterLeave[3] == wantRest[3] and afterLeave[4] == wantRest[4],
+			transPainted = transPainted,
+			transIconAlpha = transRest[4],
+			restColor = restColor, wantRest = wantRest,
+		}
+	end
+end
+-- Disabled state when 6 tabs are open: dimmed to 0.35 and does not brighten on hover.
+Polestar.Set("ui.skin", "celestial")
+Polestar.Set("ui.style", "standard")
+for i = 2, 6 do Polestar.Engine.OpenTab("test/tabs" .. i, false) end
+stub.advance(0.6)
+local full = {}
+for _, tabs in ipairs({ "strip", "edge" }) do
+	Polestar.Set("guideWindow.tabStyle", tabs); draw(); draw()
+	local fr = GF.TabStyleFrames()
+	local add = (tabs == "strip" and fr.side or fr.edge).Add
+	local disabled = not add:IsEnabled()
+	local before = rgba(add.Icon)
+	add:GetScript("OnEnter")(add)
+	local onHover = rgba(add.Icon)
+	add:GetScript("OnLeave")(add)
+	full[tabs] = { disabled = disabled, restAlpha = before[4], hoverAlpha = onHover[4], selfBg = hasBg(add) }
+end
+-- barsBottom flips edge Add's open foot to side 1 (TOP), matching edge tabs.
+Polestar.Set("ui.skin", "polestar")
+Polestar.Set("ui.growUp", true)
+Polestar.Set("ui.barsBottom", true)
+Polestar.Set("guideWindow.tabStyle", "edge"); draw(); draw()
+local e = GF.TabStyleFrames().edge
+local bottomFoot = { add = e.Add.psFootOf and e.Add.psFootOf() or 0, tab = e.tabs[1].psFootOf and e.tabs[1].psFootOf() or 0 }
+emit({ rows = res, full = full, bottomFoot = bottomFoot })`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script }).emitted;
+	const curated = new Set([
+		'celestial', 'folio', 'tactical', 'obsidian', 'halo_craft',
+		'ember', 'forest', 'mocha', 'nord', 'rose_pine',
+		'class_hunter', 'class_mage', 'class_paladin', 'class_priest',
+		'class_rogue', 'class_shaman', 'class_warlock', 'class_warrior',
+	]);
+	for (const r of out.rows) {
+		const at = `${r.skin} ${r.tabs}`;
+		assert.equal(r.activeSkin, r.skin, `${at}: skin applied without error/fallback`);
+		assert.equal(r.noShadow, true, `${at}: no shadow of its own`);
+		if (r.tabs === 'edge') {
+			assert.equal(r.selfBg, true, `${at}: edge + button has visible backing`);
+		} else if (curated.has(r.skin)) {
+			assert.equal(r.selfBg, true, `${at}: curated strip + button has its own floating backing tile`);
+		} else {
+			assert.equal(r.selfBg || r.holderBg, true, `${at}: strip + button sits on visible backing`);
+		}
+		assert.equal(r.restMatch, true, `${at}: + glyph rests in icon color (${JSON.stringify(r.restColor)} vs ${JSON.stringify(r.wantRest)})`);
+		assert.equal(r.hoverMatch, true, `${at}: + glyph brightens to iconHover on hover`);
+		assert.equal(r.leaveMatch, true, `${at}: + glyph returns to icon color on leave`);
+		assert.equal(r.transPainted, false, `${at}: transparent style draws no backing or border on +`);
+		assert.equal(r.transIconAlpha, 1000, `${at}: transparent style keeps + glyph visible`);
+	}
+	for (const tabs of ['strip', 'edge']) {
+		assert.equal(out.full[tabs].disabled, true, `${tabs}: + is disabled at 6 tabs`);
+		assert.equal(out.full[tabs].restAlpha, 350, `${tabs}: + icon dims to 0.35 when full`);
+		assert.equal(out.full[tabs].hoverAlpha, 350, `${tabs}: + icon stays dimmed on hover when full`);
+		assert.equal(out.full[tabs].selfBg, true, `${tabs}: backing stays intact when full`);
+	}
+	assert.equal(out.bottomFoot.add, 1, 'barsBottom: edge + opens its top foot');
+	assert.equal(out.bottomFoot.add, out.bottomFoot.tab, 'barsBottom: edge + matches edge tabs');
+});

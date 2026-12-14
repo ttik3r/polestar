@@ -95,11 +95,39 @@ function Trail.BakedHeight(path, along)
 	if not path or not path.strip or type(along) ~= "number" or along ~= along
 		or along < 0 or along > path.coverage then return nil end
 	local u = along / path.stripYd
-	local i = math.min(floor(u) + 1, path.m - 1)
-	local a, b = path.strip[i], path.strip[i + 1]
+	local m = path.m
+	local i = math.min(floor(u) + 1, m - 1)
+	local s = path.strip
+	local a, b = s[i], s[i + 1]
 	if type(a) ~= "number" or type(b) ~= "number" or a ~= a or b ~= b
 		or abs(a) == math.huge or abs(b) == math.huge then return nil end
-	return a + (b - a) * (u - (i - 1))
+	local t = u - (i - 1)
+	-- Gentle Catmull-Rom smoothing across continuous slopes so hill crests and valleys bend
+	-- smoothly instead of kinking every 2 yd, falling back to linear on steep stairs or drops.
+	if t > 0 and t < 1 and i > 1 and i + 2 <= m then
+		local p0, p3 = s[i - 1], s[i + 2]
+		if type(p0) == "number" and type(p3) == "number"
+			and p0 == p0 and p3 == p3 and abs(p0) < math.huge and abs(p3) < math.huge then
+			local d0, d1, d2 = a - p0, b - a, p3 - b
+			if abs(d0) <= 1.6 and abs(d1) <= 1.6 and abs(d2) <= 1.6 then
+				local t2 = t * t
+				local t3 = t2 * t
+				-- Monotone Catmull-Rom (Fritsch-Carlson): exact on linear ramps, C1-smooth on hills/valleys, zero overshoot.
+				local m0 = (d0 * d1 > 0) and ((d0 + d1) * 0.5) or 0
+				local m1 = (d1 * d2 > 0) and ((d1 + d2) * 0.5) or 0
+				local lim0 = 2 * math.min(abs(d0), abs(d1))
+				if abs(m0) > lim0 then m0 = m0 > 0 and lim0 or -lim0 end
+				local lim1 = 2 * math.min(abs(d1), abs(d2))
+				if abs(m1) > lim1 then m1 = m1 > 0 and lim1 or -lim1 end
+				local h00 = 2 * t3 - 3 * t2 + 1
+				local h10 = t3 - 2 * t2 + t
+				local h01 = -2 * t3 + 3 * t2
+				local h11 = t3 - t2
+				return h00 * a + h10 * m0 + h01 * b + h11 * m1
+			end
+		end
+	end
+	return a + (b - a) * t
 end
 
 -- How far along the path (yards) the point nearest (x, y) is, and how far
@@ -206,30 +234,72 @@ end
 Trail.PIVOT = 1.8 -- yards above the feet the camera turns about (default human/standing)
 Trail.CAMERA_FLOOR = 0.3 -- yards above the feet the camera stays when the view is turned up
 Trail.pivotInPlace = false -- the game's Smart Pivot setting, as the painter last read it
+Trail.shoulderOffset = 0 -- ActionCam test_cameraOverShoulder horizontal offset (0 when off)
+Trail.boomFloor = nil -- optional ground height behind the player relative to feet (nil: level)
 
+-- Playable race camera pivot heights (yards above feet), verified against Forever's model tables.
 local RACE_PIVOT = {
 	Gnome = 1.25, Goblin = 1.25, Vulpera = 1.25, Mechagnome = 1.25,
-	Dwarf = 1.55, DarkIronDwarf = 1.55, Scourge = 1.65, BloodElf = 1.7,
-	Tauren = 2.35, HighmountainTauren = 2.35, Draenei = 2.1, LightforgedDraenei = 2.1,
-	NightElf = 2.0, Troll = 2.0, ZandalariTroll = 2.05, Worgen = 2.0, KulTiran = 2.05,
+	Dwarf = 1.55, DarkIronDwarf = 1.55, EarthenDwarf = 1.55,
+	Scourge = 1.65, BloodElf = 1.7, VoidElf = 1.7, Skyborne = 1.72,
+	Orc = 1.85, MagharOrc = 1.85,
+	NightElf = 2.0, Troll = 2.0, ZandalariTroll = 2.05, Worgen = 2.0,
+	KulTiran = 2.05, Pandaren = 2.02, Nightborne = 2.05,
+	Draenei = 2.1, LightforgedDraenei = 2.1,
+	Tauren = 2.35, HighmountainTauren = 2.35,
 }
 
--- Camera pivot height above the character's feet, adjusted for race, swimming and
--- mounts. Returns Trail.PIVOT when the client does not expose race/mount state.
+-- Female model height adjustments for races with notable male/female camera pivot differences.
+local RACE_PIVOT_FEMALE = {
+	Human = 1.72, Orc = 1.75, MagharOrc = 1.75, Dwarf = 1.48, DarkIronDwarf = 1.48,
+	NightElf = 1.92, Tauren = 2.05, HighmountainTauren = 2.05, Draenei = 1.95,
+	LightforgedDraenei = 1.95, Skyborne = 1.66, BloodElf = 1.66, VoidElf = 1.66,
+	Pandaren = 1.90, KulTiran = 1.92,
+}
+
+-- Shapeshift form camera pivot heights from SpellShapeshiftForm / CreatureModelData.
+local FORM_PIVOT = {
+	[1] = 1.20,  -- Cat Form
+	[2] = 2.15,  -- Tree Form
+	[3] = 1.15,  -- Travel Form
+	[4] = 1.10,  -- Aquatic Form
+	[5] = 1.55,  -- Bear Form
+	[8] = 1.55,  -- Dire Bear Form
+	[16] = 1.35, -- Ghost Wolf
+	[22] = 2.30, -- Metamorphosis
+	[31] = 2.25, -- Moonkin Form
+}
+
+-- Camera pivot height above the character's feet, adjusted for race, sex, shapeshift
+-- forms, swimming and mounts. Returns Trail.PIVOT when the client does not expose state.
 function Trail.PivotHeight()
 	local h = Trail.PIVOT
 	if UnitRace then
 		local ok, _, file = pcall(UnitRace, "player")
-		if ok and type(file) == "string" and RACE_PIVOT[file] then h = RACE_PIVOT[file] end
+		if ok and type(file) == "string" then
+			if RACE_PIVOT[file] then h = RACE_PIVOT[file] end
+			if UnitSex and RACE_PIVOT_FEMALE[file] then
+				local sok, sex = pcall(UnitSex, "player")
+				if sok and sex == 3 then h = RACE_PIVOT_FEMALE[file] end
+			end
+		end
 	end
 	if IsSwimming then
 		local ok, swimming = pcall(IsSwimming)
 		if ok and swimming then return 1.1 end
 	end
+	local mounted = false
 	if IsMounted then
-		local ok, mounted = pcall(IsMounted)
-		if ok and mounted then h = h + 0.85 end
+		local ok, m = pcall(IsMounted)
+		if ok and m then mounted = true end
 	end
+	if not mounted and GetShapeshiftFormID then
+		local ok, form = pcall(GetShapeshiftFormID)
+		if ok and type(form) == "number" and FORM_PIVOT[form] then
+			return FORM_PIVOT[form]
+		end
+	end
+	if mounted then h = h + 0.85 end
 	return h
 end
 
@@ -252,22 +322,34 @@ function Trail.Camera(yaw, pitch, zoom, focal, width, height, pivot, out)
 	local cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
 	zoom = zoom and zoom > 0 and zoom or 0
 	local fx, fy, fz = cp * cy, cp * sy, -sp
+	local rx, ry = sy, -cy
 	pivot = pivot or Trail.PIVOT
 	local x, y, z = -zoom * fx, -zoom * fy, pivot - zoom * fz
 	-- Turned up, the boom behind the character would end under the ground, and
-	-- the game keeps the camera above it (level ground taken; the ground is
-	-- never looked at from underneath). With Smart Pivot the camera rests
-	-- where its boom met the ground and turns up there; without, it is drawn in
-	-- along the boom, still looking over the character.
-	local drop = pivot - Trail.CAMERA_FLOOR
-	if fz > 0 and zoom * fz > drop then
+	-- the game keeps the camera above it (level ground, or rising ground behind
+	-- the character when known; the ground is never looked at from underneath).
+	-- With Smart Pivot the camera rests where its boom met the ground and turns
+	-- up there; without, it is drawn in along the boom, still looking over the character.
+	local floorZ = Trail.CAMERA_FLOOR
+	if Trail.boomFloor and Trail.boomFloor > 0 then
+		local bf = Trail.boomFloor + Trail.CAMERA_FLOOR
+		if bf < pivot - 0.15 then floorZ = bf end
+	end
+	local drop = pivot - floorZ
+	if drop > 0 and fz > 0 and zoom * fz > drop then
 		local back = Trail.pivotInPlace and sqrt(zoom * zoom - drop * drop) or drop / fz * cp
-		x, y, z = -back * cy, -back * sy, Trail.CAMERA_FLOOR
+		x, y, z = -back * cy, -back * sy, floorZ
+	end
+	-- ActionCam over-the-shoulder horizontal camera shift (test_cameraOverShoulder).
+	local shoulder = Trail.shoulderOffset
+	if shoulder and shoulder ~= 0 and zoom > 0 then
+		local sc = zoom < 4 and (zoom / 4) or 1
+		x, y = x + rx * shoulder * sc, y + ry * shoulder * sc
 	end
 	out = out or {}
 	out.x, out.y, out.z = x, y, z
 	out.fx, out.fy, out.fz = fx, fy, fz
-	out.rx, out.ry, out.rz = sy, -cy, 0
+	out.rx, out.ry, out.rz = rx, ry, 0
 	out.ux, out.uy, out.uz = sp * cy, sp * sy, cp
 	out.focal, out.w, out.h = focal, width, height
 	return out
@@ -282,6 +364,129 @@ function Trail.Project(cam, x, y, z)
 	local right = vx * cam.rx + vy * cam.ry
 	local up = vx * cam.ux + vy * cam.uy + vz * cam.uz
 	return cam.w / 2 + right / depth * cam.focal, cam.h / 2 + up / depth * cam.focal, depth
+end
+
+-- Smooth position and centered-difference unit normal at `along` yards into `path`
+-- (zero allocations): avoids sudden normal snaps at polyline vertices on curved ribbons.
+function Trail.SmoothPointAt(path, along, span)
+	local wx, wy, nx, ny = Trail.PointAt(path, along)
+	local step = span or 1.5
+	local lo = along - step
+	if lo < 0 then lo = 0 end
+	local hi = along + step
+	if hi > path.total then hi = path.total end
+	if hi - lo > 0.05 then
+		local ax, ay = Trail.PointAt(path, lo)
+		local bx, by = Trail.PointAt(path, hi)
+		local dx, dy = bx - ax, by - ay
+		local len = sqrt(dx * dx + dy * dy)
+		if len > 1e-4 then
+			nx, ny = -dy / len, dx / len
+		end
+	end
+	return wx, wy, nx, ny
+end
+
+-- Projects a 3D ground ribbon quad (near-left, near-right, far-left, far-right relative to the player)
+-- into screen pixels, clipping cleanly against the near plane so segments glide smoothly past the
+-- bottom of the viewport without popping. Returns ULx, ULy, LLx, LLy, URx, URy, LRx, LRy, midDepth, vNear
+-- (vNear in 0..1: 0 when unclipped, >0 when near edge was clipped) or nil when culled/degenerate.
+local RIBBON_NEAR = 0.65
+function Trail.ProjectQuad(cam, nlx, nly, nlz, nrx, nry, nrz, flx, fly, flz, frx, fry, frz)
+	local cx, cy, cz = cam.x, cam.y, cam.z
+	local fx, fy, fz = cam.fx, cam.fy, cam.fz
+	local rx, ry = cam.rx, cam.ry
+	local ux, uy, uz = cam.ux, cam.uy, cam.uz
+	local focal, hw, hh = cam.focal, cam.w * 0.5, cam.h * 0.5
+
+	local vnlx, vnly, vnlz = nlx - cx, nly - cy, nlz - cz
+	local vnrx, vnry, vnrz = nrx - cx, nry - cy, nrz - cz
+	local vflx, vfly, vflz = flx - cx, fly - cy, flz - cz
+	local vfrx, vfry, vfrz = frx - cx, fry - cy, frz - cz
+
+	local dNL = vnlx * fx + vnly * fy + vnlz * fz
+	local dNR = vnrx * fx + vnry * fy + vnrz * fz
+	local dFL = vflx * fx + vfly * fy + vflz * fz
+	local dFR = vfrx * fx + vfry * fy + vfrz * fz
+
+	if dFL < RIBBON_NEAR or dFR < RIBBON_NEAR then return nil end
+
+	local vNear = 0
+	if dNL < RIBBON_NEAR or dNR < RIBBON_NEAR then
+		local tL = dNL < RIBBON_NEAR and (RIBBON_NEAR - dNL) / (dFL - dNL) or 0
+		local tR = dNR < RIBBON_NEAR and (RIBBON_NEAR - dNR) / (dFR - dNR) or 0
+		local t = tL > tR and tL or tR
+		if t >= 0.96 then return nil end
+		vnlx = vnlx + (vflx - vnlx) * t
+		vnly = vnly + (vfly - vnly) * t
+		vnlz = vnlz + (vflz - vnlz) * t
+		vnrx = vnrx + (vfrx - vnrx) * t
+		vnry = vnry + (vfry - vnry) * t
+		vnrz = vnrz + (vfrz - vnrz) * t
+		dNL = dNL + (dFL - dNL) * t
+		dNR = dNR + (dFR - dNR) * t
+		vNear = t
+	end
+
+	local invNL, invNR, invFL, invFR = focal / dNL, focal / dNR, focal / dFL, focal / dFR
+	local llx = hw + (vnlx * rx + vnly * ry) * invNL
+	local lly = hh + (vnlx * ux + vnly * uy + vnlz * uz) * invNL
+	local lrx = hw + (vnrx * rx + vnry * ry) * invNR
+	local lry = hh + (vnrx * ux + vnry * uy + vnrz * uz) * invNR
+	local ulx = hw + (vflx * rx + vfly * ry) * invFL
+	local uly = hh + (vflx * ux + vfly * uy + vflz * uz) * invFL
+	local urx = hw + (vfrx * rx + vfry * ry) * invFR
+	local ury = hh + (vfrx * ux + vfry * uy + vfrz * uz) * invFR
+
+	-- Reject quads completely outside the viewport with a small margin for clean edge clipping.
+	local w, h = cam.w, cam.h
+	if (ulx < -64 and urx < -64 and llx < -64 and lrx < -64)
+		or (ulx > w + 64 and urx > w + 64 and llx > w + 64 and lrx > w + 64)
+		or (uly < -64 and ury < -64 and lly < -64 and lry < -64)
+		or (uly > h + 64 and ury > h + 64 and lly > h + 64 and lry > h + 64) then
+		return nil
+	end
+
+	-- Reject bow-tie / degenerate quads: both triangles (UL,UR,LL) and (UR,LR,LL) must share winding.
+	local c1 = (urx - ulx) * (lly - uly) - (ury - uly) * (llx - ulx)
+	local c2 = (lrx - urx) * (lly - ury) - (lry - ury) * (llx - urx)
+	if abs(c1) < 0.25 or abs(c2) < 0.25 or (c1 > 0) ~= (c2 > 0) then return nil end
+
+	-- Ensure clockwise winding (c < 0 in y-up) so GPU back-face culling can never drop a quad.
+	if c1 > 0 then
+		ulx, urx = urx, ulx
+		uly, ury = ury, uly
+		llx, lrx = lrx, llx
+		lly, lry = lry, lly
+	end
+
+	return ulx, uly, llx, lly, urx, ury, lrx, lry, (dNL + dNR + dFL + dFR) * 0.25, vNear
+end
+
+-- Projects a single 3D ribbon centerline station (x, y, z relative to player) and its unit lateral
+-- direction (nx, ny, nz) at half-width `hw` into screen pixels. Using a tiny 0.20 yd lateral probe
+-- avoids inside-corner self-intersection on sharp bends while preserving exact 3D perspective width
+-- and pitch foreshortening. Returns sx, sy, depth, wx, wy (or nil, depth if behind near plane).
+function Trail.ProjectStation(cam, x, y, z, nx, ny, nz, hw)
+	local vx, vy, vz = x - cam.x, y - cam.y, z - cam.z
+	local fx, fy, fz = cam.fx, cam.fy, cam.fz
+	local depth = vx * fx + vy * fy + vz * fz
+	if depth < RIBBON_NEAR then return nil, depth end
+	local rx, ry = cam.rx, cam.ry
+	local ux, uy, uz = cam.ux, cam.uy, cam.uz
+	local focal, cx, cy = cam.focal, cam.w * 0.5, cam.h * 0.5
+	local invD = focal / depth
+	local sx = cx + (vx * rx + vy * ry) * invD
+	local sy = cy + (vx * ux + vy * uy + vz * uz) * invD
+	local probe = 0.20
+	local px, py, pz = vx + nx * probe, vy + ny * probe, vz + nz * probe
+	local dP = px * fx + py * fy + pz * fz
+	if dP < RIBBON_NEAR then dP = depth end
+	local invP = focal / dP
+	local psx = cx + (px * rx + py * ry) * invP
+	local psy = cy + (px * ux + py * uy + pz * uz) * invP
+	local scale = hw / probe
+	return sx, sy, depth, (psx - sx) * scale, (psy - sy) * scale
 end
 
 -- The height at which the point above (x, y) shows on screen row sy, or nil

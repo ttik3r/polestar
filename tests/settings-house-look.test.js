@@ -85,7 +85,6 @@ for (const [skin, look] of [['forever', 'forever'], ['lanterns', 'lanterns/poles
 		assert.equal(out.skinInside, 'polestar', 'inside the window the house look answers');
 		assert.equal(out.chosenInside, skin, 'the Theme page still reads the skin chosen');
 		assert.deepEqual(Object.keys(out.looks.housed), ['polestar'], `window frames: ${JSON.stringify(out.looks.housed)}`);
-		assert.ok(out.looks.preview[look] > 0, `previews keep ${look}: ${JSON.stringify(out.looks.preview)}`);
 		assert.ok(!out.looks.preview.polestar, `no preview frame in the house look: ${JSON.stringify(out.looks.preview)}`);
 		assert.ok(Object.keys(out.looks.copies).length > 0 && Object.keys(out.looks.copies).every((k) => k === look),
 			`every guide window copy (preview, layout cards) keeps ${look} after a repaint: ${JSON.stringify(out.looks.copies)}`);

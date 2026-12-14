@@ -9,13 +9,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { tool } = require('./helpers/commands');
 const [media, skipMedia] = tool('media/skin-addons.js');
+const [tgaLib] = tool('lib/tga.js');
 const { tmpdir } = require('./helpers/tmp');
 
 function readTGA(file) {
-	const b = fs.readFileSync(file);
-	const width = b.readUInt16LE(12);
-	const height = b.readUInt16LE(14);
-	return { width, height, alpha: (x, y) => b[18 + (y * width + x) * 4 + 3] / 255 };
+	const t = tgaLib.decodeTGA(fs.readFileSync(file));
+	return { width: t.width, height: t.height, alpha: (x, y) => t.rgba[(y * t.width + x) * 4 + 3] / 255 };
 }
 
 // The rim's line across the cap's middle row, in pixels of coverage.

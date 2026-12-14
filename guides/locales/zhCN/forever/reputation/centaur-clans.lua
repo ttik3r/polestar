@@ -117,8 +117,9 @@ return {
 	-- Step 15: Gelkis: Test Your Theory
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "吉尔吉斯：{quest:93045}",
-	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据，{npc:5397} 会给你她的法杖和一颗 {item:6071}。把两者组合成 {item:258661}，带到村子正东边不远的池塘旁，在仪式地点解除 {item:255945} 上的诅咒。然后继续向东找 {npc:253177}。",
+	-- {npc:5397} Uthek the Wise · {item:256057} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
+	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据，{npc:5397} 会给你她的法杖和一颗 {item:6071}。把两者组合成 {item:258661}，带到村子正东边不远的池塘旁，在仪式地点解除 {item:255945} 上的诅咒。然后继续向东找 {npc:253177}。"
+	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "在水池旁驱散{item:255945}的诅咒",
 
@@ -150,8 +151,10 @@ return {
 	-- {area:16675} Magram Front · {area:16676} Outcast Hideaway · {npc:254040} Rokren · {npc:253177} Nerlokh
 	-- plural, as words: Outcast Necrokhans = {npc:253275} Outcast Necrokhan
 	["From the quest data: walk into the Magram camp at the {area:16675}, then south-west into the {area:16676}, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there {npc:254040}, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell {npc:253177}."] = "根据任务数据：走进{area:16675}的玛格拉姆营地，再向西南进入{area:16676}，那里有45级精英流放者死灵可汗把守。那里的一顶帐篷中，被流放者关押的吉尔吉斯人{npc:254040}请你救他出去：护送他离开藏身处，然后告诉{npc:253177}。",
-	-- {npc:254040} Rokren
-	["escort {npc:254040} out of the hideaway"] = "护送{npc:254040}离开藏身处",
+	-- {npc:254040} Rokren · {area:16676} Outcast Hideaway
+	["Escort {npc:254040} out of the {area:16676}"] = "",
+	-- {area:16676} Outcast Hideaway
+	["investigate the {area:16676}"] = "",
 
 	-- Step 20: Gelkis: Nerlokh's last order
 	-- {npc:253177} Nerlokh
@@ -211,6 +214,8 @@ return {
 	-- {quest:1371} Gizmo for Warug · {npc:253139} Gorhak · {quest:92811} Economic Warfare · {quest:93224} Carved Centaur Totems · {zone:1443} Desolace · {npc:5398} Warug · {quest:92743} A Conqueror's Crown · {item:254392} Conqueror's Helm · {zone:1418} Badlands · {quest:92841} Valley of Bones
 	-- plural, as words: Greater Shadow Protection Potions = {item:13459} Greater Shadow Protection Potion · Massive Iron Axes = {item:3855} Massive Iron Axe
 	["Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with {quest:1371}), so 2,000 to 3,000 to go. {npc:253139}'s {quest:92811} takes 5 {quest:93224} for 750, again and again; the Maraudine centaurs (level 36-40) of western {zone:1443} drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). {npc:5398}'s {quest:92743} (1,000) is no craft order: he wants a {item:254392} from a crypt in the {zone:1418}, and Forever's quest pages put it in his chain before the {quest:92841}, so bring it before you reach Honored. Legacy Diplomat adds up to 10%."] = "友善到尊敬需要 6,000 点；完成部族任务后大约已有 3,000 点（做了 {quest:1371} 则有 4,000 点），还差 2,000 至 3,000 点。{npc:253139} 的 {quest:92811} 可反复交还，每次收取 5 个 {quest:93224}，奖励 750 点；图腾由 {zone:1443} 西部的玛洛迪半人马（36-40 级）掉落，不绑定，也可以从拍卖行购买。击杀吉尔吉斯每名增加 20 点，但无限的击杀数据表明，到友善末尾、差 1 点尊敬时就会停止。友善后村里有两个制造订单，每个奖励 1,000 点：米尔达 要 3 瓶强效暗影防护药水，格罗尔卡 要 2 把巨型铁斧（锻造）。{npc:5398} 的 {quest:92743}（1,000 点）不是制造订单：他需要 {zone:1418} 一处墓穴里的 {item:254392}，无限任务页面将它放在 {quest:92841} 之前的任务链中，所以尊敬前就带来。传承天赋“外交家”最多额外提高 10%。",
+	-- {item:254392} Conqueror's Helm · {zone:1418} Badlands
+	["{item:254392}, in a crypt in the {zone:1418}"] = "",
 
 	-- Step 29: Magram: Warug sends you to the valley
 	-- {npc:5398} Warug
@@ -247,6 +252,8 @@ return {
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
 	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "根据任务数据，用 {npc:253136} 的 {item:254870} 唤起他摆在哨点正东边不远的山丘上的两具骷髅。从新生的亡灵劫掠者身上获取被强力诅咒的骨头。",
+	-- {npc:253136} Orgrul
+	["on the hill just east of {npc:253136}'s post"] = "",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "精心诅咒的骨头：新生的亡灵劫掠者",
 
@@ -329,8 +336,10 @@ return {
 	-- ["From the quest data: south-east of {npc:253136}, in the heart of the valley, the Magram keep Gelkis Captives: kill five. The {npc:253446} there are failed summons stuck in the ground: raise ten with the Enhanced Necromancy Staff Orgrul gave you, and kill the ones that fight back. Corpsefeeders, elite and level 45, walk the valley and attack anyone; the Magram Necrokhans, elite too, leave a friend of the Magram alone."] = "根据任务数据：在{npc:253136}东南方的山谷中心，玛格拉姆关押着吉尔吉斯俘虏：杀死五名。那里的{npc:253446}是卡在地里的失败召唤物：用奥格鲁尔给你的强化死灵法杖复活十具，并杀死反抗的那些。食尸者（45级，精英）在山谷中走动，会攻击任何人；同为精英的玛格拉姆死灵可汗不会理会玛格拉姆的朋友。",
 	-- ["From the quest data: {npc:253136} gives you a {item:254870}. He laid out two skeletons on the hill just east of his post: put the staff to use there, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "根据任务数据：{npc:253136}会给你一根{item:254870}。他在哨点东边不远的山丘上摆好了两具骷髅：在那里使用法杖，新生的亡灵劫掠者会给你精心诅咒的骨头。",
 	-- ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据：{npc:5397}会给你她的法杖和一颗{item:6071}。把它们组合成{item:256061}，带到村子东边不远处水池旁的仪式地点，驱散{item:255945}上的诅咒。然后再向东去找{npc:253177}。",
+	-- ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据，{npc:5397} 会给你她的法杖和一颗 {item:6071}。把两者组合成 {item:258661}，带到村子正东边不远的池塘旁，在仪式地点解除 {item:255945} 上的诅咒。然后继续向东找 {npc:253177}。",
 	-- ["Gelkis: the {quest:93034}"] = "吉尔吉斯：{quest:93034}",
 	-- ["Magram: the {quest:92841}"] = "玛格拉姆：{quest:92841}",
 	-- ["The Gelkis (south-west {zone:1443}) and the Magram (south-east) are at war: every kill of one clan gives the other 20 and costs its own clan 100, so you can only climb with one. Both start Neutral. Forever's quests are worth far more than kills now, and the choice quests no longer cost the other clan anything. Alliance: {npc:5396} at {area:608} offers {quest:1382} (Gelkis) and {quest:1385} (Magram). Horde: {npc:5412}, east of Shadowprey, offers {quest:1368} and {quest:1367}. Take the one of your clan and its Buying Friendship (3,000 for carrying a tote of totems), then tick the task. The guide goes on with the Gelkis; take the Magram's quests instead and it jumps to the Magram half. Do the clan's quests by level 50 if you can: in Classic a quest pays less once it is 6 or more levels below you, down to a fifth."] = "吉尔吉斯（{zone:1443} 西南）与玛格拉姆（东南）正在交战：每杀一名某部族成员，会给另一部族增加 20 点声望，同时扣除被杀部族 100 点，因此只能提升其中一方。两者初始都是中立。现在无限的任务奖励远高于击杀，而且选择部族的任务已不会扣除另一方声望。联盟：{area:608} 的 {npc:5396} 提供 {quest:1382}（吉尔吉斯）和 {quest:1385}（玛格拉姆）。部落：葬影村东边的 {npc:5412} 提供 {quest:1368} 和 {quest:1367}。接受所选部族的任务及其“收买友谊”任务（携带一袋图腾，奖励 3,000 点），然后勾选此项。指南接下来按吉尔吉斯路线进行；改接玛格拉姆任务，就会跳到玛格拉姆部分。尽量在 50 级之前完成部族任务：经典怀旧服中，任务等级比你低 6 级及以上时，奖励会减少，最低只有五分之一。",
+	-- ["escort {npc:254040} out of the hideaway"] = "护送{npc:254040}离开藏身处",
 	-- ["three Tears of Theradras"] = "三颗瑟莱德丝之泪",
 }

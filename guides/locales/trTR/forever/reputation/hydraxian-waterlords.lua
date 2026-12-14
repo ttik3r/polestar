@@ -21,8 +21,9 @@ return {
 	["{npc:9017}, {area:1584}: 15, group up"] = "{npc:9017}, {area:1584}: 15, grup kur",
 
 	-- Step 2: Pyroguard Emberseer
-	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain · {item:12344} Seal of Ascension
-	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}, {area:254} içindeki Upper Blackrock Spire'da bir boss: en fazla on kişilik grup ve kapıyı açmak için birinde {item:12344} olması gerekir. Honored'da 12.000'in 11.999'una kadar öldürme başına 50 itibar verir.",
+	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain
+	-- was: ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}, {area:254} içindeki Upper Blackrock Spire'da bir boss: en fazla on kişilik grup ve kapıyı açmak için birinde {item:12344} olması gerekir. Honored'da 12.000'in 11.999'una kadar öldürme başına 50 itibar verir."
+	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "",
 	-- {npc:9816} Pyroguard Emberseer
 	["{npc:9816}: raid of ten"] = "{npc:9816}: on kişilik raid",
 
@@ -48,4 +49,7 @@ return {
 	["{area:2717} to Exalted"] = "Exalted'a kadar {area:2717}",
 	-- {npc:11988} Golemagg the Incinerator · {npc:11502} Ragnaros
 	["Revered to Exalted is 21,000 reputation. The trash has stopped, but all nine bosses still pay while you are Revered: 100 each from the seven, 150 from {npc:11988} and 200 from {npc:11502}, 1,050 a clear: about 20 clears. The seven stop at 20,999 of 21,000 Revered, so the last point comes from {npc:11988} or {npc:11502}, and from Exalted on only those two pay."] = "Revered'den Exalted'a 21.000 itibar. Trash artık sayılmaz, ama Revered iken dokuz boss'un hepsi hâlâ itibar verir: yedisinden tanesi 100, {npc:11988}'dan 150 ve {npc:11502}'tan 200; temizlik başına 1.050: yaklaşık 20 temizlik. Yedisi Revered'de 21.000'in 20.999'unda durur, bu yüzden son puan {npc:11988}'dan ya da {npc:11502}'tan gelir ve Exalted'dan itibaren yalnızca bu ikisi itibar verir.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}, {area:254} içindeki Upper Blackrock Spire'da bir boss: en fazla on kişilik grup ve kapıyı açmak için birinde {item:12344} olması gerekir. Honored'da 12.000'in 11.999'una kadar öldürme başına 50 itibar verir.",
 }

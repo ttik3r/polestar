@@ -65,7 +65,10 @@ end
 
 local function owned(item)
 	if not (type(item) == "table" and item.id) then return 0 end
-	return ns.Compat.GetItemCount(item.id, true) or 0
+	local count = ns.Compat.GetItemCount(item.id, true) or 0
+	-- Equipped items (e.g. Drakefire Amulet in the neck slot) are not counted by GetItemCount in Classic/Forever.
+	if count == 0 and ns.Compat.IsItemEquipped and ns.Compat.IsItemEquipped(item.id) then return 1 end
+	return count
 end
 
 local NOT_YOURS = { faction = true, race = true, class = true }
@@ -132,43 +135,100 @@ function Dungeons.AttunementState(a)
 	for _, s in ipairs(a.steps or {}) do
 		if s.kind == "quest" and s.startItem then starts[s.startItem.id] = s.id end
 	end
+	local byId = {}
+	for i, s in ipairs(a.steps or {}) do
+		if s.kind == "quest" then byId[s.id] = i end
+	end
 	for i, s in ipairs(a.steps or {}) do
 		if s.kind == "quest" then
 			states[i] = questState(s, p)
 		elseif s.kind == "rep" then
 			states[i] = standing(s.faction) >= (s.standing or 0) and "done" or "open"
+		elseif s.kind == "use" then
+			local have = (s.item and a.item and s.item.id == a.item.id) and count or owned(s.item)
+			if have > 0 then
+				states[i] = "done"
+			elseif s.from and owned(s.from) == 0 then
+				states[i] = "locked"
+			else
+				states[i] = "open"
+			end
 		else
 			local q = s.item and starts[s.item.id]
 			local have = (s.item and a.item and s.item.id == a.item.id) and count or owned(s.item)
-			states[i] = (have > 0 or (q and (done(q) or inLog(q)))) and "done" or "open"
+			if have > 0 or (q and (done(q) or inLog(q))) then
+				states[i] = "done"
+			else
+				states[i] = "open"
+			end
 		end
 	end
-	-- Alternatives: a done one settles the rest of its group.
-	local byId = {}
-	for i, s in ipairs(a.steps or {}) do
-		if s.kind == "quest" then byId[s.id] = i end
-	end
+	-- Alternatives: a done or in-progress alternative settles the rest of its group.
+	local ACTIVE = { done = true, ready = true, log = true }
 	for _, s in ipairs(a.steps or {}) do
 		local any = s.kind == "quest" and s.afterAny or {}
 		if #any > 1 then
 			local hit = false
-			for _, pid in ipairs(any) do hit = hit or done(pid) end
+			for _, pid in ipairs(any) do
+				local j = byId[pid]
+				hit = hit or done(pid) or (j and ACTIVE[states[j]])
+			end
 			if hit then
 				for _, pid in ipairs(any) do
 					local j = byId[pid]
-					if j and states[j] ~= "done" then states[j] = "skip" end
+					if j and not ACTIVE[states[j]] and states[j] ~= "na" then states[j] = "skip" end
 				end
 			end
 		end
 	end
+	-- A downstream quest already done, ready, or in the log skips uncompleted ancestors
+	-- that no other uncompleted non-skipped step still waits on.
+	local neededByOpen = {}
+	for i, s in ipairs(a.steps or {}) do
+		if s.kind == "quest" and not ACTIVE[states[i]] and states[i] ~= "na" and states[i] ~= "skip" then
+			for _, pid in ipairs(s.after or {}) do neededByOpen[pid] = true end
+			for _, pid in ipairs(s.afterAny or {}) do neededByOpen[pid] = true end
+		end
+	end
+	local function skipAncestors(s)
+		for _, list in ipairs({ s.after or {}, s.afterAny or {} }) do
+			for _, pid in ipairs(list) do
+				local j = byId[pid]
+				if j and not ACTIVE[states[j]] and states[j] ~= "na" and states[j] ~= "skip" and not neededByOpen[pid] then
+					states[j] = "skip"
+					skipAncestors(a.steps[j])
+				end
+			end
+		end
+	end
+	for i, s in ipairs(a.steps or {}) do
+		if s.kind == "quest" and ACTIVE[states[i]] then skipAncestors(s) end
+	end
+	-- A drop/object step for a quest's startItem mirrors its quest's locked/level/skip state.
+	for i, s in ipairs(a.steps or {}) do
+		if (s.kind == "drop" or s.kind == "object") and states[i] == "open" then
+			local q = s.item and starts[s.item.id]
+			local qi = q and byId[q]
+			local qs = qi and states[qi]
+			if qs == "locked" or qs == "level" or qs == "skip" then states[i] = qs end
+		end
+	end
 	local goals, goalsDone, anyDone = 0, 0, false
+	local acceptGoals, acceptTurnedIn = 0, 0
 	for i, s in ipairs(a.steps or {}) do
 		if s.kind == "quest" and s.goal and states[i] ~= "na" then
 			goals = goals + 1
 			if states[i] == "done" then goalsDone, anyDone = goalsDone + 1, true end
+			if s.accept then
+				acceptGoals = acceptGoals + 1
+				if done(s.id) then acceptTurnedIn = acceptTurnedIn + 1 end
+			end
 		end
 	end
 	local goalDone = goals > 0 and (a.any and anyDone or goalsDone == goals) or false
+	-- An `onAccept` key (e.g. Dalaran Sewer Key from Heart of Disruption) is a quest-provided item
+	-- consumed when the non-repeatable quest is turned in: once turned in, mark done instead of "Not in your bags".
+	local consumed = acceptGoals > 0 and (a.any and acceptTurnedIn > 0 or acceptTurnedIn == acceptGoals) or false
 	if a.any then
 		local pick = anyDone and nil or chosenGoal(a, states)
 		for i, s in ipairs(a.steps or {}) do
@@ -177,17 +237,20 @@ function Dungeons.AttunementState(a)
 	end
 	local isDone
 	if a.item and a.kind ~= "attunement" then
-		isDone = count > 0
+		isDone = count > 0 or consumed
 	else
 		isDone = goalDone
 	end
 	local st = { done = isDone, owned = a.item and count > 0 or nil, count = count, goalDone = goalDone, steps = {}, left = 0 }
+	local countedDrop = {}
 	for i, s in ipairs(a.steps or {}) do
 		local state = states[i]
 		if isDone and TODO[state] then state = "skip" end
 		st.steps[i] = { step = s, state = state }
 		if TODO[state] then
-			st.left = st.left + 1
+			local dup = (s.kind == "drop" or s.kind == "object") and s.item and countedDrop[s.item.id]
+			if (s.kind == "drop" or s.kind == "object") and s.item then countedDrop[s.item.id] = true end
+			if not dup then st.left = st.left + 1 end
 			if not st.next and state ~= "locked" then st.next = i end
 		end
 	end
@@ -298,6 +361,34 @@ end
 local function questStops(a, st, p, from, inside)
 	local Lk, C = LK(), ns.Codex
 	local stops, byId = {}, {}
+	-- When a step accepts any of several alternative quests (`afterAny`, e.g. 6403 or 99435 for The Dragon's Eye)
+	-- and none is done or in progress yet, schedule only the first available alternative so the guide does not
+	-- run mutually exclusive twins back-to-back.
+	local skipAlt = {}
+	local stateById = {}
+	for _, e in ipairs(st.steps) do
+		if e.step.kind == "quest" then stateById[e.step.id] = e.state end
+	end
+	for _, e in ipairs(st.steps) do
+		local any = e.step.kind == "quest" and e.step.afterAny or {}
+		if #any > 1 then
+			local chosen
+			for _, pid in ipairs(any) do
+				local ps = stateById[pid]
+				if ps == "ready" or ps == "log" then chosen = pid; break end
+			end
+			if not chosen then
+				for _, pid in ipairs(any) do
+					if TODO[stateById[pid]] then chosen = pid; break end
+				end
+			end
+			if chosen then
+				for _, pid in ipairs(any) do
+					if pid ~= chosen then skipAlt[pid] = true end
+				end
+			end
+		end
+	end
 	local function add(rec, deps)
 		if byId[rec.id] then return byId[rec.id] end
 		local start = questPoint(rec.start, from, inside)
@@ -308,7 +399,7 @@ local function questStops(a, st, p, from, inside)
 	end
 	for i, e in ipairs(st.steps) do
 		local s = e.step
-		if s.kind == "quest" and TODO[e.state] then
+		if s.kind == "quest" and TODO[e.state] and not skipAlt[s.id] then
 			local rec = C.Quest(s.id)
 			if rec then
 				local deps = {}

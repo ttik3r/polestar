@@ -12,7 +12,7 @@ return {
 	-- {faction:2587} Durotar Supply and Logistics
 	["{faction:2587} camp"] = "{faction:2587} kampı",
 
-	-- Step 2: Pack Kodo
+	-- Step 2: Reins of the Pack Kodo
 	["The reins need level 60 and Journeyman Riding to ride (Forever client); you can buy them earlier."] = "Dizginlerle binmek için 60. seviye ve Journeyman Riding gerekir (Forever istemcisi); onları daha önce satın alabilirsin.",
 	["6,000 Merchant's Favor"] = "6.000 Merchant's Favor",
 }

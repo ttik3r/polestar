@@ -144,3 +144,81 @@ test('Gamepad: the Play next card is one clickable stop that carries its guide (
 		emit({ psGuide = c.psGuide and c.psGuide.id, clickable = c:GetScript("OnClick") ~= nil })`);
 	assert.deepEqual(out, { psGuide: 'forever/alliance/human/01-elwynn-forest', clickable: true });
 });
+
+test('Active unfinished leveling guide still fits the player level: no Play next card, Suggested tag, or details lead for an overlapping guide', () => {
+	const [out] = run(`${HEAD}
+		-- Level 12 fits both Elwynn Forest (1-13) and Westfall (12-17); Westfall ranks first in suggestions.
+		uistub.player.level = 12
+		uistub.suggestions = { WEST, ELW }
+		uistub.openTabs({ { ELW, 3 } }, 1)
+		UI.ShowPicker()
+		local home = state()
+		P.SetCategory("Leveling")
+		P.Select(WEST)
+		local browse = state()
+		local band = P.FolderOf(WEST)
+		P.SetCollapsed(band, true)
+		P.Render()
+		local folded = state()
+		emit({ home = home, browse = browse, folded = folded })`);
+	for (const k of ['home', 'browse', 'folded']) {
+		assert.equal(out[k].pn, undefined, `${k}: no PlayNext while active leveling guide fits`);
+		assert.equal(out[k].card, false, `${k}: no Play next card`);
+		assert.equal(out[k].tag, 0, `${k}: no Suggested chip`);
+		assert.equal(out[k].lead, 0, `${k}: no Suggested for you details lead`);
+	}
+});
+
+test('Play next returns when the active leveling guide is outleveled, finished, passed, or when a non-leveling tab is active', () => {
+	const [out] = run(`${HEAD}
+		-- Outleveled: level 14 is past Elwynn Forest (1-13) while Westfall (12-17) still fits.
+		uistub.player.level = 14
+		uistub.suggestions = { WEST }
+		uistub.openTabs({ { ELW, 3 } }, 1)
+		UI.ShowPicker()
+		local outleveledHome = state()
+		P.SetCategory("Leveling")
+		local outleveledBrowse = state()
+
+		-- Finished: level 12, active Elwynn Forest completed.
+		uistub.player.level = 12
+		uistub.suggestions = { WEST, ELW }
+		uistub.openTabs({ { ELW, 3 } }, 1)
+		uistub.complete()
+		P.SetView("home")
+		P.Render()
+		local doneHome = state()
+		P.SetCategory("Leveling")
+		local doneBrowse = state()
+
+		-- Passed: level 12, active Elwynn Forest in passed state.
+		uistub.passed[ELW] = 2
+		P.SetView("home")
+		P.Render()
+		local passedHome = state()
+		uistub.passed[ELW] = nil
+
+		-- Non-leveling active tab: Tailoring active while Elwynn Forest is only in a background tab.
+		uistub.openTabs({ { ELW, 3 }, { uistub.tailoring, 2 } }, 2)
+		P.SetView("home")
+		P.Render()
+		local profHome = state()
+		P.SetCategory("Leveling")
+		local profBrowse = state()
+
+		emit({
+			outleveledHome = outleveledHome, outleveledBrowse = outleveledBrowse,
+			doneHome = doneHome, doneBrowse = doneBrowse,
+			passedHome = passedHome,
+			profHome = profHome, profBrowse = profBrowse,
+		})`);
+	for (const k of ['outleveledHome', 'doneHome', 'passedHome', 'profHome']) {
+		assert.equal(out[k].pn, 'forever/alliance/02-westfall', `${k}: Westfall suggested`);
+		assert.equal(out[k].card, true, `${k}: Play next card shown on Home`);
+	}
+	for (const k of ['outleveledBrowse', 'doneBrowse', 'profBrowse']) {
+		assert.equal(out[k].pn, 'forever/alliance/02-westfall', `${k}: Westfall suggested`);
+		assert.equal(out[k].card, true, `${k}: Play next card shown in Browse`);
+		assert.equal(out[k].tag, 1, `${k}: Suggested chip shown in Browse`);
+	}
+});

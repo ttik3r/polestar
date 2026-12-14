@@ -33,28 +33,36 @@ return {
 	["At 8 {npc:246152} in {area:159} sends you to the order's keep on the west coast. {quest:91317} in {area:16881} and the crypt under it hit hard at 8-9: come at 10 or later."] = "8. seviyede {area:159}'deki {npc:246152}, seni batı kıyısındaki tarikatın kalesine gönderir. {area:16881}'de ve altındaki mahzende {quest:91317} 8-9. seviyedeki bir karaktere sert vurur: 10. seviyede ya da daha sonra gel.",
 
 	-- Step 5: Bandarion Keep
-	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
-	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602}, {area:156}'in kuzeybatısındaki yamaçlardadır (batıya giden yol 29,46 yakınında başlar). {npc:246349} kapıda bekler. Kalenin eğitmeni {npc:246389} ve ahır ustası {npc:259190}, onun hemen güneyinde, ormanın kenarında durur. Sana ancak 10. seviyeden itibaren ve kaledeki Leonid'den alınan {quest:96896} görevinden sonra iş verirler; bu görev, {area:159}'in güneydoğusunda başlayan {npc:267009} zincirinin sonudur. Görevlerini gördüğünde al.",
+	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels
+	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate."] = "",
 
-	-- Step 6: Murlocs at the Gates
-	-- {area:16881} Shadowvale
-	["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Vile Fin murloc'ları (seviye 9-11) kalenin doğusundaki yol boyunca yamaçlarda ve güneybatıdaki gölün çevresindeki kamplarda, {area:16881}'e inen yolda pusuda bekler.",
+	-- Step 6: Hilda the Breaker and Ephram Barbaro
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
+	["{npc:246389} and {npc:259190}"] = "{npc:246389} ve {npc:259190}",
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
+	-- was: ["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602}, {area:156}'in kuzeybatısındaki yamaçlardadır (batıya giden yol 29,46 yakınında başlar). {npc:246349} kapıda bekler. Kalenin eğitmeni {npc:246389} ve ahır ustası {npc:259190}, onun hemen güneyinde, ormanın kenarında durur. Sana ancak 10. seviyeden itibaren ve kaledeki Leonid'den alınan {quest:96896} görevinden sonra iş verirler; bu görev, {area:159}'in güneydoğusunda başlayan {npc:267009} zincirinin sonudur. Görevlerini gördüğünde al."
+	["{npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of the gate. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "",
+
+	-- Step 7: Murlocs at the Gates
+	-- {npc:246349} Breton Samuels · {area:16881} Shadowvale
+	-- was: ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Vile Fin murloc'ları (seviye 9-11) kalenin doğusundaki yol boyunca yamaçlarda ve güneybatıdaki gölün çevresindeki kamplarda, {area:16881}'e inen yolda pusuda bekler."
+	["{npc:246349} at the gate sends you after the Vile Fin murlocs (level 9-11) on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "",
 	-- plural, as words: Vile Fin Attackers = {npc:250283} Vile Fin Attacker
 	["Vile Fin Attackers x8"] = "Vile Fin Attackers x8",
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
 	["Vile Fin Seers x8"] = "Vile Fin Seers x8",
 
-	-- Step 7: Touring the Grounds
+	-- Step 8: Touring the Grounds
 	-- {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:246394} Ander Solliden · {npc:246393} Jorin Croge · {npc:246378} Danitha Morr
 	["{npc:246349} gives you a weapon, then sends you round the keep to speak with four of its people: {npc:246389} just south of the gate, {npc:246394}, the lookout, who walks the road south-east of the keep, then {npc:246393} and {npc:246378} inside the keep. Pick the conversation option with each."] = "{npc:246349} sana bir silah verir, sonra kalenin dört kişisiyle konuşman için seni kalenin çevresinde dolaştırır: kapının hemen güneyindeki {npc:246389}, kalenin güneydoğusundaki yolda devriye gezen gözcü {npc:246394}, sonra kalenin içindeki {npc:246393} ve {npc:246378}. Her biriyle konuşma seçeneğini seç.",
 	-- {npc:246349} Breton Samuels · {item:246164} Skullthumper · {item:246165} Driftwood Smasher
 	["{npc:246349}: {item:246164} or {item:246165}"] = "{npc:246349}: {item:246164} ya da {item:246165}",
 
-	-- Step 8: Danitha Morr
+	-- Step 9: Danitha Morr
 	-- {npc:246378} Danitha Morr · {npc:246393} Jorin Croge · {quest:91317} The Tarnished
 	["{npc:246378} leads the order from inside the keep; {npc:246393} stands beside it. {quest:91317} need level 9."] = "{npc:246378}, tarikatı kalenin içinden yönetir; {npc:246393} yanında durur. {quest:91317} görevi 9. seviye ister.",
 
-	-- Step 9: Shadowvale
+	-- Step 10: Shadowvale
 	-- {quest:91317} The Tarnished · {area:16881} Shadowvale · {area:16616} Whispering Forest · {npc:259431} Rudolph Gelhardt
 	["{quest:91317} (level 8-9) hold the ruined village of {area:16881} in the {area:16616}, south-west of the keep. Commander {npc:259431} (level 10) stands on the upper floor of a house, with Drudges below him: clear the ground floor first."] = "{quest:91317} (seviye 8-9), kalenin güneybatısında, {area:16616} içindeki yıkık {area:16881} köyünü tutar. Commander {npc:259431} (seviye 10) bir evin üst katında durur, altında Drudge'lar var: önce zemin katı temizle.",
 	-- plural, as words: Tarnished Drudges = {npc:259434} Tarnished Drudge
@@ -62,7 +70,7 @@ return {
 	-- plural, as words: Tarnished Zealots = {npc:259433} Tarnished Zealot
 	["Tarnished Zealots x6"] = "Tarnished Zealots x6",
 
-	-- Step 10: The crypt under Shadowvale
+	-- Step 11: The crypt under Shadowvale
 	-- {area:16881} Shadowvale
 	["The crypt under {area:16881}"] = "{area:16881}'in altındaki mahzen",
 	-- {item:246213} Sturdy Lumber · {npc:260396} Whispering Horror
@@ -71,7 +79,7 @@ return {
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
 	["Lumber Piles, in the cellar: the way down is here"] = "Lumber Pile'lar, mahzende: aşağı inen yol burada",
 
-	-- Step 11: Hilda the Breaker's bones
+	-- Step 12: Hilda the Breaker's bones
 	-- {npc:246389} Hilda the Breaker
 	["{npc:246389}'s bones"] = "{npc:246389}'ın kemikleri",
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher · Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
@@ -79,41 +87,41 @@ return {
 	-- plural, as words: Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
 	["Faintly Glowing Bones x6"] = "Faintly Glowing Bones x6",
 
-	-- Step 12: Ephram Barbaro's crystal
+	-- Step 13: Ephram Barbaro's crystal
 	-- {npc:259190} Ephram Barbaro
 	["{npc:259190}'s crystal"] = "{npc:259190}'nun kristali",
 	-- {item:286269} Glowing Crystal Fragment
 	["The {item:286269}, a green crystal, lies on the floor in the left-hand part of the crypt."] = "Yeşil bir kristal olan {item:286269}, mahzenin sol tarafında yerde durur.",
 
-	-- Step 13: Back to the keep
+	-- Step 14: Back to the keep
 	["Back to the keep"] = "Kaleye dön",
 	-- {npc:246378} Danitha Morr · {npc:259431} Rudolph Gelhardt
 	["{npc:246378} hands you {npc:259431}'s head for Sylvanas: keep it in your bags, it is what you hand in."] = "{npc:246378}, Sylvanas için sana {npc:259431}'ın kafasını verir: çantalarında sakla, teslim edeceğin şey o.",
 
-	-- Step 14: Hilda the Breaker
+	-- Step 15: Hilda the Breaker
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190} wait at the forest's edge south of the gate."] = "{npc:246389} ve {npc:259190}, kapının güneyinde, ormanın kenarında bekler.",
 
-	-- Step 15: Ephram Barbaro
+	-- Step 16: Ephram Barbaro
 	-- {npc:259190} Ephram Barbaro · {npc:246389} Hilda the Breaker
 	["{npc:259190} waits at the forest's edge south of the gate, a few steps west of {npc:246389}."] = "{npc:259190}, kapının güneyinde, ormanın kenarında, {npc:246389}'ın birkaç adım batısında bekler.",
 
-	-- Step 16: A Lesson in Divinity
+	-- Step 17: A Lesson in Divinity
 	-- {npc:246378} Danitha Morr · {item:2589} Linen Cloth · {zone:1458} Undercity
 	["{npc:246378} offers the first Lesson in Divinity at level 12. Bring 10 {item:2589} if you have it: the {zone:1458} asks for it next."] = "{npc:246378}, ilk Lesson in Divinity görevini 12. seviyede verir. Varsa 10 {item:2589} getir: sıradaki adımda {zone:1458} onu ister.",
 
-	-- Step 17: The Undercity
+	-- Step 18: The Undercity
 	-- {area:159} Brill · {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {npc:10181} Lady Sylvanas Windrunner · {object:36126} Royal Quarter · {npc:257648} Tanis Alderwood · {object:36078} Trade Quarter
 	["Walk south from {area:159} to the {area:153} and down into the {zone:1458}. {npc:10181} holds court in the {object:36126}; {npc:257648} begs in the {object:36078}."] = "{area:159}'den güneye, {area:153}'a yürü ve {zone:1458}'ye in. {npc:10181}, {object:36126}'da hüküm sürer; {npc:257648}, {object:36078}'da dilenir.",
 
-	-- Step 18: Linen Cloth
+	-- Step 19: Linen Cloth
 	-- {npc:257648} Tanis Alderwood · {item:2589} Linen Cloth
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["{npc:257648} needs 10 {item:2589}. Humanoids drop it: the Scarlet Zealots and Friars of the glades about three kills in ten. The Undercity Auction House sells it too."] = "{npc:257648} 10 {item:2589} ister. İnsansılar düşürür: Glades'deki Scarlet Zealot ve Friar'lar yaklaşık on öldürmede üç. Undercity Auction House'ta da satılır.",
 	-- {item:2589} Linen Cloth
 	["{item:2589} x10"] = "{item:2589} x10",
 
-	-- Step 20: The Symbol of Life
+	-- Step 21: The Symbol of Life
 	-- {item:6866} Symbol of Life
 	["The {item:6866}"] = "{item:6866}",
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {item:6866} Symbol of Life · {npc:257655} Deathguard Billmuth
@@ -121,20 +129,24 @@ return {
 	-- {npc:257655} Deathguard Billmuth
 	["{npc:257655}, downstairs"] = "{npc:257655}, alt katta",
 
-	-- Step 21: Deathguard Falgan
+	-- Step 22: Deathguard Falgan
 	-- {area:812} Venomweb Vale · {item:6866} Symbol of Life
 	-- plural, as words: Scarlet Crusaders = {npc:238286} Scarlet Crusader
 	["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there. Raised with the {item:6866}, he does not stay alive long, and another player may have raised him already."] = "{area:812}, Glades'in ta doğu ucunda; uzun bir yürüyüş. Falgan orada, Scarlet Crusader'ların arasında ölü yatıyor. {item:6866} ile diriltilince uzun süre hayatta kalmaz ve onu başka bir oyuncu çoktan diriltmiş olabilir.",
 
-	-- Step 22: The Scarlet attack plans
+	-- Step 23: The Scarlet attack plans
 	["The Scarlet attack plans"] = "Scarlet saldırı planları",
 	-- {area:812} Venomweb Vale
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["The Scarlet Zealots (level 8-9), Friars (9-10) and Tarnished around {area:812} carry the attack plans. They run for help at low health and respawn in five minutes."] = "{area:812} çevresindeki Scarlet Zealot'lar (seviye 8-9), Friar'lar (9-10) ve Tarnished'lar saldırı planlarını taşır. Canları azalınca yardım çağırmak için kaçarlar ve beş dakikada yeniden doğarlar.",
 
-	-- Step 23: Redemption
+	-- Step 24: Redemption
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {spell:7328} Redemption
 	["Back to {area:16602}, across the whole glades: Billmuth downstairs takes the plans, then {npc:246378}, back upstairs in the keep, teaches you {spell:7328}."] = "Bütün Glades'i geçip {area:16602}'e dön: planları alt kattaki Billmuth alır, sonra üst kata çıktığında {npc:246378} sana {spell:7328} öğretir.",
 	-- {npc:246378} Danitha Morr · {spell:7328} Redemption
 	["{npc:246378}, back upstairs: {spell:7328}"] = "{npc:246378}, yeniden üst katta: {spell:7328}",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Vile Fin murloc'ları (seviye 9-11) kalenin doğusundaki yol boyunca yamaçlarda ve güneybatıdaki gölün çevresindeki kamplarda, {area:16881}'e inen yolda pusuda bekler.",
+	-- ["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602}, {area:156}'in kuzeybatısındaki yamaçlardadır (batıya giden yol 29,46 yakınında başlar). {npc:246349} kapıda bekler. Kalenin eğitmeni {npc:246389} ve ahır ustası {npc:259190}, onun hemen güneyinde, ormanın kenarında durur. Sana ancak 10. seviyeden itibaren ve kaledeki Leonid'den alınan {quest:96896} görevinden sonra iş verirler; bu görev, {area:159}'in güneydoğusunda başlayan {npc:267009} zincirinin sonudur. Görevlerini gördüğünde al.",
 }

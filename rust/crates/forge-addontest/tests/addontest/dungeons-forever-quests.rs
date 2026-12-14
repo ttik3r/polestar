@@ -428,12 +428,14 @@ fn city_of_dalaran_leaves_out_the_city_quests_its_map_shares() {
 		.unwrap()
 		.push(json!({ "id": 2959, "name": "City of Dalaran", "raid": false, "players": 5, "area": 16544, "areas": [16544, 16560], "inner": [16544, 16560], "zones": [], "corpse": null }));
 	c["npcs"]["29049"] = npc(29049, "Arille Azuregaze", json!("A"), Value::Null, Some((1416, 30.0, 40.0)));
-	for (id, title, area) in [(96609, "A Taste of Home", 16560), (96812, "Thicker Than Water", 16560), (96603, "Unstable Magic", 16560), (92456, "A Green Sample", 16544)] {
+	for (id, title, area) in
+		[(96602, "More Unstable Magic", 16560), (96609, "A Taste of Home", 16560), (96812, "Thicker Than Water", 16560), (96603, "Unstable Magic", 16560), (92456, "A Green Sample", 16544)]
+	{
 		c["quests"][id.to_string()] = quest(id, title, json!(ALLIANCE), json!({ "npc": [29049] }), json!({ "npc": [29049] }), json!([]), json!([]), false);
 		i["forever"]["quests"][id.to_string()] = json!({ "area": area, "source": ["questie-forever"] });
 	}
 	let (before, _) = journal(&c, &i, &[]);
-	assert_eq!(ids(&page(&before, "city-of-dalaran")), vec![92456, 96603, 96609, 96812], "the area rule alone");
+	assert_eq!(ids(&page(&before, "city-of-dalaran")), vec![92456, 96602, 96603, 96609, 96812], "the area rule alone");
 	let (j, warnings) = journal(&c, &i, &journal_rows());
 	assert!(warnings.iter().all(|w| !is_match(w, "city-of-dalaran")), "{warnings:?}");
 	assert_eq!(ids(&page(&j, "city-of-dalaran")), vec![92456]);

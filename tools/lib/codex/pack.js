@@ -299,6 +299,8 @@ function encodeQuest(rec) {
 	const xp = rec.xp > 0 ? [`x${num(rec.xp)}`] : [];
 	const skill = rec.skill > 0 ? [`l${num(rec.skill)},${num(rec.skillLevel)}`] : [];
 	const parent = rec.parent > 0 ? [`u${num(rec.parent)}`] : [];
+	// Active-in-log prerequisites (PrevQuestID < 0, #6157): `A<id>,<id>...`.
+	const activePre = Array.isArray(rec.activePre) && rec.activePre.length ? [`A${list(rec.activePre)}`] : [];
 	// No recording has shown it on Forever yet: `n`, as the data build's encoder (forge-data codex/pack.rs) writes it.
 	const unseen = rec.unseen ? ['n'] : [];
 	// The upper-case fields, as the Rust packer (forge-data codex/pack.rs) writes them: K<kind code> (none for solo),
@@ -310,7 +312,7 @@ function encodeQuest(rec) {
 	const gives = Array.isArray(rec.rep) ? [`R${rec.rep.map((p) => `${num(p[0])},${num(p[1])}`).join(',')}`] : [];
 	// The item that calls its ender up wherever it is used: `E`, as the data build's encoder (forge-data codex/pack.rs) writes it.
 	const endItem = rec.endItem > 0 ? [`E${num(rec.endItem)}`] : [];
-	return [...head, ...objectives, ...rep, ...acceptRep, ...xp, ...skill, ...parent, ...unseen, ...kind, ...log, ...seen, ...money, ...gives, ...endItem].join(';');
+	return [...head, ...objectives, ...rep, ...acceptRep, ...xp, ...skill, ...parent, ...activePre, ...unseen, ...kind, ...log, ...seen, ...money, ...gives, ...endItem].join(';');
 }
 
 // A quest kind's pack code (Codex.lua QUEST_KIND); solo has none.

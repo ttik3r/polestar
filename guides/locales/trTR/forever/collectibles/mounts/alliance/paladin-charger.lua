@@ -89,8 +89,9 @@ return {
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "Enriched Manna Biscuits: {npc:10857}, {area:3197}",
 
 	-- Step 13: Merideth Carlson
-	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357}, {area:271}'un ahırında at yetiştiriyor. 20 bisküvi ve 50 altınla {quest:7645} hazırlar; para teslimde alınır.",
+	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
+	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
@@ -103,6 +104,10 @@ return {
 	["Two diamonds"] = "İki elmas",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "{item:12800}, Thorium damarlarından ve obsidyenden çıkar, yaklaşık yüz damarda bir; {item:18335} ise 59. seviye ve üstü elitlerden nadiren düşer (Revanchion'dan yaklaşık dokuz öldürmede bir, {npc:14695}'dan yüzde bir). İkisinin de olağan kaynağı Auction House.",
+	-- {item:12800} Azerothian Diamond
+	["{item:12800}: Trade District Auction House"] = "",
+	-- {item:18335} Pristine Black Diamond
+	["{item:18335}: Trade District Auction House"] = "",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
@@ -115,4 +120,7 @@ return {
 	["{area:2057} lies under {area:2298}, the island town in the south-east of the {zone:1422}; the door needs the {item:13704} (The Key to {area:2057}). Clear the {object:179746}, Rattlegore's room in the basement, then use the {item:18746} at its centre. Four waves of spirits come, each ending with an Aspect: players judge them with {spell:1105}, Justice, Righteousness and then Light, which stuns them. {npc:14516} (level 62 elite) comes after the last; he mind-controls players. Loot the {item:18749}, use it inside the Ossuary to redeem it, and give it and the {item:18792} to {npc:14568}. If the group wipes, the gates lock and the scryer is gone: abandon the quest and take it again from Lord Grayson for a new satchel. A group of five at 60. Again Into the {object:179746}, after the mount, lets you fight him again."] = "{area:2057}, {zone:1422} bölgesinin güneydoğusundaki ada kasabası {area:2298}'nun altında; kapı {item:13704} (The Key to {area:2057}) gerektirir. Bodrumdaki Rattlegore'un odası {object:179746}'yi temizle, sonra ortasında {item:18746} eşyasını kullan. Dört dalga ruh gelir, her biri bir Aspect ile biter: oyuncular onlara sırasıyla {spell:1105}, Justice, Righteousness ve Light mühürleriyle Judgement uygular; bu onları sersemletir. Sonuncusundan sonra {npc:14516} (62. seviye elit) gelir; oyuncuları zihin kontrolüne alır. {item:18749}'u topla, kurtarmak için Ossuary'nin içinde kullan, sonra onu ve {item:18792} eşyasını {npc:14568}'a ver. Grup ölürse kapılar kilitlenir ve scryer kaybolur: görevi iptal et ve yeni bir çanta için Lord Grayson'dan yeniden al. 60. seviyede beş kişilik bir grup. Binekten sonra Again Into the {object:179746} görevi onunla yeniden dövüşmeni sağlar.",
 	-- {item:18749} Charger's Lost Soul · {object:179746} The Great Ossuary
 	["{item:18749}, inside the {object:179746}"] = "{item:18749}, {object:179746} içinde",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357}, {area:271}'un ahırında at yetiştiriyor. 20 bisküvi ve 50 altınla {quest:7645} hazırlar; para teslimde alınır.",
 }

@@ -40,7 +40,6 @@ return {
 	["Your free Galestrider"] = "Ücretsiz Galestrider'ın",
 	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
 	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "{npc:265756}, {quest:97205} görevini teslim alır ve {quest:96996} görevini verir: ahırlarındaki her Galestrider ile konuş, sonra ona dön ve ödül olarak beğendiğini seç. Her karaktere bir ücretsiz binek.",
-	["talk to each Galestrider at the stables"] = "ahırlardaki her Galestrider ile konuş",
 	["pick your Galestrider"] = "Galestrider'ını seç",
 
 	-- Step 6: Galestrider Riding for other races
@@ -56,5 +55,6 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Skyborne learn {skill:762} from {npc:265756} himself for 100g, and it comes with a Galestrider. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Skyborne'lar {skill:762}'i 100 altın karşılığında doğrudan {npc:265756}'ın kendisinden öğrenir ve yanında bir Galestrider da gelir. {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınında durur.",
+	-- ["talk to each Galestrider at the stables"] = "ahırlardaki her Galestrider ile konuş",
 	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756}, adanın liman kasabası {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınındadır. Forever istemcisi her Galestrider'ı 20 altın olarak gösteriyor; birini seç.",
 }

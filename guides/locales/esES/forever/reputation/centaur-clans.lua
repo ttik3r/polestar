@@ -117,9 +117,9 @@ return {
 	-- Step 15: Gelkis: Test Your Theory
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "Gelkis: {quest:93045}",
-	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
+	-- {npc:5397} Uthek the Wise · {item:256057} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
 	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Según los datos de las misiones: {npc:5397} te da su bastón y un {item:6071}. Únelos en {item:256061}, llévalo al lugar del ritual junto al estanque justo al este del poblado y disipa la maldición de {item:255945}. Después, otra vez al este con {npc:253177}."
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
+	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "disipa {item:255945} junto al estanque",
 
@@ -151,8 +151,10 @@ return {
 	-- {area:16675} Magram Front · {area:16676} Outcast Hideaway · {npc:254040} Rokren · {npc:253177} Nerlokh
 	-- plural, as words: Outcast Necrokhans = {npc:253275} Outcast Necrokhan
 	["From the quest data: walk into the Magram camp at the {area:16675}, then south-west into the {area:16676}, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there {npc:254040}, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell {npc:253177}."] = "Según los datos de las misiones: entra en el campamento Magram de {area:16675} y luego ve al suroeste hasta {area:16676}, donde montan guardia Necrokhans Proscritos, élites de nivel 45. En una tienda de allí, {npc:254040}, un Gelkis retenido por los proscritos, te pide que lo saques: escóltalo fuera del escondite y luego avisa a {npc:253177}.",
-	-- {npc:254040} Rokren
-	["escort {npc:254040} out of the hideaway"] = "escolta a {npc:254040} fuera del escondite",
+	-- {npc:254040} Rokren · {area:16676} Outcast Hideaway
+	["Escort {npc:254040} out of the {area:16676}"] = "",
+	-- {area:16676} Outcast Hideaway
+	["investigate the {area:16676}"] = "",
 
 	-- Step 20: Gelkis: Nerlokh's last order
 	-- {npc:253177} Nerlokh
@@ -212,6 +214,8 @@ return {
 	-- {quest:1371} Gizmo for Warug · {npc:253139} Gorhak · {quest:92811} Economic Warfare · {quest:93224} Carved Centaur Totems · {zone:1443} Desolace · {npc:5398} Warug · {quest:92743} A Conqueror's Crown · {item:254392} Conqueror's Helm · {zone:1418} Badlands · {quest:92841} Valley of Bones
 	-- plural, as words: Greater Shadow Protection Potions = {item:13459} Greater Shadow Protection Potion · Massive Iron Axes = {item:3855} Massive Iron Axe
 	["Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with {quest:1371}), so 2,000 to 3,000 to go. {npc:253139}'s {quest:92811} takes 5 {quest:93224} for 750, again and again; the Maraudine centaurs (level 36-40) of western {zone:1443} drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). {npc:5398}'s {quest:92743} (1,000) is no craft order: he wants a {item:254392} from a crypt in the {zone:1418}, and Forever's quest pages put it in his chain before the {quest:92841}, so bring it before you reach Honored. Legacy Diplomat adds up to 10%."] = "De Amistoso a Honorable hay 6000; tras las misiones del clan llevas unos 3000 (4000 con {quest:1371}), así que faltan de 2000 a 3000. {quest:92811} de {npc:253139} pide 5 {quest:93224} por 750, una y otra vez; los centauros Maraudine (nivel 36-40) del oeste de {zone:1443} los sueltan, y los tótems no se ligan, así que la casa de subastas es la otra fuente. Las muertes de Gelkis suman 20 cada una, pero los datos de muertes de Forever las detienen al final de Amistoso, a 1 de Honorable. En Amistoso, el poblado tiene dos encargos de fabricación de 1000 cada uno: las 3 Pociones de protección de las Sombras superiores de Mirda y las 2 Hachas de hierro macizo de Grolkar (herrería). {quest:92743} de {npc:5398} (1000) no es un encargo de fabricación: quiere un {item:254392} de una cripta de {zone:1418}, y las páginas de misiones de Forever lo ponen en su cadena antes de {quest:92841}, así que llévaselo antes de llegar a Honorable. Estudio dedicado, del Legado, añade hasta un 10%.",
+	-- {item:254392} Conqueror's Helm · {zone:1418} Badlands
+	["{item:254392}, in a crypt in the {zone:1418}"] = "",
 
 	-- Step 29: Magram: Warug sends you to the valley
 	-- {npc:5398} Warug
@@ -248,6 +252,8 @@ return {
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
 	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "",
+	-- {npc:253136} Orgrul
+	["on the hill just east of {npc:253136}'s post"] = "",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "Huesos bien malditos: Devastadores no-muertos nacientes",
 
@@ -324,5 +330,6 @@ return {
 	-- ["From the quest data: south-east of {npc:253136}, in the heart of the valley, the Magram keep Gelkis Captives: kill five. The {npc:253446} there are failed summons stuck in the ground: raise ten with the Enhanced Necromancy Staff Orgrul gave you, and kill the ones that fight back. Corpsefeeders, elite and level 45, walk the valley and attack anyone; the Magram Necrokhans, elite too, leave a friend of the Magram alone."] = "Según los datos de las misiones: al sureste de {npc:253136}, en el corazón del valle, los Magram retienen a Cautivos Gelkis: mata a cinco. Los {npc:253446} de allí son invocaciones fallidas clavadas en el suelo: levanta a diez con el Bastón de nigromancia mejorado que te dio Orgrul y mata a los que se defiendan. Los Comecadáveres, élites de nivel 45, recorren el valle y atacan a cualquiera; los Necrokhans Magram, también élites, dejan en paz a un amigo de los Magram.",
 	-- ["From the quest data: {npc:253136} gives you a {item:254870}. He laid out two skeletons on the hill just east of his post: put the staff to use there, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "Según los datos de las misiones: {npc:253136} te da un {item:254870}. Ha dejado dos esqueletos en la colina justo al este de su puesto: usa allí el bastón, y los Devastadores no-muertos nacientes dan los Huesos bien malditos.",
 	-- ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Según los datos de las misiones: {npc:5397} te da su bastón y un {item:6071}. Únelos en {item:256061}, llévalo al lugar del ritual junto al estanque justo al este del poblado y disipa la maldición de {item:255945}. Después, otra vez al este con {npc:253177}.",
+	-- ["escort {npc:254040} out of the hideaway"] = "escolta a {npc:254040} fuera del escondite",
 	-- ["three Tears of Theradras"] = "tres Lágrimas de Theradras",
 }

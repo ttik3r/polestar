@@ -508,6 +508,12 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("parent").num() > 0.0 {
 		parts.push(format!("u{}", num(&rec.get("parent"))?));
 	}
+	// Active-in-log prerequisites (PrevQuestID < 0: offered only while held, never before taking them and never
+	// after handing them in; #6157: Chief Engineer Scooty while on Rig Wars): A<id>,<id>... Upper case: an older
+	// reader skips it.
+	if !rec.get("activePre").items().is_empty() {
+		parts.push(format!("A{}", list(&rec.get("activePre"))?));
+	}
 	// How it is done beyond its objectives, our public words (merge.rs `public_how`, #2714): h<text>. An older
 	// reader skips it (no objective kind is h).
 	if rec.get("how").truthy() {

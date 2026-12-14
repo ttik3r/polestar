@@ -62,14 +62,14 @@ test('runtime numbers clamp to accepted bounds and reject wrong types and nonfin
 
 test('eight looks, the default one first, apply only appearance without enabling or changing maps, indoors or sight', () => {
 	const expected = [
-		['stardust', 0.75, 0.35, 14, 0.7, 0.5, 30, 2.6, 1.4, 4.5, 'gold'],
-		['breadcrumbs', 1, 0.2, 16, 0, 0.7, 35, 0, 3, 4, 'gold'],
-		['whisper', 0.55, 0.75, 11, 0.3, 1, 18, 0.8, 1.2, 4, 'gold'],
-		['ribbon', 0.85, 0.45, 12, 0.7, 0.9, 45, 0.5, 0.3, 4, 'arcane'],
-		['lantern', 1, 0.35, 14, 0.5, 1, 30, 2, 0.5, 5, 'gold'],
-		['witcher', 0.9, 0.5, 13, 0.35, 1, 22, 2.6, 0.4, 3.5, 'white'],
-		['fairy', 1, 0, 17, 0.9, 1, 28, 1.6, 0.6, 4, 'rose'],
-		['fel', 1, 0.25, 14, 0.6, 1, 30, 1.4, 0.7, 4, 'fel'],
+		['stardust', 0.75, 0.35, 14, 0.7, 0.5, 100, 2.6, 1.4, 4.5, 'gold', 'sparkles'],
+		['breadcrumbs', 1, 0.2, 16, 0, 0.7, 35, 0, 3, 4, 'gold', 'chevrons'],
+		['whisper', 0.55, 0.75, 11, 0.3, 1, 18, 0.8, 1.2, 4, 'gold', 'sparkles'],
+		['ribbon', 0.85, 0.45, 12, 0.7, 0.9, 100, 0.5, 0.3, 4, 'arcane', 'ribbon'],
+		['lantern', 1, 0.35, 14, 0.5, 1, 30, 2, 0.5, 5, 'gold', 'sparkles'],
+		['witcher', 0.9, 0.5, 13, 0.35, 1, 22, 2.6, 0.4, 3.5, 'white', 'sparkles'],
+		['fairy', 1, 0, 17, 0.9, 1, 28, 1.6, 0.6, 4, 'rose', 'sparkles'],
+		['fel', 1, 0.25, 14, 0.6, 1, 30, 1.4, 0.7, 4, 'fel', 'sparkles'],
 	];
 	const [out] = run(`
 		local rows = {}
@@ -81,7 +81,7 @@ test('eight looks, the default one first, apply only appearance without enabling
 			local d = W.Settings()
 			assert(not d.enabled and d.groundIndoors and not d.groundSight, "behavior preserved")
 			rows[#rows+1] = { name, d.intensity, d.subtlety, d.size, d.speed, d.groundFade,
-				d.groundLength, d.groundWidth, d.groundGap, d.groundAhead, d.color }
+				d.groundLength, d.groundWidth, d.groundGap, d.groundAhead, d.color, d.groundStyle }
 		end
 		local before = Polestar.Get("nav.worldTrailColor")
 		assert(W.ApplyPreset("unknown") == false)
@@ -240,8 +240,8 @@ test('fresh install defaults off through native settings and initialization', ()
 	assert.equal(out.messages, 0);
 	assert.deepEqual(out.db, {
 		enabled: false, intensity: 0.75, density: 5, subtlety: 0.35, size: 14,
-		speed: 0.7, maxSparkles: 200, color: 'gold', minimap: false, worldmap: false,
-		wholeRoute: false, ground: true, groundMode: 'camera', groundLength: 30,
+		speed: 0.7, maxSparkles: 200, color: 'gold', groundStyle: 'sparkles', minimap: false, worldmap: false,
+		wholeRoute: false, ground: true, groundMode: 'camera', groundLength: 100,
 		groundFade: 0.5, groundIndoors: false, groundLift: 0, groundGap: 1.4,
 		groundWidth: 2.6, groundAhead: 4.5, groundSight: true, groundStart: 0.4,
 		// The trail's own waypoint switch is on from the start: it only acts while the trail is.

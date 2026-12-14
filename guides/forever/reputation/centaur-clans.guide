@@ -41,8 +41,8 @@ reward text Khan Jehn's quest: a clan title and a choice of three rare level 35 
 # INGAME: the valley chains as written: where the Accursed Skull lies, the pond east of Gelkis Village, how
 # Mulara gives the Tears, the Petrified Bark trees, Warug's Imbued Tears, where Long-Term Solutions' Outcast
 # Necromancers stand (players met them only between Nerlokh and Orgrul), Rokren's escort, who takes 93196.
-# INGAME: Molkar's Economic Warfare (92812) is Horde-only in QuestieDB, open to every race on Forever's quest
-# pages: is it offered to an Alliance Gelkis character?
+# Molkar's Economic Warfare (92812) is open to both Alliance and Horde in Forever's data
+# (matching Magram's 92811; corrected from QuestieDB's Horde-only mask in forever-db).
 # Captain Pentigast gives Buying Friendship: Magram (93226) to the Alliance as he gives the Gelkis one, and both
 # factions' Buying Friendship quests wait for Carved Centaur Totems (93224 Alliance, 93225 Horde) from the same
 # giver (players' recordings, 2026-11-10: Pentigast offered 93226 and 93227 to 2 people right after 93224, Gorhak
@@ -179,7 +179,7 @@ step Gelkis: Test Your Theory
   tip From the quest data: Uthek gives you her staff and a Draenethyst Crystal. Put them together into Uthek's Draenethyst Staff, take it to the ritual site by the pond just east of the village and dispel the curse on the Accursed Skull. Then east again to Nerlokh.
   turnin 93044                        -- Uthek the Wise: 500
   accept 93045
-  complete 93045                      -- dispel the Accursed Skull by the pond
+  use 256057 @42.3,82.2               -- dispel the Accursed Skull by the pond
 
 step Gelkis: back to Nerlokh
   zone Shen'dralas
@@ -205,8 +205,8 @@ step Gelkis: the Magram Front and the Outcast Hideaway
   tip From the quest data: walk into the Magram camp at the Magram Front, then south-west into the Outcast Hideaway, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there Rokren, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell Nerlokh.
   goto 59.27,53.93 "Magram Front" live
   accept 93125                        -- Rokren
-  complete 93125                      -- escort Rokren out of the hideaway
-  complete 93122
+  task "Escort Rokren out of the Outcast Hideaway" @34.1,77.9 live
+  complete 93122 @35.04,46.62 live    -- investigate the Outcast Hideaway
 
 step Gelkis: Nerlokh's last order
   tip From the quest data: with the Magram's warriors busy at the Front, Nerlokh sees a chance at their khan.
@@ -279,6 +279,9 @@ step Magram: Gizmo for Warug
 step Magram: totems and kills to Honored
   tip Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with Gizmo for Warug), so 2,000 to 3,000 to go. Gorhak's Economic Warfare takes 5 Carved Centaur Totems for 750, again and again; the Maraudine centaurs (level 36-40) of western Desolace drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). Warug's A Conqueror's Crown (1,000) is no craft order: he wants a Conqueror's Helm from a crypt in the Badlands, and Forever's quest pages put it in his chain before the Valley of Bones, so bring it before you reach Honored. Legacy Diplomat adds up to 10%.
   accept 92743 optional               -- A Conqueror's Crown: Warug
+  zone Badlands
+  collect 254392 quest 92743.1 optional @57.2,40.1 -- Conqueror's Helm, in a crypt in the Badlands
+  zone Desolace
   turnin 92743 optional               -- Warug: 1,000
   collect 254432 x5 optional @29.5,58.0 -- Carved Centaur Totem: Maraudine centaurs
   accept 92811 npc 253139 optional    -- Economic Warfare
@@ -318,7 +321,7 @@ step Magram: Proof of Concept
   level 40
   turnin 92847                        -- Orgrul: 500
   accept 92873
-  use 254870 quest 92873.1
+  use 254870 quest 92873.1 map 1443 @68.0,83.4 -- on the hill just east of Orgrul's post
   collect 254842 quest 92873.1        -- Well Cursed Bones: Nascent Undead Ravagers
 
 step Magram: Orgrul's next tasks
@@ -376,7 +379,7 @@ step Magram: Orgrul's ritual
 step Magram: Khan Jehn
   zone Desolace
   tip From the quest data: take the Ultimate Necromancy Staff to the ritual site, a tent by the lake in the middle of Magram Village, and raise Khan Jehn. The risen khan takes the quest: 6,000, a title, and your pick of three rare level 35 weapons: Scavenged Magram Armament (polearm: Stamina, attack power, Agility), Greatstaff of the Necrokhans (staff: Intellect, Stamina, Spirit) or Soulsplatter Mace (main-hand mace: Intellect, Stamina, Spirit). The quest costs the Gelkis 30,000.
-  complete 93196                      -- raise Khan Jehn at the tent by the lake
+  use 257517 @73.8,73.9               -- raise Khan Jehn at the tent by the lake
   turnin 93196 choose 271800 271803 271804 -- Khan Jehn: 6,000
 
 step Magram: totems to Exalted

@@ -494,12 +494,16 @@ pub struct InstanceFacts {
 /// instances.js `instanceFacts(tables, eraMapRows)`.
 pub fn instance_facts(tables: &Tables, era_map_rows: Option<&[Row]>) -> InstanceFacts {
 	let maps = instance_maps_of(rows(tables, "Map"), rows(tables, "AreaTable"));
+	// Season of Discovery encounters on Classic maps that do not exist on Forever:
+	// 3018 ("The Molten Core", MC Heat Level 3 secret boss, OrderIndex 10000 after Ragnaros).
+	const SKIP_ENCOUNTERS: [f64; 1] = [3018.0];
 	// map -> difficulty -> rows (both in first-seen order; difficulty keys as JS object keys).
 	let mut by_diff: Vec<(i64, Vec<(f64, Vec<Encounter>)>)> = Vec::new();
 	for r in rows(tables, "DungeonEncounter") {
 		let map = num0_s(r.get("MapID"));
+		let enc_id = num0_s(r.get("ID"));
 		let Some(name) = r.get("Name_lang").filter(|s| !s.is_empty()) else { continue };
-		if map == 0.0 {
+		if map == 0.0 || SKIP_ENCOUNTERS.contains(&enc_id) {
 			continue;
 		}
 		let map = map as i64;

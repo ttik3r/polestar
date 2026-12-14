@@ -11,39 +11,70 @@ return {
 	["Forever's new battleground: its gear comes for every bracket from 30, and Exalted gives a Legacy Point."] = "Forever'ın yeni savaş alanı: ekipmanı 30. seviyeden itibaren her seviye aralığı için var ve Exalted bir Legacy Point verir.",
 	["Master of Darkspear Islands: a Legacy Point at Exalted"] = "Master of Darkspear Islands: Exalted'da bir Legacy Point",
 
-	-- Step 1: Merchant Coast
+	-- Step 1: Merchant Coast: first win
+	-- {area:391} Merchant Coast
+	["{area:391}: first win"] = "",
 	-- {zone:2524} Darkspear Islands · {zone:1445} Dustwallow Marsh · {area:391} Merchant Coast · {area:392} Ratchet · {npc:275276} Nizook Boof
-	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in kuzeyindeki {area:391}'ta, buradaki portaldan geç. {npc:275276} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler.",
+	-- was: ["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in kuzeyindeki {area:391}'ta, buradaki portaldan geç. {npc:275276} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler."
+	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
+	["30-39 bracket"] = "",
+	["40-49 bracket"] = "",
+	["50-60 bracket"] = "",
+
+	-- Step 2: Merchant Coast: first win (30-39)
+	-- {area:391} Merchant Coast
+	["{area:391}: first win (30-39)"] = "",
 	-- {zone:2524} Darkspear Islands
 	["win a {zone:2524} battleground"] = "bir {zone:2524} savaş alanı kazan",
 	["after a win"] = "bir galibiyetten sonra",
 
-	-- Step 4: Horde Warbringer
+	-- Step 3: Merchant Coast: first win (40-49)
+	-- {area:391} Merchant Coast
+	["{area:391}: first win (40-49)"] = "",
+
+	-- Step 4: Merchant Coast: first win (50-60)
+	-- {area:391} Merchant Coast
+	["{area:391}: first win (50-60)"] = "",
+
+	-- Step 5: Horde Warbringer: first marks
+	-- {npc:15350} Horde Warbringer
+	["{npc:15350}: first marks"] = "",
+	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {zone:2524} Darkspear Islands
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "",
+	["50-59 bracket"] = "",
+	["level 60 bracket"] = "",
+
+	-- Step 6: Horde Warbringer (30-39)
 	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {area:321} Hammerfall · {zone:1459} Alterac Valley · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "{npc:15350} ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98887}), sonra her 3 tanesi için 100. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da, {zone:1454}, {zone:1456} ve {zone:1458} şehirlerinde, {area:321}'da ve {zone:1459} kapısının yanındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. You can carry at most 30 {zone:2524} marks."] = "",
 	["Darkspear Islands Marks of Honor: play games"] = "Darkspear Islands Mark of Honor: maç oyna",
 
-	-- Step 5: Horde Warbringer
+	-- Step 7: Horde Warbringer (40-49)
 	-- {npc:15350} Horde Warbringer · {quest:98889} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98889}), then keeps taking 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98889}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98889}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "",
 
-	-- Step 6: Horde Warbringer
+	-- Step 8: Horde Warbringer (50-59)
 	-- {npc:15350} Horde Warbringer · {quest:98891} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98891}), then keeps taking 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98891}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98891}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "",
 
-	-- Step 7: Horde Warbringer
+	-- Step 9: Horde Warbringer (60)
 	-- {npc:15350} Horde Warbringer · {quest:98893} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
-	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98893}), then keeps taking 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98893}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98893}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. You can carry at most 30 {zone:2524} marks."] = "",
 
-	-- Step 8: Darkspear Raiders to Friendly
+	-- Step 10: Darkspear Raiders to Friendly
 	-- {faction:2798} Darkspear Raiders
 	["{faction:2798} to Friendly"] = "Friendly'ye kadar {faction:2798}",
-	-- {npc:275276} Nizook Boof
-	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275276} (200) and a new first mark quest (150)."] = "Neutral'dan Friendly'ye 3000 itibar. Forever bir maçın kendi başına ne kadar verdiğini açıklamadı; kesin olan, Warbringer'ın her 3 mark için verdiği 100'dür, bu da bir galibiyete denk gelir; yani maçların kendi itibarı hesaba katılmadan bile Neutral'dan en fazla 30 galibiyet. Her yeni seviye aralığı (40, 50, 60) {npc:275276} için yeni bir ilk galibiyet (200) ve yeni bir ilk mark görevi (150) getirir.",
-	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands
-	["{npc:15350}: {quest:98887} again, 100 for 3 marks"] = "{npc:15350}: yine {quest:98887}, 3 mark için 100",
+	-- {npc:275276} Nizook Boof · {quest:98888} Conflict at Darkspear Islands
+	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for {npc:275276} (200) and the first-mark quest for the Warbringer (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable {quest:98888} quest for your bracket as often as you like."] = "",
+	-- {npc:15350} Horde Warbringer · {quest:98888} Conflict at Darkspear Islands
+	-- was: ["{npc:15350}: {quest:98887} again, 100 for 3 marks"] = "{npc:15350}: yine {quest:98887}, 3 mark için 100"
+	["{npc:15350}: {quest:98888} again, 100 for 3 marks"] = "",
+	["repeatable (30-39): 100 for 3 marks"] = "",
+	["repeatable (40-49): 100 for 3 marks"] = "",
+	["repeatable (50-59): 100 for 3 marks"] = "",
+	["repeatable (60): 100 for 3 marks"] = "",
 
-	-- Step 9: Darkspear Raiders to Honored
+	-- Step 11: Darkspear Raiders to Honored
 	-- {faction:2798} Darkspear Raiders
 	["{faction:2798} to Honored"] = "Honored'a kadar {faction:2798}",
 	-- {npc:263570} Creeg Bothunk · {npc:275276} Nizook Boof · {item:272059} Darkspear Voodoo Seal · {item:272060} Relentless Raider's Seal
@@ -53,7 +84,7 @@ return {
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: 100 for 3 marks"] = "{npc:15350}: 3 mark karşılığında 100",
 
-	-- Step 10: Darkspear Raiders to Revered
+	-- Step 12: Darkspear Raiders to Revered
 	-- {faction:2798} Darkspear Raiders
 	["{faction:2798} to Revered"] = "Revered'e kadar {faction:2798}",
 	-- {item:272064} Insurgent's Band · {item:272068} Darkspear Signet · {item:272072} Darkspear Warding Pendant · {item:272063} Darkspear Raider's Cloak
@@ -61,7 +92,7 @@ return {
 	-- {npc:263570} Creeg Bothunk
 	["{npc:263570}: Honored rewards"] = "{npc:263570}: Honored ödülleri",
 
-	-- Step 11: Darkspear Raiders to Exalted
+	-- Step 13: Darkspear Raiders to Exalted
 	-- {faction:2798} Darkspear Raiders
 	["{faction:2798} to Exalted"] = "Exalted'a kadar {faction:2798}",
 	-- {item:272079} Darkspear Raider's Reaper · {item:272083} Darkspear Insurgent's Spellblade · {item:272091} Darkspear Skirmisher's Bludgeon · {item:272087} Tome of the Darkspear Prophecy
@@ -69,41 +100,63 @@ return {
 	-- {npc:263570} Creeg Bothunk
 	["{npc:263570}: Revered rewards"] = "{npc:263570}: Revered ödülleri",
 
-	-- Step 12: Creeg Bothunk
+	-- Step 14: Creeg Bothunk
 	-- {item:272095} Raider Gauntlets · {item:272105} Darkspear Pauldrons · {item:276502} Darkspear Battle Tabard
 	["Exalted gives the Legacy Point \"Master of Darkspear Islands\" and opens the epics: gloves in plate, mail, leather and cloth for levels 50 and 60 ({item:272095}, Gloves, Handguards and Handwraps, 3g94s to 15g16s) and level 60 shoulders in every armor type ({item:272105}, Shoulders, Spaulders, Mantle, Epaulets, Shoulderpads and Shoulderguards, 9g44s to 16g86s). The {item:276502} comes from a short questline that Exalted opens here."] = "Exalted bir Legacy Point (\"Master of Darkspear Islands\") verir ve Epic eşyaları açar: 50. ve 60. seviyeler için plate, mail, leather ve cloth eldivenler ({item:272095}, Gloves, Handguards ve Handwraps; 3 altın 94 gümüş ile 15 altın 16 gümüş arası) ve her zırh türünde 60. seviye omuzluklar ({item:272105}, Shoulders, Spaulders, Mantle, Epaulets, Shoulderpads ve Shoulderguards; 9 altın 44 gümüş ile 16 altın 86 gümüş arası). {item:276502}, Exalted'ın burada açtığı kısa bir görev zincirinden gelir.",
 	-- {npc:263570} Creeg Bothunk
 	["{npc:263570}: Exalted rewards"] = "{npc:263570}: Exalted ödülleri",
 
-	-- Step 13: Northwatch Hold
+	-- Step 15: Northwatch Hold: first win
+	-- {area:385} Northwatch Hold
+	["{area:385}: first win"] = "",
 	-- {zone:2524} Darkspear Islands · {zone:1445} Dustwallow Marsh · {area:385} Northwatch Hold · {area:392} Ratchet · {npc:275273} Brelinda McFarry
-	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at {area:385}, south of {area:392}. {npc:275273} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in güneyindeki {area:385}'da, buradaki portaldan geç. {npc:275273} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler.",
+	-- was: ["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at {area:385}, south of {area:392}. {npc:275273} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in güneyindeki {area:385}'da, buradaki portaldan geç. {npc:275273} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler."
+	["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at {area:385}, south of {area:392}. {npc:275273} pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
 
-	-- Step 16: Alliance Brigadier General
+	-- Step 16: Northwatch Hold: first win (30-39)
+	-- {area:385} Northwatch Hold
+	["{area:385}: first win (30-39)"] = "",
+
+	-- Step 17: Northwatch Hold: first win (40-49)
+	-- {area:385} Northwatch Hold
+	["{area:385}: first win (40-49)"] = "",
+
+	-- Step 18: Northwatch Hold: first win (50-60)
+	-- {area:385} Northwatch Hold
+	["{area:385}: first win (50-60)"] = "",
+
+	-- Step 19: Alliance Brigadier General: first marks
+	-- {npc:15351} Alliance Brigadier General
+	["{npc:15351}: first marks"] = "",
+	-- {npc:15351} Alliance Brigadier General · {quest:98895} Darkspear Islands Clash · {zone:2524} Darkspear Islands
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98895}: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "",
+
+	-- Step 20: Alliance Brigadier General (30-39)
 	-- {npc:15351} Alliance Brigadier General · {quest:98895} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time ({quest:98895}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "{npc:15351} ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98895}), sonra her 3 tanesi için 100. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da, {zone:1417} bölgesindeki {area:320} kampında ve {zone:1459}'nin iki kapısındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98895}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. You can carry at most 30 {zone:2524} marks."] = "",
 
-	-- Step 17: Alliance Brigadier General
+	-- Step 21: Alliance Brigadier General (40-49)
 	-- {npc:15351} Alliance Brigadier General · {quest:98897} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98897}), then keeps taking 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98897}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da ve {area:320} kampındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98897}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "",
 
-	-- Step 18: Alliance Brigadier General
+	-- Step 22: Alliance Brigadier General (50-59)
 	-- {npc:15351} Alliance Brigadier General · {quest:98899} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98899}), then keeps taking 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98899}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da ve {area:320} kampındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98899}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "",
 
-	-- Step 19: Alliance Brigadier General
+	-- Step 23: Alliance Brigadier General (60)
 	-- {npc:15351} Alliance Brigadier General · {quest:98901} Darkspear Islands Clash · {area:385} Northwatch Hold · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:3319} Silverwing Grove · {zone:1440} Ashenvale · {area:320} Refuge Pointe · {zone:2524} Darkspear Islands
-	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98901}), then keeps taking 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98901}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da ve {area:320} kampındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98901}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. You can carry at most 30 {zone:2524} marks."] = "",
 
-	-- Step 20: Theramore Expeditionary Force to Friendly
+	-- Step 24: Theramore Expeditionary Force to Friendly
 	-- {faction:2799} Theramore Expeditionary Force
 	["{faction:2799} to Friendly"] = "Friendly'ye kadar {faction:2799}",
-	-- {npc:275273} Brelinda McFarry
-	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275273} (200) and a new first mark quest (150)."] = "Neutral'dan Friendly'ye 3000 itibar. Forever bir maçın kendi başına ne kadar verdiğini açıklamadı; kesin olan, Brigadier General'ın her 3 mark için verdiği 100'dür, bu da bir galibiyete denk gelir; yani maçların kendi itibarı hesaba katılmadan bile Neutral'dan en fazla 30 galibiyet. Her yeni seviye aralığı (40, 50, 60) {npc:275273} için yeni bir ilk galibiyet (200) ve yeni bir ilk mark görevi (150) getirir.",
-	-- {npc:15351} Alliance Brigadier General · {quest:98895} Darkspear Islands Clash
-	["{npc:15351}: {quest:98895} again, 100 for 3 marks"] = "{npc:15351}: yine {quest:98895}, 3 mark için 100",
+	-- {npc:275273} Brelinda McFarry · {quest:98896} Darkspear Islands Clash
+	["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for {npc:275273} (200) and the first-mark quest for the Brigadier General (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable {quest:98896} quest for your bracket as often as you like."] = "",
+	-- {npc:15351} Alliance Brigadier General · {quest:98896} Darkspear Islands Clash
+	-- was: ["{npc:15351}: {quest:98895} again, 100 for 3 marks"] = "{npc:15351}: yine {quest:98895}, 3 mark için 100"
+	["{npc:15351}: {quest:98896} again, 100 for 3 marks"] = "",
 
-	-- Step 21: Theramore Expeditionary Force to Honored
+	-- Step 25: Theramore Expeditionary Force to Honored
 	-- {faction:2799} Theramore Expeditionary Force
 	["{faction:2799} to Honored"] = "Honored'a kadar {faction:2799}",
 	-- {npc:263569} Bryanna Embreeze · {area:385} Northwatch Hold · {item:271903} Enriched Seal · {item:271904} Volunteer's Lucky Seal
@@ -113,7 +166,7 @@ return {
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: 100 for 3 marks"] = "{npc:15351}: 3 mark karşılığında 100",
 
-	-- Step 22: Theramore Expeditionary Force to Revered
+	-- Step 26: Theramore Expeditionary Force to Revered
 	-- {faction:2799} Theramore Expeditionary Force
 	["{faction:2799} to Revered"] = "Revered'e kadar {faction:2799}",
 	-- {item:271913} Militant's Band · {item:271908} Theramore Signet · {item:271917} Seal of the Expedition · {item:271907} Expeditionary's Cape
@@ -121,7 +174,7 @@ return {
 	-- {npc:263569} Bryanna Embreeze
 	["{npc:263569}: Honored rewards"] = "{npc:263569}: Honored ödülleri",
 
-	-- Step 23: Theramore Expeditionary Force to Exalted
+	-- Step 27: Theramore Expeditionary Force to Exalted
 	-- {faction:2799} Theramore Expeditionary Force
 	["{faction:2799} to Exalted"] = "Exalted'a kadar {faction:2799}",
 	-- {item:271924} Rebels' Rugged Reaper · {item:271928} Clever Expeditionary's Spellblade · {item:271932} Insurgent's Manifesto
@@ -129,9 +182,25 @@ return {
 	-- {npc:263569} Bryanna Embreeze
 	["{npc:263569}: Revered rewards"] = "{npc:263569}: Revered ödülleri",
 
-	-- Step 24: Bryanna Embreeze
+	-- Step 28: Bryanna Embreeze
 	-- {item:271940} Theramore Gauntlets · {item:271955} Theramore Pauldrons · {item:276504} Theramore Battle Tabard
 	["Exalted gives the Legacy Point \"Master of Darkspear Islands\" and opens the epics: gloves in plate, mail, leather and cloth for levels 50 and 60 ({item:271940}, Gloves, Handguards and Handwraps, 3g94s to 15g16s) and level 60 shoulders in every armor type ({item:271955}, Shoulders, Spaulders, Mantle, Epaulets, Shoulderpads and Shoulderguards, 9g44s to 16g86s). The {item:276504} comes from a short questline that Exalted opens here."] = "Exalted bir Legacy Point (\"Master of Darkspear Islands\") verir ve Epic eşyaları açar: 50. ve 60. seviyeler için plate, mail, leather ve cloth eldivenler ({item:271940}, Gloves, Handguards ve Handwraps; 3 altın 94 gümüş ile 15 altın 16 gümüş arası) ve her zırh türünde 60. seviye omuzluklar ({item:271955}, Shoulders, Spaulders, Mantle, Epaulets, Shoulderpads ve Shoulderguards; 9 altın 44 gümüş ile 16 altın 86 gümüş arası). {item:276504}, Exalted'ın burada açtığı kısa bir görev zincirinden gelir.",
 	-- {npc:263569} Bryanna Embreeze
 	["{npc:263569}: Exalted rewards"] = "{npc:263569}: Exalted ödülleri",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275273} (200) and a new first mark quest (150)."] = "Neutral'dan Friendly'ye 3000 itibar. Forever bir maçın kendi başına ne kadar verdiğini açıklamadı; kesin olan, Brigadier General'ın her 3 mark için verdiği 100'dür, bu da bir galibiyete denk gelir; yani maçların kendi itibarı hesaba katılmadan bile Neutral'dan en fazla 30 galibiyet. Her yeni seviye aralığı (40, 50, 60) {npc:275273} için yeni bir ilk galibiyet (200) ve yeni bir ilk mark görevi (150) getirir.",
+	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275276} (200) and a new first mark quest (150)."] = "Neutral'dan Friendly'ye 3000 itibar. Forever bir maçın kendi başına ne kadar verdiğini açıklamadı; kesin olan, Warbringer'ın her 3 mark için verdiği 100'dür, bu da bir galibiyete denk gelir; yani maçların kendi itibarı hesaba katılmadan bile Neutral'dan en fazla 30 galibiyet. Her yeni seviye aralığı (40, 50, 60) {npc:275276} için yeni bir ilk galibiyet (200) ve yeni bir ilk mark görevi (150) getirir.",
+	-- ["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "{npc:15350} ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98887}), sonra her 3 tanesi için 100. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da, {zone:1454}, {zone:1456} ve {zone:1458} şehirlerinde, {area:321}'da ve {zone:1459} kapısının yanındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
+	-- ["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98889}), then keeps taking 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98889}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	-- ["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98891}), then keeps taking 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98891}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	-- ["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98893}), then keeps taking 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413} and in {zone:1454}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15350}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98893}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:391}'ta portalın yanında durur; diğerleri {zone:1413} bölgesinin kuzeyindeki Mor'shan'da ve {zone:1454}'dadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	-- ["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time ({quest:98895}), then 100 for every 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "{npc:15351} ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98895}), sonra her 3 tanesi için 100. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da, {zone:1417} bölgesindeki {area:320} kampında ve {zone:1459}'nin iki kapısındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
+	-- ["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98897}), then keeps taking 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98897}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da ve {area:320} kampındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	-- ["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98899}), then keeps taking 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98899}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da ve {area:320} kampındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	-- ["The {npc:15351} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket ({quest:98901}), then keeps taking 3 more. One stands here at {area:385}, beside the portal; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:3319} in southern {zone:1440} and at {area:320}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks."] = "{npc:15351}, her seviye aralığında ilk seferde 3 Darkspear Islands Mark of Honor için 150 itibar verir ({quest:98901}), sonra 3'erli teslimleri almaya devam eder. Biri burada, {area:385}'da portalın yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1440} bölgesinin güneyindeki {area:3319}'da ve {area:320} kampındadır. Forever'ın PvP ekipmanı onur puanının yanında Mark of Honor da ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:2524} mark taşıyabilirsin.",
+	-- ["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the {area:391}, north of {area:392}. {npc:275276} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in kuzeyindeki {area:391}'ta, buradaki portaldan geç. {npc:275276} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler.",
+	-- ["The {zone:2524} lie off the coast of {zone:1445}: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at {area:385}, south of {area:392}. {npc:275273} pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:2524}, {zone:1445} kıyısının açıklarındadır: 15'e 15, 30. seviyeden itibaren. Puan kazanmak için dört ele geçirme noktasını tut; ne kadar çok tutarsan o kadar hızlı kazanırsın. Daha fazlası için bayrağı ortadan takımının tuttuğu bir üsse taşı; 2000 puana ilk ulaşan takım kazanır. Deniz öldürür: köprülerden geç. Herhangi bir battlemaster'da sıraya gir ya da {area:392}'in güneyindeki {area:385}'da, buradaki portaldan geç. {npc:275273} ilk galibiyetin için 200 itibar verir. Forever'ın Legacy Diplomat avantajı bu rehberdeki her sayıya %10'a kadar ekler.",
+	-- ["{npc:15350}: {quest:98887} again, 100 for 3 marks"] = "{npc:15350}: yine {quest:98887}, 3 mark için 100",
+	-- ["{npc:15351}: {quest:98895} again, 100 for 3 marks"] = "{npc:15351}: yine {quest:98895}, 3 mark için 100",
 }

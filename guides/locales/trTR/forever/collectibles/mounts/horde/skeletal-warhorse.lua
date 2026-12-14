@@ -37,12 +37,13 @@ return {
 	["{item:13334}, 200g"] = "{item:13334}, 200g",
 	-- {item:18791} Purple Skeletal Warhorse
 	["{item:18791}, 200g"] = "{item:18791}, 200g",
-	-- {npc:276793} Ochre Skeletal Warhorse
+	-- {npc:276793} Ochre Skeletal Warhorse · {quest:99211} An Epic Ride · {npc:4731} Zachariah Post
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
-	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "Forever'ın yeni Green, Dark ve Purple Skeletal Horses ile {npc:276793} (60. seviye) için henüz bilinen bir kaynak yok.",
+	["{npc:276793} is one of the free choices on {quest:99211} above (whether {npc:4731} also sells it for 200g is not confirmed in the data yet). The new Forever level-40 Green, Dark and Purple Skeletal Horses have no known source yet."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "Forever'ın yeni Green, Dark ve Purple Skeletal Horses ile {npc:265653} (60. seviye) için henüz bilinen bir kaynak yok.",
+	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "Forever'ın yeni Green, Dark ve Purple Skeletal Horses ile {npc:276793} (60. seviye) için henüz bilinen bir kaynak yok.",
 	-- ["{npc:4731} sells the other colours (200g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like."] = "{npc:4731} diğer renkleri satar (Forever istemcisinde her biri 200 altın). İstediklerini al ya da sana verilen binek hoşuna gidiyorsa hiçbirini alma.",
 	-- ["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 60 {npc:4773} teaches Journeyman {skill:762} to Undead for 1,000g (10% less at Honored with {faction:68}); Blizzard says it comes with a mount. Other races train it at their own race's riding trainer. Each skeletal warhorse costs 200g here."] = "{npc:4773} ve {npc:4731}'un ahırı {zone:1420} bölgesinde, {area:159}'dedir. 60. seviyede {npc:4773}, Undead'lere 1.000 altın karşılığında Journeyman {skill:762} öğretir ({faction:68} ile Honored seviyesindeyken %10 daha ucuz); Blizzard'a göre beraberinde bir binek de gelir. Diğer ırklar bunu kendi ırklarının binicilik eğitmeninden öğrenir. Buradaki her iskelet savaş atı 200 altın.",
 }

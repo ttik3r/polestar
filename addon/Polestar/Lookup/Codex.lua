@@ -459,6 +459,10 @@ local function decodeQuest(group, id, s)
 		elseif lead == "u" then
 			-- A child quest's parent, which must be in the log: u<quest>.
 			rec.parent = tonumber(sub(f, 2))
+		elseif lead == "A" then
+			-- Active-in-log prerequisites (PrevQuestID < 0, #6157): offered only while held,
+			-- never before taking them and never after handing them in: A<id>,<id>...
+			rec.activePre = numbers(sub(f, 2))
 		elseif lead == "h" then
 			-- How it is done beyond its objectives, in our words (#2714): h<text>.
 			rec.how = unesc(sub(f, 2))

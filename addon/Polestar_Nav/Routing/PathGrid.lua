@@ -1448,6 +1448,7 @@ local function inbound(st, k)
 	local count = 0
 	for dx = -1, 1 do
 		for dy = -1, 1 do
+			slice()
 			local j = k + dx * st.ny + dy
 			if j >= 0 then
 				for _, a in ipairs(nodesOf(st, j)) do
@@ -2419,10 +2420,14 @@ regionState.clearers[#regionState.clearers + 1] = function() cache, key, slot = 
 local function blob(t,k,parse)
  local encoded=regionPage(t,k); if not encoded then return end
  local found=cache[encoded]; if found then return found end
+ Path.Checkpoint()
+ found=cache[encoded]; if found then return found end
  local bytes=t.directory and encoded or C_EncodingUtil.DecodeBase64(encoded); if not bytes then return end
  local s=C_EncodingUtil.DecompressString(bytes,Enum.CompressionMethod.Zlib); if not s then return end
  if parse then s=parse(s) end
- slot=slot%6+1; if key[slot] then cache[key[slot]]=nil end; key[slot]=encoded; cache[encoded]=s; return s
+ slot=slot%6+1; if key[slot] then cache[key[slot]]=nil end; key[slot]=encoded; cache[encoded]=s
+ Path.Checkpoint()
+ return s
 end
 local function ground(d,r,c,warmOnly)
  if r<0 or c<0 or r>=4096 or c>=4096 then return end
@@ -2763,10 +2768,14 @@ local function block(data,r,c)
  if r<0 or c<0 or r>=32768 or c>=32768 then return end
  local text=regionPage(data,floor(r/32)*1024+floor(c/32));if not text then return end
  local v=cache[text];if v then return v end
+ ns.Path.Checkpoint()
+ v=cache[text];if v then return v end
  if not(C_EncodingUtil and C_EncodingUtil.DecodeBase64 and C_EncodingUtil.DecompressString and Enum and Enum.CompressionMethod) then unavailablePages=unavailablePages+1;return end
  local raw=data.directory and text or C_EncodingUtil.DecodeBase64(text);if not raw then unavailablePages=unavailablePages+1;return end
  v=C_EncodingUtil.DecompressString(raw,Enum.CompressionMethod.Zlib);if not v or #v==0 or #v%11~=0 then unavailablePages=unavailablePages+1;return end
- last=last%12+1;if slots[last] then cache[slots[last]]=nil end;slots[last],cache[text]=text,v;return v
+ last=last%12+1;if slots[last] then cache[slots[last]]=nil end;slots[last],cache[text]=text,v
+ ns.Path.Checkpoint()
+ return v
 end
 local function key(r,c,layer) return (r*32768+c)*32+layer end
 local function center(i) return (16384-i)*U end

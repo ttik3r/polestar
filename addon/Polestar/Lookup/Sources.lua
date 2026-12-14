@@ -594,6 +594,18 @@ local function questBlock(q, p)
 	end
 	if q.minLevel and q.minLevel > p.level then return "level", levelText(q.minLevel) end
 	if ns.Compat.IsQuestCompleted(q.id) then return "done", L["Already done"] end
+	-- Active-in-log prerequisites (PrevQuestID < 0, #6157): once completed the dependent quest is
+	-- no longer offered; while not yet held, inherit its minLevel.
+	if type(q.activePre) == "table" and not ns.Compat.IsOnQuest(q.id) then
+		local C = Codex()
+		for _, aid in ipairs(q.activePre) do
+			if ns.Compat.IsQuestCompleted(aid) then return "closed", L["No longer offered"] end
+			if not ns.Compat.IsOnQuest(aid) and C and C.Quest then
+				local ar = C.Quest(aid)
+				if ar and ar.minLevel and ar.minLevel > p.level then return "level", levelText(ar.minLevel) end
+			end
+		end
+	end
 	return nil
 end
 Lookup.QuestBlock = questBlock
@@ -1338,8 +1350,12 @@ function Lookup.Subtitle(kind, id)
 		local inst = C.Instance(id)
 		if not inst then return nil end
 		local label = inst.kind == "raid" and L["Raid"] or L["Dungeon"]
+		local D = ns.Dungeons
+		local page = D and D.Get and D.Get(id)
 		local lv = inst.levels
-		if lv and lv[1] and lv[#lv] then return detail(label, lv[1] .. "-" .. lv[#lv]) end
+		local lo = (page and page.minLevel) or (lv and (lv[2] or lv[1]))
+		local hi = (page and page.maxLevel) or (lv and (lv[3] or lv[2] or lv[1]))
+		if lo and hi then return detail(label, lo == hi and tostring(lo) or (lo .. "-" .. hi)) end
 		return label
 	end
 	return nil

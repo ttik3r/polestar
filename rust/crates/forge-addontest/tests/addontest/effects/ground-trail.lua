@@ -138,5 +138,10 @@ return {
 			local r, g, b = star:GetVertexColor()
 			return { r3(r), r3(g), r3(b) }
 		end),
+		["nav.worldTrailStyle"] = still(function()
+			local g = R.GroundFrame()
+			if not (g and g:IsShown()) then return false end
+			return { rib = (g.ribbonUsed or 0) > 0, chev = (g.chevUsed or 0) > 0 }
+		end),
 	},
 }

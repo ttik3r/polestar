@@ -40,7 +40,6 @@ return {
 	["Your free Galestrider"] = "Dein kostenloser Galestrider",
 	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
 	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "{npc:265756} nimmt {quest:97205} an und bietet {quest:96996} an: Sprich mit jedem Galestrider an seinen Ställen, geh dann zu ihm zurück und wähle den aus, der dir als Belohnung gefällt. Es ist ein kostenloses Reittier pro Charakter.",
-	["talk to each Galestrider at the stables"] = "sprich mit jedem Galestrider an den Ställen",
 	["pick your Galestrider"] = "wähle deinen Galestrider aus",
 
 	-- Step 6: Galestrider Riding for other races
@@ -59,6 +58,7 @@ return {
 	-- ["Galestrider {skill:762} for other races"] = "Galestrider-{skill:762} für andere Rassen",
 	-- ["Galestriders need level 40 and {skill:762} ({spell:1285849} comes with it in the Forever client). Any riding trainer of your faction teaches it; see the Level 40 mount guides for where."] = "Windschreiter erfordern Stufe 40 und {skill:762} ({spell:1285849} gibt es im Forever-Client dazu). Jeder Reitlehrer deiner Fraktion lehrt es; wo, steht in den Guides für Reittiere mit Stufe 40.",
 	-- ["Skyborne learn {skill:762} from {npc:265756} himself for 100g, and it comes with a Galestrider. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Himmelsgeborene lernen {skill:762} bei {npc:265756} selbst für 100g, und ein Galestrider gehört dazu. Er steht an den {area:17684} in {area:16638}, nahe den Docks der Himmelsboote.",
+	-- ["talk to each Galestrider at the stables"] = "sprich mit jedem Galestrider an den Ställen",
 	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756} ist an den {area:17684} in {area:16638}, der Hafenstadt der Insel, nahe den Docks der Himmelsboote. Der Forever-Client führt jeden Galestrider für 20g; such dir einen aus.",
 	-- ["{npc:265756} is in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756} ist in {area:16638}, der Hafenstadt der Insel, nahe den Anlegestellen der Himmelsboote. Der Forever-Client führt jeden Windschreiter für 20g; wähle einen.",
 }

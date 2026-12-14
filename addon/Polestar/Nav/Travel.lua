@@ -637,6 +637,10 @@ end
 -- Grenka Bloodscreech's mesa in Thousand Needles (26.5,55.5) in Un'Goro
 -- Crater, a zone whose map ends far south of it, and the travel arrow read
 -- "Un'Goro Crater" for her (#1918).
+-- And so does a target across an unconnected border (no crossing or open
+-- ground joins the two zones): Blackmaw Hold in northern Azshara lies under
+-- Winterspring's ridge, so the walking maps' 2D chunk reads Winterspring
+-- while only Azshara reaches the cave (#5993).
 local INNER_MAX = 1500
 -- Zone frame z is a city's (at most INNER_MAX across) or inside o's; true when either has no frame.
 local function inner(z, o)
@@ -659,6 +663,25 @@ local function mapZoneOf(map, c, wx, wy, target)
 			local at = D and D.ZoneAt and D.ZoneAt(c, wx, wy)
 			local o = at and at ~= map and zoneInfo[at]
 			if not o or o.c ~= c or inner(z, o) or not Travel.InBox(o, wx, wy) then return map end
+			if not ((openPair[map] and openPair[map][at]) or (openPair[at] and openPair[at][map])) then
+				local joined = false
+				for _, e in ipairs(crossEnds) do
+					if e.map == map and e.partner and e.partner.map == at then
+						joined = true
+						break
+					end
+				end
+				if not joined then return map end
+			end
+			-- The walking maps hold one zone per 33-yard chunk, so a point within a chunk of the target's own zone is
+			-- on the border and may read as the neighbour's: the Ancient Egg's spot in Jintha'Alor (Hinterlands) reads
+			-- Arathi Highlands while the chunks beside it read Hinterlands, and the plan flew to Arathi for it (#5927).
+			-- Only a point whose neighbours all read the other zone moves to it.
+			for dx = -34, 34, 34 do
+				for dy = -34, 34, 34 do
+					if (dx ~= 0 or dy ~= 0) and D.ZoneAt(c, wx + dx, wy + dy) == map then return map end
+				end
+			end
 			return at
 		end
 		if wildZone[map] then return nil end
@@ -1327,12 +1350,21 @@ local function planBody(p, S)
 	if S then tw, ty, nw = S.tw, S.ty, S.nw else tw, ty, nw = {}, {}, {} end
 	discounted = false
 	if p.noDirect then nw[1] = true end
+	-- The target's own map, where it is a zone of the crossing data other than the one the walking maps put its
+	-- point in (#3018; below). Hoisted here so places/walkCost match the exact zones Dijkstra can walk into v=2 from.
+	local mapZone = tg.map and tg.map ~= vzone[2] and zoneInfo[tg.map] and tg.map or nil
 	local walkCost, places = p.walkCost, p.places
 	if walkCost or places then
 		for v = 1, keys do
 			-- A place only portals reach has no floor on the walking maps: its walks are drawn straight, never measured.
 			-- The start is measured inside a chain too: its measured walk to the target is offered beside the chain.
-			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not passV[v] and not Travel.places[vzone[v]] then
+			-- On a zone-covered continent, only vertices Dijkstra can walk into the target from (same/open zone or
+			-- target's mapZone, plus the player v=1) can ever read tw[v]; skip closed-border zones so Walk.Measure
+			-- never searches across impassable mountain ranges for places the planner cannot use. Keep same/open-zone
+			-- places even when sealed(2) so Walk.Measure still runs for an inside start (#3449) while leg
+			-- reconstruction keeps the target's chain links straight.
+			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not passV[v] and not Travel.places[vzone[v]]
+				and (v == 1 or not covered[tg.c] or zonesWalk(vzone[v], vzone[2]) or (mapZone ~= nil and vzone[v] == mapZone)) then
 				-- Keep the player's floor and each authored landing/waypoint floor in
 				-- both the measurement request and the lookup. XY can name two decks.
 				local ref = dockEnd[v] or vref[v]
@@ -1716,9 +1748,6 @@ local function planBody(p, S)
 	local unmeasured = nw[1] and yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) or nil
 	if unmeasured == huge then unmeasured = nil end
 	local noWalkK = unmeasured and not p.noWalkScale and Travel.NO_WALK or nil
-	-- The target's own map, where it is a zone of the crossing data other than the one the walking maps put its
-	-- point in (#3018; below).
-	local mapZone = tg.map and tg.map ~= vzone[2] and zoneInfo[tg.map] and tg.map or nil
 	-- Walks from u to every vertex of `list`: straight x1.25, or the measured walk into the target.
 	-- back: the vertex u was walked to from (onFoot): no walk on where back walks straight.
 	local function walkTo(list, u, du, tu, xu, yu, back)

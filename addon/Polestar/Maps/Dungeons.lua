@@ -41,9 +41,12 @@ local function openPage(key)
 	if D and D.Open then D.Open(key) end
 end
 
--- Codex levels are { min, recommended min, recommended max }: the range a
--- group runs it at.
+-- Codex levels are { min, recommended min, recommended max }: prefer the Dungeons journal's
+-- Group Finder range when loaded so World Map pins always match the Dungeons hub.
 local function rangeOf(rec)
+	local D = ns.Dungeons
+	local page = D and D.Get and rec.key and D.Get(rec.key)
+	if page and page.minLevel and page.maxLevel then return page.minLevel, page.maxLevel end
 	local lv = rec.levels
 	if type(lv) ~= "table" then return nil end
 	local lo, hi = lv[2] or lv[1], lv[3] or lv[2] or lv[1]

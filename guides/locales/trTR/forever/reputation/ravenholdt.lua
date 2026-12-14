@@ -94,12 +94,22 @@ return {
 	-- {npc:2243} Syndicate Sentry
 	["{npc:2243}, level 36-37"] = "{npc:2243}, seviye 36-37",
 
-	-- Step 12: A Simple Request, rogues 50+
+	-- Step 12: A Simple Request, rogues 50+ (Alliance)
 	-- {quest:8233} A Simple Request
-	["{quest:8233}, rogues 50+"] = "{quest:8233}, Rogue'lar 50+",
-	-- {npc:6768} Lord Jorach Ravenholdt · {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments · {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
+	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}, Rogue'lar 50+"
+	["{quest:8233}, rogues 50+ (Alliance)"] = "",
+	-- {area:3486} Ravenholdt Manor
+	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "",
+
+	-- Step 13: A Simple Request, rogues 50+ (Horde)
+	-- {quest:8233} A Simple Request
+	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}, Rogue'lar 50+"
+	["{quest:8233}, rogues 50+ (Horde)"] = "",
+
+	-- Step 15: Azshara: Archmage Xylem
+	-- {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman · Forest Oozes = {npc:8766} Forest Ooze
-	["At level 50 your class trainer has another letter for you, and {npc:6768} a short chain: 360 reputation in all. The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} from Forest Oozes in {zone:1447} (4 in 5). {quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "50. seviyede sınıf eğitmeninin sana bir mektubu daha, {npc:6768}'un da kısa bir zinciri var: toplam 360 itibar. {quest:8234}, {zone:1447} bölgesinin kuzeyindeki Timbermaw Shaman'lardan düşer (yaklaşık 27'de 1 ya da Pick Pocket uygula); {quest:8235} ise {zone:1447} bölgesindeki Forest Ooze'lardan (5'te 4). {quest:8236}, {area:1477}'ın derinlerindeki elit bir ejder olan Morphaz'dan gelir: beş kişilik bir zindan, grup kur.",
+	["The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} drop from Forest Oozes in {zone:1447} (4 in 5)."] = "",
 	-- {quest:8234} Sealed Azure Bag
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman
 	["{quest:8234}: Timbermaw Shamans"] = "{quest:8234}: Timbermaw Shaman'lar",
@@ -107,10 +117,20 @@ return {
 	-- {item:20023} Encoded Fragment
 	-- plural, as words: Forest Oozes = {npc:8766} Forest Ooze
 	["{item:20023}: Forest Oozes"] = "{item:20023}: Forest Ooze'lar",
+
+	-- Step 16: Temple of Atal'Hakkar: the Azure Key
+	-- {area:1477} Temple of Atal'Hakkar · {item:20022} Azure Key
+	["{area:1477}: the {item:20022}"] = "",
+	-- {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
+	["{quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "",
 	-- {item:20022} Azure Key · {area:1477} Temple of Atal'Hakkar
 	["{item:20022}: Morphaz, {area:1477} (group)"] = "{item:20022}: Morphaz, {area:1477} (grup)",
 
-	-- Step 13: Heavy Junkboxes to Exalted
+	-- Step 17: Return to Ravenholdt Manor
+	-- {area:3486} Ravenholdt Manor
+	["Return to {area:3486}"] = "",
+
+	-- Step 18: Heavy Junkboxes to Exalted
 	["Heavy Junkboxes to Exalted"] = "Exalted'a kadar Heavy Junkbox'lar",
 	-- {quest:8249} Junkboxes Needed · {npc:6707} Fahrad · {item:20086} Dusksteel Throwing Knife · {area:1583} Blackrock Spire · {area:1584} Blackrock Depths
 	["From the top of Honored to Exalted is 21,001 reputation, and {quest:8249} is the only way: {npc:6707} pays 50 and a {item:20086} for every five Heavy Junkboxes (Classic Era paid 75), 421 turn-ins and 2,105 boxes. Boxes count at any standing, so take the cheap kills to their cap first. Any class can hand them in. Rogues get them by picking the pockets of humanoids around level 50 and up: Lower {area:1583} and {area:1584} are the classic spots, pick every pocket, reset and go again. The boxes do not bind, so everyone else buys them from rogues or at the auction house. Hand them in unopened; an opened box you empty vanishes, so leave one item in it."] = "Honored'ın sonundan Exalted'a 21.001 itibar var ve tek yol {quest:8249}: {npc:6707} her beş Heavy Junkbox için 50 ve bir {item:20086} verir (Classic Era 75 veriyordu); 421 teslim ve 2.105 kutu. Kutular her itibar seviyesinde sayılır, bu yüzden önce ucuz öldürmeleri sınırlarına kadar götür. Her sınıf teslim edebilir. Rogue'lar bunları yaklaşık 50. seviye ve üstü humanoid'lere Pick Pocket uygulayarak alır: Lower {area:1583} ve {area:1584} klasik yerlerdir; her cebi soy, zindanı sıfırla ve yeniden gir. Kutular ruha bağlanmaz, bu yüzden diğer herkes onları Rogue'lardan ya da Auction House'tan satın alır. Açmadan teslim et; açıp boşalttığın kutu kaybolur, bu yüzden içinde bir eşya bırak.",
@@ -118,4 +138,8 @@ return {
 	["{item:16885}: pickpocket level 50+ humanoids, {area:1445}"] = "{item:16885}: 50+ seviye humanoid'lere Pick Pocket uygula, {area:1445}",
 	-- {npc:6707} Fahrad
 	["{npc:6707}: 50 per five boxes, handed in from his window"] = "{npc:6707}: beş kutu başına 50, penceresinden teslim edilir",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At level 50 your class trainer has another letter for you, and {npc:6768} a short chain: 360 reputation in all. The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} from Forest Oozes in {zone:1447} (4 in 5). {quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "50. seviyede sınıf eğitmeninin sana bir mektubu daha, {npc:6768}'un da kısa bir zinciri var: toplam 360 itibar. {quest:8234}, {zone:1447} bölgesinin kuzeyindeki Timbermaw Shaman'lardan düşer (yaklaşık 27'de 1 ya da Pick Pocket uygula); {quest:8235} ise {zone:1447} bölgesindeki Forest Ooze'lardan (5'te 4). {quest:8236}, {area:1477}'ın derinlerindeki elit bir ejder olan Morphaz'dan gelir: beş kişilik bir zindan, grup kur.",
+	-- ["{quest:8233}, rogues 50+"] = "{quest:8233}, Rogue'lar 50+",
 }

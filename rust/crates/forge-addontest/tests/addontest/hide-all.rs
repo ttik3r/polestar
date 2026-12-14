@@ -40,7 +40,7 @@ function CreateFrame(kind, name, parent, template, ...)
 		local info = debug.getinfo(level, "Slf")
 		if not info then break end
 		if stub.addonSources[info.source] and not (Polestar and info.func == Polestar.CreateFrameUnder) then
-			made[f] = info.source:match("addon/(.*)$") .. ":" .. info.currentline
+			made[f] = info.source:match("[/\\]addon/(.*)$") .. ":" .. info.currentline
 			break
 		end
 	end
@@ -91,7 +91,7 @@ function C_Timer.NewTicker(seconds, fn, n)
 	for level = 2, 8 do
 		local info = debug.getinfo(level, "Sl")
 		if info and stub.addonSources[info.source] and not info.source:find("Core/Init.lua", 1, true) then
-			site = info.source:match("addon/(.*)$"):match("^[^:]+")
+			site = info.source:match("[/\\]addon/(.*)$"):match("^[^:]+")
 			break
 		end
 	end
@@ -609,6 +609,7 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	("Polestar/QoL/Rewards.lua", "button", 1, "Hidden", "the quest reward marks: off while hidden"),
 	("Polestar/QoL/Rewards.lua", "frame", 1, "Hidden", "the reward panel's weights line beside its heading: off while hidden"),
 	("Polestar/UI/QuestLinks.lua", "header", 1, "POLESTAR_HIDDEN", "the quest details button: off while hidden"),
+	("Polestar/Quests/QuestGuides.lua", "QuestInfoFrame", 1, "POLESTAR_HIDDEN", "the quest detail title hover target: off while hidden"),
 	("Polestar/Talents/Overlay.lua", "button", 1, "Hidden", "the talent marks: off while hidden"),
 	("Polestar/Talents/Overlay.lua", "m", 2, "Hidden", "their ring and badge, under the mark"),
 ];

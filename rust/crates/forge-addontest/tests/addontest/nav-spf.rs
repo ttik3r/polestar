@@ -2642,7 +2642,7 @@ fn crossings_later_walks_are_searched_after_the_arrow_s_own_drawn_and_priced_by_
 	assert_eq!(out["waiting"], true, "no flight before the onward price");
 	assert_eq!(out["order"], json!(["many"]), "the measure alone while the ticket waits (#3369)");
 	assert_eq!(out["direct"], 0, "no walk straight to the target meanwhile");
-	assert_eq!(out["places"], 5, "the player, both flight masters and both crossing ends");
+	assert_eq!(out["places"], 2, "the player and the far crossing end (West Vale is across a closed border)");
 	assert_eq!(out["waitOwn"], json!([1, true]), "then the flight-master walk; no later search yet");
 	assert_eq!(out["leg"], json!([2, 400, 300, 600, 20]), "then Gate Roost to the gate is searched");
 	assert_eq!(tail(&out["straight"], 2), json!([["walk", 2], ["walk", 2], ["walk", 2]]), "straight until its path is in");

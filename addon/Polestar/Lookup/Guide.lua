@@ -588,7 +588,7 @@ function Lookup.AcceptPre(goal, q)
 	-- What to know about taking it (the Codex's howAccept, our public words: Rabine Saturna offers A Reliquary
 	-- of Purity only after a visit inside Dire Maul, #4898): on the accept, not the step's note, which goes
 	-- with the objectives and may be a later step.
-	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and q.howAccept or nil
+	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and L[q.howAccept] or nil
 	if how then goal.note = goal.note and (how .. " " .. goal.note) or how end
 	local all, any = q and q.pre or nil, q and q.preAny or nil
 	local titles
@@ -624,8 +624,8 @@ function Lookup.AcceptPre(goal, q)
 		goal.closedBy = closed
 		for _, id in ipairs(closed) do title(id) end
 	end
-	-- A child quest: its giver offers it only while the parent is in the log.
-	local parent = q and tonumber(q.parent)
+	-- A child quest or active-in-log prerequisite (PrevQuestID < 0, #6157): offered only while held.
+	local parent = q and (tonumber(q.parent) or (type(q.activePre) == "table" and tonumber(q.activePre[1])))
 	if parent then
 		goal.parent = parent
 		title(parent)
@@ -969,7 +969,7 @@ local function questStep(q, from, isTarget, opts)
 	local step = { title = q.title, goals = goals }
 	-- How the quest is done beyond its objectives (the Codex's `how`, our
 	-- public words: Powering the Pylons' mana from the rifts, #2714), first.
-	local how = type(q.how) == "string" and q.how ~= "" and q.how or nil
+	local how = type(q.how) == "string" and q.how ~= "" and L[q.how] or nil
 	if how or #order > 0 or #talks > 0 or #made > 0 or #summons > 0 then
 		local lines = {}
 		if how then lines[1] = how end
@@ -1744,6 +1744,13 @@ function Lookup.Guide(kind, id, index)
 	if not def then return nil, err end
 	local ok, regErr = register(def)
 	if not ok then return nil, regErr end
+	if not planned and kind ~= "quest" then
+		local st = ns.CharState and ns.CharState()
+		if st then
+			if st.manual then st.manual[def.id] = nil end
+			if st.skipped then st.skipped[def.id] = nil end
+		end
+	end
 	return openTab(def.id, true)
 end
 
@@ -1774,7 +1781,7 @@ ns.OnInit(function()
 	for _, gid in ipairs(ids) do
 		local kind, id = Lookup.ParseGuideId(gid)
 		if kind and (planners[kind] or enabled()) and C and not ns.Guides.Get(gid) and C.Load() then
-			local missingPosition = kind == "pickup" and not ns.PlayerPoint()
+			local missingPosition = (kind == "pickup" or kind == "pickups") and not ns.PlayerPoint()
 			local def = Lookup.BuildGuide(kind, id)
 			if def and def.id == gid and register(def) and missingPosition then pickups[gid] = def end
 		end

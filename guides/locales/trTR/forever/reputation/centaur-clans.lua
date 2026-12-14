@@ -117,8 +117,9 @@ return {
 	-- Step 15: Gelkis: Test Your Theory
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "Gelkis: {quest:93045}",
-	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Görev verisine göre: {npc:5397} sana asasını ve bir {item:6071} verir. Bunları birleştirip {item:258661} yap, köyün hemen doğusundaki göletin yanındaki ritüel alanına götür ve {item:255945} üzerindeki laneti kaldır. Sonra yine doğuya, {npc:253177}'a git.",
+	-- {npc:5397} Uthek the Wise · {item:256057} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
+	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Görev verisine göre: {npc:5397} sana asasını ve bir {item:6071} verir. Bunları birleştirip {item:258661} yap, köyün hemen doğusundaki göletin yanındaki ritüel alanına götür ve {item:255945} üzerindeki laneti kaldır. Sonra yine doğuya, {npc:253177}'a git."
+	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "{item:255945} lanetini göletin yanında kaldır",
 
@@ -150,8 +151,10 @@ return {
 	-- {area:16675} Magram Front · {area:16676} Outcast Hideaway · {npc:254040} Rokren · {npc:253177} Nerlokh
 	-- plural, as words: Outcast Necrokhans = {npc:253275} Outcast Necrokhan
 	["From the quest data: walk into the Magram camp at the {area:16675}, then south-west into the {area:16676}, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there {npc:254040}, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell {npc:253177}."] = "Görev verisine göre: {area:16675} bölgesindeki Magram kampına gir, sonra güneybatıya, 45. seviye elit Outcast Necrokhan'ların nöbet tuttuğu {area:16676} kampına geç. Oradaki bir çadırda, sürgünlerin tuttuğu bir Gelkis olan {npc:254040} onu oradan çıkarmanı ister: saklanma yerinden uzaklaşana kadar ona eskortluk et, sonra {npc:253177}'a haber ver.",
-	-- {npc:254040} Rokren
-	["escort {npc:254040} out of the hideaway"] = "{npc:254040}'e saklanma yerinin dışına kadar eskortluk et",
+	-- {npc:254040} Rokren · {area:16676} Outcast Hideaway
+	["Escort {npc:254040} out of the {area:16676}"] = "",
+	-- {area:16676} Outcast Hideaway
+	["investigate the {area:16676}"] = "",
 
 	-- Step 20: Gelkis: Nerlokh's last order
 	-- {npc:253177} Nerlokh
@@ -211,6 +214,8 @@ return {
 	-- {quest:1371} Gizmo for Warug · {npc:253139} Gorhak · {quest:92811} Economic Warfare · {quest:93224} Carved Centaur Totems · {zone:1443} Desolace · {npc:5398} Warug · {quest:92743} A Conqueror's Crown · {item:254392} Conqueror's Helm · {zone:1418} Badlands · {quest:92841} Valley of Bones
 	-- plural, as words: Greater Shadow Protection Potions = {item:13459} Greater Shadow Protection Potion · Massive Iron Axes = {item:3855} Massive Iron Axe
 	["Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with {quest:1371}), so 2,000 to 3,000 to go. {npc:253139}'s {quest:92811} takes 5 {quest:93224} for 750, again and again; the Maraudine centaurs (level 36-40) of western {zone:1443} drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). {npc:5398}'s {quest:92743} (1,000) is no craft order: he wants a {item:254392} from a crypt in the {zone:1418}, and Forever's quest pages put it in his chain before the {quest:92841}, so bring it before you reach Honored. Legacy Diplomat adds up to 10%."] = "Friendly'den Honored'a 6.000; klanın görevlerinden sonra bunun yaklaşık 3.000'indesin ({quest:1371} ile 4.000), yani 2.000-3.000 kaldı. {npc:253139}'ın {quest:92811} görevi 750 karşılığında 5 {quest:93224} alır, tekrar tekrar; bunları {zone:1443} bölgesinin batısındaki Maraudine kentaurları (seviye 36-40) düşürür ve totemler ruha bağlanmaz, bu yüzden diğer kaynak Auction House. Gelkis öldürmeleri tanesi 20 ekler, ama Forever'ın öldürme verisi bunları Friendly'nin sonunda, Honored'a 1 kala durdurur. Friendly'de köyde tanesi 1.000 olan iki üretim siparişi var: Mirda 3 Greater Shadow Protection Potion, Grolkar 2 Massive Iron Axe (Blacksmithing) ister. {npc:5398}'un {quest:92743} görevi (1.000) üretim siparişi değildir: {zone:1418} bölgesindeki bir mezar mahzeninden bir {item:254392} ister ve Forever'ın görev sayfaları bunu zincirinde {quest:92841} görevinden önceye koyar, bu yüzden Honored'a ulaşmadan önce getir. Legacy Diplomat %10'a kadar ekler.",
+	-- {item:254392} Conqueror's Helm · {zone:1418} Badlands
+	["{item:254392}, in a crypt in the {zone:1418}"] = "",
 
 	-- Step 29: Magram: Warug sends you to the valley
 	-- {npc:5398} Warug
@@ -247,6 +252,8 @@ return {
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
 	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "Görev verisine göre: {npc:253136}'un {item:254870} asası, karakolunun hemen doğusundaki tepeye yatırdığı iki iskeleti diriltir; Nascent Undead Ravager'lar da Well Cursed Bones verir.",
+	-- {npc:253136} Orgrul
+	["on the hill just east of {npc:253136}'s post"] = "",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "Well Cursed Bones: Nascent Undead Ravager'lar",
 
@@ -317,4 +324,8 @@ return {
 	["The totem recipes"] = "Totem tarifleri",
 	-- {quest:93224} Carved Centaur Totems · {item:273613} Enchant Bracer - Lesser Agility · {item:250941} Greater Frenzy Potion · {item:250538} Hard Gold Gauntlet · {item:250606} Iron Morningstar · {item:252462} Mystic Thick Armor Kit · {item:253973} Silk Reagent Bag · {item:10011} Stormcloth Gloves · {item:274490} Centaur Hoofwarmers · {item:269900} Centaur Banner Deployment Device · {item:269902} Hoof-Shaped Foot Pedal
 	["Both quartermasters sell the same 12 recipes for {quest:93224}, no standing needed: {item:273613} and - Lesser Healing Power; Greater Spellblasting and {item:250941}; {item:250538} and {item:250606} plans; {item:252462}, {item:253973}, {item:10011} and {item:274490} patterns; the {item:269900} and {item:269902} schematics. Keep the totems you need for them before you hand the rest in."] = "İki levazımcı da {quest:93224} karşılığında aynı 12 tarifi satar, itibar seviyesi gerekmez: {item:273613} ve - Lesser Healing Power; Greater Spellblasting ve {item:250941}; {item:250538} ve {item:250606} planları; {item:252462}, {item:253973}, {item:10011} ve {item:274490} desenleri; {item:269900} ve {item:269902} şemaları. Kalanı teslim etmeden önce bunlar için gereken totemleri ayır.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "Görev verisine göre: {npc:5397} sana asasını ve bir {item:6071} verir. Bunları birleştirip {item:258661} yap, köyün hemen doğusundaki göletin yanındaki ritüel alanına götür ve {item:255945} üzerindeki laneti kaldır. Sonra yine doğuya, {npc:253177}'a git.",
+	-- ["escort {npc:254040} out of the hideaway"] = "{npc:254040}'e saklanma yerinin dışına kadar eskortluk et",
 }

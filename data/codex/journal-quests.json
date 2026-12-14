@@ -301,6 +301,20 @@
 			"note": "Unstable Magic (Alliance, level 60): Archmage Celindra's quest in Dalaran city; one recorded player took it from her there."
 		},
 		{
+			"quest": 96602,
+			"instance": "city-of-dalaran",
+			"exclude": true,
+			"source": { "kind": "client", "ref": "Forever client AreaTable (1.60.1.70888): area 16560 (CityofDalaran) is not the City of Dalaran dungeon's area 16544 (RuinsofDalaran) nor under it; the quest is filed under 16560" },
+			"note": "More Unstable Magic (Alliance, level 58): repeatable follow-up to excluded Dalaran city quest Unstable Magic (96603) at Archmage Celindra; nothing of it is in the dungeon."
+		},
+		{
+			"quest": 3375,
+			"instance": "uldaman",
+			"exclude": true,
+			"source": { "kind": "tdb", "ref": "quest_template_addon quest 3375 has PrevQuestID = -2201 (Find the Gems): repeatable lost-item recovery quest offered only while 2201 is active in the log if the player discards Talvash's Phial of Scrying" },
+			"note": "Replacement Phial (Alliance, level 42): repeatable lost-item recovery quest for Talvash's Phial of Scrying during Find the Gems (2201), not a dungeon quest to pick up."
+		},
+		{
 			"quest": 92066,
 			"instance": "blackmaw-hold",
 			"source": { "kind": "recording", "ref": "5 people ran it: the Totem of Ursoc and the Totem of Ursol were looted (q92066.1, q92066.2) inside Blackmaw Hold, or already carried from it when they took the quest from Lorekeeper Nok in Azshara" },

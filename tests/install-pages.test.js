@@ -245,7 +245,7 @@ emit({ order = order, rows = rows })`);
 	assert.equal(out.rows.Pathing, 'Balanced \u00b7 Line');
 });
 
-test('a later character opens on the rich 1-screen Welcome back card with synced-setup pills, Class Spec picker, Start playing > and quiet Change setup', () => {
+test('a later character opens on the rich 1-screen Welcome back card with synced-setup pills, Start playing > and quiet Change setup', () => {
 	const out = run(`stub.advance(10)
 local Wel = Polestar.UI.Welcome
 local F = Wel.frame
@@ -276,7 +276,7 @@ emit(r)`, 'PolestarDB = { schema = 1, settings = {}, welcomeSeen = 1 }\nPolestar
 	assert.equal(out.step, '1 of 1');
 	assert.match(out.head, /^Welcome back, .+$/);
 	assert.deepEqual(out.pills, ['Full Polestar', 'Guided Routes', 'Balanced', 'Polestar']);
-	assert.equal(out.specShown, true, 'New alt Welcome back shows per-character Class Spec picker');
+	assert.equal(out.specShown, false, 'no Class Spec picker: Gear has no built-in stat weights (gear.spec) any more');
 	assert.equal(out.back, false, 'no Back on the 1-screen Welcome back card');
 	assert.equal(out.changeSetup, 'Change setup');
 	assert.equal(out.start, 'Choose a guide', 'without guides loaded, offers Choose a guide');

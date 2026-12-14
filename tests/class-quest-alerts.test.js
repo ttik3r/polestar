@@ -36,7 +36,7 @@ const PINNED = {
 		optional: ['astral-knot-garment', 'atiesh', 'destroy-morphaz', 'dungeon-set-2', 'ju-ju-heaps', 'mages-wand', 'manaweave-robe', 'nether-lace-garment', 'spellfire-robes', 'staff-or-orb-alliance'],
 	},
 	PALADIN: {
-		prompted: ['alliance/paladin-charger', 'alliance/paladin-warhorse', 'horde/paladin-warhorse', 'lumina-windsinger', 'tome-of-divinity', 'tyrs-watch', 'verigans-fist'],
+		prompted: ['alliance/paladin-charger', 'alliance/paladin-warhorse', 'horde/paladin-charger', 'horde/paladin-warhorse', 'lumina-windsinger', 'tome-of-divinity', 'tyrs-watch', 'verigans-fist'],
 		optional: ['cloak-of-the-divine-storm', 'dungeon-set-2', 'holy-mightstone'],
 	},
 	PRIEST: {
@@ -45,7 +45,7 @@ const PINNED = {
 	},
 	ROGUE: {
 		prompted: ['poisons-alliance', 'poisons-horde', 'ravenholdt'],
-		optional: ['blade-of-cunning-alliance', 'blade-of-cunning-horde', 'certificate-of-thievery', 'dungeon-set-2', 'plundering-the-plunderers', 'the-azure-key', 'the-eye-of-bhossca', 'the-horn-of-xelthos'],
+		optional: ['blade-of-cunning-alliance', 'blade-of-cunning-horde', 'certificate-of-thievery', 'dungeon-set-2', 'plundering-the-plunderers', 'the-azure-key', 'the-eye-of-bhossca', 'the-horn-of-xelthos', 'the-talisman-of-kazdor'],
 	},
 	SHAMAN: {
 		prompted: ['call-of-air-alliance', 'call-of-air-horde', 'call-of-earth-alliance', 'call-of-earth-horde', 'call-of-fire-alliance', 'call-of-fire-horde', 'call-of-water-alliance', 'call-of-water-horde'],

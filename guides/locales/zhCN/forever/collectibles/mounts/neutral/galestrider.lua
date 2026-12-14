@@ -40,7 +40,6 @@ return {
 	["Your free Galestrider"] = "免费领取疾风陆行鸟",
 	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
 	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "向{npc:265756}交还{quest:97205}，再接取{quest:96996}。与马厩里的每只疾风陆行鸟交谈，再回去找他选一只作为奖励。每个角色只能免费领取一只坐骑。",
-	["talk to each Galestrider at the stables"] = "与马厩里的每只疾风陆行鸟交谈",
 	["pick your Galestrider"] = "选择一只疾风陆行鸟",
 
 	-- Step 6: Galestrider Riding for other races
@@ -57,6 +56,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Galestriders need level 40 and {skill:762} ({spell:1285849} comes with it in the Forever client). Any riding trainer of your faction teaches it; see the Level 40 mount guides for where."] = "疾风陆行鸟需要40级和{skill:762}（Forever 客户端中{spell:1285849}随之获得）。你阵营的任何骑术训练师都能教授；地点见40级坐骑指南。",
 	-- ["Skyborne learn {skill:762} from {npc:265756} himself for 100g, and it comes with a Galestrider. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "天裔可直接花费 100 金币向 {npc:265756} 学习 {skill:762}，并同时获得一只风行者。他站在 {area:16638} 的 {area:17684}，靠近飞船码头。",
+	-- ["talk to each Galestrider at the stables"] = "与马厩里的每只疾风陆行鸟交谈",
 	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756} 位于岛上港口城镇 {area:16638} 的 {area:17684}，靠近飞空艇码头。无限服客户端中每只疾风陆行鸟的标价为20金币；选一只即可。",
 	-- ["{npc:265756} is in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Galestrider at 20g; choose one."] = "{npc:265756}在岛上的港口小镇{area:16638}，靠近天空飞船码头。Forever 客户端中每只疾风陆行鸟售价20金；任选一只。",
 }

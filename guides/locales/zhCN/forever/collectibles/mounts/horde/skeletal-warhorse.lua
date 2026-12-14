@@ -37,12 +37,13 @@ return {
 	["{item:13334}, 200g"] = "{item:13334}，200金",
 	-- {item:18791} Purple Skeletal Warhorse
 	["{item:18791}, 200g"] = "{item:18791}，200金",
-	-- {npc:276793} Ochre Skeletal Warhorse
+	-- {npc:276793} Ochre Skeletal Warhorse · {quest:99211} An Epic Ride · {npc:4731} Zachariah Post
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
-	["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "无限服新增的绿色骸骨军马、黑暗骷髅战马、紫色骷髅战马和{npc:276793}（60级），获取途径暂不明确。",
+	["{npc:276793} is one of the free choices on {quest:99211} above (whether {npc:4731} also sells it for 200g is not confirmed in the data yet). The new Forever level-40 Green, Dark and Purple Skeletal Horses have no known source yet."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "无限 新增的绿色骸骨军马、黑暗骷髅战马和{item:265840}以及{npc:265653}（60级）目前来源不明。",
+	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:276793} (level 60) have no known source yet."] = "无限服新增的绿色骸骨军马、黑暗骷髅战马、紫色骷髅战马和{npc:276793}（60级），获取途径暂不明确。",
 	-- ["{npc:4731} sells the other colours (200g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like."] = "{npc:4731}出售其他颜色（无限 客户端中每只200金）。想要哪只就买哪只；如果喜欢送你的那只，也可以不买。",
 	-- ["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 60 {npc:4773} teaches Journeyman {skill:762} (1,000g per Blizzard's designers); Blizzard says learning riding grants a mount. The Forever client sells each skeletal warhorse for 200g at level 60."] = "{npc:4773}和{npc:4731}的马厩在{zone:1420}的{area:159}。60级时{npc:4773}教授中级{skill:762}（据暴雪设计师称1,000金）；暴雪称学会骑术会获得一匹坐骑。Forever 客户端中每匹骸骨战马售价200金，需要60级。",
 	-- ["{npc:4773} and {npc:4731}'s stable are in {area:159}, {zone:1420}. At 60 {npc:4773} teaches Journeyman {skill:762} to Undead for 1,000g (10% less at Honored with {faction:68}); Blizzard says it comes with a mount. Other races train it at their own race's riding trainer. Each skeletal warhorse costs 200g here."] = "{npc:4773} 和 {npc:4731} 的马厩位于 {zone:1420} 的 {area:159}。60级时，{npc:4773} 以1,000金币向亡灵教授中级 {skill:762}（{faction:68} 达到尊敬可优惠10%）；暴雪称会附赠一只坐骑。其他种族在本族的骑术训练师处学习。这里每匹骸骨战马售价200金币。",

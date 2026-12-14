@@ -892,7 +892,7 @@ fn search_folding_quests_and_dungeons_limits_a_missing_codex_pack_lookup_switche
 	assert_eq!(fold, " amber vales path finder");
 	assert_eq!(quest["res"], json!([{ "kind": "quest", "id": 7001, "title": "Trouble in the Vale", "subtitle": "Level 18 \u{b7} Amber Vale" }]));
 	let crypt_rows: Vec<Value> = arr(&crypt["res"]).iter().map(|r| Value::Array(vec![r["kind"].clone(), r["title"].clone(), r["subtitle"].clone()])).collect();
-	assert_eq!(crypt_rows, vec![json!(["item", "Crypt Blade", "Drop \u{b7} Ashen Crypt"]), json!(["instance", "Ashen Crypt", "Dungeon \u{b7} 18-26"])]);
+	assert_eq!(crypt_rows, vec![json!(["item", "Crypt Blade", "Drop \u{b7} Ashen Crypt"]), json!(["instance", "Ashen Crypt", "Dungeon \u{b7} 20-26"])]);
 	assert_eq!(arr(&limited["res"]).len(), 2);
 	assert_eq!(status, json!([true]));
 	let [st0, res, st1] = first::<3>(run_with(

@@ -152,6 +152,7 @@ step Ruuzel
 
 step Blackfathom Deeps
   when dungeon "Blackfathom Deeps"
+  when level>=25.2
   when onquest 1275
   zone Ashenvale
   tip Blackfathom Deeps is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. The way in is the sunken ruins at the north end of the strand: go down the stairs into the pit, swim through the tunnels under the wall, past the blue crystals, to the portal.
@@ -238,6 +239,7 @@ step Stonetalon Peak
   tip North along the road to Stonetalon Peak: Keeper Albagorm stands by the flight master, Innkeeper Faralia in the inn just west of them.
   getfp "Stonetalon Peak"
   turnin 1056                             -- Keeper Albagorm
+  accept 1057                             -- Reclaiming the Charred Vale: cleared on the Desolace guide's pass through the vale
   turnin 86574                            -- Innkeeper Faralia, in the inn
 
 step Fly to Astranaar

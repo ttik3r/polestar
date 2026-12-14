@@ -75,6 +75,7 @@ step Pick a colour
 
 step Your free Black Stallion
   only Human
+  when !onquest 97045
   when !turnedin 97045
   zone Wetlands
   tip Unger Statforth, at the stables of Menethil Harbor in the Wetlands, gives his own Your First Horse, with the Black Stallion among the choices: talk to each of his horses, then go back to him and pick it. It's the same one free mount per character, so only if you skipped Katie Hunter's.

@@ -1221,9 +1221,11 @@ local function decorateCards(v)
 				chip:ClearAllPoints()
 				chip:SetPoint("BOTTOMLEFT", card.Art, "BOTTOMLEFT", 6, 6)
 				chip:SetFrameLevel(card.Art:GetFrameLevel() + 10)
+				if W.DisableMouseTree then W.DisableMouseTree(chip) end
 				card.Name:SetWidth(max(20, card:GetWidth() - 20))
 			end
 			paintArt(card.Art, name)
+			if W.DisableMouseTree then W.DisableMouseTree(card.Art) end
 		end
 	end
 end
@@ -1805,9 +1807,28 @@ end
 ns.On("PROFILES_CHANGED", changed)
 -- The card of the profile in use follows its settings; every card is drawn
 -- again after the theme's repaint (a new UI scale too), which hides the
--- game looks' and a skin's own pieces on their windows until then.
-ns.On("SETTING_CHANGED", changed)
-if Theme.OnChanged then Theme.OnChanged(changed) end
+-- game looks' and a skin's own pieces on their windows until then. Look
+-- changes repaint through Theme.OnChanged alone, and batched changes coalesce.
+do
+	local batchDirty = false
+	if Theme.OnBatchEnd then
+		Theme.OnBatchEnd(function(willRefresh)
+			if not batchDirty then return end
+			batchDirty = false
+			if not willRefresh then changed() end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		if ns.SettingLive and ns.SettingLive() then return end
+		if Theme.IsBatching and Theme.IsBatching() then
+			batchDirty = true
+			return
+		end
+		if type(path) == "string" and Theme.IsLook and Theme.IsLook(path) then return end
+		changed()
+	end)
+	if Theme.OnChanged then Theme.OnChanged(changed, true) end
+end
 
 ns.RegisterOptions({ page = PAGE, key = "profiles", icon = "layers", order = 64, group = "setup", new = "0.3.8", tab = PROFILES,
 	subtitle = L["Named sets of settings: one per character, class or the whole account, and strings to share them."],

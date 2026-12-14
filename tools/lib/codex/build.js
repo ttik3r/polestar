@@ -1283,6 +1283,11 @@ function mergeCodex(inputs) {
 			};
 			// Its full XP reward (quests.json), for what a guide or dungeon is worth in levels.
 			if (int(q.xp) > 0) quests[id].xp = int(q.xp);
+			// Active-in-log prerequisites (PrevQuestID < 0, #6157).
+			if (Array.isArray(q.activePre) && q.activePre.length) {
+				const ap = q.activePre.map(int).filter((p) => p && p !== id);
+				if (ap.length) quests[id].activePre = ap;
+			}
 			// The profession it needs (Badlands Reagent Run II 2501: Alchemy 210, #1913): skill line and rank.
 			if (int(q.skill) > 0) Object.assign(quests[id], { skill: int(q.skill), skillLevel: int(q.skillLevel) > 0 ? int(q.skillLevel) : null });
 			// The standing its rewards need (questRep): an unmet one blocks its reward row.
@@ -1557,6 +1562,18 @@ async function buildCodex(opts = {}) {
 	// The Dungeons journal (tools/lib/codex/journal.js) rides in this pack.
 	const { buildJournal, emitJournal } = require('./journal');
 	const { warnings: journalWarnings = [], ...journal } = buildJournal(inputs, codex);
+	// Sync each instance's recommended range ([entry, min, max]) from the journal's levels so world map pins
+	// and Lookup cards match the Dungeons hub.
+	for (const [key, inst] of Object.entries(codex.instances || {})) {
+		const page = journal.dungeons && journal.dungeons[key];
+		if (!page) continue;
+		if (typeof page.minLevel === 'number' || typeof page.maxLevel === 'number') {
+			const entry = Array.isArray(inst.levels) ? inst.levels[0] ?? null : null;
+			const lo = typeof page.minLevel === 'number' ? page.minLevel : page.maxLevel;
+			const hi = typeof page.maxLevel === 'number' ? page.maxLevel : lo;
+			inst.levels = [entry, lo, hi];
+		}
+	}
 	extraFiles.push(...emitJournal(journal));
 	// Parity with the last --local-extras build (tools/lib/codex/parity.js):
 	// a release build records the match per kind; without that build, none.

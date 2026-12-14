@@ -117,9 +117,9 @@ return {
 	-- Step 15: Gelkis: Test Your Theory
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "겔키스일족: {quest:93045}",
-	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
+	-- {npc:5397} Uthek the Wise · {item:256057} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
 	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "퀘스트 데이터 기준: {npc:5397}이(가) 자신의 지팡이와 {item:6071}을(를) 줍니다. 둘을 합쳐 {item:256061}을(를) 만들고, 마을 바로 동쪽 연못가의 의식 장소로 가져가 {item:255945}의 저주를 풀어 주십시오. 그런 다음 다시 동쪽 {npc:253177}에게 가십시오."
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
+	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "연못가에서 {item:255945}의 저주 풀기",
 
@@ -151,8 +151,10 @@ return {
 	-- {area:16675} Magram Front · {area:16676} Outcast Hideaway · {npc:254040} Rokren · {npc:253177} Nerlokh
 	-- plural, as words: Outcast Necrokhans = {npc:253275} Outcast Necrokhan
 	["From the quest data: walk into the Magram camp at the {area:16675}, then south-west into the {area:16676}, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there {npc:254040}, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell {npc:253177}."] = "퀘스트 데이터 기준: {area:16675}의 마그람일족 야영지로 걸어 들어간 뒤, 남서쪽 {area:16676}(으)로 가십시오. 45레벨 정예 추방자 강령왕이 그곳을 지킵니다. 그곳 천막에서 추방자들에게 붙잡힌 겔키스일족 {npc:254040}이(가) 꺼내 달라고 부탁합니다. 은신처 밖까지 호위한 뒤 {npc:253177}에게 알리십시오.",
-	-- {npc:254040} Rokren
-	["escort {npc:254040} out of the hideaway"] = "{npc:254040}을(를) 은신처 밖으로 호위",
+	-- {npc:254040} Rokren · {area:16676} Outcast Hideaway
+	["Escort {npc:254040} out of the {area:16676}"] = "",
+	-- {area:16676} Outcast Hideaway
+	["investigate the {area:16676}"] = "",
 
 	-- Step 20: Gelkis: Nerlokh's last order
 	-- {npc:253177} Nerlokh
@@ -212,6 +214,8 @@ return {
 	-- {quest:1371} Gizmo for Warug · {npc:253139} Gorhak · {quest:92811} Economic Warfare · {quest:93224} Carved Centaur Totems · {zone:1443} Desolace · {npc:5398} Warug · {quest:92743} A Conqueror's Crown · {item:254392} Conqueror's Helm · {zone:1418} Badlands · {quest:92841} Valley of Bones
 	-- plural, as words: Greater Shadow Protection Potions = {item:13459} Greater Shadow Protection Potion · Massive Iron Axes = {item:3855} Massive Iron Axe
 	["Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with {quest:1371}), so 2,000 to 3,000 to go. {npc:253139}'s {quest:92811} takes 5 {quest:93224} for 750, again and again; the Maraudine centaurs (level 36-40) of western {zone:1443} drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). {npc:5398}'s {quest:92743} (1,000) is no craft order: he wants a {item:254392} from a crypt in the {zone:1418}, and Forever's quest pages put it in his chain before the {quest:92841}, so bring it before you reach Honored. Legacy Diplomat adds up to 10%."] = "약간 우호적에서 우호적까지는 6,000입니다. 부족 퀘스트를 마치면 약 3,000이 쌓여 있으니({quest:1371}을(를) 했다면 4,000) 2,000~3,000이 남습니다. {npc:253139}의 {quest:92811}은(는) {quest:93224} 5개를 받고 750을 주며 계속 반복할 수 있습니다. {zone:1443} 서쪽의 마라우돈일족 켄타우로스(36-40레벨)가 떨어뜨리며, 토템은 귀속되지 않으므로 경매장에서도 구할 수 있습니다. 겔키스일족을 처치하면 하나당 20이 오르지만, Forever의 처치 데이터상 약간 우호적 끝, 우호적까지 1을 남기고 멈춥니다. 약간 우호적이 되면 마을에 1,000짜리 제작 주문이 두 개 있습니다: Mirda의 상급 암흑 보호 물약 3개와 Grolkar의 큰 철제 도끼 2개(대장기술). {npc:5398}의 {quest:92743}(1,000)은(는) 제작 주문이 아닙니다. 그는 {zone:1418}의 한 지하 묘지에 있는 {item:254392}을(를) 원하며, Forever의 퀘스트 페이지에는 이 퀘스트가 {quest:92841}보다 앞선 연계에 있으니 우호적에 이르기 전에 가져오세요. 유산의 외교관은 최대 10%를 더해 줍니다.",
+	-- {item:254392} Conqueror's Helm · {zone:1418} Badlands
+	["{item:254392}, in a crypt in the {zone:1418}"] = "",
 
 	-- Step 29: Magram: Warug sends you to the valley
 	-- {npc:5398} Warug
@@ -248,6 +252,8 @@ return {
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
 	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "",
+	-- {npc:253136} Orgrul
+	["on the hill just east of {npc:253136}'s post"] = "",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "잘 저주받은 뼈: 갓 깨어난 언데드 약탈자",
 
@@ -324,5 +330,6 @@ return {
 	-- ["From the quest data: south-east of {npc:253136}, in the heart of the valley, the Magram keep Gelkis Captives: kill five. The {npc:253446} there are failed summons stuck in the ground: raise ten with the Enhanced Necromancy Staff Orgrul gave you, and kill the ones that fight back. Corpsefeeders, elite and level 45, walk the valley and attack anyone; the Magram Necrokhans, elite too, leave a friend of the Magram alone."] = "퀘스트 데이터 기준: {npc:253136} 남동쪽, 골짜기 한가운데에서 마그람일족이 겔키스일족 포로를 붙잡고 있습니다. 다섯 명을 처치하십시오. 그곳의 {npc:253446}은(는) 소환에 실패해 땅에 박힌 것들입니다. 오르그룰이 준 강화된 강령술 지팡이로 열 개를 일으키고, 반격하는 것은 처치하십시오. 45레벨 정예 시체먹이는 골짜기를 돌아다니며 누구든 공격합니다. 역시 정예인 마그람일족 강령왕은 마그람일족의 동맹은 건드리지 않습니다.",
 	-- ["From the quest data: {npc:253136} gives you a {item:254870}. He laid out two skeletons on the hill just east of his post: put the staff to use there, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "퀘스트 데이터 기준: {npc:253136}이(가) {item:254870}을(를) 줍니다. 그는 초소 바로 동쪽 언덕에 해골 두 구를 늘어놓았습니다. 그곳에서 지팡이를 사용하면 갓 깨어난 언데드 약탈자가 잘 저주받은 뼈를 줍니다.",
 	-- ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "퀘스트 데이터 기준: {npc:5397}이(가) 자신의 지팡이와 {item:6071}을(를) 줍니다. 둘을 합쳐 {item:256061}을(를) 만들고, 마을 바로 동쪽 연못가의 의식 장소로 가져가 {item:255945}의 저주를 풀어 주십시오. 그런 다음 다시 동쪽 {npc:253177}에게 가십시오.",
+	-- ["escort {npc:254040} out of the hideaway"] = "{npc:254040}을(를) 은신처 밖으로 호위",
 	-- ["three Tears of Theradras"] = "테라드라스의 눈물 세 개",
 }

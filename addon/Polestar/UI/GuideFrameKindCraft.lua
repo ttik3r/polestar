@@ -846,6 +846,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function wayText(w)
 		if w.way == "buy" then return L["Buy it at the Auction House"] end
 		if w.way == "vendor" then return w.npc and format(L["Buy it from %s"], hexed("npc", w.npc)) or L["Buy it from a vendor"] end
+		if w.way == "bank" then return L["Take it from your bank"] end
+		if w.way == "mail" then return L["Take it from your mail"] end
 		local v = w.verb
 		if v == "mine" then return L["Mine it"] end
 		if v == "herb" then return L["Gather it"] end
@@ -961,7 +963,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- one line (psSubs: then "No safe veins yet  ·  from level 8", the zone left to the tooltip, then "No safe veins
 	-- yet"); a water the rank still keeps: from which skill.
 	local function areaSafeTexts(areas)
-		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
+		if areas.skillFrom then return { format(areas.verb == "skin" and L["Beasts open at Skinning %d"] or L["A water opens at Fishing %d"], areas.skillFrom) } end
 		local none = areas.pair and L["No safe herbs or veins yet"] or areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
 		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
 		if not areas.safeZone then return { level, none } end
@@ -1021,7 +1023,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			if w.levels then parts[#parts + 1] = format(L["Requires Level %d-%d"], w.levels[1], w.levels[2]) end
 			local zone = w.map and UI.MapName(w.map)
-			if w.way == "gather" and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
+			if (w.way == "gather" or w.way == "bank") and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
 			if zone then parts[#parts + 1] = zone end
 			if w.minutes and toGet > 0 then
 				parts[#parts + 1] = w.minutes <= 90 and format(L["about %d min for the rest"], w.minutes) or (w.rate and format(L["about %d an hour"], w.rate)) or nil

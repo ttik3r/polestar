@@ -12,7 +12,7 @@ function runtime(script) {
  local NS=Polestar.WorldTrail; local T,R=NS.Trail,NS.Render
  local function near(a,b,note,eps) assert(type(a)=='number' and math.abs(a-b)<=(eps or 1e-6),(note or 'mismatch')..': '..tostring(a)..' vs '..tostring(b)) end
  stub.login()
- Polestar.Set('nav.worldTrail',true); Polestar.Set('nav.worldTrailFlow',0); Polestar.Set('nav.worldTrailWidth',0)
+ Polestar.Set('nav.worldTrail',true); Polestar.Set('nav.worldTrailFlow',0); Polestar.Set('nav.worldTrailWidth',0); Polestar.Set('nav.worldTrailLength',30)
  -- A steady sparkle: how strongly it shows is its fade alone.
  T.Sparkle=function(id,t,style,fade) return fade,1,0,0 end
  local function frame(dt) stub.advance(dt or .05) end

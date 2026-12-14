@@ -818,6 +818,23 @@ fn build_from(opts: &Options, inputs: &Inputs, t0: Instant, log: &dyn Fn(&str)) 
 		},
 		&jc,
 	);
+	// Sync each instance's recommended range ([entry, min, max]) from the journal's levels_of
+	// (GroupFinderActivity + levels.json) so world map pins and Lookup cards match the Dungeons hub.
+	for (k, inst) in util::oentries(&jc.instances) {
+		let page = journal.get("dungeons").get(&k);
+		if !page.truthy() {
+			continue;
+		}
+		let min = page.get("minLevel");
+		let max = page.get("maxLevel");
+		if min.is_num() || max.is_num() {
+			let cur = inst.get("levels");
+			let entry = if cur.is_arr() { cur.at(0) } else { V::Null };
+			let lo = if min.is_num() { min } else { max.clone() };
+			let hi = if max.is_num() { max } else { lo.clone() };
+			inst.set("levels", V::from(vec![entry, lo, hi]));
+		}
+	}
 	let extra = vec![("Dungeons1.lua".to_string(), journal::emit_journal(&journal))];
 
 	let mut report = Vec::new();

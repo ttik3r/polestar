@@ -38,7 +38,7 @@ return {
 	-- {npc:15395} Nafien
 	["Back to {npc:15395}"] = "Вернитесь: {npc:15395}",
 	-- {quest:8460} Timbermaw Ally
-	["These quests and their kills bring you just past Unfriendly (500 from the start). If {quest:8460} paid you less (at level 60 in Classic: 30), kill about 40 more northern Deadwood. From Unfriendly the Timbermaw in the tunnel leave you alone."] = "",
+	["These quests and their kills bring you just past Unfriendly (500 from the start). Forever pays {quest:8460} in full at any level. From Unfriendly the Timbermaw in the tunnel leave you alone."] = "",
 
 	-- Step 7: Salfa
 	-- {zone:1452} Winterspring · {npc:11556} Salfa
@@ -46,8 +46,9 @@ return {
 
 	-- Step 8: Unfriendly to Neutral
 	["Unfriendly to Neutral"] = "",
-	-- {quest:8464} Winterfall Activity · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village · {item:21383} Winterfall Spirit Beads
-	["Unfriendly to Neutral is 3,000: about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers; {item:21383} do not drop until {quest:8464} is handed in."] = "",
+	-- {quest:8464} Winterfall Activity · {npc:11558} Kernda · {zone:1448} Felwood · {area:2246} Frostfire Hot Springs · {area:2243} Timbermaw Post · {npc:11556} Salfa · {area:2244} Winterfall Village · {item:21383} Winterfall Spirit Beads
+	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
+	["Unfriendly to Neutral is 3,000 (the bar counts up through Unfriendly from 0 to 3,000 before turning Neutral): about 570 more kills after these quests ({quest:8464}'s 150 comes later, at 58). The Deadwood and Winterfall Ritual Totems can drop and be accepted while you are still Unfriendly, but {npc:11558} will not take them until your Unfriendly bar reaches 3,000/3,000 (Neutral). Three camps: the northern Deadwood by the {zone:1448} mouth of the tunnel; the Winterfall camps around {area:2246} and {area:2243}, just south and south-east of {npc:11556} (Pathfinders give 6 a kill, Den Watchers and Totemics 5, the shortest walk to a turn-in); and {area:2244} in the east. Pick the least crowded. Keep all feathers; {item:21383} do not drop until {quest:8464} is handed in."] = "",
 	-- plural, as words: Deadwood Headdress Feathers = {item:21377} Deadwood Headdress Feather
 	["Deadwood Headdress Feathers: keep them"] = "",
 	-- {area:2246} Frostfire Hot Springs

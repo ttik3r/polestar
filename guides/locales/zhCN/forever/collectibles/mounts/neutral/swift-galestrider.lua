@@ -41,7 +41,6 @@ return {
 	["Your free Swift Galestrider"] = "免费领取迅捷疾风陆行鸟",
 	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
 	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "向{npc:265756}交还{quest:99203}，再接取{quest:99216}。与马厩里的每只披甲疾风陆行鸟交谈，再回去找他选一只作为奖励。",
-	["talk to each armored Galestrider at the stables"] = "与马厩里的每只披甲疾风陆行鸟交谈",
 	["pick your Swift Galestrider"] = "选择一只迅捷疾风陆行鸟",
 
 	-- Step 6: Galestrider Riding for other races
@@ -58,6 +57,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g; Blizzard says it comes with a mount. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "天裔可直接向 {npc:265756} 学习中级 {skill:762}，费用 1,000 金币；暴雪说明该训练会附赠一只坐骑。他站在 {area:16638} 的 {area:17684}，靠近飞艇码头。",
 	-- ["Swift Galestriders need level 60 and Journeyman {skill:762} from a riding trainer of your faction; see the Level 60 mount guides for where."] = "迅捷疾风陆行鸟需要60级，以及在本阵营骑术训练师处学习的中级{skill:762}；地点参见60级坐骑指南。",
+	-- ["talk to each armored Galestrider at the stables"] = "与马厩里的每只披甲疾风陆行鸟交谈",
 	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one."] = "{npc:265756} 位于岛上港口城镇 {area:16638} 的 {area:17684}，靠近空艇码头。无限服客户端列出的每只迅捷疾风陆行鸟价格为200金币；任选一只。",
 	-- ["{npc:265756} is in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one."] = "{npc:265756}在岛上的港口小镇{area:16638}，靠近天空飞船码头。Forever客户端中每只迅捷疾风陆行鸟标价200金；选择一只。",
 }

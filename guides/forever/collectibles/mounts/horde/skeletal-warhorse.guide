@@ -2,8 +2,8 @@ guide forever/collectibles/mounts/horde/skeletal-warhorse
 title Skeletal Warhorse
 category Collectibles
 folder Mounts · Level 60
-keywords Green Skeletal Warhorse, Purple Skeletal Warhorse, Swift, Undead, Forsaken, Brill, Zachariah Post, Velma Warnam, Riding
-collects 13334, 18791
+keywords Green Skeletal Warhorse, Purple Skeletal Warhorse, Ochre Skeletal Warhorse, Swift, Undead, Forsaken, Brill, Zachariah Post, Velma Warnam, Riding
+collects 13334, 18791, 274799
 faction Horde
 levels 60-60
 zone Tirisfal Glades
@@ -63,4 +63,4 @@ step Pick a colour
   vendor 4731                         -- Zachariah Post
   buy 13334 npc 4731 optional         -- Green Skeletal Warhorse, 200g
   buy 18791 npc 4731 optional         -- Purple Skeletal Warhorse, 200g
-  note The new Forever Green, Dark and Purple Skeletal Horses and the Ochre Skeletal Warhorse (level 60) have no known source yet.
+  note Ochre Skeletal Warhorse is one of the free choices on An Epic Ride above (whether Zachariah Post also sells it for 200g is not confirmed in the data yet). The new Forever level-40 Green, Dark and Purple Skeletal Horses have no known source yet.

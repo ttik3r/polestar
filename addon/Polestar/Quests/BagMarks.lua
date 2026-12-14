@@ -92,7 +92,7 @@ end
 function Q.LeftoverQuests(itemID)
 	local client = ns.QoL and ns.QoL.Client
 	if not (itemID and Q.IsRunning() and client and client.ItemClass) then return nil end
-	if client.ItemClass(itemID) ~= client.CLASS_QUEST or Q.IsItemNeededAhead(itemID) then return nil end
+	if client.ItemClass(itemID) ~= client.CLASS_QUEST or Q.IsItemNeededAhead(itemID) or (Q.LogHandsOver and Q.LogHandsOver(itemID)) then return nil end
 	local kept = ns.QoL and ns.QoL.Kept
 	if kept and kept(itemID) then return nil end
 	local log = C_QuestLog
@@ -125,9 +125,9 @@ function Q.IsObsoleteQuestItem(itemID)
 end
 
 -- A leftover the bag-space button may delete (QoL/Space.lua): no quest in
--- the log asks for it any more, not even a grey one.
+-- the log asks for it any more, not even a grey one or a delivery item.
 function Q.IsDeletableLeftover(itemID)
-	return Q.ObjectivesForItem(itemID) == nil and Q.LeftoverQuests(itemID) ~= nil
+	return Q.ObjectivesForItem(itemID) == nil and not (Q.LogHandsOver and Q.LogHandsOver(itemID)) and Q.LeftoverQuests(itemID) ~= nil
 end
 
 local marks = setmetatable({}, { __mode = "k" }) -- item button -> texture

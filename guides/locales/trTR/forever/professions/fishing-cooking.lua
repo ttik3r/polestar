@@ -212,84 +212,83 @@ return {
 	-- {spell:20916} Mithril Headed Trout · {skill:185} Cooking
 	["Cook 52 {spell:20916} until {skill:185} 225"] = "{skill:185} 225 olana kadar 52 {spell:20916} pişir",
 
-	-- Step 51: Get 12 Giant Eggs
-	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "12 Giant Egg edin",
-	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
-	["{npc:2929} (54%) in {zone:1425} drop them."] = "{zone:1425} bölgesindeki {npc:2929} (%54) bunları düşürür.",
-
-	-- Step 52: Buy 20 Alterac Swiss
-	-- {item:8932} Alterac Swiss
-	["Buy 20 {item:8932}"] = "20 {item:8932} satın al",
-	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Sana Artisan {skill:185} öğreten {quest:6610} görevi için.",
-
-	-- Step 53: Get 10 Zesty Clam Meat
-	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "10 {item:7974} edin",
-	-- plural, as words: Big-mouth Clams = {item:7973} Big-mouth Clam
-	["Big-mouth Clams from Muckshell crabs by Theramore."] = "Big-mouth Clam, Theramore yakınlarındaki Muckshell yengeçlerinden çıkar.",
-
-	-- Step 54: Fish until Fishing 225 · Fishing: Professions tab (K by default)
+	-- Step 51: Fish until Fishing 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 225 · {skill:356}: Professions tab (K by default)"] = "{skill:356} 225 olana kadar balık tut · {skill:356}: Professions sekmesi (varsayılan K)",
 	-- {skill:356} Fishing
 	["Artisan {skill:356} needs {skill:356} 225."] = "Artisan {skill:356} için {skill:356} 225 gerekir.",
 
-	-- Step 55: Reach level 35
+	-- Step 52: Reach level 35
 	["Reach level 35"] = "35. seviyeye ulaş",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quest needs level 35."] = "{npc:12919}'ın görevi 35. seviye ister.",
 
-	-- Step 56: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- Step 53: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "{quest:6607} görevini al · {npc:12919}, {zone:1445}",
 	["His island lies off the coast south of Theramore."] = "Adası Theramore'un güneyinde, kıyı açığındadır.",
 
-	-- Step 57: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
+	-- Step 54: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
 	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "Bir {item:16968} tut · {zone:1443} · {skill:356}: Professions sekmesi (varsayılan K)",
 	["It bites only here, about one catch in five."] = "Yalnızca burada oltaya gelir, yaklaşık beş avda bir.",
 
-	-- Step 58: Buy 2 Bright Baubles
+	-- Step 55: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 2 {item:6532}"] = "2 {item:6532} satın al",
 	-- {zone:1444} Feralas
 	["Fish get away in {zone:1444} below 300."] = "{zone:1444}'ta becerin 300'ün altındaysa balıklar kaçar.",
 
-	-- Step 59: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
+	-- Step 56: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
 	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
 	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "Bir {item:16967} tut · {zone:1444} · {skill:356}: Professions sekmesi (varsayılan K)",
 
-	-- Step 60: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
+	-- Step 57: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
 	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
 	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "Bir {item:16969} tut · {zone:1434} · {skill:356}: Professions sekmesi (varsayılan K)",
 
-	-- Step 61: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
+	-- Step 58: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
 	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "Bir {item:16970} tut · {zone:1435} · {skill:356}: Professions sekmesi (varsayılan K)",
 
-	-- Step 62: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- Step 59: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "{quest:6607} görevini teslim et · {npc:12919}, {zone:1445}",
 
-	-- Step 63: Train Artisan Fishing
+	-- Step 60: Train Artisan Fishing
 	-- {skill:356} Fishing
 	["Train Artisan {skill:356}"] = "Artisan {skill:356} eğitimini al",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919} teaches it after his quest."] = "{npc:12919} bunu görevinden sonra öğretir.",
 
-	-- Step 64: Fish until Fishing 255 · Fishing: Professions tab (K by default)
+	-- Step 61: Fish until Fishing 255 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 255 · {skill:356}: Professions tab (K by default)"] = "{skill:356} 255 olana kadar balık tut · {skill:356}: Professions sekmesi (varsayılan K)",
 	-- {skill:356} Fishing
 	["{skill:356} 255 first: the next waters need it."] = "Önce {skill:356} 255 olsun: sıradaki sular bunu ister.",
 
-	-- Step 65: Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
+	-- Step 62: Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
 	-- {item:8365} Raw Mithril Head Trout · {skill:356} Fishing
 	["Fish 86 {item:8365} · {skill:356}: Professions tab (K by default)"] = "86 {item:8365} tut · {skill:356}: Professions sekmesi (varsayılan K)",
 	-- {spell:20916} Mithril Headed Trout
 	["For 86 {spell:20916}."] = "86 kez {spell:20916} için.",
+
+	-- Step 63: Get 12 Giant Eggs
+	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
+	["Get 12 Giant Eggs"] = "12 Giant Egg edin",
+	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
+	["{npc:2929} (54%) in {zone:1425}, or AH."] = "",
+
+	-- Step 64: Buy 20 Alterac Swiss
+	-- {item:8932} Alterac Swiss
+	["Buy 20 {item:8932}"] = "20 {item:8932} satın al",
+	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Sana Artisan {skill:185} öğreten {quest:6610} görevi için.",
+
+	-- Step 65: Get 10 Zesty Clam Meat
+	-- {item:7974} Zesty Clam Meat
+	["Get 10 {item:7974}"] = "10 {item:7974} edin",
+	["Muckshell crabs by Theramore, or the Auction House."] = "",
 
 	-- Step 66: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
@@ -363,4 +362,8 @@ return {
 	-- {skill:185} Cooking
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["Cook 17 Nightfin Soups until {skill:185} 300"] = "{skill:185} 300 olana kadar 17 Nightfin Soup pişir",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Big-mouth Clams from Muckshell crabs by Theramore."] = "Big-mouth Clam, Theramore yakınlarındaki Muckshell yengeçlerinden çıkar.",
+	-- ["{npc:2929} (54%) in {zone:1425} drop them."] = "{zone:1425} bölgesindeki {npc:2929} (%54) bunları düşürür.",
 }

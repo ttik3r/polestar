@@ -47,6 +47,9 @@ step Your free swift mechanostrider
   tip Milli Featherwhistle takes Swift as the Wind and offers An Epic Ride: talk to each armored mechanostrider at the depot, then go back to Milli Featherwhistle and pick the one you like as your reward.
   turnin 99207 npc 7955               -- Milli Featherwhistle
   accept 99212 npc 7955               -- Milli Featherwhistle: An Epic Ride
+  talk 276734 quest 99212             -- Swift White Mechanostrider
+  talk 276735 quest 99212             -- Swift Yellow Mechanostrider
+  talk 276736 quest 99212             -- Swift Green Mechanostrider
   turnin 99212 npc 7955               -- pick your swift mechanostrider
 
 step Mechanostrider Piloting for other races

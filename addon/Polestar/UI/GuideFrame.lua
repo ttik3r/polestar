@@ -117,13 +117,16 @@ function GF.InSkin(copy)
 end
 -- A copy of the window, unnamed, in `parent`, drawing `content` (a provider
 -- of GF.CONTENT): built, not drawn. opts.layout: the layout it draws with
--- (GF.layoutChoice). -> its table (copy.frame, copy.parts, copy.rows, ... as
--- the live window's)
+-- (GF.layoutChoice); opts.noMouse: keep mouse and wheel off the window frame
+-- itself as well as its children (for clickable preview cards). -> its table
+-- (copy.frame, copy.parts, copy.rows, ... as the live window's)
 function GF.Copy(parent, content, opts)
-	local copy = { live = false, parent = parent, content = content, layoutChoice = opts and opts.layout }
+	local copy = { live = false, parent = parent, content = content, layoutChoice = opts and opts.layout,
+		noMouse = opts and opts.noMouse and true or nil }
 	for _, fn in ipairs(partsOf) do fn(copy) end
 	GF.InSkin(copy)
 	copy.Build()
+	if copy.noMouse and copy.MouseOff then copy.MouseOff() end
 	-- A copy drawing with the layout in use is a window the layout leaves
 	-- (Theme's switch hands its parts to the layout's onLeave, as the live
 	-- window's): GF.copies, held weakly.
@@ -4230,6 +4233,9 @@ GF.Part(function(GF)
 			F:SetClampedToScreen(true)
 			F:SetMovable(true)
 			F:EnableMouse(true)
+		elseif GF.noMouse then
+			F:EnableMouse(false)
+			F:EnableMouseWheel(false)
 		else
 			-- The pointer's hover, never a click (GF.MouseOff keeps it so).
 			F:EnableMouse(true)
@@ -4243,7 +4249,9 @@ GF.Part(function(GF)
 		-- card painted as it (a skin may dress the two apart).
 		F.psGuide, F.psGuideWindow = true, true
 		Theme.Skin(F, "window")
-		F:SetScript("OnEnter", function() GF.HoverIn() end)
+		if GF.live or not GF.noMouse then
+			F:SetScript("OnEnter", function() GF.HoverIn() end)
+		end
 		GF.frame = F
 
 		-- The night-sky band behind the tab strip and navigator (standard style).

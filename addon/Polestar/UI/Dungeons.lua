@@ -562,6 +562,8 @@ local function card(i)
 	c:SetScript("OnClick", ns.Hook("click Dungeons c", function(self) DS.Open(self.psKey) end))
 	-- Chosen for one route with other dungeons (DS.Pick), in the painting's corner.
 	c.Pick = W.Checkbox(c, function(self) DS.Pick(c.psKey, self:GetChecked() and true or false) end)
+	c.Pick.psOnWorld = true
+	Theme.Repaint(c.Pick)
 	c.Pick:SetFrameLevel(c.Art.Over:GetFrameLevel() + 2)
 	c.Pick:SetPoint("TOPRIGHT", c.Art, "TOPRIGHT", -10, -10)
 	c.Pick.psTip = L["Choose it to pick up its quests on one route with the other dungeons you choose."]
@@ -2199,7 +2201,7 @@ local ATT_GLYPH = {
 	rep = { "lock", "textMuted" }, na = { "circle", "textMuted" }, skip = { "circle", "textMuted" },
 }
 -- An open step that is no quest wears its own verb's glyph.
-local ITEM_GLYPH = { drop = "icon-kill", object = "icon-interact", rep = "icon-rep", gift = "icon-talk" }
+local ITEM_GLYPH = { drop = "icon-kill", object = "icon-interact", rep = "icon-rep", gift = "icon-talk", use = "icon-use" }
 local ATT_KIND = { attunement = L["Attunement"], key = L["Key"], item = L["Item"] }
 
 local function colored(token, text)
@@ -2212,9 +2214,9 @@ local function standingName(n)
 end
 
 -- A step -> its line and the point its click sets the arrow to.
-local function stepLine(s, plevel)
+local function stepLine(s, plevel, state)
 	if s.kind == "quest" then
-		return "|c" .. hexOf(difficulty(s.level, plevel)) .. (s.title or "") .. "|r", s.start
+		return "|c" .. hexOf(difficulty(s.level, plevel)) .. (s.title or "") .. "|r", (state == "ready" and s.finish) or s.start
 	elseif s.kind == "drop" then
 		return format(L["%s from %s"], colored("item", s.item.name), colored("npc", s.npc and s.npc.name)), s.npc
 	elseif s.kind == "object" then
@@ -2226,7 +2228,8 @@ local function stepLine(s, plevel)
 	elseif s.kind == "gift" then
 		return format(L["%s gives you %s"], colored("npc", s.npc and s.npc.name), colored("item", s.item.name)), s.npc
 	elseif s.kind == "use" then
-		return format(L["Use %s beside %s"], colored("item", s.from and s.from.name), colored("npc", s.at and s.at.name)), s.at
+		local atKind = (s.at and s.at.kind == "object") and "object" or "npc"
+		return format(L["Use %s beside %s"], colored("item", s.from and s.from.name), colored(atKind, s.at and s.at.name)), s.at
 	end
 	return "", nil
 end
@@ -2247,8 +2250,9 @@ local function stepSub(s, state)
 		local who = whoText(s)
 		if who then t[#t + 1] = who end
 	end
-	if s.kind == "quest" and s.start then
-		t[#t + 1] = pointText(s.start)
+	local qp = s.kind == "quest" and ((state == "ready" and s.finish) or s.start) or nil
+	if qp then
+		t[#t + 1] = pointText(qp)
 	elseif (s.kind == "drop" or s.kind == "object") and s.chance then
 		t[#t + 1] = format(L["%d%% chance"], floor(s.chance + 0.5))
 	end
@@ -2292,11 +2296,16 @@ local function renderAttune(key, f, plevel)
 		h.Title:SetText(a.name or "")
 		-- This character's state: the other side's attunement has none.
 		local mine = not a.faction or a.faction == mineCode
-		local total, did = 0, 0
+		local total, did, seenDrop = 0, 0, {}
 		for _, e in ipairs(st.steps) do
 			if e.state ~= "na" and e.state ~= "skip" then
-				total = total + 1
-				if e.state == "done" then did = did + 1 end
+				local s = e.step
+				local dup = (s.kind == "drop" or s.kind == "object") and s.item and seenDrop[s.item.id]
+				if (s.kind == "drop" or s.kind == "object") and s.item then seenDrop[s.item.id] = true end
+				if not dup then
+					total = total + 1
+					if e.state == "done" then did = did + 1 end
+				end
 			end
 		end
 		local glyph, chipText = { "icon-dungeon", "dungeon" }, nil
@@ -2392,7 +2401,7 @@ local function renderAttune(key, f, plevel)
 				r.Glyph:SetTexture(Theme.Media(gname))
 				r.Glyph:SetSize(gname == "circle" and 6 or 12, gname == "circle" and 6 or 12)
 				W.Color(r.Glyph, (state == "open" and ITEM_GLYPH[s.kind]) and "textDim" or g[2])
-				local text, point = stepLine(s, plevel)
+				local text, point = stepLine(s, plevel, state)
 				r.Text:SetText(text)
 				r.Sub:SetText(stepSub(s, mine and e.state or nil))
 				r.psPoint = located(point) and point or nil
@@ -2663,7 +2672,8 @@ local function openPlanned(open, key, nothing)
 	local gid, reason = open(key)
 	if gid then
 		ns.Set("ui.shown", true)
-		if hub then hub:Hide() end
+		local win = hub or PolestarPicker
+		if win then win:Hide() end
 		return gid
 	end
 	local text
@@ -2832,18 +2842,18 @@ end
 for _, ev in ipairs({ "QUEST_LOG_UPDATE", "PLAYER_XP_UPDATE" }) do
 	ns.RegisterEvent(ev, forget)
 end
--- A key picked up or a standing reached changes the Attunement tab only.
+-- A key picked up, equipped, banked, or a standing reached changes the Attunement tab only.
 local function ownedChanged()
 	forget()
 	if tab == "attune" and root and root:IsVisible() and page then DS.Render() end
 end
-for _, ev in ipairs({ "BAG_UPDATE_DELAYED", "UPDATE_FACTION" }) do
+for _, ev in ipairs({ "BAG_UPDATE_DELAYED", "PLAYER_EQUIPMENT_CHANGED", "BANKFRAME_OPENED", "UPDATE_FACTION", "QUEST_LOG_UPDATE" }) do
 	ns.RegisterEvent(ev, ownedChanged)
 end
 
 if UI.RegisterSection then
 	UI.RegisterSection({
-		key = "Dungeons", label = L["Dungeons"], icon = "icon-dungeon", order = 30,
+		key = "Dungeons", label = L["Dungeons"], icon = "icon-dungeon", order = 30, lite = true,
 		build = DS.Build,
 		render = DS.Render,
 		nav = DS.Nav,

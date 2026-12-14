@@ -17,6 +17,11 @@ W.COLORS = {
 	{ key = "rose", label = ns.L["Rose"], rgb = { 1, 0.55, 0.75 } },
 	{ key = "white", label = ns.L["Starlight"], rgb = { 1, 1, 1 } },
 }
+W.STYLES = {
+	{ key = "sparkles", label = ns.L["Sparkles"] },
+	{ key = "ribbon", label = ns.L["Ribbon"] },
+	{ key = "chevrons", label = ns.L["Chevrons"] },
+}
 
 function W.Clamp(v, lo, hi)
 	if type(v) ~= "number" or v ~= v then return lo end
@@ -31,6 +36,13 @@ function W.ColorOf(key)
 	return W.COLORS[1]
 end
 
+function W.StyleOf(key)
+	for _, st in ipairs(W.STYLES) do
+		if st.key == key then return st end
+	end
+	return W.STYLES[1]
+end
+
 local function sanitize(key, value)
 	local default = W.DEFAULTS[key]
 	if type(value) ~= type(default) then return default end
@@ -41,6 +53,8 @@ local function sanitize(key, value)
 		if key == "maxSparkles" then value = math.floor(value + 0.5) end
 	elseif key == "color" then
 		value = W.ColorOf(value).key
+	elseif key == "groundStyle" then
+		value = W.StyleOf(value).key
 	end
 	return value
 end
@@ -62,23 +76,23 @@ end
 W.LOOKS = { "stardust", "breadcrumbs", "whisper", "ribbon", "lantern", "witcher", "fairy", "fel" }
 W.QUICK = { "stardust", "breadcrumbs", "whisper", "ribbon" }
 W.LOOK_KEYS = { "intensity", "subtlety", "size", "speed", "groundFade", "groundLength",
-	"groundWidth", "groundGap", "groundAhead", "color" }
+	"groundWidth", "groundGap", "groundAhead", "color", "groundStyle" }
 W.PRESETS = {
 	stardust = {}, -- the default look: W.DEFAULTS' own values, filled in below
 	lantern = { intensity = 1, subtlety = 0.35, size = 14, speed = 0.5, groundFade = 1, groundLength = 30,
-		groundWidth = 2, groundGap = 0.5, groundAhead = 5, color = "gold" },
+		groundWidth = 2, groundGap = 0.5, groundAhead = 5, color = "gold", groundStyle = "sparkles" },
 	whisper = { intensity = 0.55, subtlety = 0.75, size = 11, speed = 0.3, groundFade = 1, groundLength = 18,
-		groundWidth = 0.8, groundGap = 1.2, groundAhead = 4, color = "gold" },
+		groundWidth = 0.8, groundGap = 1.2, groundAhead = 4, color = "gold", groundStyle = "sparkles" },
 	witcher = { intensity = 0.9, subtlety = 0.5, size = 13, speed = 0.35, groundFade = 1, groundLength = 22,
-		groundWidth = 2.6, groundGap = 0.4, groundAhead = 3.5, color = "white" },
+		groundWidth = 2.6, groundGap = 0.4, groundAhead = 3.5, color = "white", groundStyle = "sparkles" },
 	breadcrumbs = { intensity = 1, subtlety = 0.2, size = 16, speed = 0, groundFade = 0.7, groundLength = 35,
-		groundWidth = 0, groundGap = 3, groundAhead = 4, color = "gold" },
-	ribbon = { intensity = 0.85, subtlety = 0.45, size = 12, speed = 0.7, groundFade = 0.9, groundLength = 45,
-		groundWidth = 0.5, groundGap = 0.3, groundAhead = 4, color = "arcane" },
+		groundWidth = 0, groundGap = 3, groundAhead = 4, color = "gold", groundStyle = "chevrons" },
+	ribbon = { intensity = 0.85, subtlety = 0.45, size = 12, speed = 0.7, groundFade = 0.9, groundLength = 100,
+		groundWidth = 0.5, groundGap = 0.3, groundAhead = 4, color = "arcane", groundStyle = "ribbon" },
 	fairy = { intensity = 1, subtlety = 0, size = 17, speed = 0.9, groundFade = 1, groundLength = 28,
-		groundWidth = 1.6, groundGap = 0.6, groundAhead = 4, color = "rose" },
+		groundWidth = 1.6, groundGap = 0.6, groundAhead = 4, color = "rose", groundStyle = "sparkles" },
 	fel = { intensity = 1, subtlety = 0.25, size = 14, speed = 0.6, groundFade = 1, groundLength = 30,
-		groundWidth = 1.4, groundGap = 0.7, groundAhead = 4, color = "fel" },
+		groundWidth = 1.4, groundGap = 0.7, groundAhead = 4, color = "fel", groundStyle = "sparkles" },
 }
 for _, key in ipairs(W.LOOK_KEYS) do W.PRESETS.stardust[key] = W.DEFAULTS[key] end
 -- Each look's name and what it is like, for the Look row and the cards.

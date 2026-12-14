@@ -62,8 +62,11 @@ local function copy(v)
 end
 
 -- The keys any preset of the list names (a layout's preset aside), sorted.
--- -> set, list
+-- Cached weakly per list (rebuilt only when list length changes). -> set, list
+local unionCache = setmetatable({}, { __mode = "k" })
 local function unionOf(list)
+	local hit = unionCache[list]
+	if hit and hit.n == #list then return hit.set, hit.keys end
 	local set, keys = {}, {}
 	for _, p in ipairs(list) do
 		if not p.layout and not p.snapshot then
@@ -73,6 +76,7 @@ local function unionOf(list)
 		end
 	end
 	table.sort(keys)
+	unionCache[list] = { n = #list, set = set, keys = keys }
 	return set, keys
 end
 
@@ -146,44 +150,44 @@ function O.ApplyPreset(list, value)
 			LC.Take(string.format(L["Before %s (%s)"], tostring(p.label), date and date("%Y-%m-%d") or "?"))
 		end
 	end
-	if list.layouts then
-		local T = ns.Theme
-		if p.layout then
-			local ok, why = T.SetLayout(p.layout)
-			if not ok then
-				if ns.Print then ns.Print(string.format(L["The layout %s could not be chosen: %s."], tostring(p.label), tostring(why))) end
-				return
-			end
-			-- Its values from its spec, now that its addon is loaded.
-			local info = T.LayoutInfo(p.layout)
-			local spec = info and info.preset
-			if spec then
-				local was = p
-				p = {}
-				for k, v in pairs(was) do p[k] = v end
-				p.set = spec.set
-			end
-			-- A layout still in beta or alpha may not take over every part of
-			-- the window until the interface reloads.
-			if p.tag and ns.Print then
-				ns.Print(string.format(L["%s: /reload after picking it."], tostring(p.label)))
-			end
-		else
-			local id = layoutInUse() or ns.Get("ui.layout")
-			for _, x in ipairs(list) do
-				if x.layout and x.layout == id then
-					for k, v in pairs(x.set or {}) do
-						if same(ns.Get(k), v) then ns.Set(k, nil) end
+	local set, keys = unionOf(list)
+	local run = (ns.ThemeInternal and ns.ThemeInternal.batch) or ns.Batch
+	local ok, err = true, nil
+	local function apply()
+		if list.layouts then
+			local T = ns.Theme
+			if p.layout then
+				local lok, why = T.SetLayout(p.layout)
+				if not lok then
+					if ns.Print then ns.Print(string.format(L["The layout %s could not be chosen: %s."], tostring(p.label), tostring(why))) end
+					return
+				end
+				-- Its values from its spec, now that its addon is loaded.
+				local info = T.LayoutInfo(p.layout)
+				local spec = info and info.preset
+				if spec then
+					local was = p
+					p = {}
+					for k, v in pairs(was) do p[k] = v end
+					p.set = spec.set
+				end
+				-- A layout still in beta or alpha may not take over every part of
+				-- the window until the interface reloads.
+				if p.tag and ns.Print then
+					ns.Print(string.format(L["%s: /reload after picking it."], tostring(p.label)))
+				end
+			else
+				local id = layoutInUse() or ns.Get("ui.layout")
+				for _, x in ipairs(list) do
+					if x.layout and x.layout == id then
+						for k, v in pairs(x.set or {}) do
+							if same(ns.Get(k), v) then ns.Set(k, nil) end
+						end
 					end
 				end
+				if ns.Get("ui.layout") ~= nil then T.SetLayout() end
 			end
-			if ns.Get("ui.layout") ~= nil then T.SetLayout() end
 		end
-	end
-	local set, keys = unionOf(list)
-	-- One batch: the look and the window worked out again once (ns.Batch).
-	-- The layout is chosen before it, so its defaults are in place.
-	ns.Batch(function()
 		for _, k in ipairs(keys) do
 			local def = ns.GetDefault(k)
 			if def ~= nil then
@@ -200,7 +204,13 @@ function O.ApplyPreset(list, value)
 				if not set[k] and not same(ns.Get(k), v) then ns.Set(k, copy(v)) end
 			end
 		end
-	end)
+	end
+	if ns.ThemeInternal and ns.ThemeInternal.batch then
+		ok, err = run(apply)
+		if not ok then error(err, 0) end
+	else
+		run(apply)
+	end
 end
 
 -- A value as its control shows it: a slider's format, a choice's label,
@@ -282,18 +292,52 @@ function O.PresetValues(list, p)
 	return out
 end
 
--- The cards drawn so far (art -> its draw): each is drawn again after every
--- setting or theme change while it shows, after the elements' own repaints
--- (this file registers after them), so a sandbox element a module repaints
--- from the live settings goes back to its preset's values.
+-- The cards drawn so far (art -> { go, watch, all }): each is drawn again
+-- after relevant setting or theme changes while it shows, after the elements'
+-- own repaints (this file registers after them), so a sandbox element a module
+-- repaints from the live settings goes back to its preset's values. Look
+-- changes repaint through Theme.OnChanged alone, and batched changes (layout
+-- defaults, skin presets) coalesce into a single pass at batch end.
 local arts = setmetatable({}, { __mode = "k" })
-local function redrawShown()
-	for art, draw in pairs(arts) do
-		if art:IsVisible() then draw() end
+local function artWants(entry, path)
+	if path == nil or path == "" or not path:find(".", 1, true) then return true end
+	if entry.all then return true end
+	if entry.watch and entry.watch[path] then return true end
+	if entry.prefixes then
+		for i = 1, #entry.prefixes do
+			local pre = entry.prefixes[i]
+			if path:sub(1, #pre) == pre then return true end
+		end
+	end
+	return false
+end
+local function redrawShown(path)
+	for art, entry in pairs(arts) do
+		if art:IsVisible() and artWants(entry, path) then entry.go() end
 	end
 end
-ns.On("SETTING_CHANGED", redrawShown)
-if ns.Theme and ns.Theme.OnChanged then ns.Theme.OnChanged(redrawShown) end
+do
+	local T = ns.Theme
+	local batchDirty = false
+	if T and T.OnBatchEnd then
+		T.OnBatchEnd(function(willRefresh)
+			if not batchDirty then return end
+			batchDirty = false
+			if not willRefresh then redrawShown() end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path, _, reason)
+		if ns.SettingLive and ns.SettingLive() then return end
+		if path == "" and reason == "mode" then return end
+		if T and T.IsBatching and T.IsBatching() then
+			batchDirty = true
+			return
+		end
+		if type(path) == "string" and T and T.IsLook and T.IsLook(path) then return end
+		redrawShown(path)
+	end)
+	if T and T.OnChanged then T.OnChanged(function() redrawShown() end, true) end
+end
 
 -- A layout's stage (Theme.LayoutPresets' stage): the tag on its card.
 local STAGES = {
@@ -335,11 +379,33 @@ local function presetsOf(opts)
 end
 O.PresetsOf = presetsOf
 
+local function prefixesFor(set, opts)
+	local seen, list = {}, {}
+	local function add(pre)
+		if type(pre) == "string" and pre ~= "" and not seen[pre] then
+			seen[pre], list[#list + 1] = true, pre
+		end
+	end
+	for k in pairs(set) do
+		local dot = type(k) == "string" and k:find(".", 1, true)
+		if dot then add(k:sub(1, dot)) end
+	end
+	if opts.layouts then
+		add("ui.")
+		add("guideWindow.")
+	end
+	if opts.watch then
+		for i = 1, #opts.watch do add(opts.watch[i]) end
+	end
+	return #list > 0 and list or nil
+end
+
 function O.PresetCards(opts)
 	local list = opts.presets
 	local set = unionOf(list)
 	-- The row shows the layout in use and what a layout's preset writes.
 	if opts.layouts then set["ui.layout"], set["ui.skin"] = true, true end
+	local prefixes = prefixesFor(set, opts)
 	return {
 		kind = "cards", label = opts.label or L["Presets"], wide = true, presets = list, watch = set,
 		-- Its layout cards switch a layout on or off ("turn off atlas": Standard), as a toggle would.
@@ -363,8 +429,11 @@ function O.PresetCards(opts)
 						-- (Theme.HouseScope, #5976).
 						ns.Theme.HouseScope(art, false)
 						if not art.psSkinGround then art.psSkinGround = W.Fill(art, "bg", "BACKGROUND", -8) end
-						local function go() ns.Theme.Live(p.draw, art, p, O.PresetValues(all, p)) end
-						arts[art] = go
+						local function go()
+							ns.Theme.Live(p.draw, art, p, O.PresetValues(all, p))
+							if W.DisableMouseTree then W.DisableMouseTree(art) end
+						end
+						arts[art] = { go = go, watch = set, prefixes = prefixes }
 						go()
 					end
 				end
@@ -459,8 +528,11 @@ function O.SetupCards(opts)
 						values[k] = v
 					end
 					draw = function(art)
-						local function go() opts.draw(art, snap, values) end
-						arts[art] = go
+						local function go()
+							opts.draw(art, snap, values)
+							if W.DisableMouseTree then W.DisableMouseTree(art) end
+						end
+						arts[art] = { go = go, all = true }
 						go()
 					end
 				end

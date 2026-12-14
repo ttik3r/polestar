@@ -117,8 +117,9 @@ return {
 	["{area:2437}: {npc:11519} (or {area:16919})"] = "{area:2437}: {npc:11519} (ya da {area:16919})",
 	-- {area:16919} Hall of Thanes · {npc:261319} Durgen Dirgehammer · {area:2437} Ragefire Chasm
 	["{area:16919}: {npc:261319} (or {area:2437})"] = "{area:16919}: {npc:261319} (ya da {area:2437})",
-	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:256035} Viktor the Vile
-	["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153} (Forever'ınki, {zone:1420}): {npc:256035}",
+	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:250657} Rath'mael
+	-- was: ["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153} (Forever'ınki, {zone:1420}): {npc:256035}"
+	["{area:153} (Forever's, {zone:1420}): {npc:250657}"] = "",
 	-- {area:718} Wailing Caverns · {npc:3678} Disciple of Naralex
 	["{area:718} (appears after the {npc:3678}'s event)"] = "{area:718} ({npc:3678} etkinliğinden sonra belirir)",
 	-- {area:17732} Excavation Site: Wetlands · {npc:260326} Relic Guardian
@@ -126,12 +127,12 @@ return {
 
 	-- Step 19: Dungeons: level 26-45
 	["Dungeons: level 26-45"] = "Zindanlar: 26-45. seviye",
-	-- {area:16550} The Drowned City · {area:17780} Krol'dok Stronghold · {zone:2548} Riverglades
-	["The final boss of every level 26-45 dungeon earns one point together. {area:16550} and {area:17780} (in the {zone:2548}) are new in Forever and not in our data: tick them off yourself."] = "26-45. seviye zindanların hepsinin son boss'u birlikte bir puan kazandırır. {area:16550} ve {area:17780} ({zone:2548} içinde) Forever'da yenidir ve verilerimizde yok: onları kendin işaretle.",
+	-- {area:17780} Krol'dok Stronghold
+	["The final boss of every level 26-45 dungeon earns one point together. {area:17780}'s final boss (Overseer Mugg) is not in our data yet: tick it off yourself."] = "",
 	-- {zone:1416} Alterac Mountains · {npc:246020} Shade of the Archmage
 	["City of Dalaran (Forever's, {zone:1416}): {npc:246020}"] = "City of Dalaran (Forever'ınki, {zone:1416}): {npc:246020}",
-	-- {area:16550} The Drowned City
-	["the final boss of the {area:16550}"] = "{area:16550} zindanının son boss'unu",
+	-- {area:16550} The Drowned City · {npc:260243} Min'loth the Serpent
+	["{area:16550} (Forever's): {npc:260243}"] = "",
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Graveyard"] = "{area:796}: Graveyard",
 	-- {area:796} Scarlet Monastery
@@ -141,16 +142,15 @@ return {
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Cathedral"] = "{area:796}: Cathedral",
 	-- {area:17780} Krol'dok Stronghold
-	["the final boss of {area:17780}"] = "{area:17780} zindanının son boss'unu",
+	["Overseer Mugg ({area:17780})"] = "",
 
 	-- Step 20: Dungeons: level 46-60
 	["Dungeons: level 46-60"] = "Zindanlar: 46-60. seviye",
-	-- {area:16620} Alcaz Prison · {area:1216} Blackmaw Hold · {area:16985} Shaper's Terrace
-	["The final boss of every level 46-60 dungeon earns one point together. {area:16620}, {area:1216} and the {area:16985} are new in Forever and not in our data: tick them off yourself."] = "46-60. seviye zindanların hepsinin son boss'u birlikte bir puan kazandırır. {area:16620}, {area:1216} ve {area:16985} Forever'da yenidir ve verilerimizde yok: onları kendin işaretle.",
-	-- {area:16620} Alcaz Prison
-	["the final boss of {area:16620}"] = "{area:16620} zindanının son boss'unu",
-	-- {area:1216} Blackmaw Hold
-	["the final boss of {area:1216}"] = "{area:1216} zindanının son boss'unu",
+	["The final boss of every level 46-60 dungeon earns one point together."] = "",
+	-- {area:16620} Alcaz Prison · {npc:255702} Blazeroar
+	["{area:16620} (Forever's): {npc:255702}"] = "",
+	-- {area:1216} Blackmaw Hold · {npc:247231} Unbound Spirit
+	["{area:1216} (Forever's): {npc:247231}"] = "",
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "Lower {area:1583}",
 	-- {area:1583} Blackrock Spire
@@ -162,24 +162,40 @@ return {
 	["Dire Maul East"] = "Dire Maul East",
 	["Dire Maul North"] = "Dire Maul North",
 	["Dire Maul West"] = "Dire Maul West",
-	-- {area:16985} Shaper's Terrace
-	["the final boss of the {area:16985}"] = "{area:16985} zindanının son boss'unu",
+	-- {area:16985} The Shaper's Terrace · {npc:261809} Nanaya
+	["{area:16985} (Forever's): {npc:261809}"] = "",
 
 	-- Step 21: Raids: Onyxia
 	-- {npc:10184} Onyxia
 	["Raids: {npc:10184}"] = "Raid'ler: {npc:10184}",
 	-- {npc:10184} Onyxia · {area:2159} Onyxia's Lair · {zone:1445} Dustwallow Marsh · {item:16309} Drakefire Amulet · {zone:1428} Burning Steppes · {area:340} Kargath · {zone:1418} Badlands · {npc:10363} General Drakkisath
-	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "{npc:10184}'yı öldürmek bir puandır. {area:2159}, {zone:1445} bölgesinde, 9 Aralık'tan itibaren açık 40 kişilik bir raid'dir. Her raid üyesinin çantasında {item:16309} olmalı: Alliance zinciri {zone:1428} bölgesinde Dragonkin Menace göreviyle, Horde zinciri {area:340}'ta ({zone:1418}) Blood and Thunder göreviyle başlar; ikisi de Upper Blackrock Spire'da {npc:10363} ile biter.",
+	-- was: ["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "{npc:10184}'yı öldürmek bir puandır. {area:2159}, {zone:1445} bölgesinde, 9 Aralık'tan itibaren açık 40 kişilik bir raid'dir. Her raid üyesinin çantasında {item:16309} olmalı: Alliance zinciri {zone:1428} bölgesinde Dragonkin Menace göreviyle, Horde zinciri {area:340}'ta ({zone:1418}) Blood and Thunder göreviyle başlar; ikisi de Upper Blackrock Spire'da {npc:10363} ile biter."
+	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "",
 
 	-- Step 22: Raids: Hyjal Summit
 	["Raids: Hyjal Summit"] = "Raid'ler: Hyjal Summit",
 	-- {zone:2482} Mount Hyjal
-	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Hyjal Summit'in 13 boss'unun hepsi birlikte bir puandır. Hyjal Summit, {zone:2482} bölgesinin tepesinde, Nordrassil yakınında, 9 Aralık'tan itibaren açık, Forever'a yeni gelen 20 kişilik bir raid'dir; boss'ları verilerimizde yok, bu yüzden 13'ü de düşünce kendin işaretle.",
+	-- was: ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Hyjal Summit'in 13 boss'unun hepsi birlikte bir puandır. Hyjal Summit, {zone:2482} bölgesinin tepesinde, Nordrassil yakınında, 9 Aralık'tan itibaren açık, Forever'a yeni gelen 20 kişilik bir raid'dir; boss'ları verilerimizde yok, bu yüzden 13'ü de düşünce kendin işaretle."
+	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil; its bosses are not in our data, so tick it off once all 13 are down."] = "",
 	["all 13 Hyjal Summit bosses"] = "Hyjal Summit'in 13 boss'unun hepsini",
 
 	-- Step 23: Raids: Barrow Deeps
 	["Raids: Barrow Deeps"] = "Raid'ler: Barrow Deeps",
 	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:1216} Blackmaw Hold
-	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Barrow Deeps'in 8 boss'unun hepsi birlikte bir puandır. Barrow Deeps, {zone:2482} bölgesinin altında, Forever'a yeni gelen 10 kişilik bir raid'dir; {zone:2482}, {zone:1452} ya da {area:1216} üzerinden girilir ve 9 Aralık'tan itibaren açıktır; boss'ları verilerimizde yok, bu yüzden 8'i de düşünce kendin işaretle.",
+	-- was: ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Barrow Deeps'in 8 boss'unun hepsi birlikte bir puandır. Barrow Deeps, {zone:2482} bölgesinin altında, Forever'a yeni gelen 10 kişilik bir raid'dir; {zone:2482}, {zone:1452} ya da {area:1216} üzerinden girilir ve 9 Aralık'tan itibaren açıktır; boss'ları verilerimizde yok, bu yüzden 8'i de düşünce kendin işaretle."
+	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216}; its bosses are not in our data, so tick it off once all 8 are down."] = "",
 	["all 8 Barrow Deeps bosses"] = "Barrow Deeps'in 8 boss'unun hepsini",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Hyjal Summit'in 13 boss'unun hepsi birlikte bir puandır. Hyjal Summit, {zone:2482} bölgesinin tepesinde, Nordrassil yakınında, 9 Aralık'tan itibaren açık, Forever'a yeni gelen 20 kişilik bir raid'dir; boss'ları verilerimizde yok, bu yüzden 13'ü de düşünce kendin işaretle.",
+	-- ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Barrow Deeps'in 8 boss'unun hepsi birlikte bir puandır. Barrow Deeps, {zone:2482} bölgesinin altında, Forever'a yeni gelen 10 kişilik bir raid'dir; {zone:2482}, {zone:1452} ya da {area:1216} üzerinden girilir ve 9 Aralık'tan itibaren açıktır; boss'ları verilerimizde yok, bu yüzden 8'i de düşünce kendin işaretle.",
+	-- ["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "{npc:10184}'yı öldürmek bir puandır. {area:2159}, {zone:1445} bölgesinde, 9 Aralık'tan itibaren açık 40 kişilik bir raid'dir. Her raid üyesinin çantasında {item:16309} olmalı: Alliance zinciri {zone:1428} bölgesinde Dragonkin Menace göreviyle, Horde zinciri {area:340}'ta ({zone:1418}) Blood and Thunder göreviyle başlar; ikisi de Upper Blackrock Spire'da {npc:10363} ile biter.",
+	-- ["The final boss of every level 26-45 dungeon earns one point together. {area:16550} and {area:17780} (in the {zone:2548}) are new in Forever and not in our data: tick them off yourself."] = "26-45. seviye zindanların hepsinin son boss'u birlikte bir puan kazandırır. {area:16550} ve {area:17780} ({zone:2548} içinde) Forever'da yenidir ve verilerimizde yok: onları kendin işaretle.",
+	-- ["The final boss of every level 46-60 dungeon earns one point together. {area:16620}, {area:1216} and the {area:16985} are new in Forever and not in our data: tick them off yourself."] = "46-60. seviye zindanların hepsinin son boss'u birlikte bir puan kazandırır. {area:16620}, {area:1216} ve {area:16985} Forever'da yenidir ve verilerimizde yok: onları kendin işaretle.",
+	-- ["the final boss of the {area:16550}"] = "{area:16550} zindanının son boss'unu",
+	-- ["the final boss of the {area:16985}"] = "{area:16985} zindanının son boss'unu",
+	-- ["the final boss of {area:1216}"] = "{area:1216} zindanının son boss'unu",
+	-- ["the final boss of {area:16620}"] = "{area:16620} zindanının son boss'unu",
+	-- ["the final boss of {area:17780}"] = "{area:17780} zindanının son boss'unu",
+	-- ["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153} (Forever'ınki, {zone:1420}): {npc:256035}",
 }

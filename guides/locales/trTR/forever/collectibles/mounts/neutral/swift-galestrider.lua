@@ -41,7 +41,6 @@ return {
 	["Your free Swift Galestrider"] = "Ücretsiz Swift Galestrider'ın",
 	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
 	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "{npc:265756}, {quest:99203} görevini teslim alır ve {quest:99216} görevini verir: ahırlarındaki her zırhlı Galestrider ile konuş, sonra ona dön ve ödül olarak beğendiğini seç.",
-	["talk to each armored Galestrider at the stables"] = "ahırlardaki her zırhlı Galestrider ile konuş",
 	["pick your Swift Galestrider"] = "Swift Galestrider'ını seç",
 
 	-- Step 6: Galestrider Riding for other races
@@ -57,5 +56,6 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g; Blizzard says it comes with a mount. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Skyborne'lar Journeyman {skill:762}'i 1.000 altın karşılığında doğrudan {npc:265756}'ın kendisinden öğrenir; Blizzard'a göre yanında bir binek de geliyor. {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınında durur.",
+	-- ["talk to each armored Galestrider at the stables"] = "ahırlardaki her zırhlı Galestrider ile konuş",
 	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one."] = "{npc:265756}, adanın liman kasabası {area:16638}'daki {area:17684} ahırlarında, gök gemisi iskelelerinin yakınındadır. Forever istemcisi her Swift Galestrider'ı 200 altın olarak gösteriyor; birini seç.",
 }

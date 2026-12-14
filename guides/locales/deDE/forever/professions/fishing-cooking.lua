@@ -212,84 +212,83 @@ return {
 	-- {spell:20916} Mithril Headed Trout · {skill:185} Cooking
 	["Cook 52 {spell:20916} until {skill:185} 225"] = "Stelle 52 {spell:20916} her, bis du {skill:185} 225 erreichst",
 
-	-- Step 51: Get 12 Giant Eggs
-	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "Besorge 12 Rieseneier",
-	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
-	["{npc:2929} (54%) in {zone:1425} drop them."] = "{npc:2929} (54%) in {zone:1425} lässt sie fallen.",
-
-	-- Step 52: Buy 20 Alterac Swiss
-	-- {item:8932} Alterac Swiss
-	["Buy 20 {item:8932}"] = "Kaufe 20 {item:8932}",
-	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Für {quest:6610}, das dich zum Fachmann in {skill:185} ausbildet.",
-
-	-- Step 53: Get 10 Zesty Clam Meat
-	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "Besorge 10 {item:7974}",
-	-- plural, as words: Big-mouth Clams = {item:7973} Big-mouth Clam
-	["Big-mouth Clams from Muckshell crabs by Theramore."] = "Großmaulmuscheln von den Muckshell-Krabben bei Theramore.",
-
-	-- Step 54: Fish until Fishing 225 · Fishing: Professions tab (K by default)
+	-- Step 51: Fish until Fishing 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 225 · {skill:356}: Professions tab (K by default)"] = "Angle, bis du {skill:356} 225 erreichst · {skill:356}: Berufe-Reiter (Standard: K)",
 	-- {skill:356} Fishing
 	["Artisan {skill:356} needs {skill:356} 225."] = "Für die Ausbildung zum Fachmann in {skill:356} brauchst du {skill:356} 225.",
 
-	-- Step 55: Reach level 35
+	-- Step 52: Reach level 35
 	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quest needs level 35."] = "Die Quest von {npc:12919} verlangt Stufe 35.",
 
-	-- Step 56: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- Step 53: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "Nimm {quest:6607} an · {npc:12919}, {zone:1445}",
 	["His island lies off the coast south of Theramore."] = "Seine Insel liegt vor der Küste südlich von Theramore.",
 
-	-- Step 57: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
+	-- Step 54: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
 	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16968} · {zone:1443} · {skill:356}: Berufe-Reiter (Standard: K)",
 	["It bites only here, about one catch in five."] = "Er beißt nur hier, etwa bei jedem fünften Fang.",
 
-	-- Step 58: Buy 2 Bright Baubles
+	-- Step 55: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 2 {item:6532}"] = "Kaufe 2 {item:6532}",
 	-- {zone:1444} Feralas
 	["Fish get away in {zone:1444} below 300."] = "Unter 300 entkommen dir in {zone:1444} die Fische.",
 
-	-- Step 59: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
+	-- Step 56: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
 	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
 	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16967} · {zone:1444} · {skill:356}: Berufe-Reiter (Standard: K)",
 
-	-- Step 60: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
+	-- Step 57: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
 	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
 	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16969} · {zone:1434} · {skill:356}: Berufe-Reiter (Standard: K)",
 
-	-- Step 61: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
+	-- Step 58: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
 	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16970} · {zone:1435} · {skill:356}: Berufe-Reiter (Standard: K)",
 
-	-- Step 62: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- Step 59: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "Gib {quest:6607} ab · {npc:12919}, {zone:1445}",
 
-	-- Step 63: Train Artisan Fishing
+	-- Step 60: Train Artisan Fishing
 	-- {skill:356} Fishing
 	["Train Artisan {skill:356}"] = "Ausbildung zum Fachmann: {skill:356}",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919} teaches it after his quest."] = "{npc:12919} bringt es dir nach seiner Quest bei.",
 
-	-- Step 64: Fish until Fishing 255 · Fishing: Professions tab (K by default)
+	-- Step 61: Fish until Fishing 255 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 255 · {skill:356}: Professions tab (K by default)"] = "Angle, bis du {skill:356} 255 erreichst · {skill:356}: Berufe-Reiter (Standard: K)",
 	-- {skill:356} Fishing
 	["{skill:356} 255 first: the next waters need it."] = "Zuerst {skill:356} auf 255 bringen: Die nächsten Gewässer erfordern es.",
 
-	-- Step 65: Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
+	-- Step 62: Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
 	-- {item:8365} Raw Mithril Head Trout · {skill:356} Fishing
 	["Fish 86 {item:8365} · {skill:356}: Professions tab (K by default)"] = "Angle 86 {item:8365} · {skill:356}: Berufe-Reiter (Standard: K)",
 	-- {spell:20916} Mithril Headed Trout
 	["For 86 {spell:20916}."] = "Für 86 {spell:20916}.",
+
+	-- Step 63: Get 12 Giant Eggs
+	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
+	["Get 12 Giant Eggs"] = "Besorge 12 Rieseneier",
+	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
+	["{npc:2929} (54%) in {zone:1425}, or AH."] = "",
+
+	-- Step 64: Buy 20 Alterac Swiss
+	-- {item:8932} Alterac Swiss
+	["Buy 20 {item:8932}"] = "Kaufe 20 {item:8932}",
+	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Für {quest:6610}, das dich zum Fachmann in {skill:185} ausbildet.",
+
+	-- Step 65: Get 10 Zesty Clam Meat
+	-- {item:7974} Zesty Clam Meat
+	["Get 10 {item:7974}"] = "Besorge 10 {item:7974}",
+	["Muckshell crabs by Theramore, or the Auction House."] = "",
 
 	-- Step 66: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
@@ -370,6 +369,7 @@ return {
 	-- ["Artisan {skill:356}"] = "{skill:356} (Fachmann)",
 	-- ["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} (Fachmann) (Obergrenze 300) gibt es bei {npc:12919} in {zone:1445}. Der Angellehrer in {zone:1454} schickt dich zu ihm; die Quest braucht Fertigkeit 225 und Stufe 35.",
 	-- ["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} (Fachmann) (Obergrenze 300) gibt es bei {npc:12919} in {zone:1445}. Der Angellehrer in {zone:1455} schickt dich zu ihm; die Quest braucht Fertigkeit 225 und Stufe 35.",
+	-- ["Big-mouth Clams from Muckshell crabs by Theramore."] = "Großmaulmuscheln von den Muckshell-Krabben bei Theramore.",
 	-- ["Expert {skill:185}"] = "Experte: {skill:185}",
 	-- ["Expert {skill:356}"] = "{skill:356} (Experte)",
 	-- ["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "Angle entlang der Küste von {zone:1443} ({area:598} im Nordwesten oder das Ufer westlich von {area:2408}), bis du einen {item:16968} fängst: Etwa jeder fünfte Fang dort bringt ihn herauf, und er beißt nirgendwo sonst an. Bei Fertigkeit 225 entkommt hier nichts.",
@@ -382,4 +382,5 @@ return {
 	-- ["Journeyman {skill:356}"] = "{skill:356} (Geselle)",
 	-- ["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974} stammt aus Big-mouth Clams: Öffne jede, jede Muschel enthält eine. Die Muckshell-Krabben an der Küste von {zone:1445} südwestlich von Theramore lassen etwa bei sieben von zehn Kills eine Muschel fallen, zehn Muscheln brauchen also etwa fünfzehn Kills, auf deinem Weg nach {zone:1446}. Die Steeljaw Snappers an der Ostküste von {zone:1446} lassen sie etwa bei jedem dritten Kill fallen.",
 	-- ["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919} angelt am Ufer einer kleinen Insel vor der Ostküste, südlich von Theramore; schwimm von der Küste hinüber.",
+	-- ["{npc:2929} (54%) in {zone:1425} drop them."] = "{npc:2929} (54%) in {zone:1425} lässt sie fallen.",
 }

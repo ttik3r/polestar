@@ -17,10 +17,13 @@ return {
 	["Lower {area:1583}: Halycon's pups"] = "Lower {area:1583}: Halycon'un yavruları",
 	-- {npc:10584} Urok Doomhowl
 	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "Halycon'un yavruları Lower Blackrock Spire'ın derinliklerindedir (Upper değil), {npc:10584}'un ogre'lerinin ötesinde: beş kişilik, 55-60. seviye bir grup zindanı. Kafes yalnızca canlı bir yavruda işe yarar ve hasar almak onu yarıda keser.",
-	-- {area:1583} Blackrock Spire
-	["Lower {area:1583}"] = "Lower {area:1583}",
+	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
+	["Lower {area:1583} ({zone:1428} entrance)"] = "",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler
 	["Back to {npc:10260}"] = "{npc:10260}'a dön",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Lower {area:1583}"] = "Lower {area:1583}",
 }

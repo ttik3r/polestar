@@ -296,6 +296,18 @@ function Terrain.HeightBilinear(x, y, refZ, swimming, cachedOnly)
 	return bilinearFrom(x, y, z0, marks0, wet, cachedOnly), z0
 end
 
+-- Cached-only lateral ground height for ribbon edge banking and behind-camera terrain checks.
+-- Never decodes tiles or allocates tables; falls back smoothly to refZ on cliffs or unread cells.
+function Terrain.CrossHeight(x, y, refZ, maxDelta)
+	if type(refZ) ~= "number" then return refZ end
+	local z = Terrain.HeightBilinear(x, y, refZ, nil, true)
+	if not z then return refZ end
+	local d = z - refZ
+	local lim = maxDelta or 0.9
+	if d > lim or d < -lim then return refZ end
+	return refZ + d * 0.85
+end
+
 local ZTOL = 10 -- yards: surfaces this close the router stands on alike (Polestar's Walk.lua seed)
 
 -- An unknown floor from a cell, as Polestar's own floor tracking seeds it:

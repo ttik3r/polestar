@@ -7,17 +7,18 @@ ns.WorldTrail = W
 W.SETTINGS = {
 	enabled = "worldTrail", intensity = "worldTrailIntensity", subtlety = "worldTrailSubtlety",
 	size = "worldTrailSize", speed = "worldTrailFlow", maxSparkles = "worldTrailMax",
-	color = "worldTrailColor", groundLength = "worldTrailLength", groundFade = "worldTrailFade",
-	groundIndoors = "worldTrailIndoors", groundLift = "worldTrailLift", groundGap = "worldTrailGap",
-	groundWidth = "worldTrailWidth", groundAhead = "worldTrailAhead", groundSight = "worldTrailSight",
+	color = "worldTrailColor", groundStyle = "worldTrailStyle", groundLength = "worldTrailLength",
+	groundFade = "worldTrailFade", groundIndoors = "worldTrailIndoors", groundLift = "worldTrailLift",
+	groundGap = "worldTrailGap", groundWidth = "worldTrailWidth", groundAhead = "worldTrailAhead",
+	groundSight = "worldTrailSight",
 	-- Whether Polestar sets the game's waypoint for the trail to read the camera's angle from (Nav/Bridges.lua).
 	waypoint = "worldTrailWaypoint",
 }
--- The look a trail first turned on has: low and wide along the ground ahead
--- of your feet, half faded at its far end and drifting briskly toward the goal.
+-- The look a trail first turned on has: crisp golden sparkles low and wide along
+-- the ground ahead of your feet, reaching 100 yards and drifting smoothly toward the goal.
 W.DEFAULTS = {
 	enabled = false, intensity = 0.75, subtlety = 0.35, size = 14, speed = 0.7,
-	maxSparkles = 200, color = "gold", groundLength = 30, groundFade = 0.5,
+	maxSparkles = 200, color = "gold", groundStyle = "sparkles", groundLength = 100, groundFade = 0.5,
 	groundIndoors = false, groundLift = 0, groundGap = 1.4, groundWidth = 2.6,
 	groundAhead = 4.5, groundSight = true, waypoint = true,
 }

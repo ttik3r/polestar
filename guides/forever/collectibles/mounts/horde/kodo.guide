@@ -2,8 +2,8 @@ guide forever/collectibles/mounts/horde/kodo
 title Kodo
 category Collectibles
 folder Mounts · Level 40
-keywords White Kodo, Gray Kodo, Brown Kodo, Tauren, Bloodhoof Village, Harb Clawhoof, Kar Stormsinger, Riding
-collects 15277, 15290, 275993
+keywords White Kodo, Gray Kodo, Brown Kodo, Lavender Kodo, Tauren, Bloodhoof Village, Harb Clawhoof, Kar Stormsinger, Tylana Clawhoof, Stonetalon Mountains, Riding
+collects 15277, 15290, 275993, 277960
 faction Horde
 levels 40-60
 zone Mulgore
@@ -17,7 +17,11 @@ zone Mulgore
 # Velma Warnam and Genn Fairweather, build 70124). The first kodo is free
 # through two quests: Kar Stormsinger's Learning to Ride (97204, learn Riding),
 # handed in to Harb Clawhoof, then Harb Clawhoof's Your First Riding Kodo
-# (96982: talk to each kodo on show, pick one as the reward). Players'
+# (96982: talk to each kodo on show, pick one as the reward). Tylana Clawhoof
+# (269152) in Stonetalon Mountains (46.0,59.9) offers her own Your First Riding
+# Kodo (97446) with the new Forever Lavender Kodo (277960) among the four
+# choices; 96982 and 97446 are in the same mutual-exclusion group (one free
+# first mount per character). Players'
 # recordings to 2026-11-19: 14 people took Learning to Ride and 15 Your First
 # Riding Kodo, all Tauren; no race's trainer or vendor offered its quests to 11
 # people of other races at 40 or more. Every race's mount quests close each
@@ -43,10 +47,16 @@ step Learn to ride
   train 3690 only Tauren              -- Kar Stormsinger, riding trainer
   skill Riding 75
 
+step Learning to Ride to Harb Clawhoof
+  only Tauren
+  tip Harb Clawhoof takes Learning to Ride and then gives you your first kodo for free through his quest.
+  turnin 97204                        -- Harb Clawhoof
+
 step Your free kodo
   only Tauren
-  tip Harb Clawhoof takes Learning to Ride and offers Your First Riding Kodo: talk to each kodo beside him, then go back to Harb Clawhoof and pick the one you like as your reward. It's one free mount per character.
-  turnin 97204                        -- Harb Clawhoof
+  when !onquest 97446
+  when !turnedin 97446
+  tip Harb Clawhoof offers Your First Riding Kodo: talk to each kodo beside him, then go back to Harb Clawhoof and pick the one you like as your reward. It's one free mount per character. Want the Lavender Kodo? It isn't one of his: skip this step and take Tylana Clawhoof's Your First Riding Kodo in Stonetalon Mountains instead.
   accept 96982                        -- Harb Clawhoof: Your First Riding Kodo
   talk 267226 quest 96982.1           -- Grey Riding Kodo
   talk 267227 quest 96982.2           -- Brown Riding Kodo
@@ -66,4 +76,17 @@ step Pick a colour
   buy 15277 npc 3685 optional         -- Gray Kodo, 20g
   buy 15290 npc 3685 optional         -- Brown Kodo, 20g
   buy 275993 "White Kodo" npc 3685 optional -- new in Forever, 20g; beta players found it here
-  note Lavender Kodo is a new Forever kodo (level 40, 20g in the client) whose source is not known yet.
+  note Lavender Kodo is one of the free choices on Tylana Clawhoof's Your First Riding Kodo in Stonetalon Mountains below (whether she also sells it for 20g is not confirmed in the data yet).
+
+step Your free Lavender Kodo
+  only Tauren
+  when !onquest 96982
+  when !turnedin 96982
+  zone Stonetalon Mountains
+  tip Tylana Clawhoof in Sun Rock Retreat, Stonetalon Mountains, gives her own Your First Riding Kodo with the Lavender Kodo among the choices: inspect each of her four kodos, then go back to her and pick it. It's the same one free mount per character, so only if you skipped Harb Clawhoof's.
+  accept 97446                        -- Tylana Clawhoof: Your First Riding Kodo
+  talk 269139 quest 97446.1           -- Grey Riding Kodo
+  talk 269140 quest 97446.2           -- Brown Riding Kodo
+  talk 269138 quest 97446.3           -- White Riding Kodo
+  talk 269141 quest 97446.4           -- Lavender Riding Kodo
+  turnin 97446                        -- pick the Lavender Kodo

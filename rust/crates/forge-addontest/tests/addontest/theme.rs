@@ -857,11 +857,39 @@ fn every_texture_the_ui_shows_and_every_goal_verb_icon_exists_as_a_valid_tga() {
 			continue;
 		}
 		let b = std::fs::read(&file).unwrap();
-		let w = u16::from_le_bytes([b[12], b[13]]);
-		let h = u16::from_le_bytes([b[14], b[15]]);
-		assert_eq!(b[2], 2, "{n}: uncompressed true-colour");
+		let w = u16::from_le_bytes([b[12], b[13]]) as usize;
+		let h = u16::from_le_bytes([b[14], b[15]]) as usize;
+		assert!(b[2] == 2 || b[2] == 10, "{n}: true-colour TGA (type 2 or 10), got {}", b[2]);
+		assert_eq!(b[16], 32, "{n}: 32-bit TGA");
 		assert!((w & w.wrapping_sub(1)) == 0 && (h & h.wrapping_sub(1)) == 0, "{n} is {w}x{h}");
-		let opaque = b.iter().skip(18 + 3).step_by(4).filter(|&&x| x > 0).count();
+		let total = w * h;
+		let opaque = if b[2] == 2 {
+			assert_eq!(b.len(), 18 + total * 4, "{n}: uncompressed pixel count");
+			b.iter().skip(18 + 3).step_by(4).filter(|&&x| x > 0).count()
+		} else {
+			let (mut i, mut pix, mut non_zero) = (18usize, 0usize, 0usize);
+			while pix < total {
+				let hdr = b[i];
+				i += 1;
+				let count = (hdr & 0x7f) as usize + 1;
+				if hdr & 0x80 != 0 {
+					if b[i + 3] > 0 {
+						non_zero += count;
+					}
+					i += 4;
+				} else {
+					for k in 0..count {
+						if b[i + k * 4 + 3] > 0 {
+							non_zero += 1;
+						}
+					}
+					i += count * 4;
+				}
+				pix += count;
+			}
+			assert_eq!(pix, total, "{n}: RLE pixel count");
+			non_zero
+		};
 		assert!(opaque > 0, "{n} is empty");
 	}
 	assert_eq!(missing, Vec::<&str>::new());
@@ -1206,9 +1234,8 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 				h = host:GetHeight(), clear = b:GetHeight() - host:GetHeight(), inset = x }
 		end
 		local out = { active = art(GF.tabs[1]), rest = art(GF.tabs[2]), strip = GF.parts.strip:GetHeight() }
-		local line = GF.parts.strip.psSkin.kit.stripLine
-		local p, _, rp, x = line:GetPoint(1)
-		out.line = { line:IsShown() and line.texture, p, rp, x, line:GetHeight() }
+		local line = GF.parts.strip.psSkin and GF.parts.strip.psSkin.kit and GF.parts.strip.psSkin.kit.stripLine
+		out.line = line ~= nil and line:IsShown() or false
 		uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 } }, 2)
 		out.moved = { first = art(GF.tabs[1]).outline, second = art(GF.tabs[2]).outline }
 		-- the Guides window's tabs are not on the window's edge: the tab outline as the client draws it
@@ -1223,9 +1250,9 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 		end }"#,
 	);
 	assert_eq!(out["strip"], 30, "Forever's strip is 30 high");
-	assert_eq!(out["active"], json!({ "lit": false, "outline": "atlas:Options_Tab_Active_Middle", "h": 24, "clear": 6, "inset": 5 }), "the active outline 6 under the edge, 5 in");
-	assert_eq!(out["rest"], json!({ "lit": false, "outline": "atlas:Options_Tab_Middle", "h": 21, "clear": 9, "inset": 5 }), "a resting tab 3 lower");
-	assert_eq!(out["line"], json!(["atlas:Options_HorizontalDivider", "BOTTOMLEFT", "BOTTOMLEFT", 4, 1]), "the Settings divider along the strip's foot");
+	assert_eq!(out["active"], json!({ "lit": false, "outline": "atlas:Options_Tab_Active_Middle", "h": 26, "clear": 4, "inset": 3 }), "the active floating tab outline 4 under the edge, 3 in");
+	assert_eq!(out["rest"], json!({ "lit": false, "outline": "atlas:Options_Tab_Middle", "h": 23, "clear": 7, "inset": 3 }), "a resting floating tab 3 lower");
+	assert_eq!(out["line"], false, "floating tabs rest on the window's own top border without an extra strip rule");
 	assert_eq!(out["moved"], json!({ "first": "atlas:Options_Tab_Middle", "second": "atlas:Options_Tab_Active_Middle" }));
 	let options = out["options"].as_array().unwrap();
 	assert!(options.len() > 1);
@@ -1574,9 +1601,9 @@ fn a_tab_s_close_button_is_the_same_size_in_every_game_look_on_the_middle_of_the
 		end }"#,
 	);
 	let on = |art: bool, glyph: Value| json!({ "button": 14, "onArt": art, "glyph": glyph });
-	let bare = |art: bool| json!({ "button": { "glyph": 1 }, "onArt": art, "glyph": 0 });
-	assert_eq!(out["forever"], json!({ "active": on(true, json!(-3)), "rest": on(true, json!(-4.5)) }), "Forever: a 30 strip, outlines 24 and 21 high");
-	assert_eq!(out["blizzard"], json!({ "active": bare(true), "rest": bare(false) }), "Blizzard: the glyph alone");
+	let bare = |art: bool, glyph: Value| json!({ "button": { "glyph": 1 }, "onArt": art, "glyph": glyph });
+	assert_eq!(out["forever"], json!({ "active": on(true, json!(-2)), "rest": on(true, json!(-3.5)) }), "Forever: a 30 strip, floating outlines 26 and 23 high");
+	assert_eq!(out["blizzard"], json!({ "active": bare(true, json!(-1)), "rest": bare(true, json!(-2.5)) }), "Blizzard: the glyph alone on floating tabs");
 	assert_eq!(out["classic"], json!({ "active": on(true, json!(-2)), "rest": on(true, json!(-3.5)) }), "Classic: a 28 strip, chat tabs 24 and 21 high");
 }
 
@@ -1662,7 +1689,7 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 	);
 	assert_eq!(
 		out["blizzard"],
-		json!({ "ground": 7499559, "fill": false, "plate": false, "glyph": 1, "header": false, "bar": "1f1f1f", "lit": "2a2a2a", "tab": "2a2a2a",
+		json!({ "ground": 7499559, "fill": false, "plate": false, "glyph": 1, "header": false, "bar": "1f1f1f", "lit": "2a2a2a", "tab": false,
 			"close": 1, "card": 1, "pct": 90, "separator": "3a3a3a" }),
 		"the meter's window"
 	);

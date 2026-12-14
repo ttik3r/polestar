@@ -3,7 +3,7 @@ title Soulforge Armor (Dungeon Set 2)
 category Class
 class Paladin
 folder Paladin
-levels 58-60
+levels 59-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, Soulforge Armor, Lightforge Armor, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
 reward item 226981 226976 226989
@@ -184,7 +184,7 @@ step Mokvar: Just Compensation
 step Anthion Harmon
   zone Eastern Plaguelands
   tip Anthion's ghost is on the bridge before Stratholme's main gate, and only the Extra-Dimensional Ghost Revealer shows him.
-  use 22115 @26.1,11.3 map 1423 live
+  use 22115 optional @26.1,11.3 map 1423 live
   turnin 8929 only Alliance
   turnin 8930 only Horde
 
@@ -284,7 +284,7 @@ step Blackrock Depths: the Ring of Law
   zone Searing Gorge
   tip Blackrock Depths is the dungeon inside Blackrock Mountain, between the Searing Gorge and the Burning Steppes; a group of five. Walk into the Ring of Law so High Justice Grimstone sentences you, and while he reads the sentence plant the Banner of Provocation in the middle of the ring. After the first wave, Theldren and his gladiators come instead of the usual boss: five elites who fight like players (crowd control, dispels, no taunts). Kill them all; Theldren drops the Top Piece of Lord Valthalak's Amulet.
   level 59
-  use 21986 @34.8,85.3 live group 5  -- Banner of Provocation, in the ring
+  use 21986 optional @34.8,85.3 live group 5  -- Banner of Provocation, in the ring
   kill 16059 quest 9015.1 @34.8,85.3 live group 5  -- Theldren
   collect 22047 quest 9015.2 @34.8,85.3 live  -- Top Piece of Lord Valthalak's Amulet
 
@@ -323,14 +323,14 @@ step Bodley
   when group 9015
   zone Burning Steppes
   tip Bodley's ghost stands on the ledge before the Blackrock Spire portal, high inside Blackrock Mountain, and only the Ghost Revealer shows him. Three Kings of Flame needs the Incendicite of Incendius (Lord Incendius, Blackrock Depths), the Ember of Emberseer (Pyroguard Emberseer, Upper Blackrock Spire), the Ash of Asharell (Executor Asharell, Burning Steppes) and a Hallowed Brazier from the Argent Dawn.
-  use 22115 @32.2,25.8 map 1428
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8960 only Alliance
   turnin 9032 only Horde
 
 step Three Kings of Flame
   when group 8961
   zone Burning Steppes
-  level 59
+  level 60
   accept 8961
 
 step Honored with the Argent Dawn
@@ -351,7 +351,7 @@ step Blackrock Depths and Upper Blackrock Spire
   when group 8961
   zone Searing Gorge
   tip Lord Incendius guards the Black Anvil in Blackrock Depths (a group of five). Pyroguard Emberseer is the first boss of Upper Blackrock Spire, a group of up to ten. Each player with the quest loots their own.
-  level 59
+  level 60
   kill 9017 @34.8,85.3 live group 5  -- Lord Incendius, Blackrock Depths
   collect 21987 quest 8961.1 @34.8,85.3 live
   kill 9816 @34.8,85.3 live group 10  -- Pyroguard Emberseer, Upper Blackrock Spire
@@ -369,21 +369,21 @@ step Bodley: Components of Importance
   when group 8961
   zone Burning Steppes
   tip Bodley's next task depends on your class: the piece the summoning brazier needs.
-  level 59
+  level 60
   collect 22014 quest 8961.4 @32.2,25.8  -- Hallowed Brazier
   turnin 8961
 
 step Components of Importance
   when group 8965
   zone Burning Steppes
-  level 59
+  level 60
   accept 8965
 
 step Components of Importance: Soul Ashes of the Banished
   when group 8965
   zone Hillsbrad Foothills
   tip At Purgation Isle, the island off the south coast of the Hillsbrad Foothills, the Condemned and Cursed undead (level 57-60 elites), thickest by the tower on the hill drop the Soul Ashes of the Banished (usually 5 to 15 kills; they stun, so a healer or dispeller helps). They are elites: bring a friend or two unless your gear is good. It drops only while you have the quest; everyone in the group with it can loot one.
-  level 59
+  level 60
   collect 22229 quest 8965.1 group 3  -- Soul Ashes of the Banished
 
 step Bodley: The Left Piece of Lord Valthalak's Amulet
@@ -395,15 +395,15 @@ step The Left Piece of Lord Valthalak's Amulet
   when group 8969
   zone Burning Steppes
   tip Bodley gives you a Brazier of Beckoning.
-  level 59
+  level 60
   accept 8969
 
 step The Left Piece of Lord Valthalak's Amulet: Kormok
   when group 8969
   zone Western Plaguelands
   tip A dungeon run for a group of five. Bodley's Brazier of Beckoning calls Kormok to Ras Frostwhisper's room in Scholomance: clear the room first. Use the brazier there, kill Kormok and loot the piece. He is an elite ogre spirit who keeps raising skeletons: dispel or purge his Bone Shield and burn him down. After a wipe he stays up: come back without summoning again. Keep the brazier: Bodley wants it back with the piece.
-  level 59
-  use 22052 @69.7,73.2 live group 5  -- Brazier of Beckoning: summons Kormok
+  level 60
+  use 22052 optional @69.7,73.2 live group 5  -- Brazier of Beckoning: summons Kormok
   kill 16118 quest 8969.1 @69.7,73.2 live group 5  -- Kormok
   collect 21984 quest 8969.2 @69.7,73.2 live  -- Left Piece of Lord Valthalak's Amulet
 
@@ -415,14 +415,14 @@ step Bodley: I See Alcaz Island In Your Future...
 step I See Alcaz Island In Your Future...
   when group 8970
   zone Burning Steppes
-  level 59
+  level 60
   accept 8970
 
 step Bloodkelp
   when group 8970
   zone Dustwallow Marsh
   tip The Strashaz naga of Alcaz Island, off the north-east coast of Dustwallow Marsh, carry it (level 59-61 elites, and Tidelord Rrurgaz at 62): bring a friend or two. The Baskets of Bloodkelp on the island give 1 to 3 each without a fight. Swim over from the coast north of Theramore; elite hydras roam the water.
-  level 59
+  level 60
   collect 22094 quest 8970.1 group 3
 
 step Bodley: More Components of Importance
@@ -433,14 +433,14 @@ step Bodley: More Components of Importance
 step More Components of Importance
   when group 8986
   zone Burning Steppes
-  level 59
+  level 60
   accept 8986
 
 step More Components of Importance: Druidical Remains
   when group 8986
   zone Silithus
   tip At Hive'Regal, the silithid hive in south-eastern Silithus, the Hive'Regal silithid (level 59-61 elites) drop the Druidical Remains (players report anything from 5 to 50 kills). They are elites: bring a friend or two unless your gear is good. It drops only while you have the quest; everyone in the group with it can loot one.
-  level 59
+  level 60
   collect 22226 quest 8986.1 group 3  -- Druidical Remains
 
 step Bodley: The Right Piece of Lord Valthalak's Amulet
@@ -451,7 +451,7 @@ step Bodley: The Right Piece of Lord Valthalak's Amulet
 step The Right Piece of Lord Valthalak's Amulet
   when group 8989
   zone Burning Steppes
-  level 59
+  level 60
   accept 8989
 
 step The Right Piece of Lord Valthalak's Amulet: Mor Grayhoof
@@ -459,10 +459,10 @@ step The Right Piece of Lord Valthalak's Amulet: Mor Grayhoof
   when group 8970
   zone Searing Gorge
   tip A dungeon run for a group of five. Bodley's Brazier of Beckoning calls Mor Grayhoof to War Master Voone's room in Lower Blackrock Spire, in Blackrock Mountain: clear the room and Voone first. Use the brazier there, kill Mor Grayhoof and loot the piece. He is an elite druid spirit: interrupt his heals and step out of his storm. Keep the brazier: Bodley wants it back with the piece. Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet.
-  level 59
-  use 22049 @34.8,85.3 live group 5  -- Brazier of Beckoning: summons Mor Grayhoof
+  level 60
+  use 22049 optional @34.8,85.3 live group 5  -- Brazier of Beckoning: summons Mor Grayhoof
   kill 16080 quest 8989.1 @34.8,85.3 live group 5  -- Mor Grayhoof
-  collect 22046 @34.8,85.3 live group 5  -- Right Piece of Lord Valthalak's Amulet
+  collect 22046 optional @34.8,85.3 live group 5  -- Right Piece of Lord Valthalak's Amulet
   use 21984 quest 8989.2 @34.8,85.3 live  -- Left Piece of Lord Valthalak's Amulet: joins the pieces
   collect 22048 quest 8989.2 @34.8,85.3 live  -- Lord Valthalak's Amulet
 
@@ -475,7 +475,7 @@ step Final Preparations
   when group 8994
   zone Burning Steppes
   tip 40 Blackrock Bracers from the Blackrock orcs of Blackrock Spire (the Scarshield Grunts in the mountain's halls outside the portal, level 53-54 elites, drop them most often; Upper Blackrock Spire's orcs better than Lower's), only while you have the quest, and a Flask of Supreme Power (alchemists make it at an alchemy lab; or the auction house).
-  level 59
+  level 60
   accept 8994
   collect 22138 quest 8994.1 group 3
   collect 13512 quest 8994.2 @32.2,25.8  -- Flask of Supreme Power
@@ -484,7 +484,7 @@ step Final Preparations
 step Mea Culpa, Lord Valthalak
   when group 8995
   zone Burning Steppes
-  level 59
+  level 60
   accept 8995
 
 step Upper Blackrock Spire: Lord Valthalak
@@ -493,9 +493,9 @@ step Upper Blackrock Spire: Lord Valthalak
   zone Searing Gorge
   tip A raid of up to ten in Upper Blackrock Spire. Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss). Kill his shades quickly; in his last phase he hits the whole room hard. Use Lord Valthalak's Amulet on his corpse: his spirit appears. Give him the amulet, then take Return to Bodley from him.
   level 60
-  use 22056 @34.8,85.3 live group 10  -- Brazier of Beckoning, in The Beast's room
+  use 22056 optional @34.8,85.3 live group 10  -- Brazier of Beckoning, in The Beast's room
   kill 16042 quest 8995.1 @34.8,85.3 live group 10  -- Lord Valthalak
-  use 22048 @34.8,85.3 live  -- Lord Valthalak's Amulet, on his corpse
+  use 22048 optional @34.8,85.3 live  -- Lord Valthalak's Amulet, on his corpse
   turnin 8995 @34.8,85.3 live  -- Spirit of Lord Valthalak
   accept 8996 @34.8,85.3 live
 

@@ -530,18 +530,20 @@ local function cardEnter(card)
 	card.psHover = true
 	Theme.Within(card, paintCard, card)
 	simpleTip(card)
-	if card.Remove and card.psRemove then card.Remove:Show() end
+	local rem = rawget(card, "Remove")
+	if rem and card.psRemove then rem:Show() end
 	local row = card.psRow
 	if row and row.psOnCardEnter then row.psOnCardEnter(card) end
 end
 
 local function cardLeave(card)
 	-- Onto its trash button: still the card's hover.
-	if card.Remove and card.Remove:IsShown() and card.Remove:IsMouseOver() then return end
+	local rem = rawget(card, "Remove")
+	if rem and rem:IsShown() and rem:IsMouseOver() then return end
 	card.psHover = nil
 	Theme.Within(card, paintCard, card)
 	hideTip(card)
-	if card.Remove then card.Remove:Hide() end
+	if rem then rem:Hide() end
 	local row = card.psRow
 	if row and row.psOnCardLeave then row.psOnCardLeave(card) end
 end
@@ -605,6 +607,8 @@ local function cardFor(row, ch)
 	card.Art:SetPoint("TOPLEFT", card, "TOPLEFT", 1, -1)
 	card.Art:SetPoint("TOPRIGHT", card, "TOPRIGHT", -1, -1)
 	card.Art:SetHeight(ca)
+	card.Art:EnableMouse(false)
+	card.Art:EnableMouseWheel(false)
 	if card.Art.SetClipsChildren then card.Art:SetClipsChildren(true) end
 	-- The name first on the line under the picture, the note (an addon's
 	-- name, "Not loaded") at its right in what the name leaves (cardsBelow).
@@ -621,22 +625,16 @@ local function cardFor(row, ch)
 	check:SetSize(18, 18)
 	check:SetPoint("TOPRIGHT", card, "TOPRIGHT", -6, -6)
 	check:SetFrameLevel(card.Art:GetFrameLevel() + 5)
+	check:EnableMouse(false)
+	check:EnableMouseWheel(false)
 	local disc = W.Tex(check, "ARTWORK", "circle", "accent")
 	disc:SetAllPoints(check)
 	local mark = W.Tex(check, "OVERLAY", "check", "onAccent")
 	mark:SetSize(10, 10)
 	mark:SetPoint("CENTER", check, "CENTER", 0, 0)
 	card.Check = check
-	-- A stage tag (ch.tag: "Beta", "Alpha") in the picture's top-left corner.
-	local tag = CreateFrame("Frame", nil, card)
-	tag:SetPoint("TOPLEFT", card, "TOPLEFT", 6, -6)
-	tag:SetFrameLevel(card.Art:GetFrameLevel() + 5)
-	W.Fill(tag, "accent", "ARTWORK")
-	tag.Text = W.Text(tag, "small", "onAccent")
-	tag.Text:SetPoint("CENTER", tag, "CENTER", 0, 0)
-	tag:Hide()
-	card.Tag = tag
-	card.Remove = removeButton(card)
+	-- A stage tag (ch.tag: "Beta", "Alpha") and delete button (ch.remove) are
+	-- created lazily on the few cards that actually use them.
 	card.psRow, card.psValue = row, ch.value
 	card:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	card:SetScript("OnClick", cardClick)
@@ -647,6 +645,7 @@ local function cardFor(row, ch)
 		local ok, err = pcall(ch.draw, card.Art, ch.value)
 		if not ok and geterrorhandler then geterrorhandler()(err) end
 	end
+	if W.DisableMouseTree then W.DisableMouseTree(card.Art) end
 	row.psCardBy[ch.value] = card
 	return card
 end
@@ -718,10 +717,24 @@ local function cardsBelow(row, width, y)
 			card.Name:SetText(ch.text)
 			local note = ch.note or ""
 			card.Note:SetText(note)
-			card.Tag:SetShown(ch.tag ~= nil)
+			local tag = rawget(card, "Tag")
 			if ch.tag then
-				card.Tag.Text:SetText(ch.tag)
-				card.Tag:SetSize(math.ceil(textWidth(card.Tag.Text)) + 10, 16)
+				if not tag then
+					tag = CreateFrame("Frame", nil, card)
+					tag:SetPoint("TOPLEFT", card, "TOPLEFT", 6, -6)
+					tag:SetFrameLevel(card.Art:GetFrameLevel() + 5)
+					tag:EnableMouse(false)
+					tag:EnableMouseWheel(false)
+					W.Fill(tag, "accent", "ARTWORK")
+					tag.Text = W.Text(tag, "small", "onAccent")
+					tag.Text:SetPoint("CENTER", tag, "CENTER", 0, 0)
+					card.Tag = tag
+				end
+				tag.Text:SetText(ch.tag)
+				tag:SetSize(math.ceil(textWidth(tag.Text)) + 10, 16)
+				tag:Show()
+			elseif tag then
+				tag:Hide()
 			end
 			-- The name takes what it needs; the note what is left, cut short
 			-- (whole in the tooltip), or none when that is too little to read.
@@ -738,7 +751,12 @@ local function cardsBelow(row, width, y)
 			card.Note:SetWidth(max(1, min(noteRoom, math.ceil(textWidth(card.Note)))))
 			card.psOff = cardOff(ch)
 			card.psRemove = ch.remove
-			if not ch.remove then card.Remove:Hide() end
+			local rem = rawget(card, "Remove")
+			if ch.remove then
+				if not rem then card.Remove = removeButton(card) end
+			elseif rem then
+				rem:Hide()
+			end
 			local lines = {}
 			if ch.tip then lines[#lines + 1] = ch.tip end
 			if note ~= "" then lines[#lines + 1] = note end

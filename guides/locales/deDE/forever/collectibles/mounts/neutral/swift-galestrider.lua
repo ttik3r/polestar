@@ -41,7 +41,6 @@ return {
 	["Your free Swift Galestrider"] = "Dein kostenloser Schneller Galestrider",
 	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
 	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "{npc:265756} nimmt {quest:99203} an und bietet {quest:99216} an: Sprich mit jedem gepanzerten Galestrider an seinen Ställen, geh dann zu ihm zurück und wähle den aus, der dir als Belohnung gefällt.",
-	["talk to each armored Galestrider at the stables"] = "sprich mit jedem gepanzerten Galestrider an den Ställen",
 	["pick your Swift Galestrider"] = "wähle deinen Schnellen Galestrider aus",
 
 	-- Step 6: Galestrider Riding for other races
@@ -60,6 +59,7 @@ return {
 	-- ["Galestrider {skill:762} for other races"] = "Galestrider-{skill:762} für andere Rassen",
 	-- ["Skyborne train Journeyman {skill:762} with {npc:265756} himself for 1,000g; Blizzard says it comes with a mount. He stands at the {area:17684} in {area:16638}, near the skyboat docks."] = "Himmelsgeborene lernen {skill:762} (Geselle) bei {npc:265756} selbst für 1.000g; laut Blizzard gehört ein Reittier dazu. Er steht an den {area:17684} in {area:16638}, nahe den Docks der Himmelsboote.",
 	-- ["Swift Galestriders need level 60 and Journeyman {skill:762} from a riding trainer of your faction; see the Level 60 mount guides for where."] = "Schnelle Windschreiter erfordern Stufe 60 und {skill:762} (Geselle) von einem Reitlehrer deiner Fraktion; wo, steht in den Reittier-Guides für Stufe 60.",
+	-- ["talk to each armored Galestrider at the stables"] = "sprich mit jedem gepanzerten Galestrider an den Ställen",
 	-- ["{npc:265756} is at the {area:17684} in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one."] = "{npc:265756} ist an den {area:17684} in {area:16638}, der Hafenstadt der Insel, nahe den Docks der Himmelsboote. Der Forever-Client führt jeden Schnellen Galestrider für 200g; such dir einen aus.",
 	-- ["{npc:265756} is in {area:16638}, the island's harbour town, near the skyboat docks. The Forever client lists each Swift Galestrider at 200g; choose one."] = "{npc:265756} ist in {area:16638}, der Hafenstadt der Insel, nahe den Anlegestellen der Himmelsboote. Der Forever-Client führt jeden schnellen Windschreiter für 200g; wähle einen.",
 }

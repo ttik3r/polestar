@@ -94,12 +94,22 @@ return {
 	-- {npc:2243} Syndicate Sentry
 	["{npc:2243}, level 36-37"] = "{npc:2243}，36-37 级",
 
-	-- Step 12: A Simple Request, rogues 50+
+	-- Step 12: A Simple Request, rogues 50+ (Alliance)
 	-- {quest:8233} A Simple Request
-	["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼",
-	-- {npc:6768} Lord Jorach Ravenholdt · {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments · {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
+	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼"
+	["{quest:8233}, rogues 50+ (Alliance)"] = "",
+	-- {area:3486} Ravenholdt Manor
+	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "",
+
+	-- Step 13: A Simple Request, rogues 50+ (Horde)
+	-- {quest:8233} A Simple Request
+	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼"
+	["{quest:8233}, rogues 50+ (Horde)"] = "",
+
+	-- Step 15: Azshara: Archmage Xylem
+	-- {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman · Forest Oozes = {npc:8766} Forest Ooze
-	["At level 50 your class trainer has another letter for you, and {npc:6768} a short chain: 360 reputation in all. The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} from Forest Oozes in {zone:1447} (4 in 5). {quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "50 级时，职业训练师会再给你一封信，{npc:6768} 也有一条简短任务链：总共 360 点声望。{quest:8234} 由 {zone:1447} 北部的木喉萨满祭司掉落（约二十七分之一，也可以偷窃）；{quest:8235} 由 {zone:1447} 的森林软泥怪掉落（五分之四）。{quest:8236} 来自 {area:1477} 深处的精英幼龙摩弗拉斯：这是五人地下城，要组队。",
+	["The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} drop from Forest Oozes in {zone:1447} (4 in 5)."] = "",
 	-- {quest:8234} Sealed Azure Bag
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman
 	["{quest:8234}: Timbermaw Shamans"] = "{quest:8234}：木喉萨满祭司。",
@@ -107,10 +117,20 @@ return {
 	-- {item:20023} Encoded Fragment
 	-- plural, as words: Forest Oozes = {npc:8766} Forest Ooze
 	["{item:20023}: Forest Oozes"] = "{item:20023}：森林软泥怪",
+
+	-- Step 16: Temple of Atal'Hakkar: the Azure Key
+	-- {area:1477} Temple of Atal'Hakkar · {item:20022} Azure Key
+	["{area:1477}: the {item:20022}"] = "",
+	-- {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
+	["{quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "",
 	-- {item:20022} Azure Key · {area:1477} Temple of Atal'Hakkar
 	["{item:20022}: Morphaz, {area:1477} (group)"] = "{item:20022}：摩弗拉斯，{area:1477}（组队）",
 
-	-- Step 13: Heavy Junkboxes to Exalted
+	-- Step 17: Return to Ravenholdt Manor
+	-- {area:3486} Ravenholdt Manor
+	["Return to {area:3486}"] = "",
+
+	-- Step 18: Heavy Junkboxes to Exalted
 	["Heavy Junkboxes to Exalted"] = "交还重垃圾箱至崇拜",
 	-- {quest:8249} Junkboxes Needed · {npc:6707} Fahrad · {item:20086} Dusksteel Throwing Knife · {area:1583} Blackrock Spire · {area:1584} Blackrock Depths
 	["From the top of Honored to Exalted is 21,001 reputation, and {quest:8249} is the only way: {npc:6707} pays 50 and a {item:20086} for every five Heavy Junkboxes (Classic Era paid 75), 421 turn-ins and 2,105 boxes. Boxes count at any standing, so take the cheap kills to their cap first. Any class can hand them in. Rogues get them by picking the pockets of humanoids around level 50 and up: Lower {area:1583} and {area:1584} are the classic spots, pick every pocket, reset and go again. The boxes do not bind, so everyone else buys them from rogues or at the auction house. Hand them in unopened; an opened box you empty vanishes, so leave one item in it."] = "尊敬满到崇拜需要 21,001 点声望，唯一途径是 {quest:8249}：{npc:6707} 每收取五个重垃圾箱，奖励 50 点声望和一个 {item:20086}（经典旧世为 75 点），共需交还 421 次、2,105 个箱子。任何声望阶段都能交箱子，所以先靠便宜的击杀声望刷到上限。任何职业都能交还。潜行者可从约 50 级及以上的人型生物身上偷到：{area:1583} 下层和 {area:1584} 是经典地点，逐个偷遍、重置，再来一遍。箱子不绑定，其他职业可向潜行者购买，或去拍卖行购买。交还时不要打开；开过的箱子如果取空就会消失，因此要在里面留一件物品。",
@@ -120,8 +140,10 @@ return {
 	["{npc:6707}: 50 per five boxes, handed in from his window"] = "{npc:6707}：每五个箱子换 50 点声望，在他的窗口中直接交还",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At level 50 your class trainer has another letter for you, and {npc:6768} a short chain: 360 reputation in all. The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} from Forest Oozes in {zone:1447} (4 in 5). {quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "50 级时，职业训练师会再给你一封信，{npc:6768} 也有一条简短任务链：总共 360 点声望。{quest:8234} 由 {zone:1447} 北部的木喉萨满祭司掉落（约二十七分之一，也可以偷窃）；{quest:8235} 由 {zone:1447} 的森林软泥怪掉落（五分之四）。{quest:8236} 来自 {area:1477} 深处的精英幼龙摩弗拉斯：这是五人地下城，要组队。",
 	-- ["a {npc:6766}: 100 per emblem"] = "{npc:6766}：每枚徽记100点",
 	-- ["{area:280}: Barton"] = "{area:280}：巴顿",
 	-- ["{item:275709}, in Anastasia's Stash upstairs"] = "{item:275709}，在她位于楼上的藏匿处内",
 	-- ["{npc:6707}: 50 per five boxes"] = "{npc:6707}：每五个箱子换 50 点声望",
+	-- ["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼",
 }

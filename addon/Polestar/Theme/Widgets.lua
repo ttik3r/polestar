@@ -119,6 +119,20 @@ function W.Painter(obj, fn, full)
 	return obj
 end
 
+-- Turn off mouse and mouse wheel on `frame` and every descendant so preview
+-- frames, buttons or bars inside a clickable card pass hover, click and scroll
+-- events through to the card itself.
+function W.DisableMouseTree(frame)
+	if not frame then return end
+	if frame.EnableMouse then frame:EnableMouse(false) end
+	if frame.EnableMouseWheel then frame:EnableMouseWheel(false) end
+	if frame.GetChildren then
+		for _, child in ipairs({ frame:GetChildren() }) do
+			W.DisableMouseTree(child)
+		end
+	end
+end
+
 -- (The repaint's machinery in a block of its own: this file is at Lua 5.1's
 -- 200 locals.)
 do
@@ -1255,33 +1269,17 @@ local function refreshList(list)
 	for i = 1, #list do list[i]:Refresh() end
 end
 
--- A row hidden when every row refreshes waits for its next showing (its
--- page, tab or window opened again) and refreshes then.
-local function refreshStale(control)
-	if control.psStale then
-		control.psStale = nil
-		control:Refresh()
+-- A row hidden when every row refreshes waits on its hiding ancestor
+-- (W.RefreshShownBatch), sharing one parent-visibility walk instead of
+-- hooking OnShow on every hidden control individually.
+local function refreshAllBody()
+	for _, list in pairs(bound) do
+		for i = 1, #list do W.RefreshShown(list[i]) end
 	end
 end
 
 function W.RefreshAll()
-	for _, list in pairs(bound) do
-		for i = 1, #list do
-			local control = list[i]
-			if control.HookScript and control.IsVisible and not control:IsVisible() then
-				if not control.psStale then
-					control.psStale = true
-					if not control.psStaleHooked then
-						control.psStaleHooked = true
-						control:HookScript("OnShow", refreshStale)
-					end
-				end
-			else
-				control.psStale = nil
-				control:Refresh()
-			end
-		end
-	end
+	W.RefreshShownBatch(refreshAllBody)
 end
 
 do
@@ -1342,7 +1340,7 @@ do
 			W.RefreshShownBatch(flushBatchBody)
 		end)
 	end
-	ns.On("SETTING_CHANGED", function(path)
+	ns.On("SETTING_CHANGED", function(path, _, reason)
 		path = path or ""
 		if Theme.IsBatching and Theme.IsBatching() then
 			if path ~= "" and path:find(".", 1, true) and ns.SettingLive and ns.SettingLive() then return end
@@ -1351,6 +1349,12 @@ do
 			return
 		end
 		if path == "" or not path:find(".", 1, true) then
+			if path == "" and reason == "mode" then
+				-- Mode switch already updated ui.mode's own bound controls; only
+				-- conditional controls need to re-check disabled/visibility.
+				W.RefreshShownAll(conditional)
+				return
+			end
 			-- A section (or everything) was reset: the rows that show now, the
 			-- rest as they show, sharing one parent-visibility walk with zero
 			-- per-call table or closure allocations.
@@ -1361,7 +1365,10 @@ do
 		-- and those it may grey out wait for that (the dragged slider paints
 		-- its own thumb and value as it moves).
 		if ns.SettingLive and ns.SettingLive() then return end
-		refreshList(bound[path])
+		-- Theme.Refresh (which registered before us) already ran W.RefreshAll()
+		-- for look settings, covering every bound control; only dependents and
+		-- conditional controls still need refreshing here.
+		if not (Theme.IsLook and Theme.IsLook(path)) then refreshList(bound[path]) end
 		refreshList(dependents[path])
 		-- Those greyed out by a rule: what shows now, the rest as it shows.
 		W.RefreshShownAll(conditional)
@@ -2300,7 +2307,7 @@ local function paintMenuRow(row, lit)
 	W.Color(row.Text, ink, textOff)
 	local face = rawget(row, "Face")
 	if face then W.Color(face, ink, textOff) end
-	if item.icon then W.Color(row.Icon, item.color or (on and "text" or "textDim"), off) end
+	if item.icon then W.Color(row.Icon, item.color or (on and "accent" or "icon"), off) end
 	if W.MenuRows then W.MenuRows.paint(row, item, lit) end
 end
 W.PaintMenuRow = paintMenuRow
@@ -2451,6 +2458,9 @@ local function menuRow(i, holder)
 	row.Check:SetTexture(Theme.Media("check"))
 	row.Check:SetSize(12, 12)
 	row.Check:SetPoint("RIGHT", row, "RIGHT", -10, 0)
+	W.Color(row.Check, "accent")
+	row.psCheckX = -10
+	row.psTextX = 32
 	row:SetScript("OnClick", ns.Hook("click Widgets row", menuRowClick))
 	row:SetScript("OnEnter", menuRowEnter)
 	row:SetScript("OnLeave", menuRowLeave)
@@ -2652,8 +2662,6 @@ function layoutMenu(m)
 	local y = long and 0 or -pad
 	local nrow, nsep, shownRows = 0, 0, 0
 	m.psCheckedY = nil
-	for i = 1, #m.rows do m.rows[i]:Hide() end
-	for i = 1, #m.seps do m.seps[i]:Hide() end
 	local bar, barY = rawget(m, "Bar"), nil
 	if bar then bar:Hide() end
 	for i = 1, #items do
@@ -2698,7 +2706,11 @@ function layoutMenu(m)
 			row.psItem = item
 			row.psArmed = nil
 			row.Text:SetText(item.text)
-			row.Text:SetPoint("LEFT", row, "LEFT", anyIcon and 32 or 12, 0)
+			local wantTextX = anyIcon and 32 or 12
+			if row.psTextX ~= wantTextX then
+				row.Text:SetPoint("LEFT", row, "LEFT", wantTextX, 0)
+				row.psTextX = wantTextX
+			end
 			-- item.font: the text drawn in that face (a font list), the row's
 			-- own label hidden (not at alpha 0: in the client a string's
 			-- alpha is its colour's, which the row's next paint puts back,
@@ -2711,24 +2723,23 @@ function layoutMenu(m)
 				end
 				W.SetFaceText(face, item.text, item.font)
 				face:ClearAllPoints()
-				face:SetPoint("LEFT", row, "LEFT", anyIcon and 32 or 12, 0)
+				face:SetPoint("LEFT", row, "LEFT", wantTextX, 0)
 				face:Show()
 				row.Text:Hide()
 			else
-				if face then face:Hide() end
-				row.Text:Show()
+				if face and face:IsShown() then face:Hide() end
+				if not row.Text:IsShown() then row.Text:Show() end
 			end
 			if item.icon then
 				row.Icon:SetTexture(Theme.Media(Theme.Icon(item.icon)))
 				row.Icon:Show()
-			else
+			elseif row.Icon:IsShown() then
 				row.Icon:Hide()
 			end
-			local textX, extra = anyIcon and 32 or 12, 0
+			local textX, extra = wantTextX, 0
 			if W.MenuRows then textX, extra = W.MenuRows.place(row, item, textX) end
 			paintMenuRow(row, false)
 			row.Check:SetShown(item.checked and true or false)
-			W.Color(row.Check, "accent")
 			-- A choice to hear first: its speaker at the right, the check left of it.
 			local speaker = rawget(row, "Speaker")
 			if item.preview then
@@ -2736,11 +2747,15 @@ function layoutMenu(m)
 				speaker:ClearAllPoints()
 				speaker:SetPoint("RIGHT", row, "RIGHT", -6, 0)
 				speaker:Show()
-			elseif speaker then
+			elseif speaker and speaker:IsShown() then
 				speaker:Hide()
 			end
-			row.Check:ClearAllPoints()
-			row.Check:SetPoint("RIGHT", row, "RIGHT", item.preview and -32 or -10, 0)
+			local wantCheckX = item.preview and -32 or -10
+			if row.psCheckX ~= wantCheckX then
+				row.Check:ClearAllPoints()
+				row.Check:SetPoint("RIGHT", row, "RIGHT", wantCheckX, 0)
+				row.psCheckX = wantCheckX
+			end
 			local shownText = (item.font and face) or row.Text
 			width = max(width, shownText:GetStringWidth() + textX + 36 + extra + (anyPreview and 26 or 0) + room)
 			if holds(item, needle) then
@@ -2753,9 +2768,13 @@ function layoutMenu(m)
 				shownRows = shownRows + 1
 				if item.checked then m.psCheckedY = -y end
 				y = y - rowH
+			else
+				row:Hide()
 			end
 		end
 	end
+	for i = nrow + 1, #m.rows do m.rows[i]:Hide() end
+	for i = nsep + 1, #m.seps do m.seps[i]:Hide() end
 	width = floor(width + 0.5)
 	if barY then Bar.place(bar, holder, barY, width - room) end
 	if long then
@@ -2983,25 +3002,48 @@ local function dropdownRefresh(self)
 	dimRow(self, W.Enabled(self))
 end
 
-local function openChoices(self)
-	local row = self.psRow
-	if W.MenuShown(self) then return W.HideMenu() end
-	local items = {}
-	local cur = valueOf(row)
-	local list = choicesOf(row)
-	for i = 1, #list do
-		local c = list[i]
-		items[i] = { text = c.text, checked = c.value == cur, font = row.psFaces and c.font or nil, onClick = function()
-			-- State that is no setting (get/set) fires no SETTING_CHANGED: the row redraws itself.
-			if row.psSet then
-				row.psSet(c.value)
-				row:Refresh()
-			else
-				ns.Set(row.psPath, c.value)
-			end
-		end, preview = c.preview and function() c.preview(c.value) end }
+local openChoices
+do
+	local dropdownItems, dropdownOpts = {}, { minWidth = 0, current = true }
+	local function pickDropdownChoice(item)
+		local row = item.psRow
+		-- State that is no setting (get/set) fires no SETTING_CHANGED: the row redraws itself.
+		if row.psSet then
+			row.psSet(item.psValue)
+			row:Refresh()
+		else
+			ns.Set(row.psPath, item.psValue)
+		end
 	end
-	W.ShowMenu(self, items, { minWidth = self:GetWidth(), current = true })
+	local function previewDropdownChoice(item)
+		item.psPreview(item.psValue)
+	end
+	function openChoices(self)
+		local row = self.psRow
+		if W.MenuShown(self) then return W.HideMenu() end
+		local cur = valueOf(row)
+		local list = choicesOf(row)
+		local n = #list
+		for i = 1, n do
+			local c = list[i]
+			local it = dropdownItems[i]
+			if not it then
+				it = {}
+				dropdownItems[i] = it
+			end
+			it.text = c.text
+			it.checked = c.value == cur
+			it.font = row.psFaces and c.font or nil
+			it.psRow = row
+			it.psValue = c.value
+			it.onClick = pickDropdownChoice
+			it.psPreview = c.preview
+			it.preview = c.preview and previewDropdownChoice or nil
+		end
+		for i = n + 1, #dropdownItems do dropdownItems[i] = nil end
+		dropdownOpts.minWidth = self:GetWidth()
+		W.ShowMenu(self, dropdownItems, dropdownOpts)
+	end
 end
 
 -- The widest word of a row's label: the least it can wrap to uncut.
@@ -3491,7 +3533,7 @@ function W.SearchBox(parent, placeholder, onChange)
 	e.Icon:SetTexture(Theme.Media("search"))
 	e.Icon:SetSize(13, 13)
 	e.Icon:SetPoint("LEFT", e, "LEFT", 10, 0)
-	W.Color(e.Icon, "textMuted")
+	W.Color(e.Icon, "icon", 0.78)
 	e.Placeholder = W.Text(deco, "label", "textMuted")
 	e.Placeholder:SetPoint("LEFT", e, "LEFT", PLACEHOLDER_X, 0)
 	W.SetSearchPlaceholder(e, placeholder)
@@ -4432,7 +4474,7 @@ local function navRow(b, item, on)
 	-- Its glyph goes a step further, to the faintest text colour, so the row
 	-- reads as empty where muted text stands close to the rows' own (Hearth).
 	W.Color(b.Label, on and "text" or (empty and "textMuted" or "navRest"))
-	W.Color(b.Icon, on and "accent" or (empty and "textOff" or "textDim"))
+	W.Color(b.Icon, on and "accent" or (empty and "textOff" or "icon"))
 	b.psEmpty = empty
 	b.psHeading = item.heading and true or false
 	b.psGroup = item.group and true or false
@@ -5674,7 +5716,7 @@ function W.ShellRail(f, items, bottom, active, onSelect)
 		b.Label:SetText(item.label)
 		b.Selected:SetShown(on)
 		b.Bar:SetShown(on)
-		W.Color(b.Icon, on and "accent" or "textDim")
+		W.Color(b.Icon, on and "accent" or "icon")
 		W.Color(b.Label, on and "text" or "textDim")
 		b:SetHeight(h)
 		local labelled = h >= LABEL_MIN

@@ -60,17 +60,27 @@ return {
 	-- {npc:6546} Tabetha · {zone:1445} Dustwallow Marsh · {zone:1413} Barrens · {npc:6549} Demon of the Orb · {spell:710} Banish
 	["{npc:6546} lives at her farm in the middle of {zone:1445}, south of the road from the {zone:1413} and south-west of Theramore; a spirit healer stands beside it. Deadmire, a level 45 crocolisk, patrols the creeks just north-east. Hand in the orb now; Cleansing waits for level 40. Before you accept it, clear the spiders and crocolisks around her paddock. Accepting starts a 3-minute timer: she walks to the paddock and lets the {npc:6549} out. It is elite (level 40): grouping up is encouraged; a warlock of about 40 can solo it with Fear or {spell:710} and damage over time, a level 38 one brings a friend. The timer keeps running after the kill, so hand in at once. If time runs out, abandon the quest and take it from {npc:6546} again."] = "{npc:6546}, {zone:1445} bölgesinin ortasında, {zone:1413} bölgesinden gelen yolun güneyinde ve Theramore'un güneybatısındaki çiftliğinde yaşar; hemen yanında bir ruh şifacısı durur. 45. seviye bir crocolisk olan Deadmire, hemen kuzeydoğudaki derelerde devriye gezer. Küreyi şimdi teslim et; Cleansing görevi 40. seviyeyi bekliyor. Kabul etmeden önce ağılının çevresindeki örümcekleri ve crocolisk'leri temizle. Kabul edince 3 dakikalık bir sayaç başlar: ağıla yürür ve {npc:6549}'u dışarı salar. Elittir (40. seviye): grup kurman tavsiye edilir; yaklaşık 40. seviye bir Warlock onu Fear ya da {spell:710} ve zamanla hasar veren büyülerle tek başına yenebilir, 38. seviye bir Warlock ise bir arkadaş getirsin. Öldürdükten sonra da sayaç işlemeye devam eder, o yüzden hemen teslim et. Süre dolarsa görevi iptal et ve {npc:6546}'dan yeniden al.",
 
-	-- Step 10: The Orb of Dar'Orahil
+	-- Step 10: Return to Menara Voidrender
+	-- {npc:6266} Menara Voidrender
+	["Return to {npc:6266}"] = "",
+	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+
+	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
-	-- {npc:6266} Menara Voidrender · {area:392} Ratchet · {item:15108} Orb of Dar'Orahil
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Temizlenmiş küreyle {area:392}'in üstündeki kulede bulunan {npc:6266}'a dön. Felhound yolundaysan son görevini kabul et ve o {item:15108}'i tamamlarken yanında bekle (ona saldırma: görev günlüğü bunu öldürme olarak gösterir), sonra onunla yeniden konuş ve off-hand küreyi ya da asayı seç.",
+	-- {item:15108} Orb of Dar'Orahil
+	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Temizlenmiş küreyle {area:392}'in üstündeki kulede bulunan {npc:6266}'a dön. Felhound yolundaysan son görevini kabul et ve o {item:15108}'i tamamlarken yanında bekle (ona saldırma: görev günlüğü bunu öldürme olarak gösterir), sonra onunla yeniden konuş ve off-hand küreyi ya da asayı seç."
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "{npc:6266} küreyi yaparken yanında bekle",
 
-	-- Step 11: The Orb of Noh'Orahil
+	-- Step 12: The Orb of Noh'Orahil
 	-- {item:15107} Orb of Noh'Orahil
 	["The {item:15107}"] = "{item:15107}",
 	-- {npc:6266} Menara Voidrender · {item:15107} Orb of Noh'Orahil
 	["On the infernal path, accept her last quest and wait beside {npc:6266} while she completes the {item:15107}, then speak to her again and pick the off-hand orb or the staff."] = "İnfernal yolundaysan son görevini kabul et ve {npc:6266} {item:15107}'i tamamlarken yanında bekle, sonra onunla yeniden konuş ve off-hand küreyi ya da asayı seç.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Temizlenmiş küreyle {area:392}'in üstündeki kulede bulunan {npc:6266}'a dön. Felhound yolundaysan son görevini kabul et ve o {item:15108}'i tamamlarken yanında bekle (ona saldırma: görev günlüğü bunu öldürme olarak gösterir), sonra onunla yeniden konuş ve off-hand küreyi ya da asayı seç.",
 }

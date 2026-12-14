@@ -1082,6 +1082,9 @@ function Dungeons.PickupPlan(key, offer)
 		if type(skips) ~= "table" or not next(skips) then return nil end
 		if skips[pq.id] == true then return pq.id end
 		if not rec then return nil end
+		for _, aid in ipairs(type(rec.activePre) == "table" and rec.activePre or {}) do
+			if skips[aid] == true and not done(aid) and not inLog(aid) then return aid end
+		end
 		for _, r in ipairs(Lk.QuestChain(pq.id, p, clashes)) do
 			if skips[r.id] == true and not done(r.id) then return r.id end
 		end
@@ -1128,10 +1131,26 @@ function Dungeons.PickupPlan(key, offer)
 				-- own prerequisites are done (no trip for those, #1380).
 				local giver = Dungeons.Giver(pq, from, rec) or (rec and preDone(rec) and Dungeons.DropPoint(key, pq, from, rec)) or nil
 				local pre, ok, waitOn = {}, giver ~= nil, nil
+				-- Active-in-log prerequisites (PrevQuestID < 0, #6157: Chief Engineer Scooty while on Rig Wars):
+				-- offered only while the prerequisite is in the log, never after it is turned in; inherits its level.
+				local function checkActivePre(r)
+					for _, aid in ipairs(type(r and r.activePre) == "table" and r.activePre or {}) do
+						if done(aid) then return false end
+						if not inLog(aid) then
+							local ar = C.Quest(aid)
+							if not onPage[aid] or (ar and NOT_YOURS[Lk.QuestBlock(ar, p)]) then return false end
+							if ar and (ar.minLevel or 1) > reach and (not waitOn or ar.minLevel > waitOn.minLevel) then waitOn = ar end
+							if offer and ar and (ar.minLevel or 1) > (p.level or 1) and (not waitOn or ar.minLevel > waitOn.minLevel) then waitOn = ar end
+						end
+					end
+					return true
+				end
+				if ok and rec and not checkActivePre(rec) then ok = false end
 				if ok and rec then
 					local chain = Lk.QuestChain(pq.id, p, clashes)
 					for i = 1, #chain - 1 do
 						local r = chain[i]
+						if not checkActivePre(r) then ok = false end
 						-- A follow-up of another quest here is taken after the
 						-- run, unless it is an errand (or a delivery of an item
 						-- that drops outside, or one done out in the world at the
@@ -2275,6 +2294,16 @@ function Dungeons.RunXP(n)
 	return format("%d", h)
 end
 
+-- A bring goal (the Soul Shard for Dreadsteed of Xoroth) has no pin.
+-- Keep it in the guide, but only plan travel between known places.
+local function workEnds(goals)
+	local first, last
+	for _, g in ipairs(goals) do
+		if located(g) then first, last = first or g, g end
+	end
+	return first, last
+end
+
 -- Whether the work's places put it over the pick-up detour: none in the
 -- entrance's zone, and the trip there from the entrance and back over
 -- PICKUP_DETOUR minutes.
@@ -2282,7 +2311,8 @@ local function farWork(goals, e)
 	if not located(e) then return false end
 	for _, g in ipairs(goals) do if g.map == e.map then return false end end
 	local travel = LK().Travel
-	local a, b = goals[1], goals[#goals]
+	local a, b = workEnds(goals)
+	if not a then return false end
 	local there, back = travel(e, a), travel(b, e)
 	return there ~= nil and back ~= nil and there + back > Dungeons.PICKUP_DETOUR * 60
 end
@@ -2312,7 +2342,7 @@ function Dungeons.OutsideWork(plan)
 		if far then for _, g in ipairs(goals) do g.optional = true end end
 		-- note: how the quest is done beyond its rows (the Codex's `how`: the amulet on each Khan's spirit,
 		-- the gems from inside, the combining), on the step.
-		local how = type(r.how) == "string" and r.how ~= "" and r.how or nil
+		local how = type(r.how) == "string" and r.how ~= "" and L[r.how] or nil
 		out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = goals, take = take, optional = far, note = how }
 	end
 	for _, t in ipairs(plan.take or {}) do
@@ -2326,12 +2356,12 @@ function Dungeons.OutsideWork(plan)
 			for _, id in ipairs(r.preAny or {}) do if open[id] and not done(id) then ready = false end end
 			if ready then
 				seen[r.id] = true
-				local step = Lk.QuestStep(r, here)
+				local step = Lk.QuestStep(r, here, { inside = Dungeons.InsideEntrance })
 				local n, of = 1, #t.pre
 				if line then
 					for i, q in ipairs(line.quests) do if q.id == r.id then n, of = i, line.total - 1 end end
 				end
-				out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = step and step.goals or {},
+				out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = step and step.goals or {}, note = step and step.note,
 					chain = { n = n, of = math.max(n, of) }, opens = t.quest.id }
 			end
 		end
@@ -2457,13 +2487,30 @@ local function stopsOf(plan, from, outside)
 			takeKey[t.quest.id] = giverStop(g, deps, t)
 		end
 	end
+	-- Active-in-log prerequisites (PrevQuestID < 0, #6157): order the dependent stop strictly after
+	-- the active prerequisite's accept stop (Sovik's Chief Engineer Scooty after Nogg's Rig Wars).
+	local function addActiveDeps(s, r)
+		for _, aid in ipairs(type(r and r.activePre) == "table" and r.activePre or {}) do
+			local dep = takeKey[aid] or ("q" .. aid)
+			if byKey[dep] then depend(s, byKey[dep]) end
+		end
+	end
+	for _, t in ipairs(plan.take) do
+		for _, r in ipairs(t.pre or {}) do
+			local s = stops[byKey["q" .. r.id] or 0]
+			if s then addActiveDeps(s, r) end
+		end
+		local tk = takeKey[t.quest.id]
+		if tk and stops[byKey[tk]] then addActiveDeps(stops[byKey[tk]], t.rec) end
+		if t.way and stops[byKey["q" .. t.quest.id] or 0] then addActiveDeps(stops[byKey["q" .. t.quest.id]], t.rec) end
+	end
 	-- A carried quest's items at its giver (plan.fetch, #4042): a stop there.
 	for _, t in ipairs(plan.fetch or {}) do giverStop(t.giver, {}, t) end
 	for _, w in ipairs(outside or {}) do
 		if not w.chain then
-			local a, b = w.goals[1], w.goals[#w.goals]
+			local a, b = workEnds(w.goals)
 			local s = add({ key = "w" .. w.quest, rec = w.rec, work = w, deps = {},
-				inP = { map = a.map, x = a.x, y = a.y, f = a.f }, outP = { map = b.map, x = b.x, y = b.y, f = b.f } })
+				inP = a, outP = b })
 			depend(s, byKey[takeKey[w.quest] or ""])
 		end
 	end
@@ -2685,7 +2732,7 @@ local function splitStops(whole, from)
 				accepts = s.accepts, log = takes, deps = {} })
 		else
 			local r = s.rec
-			local step = Lk.QuestStep(r, s.inP or from)
+			local step = Lk.QuestStep(r, s.inP or from, { inside = Dungeons.InsideEntrance })
 			local goals = step and step.goals or {}
 			local acc, turn = goals[1], goals[#goals]
 			local split = #goals >= 2 and acc.t == "accept" and turn.t == "turnin" and located(turn) and not timed(r.id)
@@ -2973,7 +3020,7 @@ local function route(key, plan, outside, open, start)
 					if a then
 						-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
 						-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
-						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
+						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and L[t.rec.how] or nil
 						if how then a.note = a.note and (a.note .. " " .. how) or how end
 						u.goals[#u.goals + 1] = a
 					end
@@ -3105,9 +3152,22 @@ local function copyItemStep(value)
 	return out
 end
 
+-- An inside-dropped shortcut or wing key not required to enter the main entrance (#5932):
+-- shown as an optional note on the Enter step rather than blocking pre-entry steps.
+local function optionalKey(a, key)
+	if a.optional then return true end
+	if a.kind ~= "key" or a.need ~= "one" then return false end
+	if a.id == "scepter-of-celebras" or a.id == "prison-cell-key" then return true end
+	for _, s in ipairs(a.steps or {}) do
+		if s.kind == "drop" or s.kind == "object" then return s.instance == key end
+		if s.kind == "quest" then return false end
+	end
+	return false
+end
+
 function Dungeons.KeyMissing(key)
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if (a.kind == "key" or a.kind == "attunement" or itemGuide(a)) and not Dungeons.AttunementState(a).done then return true end
+		if a.open ~= false and not optionalKey(a, key) and (a.kind == "key" or a.kind == "attunement" or itemGuide(a)) and not Dungeons.AttunementState(a).done then return true end
 	end
 	return false
 end
@@ -3116,7 +3176,9 @@ function Dungeons.KeySteps(key)
 	local steps = {}
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
 		local curated = itemGuide(a)
-		if curated and not Dungeons.AttunementState(a).done then
+		if a.open == false or optionalKey(a, key) then
+			-- Closed raids and inside-dropped shortcut/wing keys are never blocking pre-entry steps.
+		elseif curated and not Dungeons.AttunementState(a).done then
 			-- Walk the item's curated chain before entering, stopping when it is obtained.
 			for _, s in ipairs(ns.Guides.Steps(curated)) do
 				steps[#steps + 1] = copyItemStep(s)
@@ -3225,11 +3287,13 @@ function Dungeons.PickupGuide(key)
 		last.goals[#last.goals + 1] = { t = "note", text = Dungeons.StandingLine(w), accent = true }
 	end
 	-- What the run uses that no quest gives (#2338: the Mallet of Zul'Farrak,
-	-- which calls Gahz'rilla): each of the page's `item` entries for this
-	-- character's side that is not in the bags, with its note on how to get it.
+	-- which calls Gahz'rilla) and inside-dropped optional shortcut/wing keys (#5932):
+	-- shown as informational notes on the Enter step rather than blocking pre-entry steps.
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
-		if a.kind == "item" and a.note and not Dungeons.AttunementState(a).done then
-			last.goals[#last.goals + 1] = { t = "note", text = format(L["%s: %s"], a.item and a.item.name or a.name, L[a.note]) }
+		if a.open ~= false and (a.kind == "item" or optionalKey(a, key)) and not Dungeons.AttunementState(a).done then
+			local what = a.item and a.item.name or a.name
+			local text = a.note and format(L["%s: %s"], what, L[a.note]) or format(L["%s (%s)"], what, L["One in the group is enough"])
+			last.goals[#last.goals + 1] = { t = "note", text = text }
 		end
 	end
 	if located(e) then
@@ -3270,7 +3334,8 @@ function Dungeons.PickupGuide(key)
 	if visit then
 		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
 			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
-				note = type(visit.how) == "string" and visit.how ~= "" and visit.how or nil },
+				note = type(visit.howAccept) == "string" and visit.howAccept ~= "" and L[visit.howAccept]
+					or type(visit.how) == "string" and visit.how ~= "" and L[visit.how] or nil },
 		} })
 	end
 	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).
@@ -3393,11 +3458,11 @@ function Dungeons.PickupsGuide(id)
 			if #skipped > 0 then note(format(L["%s: %s"], name, format(L["Left out because you skipped them: %s"], table.concat(skipped, ", ")))) end
 		end
 		for _, a in ipairs(Dungeons.Attunements(key, side)) do
-			if not Dungeons.AttunementState(a).done then
+			if a.open ~= false and not Dungeons.AttunementState(a).done then
 				local what = a.item and a.item.name or a.name
-				if a.kind == "key" or a.kind == "attunement" then
+				if (a.kind == "key" and not optionalKey(a, key)) or a.kind == "attunement" then
 					note(format(L["%s needs %s: its page has a guide to it."], name, what), true)
-				elseif a.kind == "item" and a.note then
+				elseif a.note then
 					note(format(L["%s: %s"], what, L[a.note]))
 				end
 			end

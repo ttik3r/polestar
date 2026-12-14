@@ -390,6 +390,58 @@
 				"ref": "#5204: 25 Fleshflay Raveners killed within 1.5 map percent of the spot, in 22 sessions, every kill outdoors. The Raveners have no spawn heights; the walking grid's floors here are the ground (1322) and the furbolgs' cave under it (1153, 1163), and the report's walk went into the cave"
 			},
 			"note": "Mount Hyjal, Blight No More (quests 92449, 95026): the Fleshflay Raveners' spawn spot above the Deadwood furbolgs' cave."
+		},
+		{
+			"id": "rec-1455-28.2-47.7",
+			"map": 1455,
+			"x": 28.2,
+			"y": 47.7,
+			"frame": "live",
+			"z": 399,
+			"source": {
+				"kind": "recording",
+				"ref": "#2447: 54 people walked into The Hall of Thanes (instance 3065) at a median of 28.26,47.64 in Old Ironforge; the walking grid's floor at the entrance is z 399"
+			},
+			"note": "alliance/02-westfall, step \"The Hall of Thanes\": entrance floor in Old Ironforge so walks from the High Seat end at the door, not on an upper floor."
+		},
+		{
+			"id": "rec-1437-50.7-61.1",
+			"map": 1437,
+			"x": 50.7,
+			"y": 61.1,
+			"frame": "live",
+			"z": 140,
+			"source": {
+				"kind": "recording",
+				"ref": "119 people entered Excavation Site: Wetlands (instance 2998) at a median of 50.72,61.12; the walking grid's surface at the door is z 140, above Thelgen Rock"
+			},
+			"note": "alliance/06-wetlands, step \"Excavation Site: Wetlands\": door floor above Thelgen Rock."
+		},
+		{
+			"id": "rec-1427-26.8-72.6",
+			"map": 1427,
+			"x": 26.8,
+			"y": 72.6,
+			"frame": "live",
+			"z": 167,
+			"source": {
+				"kind": "recording",
+				"ref": "#5415: 14 people entered Blackrock Depths (instance 230) at a median of 26.81,72.64 on the Searing Gorge map; the server exit trigger is at height 166.1 and the walking grid's portal floor is z 167"
+			},
+			"note": "horde/50-60/04-azshara, step \"Blackrock Depths\": portal floor at the bottom of Blackrock Mountain."
+		},
+		{
+			"id": "rec-1413-46.6-35.7",
+			"map": 1413,
+			"x": 46.6,
+			"y": 35.7,
+			"frame": "live",
+			"z": 87,
+			"source": {
+				"kind": "recording",
+				"ref": "#3866: 387 recorded entries into Wailing Caverns (instance 43) under Lushwater Oasis at 46.6,35.7; the walking grid's cave floor at the portal is z 87, below the outdoor surface at 108"
+			},
+			"note": "horde/02-the-barrens, step \"Wailing Caverns\": cave portal floor under Lushwater Oasis."
 		}
 	]
 }
