@@ -11398,9 +11398,11 @@ arrow?", "Ask or search settings" or "Search settings", the longest that
 fits).
 
 The settings window draws in Polestar's own look whatever the skin (#5976):
-the house style's painters, sizes, controls and font, in the player's scheme
-and own colours, with the skin's accent (the player's own Accent first)
-lifted to read on that ground. A skin dresses the windows played with: the
+the house style's painters, sizes, controls and font, in the colours of a
+skin drawn on the house style (base `polestar`: Celestial, the class looks;
+`housePal` takes the live palette), else in the player's scheme and own
+colours, with the skin's accent (the player's own Accent first) lifted to
+read on that ground. A skin dresses the windows played with: the
 guide window, alerts, cards, tooltips, modals and the guides window keep it.
 `W.Shell(..., { house = true })`, built in `Theme.DrawHouse`, marks the
 window with `Theme.HouseScope(frame, true)`; its cog popup is marked too, and

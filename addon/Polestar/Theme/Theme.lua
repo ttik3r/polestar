@@ -1230,8 +1230,10 @@ end
 -- The settings window in Polestar's own look whatever the skin (#5976): a
 -- frame marked with Theme.HouseScope(frame, true), and everything under it,
 -- is drawn as the house style draws it (its painters, sizes, font and
--- controls), in the player's scheme and own colours, with the accent of the
--- skin in use (the player's own Accent first) lifted to read there. A frame
+-- controls), in the colours of the skin in use when it is drawn on the house
+-- style (Celestial, the class looks: its scheme, tokens and accent), else in
+-- the player's scheme and own colours, with the accent of the skin in use
+-- (the player's own Accent first) lifted to read there. A frame
 -- marked false inside it (a preview of the guide window or of a look) is
 -- drawn in the skin in use again; nil takes the mark off. Nothing is switched
 -- or saved: drawing.house answers for the skin while such a frame is
@@ -1277,11 +1279,16 @@ do
 	-- Whether the house style answers now as the settings window's (not a
 	-- picker card's drawn inside it).
 	local function inHouse() return drawing.house ~= nil and drawing.pal == drawing.house end
-	-- The settings window's palette: the house style's, the live accent on
-	-- it; built again after the live one is.
+	-- The settings window's palette: the live one when the skin in use is
+	-- drawn on the house style (its colours are the house's to draw), else
+	-- the house style's with the live accent on it; built again after the
+	-- live one is.
 	local function housePal()
 		local live = P or Theme.Live(Theme.Palette)
-		if House.base ~= live then House.base, House.pal = live, resolve("polestar", nil, live.accent) end
+		if House.base ~= live then
+			House.base = live
+			House.pal = live.skin == "polestar" and live or resolve("polestar", nil, live.accent)
+		end
 		return House.pal
 	end
 	local function done(id, pal, house, ok, ...)

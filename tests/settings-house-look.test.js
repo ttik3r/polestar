@@ -80,7 +80,9 @@ function run(skin) {
 
 const close = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 0.02);
 
-for (const [skin, look] of [['forever', 'forever'], ['lanterns', 'lanterns/polestar']]) {
+// Forever is a game look: the window takes the player's scheme. Lanterns is drawn on the house style: the window takes
+// its colours.
+for (const [skin, look, own] of [['forever', 'forever', false], ['lanterns', 'lanterns/polestar', true]]) {
 	test(`#5976: under ${skin}, the settings window draws in the house look and its previews in ${skin}'s`, () => {
 		const out = run(skin);
 		assert.equal(out.chosen, skin);
@@ -93,9 +95,88 @@ for (const [skin, look] of [['forever', 'forever'], ['lanterns', 'lanterns/poles
 			`every guide window copy (preview, layout cards) keeps ${look} after a repaint: ${JSON.stringify(out.looks.copies)}`);
 		assert.ok(out.guide === look, `the guide window keeps ${look}, got ${out.guide}`);
 		assert.ok(close(out.bgInside, out.bgHouse), 'the window ground is the house ground');
-		assert.ok(!close(out.bgInside, out.bgOutside), "the window ground is not the skin's");
+		assert.equal(close(out.bgInside, out.bgOutside), own, own ? "the window ground is the skin's" : "the window ground is not the skin's");
 	});
 }
+
+// Celestial, drawn on the house style with a scheme of its own: the settings window keeps the house's painters and
+// controls, in Celestial's colours (not the player's scheme's).
+test("#5976: under celestial, the settings window's switches, dropdowns and skin cards wear Celestial's colours", () => {
+	const out = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "grouped" }' },
+		addons: [{ name: 'Polestar', files: ALL }, { name: 'Polestar_Skins', files: ['Skins/Celestial/Celestial.lua'] }],
+		script: `Polestar.UI.LoadOptions()
+			uistub.install()
+			stub.login()
+			local Theme, O = Polestar.Theme, Polestar.UI.Options
+			Polestar.Set("ui.skin", "celestial")
+			Polestar.Set("ui.optionsSize", { 1500, 900 })
+			Polestar.UI.ShowOptions("theme")
+			O.Select("theme")
+			stub.advance(0.5)
+			local function rgb(r, g, b) return { r, g, b } end
+			local function colours(f)
+				local out = {}
+				for _, r in ipairs({ f:GetRegions() }) do
+					if r:GetObjectType() == "Texture" then out[#out + 1] = rgb(r:GetVertexColor()) end
+				end
+				return out
+			end
+			local out = {
+				skin = Theme.ChosenSkinId(),
+				inside = Theme.Within(O.frame, Theme.SkinId),
+				panelAlt = rgb(Theme.Color("panelAlt")),
+				panelAltDusk = rgb(Theme.DrawAs("polestar", "dusk", Theme.Color, "panelAlt")),
+				textDim = rgb(Theme.Color("textDim")),
+				textDimDusk = rgb(Theme.DrawAs("polestar", "dusk", Theme.Color, "textDim")),
+				edge = rgb(unpack(Theme.SwitchColors(false, false, true).edge)),
+				edgeDusk = rgb(unpack(Theme.DrawAs("polestar", "dusk", Theme.SwitchColors, false, false, true).edge)),
+				knob = rgb(unpack(Theme.SwitchColors(false, false, true).knob)),
+				knobDusk = rgb(unpack(Theme.DrawAs("polestar", "dusk", Theme.SwitchColors, false, false, true).knob)),
+				cards = {}, switches = {}, boxes = {}, arrows = {},
+			}
+			for _, f in ipairs(stub.frames) do
+				if rawget(f, "psPath") == "ui.skin" and rawget(f, "psCardBy") and Theme.Housed(f) then
+					for _, card in pairs(f.psCardBy) do
+						if card:IsShown() then out.cards[#out.cards + 1] = colours(card) end
+					end
+				end
+			end
+			O.Select("general")
+			stub.advance(0.5)
+			for _, f in ipairs(stub.frames) do
+				if f:IsVisible() and Theme.Housed(f) then
+					if rawget(f, "Track") and rawget(f, "Knob") and rawget(f, "psToneOff") then
+						out.switches[#out.switches + 1] = { rgb(unpack(f.psToneOff.edge)), rgb(unpack(f.psToneOff.knob)) }
+					end
+					local d = rawget(f, "psSkin")
+					if rawget(f, "Arrow") and rawget(f, "Label") and d and d.bg then
+						out.boxes[#out.boxes + 1] = rgb(d.bg:GetVertexColor())
+						out.arrows[#out.arrows + 1] = rgb(f.Arrow:GetVertexColor())
+					end
+				end
+			end
+			emit(out)`,
+	}).emitted[0];
+	assert.equal(out.skin, 'celestial');
+	assert.equal(out.inside, 'polestar', "the window keeps the house's painters");
+	const pairs = [[out.panelAlt, out.panelAltDusk], [out.textDim, out.textDimDusk], [out.edge, out.edgeDusk], [out.knob, out.knobDusk]];
+	for (const [a, b] of pairs) {
+		assert.ok(!close(a, b), `Celestial's colour ${a} differs from the house scheme's ${b}`);
+	}
+	assert.ok(out.switches.length > 3, `switches on the page: ${out.switches.length}`);
+	for (const [edge, knob] of out.switches) {
+		assert.ok(close(edge, out.edge) && close(knob, out.knob), `a switch in Celestial's ${out.edge} / ${out.knob}, got ${edge} / ${knob}`);
+	}
+	assert.ok(out.boxes.length > 0, 'dropdowns on the page');
+	for (const c of out.boxes) assert.ok(close(c, out.panelAlt), `a dropdown's box in Celestial's ${out.panelAlt}, got ${c}`);
+	for (const c of out.arrows) assert.ok(close(c, out.textDim), `a dropdown's arrow in Celestial's ${out.textDim}, got ${c}`);
+	assert.ok(out.cards.length > 3, `skin cards on the Theme page: ${out.cards.length}`);
+	for (const c of out.cards) {
+		assert.ok(c.some((x) => close(x, out.panelAlt)), `a skin card's ground in Celestial's ${out.panelAlt}: ${JSON.stringify(c)}`);
+	}
+});
 
 test('#5976: the Accent picker colours the settings window too', () => {
 	const out = run('forever');
