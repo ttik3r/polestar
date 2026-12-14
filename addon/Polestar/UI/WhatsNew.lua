@@ -997,6 +997,15 @@ local function layoutFooter(K, interactive, hasSection)
 	local last = not interactive or activeTab >= #TABS
 	F.GotIt.psPrimary = last
 	if Theme.Repaint then Theme.Repaint(F.GotIt) end
+	if last and not Theme.GameSkin() then
+		W.Uncolor(F.GotIt.Label)
+		F.GotIt.Label:SetTextColor(Theme.Color("onAccent"))
+		Theme.SetShadow(F.GotIt.Label, false)
+	else
+		W.Color(F.GotIt.Label, "buttonText")
+		Theme.SetShadow(F.GotIt.Label, true)
+	end
+	if not last and rawget(F.GotIt, "psTopHi") then F.GotIt.psTopHi:Hide() end
 	if not interactive then
 		F.Next:Hide()
 		F.Back:Hide()

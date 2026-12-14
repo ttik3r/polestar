@@ -92,7 +92,7 @@ test("text fits: What's new in every language, each note's line on two lines at 
 		for (const locale of ['enUS', ...Object.keys(LOCALES)]) {
 			const before = `${P.metricsLua(fonts, codepoints)}\n${localeLua(locale)}`;
 			for (const [font, prefix] of PASSES) {
-				const dump = P.dumpPanel({ ...panel, script: prefix + panel.script }, before);
+				const dump = P.dumpPanel({ ...panel, script: `${prefix}${panel.script}\nif Polestar.UI.WhatsNew.SetTab then Polestar.UI.WhatsNew.SetTab("highlights") end` }, before);
 				for (const f of audit(dump, panel.roots, fonts)) found.push(`${locale} (${font}): ${describe(f)}`);
 				const { rects, scaleOf } = resolve(dump.objects, fonts);
 				const scroll = dump.objects.find((o) => o.kind === 'ScrollFrame' && o.shown && dump.objects.some((c) => c.parent === o.id && c.kind === 'Frame' && dump.objects.some((t) => t.parent === c.id && t.kind === 'FontString' && t.wrap)));

@@ -46,10 +46,10 @@ emit(true)
 	assert.equal(r, true);
 }
 
-test('OG Sparkles default (100 yd) uses crisp sparkle.tga, Ribbon paints unbroken stitched 3D quads, and Breadcrumbs draws ground chevrons', () => run(`
+test('OG Sparkles default (30 yd) uses crisp sparkle.tga, Ribbon paints unbroken stitched 3D quads, and Breadcrumbs draws ground chevrons', () => run(`
 	Polestar.Set("nav.worldTrail", true)
 	NS.ApplyPreset("stardust")
-	near(NS.db.groundLength, 100, "default Stardust length is 100 yd")
+	near(NS.db.groundLength, 30, "default Stardust length is 30 yd")
 	ok(NS.db.groundStyle == "sparkles", "default Stardust uses OG Sparkles style")
 	W.px, W.py, W.yaw, W.facing, W.pitch, W.zoom = 10, 0, 0, 0, 0.35, 14
 	frame(2.1); frame(0.3)
@@ -59,7 +59,7 @@ test('OG Sparkles default (100 yd) uses crisp sparkle.tga, Ribbon paints unbroke
 
 	-- Switch to Ribbon look: draws continuous stitched 3D ribbon quads with scrolling UV flow
 	NS.ApplyPreset("ribbon")
-	near(NS.db.groundLength, 100, "Ribbon length is 100 yd")
+	near(NS.db.groundLength, 45, "Ribbon length is 45 yd")
 	frame(0.1)
 	ok((gr.ribbonUsed or 0) >= 8, "Ribbon draws 3D ribbon segments: " .. tostring(gr.ribbonUsed))
 	ok((gr.chevUsed or 0) == 0, "Ribbon hides Breadcrumbs chevrons")
@@ -252,6 +252,23 @@ test('d3 rounding jitter never triggers the square-root pitch cliff and walk-to-
 	W.distance = math.sqrt(d2 * d2 + 6 * 6) + 1.1 -- slight client rounding
 	frame(0.05)
 	near(R.CameraState().pitch, 0.35, "walk-to-stand transition holds pitch without snapping", 0.008)
+`));
+
+test('far 2.3 km uphill waypoint measures its elevation instead of forcing h=0 and tilting trail into sky', () => run(`
+	Polestar.Set("nav.worldTrail", true)
+	W.marker = true
+	W.pin = { uiMapID = 1, position = { x = 0.5, y = 1 } } -- (200, 0)
+	-- First lock near shallow pitch 0.14 on a level pin, then target a 2.3 km uphill (+150 yd) waypoint.
+	W.px, W.py, W.yaw, W.facing, W.pitch, W.zoom, W.speed = 50, 0, 0, 0, 0.14, 15, 0
+	W.markerZ = 0
+	frame(2.1); frame(0.1)
+	near(R.CameraState().pitch, 0.14, "initial shallow pitch locked", 0.005)
+	W.px = -2100 -- d2 = 2300 yd from (200, 0)
+	W.markerZ = 150 -- +150 yd uphill -> d3 - d2 ~ 4.89 yd (ignored by old d2*0.012 = 27.6 yd!)
+	W.distance = math.sqrt(2300 * 2300 + 150 * 150)
+	frame(0.1); frame(0.1)
+	near(R.CameraState().pitch, 0.14, "far 2.3 km uphill waypoint keeps true shallow pitch", 0.01)
+	ok(R.CameraState().dz > 100, "measures real uphill height instead of h=0: dz=" .. tostring(R.CameraState().dz))
 `));
 
 test('faster mouse calibration enables calibrated left-drag yaw orbit without hiding the trail', () => run(`

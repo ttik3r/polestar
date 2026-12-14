@@ -109,3 +109,41 @@ emit({ before = before, stale = stale, face = P.MinimapFace():IsRectValid(), cov
 	assert.equal(out.face, true, 'the face is anchored again');
 	assert.equal(out.cover, true, 'the cover is anchored again');
 });
+
+// WoW: Forever hides textures drawn on a nested cover frame inside a SetClipsChildren(true) ancestor (the square
+// minimap face), which broke profession gathering spawn rings, minimap trail dots, and area hulls on square minimaps.
+// Every MinimapCover sits directly on Minimap outside MinimapFace's clipping, keeping inside a cropped face itself.
+test('minimap covers (spawn rings, trail, areas) have no clipping ancestor on a square minimap', () => {
+	const out = runAddon({
+		stubs: ['stub_nav.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }],
+		login: true,
+		script: `local P = Polestar.Pins
+GetMinimapShape = function() return "SQUARE" end
+Minimap:SetHitRectInsets(0, 0, 17.5, 17.5)
+stub.advance(0.5)
+local face = P.MinimapFace()
+local function ancestorClips(f)
+	local p = f:GetParent()
+	while p do
+		if p.clips == true then return true end
+		p = p:GetParent()
+	end
+	return false
+end
+local defaultCover = P.MinimapCover(2)
+local openCover = P.MinimapCover(2, true)
+emit({
+	faceClips = face.clips,
+	defaultAncestorClips = ancestorClips(defaultCover),
+	openAncestorClips = ancestorClips(openCover),
+	defaultParentIsMinimap = defaultCover:GetParent() == Minimap,
+	openParentIsMinimap = openCover:GetParent() == Minimap,
+})`,
+	}).emitted[0];
+	assert.equal(out.faceClips, true, 'the face clips direct minimap pins on a square map');
+	assert.equal(out.defaultAncestorClips, false, 'MinimapCover has no clipping ancestor');
+	assert.equal(out.openAncestorClips, false, 'open MinimapCover has no clipping ancestor');
+	assert.equal(out.defaultParentIsMinimap, true, 'MinimapCover parents directly to Minimap');
+	assert.equal(out.openParentIsMinimap, true, 'open MinimapCover parents directly to Minimap');
+});

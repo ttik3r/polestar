@@ -431,6 +431,7 @@ local function trackMouse(elapsed)
 		mouse.dragged = true
 		if readable and (looking or mouse.leftWorld == true) then
 			mouse.dy = mouse.dy + dy
+			if dy ~= 0 then mouse.pitchMovedAt = clock end
 			if worldLeft and mouse.leftWorld == true then mouse.leftDx = (mouse.leftDx or 0) + dx end
 		else
 			mouse.blind = true
@@ -751,9 +752,11 @@ local function cameraMoving(zoom)
 	local moving = dragging()
 	-- In live WoW (where cursor deltas are readable), simply holding Right/Left mouse button to
 	-- steer or run with zero vertical cursor movement does NOT tilt camera pitch. Keep pitch
-	-- locked and stiff instead of feeding raw marker pixel jitter into pitch on every frame.
+	-- locked and stiff when no vertical drag happened recently, while allowing a short settle
+	-- window after any real vertical tilt so camera pitch never locks stale.
+	local recentPitchDrag = mouse.pitchMovedAt and (clock - mouse.pitchMovedAt) < 0.25
 	if moving and mouse.hasCursor and not mouse.blind and not mouse.pitchKey and not mouse.pad.looking
-		and math.abs(mouse.dy or 0) == 0 then
+		and math.abs(mouse.dy or 0) == 0 and not recentPitchDrag then
 		moving = false
 	end
 	if camState.zoom ~= zoom then
@@ -785,9 +788,11 @@ local solved, pitchHeld, scratch = {}, {}, {}
 local function solveWithHeight(rx, ry, d3, ax, ay, zoom, focal, width, height, yaw0, dz, hadLock, moving)
 	local d2 = math.sqrt(rx * rx + ry * ry)
 	local found = false
-	-- Require d3 to exceed flat distance by at least max(1 yd, 1.2% of d2) so tiny map/client
-	-- rounding noise cannot trigger the sqrt(d3^2 - d2^2) cliff (e.g. jumping 0 -> 18 yd).
-	local minDelta = math.max(1, d2 * 0.012)
+	-- Require d3 to exceed flat distance by at least max(1 yd, 1.2% of d2) capped at 2.5 yd so
+	-- tiny client rounding noise cannot trigger the sqrt(d3^2 - d2^2) cliff at medium range while
+	-- far uphill/downhill waypoints (e.g. 2 km away) still measure their real elevation instead of
+	-- forcing h = 0 and solving a falsely steep downward pitch that lifts the trail into the sky.
+	local minDelta = math.min(2.5, math.max(1, d2 * 0.012))
 	local h = d3 and d3 > d2 + minDelta and math.sqrt(d3 * d3 - d2 * d2) or 0
 	-- While locked and untouched, if our already-learnt height `dz` agrees with noisy `h`
 	-- within client distance-rounding uncertainty, keep `dz` to avoid walk-to-stand pitch snaps.
@@ -975,7 +980,7 @@ local function fromMarker(c, px, py, path, ax, ay, d3, zoom, focal, width, heigh
 		-- far), or with one that was only a guess. The walking maps say, where they hold the place: the ground
 		-- there lies near the one height or the other. A guess is held against them twice a second until they do.
 		local adrift = camState.stale
-		local minDelta = math.max(1, d2 * 0.012)
+		local minDelta = math.min(2.5, math.max(1, d2 * 0.012))
 		if d3 and d3 > d2 + minDelta and not air.since
 			and (math.abs(expect) <= 1 or (camState.guess and clock - (camState.guessAt or -math.huge) >= 0.5)) then
 			camState.guessAt = clock

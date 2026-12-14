@@ -15,10 +15,10 @@ W.SETTINGS = {
 	waypoint = "worldTrailWaypoint",
 }
 -- The look a trail first turned on has: crisp golden sparkles low and wide along
--- the ground ahead of your feet, reaching 100 yards and drifting smoothly toward the goal.
+-- the ground ahead of your feet, half faded at its far end and drifting smoothly toward the goal.
 W.DEFAULTS = {
 	enabled = false, intensity = 0.75, subtlety = 0.35, size = 14, speed = 0.7,
-	maxSparkles = 200, color = "gold", groundStyle = "sparkles", groundLength = 100, groundFade = 0.5,
+	maxSparkles = 200, color = "gold", groundStyle = "sparkles", groundLength = 30, groundFade = 0.5,
 	groundIndoors = false, groundLift = 0, groundGap = 1.4, groundWidth = 2.6,
 	groundAhead = 4.5, groundSight = true, waypoint = true,
 }

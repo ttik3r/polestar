@@ -87,7 +87,7 @@ W.PRESETS = {
 		groundWidth = 2.6, groundGap = 0.4, groundAhead = 3.5, color = "white", groundStyle = "sparkles" },
 	breadcrumbs = { intensity = 1, subtlety = 0.2, size = 16, speed = 0, groundFade = 0.7, groundLength = 35,
 		groundWidth = 0, groundGap = 3, groundAhead = 4, color = "gold", groundStyle = "chevrons" },
-	ribbon = { intensity = 0.85, subtlety = 0.45, size = 12, speed = 0.7, groundFade = 0.9, groundLength = 100,
+	ribbon = { intensity = 0.85, subtlety = 0.45, size = 12, speed = 0.7, groundFade = 0.9, groundLength = 45,
 		groundWidth = 0.5, groundGap = 0.3, groundAhead = 4, color = "arcane", groundStyle = "ribbon" },
 	fairy = { intensity = 1, subtlety = 0, size = 17, speed = 0.9, groundFade = 1, groundLength = 28,
 		groundWidth = 1.6, groundGap = 0.6, groundAhead = 4, color = "rose", groundStyle = "sparkles" },

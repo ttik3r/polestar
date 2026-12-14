@@ -2288,15 +2288,22 @@ Pins.FACE = { l = 0, r = 0, t = 0, b = 0, cropX = 0, cropY = 0, covers = {} }
 function Pins.PlaceFace()
 	local F = Pins.FACE
 	local f = F.frame
-	f:ClearAllPoints()
-	f:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
-	f:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
-	if f.SetClipsChildren then f:SetClipsChildren(F.square == true) end
+	if f then
+		f:ClearAllPoints()
+		f:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
+		f:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
+		if f.SetClipsChildren then f:SetClipsChildren(F.square == true) end
+	end
 	local covers = F.covers
 	for i = 1, #covers do
 		local c = covers[i]
 		c:ClearAllPoints()
-		c:SetAllPoints(Minimap)
+		if c.inset then
+			c:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
+			c:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
+		else
+			c:SetAllPoints(Minimap)
+		end
 	end
 end
 
@@ -2310,7 +2317,7 @@ function Pins.ReadFace(square)
 	if l == F.l and r == F.r and t == F.t and b == F.b and square == F.square and parent == F.parent then return false end
 	F.l, F.r, F.t, F.b, F.square, F.parent = l, r, t, b, square, parent
 	F.cropX, F.cropY = square and max(l, r) or 0, square and max(t, b) or 0
-	if F.frame then Pins.PlaceFace() end
+	if F.frame or #F.covers > 0 then Pins.PlaceFace() end
 	return true
 end
 
@@ -2325,13 +2332,15 @@ function Pins.MinimapFace()
 	return F.frame
 end
 
--- A frame on the face over the whole minimap, `above` levels over it, for what is placed in the minimap's pixels
--- (route lines, rings, trail dots, areas); PlaceFace keeps it anchored. open: on the Minimap itself, outside the
--- face's clipping, for Line regions (WoW: Forever draws none inside a frame that clips its children); what it holds
--- keeps to the face itself (FACE.cropX, .cropY).
+-- A frame over the minimap, `above` levels over it, for what is placed in the minimap's pixels
+-- (route lines, rings, trail dots, areas); PlaceFace keeps it anchored after a minimap addon moves
+-- the Minimap. Parented directly to Minimap by default (outside Pins.MinimapFace's SetClipsChildren,
+-- which hides grandchild cover frames' textures and lines on square minimaps in WoW: Forever); pass
+-- open = false only if a caller explicitly wants MinimapFace as parent. Each cover keeps inside a
+-- cropped square map's shown part itself (FACE.cropX, .cropY, or c.inset).
 function Pins.MinimapCover(above, open)
 	local covers = Pins.FACE.covers
-	local f = ns.CreateFrameUnder("Frame", nil, open and Minimap or Pins.MinimapFace())
+	local f = ns.CreateFrameUnder("Frame", nil, open ~= false and Minimap or Pins.MinimapFace())
 	f:SetAllPoints(Minimap)
 	f:SetFrameLevel((Minimap:GetFrameLevel() or 1) + above)
 	covers[#covers + 1] = f
@@ -2562,7 +2571,7 @@ local mmDots, mmDotCount, mmTrailAt = {}, 0, -1
 
 local function minimapDot(i)
 	if not mmTrail then
-		mmTrail = Pins.MinimapCover(4)
+		mmTrail = Pins.MinimapCover(4, true)
 	end
 	local t = mmTrail:CreateTexture(nil, "ARTWORK")
 	t:SetTexture(MEDIA .. "pin-fill")
@@ -2634,7 +2643,12 @@ end
 
 local function areaFrame()
 	if mmArea then return end
-	mmArea = Pins.MinimapCover(3)
+	mmArea = Pins.MinimapCover(3, true)
+	mmArea.inset = true
+	local F = Pins.FACE
+	mmArea:ClearAllPoints()
+	mmArea:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
+	mmArea:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
 	-- SetClipsChildren clips all child textures to the frame boundary, so hulls
 	-- that extend past the minimap edge are cut there. On a square minimap this
 	-- gives exact clipping; on a round one the mask (below) does the round clip.
