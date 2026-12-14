@@ -1,7 +1,6 @@
 'use strict';
 // Settings > Guide window > Super compact > Order (W.Order, ui.minimalOrder): one line per part under the label,
-// moved by its arrows or dragged to its place; the goal's line fixed, the others moving over or under it; off
-// while super compact is.
+// moved by its arrows or dragged to its place; the goal's line fixed, the others moving over or under it.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
@@ -9,7 +8,7 @@ const { runAddon } = require('./helpers/lua');
 const ALL = ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/Nav.xml', 'Quests/Quests.xml', 'Gear/Gear.xml', 'Maps/Maps.xml',
 	'QoL/QoL.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.xml', 'UI/UI.xml', 'Rares/Rares.xml', 'Alts/Alts.xml'];
 
-test('the Order row moves a part by its arrows and by a drag, and does nothing while super compact is off', () => {
+test('the Order row moves a part by its arrows and by a drag', () => {
 	const out = runAddon({
 		stubs: ['stub_world.lua', 'stub_ui.lua'],
 		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "grouped" }' },
@@ -19,7 +18,7 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 			stub.login()
 			local O = Polestar.UI.Options
 			Polestar.Set("ui.optionsSize", { 1500, 900 })
-			-- The row's own tab (it may move between tabs), with super compact on: off, its section may draw no rows.
+			-- The row's own tab (it may move between tabs).
 			local spec
 			for _, x in ipairs(O.AllControls()) do if x.key == "ui.minimalOrder" then spec = x end end
 			assert(spec, "the Order control is registered")
@@ -46,14 +45,7 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 			local function click(b) b:GetScript("OnClick")(b, "LeftButton") end
 			local res = { first = names() }
 			res.ends = { lines.otherTab.Up:IsEnabled(), lines.journey.Down:IsEnabled(), lines.notice.Up:IsEnabled() }
-			-- Off while super compact is: a press on the row as it stood moves nothing.
-			Polestar.Set("ui.minimal", false)
-			stub.advance(0.1)
-			click(lines.otherTab.Down)
-			res.off = Polestar.Get("ui.minimalOrder")
-			Polestar.Set("ui.minimal", true)
-			stub.advance(0.1)
-			find()
+			res.fontRole = { lines.otherTab.Name:GetFont() == row.Label:GetFont(), select(2, lines.otherTab.Name:GetFont()) == select(2, row.Label:GetFont()) }
 			click(lines.otherTab.Down)
 			res.down = Polestar.Get("ui.minimalOrder")
 			click(lines.journey.Up)
@@ -92,7 +84,7 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 	}).emitted[0];
 	assert.deepEqual(out.first, ['Other tab', 'Notices', 'The goal', "While you're here", 'Journey'], 'the default order, top to bottom');
 	assert.deepEqual(out.ends, [false, false, true], 'no Up on the first line, no Down on the last');
-	assert.equal(out.off, 'otherTab,notice,goal,here,journey', 'super compact off: nothing moves');
+	assert.deepEqual(out.fontRole, [true, true], "the lines use the row label's font and size");
 	assert.equal(out.down, 'notice,otherTab,goal,here,journey', 'Down moves the line one place down');
 	assert.equal(out.up, 'notice,otherTab,goal,journey,here', 'Up moves the line one place up');
 	assert.deepEqual(out.shown, ['Notices', 'Other tab', 'The goal', 'Journey', "While you're here"], 'the lines follow the setting');
@@ -100,7 +92,7 @@ test('the Order row moves a part by its arrows and by a drag, and does nothing w
 	assert.equal(out.drag, 'otherTab,goal,journey,here,notice', 'dropped under the last line: it goes last');
 	assert.equal(out.markAfter, false, 'the mark goes with the drop');
 	assert.equal(out.reset, 'otherTab,notice,goal,here,journey', 'right-click: the default');
-	assert.deepEqual(out.fixed, [false, false, false, false], "the goal's line: no grip, no arrows, no eye");
+	assert.deepEqual(out.fixed, [true, false, false, false], "the goal's line: a lock where the grip is, no arrows, no eye");
 	assert.deepEqual([out.goalDrag, out.goalAfter], [false, 'otherTab,notice,goal,here,journey'], "a drag on the goal's line does nothing");
 	assert.equal(out.over, 'otherTab,notice,here,goal,journey', 'Up on the line under the goal puts it over the goal');
 	assert.deepEqual([out.hide, out.dim], ['otherTab,notice,here,goal,-journey', true], "the eye hides the part, its name dimmed");
