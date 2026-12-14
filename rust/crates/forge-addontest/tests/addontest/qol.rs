@@ -88,7 +88,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 			"rewardHighlight", "rewardAutoPick", "flightAutoOpen", "flightHighlight", "flightAutoTake", "deathHelper", "instantQuestText",
 			"skipGossip", "fastLoot", "declineDuels", "repairGuild", "hideErrors", "autoReleasePvP", "declineGuildInvites",
 			"declinePartyStrangers", "acceptPartyFriends", "acceptSummon", "acceptResurrect", "buyGoals",
-			"rewardEquip", "autoBind", "autoReplaceEnchant", "disenchantTooltip", "disenchantChances", "disenchantWho", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
+			"rewardEquip", "autoBind", "autoReplaceEnchant", "disenchantTooltip", "disenchantHideDetails", "disenchantWho", "hideQuestTracker", "restock", "itemMarks", "itemMarksClick", "bagSpace", "bagsLow", "spareBag", "wearOffer",
 			"questLoot", "instanceTrack" }) do keys[k] = Polestar.GetDefault("qol." .. k) end
 		emit(keys)
 	"#);
@@ -120,7 +120,7 @@ fn options_every_qol_setting_is_registered_on_questing_or_quality_of_life_with_l
 	assert_eq!(defaults["autoBind"], false, "binding the Hearthstone is off by default");
 	assert_eq!(defaults["autoReplaceEnchant"], false, "replacing an enchant without asking is off by default");
 	assert_eq!(defaults["disenchantTooltip"], true, "the disenchanting tooltip block is on by default");
-	assert_eq!(defaults["disenchantChances"], true, "the disenchanting chances show by default");
+	assert_eq!(defaults["disenchantHideDetails"], false, "the disenchanting rows show by default");
 	assert_eq!(defaults["disenchantWho"], "boe", "the disenchanting block shows on items for an enchanter alt by default");
 	assert_eq!(defaults["hideQuestTracker"], false, "the game's quest tracker shows by default");
 	assert_eq!(defaults["sellJunk"], true);

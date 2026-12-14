@@ -93,8 +93,8 @@ return {
 			w.itemInfo[99001] = prev
 			return found
 		end,
-		-- The same block's rows: the dust's "80%" while on, none while off.
-		["qol.disenchantChances"] = function()
+		-- The same block's rows: the dust's "80%" while off, none while on.
+		["qol.disenchantHideDetails"] = function()
 			local prev = w.itemInfo[99001]
 			w.itemInfo[99001] = { name = "Test Green Vest", classID = 4, quality = 2, ilvl = 12, subclassID = 0 }
 			w.learnSkill(333, "Enchanting", 1, 75)

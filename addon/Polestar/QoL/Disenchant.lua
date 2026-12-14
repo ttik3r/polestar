@@ -1,10 +1,10 @@
 -- What an item breaks into when it is disenchanted: an uncommon (green) or rare (blue) weapon or armour's tooltip
 -- gets a block (qol.disenchantTooltip), "Disenchant (estimate)" with what the results are worth together on its
 -- right, then a row per result, best first: its icon, its name in its quality's colour, its count range ("2–5x",
--- "1x") and its chance ("75%", qol.disenchantChances), with that result's share of the worth on the right. The worth
+-- "1x") and its chance ("75%"), with that result's share of the worth on the right. The worth
 -- is each result's price (Materials.Price: a search made through Polestar, Auctionator, Forever Profiteer or TSM)
 -- times its chance and its middle count; a result with no price has nothing on its right, and the header's total
--- shows only when every result has one. Armour gives mostly dust, weapons mostly essence, rare items a shard.
+-- shows only when every result has one. With qol.disenchantHideDetails only the header stays. Armour gives mostly dust, weapons mostly essence, rare items a shard.
 --
 -- Who sees it (qol.disenchantWho): a character with Enchanting always; else "enchanting" never, "boe" (the default)
 -- an item that can still go to an enchanter alt (not soulbound: QoL.DisenchantSoulbound), "always" every one.
@@ -15,8 +15,8 @@
 -- is its source and a test keeps this copy equal to it.
 --
 --   QoL.DisenchantLoot(classID, quality, itemLevel) -> { { item, chance, min, max }, ... } | nil   -- best first
---   QoL.DisenchantLines(classID, quality, itemLevel, chances?) -> { { left, right? }, ... } | nil   -- the block,
---       header first, without the check of who sees it; chances: each row's chance
+--   QoL.DisenchantLines(classID, quality, itemLevel, headerOnly?) -> { { left, right? }, ... } | nil   -- the block,
+--       header first, without the check of who sees it; headerOnly: no row per result
 --   QoL.DisenchantSoulbound(itemID, data?) -> true when only the character who has it can disenchant it
 --   QoL.DisenchantShows(itemID, data?) -> true when this character sees the block (qol.disenchantWho)
 --   QoL.DisenchantFor(itemID, link?, data?) -> lines | nil   -- the block for this character and settings
@@ -155,25 +155,24 @@ local function worth(r)
 end
 
 -- "  <icon> <name in its quality's colour> 2–5x 75%".
-local function rowText(r, chances)
+local function rowText(r)
 	local C = ns.Compat
 	local icon = C and C.ItemIcon(r[1])
 	local hex = C and C.ItemQualityHex(C.GetItemQuality(r[1]))
 	local name = itemName(r[1])
 	if hex then name = "|c" .. hex .. name .. "|r" end
 	local text = "  " .. (icon and ("|T" .. icon .. ":0|t ") or "") .. name .. " " .. countText(r)
-	if chances then text = text .. " " .. chanceText(r[2]) end
-	return text
+	return text .. " " .. chanceText(r[2])
 end
 
-function QoL.DisenchantLines(classID, quality, itemLevel, chances)
+function QoL.DisenchantLines(classID, quality, itemLevel, headerOnly)
 	local loot = QoL.DisenchantLoot(classID, quality, itemLevel)
 	if not loot then return nil end
 	local lines, total = { { L["Disenchant (estimate)"] } }, 0
 	for i = 1, #loot do
 		local v = worth(loot[i])
 		total = total and v and total + v or nil
-		lines[i + 1] = { rowText(loot[i], chances), v and QoL.Money(v) or nil }
+		if not headerOnly then lines[i + 1] = { rowText(loot[i]), v and QoL.Money(v) or nil } end
 	end
 	if total then lines[1][2] = QoL.Money(total) end
 	return lines
@@ -224,7 +223,7 @@ function QoL.DisenchantFor(itemID, link, data)
 	local quality = C.GetItemQuality(itemID)
 	if quality ~= 2 and quality ~= 3 then return nil end
 	if not QoL.DisenchantShows(itemID, data) then return nil end
-	return QoL.DisenchantLines(classID, quality, C.ItemLevel(link or itemID), QoL.On("disenchantChances"))
+	return QoL.DisenchantLines(classID, quality, C.ItemLevel(link or itemID), QoL.On("disenchantHideDetails"))
 end
 
 -- A palette colour as it reads on the game's tooltip, a dark ground in every look (Theme.TipColor: a light look's

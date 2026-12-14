@@ -9740,7 +9740,7 @@ Polestar.QoL.DisenchantFor(itemID, link?, data?) -> lines | nil                 
 - **What** (Hooks.ItemLines owner "disenchant", `qol.disenchantTooltip`): an
   uncommon or rare weapon or armour's tooltip gets "Disenchant (estimate)",
   then a row per result, best first: icon, name in its quality's colour,
-  count range ("1–2x") and chance ("80%", `qol.disenchantChances`).
+  count range ("1–2x") and chance ("80%"; `qol.disenchantHideDetails` leaves only the header).
 - **Worth**: with a price (`Materials.Price`: Polestar's auction search,
   Auctionator, Forever Profiteer or TSM) a row's right side is price ×
   chance × middle count, and the header's the sum, shown only when every

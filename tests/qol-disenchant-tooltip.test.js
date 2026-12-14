@@ -1,7 +1,7 @@
 'use strict';
 // The disenchant block on gear tooltips (QoL/Disenchant.lua): "Disenchant (estimate)" with the worth of the results
 // on its right, a row per result with its icon, its name in its quality's colour, its count and its chance
-// (qol.disenchantChances), and who sees it (qol.disenchantWho): a character with Enchanting always; without it never,
+// (hidden by qol.disenchantHideDetails), and who sees it (qol.disenchantWho): a character with Enchanting always; without it never,
 // items not soulbound yet, or every item. qol.disenchantTooltip turns it all off.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -55,21 +55,21 @@ const DUST = '  |T132857:0|t |cffffffffStrange Dust|r 1\u20132x';
 const ESSENCE = '  |T134294:0|t |cff00ff00Lesser Magic Essence|r 1\u20132x';
 
 test('an enchanter sees the block: a header, then each result with its count and chance; off, nothing', () => {
-	const [on, noChances, off, defaults] = run(`
+	const [on, hidden, off, defaults] = run(`
 enchanter(true)
 emit(block(9001))
-P.Set("qol.disenchantChances", false)
+P.Set("qol.disenchantHideDetails", true)
 emit(block(9001))
-P.Set("qol.disenchantChances", true)
+P.Set("qol.disenchantHideDetails", false)
 P.Set("qol.disenchantTooltip", false)
 emit(#block(9001))
 P.Set("qol.disenchantTooltip", true)
-emit({ tooltip = P.GetDefault("qol.disenchantTooltip"), chances = P.GetDefault("qol.disenchantChances"), who = P.GetDefault("qol.disenchantWho") })
+emit({ tooltip = P.GetDefault("qol.disenchantTooltip"), hide = P.GetDefault("qol.disenchantHideDetails"), who = P.GetDefault("qol.disenchantWho") })
 `);
 	assert.deepEqual(on, ['Disenchant (estimate)', `${DUST} 80%`, `${ESSENCE} 20%`]);
-	assert.deepEqual(noChances, ['Disenchant (estimate)', DUST, ESSENCE], 'no chances: counts only');
+	assert.deepEqual(hidden, ['Disenchant (estimate)'], 'Hide details: the header alone, no result rows');
 	assert.equal(off, 0, 'qol.disenchantTooltip off: no block');
-	assert.deepEqual(defaults, { tooltip: true, chances: true, who: 'boe' });
+	assert.deepEqual(defaults, { tooltip: true, hide: false, who: 'boe' });
 });
 
 test('a chance under one percent keeps its decimal; a result the client has no icon or quality for reads plain', () => {
@@ -120,4 +120,15 @@ emit({ got = money(block(9001)), want = { false, QoL.Money(120), false } })
 	// 80% x 1.5 dust x 100c = 120c; 20% x 1.5 essences x 1000c = 300c; together 420c.
 	assert.deepEqual(all.got, all.want);
 	assert.deepEqual(part.got, part.want);
+});
+
+test('Hide details keeps the total on the header and drops every row', () => {
+	const [out] = run(`
+enchanter(true)
+P.Materials.Price = function(item, count) return ({ [10940] = 100, [10938] = 1000 })[item] * (count or 1) end
+P.Set("qol.disenchantHideDetails", true)
+emit({ got = block(9001), want = "Disenchant (estimate) | " .. QoL.Money(420) })
+`);
+	assert.equal(out.got.length, 1);
+	assert.equal(out.got[0].replace(/ \| /, ' | '), out.want);
 });
