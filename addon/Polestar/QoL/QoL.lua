@@ -111,7 +111,8 @@ ns.RegisterDefaults("qol", defaults)
 local paths = {}
 -- Setting "qol.<key>" as a boolean.
 function QoL.On(key)
-	if ns.LiteMode and ns.LiteMode() then return false end
+	-- The flight destination mark is navigation; flight automation still stays off in Lite Mode.
+	if key ~= "flightHighlight" and ns.LiteMode and ns.LiteMode() then return false end
 	local p = paths[key]
 	if not p then
 		p = "qol." .. key

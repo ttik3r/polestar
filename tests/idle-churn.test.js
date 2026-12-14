@@ -151,8 +151,9 @@ end
 stub.advance(5)
 local whileStill = samples
 
--- Movement wakes immediately.
+-- Movement wakes immediately (the client's PLAYER_STARTED_MOVING; after a second still the check polls at 4 Hz).
 w.moveTo(1429, 49, 42, 12)
+stub.fire("PLAYER_STARTED_MOVING")
 stub.advance(0.1)
 local afterMove = samples
 stub.advance(2)
@@ -165,6 +166,7 @@ local afterTurn = samples
 
 -- Run speed change (mount up) wakes immediately.
 runSpd = 11.2
+stub.fire("PLAYER_MOUNT_DISPLAY_CHANGED")
 stub.advance(0.1)
 local afterMount = samples
 
