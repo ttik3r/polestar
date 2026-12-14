@@ -86,7 +86,8 @@ fn skipped_the_escort_leaves_the_route_with_its_work_and_hand_in_and_the_answer_
 		assert_eq!(out[k], "na", "{k}: {out}");
 	}
 	assert_eq!(out["kept"], "skip");
-	assert_eq!(out["listed"], json!({ "quest": 309, "title": "Protecting the Shipment", "escort": true }));
+	// Listed with its accept's zone, and the guide's lowest level (no quest level on its accept).
+	assert_eq!(out["listed"], json!({ "quest": 309, "title": "Protecting the Shipment", "escort": true, "map": 1429, "level": 1 }));
 }
 
 #[test]

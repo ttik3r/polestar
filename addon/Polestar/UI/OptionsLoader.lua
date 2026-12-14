@@ -25,7 +25,8 @@ local L = ns.L
 
 local PACK = "Polestar_Options"
 
-ns.RegisterDefaults("ui", { optionsSize = false })
+-- groupQuestsBy: Discovery > Group quests' cards, "zone" or "level" (ten levels a card).
+ns.RegisterDefaults("ui", { optionsSize = false, groupQuestsBy = "zone" })
 
 -- A fresh install has every setting there is: none of them is new to it. Its
 -- seen record (PolestarDB.optionsSeen, Polestar_Options/UI/Options.lua) starts

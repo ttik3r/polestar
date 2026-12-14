@@ -83,16 +83,21 @@ ns.On("GUIDES_REGISTERED", function() if ns.IsLoggedIn() then routeRows() end en
 -- Undo puts back an answer, or none, as it was. A reset (right-click, the
 -- section's or the page's) forgets the answer; a write answers only what
 -- the quest does not do already. Read once logged in; none: no tab.
+-- The quests stand in cards, by the zone their work is in (route order, each
+-- titled with its quests' levels) or by ten levels (Engine.GroupQuests' map
+-- and level), as ui.groupQuestsBy says at the tab's head: each quest has a
+-- row in both groupings, the other's cards hidden (their sections' shown()).
 ns.OnLogin(function()
 	local E = ns.Engine
 	local list = E and E.GroupQuests and E.GroupQuests() or {}
 	if #list == 0 then return end
-	local quests = {}
-	for _, gq in ipairs(list) do
+	local PAGE, TAB = L["Discovery"], L["Group quests"]
+	local HELP = L["Off: the guide skips this group quest and keeps to the solo route. Until you choose, Guide, Automation, Group quests answers for it; by default the guide asks when it gets there."]
+	local function row(gq)
 		local q = gq.quest
-		quests[#quests + 1] = { kind = "toggle",
+		return { kind = "toggle",
 			label = function() return ns.Names and ns.Names.Quest and ns.Names.Quest(q) or gq.title or ("#" .. q) end,
-			help = L["Off: the guide skips this group quest and keeps to the solo route. Until you choose, Guide, Automation, Group quests answers for it; by default the guide asks when it gets there."],
+			help = HELP,
 			get = function()
 				local a = E.GroupAnswer(q)
 				if a == nil then return nil end
@@ -104,6 +109,69 @@ ns.OnLogin(function()
 				if E.GroupAnswer(q) ~= want then E.AnswerGroup(q, want) end
 			end }
 	end
-	local done, why = ns.RegisterOptions({ page = L["Discovery"], tab = L["Group quests"], section = L["Group quests in leveling guides"], controls = quests })
-	if not done and geterrorhandler then geterrorhandler()(why) end
+	local function register(spec)
+		spec.page, spec.tab = PAGE, TAB
+		local done, why = ns.RegisterOptions(spec)
+		if not done and geterrorhandler then geterrorhandler()(why) end
+	end
+	register({ section = L["Group quests in leveling guides"], controls = { { kind = "dropdown", key = "ui.groupQuestsBy", label = L["Group by"],
+		search = "group quests by zone, level range, sort, order",
+		help = L["The group quests below in cards: by the zone they are done in, or by their level, ten levels a card."],
+		choices = { { value = "zone", label = L["Zone"] }, { value = "level", label = L["Level range"] } } } } })
+	-- The cards of one grouping: list's quests by keyOf(gq) -> key, sort key
+	-- (nil: last), in their first quest's order, then by sort key.
+	local function cards(keyOf)
+		local out, byKey = {}, {}
+		for i, gq in ipairs(list) do
+			local key, at = keyOf(gq)
+			local c = byKey[key]
+			if not c then
+				c = { key = key, at = at, first = i, quests = {} }
+				byKey[key], out[#out + 1] = c, c
+			end
+			c.quests[#c.quests + 1] = gq
+		end
+		table.sort(out, function(a, b)
+			if (a.at == nil) ~= (b.at == nil) then return b.at == nil end
+			if a.at ~= b.at then return a.at < b.at end
+			return a.first < b.first
+		end)
+		return out
+	end
+	local function byZone() return ns.Get("ui.groupQuestsBy") ~= "level" end
+	local function byLevel() return ns.Get("ui.groupQuestsBy") == "level" end
+	for _, c in ipairs(cards(function(gq)
+		local name = gq.map and ns.Compat.GetMapName(gq.map)
+		return name or L["Unknown zone"], name and 0 or nil
+	end)) do
+		local lo, hi, controls = nil, nil, {}
+		for _, gq in ipairs(c.quests) do
+			if gq.level then lo, hi = math.min(lo or gq.level, gq.level), math.max(hi or gq.level, gq.level) end
+			controls[#controls + 1] = row(gq)
+		end
+		local span = lo and (lo == hi and tostring(lo) or (lo .. "–" .. hi))
+		register({ section = span and ("%s (%s)"):format(c.key, span) or c.key, shown = byZone, controls = controls })
+	end
+	local top = 0
+	for _, gq in ipairs(list) do top = math.max(top, gq.level or 0) end
+	for _, c in ipairs(cards(function(gq)
+		local b = gq.level and math.floor(gq.level / 10)
+		return b or "", b
+	end)) do
+		local quests = {}
+		for i, gq in ipairs(c.quests) do quests[i] = { gq = gq, i = i } end
+		table.sort(quests, function(a, b)
+			local la, lb = a.gq.level or 0, b.gq.level or 0
+			if la ~= lb then return la < lb end
+			return a.i < b.i
+		end)
+		local controls = {}
+		for i, x in ipairs(quests) do controls[i] = row(x.gq) end
+		local section = L["Level unknown"]
+		if c.at then
+			local lo, hi = math.max(1, c.at * 10), math.min(c.at * 10 + 9, top)
+			section = lo == hi and L["Level %d"]:format(lo) or L["Levels %d–%d"]:format(lo, hi)
+		end
+		register({ section = section, shown = byLevel, controls = controls })
+	end
 end)

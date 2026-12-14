@@ -15279,15 +15279,57 @@ function Engine.EscortRunning()
 	return Own.escortUnderway() ~= nil
 end
 
+-- The group quests' zones and levels the steps did not give (GroupQuests):
+-- a level from the quest's accept in any guide read in, then the quest
+-- database's (while it is loaded) for both, then the guide's zone and lowest
+-- level. out's entries are filled in place; home: entry -> its guide.
+function Own.groupQuestPlaces(list, out, home)
+	local want, n = {}, 0
+	for _, e in ipairs(out) do
+		if not e.level then want[e.quest], n = e, n + 1 end
+	end
+	for _, h in ipairs(list) do
+		if n == 0 then break end
+		local g = Guides.Get(h.id)
+		local steps = g and rawget(g, "steps")
+		for _, step in ipairs(steps and Guides.GuideMatches(g, player) and steps or NONE) do
+			for _, goal in ipairs(step.goals) do
+				local e = goal.t == "accept" and want[goal.quest]
+				if e and type(goal.qlvl) == "number" and goal.qlvl > 0 then
+					e.level, want[goal.quest], n = goal.qlvl, nil, n - 1
+				end
+			end
+			if n == 0 then break end
+		end
+	end
+	local Q = ns.QuestDB
+	Q = Q and Q.IsLoaded and Q.IsLoaded() and Q or nil
+	for _, e in ipairs(out) do
+		if Q and not (e.map and e.level) then
+			local r = Q.GetQuest(e.quest)
+			e.map = e.map or r and r.zone
+			e.level = e.level or Q.GetQuestLevel(e.quest)
+		end
+		local g = home[e]
+		e.map = e.map or g and g.zone
+		e.level = e.level or g and Guides.Levels(g)
+	end
+end
+
 -- The group quests (`when group`) of the guides for this character (the
 -- guide's faction, races and classes, the step's `only`), and the escorts
 -- they leave to the player (Own.escortChoice, #3439: `escort = true`):
--- { { quest, title, escort } }, each quest once, in guide and step order,
--- titled in the client's language (Names.Quest) where it knows them, else as
--- the guide has them (#3015). For the Options list and Install's Groups
--- page, which asks on each layout (after every fight while it waits): kept
--- while the guides listed (each guide table, and whether it is read in) and
--- the character's faction, race and class stay the same. Read-only.
+-- { { quest, title, escort, map, level } }, each quest once, in guide and
+-- step order, titled in the client's language (Names.Quest) where it knows
+-- them, else as the guide has them (#3015). map: the uiMap of the quest's
+-- work (the group step's goal, an escort's accept), level: its accept's
+-- quest level; a race part's guide not read in (and a quest the guides give
+-- neither) takes the quest database's, while it is loaded, else the guide's
+-- zone and lowest level; nil when none has one. For the Options list (by zone
+-- or level range) and Install's Groups page, which asks on each layout (after
+-- every fight while it waits): kept while the guides listed (each guide
+-- table, and whether it is read in) and the character's faction, race and
+-- class stay the same. Read-only.
 function Engine.GroupQuests()
 	if not player then refreshPlayer() end
 	local list = Guides.List()
@@ -15303,7 +15345,7 @@ function Engine.GroupQuests()
 		end
 		if same then return c.out end
 	end
-	local out, seen, gs = {}, {}, {}
+	local out, seen, gs, home = {}, {}, {}, {}
 	for i, h in ipairs(list) do
 		local g = Guides.Get(h.id)
 		gs[2 * i - 1], gs[2 * i] = g or false, g and rawget(g, "steps") == nil and type(rawget(g, "stepsSrc")) == "string" or false
@@ -15313,6 +15355,7 @@ function Engine.GroupQuests()
 				if type(gq) == "table" and type(gq.quest) == "number" and not seen[gq.quest] then
 					seen[gq.quest] = true
 					out[#out + 1] = { quest = gq.quest, title = ns.Names.Quest(gq.quest) or gq.title, escort = gq.escort == true or nil }
+					home[out[#out]] = g
 				end
 			end
 		elseif g and Guides.GuideMatches(g, player) then
@@ -15322,23 +15365,28 @@ function Engine.GroupQuests()
 				for _, p in ipairs(mine and step.when or NONE) do
 					if p.k == "group" and not seen[p.q] then
 						seen[p.q] = true
-						local title
+						local title, map, any
 						for _, goal in ipairs(step.goals) do
-							if goal.quest == p.q and goal.title then title = goal.title break end
+							if goal.quest == p.q then title, map = title or goal.title, map or goal.map end
+							any = any or goal.map
 						end
-						out[#out + 1] = { quest = p.q, title = ns.Names.Quest(p.q) or title or step.title }
+						out[#out + 1] = { quest = p.q, title = ns.Names.Quest(p.q) or title or step.title, map = map or any }
+						home[out[#out]] = g
 					end
 				end
 				for _, goal in ipairs(mine and step.goals or NONE) do
 					local q = goal.t == "accept" and goal.quest
 					if q and escorts[q] and not seen[q] and Guides.Matches(goal.only, player) then
 						seen[q] = true
-						out[#out + 1] = { quest = q, title = ns.Names.Quest(q) or goal.title or step.title, escort = true }
+						out[#out + 1] = { quest = q, title = ns.Names.Quest(q) or goal.title or step.title, escort = true, map = goal.map,
+							level = type(goal.qlvl) == "number" and goal.qlvl > 0 and goal.qlvl or nil }
+						home[out[#out]] = g
 					end
 				end
 			end
 		end
 	end
+	Own.groupQuestPlaces(list, out, home)
 	Own.groupQuestsKept = { faction = player.faction, race = player.race, class = player.class, n = #list, gs = gs, out = out }
 	return out
 end
