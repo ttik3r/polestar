@@ -6059,8 +6059,8 @@ L["The way to the goal on the world map and the minimap."] = "지도와 미니�
 L["All settings…"] = "모든 설정…"
 L["Auto-accept guide quests"] = "가이드 퀘스트 자동 수락"
 L["Auto turn-in guide quests"] = "가이드 퀘스트 자동 제출"
-L["Party line in compact mode"] = "간단히 모드의 파티 줄"
-L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "간단히 모드에서 파티 줄이 단계 아래에 계속 표시됩니다. 끄면 파티원이 그 단계를 진행 중일 때만 표시됩니다."
+-- L["Party line"] = ""
+-- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 설정은 전투가 끝나면 열립니다."

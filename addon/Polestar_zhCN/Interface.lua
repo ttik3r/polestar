@@ -5917,8 +5917,8 @@ L["The way to the goal on the world map and the minimap."] = "在地图和微缩
 L["All settings…"] = "所有设置…"
 L["Auto-accept guide quests"] = "自动接受指南任务"
 L["Auto turn-in guide quests"] = "自动交还指南任务"
-L["Party line in compact mode"] = "紧凑模式下显示小队状态"
-L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "开启后，紧凑模式会在步骤下方显示小队状态。关闭后，仅在需要等待队友时显示。"
+-- L["Party line"] = ""
+-- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 的设置将在战斗结束后打开。"

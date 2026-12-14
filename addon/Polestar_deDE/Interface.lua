@@ -5804,8 +5804,8 @@ L["Accepts the guide's quests when you talk to their givers."] = "Nimmt die Ques
 L["Hands in the guide's quests when you talk to their NPCs."] = "Gibt die Quests des Guides ab, wenn du mit ihren NPCs sprichst."
 L["The way to the goal on the world map and the minimap."] = "Der Weg zum Ziel auf der Weltkarte und der Minikarte."
 L["All settings…"] = "Alle Einstellungen…"
-L["Party line in compact mode"] = "Gruppenzeile im kompakten Modus"
-L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "Im kompakten Modus bleibt die Gruppenzeile unter dem Schritt. Aus: Sie erscheint nur, solange deine Gruppe den Schritt hält."
+-- L["Party line"] = ""
+-- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
 L["Auto-accept guide quests"] = "Guide-Quests automatisch annehmen"
 L["Auto turn-in guide quests"] = "Guide-Quests automatisch abgeben"
 

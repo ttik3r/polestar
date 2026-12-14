@@ -547,10 +547,12 @@ local SPECS = {
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 	} },
 	-- Compact, the smaller window, a tab of its own after Parts.
-	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["Compact"], controls = {
-		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], new = "0.4.5",
-			help = L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."],
-			search = "party, group, sync, wait, go on without them, compact mode, compact window, minimal, small, smaller window, simple, mini nav, party line" },
+	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["General"], controls = {
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line"], new = "0.4.5",
+			help = L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, compact window, super compact, minimal, small, smaller window, simple, mini nav, party line" },
+	} },
+	{ page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = {
 		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], new = "0.4.5",
 			help = L["In super compact the goal's bar is rounded into a pill; off, its corners are square."],
 			search = "super compact, super compact window, minimal, mini, smallest, one line, current step only, no tabs, no skip, hide step bar, pill, capsule, rounded, bar, super compact, no window, no background, floating" },
@@ -919,24 +921,6 @@ local SPECS = {
 			search = "pace, on pace, behind, level by step, xp line, progress text, hide pace" },
 	} },
 }
-
--- The Compact tab: Super compact's rows (ui.minimalPill and the ones after it) a section of their own.
-for i, spec in ipairs(SPECS) do
-	if spec.tab == L["Compact"] and spec.section == L["Compact"] then
-		local rows = spec.controls
-		for j, c in ipairs(rows) do
-			if c.key == "ui.minimalPill" then
-				local moved = {}
-				for k = j, #rows do moved[#moved + 1] = rows[k] end
-				for k = #rows, j, -1 do rows[k] = nil end
-				local super = { page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = moved }
-				table.insert(SPECS, i + 1, super)
-				break
-			end
-		end
-		break
-	end
-end
 
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab), the window from the outside in: its
