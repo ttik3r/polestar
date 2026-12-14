@@ -147,20 +147,6 @@ local function newCard(parent, name, sandbox)
 	-- Another heads-up's own action, its second button and its "stop these"
 	-- (UI/DungeonToast.lua).
 	f.Act = W.Button(f, "", act(function() CT.Act() end), { primary = true })
-	-- On super compact's window, the compact card's action as accent text with its arrow, as the window's notices
-	-- show theirs (compactLayout, linkCard).
-	f.ActLink = CreateFrame("Button", nil, f)
-	f.ActLink:SetHeight(18)
-	f.ActLink.Label = W.Text(f.ActLink, "label", "accent")
-	f.ActLink.Label:SetPoint("LEFT", f.ActLink, "LEFT", 0, 0)
-	f.ActLink.Label:SetWordWrap(false)
-	f.ActLink.Arrow = W.Tex(f.ActLink, "ARTWORK", "chevron-right", "accent")
-	f.ActLink.Arrow:SetSize(11, 11)
-	f.ActLink.Arrow:SetPoint("LEFT", f.ActLink.Label, "RIGHT", 3, 0)
-	f.ActLink:SetScript("OnClick", act(function() CT.Act() end))
-	f.ActLink:SetScript("OnEnter", function(self) W.Color(self.Label, "text") end)
-	f.ActLink:SetScript("OnLeave", function(self) W.Color(self.Label, "accent") end)
-	f.ActLink:Hide()
 	f.More = W.Button(f, "", act(function() CT.More() end), { ghost = true })
 	f.Off = W.Button(f, "", act(function() CT.Off() end), { ghost = true })
 	-- The compact card's other actions (its second button, its "stop these"),
@@ -290,7 +276,6 @@ local function showParts(f, m)
 	f.Route:SetShown(m.route ~= nil)
 	f.Badge:SetShown(m.badge ~= nil)
 	f.Act:SetShown(m.act ~= nil)
-	f.ActLink:Hide()
 	f.More:SetShown(m.more ~= nil)
 	f.Off:SetShown(m.off ~= nil)
 end
@@ -332,7 +317,7 @@ end
 -- these") and the close button; its other lines are the tooltip's
 -- (CT.CompactTip). Later is the close button's.
 local CPAD, CRING, ACT_SHARE = 8, 24, 0.45
--- The card on super compact's window (not on its own spot): its action is the accent link, not the gold button.
+-- The card on super compact's window (not on its own spot): a line of the window's notices, not a frame (CT.Line).
 local function linkCard()
 	local G = UI.GuideFrame
 	return G ~= nil and G.Minimal ~= nil and G.Minimal() and CT.PlaceSetting() ~= "free" or false
@@ -357,22 +342,7 @@ local function compactLayout(f, width)
 	-- The row of icons is the full card's: its spells and items are in the tooltip's lines.
 	for _, b in ipairs(f.SpellRow) do b:Hide() end
 	local act = m.act and f.Act or nil
-	local link = act ~= nil and linkCard()
-	f.Act:SetShown(act ~= nil and not link)
-	f.ActLink:SetShown(link)
-	if link then
-		-- The button's label as text, cut short at ACT_SHARE of the card so the title keeps the rest of the line.
-		local label = f.ActLink.Label
-		label:SetWidth(0)
-		label:SetText(f.Act.Label:GetText())
-		local textW, cap = label:GetStringWidth(), floor(width * ACT_SHARE) - 14
-		if textW > cap then
-			label:SetWidth(max(1, cap))
-			textW = cap
-		end
-		f.ActLink:SetWidth(floor(textW + 14 + 0.5))
-		act = f.ActLink
-	elseif act then
+	if act then
 		-- The full card may have wrapped this button taller: back to one line. A long label ("Show me the
 		-- auctioneer") is cut short at ACT_SHARE of the card, so the title keeps the rest of the line.
 		fitButton(act, math.huge)
@@ -642,30 +612,6 @@ local function reach(o)
 end
 CT.Reach = reach
 
--- Super compact's pill bar standing on the world (GF.PillBare): the card on the window is text on the world as the
--- window's other lines are (only the goal stands on a pill), the window's art and the stripe gone; on its own spot
--- ("free") it keeps its look.
-local function bareCard()
-	local G = UI.GuideFrame
-	return CT.PlaceSetting() ~= "free" and G ~= nil and G.PillBare ~= nil and G.PillBare() or false
-end
-local function dressBare(on)
-	if (f.psBare or false) ~= on then
-		f.psBare = on or nil
-		Theme.Repaint(f)
-		-- The skin's own marks over the card (its card hook) follow the ground: off with it, drawn again with it.
-		local TS = looks()
-		if TS and f.psToast then TS.SkinTouch(f) end
-	end
-	if on then f.Stripe:Hide() end
-	-- On the world its buttons are their glyph alone, as the window's (W.PlainIcons).
-	W.PlainIcons(f, on)
-	-- On the world its words take the window's outline (GF.Outline), as the window's lines do.
-	local G = UI.GuideFrame
-	local outline = on and G.Outline and G.Outline() or nil
-	for _, fs in ipairs({ f.Title, f.Head, f.ActLink.Label }) do Theme.SetOutline(fs, outline) end
-end
-
 -- The frame the card sits on: a skin's own (guideAnchor), else the window.
 local function anchorEdge(w)
 	local ran, own = Theme.SkinHookValue("guideAnchor")
@@ -727,8 +673,6 @@ function CT.Place(animate)
 	end
 	-- As wide as the window, whatever the card's own scale.
 	layout(f, w:GetWidth() / k)
-	dressBare(bareCard())
-	f.psLink = linkCard()
 	local h = f:GetHeight()
 	local dy
 	if place == "free" then
@@ -838,8 +782,8 @@ end
 -- The window laid out again (GF.Layout): the skin's edge may have come or
 -- gone with it (Atlas's stack shows with its first card, hides with its
 -- last), where the window's size stayed. The card, still on the old edge,
--- lay behind the stack's cards, its buttons under While you're here. The
--- pill bar or super compact (bareCard, linkCard) may have come or gone too.
+-- lay behind the stack's cards, its buttons under While you're here.
+-- Super compact (linkCard) may have come or gone too.
 local relayout
 function CT.Refit()
 	if not (f and CT.current) then return end
@@ -852,7 +796,7 @@ function CT.Refit()
 		return
 	end
 	if f.psLine or not (f:IsShown() and placedEdge) then return end
-	if anchorEdge(w) ~= placedEdge or (f.psBare or false) ~= bareCard() or f.psLink ~= linkCard() then
+	if anchorEdge(w) ~= placedEdge then
 		CT.Place(false)
 	end
 end
@@ -996,13 +940,14 @@ end
 function CT.ShowCard(m)
 	if (ns.LiteMode and ns.LiteMode()) or not (m and window()) then return false end
 	if not f then build() end
-	local wasShown = f:IsShown() and CT.current ~= nil
+	-- Shown as a frame, or as its line in super compact's notices (CT.Line).
+	local wasShown = CT.current ~= nil and (f:IsShown() or CT.Line() ~= nil)
 	CT.current = m
 	fillCard(f, m)
 	CT.Place(not wasShown)
 	relayout()
 	if f.psLine then CT.LineLayout() end
-	if not wasShown and f:IsShown() and not m.quiet then
+	if not wasShown and (f:IsShown() or CT.Line() ~= nil) and not m.quiet then
 		local C = CC()
 		if ns.Get("ui.classCardSound") and C.GameSoundOn() then
 			pcall(ns.PlaySound, (SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE) or 878, "SFX")

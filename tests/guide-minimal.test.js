@@ -841,7 +841,11 @@ end
 local res = {}
 Polestar.Set("ui.minimal", true)
 GF.Render(); GF.Layout(); stub.advance(1)
+Polestar.Set("ui.classCardSound", true)
+local sounds = #stub.sounds
 CT.ShowCard(card())
+CT.ShowCard(card())
+res.sounds = #stub.sounds - sounds
 stub.advance(1)
 local frame = CT.frame
 res.frameShown = frame and frame:IsShown() or false
@@ -862,6 +866,7 @@ res.fullFrame = CT.frame:IsShown()
 res.fullKind = B:IsShown() and B.psKind or false
 emit(res)`) }).emitted[0];
 	assert.equal(out.frameShown, false, 'no framed card over the window');
+	assert.equal(out.sounds, 1, 'the line plays the card sound once, as the card does');
 	assert.deepEqual([out.banner, out.text, out.close, out.act], [true, 'Buy Scrolls', true, true], 'one notice line with its icon as a button and a ×');
 	assert.deepEqual([out.fill, out.jump], [false, false], 'plain: no tint, no big action button');
 	assert.equal(out.ran, 1, 'the icon runs the card action');

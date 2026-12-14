@@ -1090,7 +1090,7 @@ local function field(f, kit)
 	P.hoverWash(f):SetVertexColor(1, 1, 1, 0)
 end
 
--- A frame marked psPlainIcons (the guide window in super compact or the transparent style, its bare card:
+-- A frame marked psPlainIcons (the guide window in super compact or the transparent style:
 -- W.PlainIcons) wants its icon buttons as their glyph alone and its tick boxes as the house box, in every look:
 -- no kit art on the world.
 local function plainIcons(b)

@@ -197,9 +197,8 @@ function TS.ApplyLook(frame, relayout)
 	TS.SkinTouch(frame)
 end
 
--- The skin in use's own touch, over Polestar's look (its card or toast hook). A bare card (the heads-up card on
--- super compact's goal bar, UI/ClassToast.lua) has no look for it to touch: the marks the skin drew come off with
--- its ground, and are drawn again when the ground is back.
+-- The skin in use's own touch, over Polestar's look (its card or toast hook). A bare frame (psBare) has no look
+-- for it to touch: the marks the skin drew come off with its ground, and are drawn again when the ground is back.
 function TS.SkinTouch(frame)
 	local t = frame.psToast
 	local hook = CARDS[t.kind] and "card" or "toast"
