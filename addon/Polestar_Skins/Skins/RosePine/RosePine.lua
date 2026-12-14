@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("rose_pine", {
 		chipAccent   = "#e2a8a42b",
 		padSelect    = "#e2a8a424",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

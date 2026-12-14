@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.0.1 (2026-12-14)
+
+### For players
+
+- Fixed guide window text sometimes appearing blank on first login with
+  addon-shipped fonts such as Celestial's Open Sans, including after a slow
+  first frame (thanks Sarmyth).
+- Map pins: icons now show bare (no border or medallion backing) by default, and the 0.5.0 skins no longer add a compass-rose medallion behind map and minimap pins. Players who want a medallion can still choose one under Settings > Map pins > Icons > Icon pack.
+- Auto turn-in now hands in finished quests shown under While you're here when
+  they are kept for a later guide on your route, while still leaving off-route
+  quests to you.
+- Ground Trail: stop the trail from lifting into the sky on long-distance waypoints by capping the far-waypoint height threshold, adding a settle window after camera tilts, and restoring the 30 yd default length (45 yd for Ribbon).
+- Minimap: quest, target, and mob markers now show on square minimaps instead of being clipped invisible, while non-edge pins stay inside cropped minimap faces.
+- Minimap: profession gathering spawn rings, trail dots, and area highlights now show again on square minimaps.
+- Super compact's Pill bar keeps its rounded pill in every skin. Celestial,
+  Obsidian, Folio, Tactical, Ember, Mocha, Forest, Nord, Rosé Pine, Halo
+  Craft and the class skins no longer lay their square live-goal band and gold
+  edge bar over it (thanks TTik3r, #6395; closes #6390).
+- Themes: restored all older Polestar looks (`Polestar`, `Halo`, `Hearth`, `Vellum`, `Lumen`, `Beacon`, `Aurora`, `Hairline`, `Umbra`, `Waymark`, `Lanterns`, `Sheen`, `Atlas`) under **Settings > Theme > More looks > Old looks**, and stopped auto-replacing saved `Polestar`, `Halo`, and `Hearth` selections so returning players keep their chosen look.
+
 ## 0.5.0 (2026-12-14)
 
 ### For players

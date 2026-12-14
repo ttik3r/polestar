@@ -394,7 +394,9 @@ end
 -- The task's glyph and its tint (qol.nameplateIcons): a sword for a mob to
 -- kill, a bag for one that drops a quest item, as the guide's steps draw them,
 -- with a dark rim so they read on bright ground (plate-*, tools/media/ui.js).
--- Always Polestar's own icons: nothing is read from another addon's folder.
+-- A skin that paints its own task icons maps these glyphs to its art (its
+-- `icons`: plate-kill, plate-collect), drawn in the art's own colours, as its
+-- guide rows draw them. Nothing is read from another addon's folder.
 local TASK_ICON = { [1] = { "plate-kill", "danger" }, [2] = { "plate-collect", "quest" } }
 
 -- What a plate shows (qol.nameplateShow): the icon and the progress, one of them.
@@ -718,8 +720,13 @@ local function updatePlate(unit)
 		f.tex:Hide()
 	elseif T and T.Media and T.Color then
 		local look = TASK_ICON[o.kind] or TASK_ICON[1]
-		f.tex:SetTexture(T.Media(look[1]))
-		f.tex:SetVertexColor(T.Color(look[2]))
+		local art = T.Icon and T.Icon(look[1]) or look[1]
+		f.tex:SetTexture(T.Media(art))
+		if art ~= look[1] and art:find("[\\/]") then
+			f.tex:SetVertexColor(1, 1, 1, 1)
+		else
+			f.tex:SetVertexColor(T.Color(look[2]))
+		end
 		f.tex:Show()
 	else
 		f.tex:SetTexture("Interface\\TargetingFrame\\UI-RaidTargetingIcon_8")
@@ -829,3 +836,5 @@ ns.On("SETTING_CHANGED", function(path)
 	if path == "qol.nameplateIcons" or path == "qol.questTooltips" or path == "qol.questDB" or path == "qol" or path == "" then refreshAll() end
 end)
 ns.On("POLESTAR_HIDDEN", refreshPlates)
+-- A new skin or colour scheme repaints the glyphs already on plates.
+if ns.Theme and ns.Theme.OnChanged then ns.Theme.OnChanged(refreshPlates, true) end

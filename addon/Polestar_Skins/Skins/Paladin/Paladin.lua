@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("class_paladin", {
 		chipAccent   = "#e2c4782b",
 		padSelect    = "#e2c47824",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

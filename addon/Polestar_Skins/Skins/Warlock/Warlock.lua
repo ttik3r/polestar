@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("class_warlock", {
 		chipAccent   = "#b486dc2b",
 		padSelect    = "#b486dc24",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

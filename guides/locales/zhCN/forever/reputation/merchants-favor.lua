@@ -60,12 +60,12 @@ return {
 
 	-- Step 10: Hand in the green Sealed Apprentice Crate · Marcy Baker, Three Corners, Redridge
 	-- {item:248770} Sealed Apprentice Crate · {npc:256390} Marcy Baker · {area:1002} Three Corners
-	["Hand in the green {item:248770} · {npc:256390}, {area:1002}, Redridge"] = "",
-	["Merchant's Favor and silver (twice a white crate); crates give no reputation."] = "",
+	["Hand in the green {item:248770} · {npc:256390}, {area:1002}, Redridge"] = "上交{item:248770}（绿色品质） · {npc:256390}，赤脊山{area:1002}",
+	["Merchant's Favor and silver (twice a white crate); crates give no reputation."] = "上交绿色板条箱可获得商人青睐和银币，奖励是白色板条箱的两倍。上交板条箱不奖励声望。",
 
 	-- Step 11: Hand in the green Sealed Apprentice Crate · Dokimi, outside the Crossroads, The Barrens
 	-- {item:248770} Sealed Apprentice Crate · {npc:256386} Dokimi · {zone:1413} The Barrens
-	["Hand in the green {item:248770} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "",
+	["Hand in the green {item:248770} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "上交{item:248770}（绿色品质） · {npc:256386}，{zone:1413}十字路口外",
 
 	-- Step 12: Get a Sealed Journeyman's Writ
 	-- {item:262888} Sealed Journeyman's Writ
@@ -97,10 +97,10 @@ return {
 
 	-- Step 16: Bring your writ to the Battered Trunk · Duskwood
 	-- {object:642320} Battered Trunk (no name in this language: may be words) · {zone:1431} Duskwood
-	["Bring your writ to the {object:642320} · {zone:1431}"] = "",
-	["No quest mark: hand in your writ here."] = "",
+	["Bring your writ to the {object:642320} · {zone:1431}"] = "带文书前往{object:642320} · {zone:1431}",
+	["No quest mark: hand in your writ here."] = "这里没有任务标记，直接交文书即可。",
 	-- {item:15869} Silver Skeleton Key
-	["{item:15869}, 75 reputation"] = "",
+	["{item:15869}, 75 reputation"] = "{item:15869}，75点声望",
 
 	-- Step 17: Bring your writ to "Sea Wolf" MacKinley · Booty Bay inn, top floor
 	-- {area:35} Booty Bay
@@ -275,7 +275,7 @@ return {
 	-- {item:7371} Heavy Quiver
 	["{item:7371}, 75 reputation"] = "{item:7371}，75 点声望",
 	-- {item:4313} Red Woolen Boots
-	["{item:4313}, 75 reputation"] = "",
+	["{item:4313}, 75 reputation"] = "{item:4313}，75点声望",
 
 	-- Step 42: Get the Elixir of Defense for your writ
 	-- {item:8951} Elixir of Defense
@@ -346,350 +346,350 @@ return {
 
 	-- Step 55: Get a Sealed Expert's Writ
 	-- {item:262889} Sealed Expert's Writ
-	["Get a {item:262889}"] = "",
-	["Expert writs pay 125 reputation each (about 48 writs from Friendly to Honored). Mobs drop them from mid-level zones, or buy writs on the Auction House. Journeyman writs (75) and crate returns (50) also keep counting."] = "",
+	["Get a {item:262889}"] = "获取一份{item:262889}",
+	["Expert writs pay 125 reputation each (about 48 writs from Friendly to Honored). Mobs drop them from mid-level zones, or buy writs on the Auction House. Journeyman writs (75) and crate returns (50) also keep counting."] = "每交一份高级文书可获得125点声望，从友善到尊敬约需48份。中等级地区的怪物会掉落这种文书，也可以在拍卖行购买。交初级文书（每份75点）或归还公证的集装箱（每个50点）仍可提升声望。",
 
 	-- Step 56: Open the Sealed Expert's Writ
 	-- {item:262889} Sealed Expert's Writ
-	["Open the {item:262889}"] = "",
-	["Inside is one Expert Craftsman's Writ for a crafted item."] = "",
+	["Open the {item:262889}"] = "打开{item:262889}",
+	["Inside is one Expert Craftsman's Writ for a crafted item."] = "里面有一份高级工匠文书，要求上交一件专业制作的物品。",
 
 	-- Step 57: Start the quest on your Expert Craftsman's Writ
-	["Start the quest on your Expert Craftsman's Writ"] = "",
+	["Start the quest on your Expert Craftsman's Writ"] = "右键点击高级工匠文书接任务",
 
 	-- Step 58: Bring your writ to Furious Shadowforge Digger · Badlands
 	-- {npc:257429} Furious Shadowforge Digger · {zone:1418} Badlands
-	["Bring your writ to {npc:257429} · {zone:1418}"] = "",
+	["Bring your writ to {npc:257429} · {zone:1418}"] = "带文书去找{npc:257429} · {zone:1418}",
 	-- {item:7922} Steel Plate Helm
-	["{item:7922}, 125 reputation"] = "",
+	["{item:7922}, 125 reputation"] = "{item:7922}，125点声望",
 
 	-- Step 59: Bring your writ to Garek · Badlands
 	-- {npc:2888} Garek · {zone:1418} Badlands
-	["Bring your writ to {npc:2888} · {zone:1418}"] = "",
+	["Bring your writ to {npc:2888} · {zone:1418}"] = "带文书去找{npc:2888} · {zone:1418}",
 	-- {item:8174} Comfortable Leather Hat
-	["{item:8174}, 125 reputation"] = "",
+	["{item:8174}, 125 reputation"] = "{item:8174}，125点声望",
 
 	-- Step 60: Bring your writ to Garyanne Fleezlebop · Badlands
 	-- {npc:257437} Garyanne Fleezlebop · {zone:1418} Badlands
-	["Bring your writ to {npc:257437} · {zone:1418}"] = "",
+	["Bring your writ to {npc:257437} · {zone:1418}"] = "带文书去找{npc:257437} · {zone:1418}",
 	-- {item:4396} Mechanical Dragonling
-	["{item:4396}, 125 reputation"] = "",
+	["{item:4396}, 125 reputation"] = "{item:4396}，125点声望",
 
 	-- Step 61: Bring your writ to Lotwil Veriatus · Badlands
 	-- {npc:2921} Lotwil Veriatus · {zone:1418} Badlands
-	["Bring your writ to {npc:2921} · {zone:1418}"] = "",
+	["Bring your writ to {npc:2921} · {zone:1418}"] = "带文书去找{npc:2921} · {zone:1418}",
 	-- {item:6050} Frost Protection Potion
 	["{item:6050}, 125 reputation"] = "{item:6050}，125声望",
 
 	-- Step 62: Bring your writ to Rigglefuzz · Badlands
 	-- {npc:2817} Rigglefuzz · {zone:1418} Badlands
-	["Bring your writ to {npc:2817} · {zone:1418}"] = "",
+	["Bring your writ to {npc:2817} · {zone:1418}"] = "带文书去找{npc:2817} · {zone:1418}",
 	-- {item:10050} Mageweave Bag
-	["{item:10050}, 125 reputation"] = "",
+	["{item:10050}, 125 reputation"] = "{item:10050}，125点声望",
 
 	-- Step 63: Bring your writ to Azore Aldamort · Desolace
 	-- {npc:11863} Azore Aldamort · {zone:1443} Desolace
-	["Bring your writ to {npc:11863} · {zone:1443}"] = "",
+	["Bring your writ to {npc:11863} · {zone:1443}"] = "带文书去找{npc:11863} · {zone:1443}",
 	-- {item:5965} Guardian Cloak
-	["{item:5965}, 125 reputation"] = "",
+	["{item:5965}, 125 reputation"] = "{item:5965}，125点声望",
 
 	-- Step 64: Get the Inlaid Mithril Cylinder for your writ
 	-- {item:9060} Inlaid Mithril Cylinder
-	["Get the {item:9060} for your writ"] = "",
+	["Get the {item:9060} for your writ"] = "获取文书所需的{item:9060}",
 
 	-- Step 65: Bring your writ to Bibbly F'utzbuckle · Desolace
 	-- {npc:11438} Bibbly F'utzbuckle · {zone:1443} Desolace
-	["Bring your writ to {npc:11438} · {zone:1443}"] = "",
+	["Bring your writ to {npc:11438} · {zone:1443}"] = "带文书去找{npc:11438} · {zone:1443}",
 	-- {item:9060} Inlaid Mithril Cylinder
-	["{item:9060}, 125 reputation"] = "",
+	["{item:9060}, 125 reputation"] = "{item:9060}，125点声望",
 	-- {item:4392} Advanced Target Dummy
-	["{item:4392}, 125 reputation"] = "",
+	["{item:4392}, 125 reputation"] = "{item:4392}，125点声望",
 
 	-- Step 66: Bring your writ to Centaur Pariah · Desolace
 	-- {npc:13717} Centaur Pariah · {zone:1443} Desolace
-	["Bring your writ to {npc:13717} · {zone:1443}"] = "",
+	["Bring your writ to {npc:13717} · {zone:1443}"] = "带文书去找{npc:13717} · {zone:1443}",
 	-- {item:3823} Lesser Invisibility Potion
-	["{item:3823}, 125 reputation"] = "",
+	["{item:3823}, 125 reputation"] = "{item:3823}，125点声望",
 
 	-- Step 67: Bring your writ to Willow · Desolace
 	-- {npc:13656} Willow · {zone:1443} Desolace
-	["Bring your writ to {npc:13656} · {zone:1443}"] = "",
+	["Bring your writ to {npc:13656} · {zone:1443}"] = "带文书去找{npc:13656} · {zone:1443}",
 	-- {item:10023} Shadoweave Gloves
-	["{item:10023}, 125 reputation"] = "",
+	["{item:10023}, 125 reputation"] = "{item:10023}，125点声望",
 
 	-- Step 68: Get the Lesser Stoneshield Potion for your writ
 	-- {item:4623} Lesser Stoneshield Potion
-	["Get the {item:4623} for your writ"] = "",
+	["Get the {item:4623} for your writ"] = "获取文书所需的{item:4623}",
 
 	-- Step 69: Bring your writ to Mudcrush Durtfeet · Dustwallow Marsh
 	-- {npc:4503} Mudcrush Durtfeet · {zone:1445} Dustwallow Marsh
-	["Bring your writ to {npc:4503} · {zone:1445}"] = "",
+	["Bring your writ to {npc:4503} · {zone:1445}"] = "带文书去找{npc:4503} · {zone:1445}",
 	-- {item:4623} Lesser Stoneshield Potion
-	["{item:4623}, 125 reputation"] = "",
+	["{item:4623}, 125 reputation"] = "{item:4623}，125点声望",
 
 	-- Step 70: Bring your writ to Tabetha · Dustwallow Marsh
 	-- {npc:6546} Tabetha · {zone:1445} Dustwallow Marsh
-	["Bring your writ to {npc:6546} · {zone:1445}"] = "",
+	["Bring your writ to {npc:6546} · {zone:1445}"] = "带文书去找{npc:6546} · {zone:1445}",
 	-- {item:7063} Crimson Silk Robe
-	["{item:7063}, 125 reputation"] = "",
+	["{item:7063}, 125 reputation"] = "{item:7063}，125点声望",
 
 	-- Step 71: Bring your writ to The Ravenous · Dustwallow Marsh
 	-- {npc:262072} The Ravenous · {zone:1445} Dustwallow Marsh
-	["Bring your writ to {npc:262072} · {zone:1445}"] = "",
+	["Bring your writ to {npc:262072} · {zone:1445}"] = "带文书去找{npc:262072} · {zone:1445}",
 	-- {item:4393} Craftsman's Monocle
-	["{item:4393}, 125 reputation"] = "",
+	["{item:4393}, 125 reputation"] = "{item:4393}，125点声望",
 	-- {item:7378} Dusky Bracers
-	["{item:7378}, 125 reputation"] = "",
+	["{item:7378}, 125 reputation"] = "{item:7378}，125点声望",
 
 	-- Step 72: Bring your writ to Ugbert · Dustwallow Marsh
 	-- {npc:270919} Ugbert · {zone:1445} Dustwallow Marsh
-	["Bring your writ to {npc:270919} · {zone:1445}"] = "",
+	["Bring your writ to {npc:270919} · {zone:1445}"] = "带文书去找{npc:270919} · {zone:1445}",
 	-- {item:6041} Steel Weapon Chain
-	["{item:6041}, 125 reputation"] = "",
+	["{item:6041}, 125 reputation"] = "{item:6041}，125点声望",
 
 	-- Step 73: Bring your writ to Eridan Bluewind · Felwood
 	-- {npc:9116} Eridan Bluewind · {zone:1448} Felwood
-	["Bring your writ to {npc:9116} · {zone:1448}"] = "",
+	["Bring your writ to {npc:9116} · {zone:1448}"] = "带文书去找{npc:9116} · {zone:1448}",
 	-- {item:10004} Shadoweave Robe
-	["{item:10004}, 125 reputation"] = "",
+	["{item:10004}, 125 reputation"] = "{item:10004}，125点声望",
 
 	-- Step 74: Bring your writ to Greta Mosshoof · Felwood
 	-- {npc:10922} Greta Mosshoof · {zone:1448} Felwood
-	["Bring your writ to {npc:10922} · {zone:1448}"] = "",
+	["Bring your writ to {npc:10922} · {zone:1448}"] = "带文书去找{npc:10922} · {zone:1448}",
 	-- {item:6052} Nature Protection Potion
-	["{item:6052}, 125 reputation"] = "",
+	["{item:6052}, 125 reputation"] = "{item:6052}，125点声望",
 
 	-- Step 75: Bring your writ to Impsy · Felwood
 	-- {npc:14470} Impsy · {zone:1448} Felwood
-	["Bring your writ to {npc:14470} · {zone:1448}"] = "",
+	["Bring your writ to {npc:14470} · {zone:1448}"] = "带文书去找{npc:14470} · {zone:1448}",
 	-- {item:22246} Enchanted Mageweave Pouch
-	["{item:22246}, 125 reputation"] = "",
+	["{item:22246}, 125 reputation"] = "{item:22246}，125点声望",
 
 	-- Step 76: Bring your writ to Ivy Leafrunner · Felwood
 	-- {npc:10924} Ivy Leafrunner · {zone:1448} Felwood
-	["Bring your writ to {npc:10924} · {zone:1448}"] = "",
+	["Bring your writ to {npc:10924} · {zone:1448}"] = "带文书去找{npc:10924} · {zone:1448}",
 	-- {item:8214} Wild Leather Helmet
-	["{item:8214}, 125 reputation"] = "",
+	["{item:8214}, 125 reputation"] = "{item:8214}，125点声望",
 
 	-- Step 77: Bring your writ to Jessir Moonbow · Felwood
 	-- {npc:11019} Jessir Moonbow · {zone:1448} Felwood
-	["Bring your writ to {npc:11019} · {zone:1448}"] = "",
+	["Bring your writ to {npc:11019} · {zone:1448}"] = "带文书去找{npc:11019} · {zone:1448}",
 	-- {item:4395} Goblin Land Mine
-	["{item:4395}, 125 reputation"] = "",
+	["{item:4395}, 125 reputation"] = "{item:4395}，125点声望",
 
 	-- Step 78: Bring your writ to Taronn Redfeather · Felwood
 	-- {npc:10921} Taronn Redfeather · {zone:1448} Felwood
-	["Bring your writ to {npc:10921} · {zone:1448}"] = "",
+	["Bring your writ to {npc:10921} · {zone:1448}"] = "带文书去找{npc:10921} · {zone:1448}",
 	-- {item:7928} Ornate Mithril Shoulders
-	["{item:7928}, 125 reputation"] = "",
+	["{item:7928}, 125 reputation"] = "{item:7928}，125点声望",
 
 	-- Step 79: Get the Catseye Draught for your writ
 	-- {item:10592} Catseye Draught
-	["Get the {item:10592} for your writ"] = "",
+	["Get the {item:10592} for your writ"] = "获取文书所需的{item:10592}",
 
 	-- Step 80: Bring your writ to Scout Raroul · Feralas
 	-- {npc:262143} Scout Raroul · {zone:1444} Feralas
-	["Bring your writ to {npc:262143} · {zone:1444}"] = "",
+	["Bring your writ to {npc:262143} · {zone:1444}"] = "带文书去找{npc:262143} · {zone:1444}",
 	-- {item:10592} Catseye Draught
-	["{item:10592}, 125 reputation"] = "",
+	["{item:10592}, 125 reputation"] = "{item:10592}，125点声望",
 	-- {item:7942} Blue Glittering Axe
-	["{item:7942}, 125 reputation"] = "",
+	["{item:7942}, 125 reputation"] = "{item:7942}，125点声望",
 	-- {item:10501} Catseye Ultra Goggles
-	["{item:10501}, 125 reputation"] = "",
+	["{item:10501}, 125 reputation"] = "{item:10501}，125点声望",
 	-- {item:8210} Wild Leather Shoulders
-	["{item:8210}, 125 reputation"] = "",
+	["{item:8210}, 125 reputation"] = "{item:8210}，125点声望",
 
 	-- Step 81: Bring your writ to Dendrite Starblaze · Moonglade
 	-- {npc:11802} Dendrite Starblaze · {zone:1450} Moonglade
-	["Bring your writ to {npc:11802} · {zone:1450}"] = "",
+	["Bring your writ to {npc:11802} · {zone:1450}"] = "带文书去找{npc:11802} · {zone:1450}",
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["{npc:11802} stands upstairs in {area:2361}. No quest mark: right-click them."] = "",
+	["{npc:11802} stands upstairs in {area:2361}. No quest mark: right-click them."] = "{npc:11802}在{area:2361}的楼上。头上没有任务标记，直接右键交谈。",
 	-- {item:5633} Great Rage Potion
-	["{item:5633}, 125 reputation"] = "",
+	["{item:5633}, 125 reputation"] = "{item:5633}，125点声望",
 
 	-- Step 82: Bring your writ to Meliri · Moonglade
 	-- {npc:12024} Meliri · {zone:1450} Moonglade
-	["Bring your writ to {npc:12024} · {zone:1450}"] = "",
+	["Bring your writ to {npc:12024} · {zone:1450}"] = "带文书去找{npc:12024} · {zone:1450}",
 	-- {item:3853} Moonsteel Broadsword
-	["{item:3853}, 125 reputation"] = "",
+	["{item:3853}, 125 reputation"] = "{item:3853}，125点声望",
 
 	-- Step 83: Bring your writ to Mylentha Riverbend · Moonglade
 	-- {npc:11795} Mylentha Riverbend · {zone:1450} Moonglade
-	["Bring your writ to {npc:11795} · {zone:1450}"] = "",
+	["Bring your writ to {npc:11795} · {zone:1450}"] = "带文书去找{npc:11795} · {zone:1450}",
 	-- {item:4329} Star Belt
-	["{item:4329}, 125 reputation"] = "",
+	["{item:4329}, 125 reputation"] = "{item:4329}，125点声望",
 
 	-- Step 84: Get the Unstable Trigger for your writ
 	-- {item:10560} Unstable Trigger
-	["Get the {item:10560} for your writ"] = "",
+	["Get the {item:10560} for your writ"] = "获取文书所需的{item:10560}",
 
 	-- Step 85: Bring your writ to Narianna · Moonglade
 	-- {npc:12029} Narianna · {zone:1450} Moonglade
-	["Bring your writ to {npc:12029} · {zone:1450}"] = "",
+	["Bring your writ to {npc:12029} · {zone:1450}"] = "带文书去找{npc:12029} · {zone:1450}",
 	-- {item:10560} Unstable Trigger
-	["{item:10560}, 125 reputation"] = "",
+	["{item:10560}, 125 reputation"] = "{item:10560}，125点声望",
 	-- {item:8217} Quickdraw Quiver
-	["{item:8217}, 125 reputation"] = "",
+	["{item:8217}, 125 reputation"] = "{item:8217}，125点声望",
 
 	-- Step 86: Get the Mana Potion for your writ
 	-- {item:3827} Mana Potion
-	["Get the {item:3827} for your writ"] = "",
+	["Get the {item:3827} for your writ"] = "获取文书所需的{item:3827}",
 
 	-- Step 87: Bring your writ to Spek · Riverglades
 	-- {npc:262284} Spek · {zone:2548} Riverglades
-	["Bring your writ to {npc:262284} · {zone:2548}"] = "",
+	["Bring your writ to {npc:262284} · {zone:2548}"] = "带文书去找{npc:262284} · {zone:2548}",
 	-- {item:3827} Mana Potion
-	["{item:3827}, 125 reputation"] = "",
+	["{item:3827}, 125 reputation"] = "{item:3827}，125点声望",
 	-- {item:3837} Golden Scale Coif
-	["{item:3837}, 125 reputation"] = "",
+	["{item:3837}, 125 reputation"] = "{item:3837}，125点声望",
 	-- {item:4852} Flash Bomb
-	["{item:4852}, 125 reputation"] = "",
+	["{item:4852}, 125 reputation"] = "{item:4852}，125点声望",
 	-- {item:7391} Swift Boots
-	["{item:7391}, 125 reputation"] = "",
+	["{item:7391}, 125 reputation"] = "{item:7391}，125点声望",
 	-- {item:9998} Black Mageweave Vest
-	["{item:9998}, 125 reputation"] = "",
+	["{item:9998}, 125 reputation"] = "{item:9998}，125点声望",
 
 	-- Step 88: Bring your writ to Durganon · Searing Gorge
 	-- {npc:262294} Durganon · {zone:1427} Searing Gorge
-	["Bring your writ to {npc:262294} · {zone:1427}"] = "",
+	["Bring your writ to {npc:262294} · {zone:1427}"] = "带文书去找{npc:262294} · {zone:1427}",
 	-- {item:6049} Fire Protection Potion
-	["{item:6049}, 125 reputation"] = "",
+	["{item:6049}, 125 reputation"] = "{item:6049}，125点声望",
 	-- {item:10500} Fire Goggles
-	["{item:10500}, 125 reputation"] = "",
+	["{item:10500}, 125 reputation"] = "{item:10500}，125点声望",
 
 	-- Step 89: Bring your writ to Evonice Sootsmoker · Searing Gorge
 	-- {npc:14628} Evonice Sootsmoker · {zone:1427} Searing Gorge
-	["Bring your writ to {npc:14628} · {zone:1427}"] = "",
+	["Bring your writ to {npc:14628} · {zone:1427}"] = "带文书去找{npc:14628} · {zone:1427}",
 	-- {item:8192} Nightscape Shoulders
-	["{item:8192}, 125 reputation"] = "",
+	["{item:8192}, 125 reputation"] = "{item:8192}，125点声望",
 
 	-- Step 90: Bring your writ to Lookout Captain Lolo Longstriker · Searing Gorge
 	-- {npc:14634} Lookout Captain Lolo Longstriker · {zone:1427} Searing Gorge
-	["Bring your writ to {npc:14634} · {zone:1427}"] = "",
+	["Bring your writ to {npc:14634} · {zone:1427}"] = "带文书去找{npc:14634} · {zone:1427}",
 	-- {item:10009} Red Mageweave Pants
-	["{item:10009}, 125 reputation"] = "",
+	["{item:10009}, 125 reputation"] = "{item:10009}，125点声望",
 
 	-- Step 91: Bring your writ to Master Smith Burninate · Searing Gorge
 	-- {npc:14624} Master Smith Burninate · {zone:1427} Searing Gorge
-	["Bring your writ to {npc:14624} · {zone:1427}"] = "",
+	["Bring your writ to {npc:14624} · {zone:1427}"] = "带文书去找{npc:14624} · {zone:1427}",
 	-- {item:7964} Solid Sharpening Stone
-	["{item:7964}, 125 reputation"] = "",
+	["{item:7964}, 125 reputation"] = "{item:7964}，125点声望",
 
 	-- Step 92: Get the Mithril Frag Bomb for your writ
 	-- {item:10514} Mithril Frag Bomb
-	["Get the {item:10514} for your writ"] = "",
+	["Get the {item:10514} for your writ"] = "获取文书所需的{item:10514}",
 
 	-- Step 93: Bring your writ to Bullets Bigblast · Swamp of Sorrows
 	-- {npc:262379} Bullets Bigblast · {zone:1435} Swamp of Sorrows
-	["Bring your writ to {npc:262379} · {zone:1435}"] = "",
+	["Bring your writ to {npc:262379} · {zone:1435}"] = "带文书去找{npc:262379} · {zone:1435}",
 	-- {item:10514} Mithril Frag Bomb
-	["{item:10514}, 125 reputation"] = "",
+	["{item:10514}, 125 reputation"] = "{item:10514}，125点声望",
 	-- {item:10052} Orange Martial Shirt
-	["{item:10052}, 125 reputation"] = "",
+	["{item:10052}, 125 reputation"] = "{item:10052}，125点声望",
 
 	-- Step 94: Bring your writ to Mukomonji · Swamp of Sorrows
 	-- {npc:262306} Mukomonji · {zone:1435} Swamp of Sorrows
-	["Bring your writ to {npc:262306} · {zone:1435}"] = "",
+	["Bring your writ to {npc:262306} · {zone:1435}"] = "带文书去找{npc:262306} · {zone:1435}",
 	-- {item:3824} Shadow Oil
-	["{item:3824}, 125 reputation"] = "",
+	["{item:3824}, 125 reputation"] = "{item:3824}，125点声望",
 	-- {item:7943} Wicked Mithril Blade
-	["{item:7943}, 125 reputation"] = "",
+	["{item:7943}, 125 reputation"] = "{item:7943}，125点声望",
 	-- {item:8201} Big Voodoo Mask
-	["{item:8201}, 125 reputation"] = "",
+	["{item:8201}, 125 reputation"] = "{item:8201}，125点声望",
 
 	-- Step 95: Get the Goblin Rocket Fuel for your writ
 	-- {item:9061} Goblin Rocket Fuel
-	["Get the {item:9061} for your writ"] = "",
+	["Get the {item:9061} for your writ"] = "获取文书所需的{item:9061}",
 
 	-- Step 96: Bring your writ to Alchemist Pestlezugg · Tanaris
 	-- {npc:5594} Alchemist Pestlezugg · {zone:1446} Tanaris
-	["Bring your writ to {npc:5594} · {zone:1446}"] = "",
+	["Bring your writ to {npc:5594} · {zone:1446}"] = "带文书去找{npc:5594} · {zone:1446}",
 	-- {item:9061} Goblin Rocket Fuel
-	["{item:9061}, 125 reputation"] = "",
+	["{item:9061}, 125 reputation"] = "{item:9061}，125点声望",
 
 	-- Step 97: Bring your writ to Jhordy Lapforge · Tanaris
 	-- {npc:14743} Jhordy Lapforge · {zone:1446} Tanaris
-	["Bring your writ to {npc:14743} · {zone:1446}"] = "",
+	["Bring your writ to {npc:14743} · {zone:1446}"] = "带文书去找{npc:14743} · {zone:1446}",
 	-- {item:10498} Gyromatic Micro-Adjustor
-	["{item:10498}, 125 reputation"] = "",
+	["{item:10498}, 125 reputation"] = "{item:10498}，125点声望",
 
 	-- Step 98: Bring your writ to Spigot Operator Luglunket · Tanaris
 	-- {npc:7408} Spigot Operator Luglunket · {zone:1446} Tanaris
-	["Bring your writ to {npc:7408} · {zone:1446}"] = "",
+	["Bring your writ to {npc:7408} · {zone:1446}"] = "带文书去找{npc:7408} · {zone:1446}",
 	-- {item:11144} Truesilver Rod
-	["{item:11144}, 125 reputation"] = "",
+	["{item:11144}, 125 reputation"] = "{item:11144}，125点声望",
 
 	-- Step 99: Bring your writ to Vizzklick · Tanaris
 	-- {npc:6568} Vizzklick · {zone:1446} Tanaris
-	["Bring your writ to {npc:6568} · {zone:1446}"] = "",
+	["Bring your writ to {npc:6568} · {zone:1446}"] = "带文书去找{npc:6568} · {zone:1446}",
 	-- {item:10008} White Bandit Mask
-	["{item:10008}, 125 reputation"] = "",
+	["{item:10008}, 125 reputation"] = "{item:10008}，125点声望",
 
 	-- Step 100: Bring your writ to Yeh'kinya · Tanaris
 	-- {npc:8579} Yeh'kinya · {zone:1446} Tanaris
-	["Bring your writ to {npc:8579} · {zone:1446}"] = "",
+	["Bring your writ to {npc:8579} · {zone:1446}"] = "带文书去找{npc:8579} · {zone:1446}",
 	-- {item:8200} Big Voodoo Robe
-	["{item:8200}, 125 reputation"] = "",
+	["{item:8200}, 125 reputation"] = "{item:8200}，125点声望",
 
 	-- Step 101: Bring your writ to Atal'ai Exile · The Hinterlands
 	-- {npc:5598} Atal'ai Exile · {zone:1425} The Hinterlands
-	["Bring your writ to {npc:5598} · {zone:1425}"] = "",
+	["Bring your writ to {npc:5598} · {zone:1425}"] = "带文书去找{npc:5598} · {zone:1425}",
 	-- {item:10042} Cindercloth Robe
-	["{item:10042}, 125 reputation"] = "",
+	["{item:10042}, 125 reputation"] = "{item:10042}，125点声望",
 
 	-- Step 102: Bring your writ to Gilveradin Sunchaser · The Hinterlands
 	-- {npc:7801} Gilveradin Sunchaser · {zone:1425} The Hinterlands
-	["Bring your writ to {npc:7801} · {zone:1425}"] = "",
+	["Bring your writ to {npc:7801} · {zone:1425}"] = "带文书去找{npc:7801} · {zone:1425}",
 	-- {item:9366} Golden Scale Gauntlets
-	["{item:9366}, 125 reputation"] = "",
+	["{item:9366}, 125 reputation"] = "{item:9366}，125点声望",
 
 	-- Step 103: Bring your writ to Juo · The Hinterlands
 	-- {npc:262388} Juo · {zone:1425} The Hinterlands
-	["Bring your writ to {npc:262388} · {zone:1425}"] = "",
+	["Bring your writ to {npc:262388} · {zone:1425}"] = "带文书去找{npc:262388} · {zone:1425}",
 	-- {item:8949} Elixir of Agility
-	["{item:8949}, 125 reputation"] = "",
+	["{item:8949}, 125 reputation"] = "{item:8949}，125点声望",
 	-- {item:8189} Turtle Scale Breastplate
-	["{item:8189}, 125 reputation"] = "",
+	["{item:8189}, 125 reputation"] = "{item:8189}，125点声望",
 
 	-- Step 104: Bring your writ to Rhapsody Shindigger · The Hinterlands
 	-- {npc:5634} Rhapsody Shindigger · {zone:1425} The Hinterlands
-	["Bring your writ to {npc:5634} · {zone:1425}"] = "",
+	["Bring your writ to {npc:5634} · {zone:1425}"] = "带文书去找{npc:5634} · {zone:1425}",
 	-- {item:11590} Mechanical Repair Kit
-	["{item:11590}, 125 reputation"] = "",
+	["{item:11590}, 125 reputation"] = "{item:11590}，125点声望",
 
 	-- Step 105: Bring your writ to Gibbert · Un'Goro Crater
 	-- {npc:3000} Gibbert · {zone:1449} Un'Goro Crater
-	["Bring your writ to {npc:3000} · {zone:1449}"] = "",
+	["Bring your writ to {npc:3000} · {zone:1449}"] = "带文书去找{npc:3000} · {zone:1449}",
 	-- {item:16005} Dark Iron Bomb
-	["{item:16005}, 125 reputation"] = "",
+	["{item:16005}, 125 reputation"] = "{item:16005}，125点声望",
 
 	-- Step 106: Bring your writ to Nergal · Un'Goro Crater
 	-- {npc:12959} Nergal · {zone:1449} Un'Goro Crater
-	["Bring your writ to {npc:12959} · {zone:1449}"] = "",
+	["Bring your writ to {npc:12959} · {zone:1449}"] = "带文书去找{npc:12959} · {zone:1449}",
 	-- {item:8218} Thick Leather Ammo Pouch
-	["{item:8218}, 125 reputation"] = "",
+	["{item:8218}, 125 reputation"] = "{item:8218}，125点声望",
 
 	-- Step 107: Bring your writ to Petra Grossen · Un'Goro Crater
 	-- {npc:9273} Petra Grossen · {zone:1449} Un'Goro Crater
-	["Bring your writ to {npc:9273} · {zone:1449}"] = "",
+	["Bring your writ to {npc:9273} · {zone:1449}"] = "带文书去找{npc:9273} · {zone:1449}",
 	-- {item:7061} Earthen Silk Belt
-	["{item:7061}, 125 reputation"] = "",
+	["{item:7061}, 125 reputation"] = "{item:7061}，125点声望",
 
 	-- Step 108: Get the Wildvine Potion for your writ
 	-- {item:9144} Wildvine Potion
-	["Get the {item:9144} for your writ"] = "",
+	["Get the {item:9144} for your writ"] = "获取文书所需的{item:9144}",
 
 	-- Step 109: Bring your writ to Spark Nilminer · Un'Goro Crater
 	-- {npc:9272} Spark Nilminer · {zone:1449} Un'Goro Crater
-	["Bring your writ to {npc:9272} · {zone:1449}"] = "",
+	["Bring your writ to {npc:9272} · {zone:1449}"] = "带文书去找{npc:9272} · {zone:1449}",
 	-- {item:9144} Wildvine Potion
-	["{item:9144}, 125 reputation"] = "",
+	["{item:9144}, 125 reputation"] = "{item:9144}，125点声望",
 
 	-- Step 110: Bring your writ to Torwa Pathfinder · Un'Goro Crater
 	-- {npc:9619} Torwa Pathfinder · {zone:1449} Un'Goro Crater
-	["Bring your writ to {npc:9619} · {zone:1449}"] = "",
+	["Bring your writ to {npc:9619} · {zone:1449}"] = "带文书去找{npc:9619} · {zone:1449}",
 	-- {item:7941} Heavy Mithril Axe
-	["{item:7941}, 125 reputation"] = "",
+	["{item:7941}, 125 reputation"] = "{item:7941}，125点声望",
 
 	-- Step 111: Reach Honored
 	["Reach Honored"] = "声望达到尊敬",
@@ -698,168 +698,168 @@ return {
 
 	-- Step 112: Get a Sealed Artisan's Writ
 	-- {item:262890} Sealed Artisan's Writ
-	["Get a {item:262890}"] = "",
-	["Artisan writs pay 200 reputation each (about 60 writs from Honored to Revered, or 105 from Revered to Exalted). Mobs in level 50-60 zones drop them, or buy writs on the Auction House. Journeyman (75), Expert (125) and crate returns (50) also keep counting."] = "",
+	["Get a {item:262890}"] = "获取一份{item:262890}",
+	["Artisan writs pay 200 reputation each (about 60 writs from Honored to Revered, or 105 from Revered to Exalted). Mobs in level 50-60 zones drop them, or buy writs on the Auction House. Journeyman (75), Expert (125) and crate returns (50) also keep counting."] = "每交一份大师级文书可获得200点声望，从尊敬到崇敬约需60份，从崇敬到崇拜约需105份。50-60级区域的怪物会掉落这种文书，也可以在拍卖行购买。交初级文书（每份75点）、高级文书（每份125点）或归还公证的集装箱（每个50点）仍可提升声望。",
 
 	-- Step 113: Open the Sealed Artisan's Writ
 	-- {item:262890} Sealed Artisan's Writ
-	["Open the {item:262890}"] = "",
-	["Inside is one Artisan Craftsman's Writ for a crafted item."] = "",
+	["Open the {item:262890}"] = "打开{item:262890}",
+	["Inside is one Artisan Craftsman's Writ for a crafted item."] = "里面有一份大师级工匠文书，要求上交一件专业制作的物品。",
 
 	-- Step 114: Start the quest on your Artisan Craftsman's Writ
-	["Start the quest on your Artisan Craftsman's Writ"] = "",
+	["Start the quest on your Artisan Craftsman's Writ"] = "右键点击大师级工匠文书接任务",
 
 	-- Step 115: Get the Potion of Demon Slaying for your writ
 	-- {item:9224} Potion of Demon Slaying
-	["Get the {item:9224} for your writ"] = "",
+	["Get the {item:9224} for your writ"] = "获取文书所需的{item:9224}",
 
 	-- Step 116: Bring your writ to Archmage Xylem · Azshara
 	-- {npc:8379} Archmage Xylem · {zone:1447} Azshara
-	["Bring your writ to {npc:8379} · {zone:1447}"] = "",
+	["Bring your writ to {npc:8379} · {zone:1447}"] = "带文书去找{npc:8379} · {zone:1447}",
 	-- {item:9224} Potion of Demon Slaying
-	["{item:9224}, 200 reputation"] = "",
+	["{item:9224}, 200 reputation"] = "{item:9224}，200点声望",
 
 	-- Step 117: Bring your writ to Rayan Dawnrisen · Azshara
 	-- {npc:11705} Rayan Dawnrisen · {zone:1447} Azshara
-	["Bring your writ to {npc:11705} · {zone:1447}"] = "",
+	["Bring your writ to {npc:11705} · {zone:1447}"] = "带文书去找{npc:11705} · {zone:1447}",
 	-- {item:16023} Masterwork Target Dummy
-	["{item:16023}, 200 reputation"] = "",
+	["{item:16023}, 200 reputation"] = "{item:16023}，200点声望",
 
 	-- Step 118: Bring your writ to Kum'isha the Collector · Blasted Lands
 	-- {npc:7363} Kum'isha the Collector · {zone:1419} Blasted Lands
-	["Bring your writ to {npc:7363} · {zone:1419}"] = "",
+	["Bring your writ to {npc:7363} · {zone:1419}"] = "带文书去找{npc:7363} · {zone:1419}",
 	-- {item:12190} Dreamless Sleep Potion
-	["{item:12190}, 200 reputation"] = "",
+	["{item:12190}, 200 reputation"] = "{item:12190}，200点声望",
 	-- {item:12416} Radiant Belt
-	["{item:12416}, 200 reputation"] = "",
+	["{item:12416}, 200 reputation"] = "{item:12416}，200点声望",
 	-- {item:10504} Green Lens
-	["{item:10504}, 200 reputation"] = "",
+	["{item:10504}, 200 reputation"] = "{item:10504}，200点声望",
 	-- {item:14046} Runecloth Bag
-	["{item:14046}, 200 reputation"] = "",
+	["{item:14046}, 200 reputation"] = "{item:14046}，200点声望",
 
 	-- Step 119: Get the Greater Fire Protection Potion for your writ
 	-- {item:13457} Greater Fire Protection Potion
-	["Get the {item:13457} for your writ"] = "",
+	["Get the {item:13457} for your writ"] = "获取文书所需的{item:13457}",
 
 	-- Step 120: Bring your writ to Gorzeeki Wildeyes · Burning Steppes
 	-- {npc:14437} Gorzeeki Wildeyes · {zone:1428} Burning Steppes
-	["Bring your writ to {npc:14437} · {zone:1428}"] = "",
+	["Bring your writ to {npc:14437} · {zone:1428}"] = "带文书去找{npc:14437} · {zone:1428}",
 	-- {item:13457} Greater Fire Protection Potion
-	["{item:13457}, 200 reputation"] = "",
+	["{item:13457}, 200 reputation"] = "{item:13457}，200点声望",
 	-- {item:13864} Runecloth Boots
-	["{item:13864}, 200 reputation"] = "",
+	["{item:13864}, 200 reputation"] = "{item:13864}，200点声望",
 
 	-- Step 121: Bring your writ to Ugkragg · Burning Steppes
 	-- {npc:257673} Ugkragg · {zone:1428} Burning Steppes
-	["Bring your writ to {npc:257673} · {zone:1428}"] = "",
+	["Bring your writ to {npc:257673} · {zone:1428}"] = "带文书去找{npc:257673} · {zone:1428}",
 	-- {item:15996} Lifelike Mechanical Toad
-	["{item:15996}, 200 reputation"] = "",
+	["{item:15996}, 200 reputation"] = "{item:15996}，200点声望",
 
 	-- Step 122: Bring your writ to Calliard · Deadwind Pass
 	-- {npc:257750} Calliard · {zone:1430} Deadwind Pass
-	["Bring your writ to {npc:257750} · {zone:1430}"] = "",
+	["Bring your writ to {npc:257750} · {zone:1430}"] = "带文书去找{npc:257750} · {zone:1430}",
 	-- {item:7969} Mithril Spurs
-	["{item:7969}, 200 reputation"] = "",
+	["{item:7969}, 200 reputation"] = "{item:7969}，200点声望",
 
 	-- Step 123: Bring your writ to Hastings · Deadwind Pass
 	-- {npc:257743} Hastings · {zone:1430} Deadwind Pass
-	["Bring your writ to {npc:257743} · {zone:1430}"] = "",
+	["Bring your writ to {npc:257743} · {zone:1430}"] = "带文书去找{npc:257743} · {zone:1430}",
 	-- {item:9233} Draught of Detect Demon
-	["{item:9233}, 200 reputation"] = "",
+	["{item:9233}, 200 reputation"] = "{item:9233}，200点声望",
 	-- {item:18645} Gnomish Alarm-O-Bot
-	["{item:18645}, 200 reputation"] = "",
+	["{item:18645}, 200 reputation"] = "{item:18645}，200点声望",
 	-- {item:15094} Runic Leather Headband
-	["{item:15094}, 200 reputation"] = "",
+	["{item:15094}, 200 reputation"] = "{item:15094}，200点声望",
 	-- {item:10036} Tuxedo Jacket
-	["{item:10036}, 200 reputation"] = "",
+	["{item:10036}, 200 reputation"] = "{item:10036}，200点声望",
 
 	-- Step 124: Bring your writ to Adon · Eastern Plaguelands
 	-- {npc:11706} Adon · {zone:1423} Eastern Plaguelands
-	["Bring your writ to {npc:11706} · {zone:1423}"] = "",
+	["Bring your writ to {npc:11706} · {zone:1423}"] = "带文书去找{npc:11706} · {zone:1423}",
 	-- {item:9088} Gift of Arthas
-	["{item:9088}, 200 reputation"] = "",
+	["{item:9088}, 200 reputation"] = "{item:9088}，200点声望",
 
 	-- Step 125: Bring your writ to Quartermaster Miranda Breechlock · Eastern Plaguelands
 	-- {npc:11536} Quartermaster Miranda Breechlock · {zone:1423} Eastern Plaguelands
-	["Bring your writ to {npc:11536} · {zone:1423}"] = "",
+	["Bring your writ to {npc:11536} · {zone:1423}"] = "带文书去找{npc:11536} · {zone:1423}",
 	-- {item:15084} Wicked Leather Bracers
-	["{item:15084}, 200 reputation"] = "",
+	["{item:15084}, 200 reputation"] = "{item:15084}，200点声望",
 
 	-- Step 126: Bring your writ to Hermit Ortell · Silithus
 	-- {npc:15194} Hermit Ortell · {zone:1451} Silithus
-	["Bring your writ to {npc:15194} · {zone:1451}"] = "",
+	["Bring your writ to {npc:15194} · {zone:1451}"] = "带文书去找{npc:15194} · {zone:1451}",
 	-- {item:10025} Shadoweave Mask
-	["{item:10025}, 200 reputation"] = "",
+	["{item:10025}, 200 reputation"] = "{item:10025}，200点声望",
 
 	-- Step 127: Bring your writ to Jarund Stoutstrider · Silithus
 	-- {npc:11805} Jarund Stoutstrider · {zone:1451} Silithus
-	["Bring your writ to {npc:11805} · {zone:1451}"] = "",
+	["Bring your writ to {npc:11805} · {zone:1451}"] = "带文书去找{npc:11805} · {zone:1451}",
 	-- {item:3387} Limited Invulnerability Potion
-	["{item:3387}, 200 reputation"] = "",
+	["{item:3387}, 200 reputation"] = "{item:3387}，200点声望",
 
 	-- Step 128: Get the Truesilver Transformer for your writ
 	-- {item:18631} Truesilver Transformer
-	["Get the {item:18631} for your writ"] = "",
+	["Get the {item:18631} for your writ"] = "获取文书所需的{item:18631}",
 
 	-- Step 129: Bring your writ to Khur Hornstriker · Silithus
 	-- {npc:15175} Khur Hornstriker · {zone:1451} Silithus
-	["Bring your writ to {npc:15175} · {zone:1451}"] = "",
+	["Bring your writ to {npc:15175} · {zone:1451}"] = "带文书去找{npc:15175} · {zone:1451}",
 	-- {item:18631} Truesilver Transformer
-	["{item:18631}, 200 reputation"] = "",
+	["{item:18631}, 200 reputation"] = "{item:18631}，200点声望",
 
 	-- Step 130: Bring your writ to the An Old Tombstone · Western Plaguelands
 	-- {object:642497} An Old Tombstone (no name in this language: may be words) · {zone:1422} Western Plaguelands
-	["Bring your writ to the {object:642497} · {zone:1422}"] = "",
+	["Bring your writ to the {object:642497} · {zone:1422}"] = "带文书前往{object:642497} · {zone:1422}",
 	-- {item:14141} Ghostweave Vest
-	["{item:14141}, 200 reputation"] = "",
+	["{item:14141}, 200 reputation"] = "{item:14141}，200点声望",
 
 	-- Step 131: Bring your writ to Fallen Adventurer · Western Plaguelands
 	-- {npc:262016} Fallen Adventurer · {zone:1422} Western Plaguelands
-	["Bring your writ to {npc:262016} · {zone:1422}"] = "",
+	["Bring your writ to {npc:262016} · {zone:1422}"] = "带文书去找{npc:262016} · {zone:1422}",
 	-- {item:15092} Runic Leather Bracers
-	["{item:15092}, 200 reputation"] = "",
+	["{item:15092}, 200 reputation"] = "{item:15092}，200点声望",
 
 	-- Step 132: Bring your writ to Kirala Fairgrass · Western Plaguelands
 	-- {npc:262024} Kirala Fairgrass · {zone:1422} Western Plaguelands
-	["Bring your writ to {npc:262024} · {zone:1422}"] = "",
+	["Bring your writ to {npc:262024} · {zone:1422}"] = "带文书去找{npc:262024} · {zone:1422}",
 	-- {item:18253} Major Rejuvenation Potion
-	["{item:18253}, 200 reputation"] = "",
+	["{item:18253}, 200 reputation"] = "{item:18253}，200点声望",
 
 	-- Step 133: Bring your writ to Suspicious Adventurer · Western Plaguelands
 	-- {npc:262033} Suspicious Adventurer · {zone:1422} Western Plaguelands
-	["Bring your writ to {npc:262033} · {zone:1422}"] = "",
+	["Bring your writ to {npc:262033} · {zone:1422}"] = "带文书去找{npc:262033} · {zone:1422}",
 	-- {item:10548} Sniper Scope
-	["{item:10548}, 200 reputation"] = "",
+	["{item:10548}, 200 reputation"] = "{item:10548}，200点声望",
 
 	-- Step 134: Bring your writ to Blixxrak · Winterspring
 	-- {npc:11183} Blixxrak · {zone:1452} Winterspring
-	["Bring your writ to {npc:11183} · {zone:1452}"] = "",
+	["Bring your writ to {npc:11183} · {zone:1452}"] = "带文书去找{npc:11183} · {zone:1452}",
 	-- {item:15071} Frostsaber Boots
-	["{item:15071}, 200 reputation"] = "",
+	["{item:15071}, 200 reputation"] = "{item:15071}，200点声望",
 
 	-- Step 135: Bring your writ to Bor'dorc · Winterspring
 	-- {npc:262041} Bor'dorc · {zone:1452} Winterspring
-	["Bring your writ to {npc:262041} · {zone:1452}"] = "",
+	["Bring your writ to {npc:262041} · {zone:1452}"] = "带文书去找{npc:262041} · {zone:1452}",
 	-- {item:246948} Distilled Firewater
-	["{item:246948}, 200 reputation"] = "",
+	["{item:246948}, 200 reputation"] = "{item:246948}，200点声望",
 
 	-- Step 136: Bring your writ to Earthcaller Franzahl · Winterspring
 	-- {npc:14348} Earthcaller Franzahl · {zone:1452} Winterspring
-	["Bring your writ to {npc:14348} · {zone:1452}"] = "",
+	["Bring your writ to {npc:14348} · {zone:1452}"] = "带文书去找{npc:14348} · {zone:1452}",
 	-- {item:15075} Chimeric Vest
-	["{item:15075}, 200 reputation"] = "",
+	["{item:15075}, 200 reputation"] = "{item:15075}，200点声望",
 
 	-- Step 137: Bring your writ to Xizzer Fizzbolt · Winterspring
 	-- {npc:11185} Xizzer Fizzbolt · {zone:1452} Winterspring
-	["Bring your writ to {npc:11185} · {zone:1452}"] = "",
+	["Bring your writ to {npc:11185} · {zone:1452}"] = "带文书去找{npc:11185} · {zone:1452}",
 	-- {item:7947} Ebon Shiv
-	["{item:7947}, 200 reputation"] = "",
+	["{item:7947}, 200 reputation"] = "{item:7947}，200点声望",
 
 	-- Step 138: Bring your writ to Zelizax · Winterspring
 	-- {npc:262044} Zelizax · {zone:1452} Winterspring
-	["Bring your writ to {npc:262044} · {zone:1452}"] = "",
+	["Bring your writ to {npc:262044} · {zone:1452}"] = "带文书去找{npc:262044} · {zone:1452}",
 	-- {item:21340} Soul Pouch
-	["{item:21340}, 200 reputation"] = "",
+	["{item:21340}, 200 reputation"] = "{item:21340}，200点声望",
 
 	-- Step 139: Reach Revered
 	["Reach Revered"] = "声望达到崇敬",
@@ -876,7 +876,7 @@ return {
 
 	-- Step 142: Reach Exalted
 	["Reach Exalted"] = "声望达到崇拜",
-	["21,000 more: about 105 Artisan writs, 168 Expert writs, 280 Journeyman writs or 420 crate returns."] = "",
+	["21,000 more: about 105 Artisan writs, 168 Expert writs, 280 Journeyman writs or 420 crate returns."] = "还需21,000点声望，约相当于交105份大师级文书、168份高级文书、280份初级文书，或归还420个公证的集装箱。",
 
 	-- Step 143: Buy your camp's tabard · Tamelyn Aldridge, Three Corners, Redridge
 	-- {npc:256389} Tamelyn Aldridge · {area:1002} Three Corners

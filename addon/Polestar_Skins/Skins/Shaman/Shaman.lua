@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("class_shaman", {
 		chipAccent   = "#5ebbc42b",
 		padSelect    = "#5ebbc424",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

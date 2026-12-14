@@ -1771,6 +1771,47 @@ emit(seen())
 	assert_eq!(out[9]["icon"], json!("plate-collect"), "Polestar's bag, Questie or not");
 }
 
+// A skin that paints its own task icons maps the plate glyphs to its art (`icons`: plate-kill, plate-collect), as its
+// guide rows draw them: the plate wears that art in its own colours, the icon already on a plate as the skin changes
+// too. Polestar's own skins keep the tinted sword.
+#[test]
+fn nameplate_icons_wear_the_skins_own_task_art() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+local T = Polestar.Theme
+local ok, why = T.RegisterSkin("painted", { name = "Painted", addon = "Test", base = "polestar",
+	icons = { ["plate-kill"] = "Interface\\AddOns\\Test\\my-kill", ["plate-collect"] = "Interface\\AddOns\\Test\\my-bag" } })
+emit(ok or why)
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+stub.advance(0.3)
+sq.addPlate("nameplate1", 6)
+stub.advance(0.1)
+local function rgb(r, g, b) return string.format("%.2f,%.2f,%.2f", r, g, b) end
+local function seen()
+	local f = Q.NameplateIcon("nameplate1")
+	return { (f.tex:GetTexture() or "?"):match("([^\\]+)$"), rgb(f.tex:GetVertexColor()) }
+end
+emit(rgb(T.Color("danger")))
+emit(seen())
+Polestar.Set("ui.skin", "painted")
+stub.advance(0.2)
+emit(seen())
+Polestar.Set("ui.skin", "polestar")
+stub.advance(0.2)
+emit(seen())
+"#,
+		"w.complete({ 783 })",
+	);
+	assert_eq!(out[0], json!(true), "the skin registers");
+	assert_ne!(out[1], json!("1.00,1.00,1.00"), "the sword's tint differs from the art's own colours");
+	assert_eq!(out[2], json!(["plate-kill", out[1]]), "Polestar's own sword, tinted");
+	assert_eq!(out[3], json!(["my-kill", "1.00,1.00,1.00"]), "the skin's sword in its own colours, on the plate already shown");
+	assert_eq!(out[4], json!(["plate-kill", out[1]]), "back to Polestar's tinted sword");
+}
+
 #[test]
 fn turning_the_database_off_clears_every_layer() {
 	let db = fixture();

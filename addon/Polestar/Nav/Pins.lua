@@ -50,7 +50,7 @@
 --   Pins.MinimapView() -> radius, facing | nil, square   what the minimap shows (facing nil: north-up)
 --   Pins.WatchMinimapView(key, fn | nil)   fn(pc, px, py, radius, facing, square) on each frame the
 --                                      minimap's view changed, from the same sampling as the pins
---   Pins.MinimapFace() -> frame       the minimap's shown part, for what is drawn on it (clips on a square map)
+--   Pins.MinimapFace() -> frame       the minimap's shown part, for what is drawn on it (never clips children)
 --   Pins.FACE.cropX, .cropY           px a square minimap's shown part leaves off its sides and its top/bottom
 --   Pins.MinimapCover(above) -> frame  a frame on the face over the whole minimap, above levels over it
 --
@@ -2274,11 +2274,12 @@ end
 
 -- The face Polestar draws on (Pins.MinimapFace): the minimap's shown part. A minimap addon that crops the square
 -- canvas with a mask (EllesmereUI's Rectangular map, its WoW Forever square under a title bar) says so with the
--- minimap's hit rect insets; the face leaves them off and, on a square minimap, clips what it holds to its edges, so
--- no pin, ring or dot shows past the map (the route line, on an open cover outside it, keeps inside by itself). A round
--- minimap keeps it unclipped: pins reach over the rim's art there. cropX, cropY: the larger side and top/bottom inset
--- while square (0 on a round map), which clamped pins, dots and route strokes keep inside. (Fields on Pins: the main
--- chunk is at Lua's 200 locals.)
+-- minimap's hit rect insets; the face tracks those insets, while never enabling SetClipsChildren(true) because WoW:
+-- Forever hides textures on child frames inside a clipping child of Minimap. Instead, drawMinimap() hides non-edge
+-- pins outside the shown face on a cropped square minimap, edge pins clamp to cropX / cropY, and covers (route lines,
+-- rings, trail dots, areas) keep inside the shown face themselves. A round minimap keeps pins uncropped so they can
+-- reach over the rim's art. cropX, cropY: the larger side and top/bottom inset while square (0 on a round map).
+-- (Fields on Pins: the main chunk is at Lua's 200 locals.)
 -- A minimap addon that moves the Minimap to another parent (EllesmereUI takes it out of MinimapCluster a frame after
 -- it loads, and onto a frame of its own when it crops it) leaves every frame anchored to it before the move with no
 -- size: it draws nothing, and what it clips shows nothing, until it is anchored again. ReadFace notices the move,
@@ -2292,7 +2293,10 @@ function Pins.PlaceFace()
 		f:ClearAllPoints()
 		f:SetPoint("TOPLEFT", Minimap, "TOPLEFT", F.l, -F.t)
 		f:SetPoint("BOTTOMRIGHT", Minimap, "BOTTOMRIGHT", -F.r, F.b)
-		if f.SetClipsChildren then f:SetClipsChildren(F.square == true) end
+		-- Never clip children on MinimapFace: WoW: Forever hides textures on child frames
+		-- inside a SetClipsChildren(true) child of Minimap. Non-edge pins check the cropped
+		-- bounds in drawMinimap() and edge pins clamp to FACE.cropX / FACE.cropY.
+		if f.SetClipsChildren then f:SetClipsChildren(false) end
 	end
 	local covers = F.covers
 	for i = 1, #covers do
@@ -2784,7 +2788,16 @@ local function drawMinimap()
 	gen = gen + 1
 	stats.draws = stats.draws + 1
 	local half = sHalf
-	local cropX, cropY = Pins.FACE.cropX, Pins.FACE.cropY -- edge pins stop at a cropped map's shown edges
+	local F = Pins.FACE
+	local cropX, cropY = F.cropX, F.cropY -- edge pins stop at a cropped map's shown edges
+	local cropped = sSquare and (cropX > 0 or cropY > 0)
+	local minX, maxX, minY, maxY
+	if cropped then
+		local w, h = Minimap:GetWidth() or 0, sHeight or (Minimap:GetHeight() or 0)
+		local halfW, halfH = (w > 0 and w or half * 2) / 2, (h > 0 and h or half * 2) / 2
+		minX, maxX = -halfW + F.l, halfW - F.r
+		minY, maxY = -halfH + F.b, halfH - F.t
+	end
 	local base = (Minimap:GetFrameLevel() or 1) + 5
 	local areas, hulls = 0, 0
 	if sPc then
@@ -2821,54 +2834,66 @@ local function drawMinimap()
 						end
 					end
 					if not p.areaOnly and (edge or d2 <= reach2) then
-						local f = assigned[p]
-						local size = f and f.size
-						if not f or f.layer ~= layer or f.version ~= layer.version or f.zoomK ~= sZoomK or f.sizeK ~= sSizeK then
-							size = Pins.MinimapPinSize(p, layerScale, sZoomK, sSizeK)
-							if not f then
-								f = acquireMinimap()
-								assigned[p] = f
+						local x, y, clamped
+						local skip = false
+						if cropped and not edge then
+							x, y = Pins.Project(dn, dw, sFacing, sRadius, half, sRotate, sSquare, nil)
+							if x < minX or x > maxX or y < minY or y > maxY then skip = true end
+						end
+						if not skip then
+							local f = assigned[p]
+							local size = f and f.size
+							if not f or f.layer ~= layer or f.version ~= layer.version or f.zoomK ~= sZoomK or f.sizeK ~= sSizeK then
+								size = Pins.MinimapPinSize(p, layerScale, sZoomK, sSizeK)
+								if not f then
+									f = acquireMinimap()
+									assigned[p] = f
+								end
+								f.pin, f.layer, f.version, f.zoomK, f.sizeK, f.size = p, layer, layer.version, sZoomK, sSizeK, size
+								applyLook(f, p, size)
+								setHit(f, PIN_ZOOM.minimap.hit)
+								f:SetFrameLevel(base + max(0, tonumber(p.priority) or 0))
+								f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil or p.onMinimapClick ~= nil)
+								f:Show()
 							end
-							f.pin, f.layer, f.version, f.zoomK, f.sizeK, f.size = p, layer, layer.version, sZoomK, sSizeK, size
-							applyLook(f, p, size)
-							setHit(f, PIN_ZOOM.minimap.hit)
-							f:SetFrameLevel(base + max(0, tonumber(p.priority) or 0))
-							f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil or p.onMinimapClick ~= nil)
-							f:Show()
-						end
-						f.gen = gen
-						-- A map mark stops its medallion at the rim, the pointer over it.
-						local inset = size * (f.mapMark and MEDAL_SCALE * 0.5 or 0.35)
-						local x, y, clamped = Pins.Project(dn, dw, sFacing, sRadius, half, sRotate, sSquare,
-							edge and max(1, half - inset - cropX) or nil, edge and max(1, half - inset - cropY) or nil)
-						-- Its one anchor (released frames are cleared): SetPoint moves it.
-						if f.px ~= x or f.py ~= y then
-							f.px, f.py = x, y
-							f:SetPoint("CENTER", Minimap, "CENTER", x, y)
-						end
-						-- A mark over the player's arrow fades (nav.minimapArrowFade), all at nav.minimapPinAlpha.
-						local fade = (clamped or not look.arrowFade) and 1 or arrowFade(x, y, f.footPx)
-						fade = fade * look.mmAlpha
-						if fade ~= f.fade then
-							f.fade = fade
-							f:SetAlpha(fade)
-						end
-						if clamped ~= f.clamped then
-							f.clamped = clamped
-							if not clamped then f.rot = nil end
-							showParts(f, p, clamped)
-						end
-						if clamped then
-							local ang = atan2(y, x)
-							if f.rot ~= ang then
-								f.rot = ang
-								f.edge:SetRotation(ang - pi / 2)
-								if f.edgeReach then
-									f.edge:SetPoint("CENTER", f, "CENTER", cos(ang) * f.edgeReach, sin(ang) * f.edgeReach)
+							f.gen = gen
+							if not x then
+								-- A map mark stops its medallion at the rim, the pointer over it.
+								local inset = size * (f.mapMark and MEDAL_SCALE * 0.5 or 0.35)
+								x, y, clamped = Pins.Project(dn, dw, sFacing, sRadius, half, sRotate, sSquare,
+									edge and max(1, half - inset - cropX) or nil, edge and max(1, half - inset - cropY) or nil)
+							else
+								clamped = false
+							end
+							-- Its one anchor (released frames are cleared): SetPoint moves it.
+							if f.px ~= x or f.py ~= y then
+								f.px, f.py = x, y
+								f:SetPoint("CENTER", Minimap, "CENTER", x, y)
+							end
+							-- A mark over the player's arrow fades (nav.minimapArrowFade), all at nav.minimapPinAlpha.
+							local fade = (clamped or not look.arrowFade) and 1 or arrowFade(x, y, f.footPx)
+							fade = fade * look.mmAlpha
+							if fade ~= f.fade then
+								f.fade = fade
+								f:SetAlpha(fade)
+							end
+							if clamped ~= f.clamped then
+								f.clamped = clamped
+								if not clamped then f.rot = nil end
+								showParts(f, p, clamped)
+							end
+							if clamped then
+								local ang = atan2(y, x)
+								if f.rot ~= ang then
+									f.rot = ang
+									f.edge:SetRotation(ang - pi / 2)
+									if f.edgeReach then
+										f.edge:SetPoint("CENTER", f, "CENTER", cos(ang) * f.edgeReach, sin(ang) * f.edgeReach)
+									end
 								end
 							end
+							if p.ping and not Pins.PING.played[p.ping] then Pins.StartPing(f, p, size) end
 						end
-						if p.ping and not Pins.PING.played[p.ping] then Pins.StartPing(f, p, size) end
 					end
 				end
 			end

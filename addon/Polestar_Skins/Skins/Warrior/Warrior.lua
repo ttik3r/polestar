@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("class_warrior", {
 		chipAccent   = "#d48c582b",
 		padSelect    = "#d48c5824",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

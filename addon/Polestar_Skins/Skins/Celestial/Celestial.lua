@@ -1303,6 +1303,7 @@ ok, msg = Theme.RegisterSkin("celestial", {
 		chipAccent   = "#e5b8582b",
 		padSelect    = "#e5b85826",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

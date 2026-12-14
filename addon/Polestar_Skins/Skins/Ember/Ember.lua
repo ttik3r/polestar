@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("ember", {
 		chipAccent   = "#d9904c2b",
 		padSelect    = "#d9904c24",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("class_priest", {
 		chipAccent   = "#dfd2a42b",
 		padSelect    = "#dfd2a424",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

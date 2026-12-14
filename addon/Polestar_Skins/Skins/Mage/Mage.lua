@@ -883,6 +883,7 @@ ok, msg = Theme.RegisterSkin("class_mage", {
 		chipAccent   = "#7ab4f02b",
 		padSelect    = "#7ab4f024",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

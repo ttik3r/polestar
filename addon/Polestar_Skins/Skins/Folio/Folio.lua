@@ -1247,6 +1247,7 @@ ok, msg = Theme.RegisterSkin("folio", {
 		chipAccent   = "#e2b14e2c",
 		padSelect    = "#e2b14e26",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",

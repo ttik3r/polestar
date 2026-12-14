@@ -1368,6 +1368,7 @@ ok, msg = Theme.RegisterSkin("tactical", {
 		chipAccent   = "#f0bc422b",
 		padSelect    = "#f0bc4226",
 	},
+	icons = { ["plate-kill"] = ICONS .. "icon-kill", ["plate-collect"] = ICONS .. "icon-collect" },
 	media = {
 		arrow3d = CHROME .. "arrow3d",
 		arrow3dSpec = CHROME .. "arrow3d-spec",
