@@ -727,6 +727,7 @@ local function cardsBelow(row, width, y)
 					tag:EnableMouseWheel(false)
 					W.Fill(tag, "accent", "ARTWORK")
 					tag.Text = W.Text(tag, "small", "onAccent")
+					Theme.SetShadow(tag.Text, false)
 					tag.Text:SetPoint("CENTER", tag, "CENTER", 0, 0)
 					card.Tag = tag
 				end

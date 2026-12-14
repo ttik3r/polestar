@@ -178,6 +178,53 @@ test("#5976: under celestial, the settings window's switches, dropdowns and skin
 	}
 });
 
+// Ink on the accent (a section's ON pill, a layout card's Alpha chip) draws with no drop shadow and no outline, even
+// with the player's outline on: dark glyphs on a bright accent smear under them. Its OFF word keeps its shadow.
+test('#5976: under celestial, the ON pill and the Alpha chip draw their words on the accent without a smear', () => {
+	const out = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "grouped" }' },
+		addons: [{ name: 'Polestar', files: ALL }, { name: 'Polestar_Skins', files: ['Skins/Celestial/Celestial.lua'] }],
+		script: `Polestar.UI.LoadOptions()
+			uistub.install()
+			stub.login()
+			local Theme, O, L = Polestar.Theme, Polestar.UI.Options, Polestar.L
+			Polestar.Set("ui.skin", "celestial")
+			Polestar.Set("ui.fontOutline", "outline")
+			Polestar.Set("behavior.whileHere", true)
+			Polestar.Set("ui.optionsSize", { 1500, 900 })
+			Polestar.UI.ShowOptions()
+			local function ink(fs)
+				local _, _, flags = fs:GetFont()
+				local _, _, _, a = fs:GetShadowColor()
+				return { text = fs:GetText(), shadow = a or 0, outline = tostring(flags or ""):find("OUTLINE") ~= nil }
+			end
+			local function find(test)
+				for _, f in ipairs(stub.frames) do
+					if f:IsVisible() and Theme.Housed(f) and test(f) then return f end
+				end
+			end
+			O.Select("guide", L["While you play"])
+			stub.advance(0.5)
+			local pill = find(function(f) return rawget(f, "psPill") and f.psOn end)
+			local out = { on = pill and ink(pill.Text) }
+			Polestar.Set("behavior.whileHere", false)
+			stub.advance(0.5)
+			out.off = pill and ink(pill.Text)
+			O.Select("guidewindow", L["Layout"])
+			stub.advance(0.5)
+			local card = find(function(f) local t = rawget(f, "Tag") return t and t:IsShown() end)
+			out.chip = card and ink(card.Tag.Text)
+			emit(out)`,
+	}).emitted[0];
+	assert.ok(out.on, 'an ON pill on the page');
+	assert.deepEqual(out.on, { text: 'ON', shadow: 0, outline: false }, `the ON word: ${JSON.stringify(out.on)}`);
+	assert.equal(out.off.text, 'OFF');
+	assert.ok(out.off.shadow > 0, `the OFF word on the dark track keeps its shadow: ${JSON.stringify(out.off)}`);
+	assert.ok(out.chip, 'an Alpha chip on a layout card');
+	assert.deepEqual(out.chip, { text: 'Alpha', shadow: 0, outline: false }, `the Alpha chip: ${JSON.stringify(out.chip)}`);
+});
+
 test('#5976: the Accent picker colours the settings window too', () => {
 	const out = run('forever');
 	assert.ok(!close(out.accentBefore, out.accentAfter), 'the accent changed inside the window');
