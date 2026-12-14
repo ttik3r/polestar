@@ -1872,7 +1872,8 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 
 // A click picks the look: its card alone wears the 2px accent edge and the check; the card under the pointer takes a
 // lighter edge and its name in the text colour, and gives them back when the pointer leaves. Our skins' folder's
-// looks are on More looks, Polestar's own on the Skin row.
+// looks are on More looks, Polestar's own on the Skin row. The cards are drawn in the settings window's house style
+// (#5976): the accent is the one read where they stand, the pointer's repaint too.
 #[test]
 fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 	let out = run_all_cards(
@@ -1880,7 +1881,7 @@ fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 		local function edge(c) return { hexOf({ c.psBorder[1]:GetVertexColor() }), c.psBorderSize, c.Check:IsShown() } end
 		local extra = more.psCardBy
 		by.folio:Click("LeftButton")
-		local out = { skin = T.SkinId(), folio = edge(by.folio), celestial = edge(by.celestial), accent = hexOf({ T.Accent() }) }
+		local out = { skin = T.SkinId(), folio = edge(by.folio), celestial = edge(by.celestial), accent = hexOf({ T.ColorIn(by.folio, "accent") }) }
 		local rest = edge(by.obsidian)
 		by.obsidian:GetScript("OnEnter")(by.obsidian)
 		out.hover = { edge(by.obsidian), hexOf({ by.obsidian.Name:GetTextColor() }) }
@@ -1894,7 +1895,7 @@ fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 		extra.moonlit:Click("LeftButton")
 		out.addonSkin = T.SkinId()
 		out.moonlit = edge(extra.moonlit)
-		out.addonAccent = hexOf({ T.Accent() })
+		out.addonAccent = hexOf({ T.ColorIn(extra.moonlit, "accent") })
 		emit(out)"##,
 	);
 	assert_eq!(out["skin"], "folio");

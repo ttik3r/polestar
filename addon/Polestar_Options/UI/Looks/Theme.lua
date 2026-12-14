@@ -31,7 +31,8 @@ local function px(v) return string.format(L["%d px"], floor(v + 0.5)) end
 
 -- Settings of the house style alone: every other skin brings its own grounds,
 -- no starlit band, haze or rim and no drop shadow (Theme.lua, "Skins").
-local function houseOnly() return Theme.SkinKey() ~= "polestar" end
+-- (The skin chosen: the settings window itself draws in Polestar's own, Theme.HouseScope.)
+local function houseOnly() return Theme.ChosenSkinKey() ~= "polestar" end
 local function borderOff() return not ns.Get("ui.border") end
 local function bandOff() return houseOnly() or not ns.Get("ui.band") end
 local function shadowOff() return houseOnly() or not ns.Get("ui.shadow") end
@@ -41,12 +42,12 @@ local function labelIn(list, key)
 		if c.value == key then return c.text or c.label end
 	end
 end
-local function skinLabel() return labelIn(Theme.SkinChoices(), Theme.SkinId and Theme.SkinId() or Theme.SkinKey()) or L["Polestar"] end
+local function skinLabel() return labelIn(Theme.SkinChoices(), Theme.ChosenSkinId()) or L["Polestar"] end
 local function schemeLabel() return labelIn(Theme.SchemeChoices(), Theme.SchemeKey()) or "" end
 -- Where a colour comes from while it is not your own: the skin's, or in the
 -- house style its scheme's.
 local function fromSkin()
-	if Theme.SkinKey() == "polestar" then return schemeLabel() end
+	if Theme.ChosenSkinKey() == "polestar" then return schemeLabel() end
 	return skinLabel()
 end
 
@@ -486,7 +487,7 @@ end
 
 -- The skin in use's preset (Theme/Theme.lua), whether one is applied, and
 -- whether the Apply / Undo pair shows (either of them).
-local function skinPreset() return Theme.SkinPreset ~= nil and Theme.SkinPreset(Theme.SkinId()) ~= nil end
+local function skinPreset() return Theme.SkinPreset ~= nil and Theme.SkinPreset(Theme.ChosenSkinId()) ~= nil end
 local function presetApplied() return Theme.SkinPresetApplied ~= nil and Theme.SkinPresetApplied() ~= nil end
 local function presetShown() return skinPreset() or presetApplied() end
 
@@ -540,7 +541,7 @@ local function setBgPreset(v)
 		return
 	end
 	local p = BG_PRESET_BY_KEY[v]
-	if isKnownScheme(v) and not (Theme.SkinScheme and Theme.SkinScheme()) then
+	if isKnownScheme(v) and not (Theme.SkinScheme and Theme.Live(Theme.SkinScheme)) then
 		ns.Set("ui.bgColor", nil)
 		ns.Set("ui.scheme", v)
 		return
@@ -644,7 +645,7 @@ local SPECS = {
 			help = L["Pick a theme for every Polestar window: Polestar looks, Class looks, or the game's own WoW Forever, Blizzard and Classic art. Style, compact mode and background colours work across all of them."],
 			-- The skin drawn (a saved skin whose addon is gone draws Polestar;
 			-- the saved choice is kept for when it returns).
-			get = Theme.SkinId and function() return Theme.SkinId() end or nil,
+			get = function() return Theme.ChosenSkinId() end,
 			-- A card shows the skin's swatch & name; third-party addon skins live in More looks.
 			choices = function() return skinList(false) end,
 			allChoices = function() return Theme.SkinChoices() end },
@@ -654,11 +655,11 @@ local SPECS = {
 		{ kind = "cards", label = L["Variant"], wide = true, new = NEW, art = CARD_ART, grid = true,
 			search = "skin variant, skin version, skin colours, skin style",
 			help = L["This skin comes in several versions: pick yours. Each skin keeps its own."],
-			needs = function() return Theme.SkinVariants ~= nil and Theme.SkinVariants(Theme.SkinId()) ~= nil end,
-			get = function() return Theme.SkinVariant(Theme.SkinId()) end,
-			set = function(v) ns.Set("ui.skinVariants." .. Theme.SkinId(), v) end,
+			needs = function() return Theme.SkinVariants ~= nil and Theme.SkinVariants(Theme.ChosenSkinId()) ~= nil end,
+			get = function() return Theme.SkinVariant(Theme.ChosenSkinId()) end,
+			set = function(v) ns.Set("ui.skinVariants." .. Theme.ChosenSkinId(), v) end,
 			choices = function()
-				local list, id = {}, Theme.SkinId()
+				local list, id = {}, Theme.ChosenSkinId()
 				for i, v in ipairs(Theme.SkinVariants(id) or {}) do
 					list[i] = { value = v.id, label = v.name, tip = v.desc,
 						draw = skinCards and function(card, value) Theme.DrawSkinCard(card, id, value) end or nil }
@@ -670,13 +671,13 @@ local SPECS = {
 		-- while the skin has one or one is applied; each dims when it has
 		-- nothing to do.
 		{ kind = "button", label = function()
-				local info = Theme.SkinInfo and Theme.SkinInfo(Theme.SkinId())
+				local info = Theme.SkinInfo and Theme.SkinInfo(Theme.ChosenSkinId())
 				return string.format(L["Apply %s's layout"], info and info.name or "")
 			end, button = L["Apply"], new = NEW,
 			search = "skin preset, recommended settings, skin layout, apply skin settings",
 			help = L["Changes the settings this skin recommends; Undo puts them back."],
 			needs = presetShown, disabled = function() return not skinPreset() end,
-			onClick = function() Theme.ApplySkinPreset(Theme.SkinId()) end },
+			onClick = function() Theme.ApplySkinPreset(Theme.ChosenSkinId()) end },
 		{ kind = "button", label = L["Undo layout"], button = L["Undo"], icon = "reset", new = NEW,
 			search = "undo skin preset, restore settings, undo layout",
 			help = L["Puts back every setting the skin's layout changed."],
@@ -689,7 +690,7 @@ local SPECS = {
 			search = "more skins, old looks, legacy, classic polestar, addon skins, skin addon, other looks, theme, polestar, halo, hearth, vellum, lumen, beacon, aurora, hairline, umbra, waymark, lanterns, sheen, atlas",
 			help = L["Older Polestar looks and skins from other addons. A click puts one on; right-click goes back to the default look."],
 			needs = hasExtraSkins,
-			get = Theme.SkinId and function() return Theme.SkinId() end or nil,
+			get = function() return Theme.ChosenSkinId() end,
 			set = function(v) ns.Set("ui.skin", v) end,
 			choices = function() return skinList(true) end },
 	} },

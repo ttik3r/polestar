@@ -53,7 +53,8 @@ local function swatchColor(self)
 	local c = ns.Get(self.psPath)
 	if type(c) == "table" and type(c[1]) == "number" then return c[1], c[2], c[3], true, c[4] or 1 end
 	if self.psShown then
-		local r, g, b, a = self.psShown()
+		-- The colour in effect in the windows it dresses, not the settings window's own look (Theme.HouseScope).
+		local r, g, b, a = Theme.Live(self.psShown)
 		return r, g, b, false, (self.psAlpha and a) or 1
 	end
 	c = ns.GetDefault(self.psPath)
@@ -523,9 +524,11 @@ local function paintCard(card)
 	card:SetAlpha(card.psOff and 0.45 or 1)
 end
 
+-- The pointer repaints the card in the look it is drawn in (the settings
+-- window's house style, #5976).
 local function cardEnter(card)
 	card.psHover = true
-	paintCard(card)
+	Theme.Within(card, paintCard, card)
 	simpleTip(card)
 	local rem = rawget(card, "Remove")
 	if rem and card.psRemove then rem:Show() end
@@ -538,7 +541,7 @@ local function cardLeave(card)
 	local rem = rawget(card, "Remove")
 	if rem and rem:IsShown() and rem:IsMouseOver() then return end
 	card.psHover = nil
-	paintCard(card)
+	Theme.Within(card, paintCard, card)
 	hideTip(card)
 	if rem then rem:Hide() end
 	local row = card.psRow
@@ -724,6 +727,7 @@ local function cardsBelow(row, width, y)
 					tag:EnableMouseWheel(false)
 					W.Fill(tag, "accent", "ARTWORK")
 					tag.Text = W.Text(tag, "small", "onAccent")
+					Theme.SetShadow(tag.Text, false)
 					tag.Text:SetPoint("CENTER", tag, "CENTER", 0, 0)
 					card.Tag = tag
 				end

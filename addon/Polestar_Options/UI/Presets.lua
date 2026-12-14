@@ -424,8 +424,13 @@ function O.PresetCards(opts)
 				local draw
 				if p.draw then
 					draw = function(art)
+						-- The picture shows the guide window as it looks: in the skin in use,
+						-- on that skin's ground, inside the settings window's own look
+						-- (Theme.HouseScope, #5976).
+						ns.Theme.HouseScope(art, false)
+						if not art.psSkinGround then art.psSkinGround = W.Fill(art, "bg", "BACKGROUND", -8) end
 						local function go()
-							p.draw(art, p, O.PresetValues(all, p))
+							ns.Theme.Live(p.draw, art, p, O.PresetValues(all, p))
 							if W.DisableMouseTree then W.DisableMouseTree(art) end
 						end
 						arts[art] = { go = go, watch = set, prefixes = prefixes }
@@ -523,8 +528,11 @@ function O.SetupCards(opts)
 						values[k] = v
 					end
 					draw = function(art)
+						-- In the skin in use, on its ground, as the preset cards' (#5976).
+						ns.Theme.HouseScope(art, false)
+						if not art.psSkinGround then art.psSkinGround = W.Fill(art, "bg", "BACKGROUND", -8) end
 						local function go()
-							opts.draw(art, snap, values)
+							ns.Theme.Live(opts.draw, art, snap, values)
 							if W.DisableMouseTree then W.DisableMouseTree(art) end
 						end
 						arts[art] = { go = go, all = true }
