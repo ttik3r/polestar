@@ -8,8 +8,8 @@
 return {
 	-- Guide
 	-- {area:2057} Scholomance · {item:20134} Skyfury Helm
-	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "",
-	["200 faction reputation"] = "",
+	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "Un combat à {area:2057} au niveau 60 pour de la réputation de faction et de l'expérience ; {item:20134} peut ne plus être disponible dans Forever.",
+	["200 faction reputation"] = "200 de réputation de faction",
 
 	-- Step 1: Sagorne Creststrider
 	-- {npc:13417} Sagorne Creststrider · {object:172957} Valley of Wisdom

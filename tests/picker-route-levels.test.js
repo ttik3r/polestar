@@ -60,10 +60,8 @@ emit(out)`,
 }
 
 const one = (x) => x.toFixed(1);
-// What the details say for guide `id` played by `faction`, from the snapshot.
+// What the details say for guide `id` played by `faction`, from the route model snapshot.
 function expected(faction, id) {
-	const r = (snapshot.recorded || {})[faction]?.[id];
-	if (r) return `From players' recordings: most start around ${one(r[0])} and finish around ${one(r[1])}.`;
 	const [a, e] = snapshot.routes[faction][id];
 	return `Expected from our route model: start around ${one(a)}, finish around ${one(e)}.`;
 }
@@ -84,10 +82,10 @@ test('a Horde guide reads the Horde levels; a guide both factions play reads the
 	assert.notEqual(alliance[SHARED].text, horde[SHARED].text, 'each side its own levels');
 });
 
-test('recorded levels lead; the model\'s are said as the model\'s where the recordings are too few', () => {
+test('uses the route model even when recorded levels are present in the snapshot', () => {
 	const out = lines('Alliance', [A_TANARIS, SHARED], `
 Polestar.RouteLevels.Alliance = " ${A_TANARIS}=46.28,47.52,46.73,48.03 ${SHARED}=45.18,45.46 "`);
-	assert.equal(out[A_TANARIS].text, 'From players\' recordings: most start around 46.7 and finish around 48.0.', 'how many people is not said');
+	assert.equal(out[A_TANARIS].text, 'Expected from our route model: start around 46.3, finish around 47.5.');
 	assert.equal(out[SHARED].text, 'Expected from our route model: start around 45.2, finish around 45.5.');
 });
 

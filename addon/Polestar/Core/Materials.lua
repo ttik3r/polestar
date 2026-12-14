@@ -729,7 +729,9 @@ function Materials.Summary(guideId)
 					end
 					local row = e.at[item]
 					if not row then
-						row = { item = item, name = goal.itemName or Compat.GetItemName(item) or ("#" .. item), need = 0 }
+						local N = ns.Names
+						local name = (N and N.Item and N.Item(item)) or Compat.GetItemName(item) or goal.itemName or ("#" .. item)
+						row = { item = item, name = name, need = 0 }
 						e.at[item] = row
 						e.items[#e.items + 1] = row
 						row.way = Materials.Way(def, item, player)

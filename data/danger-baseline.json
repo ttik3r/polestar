@@ -313,6 +313,19 @@
 			"evidence": "route level 57.7 (level model with Mount Hyjal in the route, 0.4.3); Celastrus the Bitter 57-57 x12, Sunderbark 56-56 x3; recordings (2026-11-15): done by 1 people (median 57.33), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
+			"key": "forever/50-60/mount-hyjal.guide@Alliance|collect 92014.1|rare",
+			"guide": "forever/50-60/mount-hyjal.guide@Alliance",
+			"goal": "collect 92014.1",
+			"kind": "rare",
+			"title": "Foxes",
+			"level": 58.4,
+			"mobs": [
+				"Death Wailer 61-61"
+			],
+			"reason": "Death Wailers (61, rare elites) drift over Mourning's Rest and the ridge east of it; already baselined on Mourning's Rest steps. Players keep clear while gathering in the open meadow.",
+			"evidence": "route level 58.4 (0.5.0 Alliance level model, 2026-12-14); Death Wailer 61-61 rare patrol; same wandering rare already baselined on Mount Hyjal Mourning's Rest steps"
+		},
+		{
 			"key": "forever/50-60/mount-hyjal.guide@Alliance|collect 92147.1|elite",
 			"guide": "forever/50-60/mount-hyjal.guide@Alliance",
 			"goal": "collect 92147.1",
@@ -324,6 +337,19 @@
 			],
 			"reason": "Mount Hyjal, read step by step (8 Dec): Ghansurok (61, elite chimaera) roams the ridge and the workshop; the guide warns at the workshop and the ridge (Blackthorne camps); the harpy grounds are below the shrine",
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 57.4 (0.4.4 model 57.47); Ghansurok 61-61; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
+		},
+		{
+			"key": "forever/50-60/mount-hyjal.guide@Alliance|collect 92317.1|rare",
+			"guide": "forever/50-60/mount-hyjal.guide@Alliance",
+			"goal": "collect 92317.1",
+			"kind": "rare",
+			"title": "Bones and stolen life",
+			"level": 58.5,
+			"mobs": [
+				"Death Wailer 61-61"
+			],
+			"reason": "Death Wailers (61, rare elites) drift over Mourning's Rest; the step's Careful tip names them and says to keep out of their way. Already baselined for Horde.",
+			"evidence": "route level 58.5 (0.5.0 Alliance level model, 2026-12-14); Death Wailer 61-61; step 105 Careful tip already warns; matching Horde row approved"
 		},
 		{
 			"key": "forever/50-60/mount-hyjal.guide@Alliance|collect 92591.1|rare",
@@ -407,18 +433,17 @@
 			"evidence": "route level 58.2 (2026-12-12 audit); Head Scratcher 59-60 x4; recordings (2026-12-12 index, 42,220 sessions): done by 64 (p25 57.92, median 58.6), deaths 1 (by-mob 0), abandons 1"
 		},
 		{
-			"key": "forever/50-60/mount-hyjal.guide@Alliance|collect 95027.1|rare",
+			"key": "forever/50-60/mount-hyjal.guide@Alliance|collect 96957.1|rare",
 			"guide": "forever/50-60/mount-hyjal.guide@Alliance",
-			"goal": "collect 95027.1",
+			"goal": "collect 96957.1",
 			"kind": "rare",
-			"title": "Owl feathers",
-			"level": 57,
+			"title": "Bones and stolen life",
+			"level": 58.5,
 			"mobs": [
-				"Bannerwing Survivor 60-60",
 				"Death Wailer 61-61"
 			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; Mount Hyjal's rares and packs wander through the zone at 60-61 while the route brings players at 56-58 (#1575's class: 0.4.4 kept Hyjal no lower than 0.4.3.1)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 57.0 (0.4.4 model 57.01); Bannerwing Survivor 60-60 x2, Death Wailer 61-61; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
+			"reason": "Death Wailers (61, rare elites) drift over Mourning's Rest; the step's Careful tip names them and says to keep out of their way. Already baselined for Horde.",
+			"evidence": "route level 58.5 (0.5.0 Alliance level model, 2026-12-14); Death Wailer 61-61; step 105 Careful tip already warns; matching Horde row approved"
 		},
 		{
 			"key": "forever/50-60/mount-hyjal.guide@Alliance|collect 97009.1|elite",
@@ -498,6 +523,19 @@
 			],
 			"reason": "Mount Hyjal, read step by step (8 Dec): Head Scratcher (59-60 elite) comes out only to Zet'gan's rabbit carcass (the Horde's Head Scratcher, a group choice): the data's spawn points by Malorne's Retreat are where he is lured, not where he stands",
 			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 56.9 (0.4.4 model 56.77); Head Scratcher 59-60 x2; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
+		},
+		{
+			"key": "forever/50-60/mount-hyjal.guide@Alliance|kill 92064.1|target",
+			"guide": "forever/50-60/mount-hyjal.guide@Alliance",
+			"goal": "kill 92064.1",
+			"kind": "target",
+			"title": "Malorne's Retreat",
+			"level": 58.9,
+			"mobs": [
+				"Tree Branch 60-60"
+			],
+			"reason": "Tree Branch (NPC 254501, level 60) is the inanimate quest branch hanging over Fenwick Togglespring that players chop to free him; it does not attack or deal damage.",
+			"evidence": "route level 58.9 (0.5.0 Alliance level model, 2026-12-14); NPC 254501 Tree Branch is an inanimate quest prop (never met hostile, 0 deaths in recordings)"
 		},
 		{
 			"key": "forever/50-60/mount-hyjal.guide@Alliance|kill 92449.1|rare",
@@ -820,20 +858,6 @@
 			],
 			"reason": "Head Scratcher (59-60, elite) patrols near the owl slopes; 0 deaths to Head Scratcher across 37 recorded Horde players.",
 			"evidence": "route level 58 (2026-12-12 audit); Head Scratcher 59-60 x4; recordings (2026-12-12 index, 42,220 sessions): done by 37 (p25 57.46, median 58.03), deaths 2 (by-mob 0), abandons 0"
-		},
-		{
-			"key": "forever/50-60/mount-hyjal.guide@Horde|collect 92609.1|rare",
-			"guide": "forever/50-60/mount-hyjal.guide@Horde",
-			"goal": "collect 92609.1",
-			"kind": "rare",
-			"title": "Owl feathers",
-			"level": 57,
-			"mobs": [
-				"Bannerwing Survivor 60-60",
-				"Death Wailer 61-61"
-			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; Mount Hyjal's rares and packs wander through the zone at 60-61 while the route brings players at 56-58 (#1575's class: 0.4.4 kept Hyjal no lower than 0.4.3.1)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 57.0 (0.4.4 model 57.19); Bannerwing Survivor 60-60 x2, Death Wailer 61-61; flagged at 0.4.3.1: True; NEW at 0.4.4's release run"
 		},
 		{
 			"key": "forever/50-60/mount-hyjal.guide@Horde|collect 92960.1|elite",
@@ -1778,20 +1802,6 @@
 			"evidence": "rec.py npc 211953 / 211954 (live archive, 8 Dec): each seen hostile by 8 people, killed 0 times by 0 people, at Sentinel Hill (Westfall 52-56,34-49) and Tirisfal; the pinned census settled both \"not there\" (204 and 249 people ran by)"
 		},
 		{
-			"key": "forever/alliance/03-loch-modan.guide|kill 258.1|rare",
-			"guide": "forever/alliance/03-loch-modan.guide",
-			"goal": "kill 258.1",
-			"kind": "rare",
-			"title": "Elder Mountain Boars",
-			"level": 19.5,
-			"margin": 0.52,
-			"mobs": [
-				"Large Loch Crocolisk 22-22"
-			],
-			"reason": "Rare spawn within 80 yd (Large Loch Crocolisk 22-22); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 19.5 (2026-12-12 review); Large Loch Crocolisk 22-22; recordings (2026-12-12, 42,220 sessions): done by 122 people (p25 19.39, median 20.22), 2 died within 60 yd (0 by flagged mob), 15 abandoned"
-		},
-		{
 			"key": "forever/alliance/04-redridge-mountains.guide|collect 101.2|elite",
 			"guide": "forever/alliance/04-redridge-mountains.guide",
 			"goal": "collect 101.2",
@@ -1955,19 +1965,6 @@
 			],
 			"reason": "Thelgen Rock holds Forever's Highland Lurkers and Horrors (level 28 elites) among the Cave and Leech Stalkers that drop the glands; the step's tip (guide-fixes a2130-thelgen-rock-highland-elites) warns of them and says to pull the stalkers one at a time; 2 of 32 people died in the cave",
 			"evidence": "route level 25.6 (2026-12-12 review); Highland Lurker 28-29 x5, Elder Crocolisk 27-27 x5, Highland Horror 28-28 x8; recordings (2026-12-12, 42,220 sessions): done by 121 people (p25 24.78, median 26.25), 12 died within 60 yd (0 by flagged mob), 35 abandoned"
-		},
-		{
-			"key": "forever/alliance/06-ashenvale.guide|collect 98282.1|pack",
-			"guide": "forever/alliance/06-ashenvale.guide",
-			"goal": "collect 98282.1",
-			"kind": "pack",
-			"title": "Thelgen Rock",
-			"level": 24.6,
-			"mobs": [
-				"8 spawns 26+"
-			],
-			"reason": "Thelgen Rock holds Forever's Highland Lurkers and Horrors (level 28 elites) among the Cave and Leech Stalkers that drop the glands; the step's tip (guide-fixes a2130-thelgen-rock-highland-elites) warns of them and says to pull the stalkers one at a time; 2 of 32 people died in the cave",
-			"evidence": "route level 24.6; 8 spawns 26+; recordings (archive to 2026-11-12): done by 32 people at median 26.82, 2 people died within 60 yd, 10 abandoned"
 		},
 		{
 			"key": "forever/alliance/06-ashenvale.guide|kill 294.1|elite",
@@ -3372,20 +3369,6 @@
 			"evidence": "route level 51 (2026-12-12 review); Mezzir the Howler 55-55; recordings (2026-12-12, 42,220 sessions): done by 57 people (p25 53.9, median 54.7), 3 died within 60 yd (0 by flagged mob), 7 abandoned"
 		},
 		{
-			"key": "forever/alliance/50-60/03-winterspring.guide|interact 5165.1|pack",
-			"guide": "forever/alliance/50-60/03-winterspring.guide",
-			"goal": "interact 5165.1",
-			"kind": "pack",
-			"title": "Shadow Hold braziers",
-			"level": 52,
-			"margin": 0.5,
-			"mobs": [
-				"7 spawns 53+"
-			],
-			"reason": "High spawn density or neutral/sanctuary NPCs around a selectable spot (7 spawns 53+); recordings show players complete it cleanly (41 people, 0 by-mob deaths).",
-			"evidence": "route level 52 (2026-12-12 review); 7 spawns 53+; recordings (2026-12-12, 42,220 sessions): done by 41 people (p25 54.91, median 55.76), 4 died within 60 yd (0 by flagged mob), 5 abandoned"
-		},
-		{
 			"key": "forever/alliance/50-60/03-winterspring.guide|kill 4501.2|elite",
 			"guide": "forever/alliance/50-60/03-winterspring.guide",
 			"goal": "kill 4501.2",
@@ -3485,20 +3468,6 @@
 			"evidence": "route level 55.4 (2026-12-12 review); Terrordale Spirit 59-60 x3; recordings (2026-12-12, 42,220 sessions): done by 45 people (p25 56.65, median 57.23), 0 died within 60 yd (0 by flagged mob), 7 abandoned"
 		},
 		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|collect 5781.1|target",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "collect 5781.1",
-			"kind": "target",
-			"title": "The Undercroft",
-			"level": 55.8,
-			"margin": 1,
-			"mobs": [
-				"Mercutio Filthgorger 57-57"
-			],
-			"reason": "Quest target (Mercutio Filthgorger 57-57) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (32 people, p25 57.2, median 58.85, 4 by-mob deaths).",
-			"evidence": "route level 55.8 (2026-12-12 review); Mercutio Filthgorger 57-57; recordings (2026-12-12, 42,220 sessions): done by 32 people (p25 57.2, median 58.85), 11 died within 60 yd (4 by flagged mob), 2 abandoned"
-		},
-		{
 			"key": "forever/alliance/50-60/04-western-plaguelands.guide|collect 5903.1|elite",
 			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
 			"goal": "collect 5903.1",
@@ -3525,20 +3494,6 @@
 			],
 			"reason": "Nearby higher-level or neutral/sanctuary NPCs (Plagued Swine 60-60 x2) near the spot; recordings show players complete the objective cleanly (32 people, 0 by-mob deaths).",
 			"evidence": "route level 55.6 (2026-12-12 review); Plagued Swine 60-60 x2; recordings (2026-12-12, 42,220 sessions): done by 32 people (p25 56.56, median 57.21), 1 died within 60 yd (0 by flagged mob), 26 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|collect 978.1|rare",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "collect 978.1",
-			"kind": "rare",
-			"title": "Road west: Moontouched Feathers",
-			"level": 56.4,
-			"margin": 0.58,
-			"mobs": [
-				"Azurous 59-59"
-			],
-			"reason": "Rare spawn within 80 yd (Azurous 59-59); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 56.4 (2026-12-12 review); Azurous 59-59; recordings (2026-12-12, 42,220 sessions): done by 57 people (p25 53.9, median 54.7), 0 died within 60 yd (0 by flagged mob), 7 abandoned"
 		},
 		{
 			"key": "forever/alliance/50-60/04-western-plaguelands.guide|complete 6025|elite",
@@ -3593,20 +3548,6 @@
 			],
 			"reason": "Nearby or roaming elite (Fallen Hero 58-60) within 40 yd of a selectable spot; players steer clear during ordinary play (0 by-mob deaths recorded).",
 			"evidence": "route level 54.8 (2026-12-12 review); Fallen Hero 58-60; recordings (2026-12-12, 42,220 sessions): done by 35 people (p25 56.01, median 56.79), 1 died within 60 yd (0 by flagged mob), 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|kill 5082.2|rare",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "kill 5082.2",
-			"kind": "rare",
-			"title": "Frostfire Hot Springs: Threat of the Winterfall",
-			"level": 56.4,
-			"margin": 0.58,
-			"mobs": [
-				"Grizzle Snowpaw 59-59"
-			],
-			"reason": "Rare spawn within 80 yd (Grizzle Snowpaw 59-59); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 56.4 (2026-12-12 review); Grizzle Snowpaw 59-59; recordings (2026-12-12, 42,220 sessions): done by 67 people (p25 54.55, median 55.1), 3 died within 60 yd (0 by flagged mob), 3 abandoned"
 		},
 		{
 			"key": "forever/alliance/50-60/04-western-plaguelands.guide|kill 5097.1|elite",
@@ -3673,34 +3614,6 @@
 			],
 			"reason": "Nearby or roaming elite (Fallen Hero 58-60) within 40 yd of a selectable spot; players steer clear during ordinary play (0 by-mob deaths recorded).",
 			"evidence": "route level 54.6 (2026-12-12 review); Fallen Hero 58-60; recordings (2026-12-12, 42,220 sessions): done by 45 people (p25 56.81, median 57.65), 0 died within 60 yd (0 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|kill 5542.3|target",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "kill 5542.3",
-			"kind": "target",
-			"title": "Plaguewood: Frenzied Plaguehounds",
-			"level": 55.7,
-			"margin": 1,
-			"mobs": [
-				"Frenzied Plaguehound 57-58"
-			],
-			"reason": "Quest target (Frenzied Plaguehound 57-58) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (43 people, p25 56.92, median 57.58, 0 by-mob deaths).",
-			"evidence": "route level 55.7 (2026-12-12 review); Frenzied Plaguehound 57-58; recordings (2026-12-12, 42,220 sessions): done by 43 people (p25 56.92, median 57.58), 1 died within 60 yd (0 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/alliance/50-60/04-western-plaguelands.guide|kill 6023.2|target",
-			"guide": "forever/alliance/50-60/04-western-plaguelands.guide",
-			"goal": "kill 6023.2",
-			"kind": "target",
-			"title": "Radley and Durgen",
-			"level": 55.9,
-			"margin": 1,
-			"mobs": [
-				"Cavalier Durgen 57-57"
-			],
-			"reason": "Quest target (Cavalier Durgen 57-57) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (23 people, p25 56.54, median 57.61, 1 by-mob deaths).",
-			"evidence": "route level 55.9 (2026-12-12 review); Cavalier Durgen 57-57; recordings (2026-12-12, 42,220 sessions): done by 23 people (p25 56.54, median 57.61), 13 died within 60 yd (1 by flagged mob), 0 abandoned"
 		},
 		{
 			"key": "forever/alliance/50-60/04-western-plaguelands.guide|kill 8464.1|rare",
@@ -3880,20 +3793,6 @@
 			"evidence": "route level 6.7; Scarred Crag Boar 9-10; recordings (2026-11-11): done by 27 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
 		},
 		{
-			"key": "forever/alliance/dwarf/01-dun-morogh.guide|collect 418.2|rare",
-			"guide": "forever/alliance/dwarf/01-dun-morogh.guide",
-			"goal": "collect 418.2",
-			"kind": "rare",
-			"title": "The west hills and the Algaz Station",
-			"level": 13.4,
-			"margin": 0.64,
-			"mobs": [
-				"Lord Condar 16-16"
-			],
-			"reason": "Rare spawn within 80 yd (Lord Condar 16-16); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 13.4 (2026-12-12 review); Lord Condar 16-16; recordings (2026-12-12, 42,220 sessions): done by 81 people (p25 13, median 13.59), 3 died within 60 yd (0 by flagged mob), 7 abandoned"
-		},
-		{
 			"key": "forever/alliance/dwarf/01-dun-morogh.guide|kill 319.2|rare",
 			"guide": "forever/alliance/dwarf/01-dun-morogh.guide",
 			"goal": "kill 319.2",
@@ -3951,20 +3850,6 @@
 			],
 			"reason": "a kill-as-you-meet-them step: the player picks which mobs to fight",
 			"evidence": "route level 6.7; Scarred Crag Boar 9-10; recordings (2026-11-11): done by 27 people at 6-12 (median 6), 0 people died within 60 yd, 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/gnome/01-dun-morogh.guide|collect 418.2|rare",
-			"guide": "forever/alliance/gnome/01-dun-morogh.guide",
-			"goal": "collect 418.2",
-			"kind": "rare",
-			"title": "The west hills and the Algaz Station",
-			"level": 13.3,
-			"margin": 0.7,
-			"mobs": [
-				"Lord Condar 16-16"
-			],
-			"reason": "Rare spawn within 80 yd (Lord Condar 16-16); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 13.3 (2026-12-12 review); Lord Condar 16-16; recordings (2026-12-12, 42,220 sessions): done by 81 people (p25 13, median 13.59), 3 died within 60 yd (0 by flagged mob), 7 abandoned"
 		},
 		{
 			"key": "forever/alliance/gnome/01-dun-morogh.guide|kill 319.2|rare",
@@ -4367,34 +4252,6 @@
 			],
 			"reason": "Rare spawn within 80 yd (Blackmoss the Fetid 13-13); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
 			"evidence": "route level 8 (2026-12-12 review); Blackmoss the Fetid 13-13; recordings (2026-12-12, 42,220 sessions): done by 92 people (p25 7.16, median 7.49), 2 died within 60 yd (0 by flagged mob), 0 abandoned"
-		},
-		{
-			"key": "forever/alliance/nightelf/01-teldrassil.guide|collect 923.1|elite",
-			"guide": "forever/alliance/nightelf/01-teldrassil.guide",
-			"goal": "collect 923.1",
-			"kind": "elite",
-			"title": "The Wellspring River",
-			"level": 10.1,
-			"margin": 0.93,
-			"mobs": [
-				"Oakenscowl 9-9"
-			],
-			"reason": "Nearby or roaming elite (Oakenscowl 9-9) within 40 yd of a selectable spot; players steer clear during ordinary play (0 by-mob deaths recorded).",
-			"evidence": "route level 10.1 (2026-12-12 review); Oakenscowl 9-9; recordings (2026-12-12, 42,220 sessions): done by 68 people (p25 10.54, median 11.06), 1 died within 60 yd (0 by flagged mob), 16 abandoned"
-		},
-		{
-			"key": "forever/alliance/nightelf/01-teldrassil.guide|collect 923.1|rare",
-			"guide": "forever/alliance/nightelf/01-teldrassil.guide",
-			"goal": "collect 923.1",
-			"kind": "rare",
-			"title": "The Wellspring River",
-			"level": 10.1,
-			"margin": 0.93,
-			"mobs": [
-				"Blackmoss the Fetid 13-13"
-			],
-			"reason": "Rare spawn (Blackmoss the Fetid 13-13) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 10.1 (2026-12-12 review); Blackmoss the Fetid 13-13; recordings (2026-12-12, 42,220 sessions): done by 68 people (p25 10.54, median 11.06), 2 died within 60 yd (0 by flagged mob), 16 abandoned"
 		},
 		{
 			"key": "forever/alliance/nightelf/01-teldrassil.guide|collect 97977.1|pack",
@@ -4974,89 +4831,6 @@
 			"evidence": "route level 30.6 (2026-12-12 review); Araga 35-35; recordings (2026-12-12, 42,220 sessions): done by 62 people (p25 26.3, median 27.41), 2 died within 60 yd (0 by flagged mob), 23 abandoned"
 		},
 		{
-			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|collect 1148.1|rare",
-			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
-			"goal": "collect 1148.1",
-			"kind": "rare",
-			"title": "Parts of the Swarm",
-			"level": 33.6,
-			"margin": 1.43,
-			"mobs": [
-				"Silithid Ravager 36-37"
-			],
-			"reason": "Rare spawn (Silithid Ravager 36-37 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 33.6 (2026-12-12 review); Silithid Ravager 36-37; recordings (2026-12-12, 42,220 sessions): done by 128 people (p25 32.43, median 33.34), 3 died within 60 yd (1 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|collect 1148.2|rare",
-			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
-			"goal": "collect 1148.2",
-			"kind": "rare",
-			"title": "Parts of the Swarm",
-			"level": 33.6,
-			"margin": 1.43,
-			"mobs": [
-				"Silithid Ravager 36-37"
-			],
-			"reason": "Rare spawn (Silithid Ravager 36-37 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 33.6 (2026-12-12 review); Silithid Ravager 36-37; recordings (2026-12-12, 42,220 sessions): done by 128 people (p25 32.45, median 33.33), 3 died within 60 yd (1 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|collect 1148.3|rare",
-			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
-			"goal": "collect 1148.3",
-			"kind": "rare",
-			"title": "Parts of the Swarm",
-			"level": 33.6,
-			"margin": 1.43,
-			"mobs": [
-				"Silithid Ravager 36-37"
-			],
-			"reason": "Rare spawn (Silithid Ravager 36-37 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 33.6 (2026-12-12 review); Silithid Ravager 36-37; recordings (2026-12-12, 42,220 sessions): done by 129 people (p25 32.41, median 33.33), 3 died within 60 yd (1 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|collect item 5877|rare",
-			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
-			"goal": "collect item 5877",
-			"kind": "rare",
-			"level": 33.7,
-			"margin": 1.29,
-			"mobs": [
-				"Silithid Ravager 36-37 x3"
-			],
-			"reason": "Silithid Ravager (36-37, rare) roams the Rustmaul Dig Site; 0 by-mob deaths.",
-			"evidence": "route level 33.7 (2026-12-12 audit); Silithid Ravager 36-37 x3; recordings (2026-12-12 index, 42,220 sessions): done by 0 (p25 null, median null), deaths 6 (by-mob 0), abandons 0"
-		},
-		{
-			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|kill 1147.2|rare",
-			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
-			"goal": "kill 1147.2",
-			"kind": "rare",
-			"title": "The Rustmaul Dig Site",
-			"level": 33.6,
-			"margin": 1.43,
-			"mobs": [
-				"Silithid Ravager 36-37"
-			],
-			"reason": "Rare spawn (Silithid Ravager 36-37 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 33.6 (2026-12-12 review); Silithid Ravager 36-37; recordings (2026-12-12, 42,220 sessions): done by 130 people (p25 32.39, median 33.3), 3 died within 60 yd (1 by flagged mob), 5 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/04-dustwallow-marsh.guide|kill 1147.3|rare",
-			"guide": "forever/horde/30-40/04-dustwallow-marsh.guide",
-			"goal": "kill 1147.3",
-			"kind": "rare",
-			"title": "The Rustmaul Dig Site",
-			"level": 33.6,
-			"margin": 1.43,
-			"mobs": [
-				"Silithid Ravager 36-37"
-			],
-			"reason": "Rare spawn (Silithid Ravager 36-37) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 33.6 (2026-12-12 review); Silithid Ravager 36-37; recordings (2026-12-12, 42,220 sessions): done by 129 people (p25 32.57, median 33.35), 4 died within 60 yd (0 by flagged mob), 5 abandoned"
-		},
-		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 503.1|rare",
 			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
 			"goal": "collect 503.1",
@@ -5068,34 +4842,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 37.8; Narillasanz 44-44; data change: points Narillasanz(2->12); recordings (2026-11-17): done by 16 (median 38.74), deaths 2, abandons 3"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 642.1|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "collect 642.1",
-			"kind": "rare",
-			"title": "Drywhisker Gorge",
-			"level": 36.5,
-			"margin": 1.46,
-			"mobs": [
-				"Geomancer Flintdagger 40-40"
-			],
-			"reason": "Rare spawn within 80 yd (Geomancer Flintdagger 40-40); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 36.5 (2026-12-12 review); Geomancer Flintdagger 40-40; recordings (2026-12-12, 42,220 sessions): done by 82 people (p25 38.32, median 39.03), 3 died within 60 yd (0 by flagged mob), 26 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|collect 79677.2|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "collect 79677.2",
-			"kind": "rare",
-			"title": "The Drowned Reef: Smuggler's Spice Blend",
-			"level": 37.4,
-			"margin": 1.64,
-			"mobs": [
-				"Prince Nazjak 41-41 x6"
-			],
-			"reason": "Rare spawn (Prince Nazjak 41-41 x6) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 37.4 (2026-12-12 review); Prince Nazjak 41-41 x6; recordings (2026-12-12, 42,220 sessions): done by 29 people (p25 39.2, median 39.49), 5 died within 60 yd (0 by flagged mob), 28 abandoned"
 		},
 		{
 			"key": "forever/horde/30-40/05-arathi-highlands.guide|complete 503|rare",
@@ -5111,76 +4857,6 @@
 			"evidence": "route level 37.8; Narillasanz 44-44; data change: points Narillasanz(2->12); recordings (2026-11-17): done by 0 (median null), deaths 2, abandons 3"
 		},
 		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 569.1|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 569.1",
-			"kind": "rare",
-			"title": "Mosh'Ogg camp",
-			"level": 35.5,
-			"margin": 0.52,
-			"mobs": [
-				"Roloch 38-38"
-			],
-			"reason": "Rare spawn within 80 yd (Roloch 38-38); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 35.5 (2026-12-12 review); Roloch 38-38; recordings (2026-12-12, 42,220 sessions): done by 129 people (p25 36.23, median 37.02), 5 died within 60 yd (0 by flagged mob), 12 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 569.2|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 569.2",
-			"kind": "rare",
-			"title": "Mosh'Ogg camp",
-			"level": 35.5,
-			"margin": 0.52,
-			"mobs": [
-				"Roloch 38-38"
-			],
-			"reason": "Rare spawn within 80 yd (Roloch 38-38); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 35.5 (2026-12-12 review); Roloch 38-38; recordings (2026-12-12, 42,220 sessions): done by 129 people (p25 36.23, median 37.02), 5 died within 60 yd (0 by flagged mob), 12 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 677.1|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 677.1",
-			"kind": "rare",
-			"title": "Witherbark Village",
-			"level": 36.7,
-			"margin": 1.34,
-			"mobs": [
-				"Zalas Witherbark 40-40"
-			],
-			"reason": "Rare spawn within 80 yd (Zalas Witherbark 40-40); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 36.7 (2026-12-12 review); Zalas Witherbark 40-40; recordings (2026-12-12, 42,220 sessions): done by 86 people (p25 33.05, median 37.05), 0 died within 60 yd (0 by flagged mob), 14 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 677.2|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 677.2",
-			"kind": "rare",
-			"title": "Witherbark Village",
-			"level": 36.7,
-			"margin": 1.34,
-			"mobs": [
-				"Zalas Witherbark 40-40 x2"
-			],
-			"reason": "Rare spawn (Zalas Witherbark 40-40 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 36.7 (2026-12-12 review); Zalas Witherbark 40-40 x2; recordings (2026-12-12, 42,220 sessions): done by 87 people (p25 33.05, median 37.05), 5 died within 60 yd (0 by flagged mob), 14 abandoned"
-		},
-		{
-			"key": "forever/horde/30-40/05-arathi-highlands.guide|kill 677.3|rare",
-			"guide": "forever/horde/30-40/05-arathi-highlands.guide",
-			"goal": "kill 677.3",
-			"kind": "rare",
-			"title": "Witherbark Village",
-			"level": 36.7,
-			"margin": 1.34,
-			"mobs": [
-				"Zalas Witherbark 40-40 x3"
-			],
-			"reason": "Rare spawn within 80 yd (Zalas Witherbark 40-40 x3); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 36.7 (2026-12-12 review); Zalas Witherbark 40-40 x3; recordings (2026-12-12, 42,220 sessions): done by 87 people (p25 33.05, median 37.05), 5 died within 60 yd (0 by flagged mob), 14 abandoned"
-		},
-		{
 			"key": "forever/horde/30-40/06-badlands.guide|collect 1108.1|rare",
 			"guide": "forever/horde/30-40/06-badlands.guide",
 			"goal": "collect 1108.1",
@@ -5193,21 +4869,6 @@
 			],
 			"reason": "0.4.1's data changes the points around an unchanged step (players' recorded sightings of a rare along its path, a walking NPC's talk spots, re-derived spawns of the goal's own mobs); no flagged mob became a drop source or target, and the same guides on the 0.4.0.1 data do not raise it",
 			"evidence": "route level 39.1; Anathemus 45-45 x3, Zaricotl 55-56; data change: points Anathemus(1->22) points Zaricotl(3->24); recordings (2026-11-17): done by 32 (median 40.85), deaths 3, abandons 2"
-		},
-		{
-			"key": "forever/horde/30-40/06-badlands.guide|collect 1108.1|target",
-			"guide": "forever/horde/30-40/06-badlands.guide",
-			"goal": "collect 1108.1",
-			"kind": "target",
-			"title": "Stonevault troggs",
-			"level": 38,
-			"margin": 1,
-			"mobs": [
-				"Stonevault Bonesnapper 39-40",
-				"Stonevault Shaman 40-41"
-			],
-			"reason": "Quest target (Stonevault Bonesnapper 39-40, Stonevault Shaman 40-41) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (56 people, p25 39.91, median 40.74, 3 by-mob deaths).",
-			"evidence": "route level 38 (2026-12-12 review); Stonevault Bonesnapper 39-40, Stonevault Shaman 40-41; recordings (2026-12-12, 42,220 sessions): done by 56 people (p25 39.91, median 40.74), 3 died within 60 yd (3 by flagged mob), 15 abandoned"
 		},
 		{
 			"key": "forever/horde/30-40/06-badlands.guide|collect 1419.1|rare",
@@ -5251,20 +4912,6 @@
 			"evidence": "route level 38.6 (level model run-rested, Horde, 2026-11-20); Zaricotl 55-56; recordings (2026-11-20): done by 2 (median 44.11), deaths 0, abandons 15"
 		},
 		{
-			"key": "forever/horde/30-40/06-badlands.guide|collect 711.1|target",
-			"guide": "forever/horde/30-40/06-badlands.guide",
-			"goal": "collect 711.1",
-			"kind": "target",
-			"title": "Rock Elementals",
-			"level": 38,
-			"margin": 1,
-			"mobs": [
-				"Rock Elemental 39-40"
-			],
-			"reason": "Quest target (Rock Elemental 39-40) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (56 people, p25 39.85, median 40.64, 0 by-mob deaths).",
-			"evidence": "route level 38 (2026-12-12 review); Rock Elemental 39-40; recordings (2026-12-12, 42,220 sessions): done by 56 people (p25 39.85, median 40.64), 1 died within 60 yd (0 by flagged mob), 5 abandoned"
-		},
-		{
 			"key": "forever/horde/40-50/01-stranglethorn-vale.guide|collect 1424.1|elite",
 			"guide": "forever/horde/40-50/01-stranglethorn-vale.guide",
 			"goal": "collect 1424.1",
@@ -5293,20 +4940,6 @@
 			"evidence": "route level 38.9 (2026-12-12 review); Tethis 43-43; recordings (2026-12-12, 42,220 sessions): done by 93 people (p25 40.21, median 40.97), 5 died within 60 yd (0 by flagged mob), 24 abandoned"
 		},
 		{
-			"key": "forever/horde/40-50/01-stranglethorn-vale.guide|collect 572.1|target",
-			"guide": "forever/horde/40-50/01-stranglethorn-vale.guide",
-			"goal": "collect 572.1",
-			"kind": "target",
-			"title": "Jungle Stalkers",
-			"level": 38.9,
-			"margin": 1,
-			"mobs": [
-				"Jungle Stalker 40-41"
-			],
-			"reason": "Quest target (Jungle Stalker 40-41) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (93 people, p25 40.21, median 40.97, 4 by-mob deaths).",
-			"evidence": "route level 38.9 (2026-12-12 review); Jungle Stalker 40-41; recordings (2026-12-12, 42,220 sessions): done by 93 people (p25 40.21, median 40.97), 5 died within 60 yd (4 by flagged mob), 24 abandoned"
-		},
-		{
 			"key": "forever/horde/40-50/01-stranglethorn-vale.guide|collect 698.1|over",
 			"guide": "forever/horde/40-50/01-stranglethorn-vale.guide",
 			"goal": "collect 698.1",
@@ -5333,34 +4966,6 @@
 			],
 			"reason": "Nearby or roaming elite (Tethis 43-43) within 40 yd of a selectable spot; players steer clear during ordinary play (0 by-mob deaths recorded).",
 			"evidence": "route level 38.9 (2026-12-12 review); Tethis 43-43; recordings (2026-12-12, 42,220 sessions): done by 87 people (p25 40.22, median 41.16), 5 died within 60 yd (0 by flagged mob), 23 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/01-stranglethorn-vale.guide|kill 196.1|target",
-			"guide": "forever/horde/40-50/01-stranglethorn-vale.guide",
-			"goal": "kill 196.1",
-			"kind": "target",
-			"title": "Jungle Stalkers",
-			"level": 38.9,
-			"margin": 1,
-			"mobs": [
-				"Jungle Stalker 40-41"
-			],
-			"reason": "Quest target (Jungle Stalker 40-41) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (87 people, p25 40.22, median 41.16, 4 by-mob deaths).",
-			"evidence": "route level 38.9 (2026-12-12 review); Jungle Stalker 40-41; recordings (2026-12-12, 42,220 sessions): done by 87 people (p25 40.22, median 41.16), 5 died within 60 yd (4 by flagged mob), 23 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/01b-riverglades.guide|collect 712.1|rare",
-			"guide": "forever/horde/40-50/01b-riverglades.guide",
-			"goal": "collect 712.1",
-			"kind": "rare",
-			"title": "Greater Rock Elementals",
-			"level": 41.9,
-			"margin": 1.06,
-			"mobs": [
-				"Rumbler 45-45"
-			],
-			"reason": "Rare spawn (Rumbler 45-45) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 41.9 (2026-12-12 review); Rumbler 45-45; recordings (2026-12-12, 42,220 sessions): done by 5 people (p25 41.93, median 42.44), 0 died within 60 yd (0 by flagged mob), 8 abandoned"
 		},
 		{
 			"key": "forever/horde/40-50/01b-riverglades.guide|collect 782.1|elite",
@@ -5402,20 +5007,6 @@
 			],
 			"reason": "Ghostmaw (42) and Cavalry Scout Alturin (45) are elites that roam the river and the road nearby, not the goal's mobs: the guide's river and road steps say to let them pass, and Ghostmaw's own quest is a group step. Players do it: 23 people, median level 40.52, where the model has 42.9.",
 			"evidence": "route level 42.9 (Horde level model on the integrated route, the Riverglades after Stranglethorn Vale); Ghostmaw 42-42; recordings (2026-11-15): done by 23 people (median 40.52), 1 people died there, 0 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/01b-riverglades.guide|collect 94535.1|rare",
-			"guide": "forever/horde/40-50/01b-riverglades.guide",
-			"goal": "collect 94535.1",
-			"kind": "rare",
-			"title": "The Bristle Hills",
-			"level": 39.9,
-			"margin": 1.09,
-			"mobs": [
-				"Scaldaron 43-43 x2"
-			],
-			"reason": "Rare spawn (Scaldaron 43-43 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 39.9 (2026-12-12 review); Scaldaron 43-43 x2; recordings (2026-12-12, 42,220 sessions): done by 122 people (p25 41.09, median 42.39), 1 died within 60 yd (0 by flagged mob), 6 abandoned"
 		},
 		{
 			"key": "forever/horde/40-50/01b-riverglades.guide|collect 94961.1|elite",
@@ -5565,48 +5156,6 @@
 			],
 			"reason": "the step's tip warns of Ghostmaw and how to keep clear. Players do it: 14 people, median level 39.1, where the model has 40.6.",
 			"evidence": "route level 40.6 (experimental route choices' model); Ghostmaw 42-42; recordings (2026-11-15): done by 14 people (median 39.1), 1 people died within 60 yd, 2 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/01b-riverglades.guide|kill 94532.1|rare",
-			"guide": "forever/horde/40-50/01b-riverglades.guide",
-			"goal": "kill 94532.1",
-			"kind": "rare",
-			"title": "The Bristle Hills",
-			"level": 39.9,
-			"margin": 1.09,
-			"mobs": [
-				"Scaldaron 43-43 x2"
-			],
-			"reason": "Rare spawn within 80 yd (Scaldaron 43-43 x2); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 39.9 (2026-12-12 review); Scaldaron 43-43 x2; recordings (2026-12-12, 42,220 sessions): done by 122 people (p25 41.09, median 42.39), 2 died within 60 yd (0 by flagged mob), 2 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/01b-riverglades.guide|kill 94532.2|rare",
-			"guide": "forever/horde/40-50/01b-riverglades.guide",
-			"goal": "kill 94532.2",
-			"kind": "rare",
-			"title": "The Bristle Hills",
-			"level": 39.9,
-			"margin": 1.09,
-			"mobs": [
-				"Scaldaron 43-43 x2"
-			],
-			"reason": "Rare spawn (Scaldaron 43-43 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 39.9 (2026-12-12 review); Scaldaron 43-43 x2; recordings (2026-12-12, 42,220 sessions): done by 123 people (p25 41.07, median 42.38), 3 died within 60 yd (0 by flagged mob), 2 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/01b-riverglades.guide|kill 94532.3|rare",
-			"guide": "forever/horde/40-50/01b-riverglades.guide",
-			"goal": "kill 94532.3",
-			"kind": "rare",
-			"title": "The Bristle Hills",
-			"level": 39.9,
-			"margin": 1.09,
-			"mobs": [
-				"Scaldaron 43-43 x2"
-			],
-			"reason": "Rare spawn (Scaldaron 43-43 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 39.9 (2026-12-12 review); Scaldaron 43-43 x2; recordings (2026-12-12, 42,220 sessions): done by 123 people (p25 41.05, median 42.36), 1 died within 60 yd (0 by flagged mob), 2 abandoned"
 		},
 		{
 			"key": "forever/horde/40-50/01b-riverglades.guide|kill 94672.1|elite",
@@ -5761,62 +5310,6 @@
 			"evidence": "route level 44.4 (level model run-rested, Horde, 2026-11-20); Methuselah Crab 60-60 x2; recordings (2026-11-20): done by 7 (median 46.33), deaths 0, abandons 1"
 		},
 		{
-			"key": "forever/horde/40-50/02-feralas.guide|collect 2822.1|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "collect 2822.1",
-			"kind": "rare",
-			"title": "Feral Scar Vale yetis",
-			"level": 44.7,
-			"margin": 1.28,
-			"mobs": [
-				"Bloodroar the Stalker 48-48"
-			],
-			"reason": "Rare spawn within 80 yd (Bloodroar the Stalker 48-48); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 44.7 (2026-12-12 review); Bloodroar the Stalker 48-48; recordings (2026-12-12, 42,220 sessions): done by 70 people (p25 46.44, median 47.38), 1 died within 60 yd (0 by flagged mob), 7 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|collect 2987.1|elite",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "collect 2987.1",
-			"kind": "elite",
-			"title": "Gordunni Outpost",
-			"level": 44.2,
-			"margin": 0.81,
-			"mobs": [
-				"Ohk'zi 43-43"
-			],
-			"reason": "Nearby or roaming elite (Ohk'zi 43-43) within 40 yd of a selectable spot; players steer clear during ordinary play (0 by-mob deaths recorded).",
-			"evidence": "route level 44.2 (2026-12-12 review); Ohk'zi 43-43; recordings (2026-12-12, 42,220 sessions): done by 71 people (p25 45.52, median 46.56), 0 died within 60 yd (0 by flagged mob), 8 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|collect 573.2|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "collect 573.2",
-			"kind": "rare",
-			"title": "The Cape of Stranglethorn: kill these as you meet them",
-			"level": 42.1,
-			"margin": 0.89,
-			"mobs": [
-				"Lord Sakrasis 45-45"
-			],
-			"reason": "Rare spawn (Lord Sakrasis 45-45) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 42.1 (2026-12-12 review); Lord Sakrasis 45-45; recordings (2026-12-12, 42,220 sessions): done by 46 people (p25 45.14, median 45.72), 0 died within 60 yd (0 by flagged mob), 10 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|collect 617.1|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "collect 617.1",
-			"kind": "rare",
-			"title": "The Cape of Stranglethorn: kill these as you meet them",
-			"level": 42.1,
-			"margin": 0.89,
-			"mobs": [
-				"Lord Sakrasis 45-45"
-			],
-			"reason": "Rare spawn (Lord Sakrasis 45-45) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 42.1 (2026-12-12 review); Lord Sakrasis 45-45; recordings (2026-12-12, 42,220 sessions): done by 54 people (p25 44.76, median 45.65), 1 died within 60 yd (0 by flagged mob), 14 abandoned"
-		},
-		{
 			"key": "forever/horde/40-50/02-feralas.guide|collect 698.1|over",
 			"guide": "forever/horde/40-50/02-feralas.guide",
 			"goal": "collect 698.1",
@@ -5844,20 +5337,6 @@
 			"evidence": "route level 44.4 (level model run-rested, Horde, 2026-11-20); Methuselah Crab 60-60 x7; recordings (2026-11-20): done by 7 (median 46.31), deaths 0, abandons 0"
 		},
 		{
-			"key": "forever/horde/40-50/02-feralas.guide|collect 8365.1|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "collect 8365.1",
-			"kind": "rare",
-			"title": "Lost Rigger Cove: kill these as you meet them",
-			"level": 43.7,
-			"margin": 1.29,
-			"mobs": [
-				"Kregg Keelhaul 47-47"
-			],
-			"reason": "Rare spawn within 80 yd (Kregg Keelhaul 47-47); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 43.7 (2026-12-12 review); Kregg Keelhaul 47-47; recordings (2026-12-12, 42,220 sessions): done by 75 people (p25 45.57, median 46.41), 16 died within 60 yd (0 by flagged mob), 10 abandoned"
-		},
-		{
 			"key": "forever/horde/40-50/02-feralas.guide|kill 1426.1|over",
 			"guide": "forever/horde/40-50/02-feralas.guide",
 			"goal": "kill 1426.1",
@@ -5869,146 +5348,6 @@
 			],
 			"reason": "a level 60 roamer players give room to: the Methuselah Crab walks the south-east strand, and the strand step's tip warns about it.",
 			"evidence": "route level 44.4 (level model run-rested, Horde, 2026-11-20); Methuselah Crab 60-60 x2; recordings (2026-11-20): done by 7 (median 46.4), deaths 1, abandons 0"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 2975.1|elite",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 2975.1",
-			"kind": "elite",
-			"title": "Gordunni Outpost",
-			"level": 44.2,
-			"margin": 0.81,
-			"mobs": [
-				"Ohk'zi 43-43"
-			],
-			"reason": "Elite spawn (Ohk'zi 43-43) patrols near quest area: avoidable with normal pulling and verified in recordings.",
-			"evidence": "route level 44.2 (2026-12-12 review); Ohk'zi 43-43; recordings (2026-12-12, 42,220 sessions): done by 72 people (p25 45.64, median 46.74), 0 died within 60 yd (0 by flagged mob), 8 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 2975.3|elite",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 2975.3",
-			"kind": "elite",
-			"title": "Gordunni Outpost",
-			"level": 44.2,
-			"margin": 0.81,
-			"mobs": [
-				"Ohk'zi 43-43"
-			],
-			"reason": "Elite spawn (Ohk'zi 43-43) patrols near quest area: avoidable with normal pulling and verified in recordings.",
-			"evidence": "route level 44.2 (2026-12-12 review); Ohk'zi 43-43; recordings (2026-12-12, 42,220 sessions): done by 72 people (p25 45.64, median 46.76), 0 died within 60 yd (0 by flagged mob), 8 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 573.1|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 573.1",
-			"kind": "rare",
-			"title": "The Cape of Stranglethorn: kill these as you meet them",
-			"level": 42.1,
-			"margin": 0.89,
-			"mobs": [
-				"Lord Sakrasis 45-45"
-			],
-			"reason": "Rare spawn (Lord Sakrasis 45-45) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 42.1 (2026-12-12 review); Lord Sakrasis 45-45; recordings (2026-12-12, 42,220 sessions): done by 48 people (p25 45.01, median 45.69), 1 died within 60 yd (0 by flagged mob), 10 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 8366.1|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 8366.1",
-			"kind": "rare",
-			"title": "Lost Rigger Cove: kill these as you meet them",
-			"level": 43.7,
-			"margin": 1.29,
-			"mobs": [
-				"Kregg Keelhaul 47-47"
-			],
-			"reason": "Rare spawn within 80 yd (Kregg Keelhaul 47-47); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 43.7 (2026-12-12 review); Kregg Keelhaul 47-47; recordings (2026-12-12, 42,220 sessions): done by 74 people (p25 45.57, median 46.44), 7 died within 60 yd (0 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 8366.2|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 8366.2",
-			"kind": "rare",
-			"title": "Lost Rigger Cove: kill these as you meet them",
-			"level": 43.7,
-			"margin": 1.29,
-			"mobs": [
-				"Kregg Keelhaul 47-47"
-			],
-			"reason": "Rare spawn within 80 yd (Kregg Keelhaul 47-47); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 43.7 (2026-12-12 review); Kregg Keelhaul 47-47; recordings (2026-12-12, 42,220 sessions): done by 74 people (p25 45.57, median 46.42), 15 died within 60 yd (0 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 8366.3|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 8366.3",
-			"kind": "rare",
-			"title": "Lost Rigger Cove: kill these as you meet them",
-			"level": 43.7,
-			"margin": 1.29,
-			"mobs": [
-				"Kregg Keelhaul 47-47"
-			],
-			"reason": "Rare spawn (Kregg Keelhaul 47-47) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 43.7 (2026-12-12 review); Kregg Keelhaul 47-47; recordings (2026-12-12, 42,220 sessions): done by 74 people (p25 45.59, median 46.42), 18 died within 60 yd (0 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/02-feralas.guide|kill 8366.4|rare",
-			"guide": "forever/horde/40-50/02-feralas.guide",
-			"goal": "kill 8366.4",
-			"kind": "rare",
-			"title": "Lost Rigger Cove: kill these as you meet them",
-			"level": 43.7,
-			"margin": 1.29,
-			"mobs": [
-				"Kregg Keelhaul 47-47"
-			],
-			"reason": "Rare spawn (Kregg Keelhaul 47-47) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 43.7 (2026-12-12 review); Kregg Keelhaul 47-47; recordings (2026-12-12, 42,220 sessions): done by 74 people (p25 45.59, median 46.44), 21 died within 60 yd (0 by flagged mob), 6 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/05-the-hinterlands.guide|collect 3442.2|rare",
-			"guide": "forever/horde/40-50/05-the-hinterlands.guide",
-			"goal": "collect 3442.2",
-			"kind": "rare",
-			"title": "Searing Gorge: Heavy War Golems (Cauldron rim)",
-			"level": 47.1,
-			"margin": 0.89,
-			"mobs": [
-				"Slave Master Blackheart 50-50"
-			],
-			"reason": "Rare spawn (Slave Master Blackheart 50-50) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 47.1 (2026-12-12 review); Slave Master Blackheart 50-50; recordings (2026-12-12, 42,220 sessions): done by 66 people (p25 49.15, median 50.06), 7 died within 60 yd (0 by flagged mob), 3 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/05-the-hinterlands.guide|collect 580.1|rare",
-			"guide": "forever/horde/40-50/05-the-hinterlands.guide",
-			"goal": "collect 580.1",
-			"kind": "rare",
-			"title": "The Overlook Cliffs: kill these as you meet them",
-			"level": 47.8,
-			"margin": 1.23,
-			"mobs": [
-				"Ironback 51-51"
-			],
-			"reason": "Rare spawn within 80 yd (Ironback 51-51); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
-			"evidence": "route level 47.8 (2026-12-12 review); Ironback 51-51; recordings (2026-12-12, 42,220 sessions): done by 46 people (p25 49.81, median 50.29), 1 died within 60 yd (0 by flagged mob), 11 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/05-the-hinterlands.guide|collect 7722.1|rare",
-			"guide": "forever/horde/40-50/05-the-hinterlands.guide",
-			"goal": "collect 7722.1",
-			"kind": "rare",
-			"title": "Searing Gorge: kill these as you meet them",
-			"level": 47.1,
-			"margin": 0.89,
-			"mobs": [
-				"Slave Master Blackheart 50-50"
-			],
-			"reason": "Rare spawn (Slave Master Blackheart 50-50 x2) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 47.1 (2026-12-12 review); Slave Master Blackheart 50-50; recordings (2026-12-12, 42,220 sessions): done by 55 people (p25 49.02, median 49.72), 22 died within 60 yd (0 by flagged mob), 16 abandoned"
 		},
 		{
 			"key": "forever/horde/40-50/05-the-hinterlands.guide|collect 7728.2|elite",
@@ -6024,62 +5363,6 @@
 			],
 			"reason": "Searing Gorge Slag Pit elites near quest objective: step tips warn about patrols and Overseer Maltorius, and recordings confirm solo completion.",
 			"evidence": "route level 47.6 (2026-12-12 review); Dark Iron Sentry 48-48, Clunk 48-48; recordings (2026-12-12, 42,220 sessions): done by 58 people (p25 49.12, median 49.76), 6 died within 60 yd (1 by flagged mob), 13 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/05-the-hinterlands.guide|kill 7723.1|rare",
-			"guide": "forever/horde/40-50/05-the-hinterlands.guide",
-			"goal": "kill 7723.1",
-			"kind": "rare",
-			"title": "Searing Gorge: Heavy War Golems (Cauldron rim)",
-			"level": 47.1,
-			"margin": 0.89,
-			"mobs": [
-				"Slave Master Blackheart 50-50"
-			],
-			"reason": "Rare spawn (Slave Master Blackheart 50-50) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 47.1 (2026-12-12 review); Slave Master Blackheart 50-50; recordings (2026-12-12, 42,220 sessions): done by 66 people (p25 48.92, median 49.62), 7 died within 60 yd (0 by flagged mob), 9 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/05-the-hinterlands.guide|kill 7727.1|rare",
-			"guide": "forever/horde/40-50/05-the-hinterlands.guide",
-			"goal": "kill 7727.1",
-			"kind": "rare",
-			"title": "Searing Gorge: kill these as you meet them",
-			"level": 47.1,
-			"margin": 0.89,
-			"mobs": [
-				"Slave Master Blackheart 50-50"
-			],
-			"reason": "Rare spawn (Slave Master Blackheart 50-50) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 47.1 (2026-12-12 review); Slave Master Blackheart 50-50; recordings (2026-12-12, 42,220 sessions): done by 57 people (p25 49.11, median 49.82), 2 died within 60 yd (0 by flagged mob), 11 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/05-the-hinterlands.guide|kill 7729.1|rare",
-			"guide": "forever/horde/40-50/05-the-hinterlands.guide",
-			"goal": "kill 7729.1",
-			"kind": "rare",
-			"title": "The Cauldron's slavers",
-			"level": 47,
-			"margin": 0.99,
-			"mobs": [
-				"Slave Master Blackheart 50-50"
-			],
-			"reason": "Rare spawn (Slave Master Blackheart 50-50) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 47 (2026-12-12 review); Slave Master Blackheart 50-50; recordings (2026-12-12, 42,220 sessions): done by 63 people (p25 48.8, median 49.59), 6 died within 60 yd (0 by flagged mob), 8 abandoned"
-		},
-		{
-			"key": "forever/horde/40-50/05-the-hinterlands.guide|kill 7729.2|rare",
-			"guide": "forever/horde/40-50/05-the-hinterlands.guide",
-			"goal": "kill 7729.2",
-			"kind": "rare",
-			"title": "The Cauldron's slavers",
-			"level": 47,
-			"margin": 0.99,
-			"mobs": [
-				"Slave Master Blackheart 50-50"
-			],
-			"reason": "Rare spawn (Slave Master Blackheart 50-50) near quest area: seldom up, easy to avoid, and verified safe in recordings.",
-			"evidence": "route level 47 (2026-12-12 review); Slave Master Blackheart 50-50; recordings (2026-12-12, 42,220 sessions): done by 63 people (p25 48.8, median 49.61), 6 died within 60 yd (0 by flagged mob), 8 abandoned"
 		},
 		{
 			"key": "forever/horde/40-50/06-azshara.guide|collect 3127.1|elite",
@@ -6267,20 +5550,6 @@
 			],
 			"reason": "Rare spawn within 80 yd (Gruff 57-57); rarely up and avoidable in normal play (0 by-mob deaths recorded).",
 			"evidence": "route level 50.4 (2026-12-12 review); Gruff 57-57; recordings (2026-12-12, 42,220 sessions): done by 53 people (p25 51.93, median 52.43), 0 died within 60 yd (0 by flagged mob), 1 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/01-un-goro-crater.guide|collect 4289.3|target",
-			"guide": "forever/horde/50-60/01-un-goro-crater.guide",
-			"goal": "collect 4289.3",
-			"kind": "target",
-			"title": "Gorillas",
-			"level": 51,
-			"margin": 1,
-			"mobs": [
-				"Un'Goro Thunderer 52-53"
-			],
-			"reason": "Quest target (Un'Goro Thunderer 52-53) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (60 people, p25 52.7, median 53.2, 2 by-mob deaths).",
-			"evidence": "route level 51 (2026-12-12 review); Un'Goro Thunderer 52-53; recordings (2026-12-12, 42,220 sessions): done by 60 people (p25 52.7, median 53.2), 5 died within 60 yd (2 by flagged mob), 4 abandoned"
 		},
 		{
 			"key": "forever/horde/50-60/01-un-goro-crater.guide|kill 4145.3|elite",
@@ -6535,20 +5804,6 @@
 			"evidence": "route level 54.9 (2026-12-12 review); Foreman Marcrid 58-58; recordings (2026-12-12, 42,220 sessions): done by 47 people (p25 53.77, median 54.38), 0 died within 60 yd (0 by flagged mob), 4 abandoned"
 		},
 		{
-			"key": "forever/horde/50-60/04-azshara.guide|kill 5082.2|target",
-			"guide": "forever/horde/50-60/04-azshara.guide",
-			"goal": "kill 5082.2",
-			"kind": "target",
-			"title": "Frostfire Hot Springs: Den Watchers",
-			"level": 53.9,
-			"margin": 1,
-			"mobs": [
-				"Winterfall Den Watcher 55-56"
-			],
-			"reason": "Quest target (Winterfall Den Watcher 55-56) sits 2 levels above the modelled arrival level; recordings confirm solo completion at this point (43 people, p25 54.08, median 55.17, 0 by-mob deaths).",
-			"evidence": "route level 53.9 (2026-12-12 review); Winterfall Den Watcher 55-56; recordings (2026-12-12, 42,220 sessions): done by 43 people (p25 54.08, median 55.17), 1 died within 60 yd (0 by flagged mob), 8 abandoned"
-		},
-		{
 			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|collect 5544.1|over",
 			"guide": "forever/horde/50-60/05-eastern-plaguelands.guide",
 			"goal": "collect 5544.1",
@@ -6561,19 +5816,6 @@
 			],
 			"reason": "Nearby higher-level or neutral/sanctuary NPCs (Terrordale Spirit 59-60 x3) near the spot; recordings show players complete the objective cleanly (34 people, 0 by-mob deaths).",
 			"evidence": "route level 55.6 (2026-12-12 review); Terrordale Spirit 59-60 x3; recordings (2026-12-12, 42,220 sessions): done by 34 people (p25 56.36, median 57.77), 0 died within 60 yd (0 by flagged mob), 7 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|collect 6164.1|over",
-			"guide": "forever/horde/50-60/05-eastern-plaguelands.guide",
-			"goal": "collect 6164.1",
-			"kind": "over",
-			"title": "Terrordale: kill these as you meet them",
-			"level": 55.7,
-			"mobs": [
-				"Plagued Swine 60-60 x2"
-			],
-			"reason": "the Plagued Swine (60) of Terrordale's farms are neutral critters, not the goal's mobs: players' recordings meet them as neutral and never as hostile.",
-			"evidence": "route level 55.7 (Horde level model on the integrated route); Plagued Swine 60-60 x2; recordings (2026-11-15): npc 16117 seen neutral by 2 people, never hostile, never killed; the goal done by 1 people (median 54.48)"
 		},
 		{
 			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|collect item 15447|elite",
@@ -6697,19 +5939,6 @@
 			],
 			"reason": "Nearby higher-level or neutral/sanctuary NPCs (Scourge Champion 59-60 x2) near the spot; recordings show players complete the objective cleanly (15 people, 0 by-mob deaths).",
 			"evidence": "route level 55.8 (2026-12-12 review); Scourge Champion 59-60 x2; recordings (2026-12-12, 42,220 sessions): done by 15 people (p25 56.65, median 57.87), 0 died within 60 yd (0 by flagged mob), 11 abandoned"
-		},
-		{
-			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|kill 5211|pack",
-			"guide": "forever/horde/50-60/05-eastern-plaguelands.guide",
-			"goal": "kill 5211",
-			"kind": "pack",
-			"title": "Corin's Crossing",
-			"level": 55.7,
-			"mobs": [
-				"11 spawns 57+"
-			],
-			"reason": "group reason: flagged unchanged since 0.4.4's release run, when the stale baseline (#4853) let it ship unreviewed; inherited, not caused by 0.4.5 (no guide change, no level-model drop at this goal)",
-			"evidence": "PENDING per-row recordings evidence (0.4.5 release review, 8 Dec; follow-up after the RC). route level 55.7 (0.4.4 model 55.41); 11 spawns 57+; flagged at 0.4.3.1: False; NEW at 0.4.4's release run"
 		},
 		{
 			"key": "forever/horde/50-60/05-eastern-plaguelands.guide|kill 5542.1|elite",

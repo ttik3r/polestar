@@ -13467,7 +13467,7 @@ R("npc", 276797, 279414, [[
 278875	Ángel de la Resurrección
 279414	Centinela de Hyjal
 ]])
-R("object", 31, 142181, [[
+R("object", 31, 142179, [[
 
 31	Estatua de león antigua
 32	Cofre sumergido
@@ -13663,6 +13663,7 @@ R("object", 31, 142181, [[
 3239	Cofre de Benedict
 3240	Huevos de colazote
 3290	Saco de provisiones robado
+3524	La semilla del Demonio
 3525	El Altar de Fuego
 3640	Champiñón cargado
 3642	Botín de Kolkar
@@ -13968,10 +13969,10 @@ R("object", 31, 142181, [[
 142145	Gromsanguina
 142151	Barrica sellada
 142179	Glorieta de Solarsal
-142181	Cargamento robado
 ]])
-R("object", 142184, 180683, [[
+R("object", 142181, 180669, [[
 
+142181	Cargamento robado
 142184	Cofre del Capitán
 142185	Llama de Byltan
 142186	Llama de Lahassa
@@ -14139,6 +14140,7 @@ R("object", 142184, 180683, [[
 173016	Fosa de lava de Borstan
 173018	Indumentarias Magar
 173161	Cabaña de Brezo
+173222	Casa de subastas de Orgrimmar
 173232	Diseños de herrería
 173234	Diseños de herrería
 173265	Letrina de madera
@@ -14470,11 +14472,11 @@ R("object", 142184, 180683, [[
 180666	Dracónico para torpes
 180667	Dracónico para torpes
 180669	Vorágine espiral
+]])
+R("object", 180682, 701788, [[
+
 180682	Banco de bocanegras grasos
 180683	Banco de pargos de fuego
-]])
-R("object", 180684, 701788, [[
-
 180684	Banco de sabiolas superior
 180685	Restos de un naufragio
 180690	Arca del escarabajo grande

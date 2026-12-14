@@ -8,8 +8,8 @@
 return {
 	-- Guide
 	-- {area:2057} Scholomance · {item:20134} Skyfury Helm
-	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "",
-	["200 faction reputation"] = "",
+	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "60레벨 {area:2057} 전투로 진영 평판과 경험치를 얻습니다. {item:20134}은(는) Forever에서 삭제되었을 수 있습니다.",
+	["200 faction reputation"] = "진영 평판 200",
 
 	-- Step 1: Sagorne Creststrider
 	-- {npc:13417} Sagorne Creststrider · {object:172957} Valley of Wisdom

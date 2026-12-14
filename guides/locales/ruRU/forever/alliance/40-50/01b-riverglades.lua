@@ -126,8 +126,6 @@ return {
 	["{quest:94879}, for later in this guide"] = "{quest:94879}, понадобится позже в этом гайде",
 	-- {npc:259863} Cassandra Wheeler · {quest:95330} Love Thy Neighbor · {area:16736} Turner's Logging Camp
 	["{npc:259863}, by the inn: {quest:95330}, for {area:16736} later in this guide"] = "{npc:259863}, у таверны: {quest:95330}, для локации {area:16736} позже в этом гайде",
-	-- {npc:257595} Barracks Master Harlan
-	["{npc:257595}, at the inn"] = "{npc:257595}, в таверне",
 
 	-- Step 26: The cathedral
 	["The cathedral"] = "Собор",
@@ -551,12 +549,12 @@ return {
 	["Plant a {item:268505} on the northern ship"] = "Установите {item:268505} на северном корабле",
 
 	-- Step 105: Powderfuse Port
-	-- {area:16724} Farholde Keep
-	["Down to the port to hand in Whizzbuzz's ship jobs, then head back to {area:16724} (your Hearthstone is set at {area:16724}'s inn)."] = "",
+	-- {area:16724} Farholde Keep · {area:144} Thelsamar · {zone:1418} Badlands
+	["Down to the port to hand in Whizzbuzz's ship jobs, then ride back to {area:16724} (keep your Hearthstone at {area:144} for the {zone:1418} guide)."] = "",
 
 	-- Step 106: Farholde Keep
 	-- {area:16724} Farholde Keep · {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall
-	["Your Hearthstone is set at {area:16724}'s inn: hearth back to the inn, then turn in to {npc:260070} on the way in and {npc:257558} and {npc:257591} in the keep."] = "",
+	["Back to {area:16724}: turn in to {npc:260070} on the way in, then {npc:257558} and {npc:257591} in the keep."] = "",
 
 	-- Step 108: Demar Brant
 	-- {quest:94893} Delivering Closure · {npc:278088} Abigail Lawson · {zone:1453} Stormwind
@@ -643,6 +641,7 @@ return {
 	-- ["the {object:707245} poster"] = "объявление «{object:707245}»",
 	-- ["{item:17028}, from {npc:272437}"] = "{item:17028} – у NPC {npc:272437}",
 	-- ["{item:268505}, the southern ship"] = "{item:268505}, южный корабль",
+	-- ["{npc:257595}, at the inn"] = "{npc:257595}, в таверне",
 	-- ["{npc:260026} waits beside the road east of the pass."] = "{npc:260026} ждет у дороги к востоку от перевала.",
 	-- ["{npc:262031} keeps the old cathedral at the south-west corner of {area:16724}. The bats roost in its upper floor; {npc:272437} hands out the holy candles beside it; the graves are in the chapel graveyard.\n{npc:271742}, an elite of level 53, stands in the cathedral: he leaves you be, so never attack him, and pull the bats away from him."] = "{npc:262031} присматривает за старым собором в юго-западном углу локации {area:16724}. Летучие мыши гнездятся на его верхнем этаже; {npc:272437} раздает святые свечи рядом с ним; могилы – на кладбище у часовни.\n{npc:271742}, элита 53-го уровня, стоит в соборе: он вас не тронет, поэтому никогда не атакуйте его и уводите летучих мышей подальше от него.",
 	-- ["{object:621813}: bury the mementos"] = "{object:621813}: закопайте памятные вещи",

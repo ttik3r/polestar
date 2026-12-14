@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1434} Stranglethorn Vale · {zone:1435} Swamp of Sorrows · {zone:1458} Undercity · {area:287} Hillsbrad · {zone:1416} Alterac Mountains · {zone:1417} Arathi Highlands
-	["{zone:1434} and the {zone:1435} first, then the {zone:1458}, {area:287}, {zone:1416} and {zone:1417}."] = "",
+	["{zone:1434} and the {zone:1435} first, then the {zone:1458}, {area:287}, {zone:1416} and {zone:1417}."] = "Zuerst {zone:1434} und {zone:1435}, dann {zone:1458}, {area:287}, {zone:1416} und {zone:1417}.",
 
 	-- Step 1: Zeppelin to Grom'gol
 	-- {object:3202} Grom'gol (no name in this language: may be words)

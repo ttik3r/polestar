@@ -1478,11 +1478,12 @@ describe('shared-zones: Mount Hyjal and Shen\'dralas', () => {
 		assert.ok(Math.abs(list[c96302].goal.x - 70.7) < 0.3 && Math.abs(list[c96302].goal.y - 40.5) < 0.3, 'Arch Absolution at Archimonde\'s remains');
 	});
 
-	test('forever/50-60/mount-hyjal.guide: binds at Summit of Eternity and returns to Tiala Whitemane without a hearth goal', { skip }, () => {
+	test('forever/50-60/mount-hyjal.guide: keeps Everlook bind without Summit of Eternity and returns to Tiala Whitemane without a hearth goal', { skip }, () => {
 		const list = goals('forever/50-60/mount-hyjal.guide');
-		const bind = at(list, 'sethome Summit of Eternity', (g) => g.t === 'sethome' && g.location === 'Summit of Eternity');
+		const everlook = at(list, 'sethome Everlook', (g) => g.t === 'sethome' && g.location === 'Everlook');
+		assert.ok(!list.some(({ goal }) => goal.t === 'sethome' && goal.location === 'Summit of Eternity'), 'does not overwrite Everlook with Summit of Eternity');
 		const tiala = at(list, 'turnin 90647', is('turnin', 90647));
-		assert.ok(bind < tiala, 'binds at Summit of Eternity before returning to Tiala Whitemane');
+		assert.ok(everlook < tiala, 'binds at Everlook on entry before returning to Tiala Whitemane');
 		assert.ok(!list.some(({ goal }) => goal.t === 'hearth'), 'no hearth goal (0.3.3 rule: the arrow decides)');
 	});
 

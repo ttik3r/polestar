@@ -234,7 +234,7 @@ return {
 	["Finish the {quest:153}"] = "",
 	-- {area:108} Sentinel Hill
 	-- plural, as words: Defias Smugglers = {npc:95} Defias Smuggler
-	["Still short of fifteen? Defias Smugglers and Trappers camp in the fields west of {area:108}, away from Vultros."] = "",
+	["Still short of fifteen? Defias Smugglers and Trappers camp in the fields west of {area:108}, away from Vultros."] = "아직 15레벨이 안 되었나요? 데피아즈단 밀수업자와 덫사냥꾼이 {area:108} 서쪽 들판에 벌트로스에서 떨어진 곳에 야영하고 있습니다.",
 
 	-- Step 45: Sentinel Hill
 	-- {npc:266} Wiley the Black · {area:69} Lakeshire

@@ -86,7 +86,8 @@ return {
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
-	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "{skill:185} beceri seviyesi 285 veya üstü olan aşçılar: az önce Hearthstone'unu bağladığın hancı {npc:15174}, Twilight's Hammer'ın kum solucanı tarifi hakkında haber istiyor; yemek kitabı Hold'un batısındaki karakolda, bu rehberin daha sonra gideceği yerde.",
+	-- was: ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "{skill:185} beceri seviyesi 285 veya üstü olan aşçılar: az önce Hearthstone'unu bağladığın hancı {npc:15174}, Twilight's Hammer'ın kum solucanı tarifi hakkında haber istiyor; yemek kitabı Hold'un batısındaki karakolda, bu rehberin daha sonra gideceği yerde."
+	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "",
 
 	-- Step 18: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
@@ -291,6 +292,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "{zone:2482}'dan dönüşte: {npc:9299}, {npc:7583} ve Pestlezugg için {area:2255}'tan {area:976}'a uç, ardından {area:541}'a ve {zone:1451} bölgesine devam et.",
+	-- ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "{skill:185} beceri seviyesi 285 veya üstü olan aşçılar: az önce Hearthstone'unu bağladığın hancı {npc:15174}, Twilight's Hammer'ın kum solucanı tarifi hakkında haber istiyor; yemek kitabı Hold'un batısındaki karakolda, bu rehberin daha sonra gideceği yerde.",
 	-- ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "{quest:3942} görevini elinde tut: {npc:9116}, {area:2479}'de, son rehberin {zone:1448} geçişinde.",
 	-- ["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "{area:976}'daki goblin kız {npc:7583} üzerinde {item:12928}'yi kullan. {npc:10977} ve {npc:10978} rotanın ilerisinde korkutulacak.",
 	-- ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Önce {area:976}, ardından {zone:1451}, Un'Goro ve {zone:1446}'e dönüş.",

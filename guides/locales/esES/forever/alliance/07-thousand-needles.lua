@@ -7,8 +7,6 @@
 -- The comments are rewritten by sync.
 return {
 	-- Step 2: Darkshire
-	-- {npc:6790} Innkeeper Trelayne
-	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, Mesón del Cuervo Escarlata",
 	-- {npc:840} Watcher Backus · {area:42} Darkshire
 	["{npc:840}, at the north entrance of town; walks around {area:42}: look inside the circle on the map"] = "{npc:840}, en la entrada norte del pueblo; recorre {area:42}: busca dentro del círculo del mapa",
 
@@ -106,8 +104,8 @@ return {
 	-- Step 20: Back to Darkshire
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "Vuelta a {area:42}",
-	-- {area:42} Darkshire · {npc:311} Sven Yorgen · {zone:1431} Duskwood
-	["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "Usa la piedra de hogar para volver a {area:42} (vinculada al inicio de esta guía): el campamento de {npc:311} está en el extremo oeste de {zone:1431}.",
+	-- {area:42} Darkshire · {area:150} Menethil Harbor
+	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "",
 	-- {npc:263} Lord Ello Ebonlocke
 	["{npc:263}, in the town hall"] = "{npc:263}, en el ayuntamiento",
 	-- {npc:268} Sirra Von'Indi
@@ -157,6 +155,7 @@ return {
 	-- ["From Theramore follow the road west out of Dustwallow into the {zone:1413} and south along it; give {area:378} a wide berth. {area:485} at the {zone:1413}' south end takes you down into {zone:1441}. The journal lies at the foot of the lift."] = "Desde Theramore sigue el camino al oeste, sal del Marjal Revolcafango, entra en {zone:1413} y baja al sur por él; mantente bien lejos de {area:378}. {area:485}, en el extremo sur de {zone:1413}, te baja a {zone:1441}. El diario está al pie del elevador.",
 	-- ["From {npc:352} in {zone:1453}"] = "De {npc:352}, en {zone:1453}",
 	-- ["Head south-west from {area:42} to the ogre mound. {object:119} sits in the camp at its entrance; Splinter Fist ogres guard it."] = "Ve al suroeste desde {area:42} hasta el túmulo de los ogros. {object:119} está en el campamento de la entrada; lo vigilan ogros Puñastilla.",
+	-- ["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "Usa la piedra de hogar para volver a {area:42} (vinculada al inicio de esta guía): el campamento de {npc:311} está en el extremo oeste de {zone:1431}.",
 	-- ["Her house stands on the hill south-east of {area:42}."] = "Su casa está en la colina al sureste de {area:42}.",
 	-- ["Nightbane Shadow Weavers"] = "Tejesombras Nocturnos",
 	-- ["Nightbane Vile Fangs and the {npc:511}"] = "Colmilloviles Nocturnos y el {npc:511}",
@@ -194,6 +193,7 @@ return {
 	-- ["{npc:267}, in the town hall"] = "{npc:267}, en el ayuntamiento",
 	-- ["{npc:4454}: for Martek in the {zone:1418}, later"] = "{npc:4454}: para Martek, en {zone:1418}, más tarde",
 	-- ["{npc:663}, by the town hall"] = "{npc:663}, junto al ayuntamiento",
+	-- ["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, Mesón del Cuervo Escarlata",
 	-- ["{object:19868} lies all over the flats. Scorpid Reavers, Sparkleshell Tortoises and Saltstone Basilisks roam the north half, Crystalhides, Scorpid Terrors and Snappers the middle, and the Gazers (34-35, five levels above you: one at a time) the far south. Vultures circle over all of it."] = "Hay {object:19868} por todo el desierto. Atracadores escórpidos, Tortugas caparallantes y Basiliscos Gapo Salino recorren la mitad norte; Vitropieles, Terrores escórpidos y Sacudidores, el centro; y los Observadores (34-35, cinco niveles por encima de ti: de uno en uno), el extremo sur. Los buitres sobrevuelan toda la zona.",
 	-- ["{quest:1738}: in {zone:1440}, on the way to {zone:1443}"] = "{quest:1738}: en {zone:1440}, de camino a {zone:1443}",
 	-- ["{quest:65602}: the incubus, beside the succubus; the {item:190309} is near the {quest:1738}"] = "{quest:65602}: el íncubo, junto a la súcubo; la {item:190309} está cerca de {quest:1738}",

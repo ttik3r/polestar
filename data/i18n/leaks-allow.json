@@ -31,6 +31,8 @@
 		"Baganator",
 		"Pawn",
 		"Forever Leveling BiS",
+		"ForeverLevelingBiS",
+		"Polesim",
 		"ForeverDB",
 		"pfQuest",
 		"DingDB",
@@ -208,7 +210,8 @@
 			"Maraudon",
 			"Zul'Farrak",
 			"parcours",
-			"Utilisation"
+			"Utilisation",
+			"Graphite"
 		],
 		"ptBR": [
 			"Zul'Gurub",

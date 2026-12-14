@@ -8,8 +8,14 @@ ns.RoutePlan = Plan
 local plans = {} -- guide -> its route (build), until Plan.Invalidate
 local others -- the other tabs' routes and the open dungeons' quests (elsewhere), until Plan.Invalidate
 local uses = {} -- guide -> its chain's quests (chainQuests; false: it can't say), until Plan.Invalidate
+local guideQuests = setmetatable({}, { __mode = "k" }) -- guide -> { [quest] = true } (guideQuestsFor), until Plan.Invalidate
+local guideQuestsWho -- race|class|faction that guideQuests was built for
 local chainQuests -- all quests a guide's chain uses, including every unchosen option
 local NONE = {}
+local NO_FROM_GUIDE = { noFromGuide = true }
+local QUEST_MARKS = { "quest =", "quest=" }
+local BUILD_MARKS = { "quest =", "quest=", '"accept"', "'accept'" }
+local CHAIN_MARKS = { "quest =", "quest=", "q =", "q=" }
 local logReady = false -- QUEST_LOG_REFRESH seen this session: an empty log before it is reload noise, not empty carried quests
 
 local function nextGuide(g, player)
@@ -92,7 +98,7 @@ local function build(active)
 	-- (`goal.quest`), as { chapter, step, goal, guide }.
 	local index, carried, opens, used = {}, {}, {}, {}
 	for chapter, g in ipairs(route) do
-		for si, step in ipairs(G.ReadSteps(g) or NONE) do
+		for si, step in ipairs(G.ReadSteps(g, BUILD_MARKS) or NONE) do
 			if G.Matches(step.only, player) then
 				for gi, goal in ipairs(step.goals or NONE) do
 					if goal.t == "turnin" and goal.quest and G.Matches(goal.only, player) then
@@ -138,7 +144,10 @@ local function planOf(g)
 	return p
 end
 
-function Plan.Invalidate() plans, others, uses = {}, nil, {} end
+function Plan.Invalidate()
+	plans, others, uses = {}, nil, {}
+	guideQuests, guideQuestsWho = setmetatable({}, { __mode = "k" }), nil
+end
 
 local function copy(entry, status)
 	local out = {}
@@ -448,16 +457,40 @@ end
 -- Whether a guide the player previously visited and left (closedTabs, recent,
 -- manual or skipped progress, outside the active route) takes or hands in
 -- quest q. -> that guide's title, or nil.
-local function guideUsesQuest(g, q, player)
+-- Cached per-guide quest set for this character (what `only` reads: race,
+-- class, faction). Each deferred guide with quests is unpacked at most once
+-- until Plan.Invalidate (or guide replacement); questless sources skip
+-- unpacking via QUEST_MARKS.
+local function guideQuestsFor(g, player)
+	if not g then return NONE end
+	local who = tostring(player.race) .. "|" .. tostring(player.class) .. "|" .. tostring(player.faction)
+	if who ~= guideQuestsWho then
+		guideQuests = setmetatable({}, { __mode = "k" })
+		guideQuestsWho = who
+	end
+	local set = guideQuests[g]
+	if set ~= nil then return set end
 	local G = ns.Guides
-	for _, step in ipairs(g and G.ReadSteps(g) or NONE) do
+	local steps = G.ReadSteps(g, QUEST_MARKS)
+	if not steps then
+		guideQuests[g] = NONE
+		return NONE
+	end
+	set = {}
+	for _, step in ipairs(steps) do
 		if G.Matches(step.only, player) then
 			for _, goal in ipairs(step.goals or NONE) do
-				if goal.quest == q and G.Matches(goal.only, player) then return true end
+				if goal.quest and G.Matches(goal.only, player) then set[goal.quest] = true end
 			end
 		end
 	end
-	return false
+	if next(set) == nil then set = NONE end
+	guideQuests[g] = set
+	return set
+end
+
+local function guideUsesQuest(g, q, player)
+	return guideQuestsFor(g, player)[q] == true
 end
 
 local function leftGuideFor(q, active, plan, player)
@@ -471,19 +504,19 @@ local function leftGuideFor(q, active, plan, player)
 		if g and G.GuideMatches(g, player) and guideUsesQuest(g, q, player) then return g.title or g.id end
 		return nil
 	end
-	for _, entry in ipairs(type(cs.closedTabs) == "table" and cs.closedTabs or {}) do
+	for _, entry in ipairs(type(cs.closedTabs) == "table" and cs.closedTabs or NONE) do
 		local hit = check(type(entry) == "table" and entry.guideId or entry)
 		if hit then return hit end
 	end
-	for _, id in ipairs(type(cs.recent) == "table" and cs.recent or {}) do
+	for _, id in ipairs(type(cs.recent) == "table" and cs.recent or NONE) do
 		local hit = check(id)
 		if hit then return hit end
 	end
-	for id in pairs(type(cs.manual) == "table" and cs.manual or {}) do
+	for id in pairs(type(cs.manual) == "table" and cs.manual or NONE) do
 		local hit = check(id)
 		if hit then return hit end
 	end
-	for id in pairs(type(cs.skipped) == "table" and cs.skipped or {}) do
+	for id in pairs(type(cs.skipped) == "table" and cs.skipped or NONE) do
 		local hit = check(id)
 		if hit then return hit end
 	end
@@ -524,13 +557,17 @@ function Plan.UsedAhead(q, isGrey)
 	return false
 end
 
-function Plan.Unneeded()
+-- opts (optional): { noFromGuide = true } (or true) skips scanning visited
+-- guides for `fromGuide`, for callers that only need the list or count
+-- (GuideFrameMenu, Plan.LogOverflow).
+function Plan.Unneeded(opts)
 	local C, E, out = ns.Compat, ns.Engine, {}
 	local player = C.GetPlayerInfo() or {}
 	local level = player.level
 	local active = E and E.GetGuide and E.GetGuide()
 	local plan = active and planOf(active) or nil
-	for _, q in ipairs(C.GetLogQuests() or {}) do
+	local skipFrom = opts == true or (type(opts) == "table" and opts.noFromGuide == true)
+	for _, q in ipairs(C.GetLogQuests() or NONE) do
 		local r = Plan.GetTurnIn(q)
 		if r.status == "noGuide" or r.status == "choice" or r.status == "unloaded" then return nil end
 		local status = r.status
@@ -541,7 +578,8 @@ function Plan.Unneeded()
 		end
 		if (NEVER[status] or status == "grey") and not Plan.OpensAhead(q) and not Plan.UsedAhead(q, status == "grey") then
 			local guideTitle = r.guide and active and r.guide ~= active.id and (r.title or r.guide) or nil
-			local fromGuide = (status == "unplanned" or (status == "grey" and r.status == "unplanned"))
+			local fromGuide = not skipFrom
+				and (status == "unplanned" or (status == "grey" and r.status == "unplanned"))
 				and active and plan and leftGuideFor(q, active, plan, player) or nil
 			out[#out + 1] = {
 				quest = q,
@@ -676,7 +714,7 @@ function Plan.LogOverflow()
 	local drop = {}
 	-- here: the live step's quests, then each one named, so a grey quest
 	-- handed in later (Unneeded lists it) is not named twice.
-	for _, u in ipairs(Plan.Unneeded() or {}) do
+	for _, u in ipairs(Plan.Unneeded(NO_FROM_GUIDE) or NONE) do
 		if #drop < want and not here[u.quest] then
 			drop[#drop + 1] = { quest = u.quest, title = u.title }
 			here[u.quest] = true
@@ -1058,7 +1096,7 @@ function chainQuests(g)
 		i = i + 1
 		if not seen[cur.id] then
 			seen[cur.id] = true
-			for _, step in ipairs(G.ReadSteps(cur) or NONE) do
+			for _, step in ipairs(G.ReadSteps(cur, CHAIN_MARKS) or NONE) do
 				if G.Matches(step.only, player) and not dungeonSkipped(step, E) then
 					for _, p in ipairs(step.when or NONE) do addQuests(set, p.q) end
 					for _, goal in ipairs(step.goals or NONE) do

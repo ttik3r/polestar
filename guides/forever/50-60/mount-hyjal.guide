@@ -1110,7 +1110,6 @@ step The Summit of Eternity
   turnin 96991                          -- Marn Euhorn
   accept 92017                          -- Marn Euhorn: Cleansing Winds
   accept 93197                          -- Sebelia: Mending Communications: for Innkeeper Vizzie in Everlook, at the end
-  sethome "Summit of Eternity" npc 243815  -- Sebelia
 
 step Thisalee Crow
   only Alliance
@@ -1284,7 +1283,7 @@ step The Summit of Eternity
   turnin 93407                          -- Tiala Whitemane
 
 step Fly to Everlook
-  tip Fayran Elthas flies you to Everlook.
+  tip Hearth back to Everlook (still bound from the start of this guide), or fly there with Fayran Elthas.
   fly "Everlook" only Alliance
   fly "Everlook" only Horde
   zone Winterspring

@@ -7,8 +7,6 @@
 -- The comments are rewritten by sync.
 return {
 	-- Step 2: Darkshire
-	-- {npc:6790} Innkeeper Trelayne
-	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}，血鸦旅店",
 	-- {npc:840} Watcher Backus · {area:42} Darkshire
 	["{npc:840}, at the north entrance of town; walks around {area:42}: look inside the circle on the map"] = "{npc:840}在城镇北侧入口附近巡逻；他会在{area:42}走动，请在地图标示的圆圈内寻找",
 
@@ -106,8 +104,8 @@ return {
 	-- Step 20: Back to Darkshire
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "回到{area:42}",
-	-- {area:42} Darkshire · {npc:311} Sven Yorgen · {zone:1431} Duskwood
-	["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "用炉石返回{area:42}（本指南开始时已绑定）：{npc:311}的营地在{zone:1431}最西边。",
+	-- {area:42} Darkshire · {area:150} Menethil Harbor
+	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "",
 	-- {npc:263} Lord Ello Ebonlocke
 	["{npc:263}, in the town hall"] = "{npc:263}，在市政厅",
 	-- {npc:268} Sirra Von'Indi
@@ -157,6 +155,7 @@ return {
 	-- ["From Theramore follow the road west out of Dustwallow into the {zone:1413} and south along it; give {area:378} a wide berth. {area:485} at the {zone:1413}' south end takes you down into {zone:1441}. The journal lies at the foot of the lift."] = "从塞拉摩沿道路向西离开尘泥沼泽进入{zone:1413}，再沿路向南；远离{area:378}。{zone:1413}南端的{area:485}带你下到{zone:1441}。日记就在升降梯脚下。",
 	-- ["From {npc:352} in {zone:1453}"] = "来自{zone:1453}的{npc:352}",
 	-- ["Head south-west from {area:42} to the ogre mound. {object:119} sits in the camp at its entrance; Splinter Fist ogres guard it."] = "从{area:42}向西南前往食人魔山。{object:119}在入口处的营地里，有裂拳食人魔看守。",
+	-- ["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "用炉石返回{area:42}（本指南开始时已绑定）：{npc:311}的营地在{zone:1431}最西边。",
 	-- ["Her house stands on the hill south-east of {area:42}."] = "她的房子在{area:42}东南方的山上。",
 	-- ["Nightbane Shadow Weavers"] = "夜行织影狼人",
 	-- ["Nightbane Vile Fangs and the {npc:511}"] = "夜行邪齿狼人和{npc:511}",
@@ -200,6 +199,7 @@ return {
 	-- ["{npc:4454}: for Martek in the {zone:1418}, later"] = "{npc:4454}：交给{zone:1418}的马特克，以后",
 	-- ["{npc:661}, by {npc:633}'s house"] = "{npc:661}，在{npc:633}的房子旁",
 	-- ["{npc:663}, by the town hall"] = "{npc:663}，在市政厅旁",
+	-- ["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}，血鸦旅店",
 	-- ["{npc:840}, at the north entrance of town"] = "{npc:840}，在镇子北入口",
 	-- ["{object:19868} lies all over the flats. Scorpid Reavers, Sparkleshell Tortoises and Saltstone Basilisks roam the north half, Crystalhides, Scorpid Terrors and Snappers the middle, and the Gazers (34-35, five levels above you: one at a time) the far south. Vultures circle over all of it."] = "{object:19868}散布在盐滩各处。恐蝎劫掠者、盐壳龟和盐石蜥蜴在北半部游荡，盐石水晶蜥蜴、恐蝎和盐壳钳嘴龟在中部，盐石凝视者（34-35级，比你高五级：一次一只）在最南端。秃鹫在整个盐滩上空盘旋。",
 	-- ["{quest:1738}: in {zone:1440}, on the way to {zone:1443}"] = "{quest:1738}：在{zone:1440}，前往{zone:1443}的路上",

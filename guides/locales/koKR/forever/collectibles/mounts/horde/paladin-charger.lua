@@ -54,7 +54,7 @@ return {
 	["{npc:3539}'s materials"] = "",
 	-- {item:14047} Runecloth · {area:2255} Everlook · {area:2577} Dire Maul · {item:8836} Arthas' Tears · {skill:182} Herbalism · {item:12360} Arcanite Bar · {item:12359} Thorium Bar · {item:12363} Arcane Crystal
 	["{item:14047} drops from humanoids of level 50 and up ({area:2255}'s Bruisers, the Scarlet Crusade in the Plaguelands, the {area:2577} ogres). {item:8836} is a Plaguelands herb ({skill:182} 220). An {item:12360} is an alchemist's transmute from a {item:12359} and an {item:12363}, once every two days per alchemist: ask a guild alchemist early, or buy the bars. The Auction House sells all three."] = "",
-	-- {item:14047} Runecloth · {object:173222} Orgrimmar Auction House (no name in this language: may be words)
+	-- {item:14047} Runecloth · {object:173222} Orgrimmar Auction House
 	["{item:14047} x40: {object:173222}"] = "",
 	-- {item:8836} Arthas' Tears
 	["{item:8836} x10"] = "",

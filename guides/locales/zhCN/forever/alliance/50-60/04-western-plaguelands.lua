@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1423} Eastern Plaguelands · {zone:1452} Winterspring · {zone:1448} Felwood
-	["Western & {zone:1423}, {zone:1452} & {zone:1448}"] = "",
+	["Western & {zone:1423}, {zone:1452} & {zone:1448}"] = "西瘟疫之地与{zone:1423}、{zone:1452}与{zone:1448}",
 	-- {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
 	["Both Plaguelands in one Eastern Kingdoms sweep, then {zone:1452} and {zone:1448} before {zone:2482}."] = "",
 

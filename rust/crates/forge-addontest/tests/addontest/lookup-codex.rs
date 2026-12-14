@@ -446,9 +446,34 @@ D.Load()
 local a
 for _, x in ipairs(D.Attunements(@KEY@)) do if x.id == @ID@ then a = x end end
 local st = D.AttunementState(a)
+local stateById, skipAlt = {}, {}
+for _, e in ipairs(st.steps) do
+	if e.step.kind == "quest" then stateById[e.step.id] = e.state end
+end
+for _, e in ipairs(st.steps) do
+	local any = e.step.kind == "quest" and e.step.afterAny or {}
+	if #any > 1 then
+		local chosen
+		for _, pid in ipairs(any) do
+			local ps = stateById[pid]
+			if ps == "ready" or ps == "log" then chosen = pid; break end
+		end
+		if not chosen then
+			for _, pid in ipairs(any) do
+				local ps = stateById[pid]
+				if ps ~= "na" and ps ~= "skip" and ps ~= "done" then chosen = pid; break end
+			end
+		end
+		if chosen then
+			for _, pid in ipairs(any) do
+				if pid ~= chosen then skipAlt[pid] = true end
+			end
+		end
+	end
+end
 local quests = 0
 for _, e in ipairs(st.steps) do
-	if e.step.kind == "quest" and e.state ~= "na" and e.state ~= "skip" and e.state ~= "done" then quests = quests + 1 end
+	if e.step.kind == "quest" and not skipAlt[e.step.id] and e.state ~= "na" and e.state ~= "skip" and e.state ~= "done" then quests = quests + 1 end
 end
 local def, why = D.AttuneGuide(@KEY@, @ID@)
 -- A quest's step is its accept, or for a quest handed in on the spot (`direct`: The Key to Scholomance, 5505 and

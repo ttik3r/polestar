@@ -106,7 +106,8 @@ Dungeons.IsEnabled = enabled
 local meta
 local summaries = {} -- key -> summary table
 local sources = {} -- key -> page source (string)
-local openKey, openPage -- the one decoded page
+local openKey, openPage
+local attunementCache = {} -- the one decoded page
 local bestAt = {} -- key -> level | false (Dungeons.BestAt)
 
 ---------------------------------------------------------------------------
@@ -149,7 +150,7 @@ end
 -- (Polestar.Names), in place: quest titles, start and finish points, items
 -- (rewards, starting items, keys), boss names and the quests' boss lists.
 -- English stays where the language has no name.
-local ITEM_KEYS = { item = true, startItem = true, items = true }
+local ITEM_KEYS = { item = true, startItem = true, items = true, from = true }
 local NAMED = { npc = true, object = true, item = true }
 
 local function localise(N, t, key)
@@ -163,7 +164,7 @@ local function localise(N, t, key)
 			t.title = N.Quest(id) or t.title
 		elseif t.name then
 			local kind = NAMED[t.kind] and t.kind or (ITEM_KEYS[key] and "item")
-			if kind then t.name = N.Get(kind, id) or t.name end
+			if kind then t.name = N.Get(kind, id, t.name) or t.name end
 		end
 	elseif itemWas and t.name == itemWas then
 		t.name = t.item.name -- a key named after its item
@@ -230,8 +231,9 @@ end
 
 -- The open page holds translated names: decode it again after the names
 -- pack arrives late, or when a name it carries is learned anew.
-ns.On("NAMES_LOADED", function() openKey, openPage = nil, nil end)
+ns.On("NAMES_LOADED", function() openKey, openPage = nil, nil; attunementCache = {} end)
 ns.On("NAME_LEARNED", function(_, id)
+	attunementCache = {}
 	local src = openKey and sources[openKey]
 	if type(src) ~= "string" then return end
 	for _, field in ipairs({ "id=", "npc=", "object=" }) do
@@ -578,10 +580,15 @@ function Dungeons.ObjectiveText(q)
 end
 
 function Dungeons.Attunements(key, faction)
-	local p = page(key)
-	if not p then return {} end
+	local list = attunementCache[key]
+	if not list then
+		local p = page(key)
+		if not p then return {} end
+		list = p.attunement
+		attunementCache[key] = list
+	end
 	local out = {}
-	for _, a in ipairs(p.attunement) do
+	for _, a in ipairs(list) do
 		if not faction or not a.faction or a.faction == faction then out[#out + 1] = a end
 	end
 	return out

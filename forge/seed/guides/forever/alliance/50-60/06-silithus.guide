@@ -9,7 +9,7 @@ pitch Everlook follow-ups and Silithus to 60, finishing in Moonglade and Darnass
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Hearthstone: no bind at Everlook: Cenarion Hold is bound on arrival in Silithus, and Everlook's opening loop returns on foot.
+# Hearthstone: kept at Everlook (bound at the start of Mount Hyjal), not Cenarion Hold: Silithus's loops return on mount, and the exit heads north to Everlook and Moonglade.
 # Order: after Mount Hyjal, finishes Winterspring in one loop from Everlook at 59+ (Felnok Steelspring 4808 ->
 # Chillwind Horns 4809 alongside Shroud of the Winter Wilds 92859 and Missing Mail 93406, Luck Be With You 969 straight
 # from Witch Doctor Mau'ari with Horde-only 6606 removed, Yetis part 2 977, Winterfall Activity 8464 east of town,
@@ -145,7 +145,6 @@ step Cenarion Hold
   zone Silithus
   tip Ride on west to Cenarion Hold. Beetix Ficklespragg stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
   getfp "Cenarion Hold"
-  sethome "Cenarion Hold" npc 15174   -- Calandrath
   accept 8277                         -- Beetix Ficklespragg
   turnin 8275                         -- Windcaller Proudhorn
   accept 8280                         -- Windcaller Proudhorn

@@ -2068,7 +2068,7 @@ function Dungeons.RunPlan(key, plan)
 	for _, t in ipairs(plan.take or {}) do
 		for _, r in ipairs(t.pre or {}) do before[r.id] = true end
 	end
-	for _, s in ipairs(Dungeons.KeySteps(key) or {}) do
+	for _, s in ipairs(Dungeons.KeySteps(key, true) or {}) do
 		for _, g in ipairs(s.goals or {}) do
 			if g.t == "turnin" and g.quest then before[g.quest] = true end
 		end
@@ -3172,11 +3172,11 @@ function Dungeons.KeyMissing(key)
 	return false
 end
 
-function Dungeons.KeySteps(key)
+function Dungeons.KeySteps(key, includeClosed)
 	local steps = {}
 	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
 		local curated = itemGuide(a)
-		if a.open == false or optionalKey(a, key) then
+		if (not includeClosed and a.open == false) or optionalKey(a, key) then
 			-- Closed raids and inside-dropped shortcut/wing keys are never blocking pre-entry steps.
 		elseif curated and not Dungeons.AttunementState(a).done then
 			-- Walk the item's curated chain before entering, stopping when it is obtained.

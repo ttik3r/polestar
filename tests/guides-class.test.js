@@ -107,12 +107,17 @@ function sameAudience(a, b) {
 }
 
 // A guide that carries on another's chain as a job of its own (C's second job, The Eye of Bhossca, after The Horn of
-// Xelthos: 78676 needs 78307 since QuestieDB 1.1.1) is no split when every step of it that works the chain waits on a
-// quest the other guide hands in (`when turnedin`): it opens only once the first guide is done.
-function sequel(later, earlier, chain) {
+// Xelthos, and The Talisman of Kazdor after The Eye of Bhossca) is no split when every step of it that works the chain
+// waits on a quest the other guide (or an intermediate sequel) hands in (`when turnedin`): it opens only once the
+// earlier guide is done.
+function sequel(later, earlier, chain, seen = new Set()) {
 	const handedIn = new Set(earlier.ast.steps.flatMap((s) => s.goals.filter((g) => g.verb === 'turnin' && g.quest).map((g) => g.quest)));
 	const works = later.ast.steps.filter((s) => s.goals.some((g) => g.quest && quests[g.quest] && quests[g.quest].classes && root(g.quest) === chain));
-	return works.length > 0 && works.every((s) => (s.when || []).some((w) => w.k === 'turnedin' && !w.neg && handedIn.has(w.q)));
+	if (works.length === 0) return false;
+	if (works.every((s) => (s.when || []).some((w) => w.k === 'turnedin' && !w.neg && handedIn.has(w.q)))) return true;
+	if (seen.has(later.rel)) return false;
+	seen.add(later.rel);
+	return GUIDES.some((mid) => mid !== later && mid !== earlier && sameAudience(later, mid) && sequel(later, mid, chain, new Set([later.rel])) && sequel(mid, earlier, chain, seen));
 }
 
 test('no goal is split: two Class guides one character sees never share a quest chain', { skip }, () => {

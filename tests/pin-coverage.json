@@ -217,6 +217,10 @@
 			"title": "Wrong step: Ashenvale, Wetlands & Stonetalon Mountains, step 49",
 			"why": "PINNED (pr-test): tests added by the fixing PR(s) still present: 1/2"
 		},
+		"731": {
+			"title": "Bug: Gear advice gives Feral Druids no weapon DPS weight, but in Forever their forms use the equipped weapon's DPS",
+			"why": "RETIRED (0.5.0): built-in gear stat-weight scoring was removed in 0.5.0; original tests were retired with it"
+		},
 		"771": {
 			"title": "Bug: client black screen",
 			"why": "NOT-A-FIX: reporter: app opened as usual"
@@ -236,6 +240,10 @@
 		"804": {
 			"title": "Wrong step: Elwynn Forest, step 47",
 			"why": "NOT-A-FIX: re-check, data matched"
+		},
+		"833": {
+			"title": "Bug: item upgrade check against wrong slot",
+			"why": "RETIRED (0.5.0): built-in gear stat-weight scoring was removed in 0.5.0; original tests were retired with it"
 		},
 		"840": {
 			"title": "Client recordings not working",
@@ -389,6 +397,10 @@
 			"title": "Feature: Add a quick lookup button to the main guide window for quick access.",
 			"why": "PINNED (pr-test): tests added by the fixing PR(s) still present: 2/2"
 		},
+		"1529": {
+			"title": "Gear: check the stat weights for every spec against Forever",
+			"why": "RETIRED (0.5.0): built-in gear stat-weight scoring was removed in 0.5.0; original tests were retired with it"
+		},
 		"1537": {
 			"title": "SM Quests",
 			"why": "CANT-TELL (code): accept-only steps hide the quest level (0.3.6 UI); no test located"
@@ -513,6 +525,10 @@
 			"title": "Settings window and unlock mode: the small things that make them easier",
 			"why": "closed as completed after the 0.4.0 regression audit (2026-11-16) with no test naming it; not yet checked: pin it or say why nothing can be checked"
 		},
+		"2032": {
+			"title": "Skins and looks: full audit, default look glow-up and per-look polish",
+			"why": "SHIPPED (0.4.0): 0.4.0 skins and looks audit tracking issue, completed across PRs #2049, #2084, and #2103"
+		},
 		"2033": {
 			"title": "Auction house shopping list: what to buy before a guide, and a reminder in town",
 			"why": "PINNED (linked): rust/crates/forge-addontest/tests/addontest/auction-buys.rs: fn an_item_a_merchant_sells_is_never_an_auction_house_buy() {; rust/crates/forge-addontest/tests/addontest/auction-buys.rs: fn an_item_the_client_has_not_loaded_is_listed_once_it_arrives() {; rust/crates/forge-addontest/tests/addontest/auc"
@@ -572,6 +588,10 @@
 		"2062": {
 			"title": "Public text check for pull requests and commit messages",
 			"why": "PINNED (linked): tests/public-text.test.js: test('a commit message breaking a rule is refused, naming the rule and; tests/public-text.test.js: test('a product name is caught as a whole token, by its hash', () => {; tests/public-text.test.js: test('a pull request: its title, description, branch name and every co; tes"
+		},
+		"2090": {
+			"title": "Bug: Gear advice: Enhancement Shaman stat weights don't reflect Mental Dexterity",
+			"why": "RETIRED (0.5.0): built-in gear stat-weight scoring was removed in 0.5.0; original tests were retired with it"
 		},
 		"2093": {
 			"title": "Bug reports: show the settings a player changed from their defaults",
@@ -785,6 +805,10 @@
 			"title": "Process 0.4.4: Drop the per-PR Release data job; data suites run per data PR and at freeze",
 			"why": "NOT-A-FIX: a CI process change (#4156: the Release data job runs for data changes and at freeze, not on every pull request); workflows are not covered by the test suites"
 		},
+		"4142": {
+			"title": "Process 0.4.4: Data round checklist and diff signature rules",
+			"why": "PROCESS: data-round release procedure and checklist documentation update (PR #5862); no addon runtime change"
+		},
 		"4170": {
 			"title": "The Ancient Egg: the route still flies to Hammerfall; the walking maps don't join Jintha'Alor's side of the Hinterlands to Revantusk's",
 			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village); no pathing case holds it yet, and the walking maps are not in the test suites"
@@ -893,6 +917,14 @@
 			"title": "Wrong step: 千针石林 & 凄凉之地, step 46",
 			"why": "HOLDS (guide text): the step's tip has its Simplified Chinese translation since 0.4.4.2; guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
 		},
+		"4852": {
+			"title": "Pin coverage: 49 issues fixed in 0.4.4 have no pinned test and no reason",
+			"why": "PROCESS: pin-coverage baseline housekeeping for 0.4.4 fixed issues (PR #5865); no addon runtime change"
+		},
+		"4854": {
+			"title": "Release checks: timing-budgets.sh and Codex test coverage in CI",
+			"why": "PROCESS: post-merge release gate script checks ensuring Codex/data tests run (PR #5861); no addon runtime change"
+		},
 		"4855": {
 			"title": "Tests: two lookup_codex cases are out of date, and timing-budgets.sh skips its Node part when cargo fails",
 			"why": "NOT-A-FIX: the fix is to the tests themselves (#4912: two lookup-codex.rs cases brought up to date, rust/scripts/timing-budgets.sh runs both of its parts); those cases are their own check"
@@ -929,6 +961,10 @@
 			"title": "\"The Legend of Korrak\" not available at NPC",
 			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json marks The Legend of Korrak (7181) as not seen on Forever (#5457: Warmaster Laggrond refused it to the 9 recorded players who could take it), so Lookup says \"Not seen on Forever yet\"; it reaches Lookup through the data build and shows in the release's data diff"
 		},
+		"5467": {
+			"title": "Bug: Guide telling me to run to Westfall for Moonbrook Espionage",
+			"why": "NOT-A-FIX: closed as not reproducible on current builds (known flight paths are already used); no code or guide change"
+		},
 		"5470": {
 			"title": "pathing",
 			"why": "HOLDS (nav): fixed in the walking maps (#5150: the same face as #4692, barrens-dry-hills-walton-face in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case barrens-hermit-tanner-4692 (tools/lib/nav/eval/pathing.json): from the report's spot the walk goes up the way players take, 219 yd, nowhere steeper than 32 degrees, which runs on the walking maps, not in the test suites"
@@ -941,6 +977,10 @@
 			"title": "Feature: Optional boss checklist in All Objectives",
 			"why": "NOT-A-FIX: a feature proposal (a boss checklist in the All Objectives tracker) its author asked about before opening a pull request, then closed with no pull request; no change made"
 		},
+		"5625": {
+			"title": "Bug: Roast Raptor shopping list is missing Hot Spices requirement",
+			"why": "SHIPPED (0.4.5): Hot Spices buy step before Roast Raptors already shipped in v0.4.5 (PR #5227); reporter was on 0.4.4.2"
+		},
 		"5628": {
 			"title": "Bug: Problème de pathfinding avec les ascensseurs",
 			"why": "NOT-A-FIX: closed by its reporter a minute after filing it, with no comment; no change made"
@@ -948,6 +988,22 @@
 		"5795": {
 			"title": "Bug: Guide complete page says \"Your level 23\" -- the correct word here is the contraction: \"You're\"",
 			"why": "NOT-A-FIX: closed by its reporter less than a minute after filing; no change made"
+		},
+		"5833": {
+			"title": "Wrong step: Searing Gorge, step 10",
+			"why": "NOT-A-FIX: reporter viewed completed step 7 while on step 8; no guide or code change"
+		},
+		"5928": {
+			"title": "Off-hand weapons offered as upgrades for Protection Warrior with Dual Wield",
+			"why": "RETIRED (0.5.0): built-in gear stat-weight scoring was removed in 0.5.0; original tests were retired with it"
+		},
+		"5946": {
+			"title": "Feature: Dungeon-default gear weight modes and Feral (Bear)",
+			"why": "RETIRED (0.5.0): built-in gear stat-weight scoring was removed in 0.5.0; original tests were retired with it"
+		},
+		"6083": {
+			"title": "Bug: Guide asks to accept grey Pacify the Centaur quest",
+			"why": "NOT-A-FIX: works as designed (Skip grey quests keeps grey prerequisite Pacify the Centaur because it unlocks Grimtotem Spying); no code or guide change"
 		}
 	},
 	"records": {

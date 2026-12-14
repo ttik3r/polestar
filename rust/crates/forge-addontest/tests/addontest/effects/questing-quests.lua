@@ -150,6 +150,18 @@ return {
 			stub.advance(1.1)
 			return n
 		end,
+		-- Wolves Across the Border taken with a kill to make, then made: the quest complete chime (Quests/QuestDone.lua).
+		["qol.questCompleteSound"] = function()
+			local before = #stub.sounds
+			w.accept(33, { 1 }, "Wolves Across the Border")
+			stub.advance(0.1)
+			w.finish(33)
+			stub.advance(0.1)
+			local n = #stub.sounds - before
+			w.abandon(33)
+			stub.advance(0.1)
+			return n
+		end,
 		-- The auction house list opened (UI/AuctionBuys.lua): the line under its title, what the quests need from
 		-- an auction house (nothing: a vendor sells the candles) or that the buys are off.
 		["qol.auctionBuys"] = function()

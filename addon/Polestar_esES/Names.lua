@@ -12018,6 +12018,7 @@ R("object", 31, 142075, [[
 3239	Cofre de Benedicto
 3240	Huevos de Colazote
 3290	Saco de provisiones robado
+3524	La semilla del Demonio
 3525	El Altar de Fuego
 3640	Champiñón cargado
 3642	Botín Kolkar
@@ -12318,14 +12319,13 @@ R("object", 31, 142075, [[
 140971	Gahz'rilo
 141596	Cofre del médico brujo
 141853	Tragano violeta
-141891	Lágrima de Razelikh
 141931	Huevo de hipogrifo
 141979	Tesoro antiguo
 141980	Arcón espectral
 142071	Huevomático
 142075	Buzón
 ]])
-R("object", 142076, 180025, [[
+R("object", 142076, 179922, [[
 
 142076	Manzanas Frescas de Clara
 142088	Tablilla de Voluntad
@@ -12544,6 +12544,7 @@ R("object", 142076, 180025, [[
 173047	Buzón
 173161	Cabaña de Brezo
 173221	Buzón
+173222	Casa de subastas de Orgrimmar
 173232	Diseños de herrería
 173234	Diseños de herrería
 173265	Banco de madera
@@ -12726,6 +12727,7 @@ R("object", 142076, 180025, [[
 177287	Cuadro a medias
 177289	Caldera de la Plaga
 177388	Filón de torio enriquecido cubierto de moco
+177404	Altar de Elune
 177464	Montículo grande de termitas
 177491	Barril de termitas
 177524	Fisura burbujeante
@@ -12825,11 +12827,11 @@ R("object", 142076, 180025, [[
 179914	Montón de huesos
 179915	Montón de cráneos
 179922	Vasija de sangre contaminada
+]])
+R("object", 180024, 701788, [[
+
 180024	Cofre misterioso de Las Minas de la Muerte
 180025	Misterioso fardo de heno de la Vega del Este
-]])
-R("object", 180055, 701788, [[
-
 180055	Cofre misterioso de las Cuevas de los Lamentos
 180056	Tocón misterioso
 180105	Círculo de Vínculo

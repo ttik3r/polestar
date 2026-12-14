@@ -9,7 +9,7 @@ return {
 	-- Guide
 	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
 	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Primero {area:976}, luego {zone:1451}, Un'Goro y de vuelta a {zone:1446}."
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "",
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "Primero {area:976}, después {zone:1451}, Cráter de Un'Goro y regreso a {zone:1446} y {zone:1454}.",
 
 	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
@@ -86,7 +86,8 @@ return {
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
-	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Cocineros con 285 de {skill:185} o más: {npc:15174}, el tabernero con quien acabas de vincularte, quiere noticias de la receta de gusano de arena del Martillo Crepuscular; el libro de cocina está en la avanzada al oeste del bastión, adonde va esta guía más adelante.",
+	-- was: ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Cocineros con 285 de {skill:185} o más: {npc:15174}, el tabernero con quien acabas de vincularte, quiere noticias de la receta de gusano de arena del Martillo Crepuscular; el libro de cocina está en la avanzada al oeste del bastión, adonde va esta guía más adelante."
+	["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "",
 
 	-- Step 18: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
@@ -297,6 +298,7 @@ return {
 	-- ["Careful: Un'Goro Gorillas (level 50-51) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Cuidado: Los gorilas de Un'Goro (nivel 50-51) piden ayuda a los aliados en 20 m cuando bajan al 25 % de salud. Hay una cueva llena de simios en la zona, y pelear ahí trae muchos refuerzos.",
 	-- ["Collect twenty Encrypted Twilight Texts from the cultists here, ten for {npc:15306} and ten for Ortell."] = "Junta veinte Textos crepusculares cifrados de los sectarios de aquí, diez para {npc:15306} y diez para Ortell.",
 	-- ["Collect twenty Encrypted Twilight Texts from the cultists here, ten for {npc:15306} and ten for Ortell. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "Junta veinte Textos Crepusculares codificados de los sectarios de aquí, diez para {npc:15306} y diez para Ortell. Consíguelos de los Vengadores Crepusculares y Geoseñores; deja a los Atracallamas y Clamapiedras (59-60).",
+	-- ["Cooks with 285 {skill:185} or more: {npc:15174}, the innkeeper you just bound with, wants word of the Twilight's Hammer's sandworm recipe; the cookbook lies in the outpost west of the Hold, where this guide goes later."] = "Cocineros con 285 de {skill:185} o más: {npc:15174}, el tabernero con quien acabas de vincularte, quiere noticias de la receta de gusano de arena del Martillo Crepuscular; el libro de cocina está en la avanzada al oeste del bastión, adonde va esta guía más adelante.",
 	-- ["Diseased Grizzlies"] = "Osos pardos malsanos",
 	-- ["Dithers offers {item:14619} ({quest:838}). Skip it."] = "Dithers ofrece {item:14619} ({quest:838}). Omítela.",
 	-- ["Dredge Strikers"] = "Asediadores deslizantes",

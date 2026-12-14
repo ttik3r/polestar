@@ -21,7 +21,7 @@ next forever/horde/04-the-barrens
 # Horde 12-30 in the order the quest levels fit (2026-11-07): Hillsbrad at 22-24, between the first
 # Ashenvale visit and the Barrens' and Stonetalon's level 23-27 quests (forever/horde/04-the-barrens).
 #
-# Flow: Tarren Mill (flight path, bind) -> the hills west of town and Hillsbrad Fields, the lions on
+# Flow: Tarren Mill (flight path; Hearthstone stays at the Crossroads for the return to Kalimdor) -> the hills west of town and Hillsbrad Fields, the lions on
 # the way back -> Tarren Mill -> Stanley and the peasants -> Tarren Mill -> Durnholde Keep -> Tarren
 # Mill -> fly to the Sepulcher (Allister: Beren's Peril, Watching the
 # Roads) -> the Undercity (training) -> zeppelin to Orgrimmar and its wind rider master, where the next
@@ -70,7 +70,6 @@ step Tarren Mill
   accept 527                          -- High Executor Darthalia
   accept 549                          -- The WANTED poster by the inn
   accept 498                          -- Krusk, inside
-  sethome "Tarren Mill" npc 2388      -- Innkeeper Shay
 
 step Serge Hinott
   only Rogue

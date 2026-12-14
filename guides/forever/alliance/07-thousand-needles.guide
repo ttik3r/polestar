@@ -23,7 +23,6 @@ step Duskwood
 
 step Darkshire
   zone Duskwood
-  sethome "Darkshire" npc 6790            -- Innkeeper Trelayne, Scarlet Raven Tavern
   turnin 1243                             -- Watcher Backus, at the north entrance of town; walks around Darkshire: look inside the circle on the map
   accept 1244
 
@@ -124,7 +123,7 @@ step Sven's Camp
   accept 269                              -- For Bishop Farthing in Stormwind, in the next guide
 
 step Back to Darkshire
-  tip Hearth back to Darkshire (bound at the start of this guide): Sven's camp is at the far west of Duskwood.
+  tip Head back east along the road to Darkshire (keep your Hearthstone bound at Menethil Harbor for the next guide).
   turnin 160                              -- Lord Ello Ebonlocke, in the town hall
   accept 251
   turnin 251                              -- Sirra Von'Indi, in the house behind the town hall

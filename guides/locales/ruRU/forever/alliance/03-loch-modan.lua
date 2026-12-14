@@ -363,7 +363,7 @@ return {
 
 	-- Step 63: The Deadmines quests
 	-- {area:1581} The Deadmines
-	["{area:1581} quests"] = "",
+	["{area:1581} quests"] = "Задания {area:1581}",
 	-- {area:1581} The Deadmines · {npc:234} Gryan Stoutmantle · {npc:639} Edwin VanCleef · {npc:820} Scout Riell · {quest:214} Red Silk Bandanas
 	-- was: ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Назад на север к NPC {npc:234}. Для подземелья {area:1581} он затем отправит вас за NPC {npc:639}, а {npc:820}, рядом с ним на вершине башни, дает задание «{quest:214}». Поищите группу сейчас, если у вас ее еще нет."
 	["For your {area:1581} run, {npc:234} sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "",

@@ -910,6 +910,7 @@ function W.Button(parent, text, onClick, opts)
 			end
 		else
 			if hi then hi:Hide() end
+			W.Color(self.Label, self.psDanger and "danger" or "buttonText")
 			-- The house danger button: red text over a red hairline and the
 			-- faintest red ground.
 			if self.psDanger and not self.psGhost and Theme.SkinKey() == "polestar" then

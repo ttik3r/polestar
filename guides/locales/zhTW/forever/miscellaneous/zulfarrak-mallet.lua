@@ -9,7 +9,7 @@ return {
 	-- Guide
 	["Zul'Farrak Mallet"] = "",
 	-- {npc:7273} Gahz'rilla · {area:978} Zul'Farrak
-	["Make the mallet used to summon {npc:7273} in {area:978}."] = "",
+	["Make the mallet used to summon {npc:7273} in {area:978}."] = "製作於{area:978}中召喚{npc:7273}所用的重錘。",
 
 	-- Step 1: The Sacred Mallet
 	-- {item:9241} Sacred Mallet

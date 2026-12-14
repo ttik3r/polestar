@@ -10895,7 +10895,7 @@ R("npc", 274916, 276891, [[
 276793	Cheval de guerre squelette ocre
 276891	Palefroi bai rapide
 ]])
-R("object", 31, 140971, [[
+R("object", 31, 140911, [[
 
 31	Statue du vieux lion
 32	Coffre englouti
@@ -11095,6 +11095,7 @@ R("object", 31, 140971, [[
 3239	Coffre de Benedict
 3240	Oeuf de fouette-queue
 3290	Sac de ravitaillement dérobé
+3524	La Graine démoniaque
 3525	L'Autel de feu
 3640	Champignon chargé
 3642	Butin des Kolkar
@@ -11396,13 +11397,12 @@ R("object", 31, 140971, [[
 138498	Fontaine du temple de la Lune
 140908	Boîte aux lettres
 140911	Bobine de fil de soie chartreuse
-140971	Gahz'ridienne
 ]])
-R("object", 141596, 179703, [[
+R("object", 140971, 179644, [[
 
+140971	Gahz'ridienne
 141596	Coffre du sorcier-docteur
 141853	Tragan violet
-141891	Larme de Razelikh
 141931	Oeuf d'hippogryphe
 141979	Trésor ancien
 141980	Coffret spectral
@@ -11633,6 +11633,7 @@ R("object", 141596, 179703, [[
 173047	Boîte aux lettres
 173161	Pavillon de Buissombre
 173221	Boîte aux lettres
+173222	Hôtel des ventes d'Orgrimmar
 173232	Plans de forgeron
 173234	Plans de forgeron
 173265	Toilettes en bois
@@ -11816,6 +11817,7 @@ R("object", 141596, 179703, [[
 177287	Peinture inachevée
 177289	Chaudron du Fléau
 177388	Riche filon de thorium couvert de limon
+177404	Autel d'Elune
 177464	Grande termitière
 177491	Tonneau de termites
 177524	Fissure bouillonnante
@@ -11898,11 +11900,11 @@ R("object", 141596, 179703, [[
 179564	Tribut des Gordok
 179565	Reliquaire poussiéreux
 179644	Garde funeste emprisonné
+]])
+R("object", 179697, 701788, [[
+
 179697	Coffre au trésor de l'arène
 179703	Cachette du Seigneur du feu
-]])
-R("object", 179747, 701788, [[
-
 179747	Esprit malin de Val-terreur
 179826	Plans secrets %3A Flux embrasé
 179827	On recherche/Disparu/Trouvé & Perdu

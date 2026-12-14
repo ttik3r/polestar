@@ -1,5 +1,666 @@
 # Changelog
 
+## 0.5.0 (2026-12-14)
+
+### For players
+
+- Profession guides in the Guides menu now show a Materials row in their
+  details pane summarizing what you still need to buy or gather (with
+  estimated auction cost when prices are known and the item list on hover)
+  before you load the guide (#3649).
+- Materials: profession gather and buy steps now warn when your free bag slots
+  cannot hold the remaining material stacks (#3650).
+- Plaguelands: the guide now has you put on the Argent Dawn Commission when
+  you get it, and asks for it again on every Scourgestone step, since the
+  stones only drop while it is worn (thanks Tripts and nnybom).
+- Characters: each character's row now shows its attunement and key progress
+  (`X of Y done`) at a glance (#3964).
+- Stranglethorn Vale, Swamp of Sorrows, Tanaris & Feralas (Horde): from
+  Stonard to the Undercity, the guide now takes the flight to Grom'gol and its
+  zeppelin when you know Grom'gol's flight path, a few minutes quicker than
+  the long flight, and the flight's tip no longer names Kargath (thanks
+  Malifax).
+- Stranglethorn Vale, Azshara, Feralas & Tanaris (Horde): after Message in a
+  Bottle, the guide now offers its second part on Jaguero Isle, King Mukla
+  (level 51, elite), as a group choice.
+- Dungeon pick-up guides: outdoor elite prerequisites and the dungeon quests
+  that require them are now gated as group quests so solo players can skip
+  them without losing other quests from the same giver (#5090).
+- Lookup guides for Valuable Vantages now point to the three recorded vial
+  placements (thanks lonvarscsak).
+- Lookup guides show the Timbermaw Hold Neutral requirement before sending you
+  to accept Report to Rageroar (thanks imp).
+- Quest XP overlay, guide level mark, tooltip lines, and right-click quest
+  choice menu now also attach to EllesmereUI, ElvUI, Bartender4, and NDui XP
+  bars (#5781).
+- Polymorph: Pig (Mage): Archmage Xylem now gives Scalebeard in place of
+  Warlord Krellian on Forever, so the guide takes that quest and the arrow
+  leads to Scalebeard for the Prismatic Shell (thanks Rat.exe).
+- Class trainer panel: hiding **Already Known** in the trainer filter no
+  longer causes already-trained spells to appear as buy suggestions (thanks
+  Alaira, #5883).
+- Lookup: Jagged Arrow in Darnassus leads to Landria, the bow merchant,
+  instead of the general goods vendors Ellandrieth and Mydrannul, who don't
+  sell it (thanks Insom).
+- Added a **Disenchanting on item tooltips** setting (under Quality of Life >
+  Game and Tooltips) so Enchanters can turn off the "Disenchants into: ..."
+  line on item tooltips (thanks ImLambo).
+- French quest tips now appear when accepting quests and following Lookup and
+  dungeon routes (thanks Tiken54).
+- Quest tooltips: a mob whose objective is not a kill shows the quest log's
+  words instead of Kill: Kodo Roundup's kodos read Kodos Tamed (thanks
+  Tiken54).
+- Target list: mobs that credit multiple open objectives in the same step now
+  sort to the top and show a `×2` (or `×N`) badge with each item they drop.
+- Timbermaw Hold reputation guide: Unfriendly to Neutral no longer asks for
+  Winterfall Spirit Beads before Winterfall Activity is handed in, since they
+  do not drop until Beads for Salfa opens; the Wintersaber Trainers tip also
+  notes to hand in Winterfall Activity first (thanks SumnDaiy).
+- Nav: keep targets on their own map when an adjacent zone's walking map
+  overlaps across an unconnected border, fixing routes such as Blackmaw Hold
+  in Azshara (thanks imp).
+- Nearest Vendor, Go to and the sell reminders no longer send you to mount
+  vendors such as Harb Clawhoof, who do not open a merchant window without
+  Riding trained (thanks Meta).
+- Fixed the bag-space junk button offering quest items, active quest delivery
+  items, or upcoming guide items as junk to delete (#6014).
+- Added a Super compact window (Settings > Guide window > Compact, the
+  Essentials Mode cards, or the window's
+  menu): only the goal in front of you in one slim bar, the next one taking
+  its place once it is done. While you're here, and the journey of a trip
+  while Show the journey is on, stand by it as plain text: under it, or over
+  it when the window grows upward; a click on a heading folds it away. The
+  window's notices take one line right over the goal, their action a link
+  and the whole text on hover; a compact heads-up card on the window shows
+  its action as a link too. The Polestar star at the right opens the
+  window's menu, which
+  also holds Skip and the other header buttons; drag the window anywhere,
+  the goal's bar too, to move it. The goal stands on a bar of its own over
+  the world, with no window behind it; the notices and a heads-up card on
+  the window stand there as text. Its Pill bar switch rounds that bar into
+  a pill; Hide details (off by default) moves the dim line under the
+  goal into its tooltip. Its menu
+  starts with Open tabs:
+  rest the pointer on it to list your guides, switch, or close the one you
+  are on (thanks Lele and Nikuya, #6018).
+- Super compact has an Order list under Pill bar: drag a line, or use its
+  arrows, to set what stands over and under the goal (another tab's step
+  close by, the notices, While you're here, the journey); the goal's line
+  stays put. Each line's eye hides that part, though a notice the guide
+  waits on still shows, and resting the pointer on a line says what it is.
+  Growing upward puts them all over the goal, mirrored. Another tab's step
+  shows as plain text there. The order works under the Atlas layout too.
+- On the Guide window's Compact tab, Compact and Super compact are each
+  their section's on/off switch, the rows under it greyed while it is off.
+- A press that moves the mouse a pixel or two is a click, not a drag: it
+  no longer moves a window or puts the heads-up card on its own spot.
+- The guide window's menu lists each group's entries in A to Z order, and
+  Open tabs shows your guides beside the menu when you rest the pointer on it.
+- The compact heads-up card cuts a long button label short, so its title
+  keeps room on the line.
+- In super compact a profession step shows the skill as a plain line right
+  over the goal ("Enchanting ..... 27/75") with its progress bar the whole
+  width under it; the goal's bar holds the step alone.
+- In super compact a dungeon step shows the dungeon and the level warning
+  as one plain line right over the goal ("Wailing Caverns · Level 15: come
+  back at 17"); the goal's detail lines move to its tooltip. Over the level
+  floor the line says what the step does ("The Hall of Thanes · Picking up
+  quests").
+- In super compact and the Transparent style the guide window's buttons
+  are plain glyphs in every look, without the WoW Forever, Blizzard or
+  Classic button art; super compact also leaves a look's title art, tab
+  strip and lit-goal art off the bare bar.
+- Profession guides: a gathering-area material whose remaining count is
+  already in your bank or mail now leads to the banker or mailbox with the
+  Take label instead of listing the gathering spots or mixing their area names
+  onto the route (thanks Typical Villain, #6049).
+- Opening All steps uses less memory on long guides. Cards now create labels
+  for progress counts, skill ranges, extra lines and the live step only when
+  they need them (thanks Syntax555, #6062).
+- Skinning: gathering areas whose beasts need a higher Skinning skill than
+  yours are no longer offered until your skill reaches them, and unlock as
+  soon as you skill up (thanks Jalk).
+- A character who never learned Cooking is no longer held at the Learn Cooking
+  step of their race's first guide when Start guide, or the guide picked at
+  login, takes them through the guides they are past.
+- Minimap route lines, pins, and trail dots once again show cleanly with
+  minimap companion addons such as OpenMap - Minimap that fade the default
+  minimap artwork to alpha 0 while keeping it visible (#6092, #6125).
+- Dire Maul quest pick-ups now send Warlocks to the alchemy lab inside
+  Scholomance for Imp Delivery before returning to Gorzeeki Wildeyes.
+  The guide also opens if you still need a Soul Shard (thanks MrHatts).
+- Polestar skips its quest menu entries during combat to avoid blocked
+  interface actions (thanks Giribaldi_TTV, #6130).
+- Atlas hides the checkbox behind the goal count so the two no longer overlap
+  in the guide window (thanks Nova).
+- Combined dungeon pick-up guides now recalculate the route when your position
+  first becomes available at login (thanks Tiken54).
+- Picking up a late-guide quest early (such as via "While you're here", a
+  group-quest pickup, or a quest carried into a later guide) no longer marks
+  the current guide complete or drops earlier active quests on login or reload
+  (thanks Eldann).
+- Settings > About: each command in the Commands list is now followed by a
+  dash before what it does, so "/polestar next, prev, skip" no longer reads
+  into the words after it.
+- Polestar Arcade (Freedoom Arcade, Sky Jewels and Tetris) is now its own
+  optional addon, making Polestar about 30 MB and 1,100 files smaller for
+  everyone who does not play them. If you play them, install Polestar Arcade
+  from Polestar Client's Add-ons page or from CurseForge. Updating Polestar
+  through an addon manager may remove the old `Polestar_Arcade` folder;
+  install Polestar Arcade to get it back.
+- Polestar's own textures take about 40 MB less disk space, pixel for pixel
+  the same.
+- The waypoint arrow can wear a skin of its own: Settings > Arrow >
+  Dedicated theme draws its colours, dart, glow and text in any installed
+  skin (and, on Polestar's own look, any scheme), while the windows keep
+  theirs. The default still follows the windows' skin.
+- In-route dungeon runs across the Alliance and Horde leveling guides now wait
+  for each dungeon's minimum level before asking you to pick up or enter it,
+  while keeping shared solo hand-ins and flights open if you are below that
+  level.
+- Updated in-route dungeon entrance points and floor heights for Excavation
+  Site: Wetlands, Blackrock Depths, Wailing Caverns, and The Hall of Thanes,
+  and fixed `City of Dalaran` entry auto-completion across all client
+  languages.
+- Corrected Forever quest data for Scalebeard / Polymorph: Pig (#6036), Gelkis
+  Economic Warfare, Windshapers Runecloth donations, Fool Me Twice (#6233),
+  and Chief Engineer Scooty (#6157).
+- Attunements & keys: wearing an attunement key such as the Drakefire Amulet
+  now counts as owning it; Alliance Onyxia attunement accepts the alternate
+  *The Great Masquerade* quest; the Horde Dalaran Sewer Key marks done once
+  *Heart of Disruption* is turned in; *Mallet of Zul'Farrak* now includes the
+  Jintha'Alor Altar step after looting the Sacred Mallet (#6208); The Scarlet
+  Key shows only Doan's Strongbox; clicking "Guide me" from Attunements closes
+  the hub even if Dungeons was not opened first; and clicking a ready quest
+  step on a dungeon's Attunement tab targets the turn-in NPC.
+- Dungeon pick-up guides: inside-dropped shortcut and wing keys (Krol'dok
+  Compound Key, Workshop Key, The Scarlet Key, Crescent Key, Scepter of
+  Celebras, Key to the City, and Prison Cell Key) are now shown as optional
+  notes at the entrance rather than pre-entry steps (#5932); quests requiring
+  another quest active in the log (*Chief Engineer Scooty* while on *Rig
+  Wars*) now wait for the required level, order after the prerequisite, and
+  close once it is turned in (#6157); and closed raids do not trigger
+  missing-key stops.
+- Dungeons, World Map & Lookup: world map dungeon pins and Lookup cards now
+  show full level ranges matching the Dungeons hub, Ruins of Lordaeron maps to
+  Tirisfal Glades instead of Undercity, and boss lists filter out placeholder
+  and cross-instance entries while linking Blackfathom Deeps and Krol'dok
+  Stronghold bosses cleanly.
+- Class guides: fixed misplaced level walls in Horde Call of Air, Horde
+  Succubus and Incubus, and Skyborne Call of Fire; fixed Tyr's Watch quest
+  order, Blade of Cunning race filtering, Bear Form travel, and Dungeon Set 2
+  level brackets and group-summon goals (#6069); expanded Darkreaver to
+  Alliance Dwarf Shamans; added the Rogue level-50 Zul'Farrak guide (#6233).
+- Reputation guides: fixed Stormwind Stockade map coordinates, direct cloth
+  and badge turn-ins across 11 faction guides, Darkspear Islands exclusive
+  quest tips and repeatable marks, Blood and Thunder prerequisites in
+  Orgrimmar and Darkspear Trolls, Centaur Clans coordinates, Merchant's Favor
+  writs, and outdated level-penalty tips; added High Order and Windshapers
+  guides (#6204).
+- Collectibles guides: fixed Deathcharger entrance coordinates, Mechanical
+  Chicken farm targets and turn-in gates, Human mount exclusivity, Crimson
+  Whelpling elite warnings, Alliance Paladin Charger diamond steps, and
+  mount/pet notes; added Forsaken Paladin Charger, Tiny Azure Whelpling,
+  Minfernal, and Spawn of Grubthor guides.
+- Professions, Miscellaneous, and Legacy guides: split Alliance and Horde
+  Faction Banners and added Flint and Tinder in Camping, removed
+  crossed-faction duplicate Tribal Leatherworking vendor steps, fixed
+  Fishing/Cooking Nat Pagle zones and Clamlette Surprise gating, fixed
+  Lockpicking level gates, added Horde Library Books quests and Ataeric, and
+  updated Legacy Challenges boss tracking and raid notes.
+- Gathering and fishing steps whose remaining items are already waiting in
+  your bank or mail now hide the gathering area choices and label the arrow to
+  fetch them instead of pointing every area at the banker or mailbox (thanks
+  Typical Villain).
+- Settings: hovering or clicking over the preview image on Layout, Mode, Saved
+  setups, and other preset cards now highlights and selects the card across
+  its whole surface instead of only on the label strip below.
+- Characters has three views. Cards shows each character's rest as a share of
+  a level against the most it can hold (150%, more with Well Rested): a gauge
+  under the XP bar, when it will be full, a Fully rested mark when the rest is
+  going to waste, and a tooltip with the rate, the cap and the rest at logout.
+  List puts each character on one line; its headers sort. Leveling compares up
+  to four characters' time, kills and quests at each level (a character's
+  saved levels appear after you log in with it); tick All levels to see levels
+  1 to 60 at once, or Total time to compare the sum of the levels each
+  character recorded. The sort is a menu at the right of the tabs, a strip
+  over Cards and List counts the fully rested, those full within two days and
+  the account's gold, and picking a character in the sidebar brings it into
+  view (on Leveling it is ticked, the chart pages to its levels and the others
+  fade).
+- Checkbox ticks now draw above the checkbox fill in every look so ticked
+  boxes (including the Dungeons multi-pick checkboxes) stay crisp and clearly
+  visible across all skins and skin switches.
+- Polestar Client now serializes addon and community guide file changes so
+  concurrent installs or updates cannot interfere with each other, and parses
+  external links before opening them in the browser.
+- Polestar Client can install Polestar Arcade, the optional minigames, from
+  its Add-ons page, and updating Polestar no longer touches an Arcade you
+  have.
+- Polestar Client now installs only the language folder your game and Polestar
+  language setting use instead of all ten, removing unused `Polestar_<locale>`
+  folders on update and saving roughly 40–45 MB (9–10 folders) per install.
+- In profession guides, a long line under a step (a farm spot, its zone and
+  the time it takes) no longer wraps to a new line that starts with a stray
+  dot.
+- Turn on **Follow the game's waypoint** under Guide > Arrow & routes >
+  Getting around to route to your Ctrl-click pin. Move it to change course or
+  clear it to return to the guide. Shift-click and Alt-click still work as
+  before.
+- Shared walking routes are no longer duplicated per race in the Alliance and
+  Horde guide parts, trimming the addon download and install size by about
+  5.6 MB without increasing memory use.
+- Enchanting: green and blue shirts and tabards no longer show "Disenchants
+  into" on their tooltip, and the "Disenchant greens you have" step no longer
+  offers them, since they can't be disenchanted (thanks Tiken54).
+- The Still to do row for finished quests off your route now has a small
+  dismiss button (and X on a gamepad) that hides it per character across
+  reloads and relogs until a new off-route finished quest joins your log;
+  quests left behind by a guide update stay visible, and Hand in finished
+  quests stays in the guide menu.
+- Latin American Spanish (esMX): the Group Finder's panel, options and
+  messages now read in Spanish instead of English (72 interface texts).
+- Group Finder is now built directly into the Polestar addon folder, so
+  players see one fewer Polestar folder in the AddOns list; all Group Finder
+  settings and behaviour stay the same.
+- In the gathering guides, each area under a step now says which herbs, ores
+  or pools it has, and that it is underwater when Stranglekelp is all it has,
+  so an area marked Best for one herb of the step no longer reads as the place
+  for all of them (thanks Thom).
+- Gear advice now focuses on quest reward vendor sell prices and automatic
+  ForeverLevelingBiS integration. Polestar's built-in Stat weights, Weight
+  mode, Adjust weights, Manage custom weights, and Pair with bag items
+  settings have been removed along with the setup wizard's stat weights step.
+  Quest rewards still highlight and auto-pick the highest vendor sell price on
+  their own; for stat weights and gear upgrade advice, install
+  ForeverLevelingBiS (or Polesim) and Polestar connects automatically under
+  Gear advice.
+- German: the 526 interface texts that were still English (Group Finder, Lite
+  and Full Mode, class trainer panel, Upgrades, Go to) and 264 guide texts
+  (professions, a few zones) are translated.
+- Ground trail adds a Trail style selector (Sparkles, Ribbon, Chevrons) so all
+  classic sparkle looks stay available alongside a continuous 3D ground ribbon
+  and flat perspective chevrons, raises the default reach to 100 yards, fixes
+  ribbon gaps over curves and obstacles, eliminates uphill height lag and
+  sprite-budget length cutoffs (#5820), reduces sparkle flicker, and steadies
+  camera tracking through movement, left-drag orbits, mouse-wheel zoom,
+  keyboard turns, shapeshift forms, and ActionCam.
+- Lower the ground trail so sparkles hug the road ahead of your feet with
+  perspective-foreshortened ground glows instead of floating near head height.
+- Smooth terrain heights bilinearly across walking-map cells while keeping
+  cliffs, bridges, water edges, and indoor floors crisp, removing staircase
+  height jumps on slopes.
+- Stabilize camera tilt, yaw, and terrain lift against waypoint marker jitter
+  and single-frame glitches when walking straight, while keeping mouse drags
+  and turns instant.
+- Group Finder: auto-group now only invites or accepts players in your zone
+  who are measured within 200 yards of you (checked via a private whisper
+  between matched players, never on the public channel), and skips
+  auto-grouping while either player is flying on a taxi or while you are dead,
+  in an instance, or in combat; players further away or on older versions stay
+  in the list for a manual invite (thanks TTik3r, 陆阳1337 and king_iix
+  (Discord)).
+- Group Finder and "Let others find me" are now on by default for new installs
+  and profiles (existing accounts keep their previous settings), and are also
+  offered during first-run setup. When someone searches for a quest you share,
+  an answer whispers your name, level, class, language, group size, and shared
+  quests with progress counts — never your position. Turn either off at any
+  time in Settings > Guiding > Group Finder (thanks GeoffreySanchez, #4482).
+- Group Finder now checks for the 10-channel chat limit before joining its
+  hidden channel and prints a clear message if all 10 chat channels are full,
+  leaving your existing custom channels untouched.
+- Group Finder now works for escort quests before you accept them, so you can
+  find a group, auto-reply, and auto-group before starting the escort NPC.
+- Group Finder now pauses completely while you are on a flight path: it does
+  not broadcast searches, auto-reply, match players from zones you fly over,
+  or auto-open the panel in mid-air, and resumes cleanly when you land.
+- Group Finder now focuses strictly on the open quest(s) on your current step
+  instead of scanning your whole quest log, displays which quest is being
+  searched in the panel, and raises the same-zone auto-group range from 200
+  yards to 350 yards.
+- Group Finder: it now lists and groups you only with players in your own
+  zone, on the quest you are doing there ("Same zone only", on by default;
+  turn it off to also see players elsewhere). With it off, auto-group still
+  only matches players within reach: your zone, or within 10 levels (thanks
+  alazare619 (Discord)).
+- Guide window settings: Essentials now goes from the outside in. Layout
+  (Default or Atlas, as pictures of the window) with Mode under it (Full or
+  Compact, each pictured in the layout you use), then Saved setups, then the
+  settings you change most; the skin and colour scheme
+  live on Theme. In Saved setups, Save this setup keeps the window as it is
+  under a name of yours (up to 10), a click on a saved one puts it back and
+  its trash button (or a right-click) deletes it. The setups saved for you
+  before a layout replaced yours show there too. The old Standard, Compact,
+  Transparent and Large text cards are gone.
+- Guide window settings: a new Compact tab holds Compact with what it keeps
+  (the party line), and a new Atlas tab, after Essentials and only while
+  Atlas is your layout, gathers what only Atlas offers: where its cards stand
+  and which show, folded goals, steps before, the Journey and tab styles.
+- Guide window settings: Parts has a new Panels & cards section with
+  switches for While you're here, Optional, Along the way and Party in the
+  window (Atlas: their cards), and where Atlas stands its cards.
+- Alerts & toasts has a new Guide tab with a preview of the While
+  you're here toast. One switch there turns off all of While you're here's
+  popups outside the window: the toast, its chime and the map and minimap
+  pins. The trainer reminder, new spells at level-up, old ranks and the
+  riding reminder are linked there too.
+- Guide window settings: the Atlas layout is no longer marked Beta, and
+  the Super compact mode card carries an Alpha tag.
+- Reduced idle memory churn while standing still and on quest-log updates by
+  caching linear map bounds, reading outdoor world position directly from
+  `UnitPosition`, pausing idle arrow world sampling until position, facing,
+  speed or target changes, and computing carried-quest signatures without
+  building display rows or unpacking quest records.
+- Install (Your look): show all 9 Polestar looks and 3 Game looks in two rows
+  of six so Celestial and the curated looks stay visible when switching looks,
+  keep any starting Class or community look pinned for the session, and update
+  the Settings hints.
+- The item database loads without hitching when you first open your bags or
+  inspect gear, cutting its load-time memory spike and resident memory use by
+  shipping pre-packed chunks instead of building per-item Lua tables at load.
+- Free mode: added a keybinding ("Free mode: Your quests") to open or close
+  the Your quests page directly, available in Options > Keybindings >
+  Polestar and Settings > Keybinds & Gamepad.
+- Mob kills and quest-item loots no longer re-scan the whole guide for
+  progress, kept bag items, While you're here candidates, or action button
+  targets when only objective counts changed, and step changes that leave
+  auction house buys unchanged no longer trigger redundant guide window
+  refills.
+- XP tracker: reaching a new level after a whole tracked level now prints a
+  private local chat line with the level's time, kills and quests (silent when
+  the XP tracker or Chat messages is off, in Lite Mode, or for a partial
+  level; thanks diegopzz).
+- Lite Mode now includes Dungeons and Attunements in the guide menu and
+  Settings, with dungeon pickup, hand-in, attunement guides and in-instance
+  progress tracking available while keeping heads-up popups and other extras
+  off.
+- Added Lite Mode alongside Full Mode for players who only want routes, the
+  guide window and terrain pathing without quality-of-life helpers, quest
+  automation, spell rank/trainer/rare alerts, gear advice, Lookup, Group
+  Finder or extra panels.
+- First-launch Install now offers a side-by-side Full Mode vs Lite Mode choice
+  and trims the remaining setup pages to what applies when Lite Mode is
+  chosen.
+- Settings (Setup > General) adds a Mode switcher with the same side-by-side
+  breakdown, trims away non-Lite pages and sections while Lite Mode is on, and
+  preserves all Full Mode settings when switching back (also `/polestar lite`,
+  `/polestar full`, and `/polestar mode`).
+- Polestar uses less memory at login by keeping enemy-town maps, gathering
+  spawn points, talent plans, and saved-guide upgrade tables packed until
+  needed.
+- Eliminated freezes and memory spikes when searching in Lookup, switching to
+  or from the Atlas layout, and opening large lists by virtualizing Lookup
+  source rows, bounding route plans on wide NPC and object spawns, batching
+  layout default updates, caching Atlas font lookups, and replacing recursive
+  font scope sweeps with parent-chain lookups.
+- Performance: eliminated the stutter and memory spike when opening the guide
+  window menu or refreshing the quest log cleanup list with off-route quests
+  in your log.
+- Minimap: on a square minimap, and on one a minimap addon crops
+  (EllesmereUI's rectangular map, or its square one under the zone bar),
+  Polestar's pins, rings, dots and route lines stay inside the shown map
+  instead of spilling over the clock and zone text below it; pins pointing
+  off the map stop at its shown edge.
+- Minimap: with EllesmereUI's minimap, the route line shows on the
+  minimap again (it showed only on the world map).
+- Multi-objective camp steps that mix a unique or named target with
+  surrounding trash kills now send the arrow to the named objective first
+  (within 500 yards) while naming the trash kills to pick off along the way,
+  then finish the remaining kills once it is done (thanks Tiken54).
+- Walking arrow: keeps wall-clamped corner guidance across staircases and
+  floor changes (such as Undercity's Magic Quarter ramp) while continuing to
+  ease level curved corridors smoothly.
+- Floor tracking: finishes deferred surface checks after short stops, indoor
+  transitions, or map prefetches and keeps tracking floors while walking near
+  a multi-floor destination.
+- Guide > Arrow & routes > Other waypoints, "Show the way with the game's
+  marker" (off): the game's own waypoint goes where the arrow leads (the
+  flight master or the dock first on a journey), and the game's marker for it
+  shows in the world with its distance, in the arrow's place. On Forever the
+  game draws that marker clear; this makes it show. Where the game can't put a
+  waypoint, or tracks something else (a quest you picked), the arrow is back.
+  A map pin you or another addon set is never replaced for it, and its own
+  waypoint is taken away on a logout or reload, as the ground trail's is
+  (thanks Kuret).
+- Walking routes now unpack map regions across frames, evict distant regions
+  when idle, keep a 12-slot collision chunk cache, and adapt slice headroom to
+  high-refresh displays so long sessions stay smooth and keep memory bounded.
+- Flight planning now checks fallback landings that were cut off by a capped
+  measure and exposes checked partial prices before offering a flight, and
+  curved indoor corners like Ironforge's Great Forge ease into turns smoothly.
+- Smooth out the ground trail's sparkles while walking along baked routes by
+  updating the trail's local progress every display frame instead of snapping
+  at the arrow's 20 Hz tick rate.
+- Keep background route planning and later-leg path searches within a gentle
+  per-frame budget (especially below 60 fps) and remember proven unreachable
+  transfer points per goal during a session so long routes do not hitch the
+  frame rate.
+- Cut per-frame minimap pin overhead while walking or turning by skipping
+  sub-pixel rotation redraws and redundant minimap state reads between
+  updates.
+- Nearby services' Auction house is now a page of its own: Any (the quickest
+  auction house, as before), Friendly (your own side's) or Neutral (the
+  goblins', open to both sides).
+- Added a Miscellaneous guide for the Night Watchman's Torch in Duskwood
+  (thanks JohnCBurden).
+- In Lookup, Dungeons and Attunements, wrapped notes (the "Codex is not
+  loaded" help, "No guide to this mount yet", a quest's objective lines) now
+  have a little room between lines instead of running together.
+- Gamepad: in Settings, the B button hint on the close button no longer covers
+  the end of "New settings page" in the header.
+- Paused walking-route pathfinding jobs while riding a flight path and resumed
+  them immediately on landing, avoiding wasted mid-air routing work.
+- Coalesced Settings preview layouts, preset card redraws, and lazy skin loads
+  when switching skins, layouts, or presets so each change repaints once
+  instead of cascading across frames.
+- Walking navigation no longer re-decodes local terrain or re-runs background
+  route searches while standing still, skips unreachable cross-mountain flight
+  and crossing checks during zone planning, and yields between compressed
+  terrain page loads to keep frame times steady.
+- Guides menu: hides the Suggested tag and Play next card for other guides
+  while your active tab is an unfinished leveling guide that still fits your
+  level.
+- Material and quest item prices also come from Forever Profiteer (its scans
+  and its desktop app's hourly prices) and TSM when you have them installed,
+  not only from Auctionator: the newest price wins, and a profession guide's
+  Auction House row says which addon it came from (thanks Smaptastic).
+- Importing a profile string that changes the guide window's scale or grow
+  direction now keeps the imported window position instead of resetting it.
+- A new sound, off by default: the game's quest complete chime when a quest
+  in your log has all its objectives done (Setup > Sounds > Quest complete).
+- Quest guide marks on quest giver lists and quest detail windows are now
+  larger and higher contrast on parchment, and the quest title in the quest
+  detail view now carries the guide mark with the guide list on hover and
+  opens the Guides window for that quest on click (thanks JohnCBurden).
+- Removed unused hearthstone binds in Mount Hyjal, Silithus, Alliance Duskwood
+  (31-32), Horde Hillsbrad Foothills (23-25), and both Riverglades guides so
+  your previous bind stays ready for the long flights and continent crossings
+  right after.
+- The level 40 riding reminder now says how much more gold you need ("You have
+  43 g: 57 g more to go.") when you cannot yet afford Apprentice Riding,
+  instead of only your balance.
+- Addon textures (`Polestar/Media` and `Polestar_Skins`) now use lossless RLE
+  TGA compression, cutting about 40 MB of unpacked disk space with identical
+  pixels in game.
+- Alliance and Horde 1-60 leveling routes: rebuilt the mid- and high-level
+  flow across Eastern Kingdoms and Kalimdor to cut back-and-forth continent
+  crossings, remove mandatory grinding, fold in solo-safe Forever quests,
+  and keep solo steps clear of higher-level packs and elites.
+- Thousand Needles & Desolace: The Swarm Grows points to the Rustmaul hive
+  entrance for the Silithid Invaders (thanks Fitz).
+- Settings: Route lines, Arrow, Map pins and Buttons no longer open on an
+  Essentials tab that repeated their other tabs; the Map pins and Buttons
+  presets now head their first tab (Pins, Action buttons). Group Finder's
+  first tab is now General.
+- Settings: Theme opens on a new Skin tab: Polestar's and the game's skins,
+  their versions and layout, then the skins from addons on smaller cards
+  under More looks. Colour keeps the accent and the backgrounds.
+- Settings: a search result's tooltip names a section once when it is
+  called as its tab ("Guide window · Window", not "Guide window · Window ·
+  Window").
+- Performance: reduced frame hitches and memory spikes when navigating
+  Settings, switching skins or looks in Theme and Install, and toggling
+  between Full Mode and Lite Mode by deferring hidden font and header repaints
+  until shown, skipping redundant swatch and preview redraws, and reusing
+  cached Settings views instead of rebuilding them on mode changes.
+- Settings, Leveling guide viewer and Game Skins: grouped Settings is now the
+  default layout with duplicate Essentials tabs retired, native palette swatch
+  cards on Theme, an Install shortcut in the sidebar and header menu, tabular
+  Leveling guide rows in the guide menu, and floating tabs on WoW Forever,
+  Blizzard and Classic looks (#6153).
+- In Settings, the names of options in a wide window keep to one line (more
+  room before the control) instead of wrapping into two cramped lines beside a
+  half-empty row.
+- Felwood, Shadow Hold: the arrow now leads down the tunnel past Rakaiah to
+  Moora, Salia and Shadow Lord Fel'dan in the deepest chamber for "A Final
+  Blow", and on to Lord Banehollow and Ur'dan in their hall, instead of out
+  onto the hill above them (thanks Laylissa).
+- Quest and bag updates cost a little less while a step with several goals is
+  showing: the guide now works out once per goal, not four times, which goals
+  are yours.
+- In super compact with the Transparent style the goal stands as plain text
+  on the world in every look: the WoW Forever, Blizzard and Classic looks no
+  longer draw a solid band behind it. Super compact's tick box is Polestar's
+  plain box and tick in every look, and so are the Transparent style's.
+- Guide window side-strip and edge tabs: the "+" new-tab button now has a
+  matching tab backing and brighter icon across all skins so it stays readable
+  over bright terrain, while keeping Transparent style and the six-tab limit.
+- Clicking a step in the step list now jumps straight to that step instead of
+  stepping through every intermediate step, eliminating the freeze and memory
+  spike when jumping across a guide; opening a guide in a new tab no longer
+  draws twice, rebuilds route caches, or broadcasts area updates for future
+  steps; closing guide tabs now frees their cached step data for garbage
+  collection; and folded profession training steps with a met level
+  requirement no longer leave blank vertical space above the step tip.
+- Target button and step key macros on crowded multi-mob steps (especially
+  with longer localized NPC names) now fall back to unique zone-aware `/tar`
+  prefixes when `/targetexact` runs past WoW's 255-byte macro limit, keeping
+  more targets reachable without false-positive matches (#6047, thanks
+  Tiken54).
+- Tetris: the score and the key lists beside the board now line up on the left
+  edge instead of standing centred and ragged.
+- Guiding Stars: rank numbers in the Supporters, Contributors, and Bug
+  Reporters lists now widen to fit 100+ entries instead of clipping (#6090).
+- Added 18 curated Polestar and class skins inside `Polestar_Skins`, each with
+  its own crafted 3D arrow and shared ambient arrow particles, plus a themed
+  3D arrow style picker so any arrow can pair with any window skin.
+- Class trainer panel: skips optional utility and group-only spells by default
+  with a short reason on each skipped row, checks macros when deciding whether
+  you use a spell, never skips upgrades of known spells when action bars
+  cannot be read, and counts only the recommended buy list in next-visit and
+  riding totals.
+- Travel steps show the next connection and its landing, including the
+  zeppelin on the way from Kalimdor to Silverpine Forest (thanks Smaptastic).
+- The Ancient Egg and other quest spots on a zone's edge are planned in their
+  own zone: the guide no longer flies you to Arathi Highlands for an egg in
+  the Hinterlands (#5927, thanks Spoocher).
+- Added the Shadowy Potion reminder step to Lord Banehollow so the guide tells
+  you to buy a potion from Gorzeeki Wildeyes before heading to Shadow Hold.
+- Blacksmithing and Engineering guides now place Undercity's anvils on the
+  Undercity map rather than Tirisfal Glades, and the crafting profession
+  guides now include fallback steps for intermediate parts if you start a
+  later bracket without them.
+- Performance: reduced per-frame CPU work and memory churn in the waypoint
+  arrow, animated minimap route lines, background navigation ticks, and
+  target-button updates with no change to how they look or behave.
+- Cap walking-route search slices when the frame rate drops below 60 fps and
+  yield after decompressing map fields or trimming distant map regions,
+  keeping slow frames smooth instead of stretching them into hitches.
+- Attribute walking-router slices directly in `/polestar perf` reports instead
+  of lumping them into time outside the handlers.
+
+### For guide authors
+
+- Guide lint allows a direct hand-in when only characters on another route
+  could have accepted the quest earlier.
+- `polestar new`'s CI workflow and dev container build the reference data with
+  QuestieDB's Forever store (its 1.1.12 release zip, pinned by version and
+  SHA-256), so a pack's lint and playtest know Forever's own quests, NPCs and
+  items instead of stopping at each one as not in the data. A pack made
+  earlier can copy the QuestieDB step and `--questie` from
+  `tools/templates/pack` (thanks creazy231).
+
+### For contributors
+
+- Polestar Diagnostics skips memory readings for secure addons so it can
+  finish sampling the other addons and save slow frame counts at logout
+  (thanks Syntax555, #6062).
+- The maintainers' issue and pull request comments go through one script,
+  `node tools/issue-comment.js`: it holds a comment to the public-text rules
+  and to rules of its own for replies (no local paths, private sources or
+  anything personal), stops when someone has commented since the last
+  comment read, never posts the same comment twice, and applies labels,
+  milestone and close in the same run (#4144).
+- The Orc Warrior replay in the Judge tests
+  (`engine_rilua::slice_orc_warrior_chain`) loads `UI/Mode.lua` before
+  `UI/Welcome.lua`, as the addon does, and passes again.
+- The check for English left on screen runs in all nine languages, not only
+  Russian and Simplified Chinese. What each language still shows in English
+  is its backlog in the leaks baseline (`forge i18n leaks --update-baseline
+  --backlog`), so any new English fails while the backlog is worked off
+  (#4083).
+- `forge release notes`: the GitHub notes' Contributors section now credits
+  the authors of pull requests merged inside a rollup pull request. Every
+  "Thank you" line names people again (the names the entries thank and the
+  release's contributors, never issue numbers), and `--discord-limit <n>`
+  fills the Discord posts up to a Nitro account's length (3900) instead of
+  2,000 characters.
+- Seven local functions no code called are gone from the addon (Riding,
+  Picker, GroundTrail, PinsOptions, Toasts, Lumen skin, Widgets).
+- The test client's profile clock (debugprofilestop) can now run within a
+  frame: `stub.clock("real")` adds the test's own CPU time and
+  `stub.spend(ms)` charges a set cost, so a test can see a frame go over its
+  budget. Every other test keeps the still clock it had.
+- The test client has a strict mode: `POLESTAR_STUB_STRICT=warn` or `throw`
+  reports addon code calling a game function or widget method that
+  Forever's own UI source gives no evidence of, with its file and line.
+  `node tools/wow-api.js` writes the evidence list. It is off by default.
+- The addon tests have a taint probe: after a login, a fight and the
+  modules loading, every new global must be Polestar's own, no game
+  function replaced, no Lua write into a game frame, no script set on one,
+  and no game setting or key binding changed with the default settings.
+- Seven tests that each carried their own copy of a folder walker for .lua or
+  .guide files now share `tests/helpers/files.js` (`filesUnder`).
+- Stopped committing 121 generated `docs/preview/*.svg` files (~59 MB) to the
+  repository. Only `picker-packs.svg` and `options-packs.svg` (embedded in
+  README and guide-pack docs) remain tracked; `node tools/polestar.js preview`
+  continues to render all scenes locally and in CI.
+
+### Forge
+
+- When a route moves an along step's label into another guide, its goals
+  stay listed until the next local step that works its quest, or until done
+  if there is no such step. This also works with uppercase `ALONG UNTIL`.
+  An unrelated label in another guide leaves a bad reference visible to the
+  pack check.
+- A quest moved to a later guide after its prerequisite keeps the
+  conditions that apply across guides. If the source step is emptied, its
+  tips and images follow its last piece.
+- A group quest keeps the arrow to collect its rare starter item unless
+  another required goal covers everyone who can use that collect. Separate
+  starter lines for different classes can each stay required.
+- Shared guides keep loop points open to every goal that searches them. A
+  loop whose goals share one race audience can gate the whole step.
+- A prescribed search path keeps a matching loop and its camp radii. It can
+  replace a loop used only by the objectives it covers. If another goal uses
+  the loop, the writer keeps it and reports a conflict.
+  Plain waypoints are checked against the path's map and frame; unrelated
+  travel points keep their own step behavior. Gordo's quest pickup and the
+  Gloom Weed search each use the six points on his road.
+- A reminder drops its search points when the route has already taken its
+  last search goal.
+- Written routes keep the finish step for a background goal so players who
+  still need the items can gather them before the hand-in.
+- The route writer keeps `anywhere`, `nearest` and `gather` collects as bag
+  counts even when an accepted route quest asks for the same item.
+- Writing a guide both factions play keeps its `levels` line per faction: the
+  route's levels go on its own faction's line and the other faction's stays.
+  Both lines were written alike before, and the guide failed the written check
+  with a duplicate `levels` header (Shen'dralas, Mount Hyjal). A class stop's
+  header and the lead-ins merged by `forge guide publish` follow the same
+  rule. A malformed range or misspelled faction stays in the guide so the
+  pack check can report the original line.
+
 ## 0.4.5.2 (2026-12-11)
 
 ### For players

@@ -70,6 +70,7 @@ local index -- quest -> { [guideId] = roles }
 local headerOf = {} -- guide id -> header, in list order (rank)
 local rankOf = {}
 local building -- coroutine while building
+local waiting = false -- paused while in combat
 local redrawWanted = false -- redraw the marks once the index is built
 local redraw -- below
 
@@ -121,10 +122,14 @@ local function build()
 			if def and not found then
 				-- Read outside the pcall: the pace yields there (a yield can't
 				-- cross a pcall).
-				local ok, got = pcall(scan, G, G.ReadSteps(def, MARKS, pace), player)
+				local steps, fromSource = G.ReadSteps(def, MARKS, pace)
+				local ok, got = pcall(scan, G, steps, player)
 				if ok then
 					found = got
 					scanned[def] = got
+					if ns.Unlocks and ns.Unlocks.SeedSteps then
+						pcall(ns.Unlocks.SeedSteps, def, steps, fromSource)
+					end
 				elseif ns.NoteError then
 					ns.NoteError(got)
 				end
@@ -143,8 +148,14 @@ local function build()
 	index, headerOf, rankOf = into, headers, ranks
 end
 
+local function fighting() return InCombatLockdown and InCombatLockdown() end
+
 local function step()
 	if not building then return end
+	if fighting() then
+		waiting = true
+		return
+	end
 	local ok, err = coroutine.resume(building)
 	if not ok then
 		building = nil
@@ -163,6 +174,12 @@ local function step()
 	if C_Timer and C_Timer.After then ns.After(0, step) end
 end
 
+ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
+	if not waiting then return end
+	waiting = false
+	if building then ns.After(0, step) end
+end)
+
 function QG.Rebuild()
 	building = coroutine.create(build)
 	if C_Timer and C_Timer.After then ns.After(0, step) else
@@ -171,6 +188,7 @@ function QG.Rebuild()
 end
 
 function QG.Ready() return index ~= nil and building == nil end
+function QG.IsBuilding() return building ~= nil end
 
 -- Synchronously, for tests and slash commands.
 function QG.BuildNow()
@@ -711,8 +729,9 @@ end)
 ns.On("POLESTAR_HIDDEN", sync)
 
 local function stale()
+	local had = index ~= nil or building ~= nil
 	index = nil
-	if enabled then
+	if enabled and had then
 		redrawWanted = true
 		QG.Rebuild()
 	end
