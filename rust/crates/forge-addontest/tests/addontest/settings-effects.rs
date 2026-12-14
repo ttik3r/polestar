@@ -897,6 +897,7 @@ const SOUNDS: &[&str] = &[
 	"nav.alertSound",
 	"ui.classCardSound",
 	"ui.guideEndSound",
+	"qol.questCompleteSound",
 	"qol.questTimerSound",
 	"qol.breathWarningSound",
 	"free.sound",
@@ -904,7 +905,8 @@ const SOUNDS: &[&str] = &[
 ];
 
 // Each sound's own check (__SOUNDS' ids among the group's), the moment it plays, read as the client's PlaySound and
-// PlaySoundFile calls it makes: with Polestar sounds on, then off. -> emit({ [id] = { on, off } })
+// PlaySoundFile calls it makes, with its own switch on (a sound off by default too): with Polestar sounds on, then
+// off. -> emit({ [id] = { on, off } })
 const SOUND_RUNNER: &str = r#"
 local G = __GROUP
 local played = 0
@@ -922,6 +924,8 @@ for _, id in ipairs(__SOUNDS) do
 		if type(e) == "function" then e = { probe = e } end
 		local was = {}
 		for k, v in pairs(e.with or {}) do was[k] = Polestar.Get(k); Polestar.Set(k, v) end
+		local own = Polestar.GetStored(id)
+		Polestar.Set(id, true)
 		if e.prepare then e.prepare() end
 		wait()
 		local function plays()
@@ -937,6 +941,7 @@ for _, id in ipairs(__SOUNDS) do
 		Polestar.Set("ui.sounds", nil)
 		if e.cleanup then e.cleanup() end
 		for k, v in pairs(was) do Polestar.Set(k, v) end
+		Polestar.Set(id, own)
 		if G.cleanup then G.cleanup() end
 		wait()
 	end

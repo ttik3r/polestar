@@ -96,6 +96,8 @@ local ok, err = ns.RegisterOptions({
 		sound({ key = "ui.guideEndSound", label = L["Guide end chime"], new = NEW, search = "guide end, end of the guide, guide done, finished, complete",
 			help = L["A chime as you reach the end of a guide. Off while the game's sound effects are off."] },
 			nil, gameSoundOff),
+		sound({ key = "qol.questCompleteSound", label = L["Quest complete"], search = "quest complete, quest done, objectives done, objectives complete, ready to hand in, turn in, finished",
+			help = L["The game's quest complete chime when a quest in your log has all its objectives done and is ready to hand in."] }),
 		sound({ key = "qol.questTimerSound", label = L["Timed quest alerts"], new = NEW, search = "timer, timed quest, countdown, time limit, raid warning, alarm",
 			help = L["The raid warning sound with each timed quest alert: 5 minutes left, 1 minute left, and a failed quest. The chat line stays."] },
 			{ "qol.questTimerAlerts" }),
