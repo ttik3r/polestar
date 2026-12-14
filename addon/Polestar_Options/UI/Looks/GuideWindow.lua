@@ -545,9 +545,10 @@ local SPECS = {
 			help = L["Room between the window's edges and its text, on top of the skin's."],
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 	} },
-	-- Compact, the smaller window, a tab of its own after Parts.
+	-- Compact, the smaller window, a tab of its own after Parts. Compact window leads across the card (wide, as
+	-- Sounds' Polestar sounds), Party line on the line under it.
 	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["General"], controls = {
-		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
+		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], wide = true, help = L["Only the header and the current step's goals."],
 			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
 		{ kind = "toggle", key = "ui.compactParty", label = L["Party line"], new = "0.4.5",
 			help = L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."],
