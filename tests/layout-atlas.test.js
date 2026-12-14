@@ -16,9 +16,6 @@ const LAYOUT_ATLAS = 'Layouts/Atlas/Atlas.lua';
 const own = (...files) => ({ name: 'Polestar_Skins', files });
 const SKINS_TOC = path.join(ADDONS, 'Polestar_Skins', 'Polestar_Skins.toc');
 const luaPath = (p) => JSON.stringify(p);
-// An account that has had Install: it keeps Polestar's own layout until it
-// picks Atlas (a new account with the layout addon starts on Atlas).
-const EXISTING = { Polestar: 'PolestarDB = { schema = 1, welcomeSeen = 1 }' };
 
 test('the Atlas skin registers as given and is legible', () => {
 	const [out] = runAddon({
@@ -712,7 +709,6 @@ test('Atlas opens Up next by default, the player\'s choice wins, a layout cannot
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
-		saved: EXISTING,
 		script: `${GUIDE}
 local T = Polestar.Theme
 local out = { before = Polestar.Get("ui.upcomingOpen") }
@@ -740,7 +736,6 @@ test('Atlas keeps a transparent window\'s title and tabs shown at rest; the play
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
-		saved: EXISTING,
 		script: `${GUIDE}
 local T, GF = Polestar.Theme, Polestar.UI.GuideFrame
 Polestar.Set("ui.style", "transparent")
@@ -933,7 +928,6 @@ emit({
 const outside = (layout) => runAddon({
 	stubs: ['stub_world.lua'],
 	addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
-	saved: EXISTING,
 	script: OUTSIDE(layout),
 }).emitted[0];
 
@@ -1408,15 +1402,13 @@ emit({ stage = stage or false })`,
 });
 
 // The install's look page offers the guide window's layout when a layout
-// addon is installed: Atlas first, tagged Default, then Standard (Polestar's
-// own); picking Atlas puts it on.
-test('the install offers Atlas as the guide window layout, first and tagged Default', () => {
+// addon is installed: Polestar's own, then Atlas; picking it puts it on.
+test('the install offers Atlas as the guide window layout', () => {
 	const toc = require('node:fs').readFileSync(SKINS_TOC, 'utf8');
 	const fields = [...toc.matchAll(/^## (X-[\w-]+):\s*(.*?)\s*$/gm)].map((m) => `[${JSON.stringify(m[1])}] = ${JSON.stringify(m[2])}`);
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(LAYOUT_ATLAS)],
-		saved: EXISTING,
 		login: true,
 		script: `
 stub.addons = { { name = "Polestar", loaded = true }, { name = "Polestar_Skins", loaded = true } }
@@ -1425,20 +1417,17 @@ local UI = Polestar.UI
 UI.Welcome.Show("look")
 stub.advance(0.5)
 local F = UI.Welcome.frame
-local names, atlas, badge = {}, nil, false
+local names, atlas = {}, nil
 for _, c in ipairs(F.LayoutPick and F.LayoutPick.cards or {}) do
 	if c:IsShown() then
 		names[#names + 1] = c.Name:GetText()
-		if c.psValue == "atlas" then atlas, badge = c, c.psBadge or false end
+		if c.psValue == "atlas" then atlas = c end
 	end
 end
-local before = Polestar.Theme.LayoutId() or false
 if atlas then atlas:GetScript("OnClick")(atlas, "LeftButton") end
-emit({ names = names, badge = badge, before = before, layout = Polestar.Theme.LayoutId() or false })`,
+emit({ names = names, layout = Polestar.Theme.LayoutId() or false })`,
 	}).emitted;
-	assert.deepEqual(out.names, ['Atlas', 'Standard'], JSON.stringify(out));
-	assert.equal(out.badge, 'Default');
-	assert.equal(out.before, false, "an existing account: Polestar's own until picked");
+	assert.deepEqual(out.names, ['Polestar', 'Atlas'], JSON.stringify(out));
 	assert.equal(out.layout, 'atlas');
 });
 
@@ -1536,7 +1525,6 @@ test('under Atlas a game look draws no title band and no wash over its lit goal'
 	const run = (layout) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
-		saved: EXISTING,
 		script: `${GUIDE}
 local T = Polestar.Theme
 local GF = Polestar.UI.GuideFrame

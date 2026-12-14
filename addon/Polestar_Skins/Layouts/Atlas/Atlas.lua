@@ -1758,7 +1758,7 @@ local opt = setmetatable({}, { __mode = "k" }) -- window -> { step, goals, notes
 
 -- Super compact keeps them in the window, where it shows the goal in front of the player alone: no Optional card.
 local function takesOut(goal)
-	return (goal.optional or goal.t == "note") and Core.on("optional") and not Core.setting("ui.minimal") or false
+	return (goal.optional or goal.t == "note") and not Core.setting("ui.minimal") or false
 end
 on("guideTakes", function(goal) return Core.on("optional") and takesOut(goal) or nil end)
 

@@ -212,8 +212,7 @@ fn a_page_opens_again_on_the_tab_last_opened_there() {
 }
 
 // The Atlas layout and skin installed as the release ships them: in our skins' folder (Polestar_Skins, since 0.4.3),
-// load on demand, named in its TOC, loaded from its files the first time Polestar asks (stub_packs.lua). The account
-// has had Install: it is on Polestar's own layout until it picks Atlas (a new account starts on Atlas).
+// load on demand, named in its TOC, loaded from its files the first time Polestar asks (stub_packs.lua).
 fn run_with_atlas_saved(script: &str, saved: &str) -> Value {
 	let files = forge_addontest::run::toc_files("Polestar_Skins").unwrap().iter().map(|f| lua_string(&f.display().to_string())).collect::<Vec<_>>().join(", ");
 	let toc = std::fs::read_to_string(forge_addontest::run::addons_dir().join("Polestar_Skins/Polestar_Skins.toc")).unwrap();
@@ -245,7 +244,7 @@ stub.packs.Polestar_Skins = {{ {files} }}"#,
 }
 
 fn run_with_atlas(script: &str) -> Value {
-	run_with_atlas_saved(script, "PolestarDB = { schema = 1, welcomeSeen = 1 }")
+	run_with_atlas_saved(script, "")
 }
 
 // The guide window's Layout row, its cards in order with the one lit; its Mode row beside it.
@@ -341,7 +340,7 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	r.failed = T.LayoutInfo("atlas").failed or false
 	emit(r)"##
 		),
-		r#"PolestarDB = { schema = 1, welcomeSeen = 1, settings = { ui = { skin = "classic" } } }"#,
+		r#"PolestarDB = { schema = 1, settings = { ui = { skin = "classic" } } }"#,
 	);
 	assert_eq!(out["values"], "standard,layout:atlas", "the Atlas card after Polestar's own");
 	assert_eq!(out["before"], json!(["Atlas", "Not loaded", "Atlas", 0, false]), "labelled from its TOC, drawing it loads nothing");
