@@ -322,9 +322,9 @@ test('pages and sections follow the player journey order', () => {
 	// Atlas is registered always and shown only while Atlas is the layout.
 	assert.deepEqual(tabsOf(out, 'guidewindow'), ['Layout', 'Atlas', 'Window', 'Parts', 'Compact']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Atlas'), ['Cards', 'Step & journey']);
-	// Super compact's rows, where the window has that mode, a section of their own after Compact's.
+	// A General section on the Compact tab, then Super compact's rows, where the window has that mode, a section of their own.
 	const compact = sectionsOf(out, 'guidewindow', 'Compact').join(' | ');
-	assert.ok(['Compact', 'Compact | Super compact'].includes(compact), `guidewindow Compact: ${compact}`);
+	assert.ok(['General', 'General | Super compact'].includes(compact), `guidewindow Compact: ${compact}`);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Window'), ['Window', 'Behaviour', 'Show and hide', 'Position', 'Background']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Parts'),
 		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Panels & cards', 'Still to do', 'Quest log notices', 'Progress & pace']);
@@ -471,7 +471,6 @@ test('the renamed labels read in plain words', () => {
 		'toasts.headsup.seconds': 'Stays for',
 		'toasts.whilehere.seconds': 'Suggestion stays for',
 		'update.probe': "Check my party's Polestar version",
-		'ui.compact': 'Compact window',
 		'toasts.headsup.compact': 'Compact card',
 		'guideWindow.leftOut': 'Skipped quests line',
 		'ui.opacity': 'Whole window opacity',

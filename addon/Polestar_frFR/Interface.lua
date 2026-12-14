@@ -5617,7 +5617,6 @@ L["Stars in the band"] = "Étoiles de la bande"
 L["Boosted Rest timer"] = "Minuteur du Repos amplifié"
 L["Suggestion stays for"] = "Durée de la suggestion"
 L["Check my party's Polestar version"] = "Vérifier la version de Polestar de mon groupe"
-L["Compact window"] = "Fenêtre compacte"
 L["Compact card"] = "Carte compacte"
 L["Skipped quests line"] = "Ligne des quêtes passées"
 L["Whole window opacity"] = "Opacité de toute la fenêtre"
@@ -6032,8 +6031,8 @@ L["The way to the goal on the world map and the minimap."] = "Le chemin vers l'o
 L["All settings…"] = "Tous les réglages…"
 L["Auto-accept guide quests"] = "Acceptation auto des quêtes du guide"
 L["Auto turn-in guide quests"] = "Rendu auto des quêtes du guide"
--- L["Party line in compact mode"] = ""
--- L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = ""
+-- L["Party line"] = ""
+-- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Les réglages de Polestar s'ouvriront à la fin du combat."

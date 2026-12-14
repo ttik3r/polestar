@@ -5470,7 +5470,6 @@ L["Stars in the band"] = "横带中的星星"
 L["Boosted Rest timer"] = "强化休息计时"
 L["Suggestion stays for"] = "建议保留时长"
 L["Check my party's Polestar version"] = "检查队友的 Polestar 版本"
-L["Compact window"] = "紧凑窗口"
 L["Compact card"] = "紧凑卡片"
 L["Skipped quests line"] = "略过任务行"
 L["Whole window opacity"] = "整个窗口不透明度"
@@ -5884,8 +5883,8 @@ L["The way to the goal on the world map and the minimap."] = "在地图和微缩
 L["All settings…"] = "所有设置…"
 L["Auto-accept guide quests"] = "自动接受指南任务"
 L["Auto turn-in guide quests"] = "自动交还指南任务"
-L["Party line in compact mode"] = "紧凑模式下显示小队状态"
-L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "开启后，紧凑模式会在步骤下方显示小队状态。关闭后，仅在需要等待队友时显示。"
+-- L["Party line"] = ""
+-- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 的设置将在战斗结束后打开。"

@@ -806,12 +806,12 @@ end
 
 -- An order: a list's parts top to bottom, a comma list in the setting (super
 -- compact's ui.minimalOrder), one line each under the label: a grip, the
--- name, an eye, up and down. A line drags to its new place, or its arrows move
--- it a step; its eye hides the part (its name after "-" in the setting) or
+-- name, an eye, up and down, set apart by thin dividers like the other rows.
+-- A line drags to its new place, or its arrows move it a step; its eye hides the part (its name after "-" in the setting) or
 -- shows it again; right-click on the row, the default order. A fixed item (the
--- goal) has no grip, eye or arrows and never moves itself: the others move over
+-- goal) has a lock for the grip, no eye or arrows, and never moves itself: the others move over
 -- or under it.
-local ORDER_H, ORDER_GAP, ORDER_W = 24, 2, 300
+local ORDER_H, ORDER_GAP = 24, 0
 
 -- The setting's names in its order, an unknown or repeated one left out, a
 -- missing one after the rest in the items' order. -> the names, the hidden ones as a set
@@ -903,14 +903,16 @@ local function orderLine(row, it)
 	line = CreateFrame("Button", nil, row)
 	line.psRow, line.psValue = row, it.value
 	line:SetHeight(ORDER_H)
-	Theme.Border(line, Theme.Wash("border"))
-	hoverTexture(line)
+	hoverTexture(line, 0.6)
+	line.Rule = W.Divider(line, false, 0.6)
+	line.Rule:SetPoint("BOTTOMLEFT", line, "BOTTOMLEFT", 0, 0)
+	line.Rule:SetPoint("BOTTOMRIGHT", line, "BOTTOMRIGHT", 0, 0)
 	line.Grip = line:CreateTexture(nil, "ARTWORK")
 	line.Grip:SetTexture(Theme.Media("move"))
 	line.Grip:SetSize(12, 12)
 	line.Grip:SetPoint("LEFT", line, "LEFT", 8, 0)
 	W.Color(line.Grip, "textDim")
-	line.Name = W.Text(line, "label", it.fixed and "accent" or "text")
+	line.Name = W.Text(line, "body", it.fixed and "textDim" or "rowLabel")
 	line.Name:SetPoint("LEFT", line, "LEFT", 28, 0)
 	line.Name:SetText(it.text)
 	line.Down = W.IconButton(line, "chevron-down", 20, L["Move down"], function(self)
@@ -929,7 +931,8 @@ local function orderLine(row, it)
 	line.psTip, line.psTipLines = it.text, it.tip and { it.tip } or nil
 	line.psFixed = it.fixed or nil
 	if it.fixed then
-		line.Grip:Hide()
+		line.Grip:SetTexture(Theme.Media("lock"))
+		line.Grip:SetSize(10, 10)
 		line.Eye:Hide()
 		line.Up:Hide()
 		line.Down:Hide()
@@ -961,7 +964,7 @@ local function orderBelow(row, width, y)
 		line.psIndex = i
 		line:ClearAllPoints()
 		line:SetPoint("TOPLEFT", row, "TOPLEFT", inset, -(y + (i - 1) * (ORDER_H + ORDER_GAP)))
-		line:SetWidth(min(width - inset, ORDER_W))
+		line:SetWidth(width - inset)
 		line.Up:SetEnabled(i > 1)
 		line.Down:SetEnabled(i < n)
 		W.Color(line.Up.Icon, "icon", i > 1 and 1 or 0.35)

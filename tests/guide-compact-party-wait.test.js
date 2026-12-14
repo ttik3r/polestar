@@ -49,6 +49,14 @@ QS.Hide()
 Polestar.Set("ui.compactParty", false)
 Polestar.Set("ui.compact", false)
 out.full = shown()
+Polestar.Set("ui.minimal", true)
+out.miniCalm = shown()
+holding = true
+out.miniWait = shown()
+holding = false
+Polestar.Set("ui.compactParty", true)
+out.miniAlways = shown()
+Polestar.Set("ui.minimal", false)
 emit(out)`;
 
 test('compact mode shows the party line only while the group holds the step', () => {
@@ -63,4 +71,11 @@ test('Party line in compact mode keeps the line in the compact window, and Quick
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
 	assert.deepEqual(out.always, [true, false], 'shown with no wait');
 	assert.equal(out.quick, true, 'a row in Quick settings');
+});
+
+test('super compact follows the same rule: the line while the group holds the step, or always with Party line on', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
+	assert.deepEqual(out.miniCalm, [false, false], 'no wait: left out of super compact');
+	assert.deepEqual(out.miniWait, [true, true], 'the wait and Go on without them show');
+	assert.deepEqual(out.miniAlways, [true, false], 'Party line on: shown with no wait');
 });
