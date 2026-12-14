@@ -78,7 +78,7 @@ return {
 			UnitGUID, IsTradeskillTrainer, GetNumTrainerServices, GetTrainerServiceInfo = realGuid, realTrade, realNum, realInfo
 			return shown
 		end,
-		-- An uncommon armour's tooltip with Enchanting: "Disenchants into: ..." while on, none while off.
+		-- An uncommon armour's tooltip with Enchanting: the "Disenchant (estimate)" block while on, none while off.
 		["qol.disenchantTooltip"] = function()
 			local prev = w.itemInfo[99001]
 			w.itemInfo[99001] = { name = "Test Green Vest", classID = 4, quality = 2, ilvl = 12, subclassID = 0 }
@@ -88,10 +88,45 @@ return {
 			Polestar.Hooks.OnItemTooltip(GameTooltip, { id = 99001 })
 			local found = false
 			for _, l in ipairs(GameTooltip.lines) do
-				if l:find("Disenchants into", 1, true) then found = true end
+				if l:find("Disenchant (estimate)", 1, true) then found = true end
 			end
 			w.itemInfo[99001] = prev
 			return found
+		end,
+		-- The same block's rows: the dust's "80%" while on, none while off.
+		["qol.disenchantChances"] = function()
+			local prev = w.itemInfo[99001]
+			w.itemInfo[99001] = { name = "Test Green Vest", classID = 4, quality = 2, ilvl = 12, subclassID = 0 }
+			w.learnSkill(333, "Enchanting", 1, 75)
+			GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
+			GameTooltip:ClearLines()
+			Polestar.Hooks.OnItemTooltip(GameTooltip, { id = 99001 })
+			local found = false
+			for _, l in ipairs(GameTooltip.lines) do
+				if l:find("80%", 1, true) then found = true end
+			end
+			w.itemInfo[99001] = prev
+			return found
+		end,
+		-- Without Enchanting: whether a bind-on-equip and a bind-on-pickup green get the block ("boe": the first only;
+		-- "enchanting": neither; "always": both).
+		["qol.disenchantWho"] = function()
+			local prevE, prevP, skill = w.itemInfo[99002], w.itemInfo[99003], w.skills[333]
+			w.itemInfo[99002] = { name = "Test Green Boots", classID = 4, quality = 2, ilvl = 12, subclassID = 0, bind = 2 }
+			w.itemInfo[99003] = { name = "Test Green Belt", classID = 4, quality = 2, ilvl = 12, subclassID = 0, bind = 1 }
+			w.skills[333] = nil
+			local function shown(id)
+				GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
+				GameTooltip:ClearLines()
+				Polestar.Hooks.OnItemTooltip(GameTooltip, { id = id })
+				for _, l in ipairs(GameTooltip.lines) do
+					if l:find("Disenchant (estimate)", 1, true) then return true end
+				end
+				return false
+			end
+			local out = { boe = shown(99002), bop = shown(99003) }
+			w.itemInfo[99002], w.itemInfo[99003], w.skills[333] = prevE, prevP, skill
+			return out
 		end,
 	},
 }

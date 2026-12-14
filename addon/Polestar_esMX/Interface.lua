@@ -2011,7 +2011,6 @@ L["When the guide window is hidden, hide the quest item, Hearthstone, target, ra
 -- L["Play style"] = ""
 -- L["Sets the switches below in one go. Free mode turns off accepting, turning in and the NPC chat helpers; Guided puts them back. Free mode itself starts from its own page."] = ""
 -- L["Disenchanting on item tooltips"] = ""
--- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 -- L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."] = ""
 -- L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."] = ""
 -- L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."] = ""
@@ -6668,10 +6667,6 @@ L["%s, %s and %s"] = "%s, %s y %s"
 -- L["Veins"] = ""
 -- L["Pools"] = ""
 -- L["Fish"] = ""
-
--- QoL/Disenchant.lua
-L["%s (or %s)"] = "%s (o %s)"
-L["Disenchants into: %s"] = "Se desencanta en: %s"
 
 -- Quests/QuestGuides.lua
 L["picks up"] = "la acepta"
