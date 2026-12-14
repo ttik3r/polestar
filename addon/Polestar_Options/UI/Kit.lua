@@ -737,8 +737,6 @@ do
 			self.Text:SetPoint("CENTER", self, "RIGHT", -(PILL.IN + room / 2), 0)
 		end
 		self.Text:SetText(on and L["ON"] or L["OFF"])
-		-- "ON" is ink on the accent: no drop shadow or outline (Theme.SetShadow).
-		Theme.SetShadow(self.Text, not on)
 		self.psOn = on
 		self.checked = on
 	end

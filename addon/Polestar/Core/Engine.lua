@@ -23736,14 +23736,23 @@ function Own.openGuidesHandIn(q)
 	return found
 end
 
+-- Whether a later guide on an open tab's route hands quest q in (not skipped,
+-- not an unsettled branch, and not a dungeon's pick-up-only guide).
+function Own.laterRouteHandsIn(q)
+	local plan = ns.RoutePlan and ns.RoutePlan.GetTurnIn and ns.RoutePlan.GetTurnIn(q)
+	if not plan or plan.pickupOnly then return false end
+	return plan.status == "later" or (plan.status == "other" and plan.via == "later")
+end
+
 -- "turnin": a While-you're-here hand-in line up for questID in the active
 -- tab (#1408): the guide shows it to be handed in now, so Automation hands
 -- it in as it would the live step's, with the same rules (a group quest not
 -- answered for, a quest the group waits on or one the player left out is
 -- not handed in); a direct hand-in's line too (Own.hereDirect, #2561), from
 -- its giver's offers. A stranded hand-in's line (Own.hereStranded) only for
--- a quest an open guide hands in (#2918): "Auto turn-in" hands in the guide's
--- quests, and one no open guide has is the player's to hand in.
+-- a quest an open guide or a later guide on an open tab's route hands in
+-- (#2918): "Auto turn-in" hands in the route's quests (including one kept for
+-- a later guide), while one off the route is left to the player.
 -- "take": a pick-up line up for questID whose NPC's window is open, so
 -- auto-accept takes it however far on the route takes it (a later guide's
 -- too, Own.hereNext). Other accepts ahead: Own.aheadWants.
@@ -23756,7 +23765,8 @@ function Own.hereWants(questID, kind)
 		local e = Own.hereOn[i]
 		local goal = e.goal
 		if e.kind == kind and goal.quest == questID
-			and (e.s == Own.NEXT_STEP or e.s == Own.DUNGEON_STEP or e.s < 1 and Own.openGuidesHandIn(questID)
+			and (e.s == Own.NEXT_STEP or e.s == Own.DUNGEON_STEP
+				or e.s < 1 and (Own.openGuidesHandIn(questID) or Own.laterRouteHandsIn(questID))
 				or e.s >= 1 and Own.groupPending(guide.steps[e.s]) ~= questID and not Own.dungeonPending(guide.steps[e.s]))
 			and (kind ~= "take" or goal.npc == npc or goal.object == npc) then return true end
 	end

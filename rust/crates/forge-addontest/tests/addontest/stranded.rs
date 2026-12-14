@@ -270,6 +270,24 @@ fn auto_turn_in_leaves_a_finished_quest_no_open_guide_hands_in_and_still_hands_i
 	assert_eq!(out["wants"], json!([false, true]), "{out}");
 }
 
+// A finished quest kept for a later guide on the player's route (44 in test/b, 45 carriedTo test/z) is shown as
+// a stranded hand-in at Marshal Dughan and wanted by auto turn-in, while an unplanned quest (40) stays false (#2918).
+#[test]
+fn auto_turn_in_hands_in_a_stranded_quest_kept_for_a_later_guide_and_leaves_unplanned_ones() {
+	let out = run_before(
+		&format!("{WORLD}AT_DUGHAN = {{ [44] = true, [45] = true }}\n"),
+		r#"
+		local r = { here = {} }
+		for _, v in ipairs(E.GetWhileHereList()) do r.here[#r.here + 1] = { v.step, v.index } end
+		table.sort(r.here, function(a, b) return a[2] < b[2] end)
+		r.wants = { E.WantsQuest("turnin", 40), E.WantsQuest("turnin", 44), E.WantsQuest("turnin", 45) }
+		emit(r)
+	"#,
+	);
+	assert_eq!(out["here"], json!([[-2, 40], [-2, 44], [-2, 45]]), "{out}");
+	assert_eq!(out["wants"], json!([false, true, true]), "{out}");
+}
+
 // LeftBehind counts the hand-ins placed on this route before the guide jumped to (41 in test/a, 44 in test/b),
 // never 45, which a later guide beyond the plan hands in (no chapter on this route).
 #[test]

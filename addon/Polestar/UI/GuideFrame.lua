@@ -92,28 +92,7 @@ ns.UI.GuideFrame = GF
 function GF.Part(fn)
 	partsOf[#partsOf + 1] = fn
 	fn(GF)
-	for copy in pairs(copies) do
-		fn(copy)
-		GF.InSkin(copy)
-	end
-end
--- A copy shows the guide window as it looks: in the skin in use, in the
--- settings window too, which draws in Polestar's own look (Theme.HouseScope):
--- its host is marked out of that look, and each of its functions runs with
--- the skin in use answering (Theme.Within), whoever calls it. Each is
--- wrapped once (copy.psInSkin).
-function GF.InSkin(copy)
-	local Theme, done = ns.Theme, copy.psInSkin or setmetatable({}, { __mode = "k" })
-	copy.psInSkin = done
-	if not Theme.HouseScope then return end
-	Theme.HouseScope(copy.parent, false)
-	for k, fn in pairs(copy) do
-		if type(fn) == "function" and not done[fn] then
-			local function inSkin(...) return Theme.Within(copy.parent, fn, ...) end
-			done[inSkin] = true
-			copy[k] = inSkin
-		end
-	end
+	for copy in pairs(copies) do fn(copy) end
 end
 -- A copy of the window, unnamed, in `parent`, drawing `content` (a provider
 -- of GF.CONTENT): built, not drawn. opts.layout: the layout it draws with
@@ -124,7 +103,6 @@ function GF.Copy(parent, content, opts)
 	local copy = { live = false, parent = parent, content = content, layoutChoice = opts and opts.layout,
 		noMouse = opts and opts.noMouse and true or nil }
 	for _, fn in ipairs(partsOf) do fn(copy) end
-	GF.InSkin(copy)
 	copy.Build()
 	if copy.noMouse and copy.MouseOff then copy.MouseOff() end
 	-- A copy drawing with the layout in use is a window the layout leaves
