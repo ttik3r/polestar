@@ -132,6 +132,50 @@ fn astral_recall_is_a_second_hearthstone_cast_while_the_stone_waits_and_the_shor
 	assert_eq!(out["noStone"], recall, "no Hearthstone in the bags: Astral Recall takes the player to the bind point all the same");
 }
 
+// Astral Recall's 15-minute cooldown is no hour's to keep: with its cooldown shorter than the Hearthstone's, it is
+// weighed by a class teleport's margin (Travel.TELEPORT_MARGIN: it must save a minute), not by the Hearthstone's
+// 3-minute trip and 2-minute saving. Beside the inn, the stone cooling down: a 2-minute walk (120 s on foot, about
+// 103 s saved) and an 80 s one (about 63 s) cast it, where the stone alone keeps walking; a 70 s walk saves under the
+// minute and walks; the spell cooling down 10 minutes walks. A long walk it shortens by 75 s of 445 casts it too.
+#[test]
+fn astral_recall_is_weighed_by_a_class_teleport_s_margin_a_short_walk_it_clearly_shortens_casts_it() {
+	let out = run(r#"
+		local r = {}
+		local recall = { spell = 556, name = "Astral Recall", cast = 10, ready = 0, bind = true, length = 900 }
+		local shaman = false
+		Polestar.Transit = { Now = function() return 0 end, Teleports = function() return shaman and { recall } or {} end }
+		GetItemSpell = function(id) if id == 6948 then return "Hearthstone", 8690 end end
+		GetSpellBaseCooldown = function(id) if id == 8690 then return 3600000, 0 end end
+		nav.items[6948] = 1
+		nav.bind = "Testshire Inn"
+		known()
+		stub.advance(10)
+		local function at(s, d)
+			stub.advance(6)                           -- past the estimate cache
+			nav.place(-500 + s * 5.6, -690)           -- s seconds on foot from the inn
+			target(-500 + (d or 0) * 5.6, -690, "By the inn")
+			return route()
+		end
+		r.stone = at(120)
+		shaman = true
+		nav.hearthCooldown = { GetTime(), 3600 }
+		r.recall = at(120)
+		r.over = at(80)
+		r.under = at(70)
+		recall.ready = 600
+		r.waits = at(120)
+		recall.ready = 0
+		r.long = at(800, 355)
+		emit(r)"#);
+	let walk = json!(["walk|By the inn"]);
+	assert_eq!(out["stone"], walk, "the Hearthstone alone: a 2-minute walk keeps it");
+	assert_eq!(out["recall"], json!(["teleport|Cast Astral Recall: saves 1 min", "walk|By the inn"]), "a 2-minute walk: cast");
+	assert_eq!(out["over"], json!(["teleport|Cast Astral Recall: saves 1 min", "walk|By the inn"]), "an 80 s walk saves over the minute: cast");
+	assert_eq!(out["under"], walk, "a 70 s walk saves under the minute: walk");
+	assert_eq!(out["waits"], walk, "the spell cooling down 10 minutes: walk");
+	assert_eq!(out["long"], json!(["teleport|Cast Astral Recall: saves 1 min", "walk|By the inn"]), "saves 75 s of a 445 s walk: cast");
+}
+
 // Astral Recall is a Shaman's spell and never shows for another class: the planner takes it only from Nav/Transit.lua's
 // Teleports, which lists a spell only when the client's spell book has it (Compat.IsSpellKnown), never from the class.
 // With the real Transit and the travel data's Astral Recall, on the 12-minute haul to beside the inn with the Hearthstone

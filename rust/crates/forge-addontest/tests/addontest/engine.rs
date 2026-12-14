@@ -2190,6 +2190,49 @@ fn a_hearth_step_while_the_hearthstone_waits_and_astral_recall_is_ready_names_th
 	assert_eq!(out["stoneReady"], json!({ "line": false, "arrow": false }), "the Hearthstone ready: the hearth step as before");
 }
 
+// A hearth step done by Astral Recall (the Hearthstone waiting) weighs it as the planner does: with its cooldown
+// shorter than the Hearthstone's, a class teleport's margin (Nav.BindMargin), not the stone's 3-minute trip. With the
+// whole addon, a 90 s trip to the inn (75 s saved) casts it; a 70 s one (55 s) travels; with the client telling no
+// cooldown, the Hearthstone's rules: travel.
+#[test]
+fn a_hearth_step_done_by_astral_recall_casts_it_on_a_short_trip_it_clearly_shortens() {
+	let out = run1(Run {
+		guides: r#"
+			Polestar.RegisterGuide({ id = "test/hearth-quick", pack = "test", title = "Hearth", minLevel = 1, maxLevel = 10, steps = {
+				{ goals = { { t = "hearth", location = "Goldshire" }, { t = "note", text = "The inn by the road." } } },
+				{ goals = { { t = "level", level = 99 } } },
+			} })
+		"#,
+		before: r#"w.setZone("Stormwind City", "Trade District")"#,
+		full: true,
+		script: r#"
+			local hs = { have = true, remaining = 23 * 60 - 20 }
+			Polestar.QoL.GetHearth = function() return hs end
+			Polestar.Nav.FindInn = function(npc, name)
+				if name == "Goldshire" then return { map = 1429, x = 43.8, y = 65.8, f = "e", npc = 295 } end
+			end
+			local trip = 90
+			Polestar.Nav.EstimateTravel = function() return trip end
+			local recall = { spell = 556, name = "Astral Recall", cast = 10, ready = 0, bind = true, length = 900 }
+			Polestar.Transit.Teleports = function() return { recall } end
+			local function changed() Polestar.Fire("QOL_HEARTH_CHANGED"); flush() end
+			local function line() return E.GetStepView(E.GetStepIndex()).goals[1].hearthText or false end
+			E.SetGuide("test/hearth-quick"); flush()
+			local r = { quick = line() }
+			trip = 70; changed()
+			r.under = line()
+			trip = 90; recall.length = nil; changed()
+			r.untold = line()
+			emit(r)
+		"#,
+		..Default::default()
+	});
+	let travel = "The inn is only 2 min away: travel there and keep the Hearthstone";
+	assert_eq!(out["quick"], "Cast Astral Recall", "a 90 s trip, 75 s saved: cast");
+	assert_eq!(out["under"], travel, "a 70 s trip, 55 s saved: travel");
+	assert_eq!(out["untold"], travel, "no cooldown told: the Hearthstone's rules");
+}
+
 // Astral Recall is a Shaman's spell and never shows for another class: a hearth step reads it (Own.bindRecall) only from
 // Nav/Transit.lua's Teleports, which lists a spell only when the client's spell book has it (Core/Compat.lua's
 // IsSpellKnown), whatever the class. With the whole addon (the real Transit and the travel data's Astral Recall): a

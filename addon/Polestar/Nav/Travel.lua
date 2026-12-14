@@ -96,6 +96,21 @@ Nav.HEARTH_SECONDS, Nav.HEARTH_MARGIN, Nav.HEARTH_MIN_TRIP = HEARTH_SECONDS, HEA
 -- over a flight to Darkshire).
 local TELEPORT_MARGIN, TELEPORT_SHARE = 60, 0.2
 Travel.TELEPORT_MARGIN, Travel.TELEPORT_SHARE = TELEPORT_MARGIN, TELEPORT_SHARE -- Nav/RuneStop.lua weighs its stop the same way
+-- A teleport to the bind point (a Shaman's Astral Recall) whose full cooldown
+-- the client tells is shorter than the Hearthstone's (15 minutes against the
+-- hour; the hour when the client tells the stone's none) is weighed by a class
+-- teleport's margin: it must save TELEPORT_MARGIN, with no HEARTH_MIN_TRIP,
+-- its short cooldown being no hour's to keep. Told none, or a longer one, the
+-- Hearthstone's rules.
+local function quickBind(e, stone)
+	return e.length ~= nil and e.length < (stone or 3600)
+end
+-- What a teleport to the bind point must save weighed by a class teleport's
+-- margin, nil when weighed as the Hearthstone (the Engine's hearth goal asks).
+function Nav.BindMargin(e)
+	local C = ns.Compat
+	return quickBind(e, C and C.GetItemBaseCooldown and C.GetItemBaseCooldown(HEARTH_ITEM) or nil) and TELEPORT_MARGIN or nil
+end
 local GCD = 1.5
 local REACH = 12             -- yards: a walk leg's end is reached
 local SKIP_WALK = 15         -- yards: a leading walk this short is dropped
@@ -1119,9 +1134,11 @@ local function planBody(p, S)
 		-- Never one that lands in the zone or city the player stands in: a Mage in
 		-- Stormwind is not sent to Teleport: Stormwind to cross the city (#1515).
 		-- A teleport to the bind point (`bind`: a Shaman's Astral Recall) lands at
-		-- the inn the Hearthstone takes the player to (p.hearth) and is weighed by
-		-- the Hearthstone's rules, not a class teleport's (bindV: HEARTH_MARGIN,
-		-- Nav.PlanRoute's hold); p.noHearth leaves it out with the Hearthstone.
+		-- the inn the Hearthstone takes the player to (p.hearth); with a cooldown
+		-- shorter than the stone's (quickBind) it is weighed by TELEPORT_MARGIN,
+		-- else by the Hearthstone's rules (bindV: HEARTH_MARGIN); either way
+		-- Nav.PlanRoute's hold keeps it once the route takes it. p.noHearth
+		-- leaves it out with the Hearthstone.
 		-- With both at hand, the one whose full cooldown is shorter (as the client
 		-- tells it: p.hearthLength, e.length) is spent, by a cost under a second
 		-- (`tie`); the Hearthstone when the client tells either length not.
@@ -1951,7 +1968,8 @@ local function planBody(p, S)
 					end
 				end
 				-- The Hearthstone's cooldown left (p.hearthWait) counts, as a teleport's `ready` does (#1915); a
-				-- teleport to the bind point (bindV) the same way, with its own cooldown and cast.
+				-- teleport to the bind point (bindV) the same way, with its own cooldown and cast, and a class
+				-- teleport's margin when its cooldown is the shorter (quickBind).
 				local margin = p.hearthHeld and 0 or HEARTH_MARGIN
 				if innV then
 					local s = (p.hearthWait or 0) + HEARTH_SECONDS
@@ -1959,7 +1977,7 @@ local function planBody(p, S)
 				end
 				for v, e in pairs(bindV) do
 					local s = (e.ready or 0) + (e.cast or 10) + HEARTH_SECONDS - 10
-					relax(v, du + s + margin + tie[v], tu + s, HEARTH)
+					relax(v, du + s + (p.hearthHeld and 0 or quickBind(e, p.hearthLength) and TELEPORT_MARGIN or margin) + tie[v], tu + s, HEARTH)
 				end
 				-- Weighed by TELEPORT_MARGIN, as the Hearthstone by HEARTH_MARGIN; none on the search without them (fifth).
 				if not kept then
@@ -3944,10 +3962,12 @@ end
 -- The search weighs the Hearthstone by HEARTH_MARGIN; a route it chose is
 -- held against the way without it, in seconds: kept only while that takes at
 -- least HEARTH_MIN_TRIP and the hearth saves at least HEARTH_MARGIN, its
--- label then saying how much ("Hearth to Sentinel Hill: saves 6 min"). Once
--- the live route hearths (p.hearthHeld), the margin goes: the hearth stays
--- while it saves any time, so a saving near the margin does not flip the
--- route between the hearth and the way without it each time it is planned.
+-- label then saying how much ("Hearth to Sentinel Hill: saves 6 min"). A
+-- teleport to the bind point with a cooldown shorter than the stone's
+-- (quickBind) needs no minimum trip, only to save TELEPORT_MARGIN. Once the
+-- live route hearths (p.hearthHeld), the margin goes: the hearth stays while
+-- it saves any time, so a saving near the margin does not flip the route
+-- between the hearth and the way without it each time it is planned.
 local function walksOnly(legs)
 	for _, l in ipairs(legs) do
 		if l.kind ~= "walk" then return false end
@@ -3989,7 +4009,14 @@ function Nav.PlanRoute(p)
 		local other = planRoute(q)
 		local trip = other and (other[1] and other[1].seconds + other[1].rest or 0)
 		local saved = trip and trip - (first.seconds + first.rest)
-		if trip and (trip < HEARTH_MIN_TRIP or saved < (p.hearthHeld and 0 or HEARTH_MARGIN)) then
+		local quick = false
+		if first.bind then
+			for _, e in ipairs(p.teleports or {}) do
+				if e.bind and e.spell == first.spell then quick = quickBind(e, p.hearthLength) end
+			end
+		end
+		local need = p.hearthHeld and 0 or quick and TELEPORT_MARGIN or HEARTH_MARGIN
+		if trip and ((not quick and trip < HEARTH_MIN_TRIP) or saved < need) then
 			legs = other
 		elseif saved then
 			first.label = format(L["%s: saves %d min"], first.label, floor(saved / 60))

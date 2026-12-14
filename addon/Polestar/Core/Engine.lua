@@ -8739,15 +8739,29 @@ end
 -- yourself, as the Hearthstone waits, is missing or is bound at another inn
 -- (Own.hearthElsewhere, #667), or, ready, saves less than the planner's
 -- margin over the trip or the trip is shorter than its minimum (the inn is
--- close or a short flight away). Never holds the step: arriving checks the
--- goal off either way.
+-- close or a short flight away). Astral Recall doing the goal in the
+-- Hearthstone's place (Own.recallInstead) is weighed as the planner weighs it
+-- (Nav.BindMargin: a class teleport's margin, no minimum trip, when its
+-- cooldown is the shorter). Never holds the step: arriving checks the goal off
+-- either way.
 function Own.hearthPlan(goal)
 	local wait = Own.hearthWait(goal)
 	local inn = goal.t == "hearth" and Own.hearthInn(goal) or nil
 	local trip = inn and Own.hearthTrip(inn)
 	local cast, margin, minTrip = Own.hearthCost()
-	local go = wait ~= nil or Own.hearthElsewhere(goal) ~= nil or (trip ~= nil and (trip <= cast + margin or trip < minTrip))
+	local nav = ns.Nav
+	local r = wait == nil and trip and Own.recallInstead()
+	local need = r and nav and nav.BindMargin and nav.BindMargin(r)
+	local short = trip ~= nil and (need and trip - cast < need or not need and (trip <= cast + margin or trip < minTrip))
+	local go = wait ~= nil or Own.hearthElsewhere(goal) ~= nil or short
 	return wait, inn, trip, go
+end
+
+-- Astral Recall when it does a hearth goal in the Hearthstone's place: the
+-- stone waits or is not in the bags, and the spell is ready (Own.bindRecall).
+function Own.recallInstead()
+	local h = ns.QoL and ns.QoL.GetHearth and ns.QoL.GetHearth()
+	return not (h and h.have and (h.remaining or 0) <= 0) and Own.bindRecall() or nil
 end
 
 -- "under a minute", "23 min" (to the millisecond first, so a clock a hair past
@@ -8783,8 +8797,7 @@ function Own.hearthText(goal)
 	if not wait then
 		if go then return L["The inn is only %s away: travel there and keep the Hearthstone"]:format(Own.minutes(trip)) end
 		-- The Hearthstone waits or is not in the bags, Astral Recall is ready: it names the spell.
-		local h = ns.QoL and ns.QoL.GetHearth and ns.QoL.GetHearth()
-		local r = not (h and h.have and (h.remaining or 0) <= 0) and Own.bindRecall()
+		local r = Own.recallInstead()
 		if r then return L["Cast %s"]:format(r.name or "") end
 		return nil
 	end
