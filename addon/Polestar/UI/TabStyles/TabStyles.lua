@@ -531,6 +531,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		for i = n + 1, #s.tabs do s.tabs[i]:Hide() end
 		place(s.Add, SIDE_BTN_W, y)
+		s.Add.psParts.side = right and "right" or "left"
 		s.Add.psTip = addTip(n)
 		if full(n) then s.Add:Disable() else s.Add:Enable() end
 		paintAddIcon(s.Add)
