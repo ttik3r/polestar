@@ -191,6 +191,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local tm = taxiMapNotice()
 		if tm then return "taxiMap", tm end
+		-- A heads-up card on super compact's window is a line here, not a frame (UI/ClassToast.lua).
+		local CT = UI.ClassToast
+		local card = CT and CT.Line and CT.Line()
+		if card then return "headsup", card end
 		if not lite then
 			local Q = ns.QoL
 			local bags = Q and Q.Space and Q.Space.Banner and Q.Space.Banner()
@@ -475,6 +479,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function layoutBanner(width, known, kind, n)
 		if not known then kind, n = bannerNotice() end
 		banner.psKind = kind
+		banner.psTip = nil
 		banner.psRole = GF.BANNER_ROLE[kind] or "textDim"
 		ns.Widgets.Color(banner.Icon, banner.psRole)
 		if banner.Fill.psPaint then banner.Fill.psPaint(banner.Fill) end
@@ -519,6 +524,23 @@ ns.UI.GuideFrame.Part(function(GF)
 			banner.Text:SetText(string.format(L["This guide is for %s characters. Polestar won't guide you through it."], ns.FactionName(n) or n))
 			banner.Jump:Hide()
 			banner.Close:Hide()
+			local h = floor(9 + banner.Text:GetStringHeight() + 9 + 0.5)
+			banner:SetHeight(h)
+			return h
+		elseif kind == "headsup" then
+			-- A heads-up card on super compact's window (UI/ClassToast.lua, CT.Line): a plain line, its icon the action.
+			local m = n
+			banner.Icon:SetTexture(m.icon or Theme.Media("icon-use"))
+			if m.iconColor then ns.Widgets.Color(banner.Icon, m.iconColor) end
+			banner.Text:SetText(m.title or "")
+			local tip = {}
+			if m.head then tip[#tip + 1] = m.head end
+			if m.giver then tip[#tip + 1] = m.giver end
+			if m.route then tip[#tip + 1] = m.route end
+			if m.act and m.act.label then tip[#tip + 1] = { m.act.label, Theme.Accent() } end
+			banner.psTip = tip
+			banner.Jump:Hide()
+			banner.Close:Show()
 			local h = floor(9 + banner.Text:GetStringHeight() + 9 + 0.5)
 			banner:SetHeight(h)
 			return h
@@ -827,6 +849,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		banner.Close:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -5, -3)
 		banner.OneMore:Hide()
 		banner.OneTip:Hide()
+		banner.OneAct:Hide()
 	end
 	local function oneLine(width)
 		local W = ns.Widgets
@@ -839,14 +862,34 @@ ns.UI.GuideFrame.Part(function(GF)
 			banner.OneTip:SetAllPoints(banner.Text)
 			banner.OneTip:SetScript("OnEnter", function(self)
 				local first, rest = (banner.psFull or ""):match("^([^\n]*)\n?(.*)$")
-				W.Tooltip(self, "ANCHOR_TOP", first, rest ~= "" and { rest } or nil)
+				local lines = {}
+				if rest ~= "" then lines[#lines + 1] = rest end
+				for _, l in ipairs(banner.psTip or {}) do lines[#lines + 1] = l end
+				W.Tooltip(self, "ANCHOR_TOP", first, #lines > 0 and lines or nil)
 				GF.HoverIn()
 			end)
+			-- A heads-up card's line (kind "headsup"): its icon runs the card's action.
+			banner.OneAct = CreateFrame("Button", nil, banner)
+			banner.OneAct:SetSize(22, 22)
+			banner.OneAct:SetScript("OnClick", ns.Hook("click GuideFrameBanner OneAct", function() GF.TakeBanner() end))
+			banner.OneAct:SetScript("OnEnter", function(self)
+				local m = UI.ClassToast.Line()
+				if not m then return end
+				W.Tooltip(self, "ANCHOR_TOP", m.act and m.act.label or m.title or "")
+				GF.HoverIn()
+			end)
+			banner.OneAct:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 			banner.OneTip:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 			ns.DragWindow(banner.OneTip, F, { locked = function() return ns.Get("ui.locked") or not GF.Minimal() end,
 				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
 		end
 		banner.psOneLine = true
+		local headsup = banner.psKind == "headsup"
+		banner.OneAct:SetShown(headsup)
+		if headsup then
+			banner.OneAct:ClearAllPoints()
+			banner.OneAct:SetPoint("CENTER", banner.Icon, "CENTER", 0, 0)
+		end
 		local full = banner.Text:GetText() or ""
 		banner.psFull = full
 		local jump = banner.Jump:IsShown() and banner.Jump or nil
@@ -992,6 +1035,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Press()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Take()
+		elseif kind == "headsup" then
+			UI.ClassToast.Act()
 		elseif kind == "update" then
 			UI.UpdateCard.Show(true)
 		end
@@ -1059,6 +1104,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			ns.QoL.Space.Dismiss()
 		elseif kind == "wear" then
 			ns.QoL.Wear.Dismiss()
+		elseif kind == "headsup" then
+			UI.ClassToast.Later()
 		elseif kind == "update" then
 			UI.UpdateCard.DismissBanner()
 		elseif kind then

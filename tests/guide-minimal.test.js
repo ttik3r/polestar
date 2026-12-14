@@ -827,3 +827,45 @@ emit(res)`) }).emitted[0];
 	assert.equal(out.again, false, 'a step again: the curtain goes');
 	assert.equal(out.failed, false, 'no hook failed');
 });
+
+// A heads-up card (UI/ClassToast.lua: "Buy scrolls", "Show me the auctioneer") on super compact's window is not a
+// framed card over the window: it is a plain line in the notices stack, its icon runs the card's action, × drops it.
+test("super compact draws a heads-up card as a plain notice line, its icon the action and × the dismissal", () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+local CT, B = Polestar.UI.ClassToast, P.banner
+local ran, later = 0, 0
+local function card()
+	return { kind = "test", icon = "Interface\\\\Icons\\\\INV_Misc_Note_01", iconColor = "accent", head = "AUCTION HOUSE", title = "Buy Scrolls",
+		act = { label = "Show me the auctioneer", run = function() ran = ran + 1 return true end }, later = { label = "Got it", run = function() later = later + 1 end } }
+end
+local res = {}
+Polestar.Set("ui.minimal", true)
+GF.Render(); GF.Layout(); stub.advance(1)
+CT.ShowCard(card())
+stub.advance(1)
+local frame = CT.frame
+res.frameShown = frame and frame:IsShown() or false
+res.banner, res.text, res.close, res.act = B:IsShown(), B.Text:GetText(), B.Close:IsShown(), B.OneAct and B.OneAct:IsShown() or false
+res.fill = B.Fill:IsShown()
+res.jump = B.Jump:IsShown()
+B.OneAct:Click()
+res.ran = ran
+B.Close:Click()
+stub.advance(1)
+res.later, res.current, res.bannerAfter = later, CT.current ~= nil, B:IsShown() and B.psKind or false
+-- Out of super compact the same card is a frame again.
+CT.ShowCard(card())
+stub.advance(1)
+Polestar.Set("ui.minimal", false)
+GF.Render(); GF.Layout(); stub.advance(1)
+res.fullFrame = CT.frame:IsShown()
+res.fullKind = B:IsShown() and B.psKind or false
+emit(res)`) }).emitted[0];
+	assert.equal(out.frameShown, false, 'no framed card over the window');
+	assert.deepEqual([out.banner, out.text, out.close, out.act], [true, 'Buy Scrolls', true, true], 'one notice line with its icon as a button and a ×');
+	assert.deepEqual([out.fill, out.jump], [false, false], 'plain: no tint, no big action button');
+	assert.equal(out.ran, 1, 'the icon runs the card action');
+	assert.deepEqual([out.later, out.current, out.bannerAfter], [1, false, false], '× dismisses the card and the line goes');
+	assert.equal(out.fullFrame, true, 'the full window shows the card as a frame again');
+	assert.notEqual(out.fullKind, 'headsup', 'no line in the full window');
+});
