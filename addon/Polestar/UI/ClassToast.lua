@@ -337,6 +337,16 @@ local function linkCard()
 	local G = UI.GuideFrame
 	return G ~= nil and G.Minimal ~= nil and G.Minimal() and CT.PlaceSetting() ~= "free" or false
 end
+-- The card shown as a line of the window's notices instead of a frame (super compact): its model, else nil.
+function CT.Line()
+	local w = window()
+	if CT.current and linkCard() and w and w:IsShown() and not installBusy() then return CT.current end
+end
+-- The window laid out again so its notices show or drop the card's line.
+function CT.LineLayout()
+	local G = UI.GuideFrame
+	if G and G.Layout and G.frame then G.Layout() end
+end
 local function compactLayout(f, width)
 	local m = f.psModel or {}
 	local stripe = Theme.House("cardFacts") and 0 or STRIPE
@@ -695,6 +705,14 @@ function CT.Place(animate)
 		f:Hide()
 		return
 	end
+	-- Super compact: the card is a plain line in the window's notices (GuideFrameBanner, kind "headsup"), no frame.
+	if linkCard() then
+		f.psLine = true
+		f:Hide()
+		CT.side, placedCovers, placedRoom, placedEdge = nil, nil, 0, nil
+		return
+	end
+	f.psLine = nil
 	local TS = looks()
 	local k = TS and TS.Scale("headsup") or 1
 	local place = CT.PlaceSetting()
@@ -822,10 +840,19 @@ end
 -- last), where the window's size stayed. The card, still on the old edge,
 -- lay behind the stack's cards, its buttons under While you're here. The
 -- pill bar or super compact (bareCard, linkCard) may have come or gone too.
+local relayout
 function CT.Refit()
-	if not (f and f:IsShown() and CT.current and placedEdge) then return end
+	if not (f and CT.current) then return end
 	local w = window()
-	if w and (anchorEdge(w) ~= placedEdge or (f.psBare or false) ~= bareCard() or f.psLink ~= linkCard()) then
+	if not w then return end
+	-- Super compact came or went: the card turns into its line in the notices, or a frame again.
+	if (f.psLine or false) ~= linkCard() then
+		CT.Place(false)
+		relayout()
+		return
+	end
+	if f.psLine or not (f:IsShown() and placedEdge) then return end
+	if anchorEdge(w) ~= placedEdge or (f.psBare or false) ~= bareCard() or f.psLink ~= linkCard() then
 		CT.Place(false)
 	end
 end
@@ -854,7 +881,7 @@ end
 -- the card (a layout redraws the whole window; a card beside it, free, or
 -- over a window with room to spare changes nothing).
 local laidRoom = 0
-local function relayout()
+function relayout()
 	local room = CT.Reserved()
 	if room == laidRoom then return end
 	laidRoom = room
@@ -974,6 +1001,7 @@ function CT.ShowCard(m)
 	fillCard(f, m)
 	CT.Place(not wasShown)
 	relayout()
+	if f.psLine then CT.LineLayout() end
 	if not wasShown and f:IsShown() and not m.quiet then
 		local C = CC()
 		if ns.Get("ui.classCardSound") and C.GameSoundOn() then
@@ -1006,7 +1034,7 @@ function CT.ShowCard(m)
 		end
 		ns.After(secs, expire)
 	end
-	return f:IsShown()
+	return f:IsShown() or CT.Line() ~= nil
 end
 
 -- Spell icon i of card c's row (the live card's by default), made on first
@@ -1105,8 +1133,9 @@ end
 function CT.Hide()
 	local was = CT.current
 	CT.current = nil
-	if f then f:Hide() end
+	if f then f:Hide(); f.psLine = nil end
 	relayout()
+	if was and linkCard() then CT.LineLayout() end
 	if was and ns.Fire then ns.Fire("HEADS_UP_HIDDEN", was) end
 end
 ns.On("MODE_CHANGED", function(lite)
