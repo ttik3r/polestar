@@ -385,14 +385,17 @@ Polestar.RegisterGuide({ id = "test/h", pack = "test", title = "H", faction = "H
 			emit(Polestar.Engine.GroupQuests())
 			local out = {}
 			for _, spec in ipairs(Polestar.Widgets.OptionsRegistry) do
-				if spec.page == "Discovery" and spec.tab == "Group quests" then
+				-- The cards on screen (by zone, as Group by ships): a quest has a row in the level cards too.
+				if spec.page == "Discovery" and spec.tab == "Group quests" and (not spec.shown or spec.shown()) then
 					for _, c in ipairs(spec.controls) do
-						-- Not answered (Group quests asks): nil.
-						local before = c.get()
-						c.set(true)
-						out[#out + 1] = { label = c.label(), before = before == nil and "not answered" or before, after = Polestar.Engine.GroupAnswer(7) }
-						c.set(false)
-						out[#out].off = Polestar.Engine.GroupAnswer(7)
+						if c.kind == "toggle" then
+							-- Not answered (Group quests asks): nil.
+							local before = c.get()
+							c.set(true)
+							out[#out + 1] = { card = spec.section, label = c.label(), before = before == nil and "not answered" or before, after = Polestar.Engine.GroupAnswer(7) }
+							c.set(false)
+							out[#out].off = Polestar.Engine.GroupAnswer(7)
+						end
 					end
 				end
 			end
@@ -402,6 +405,7 @@ Polestar.RegisterGuide({ id = "test/h", pack = "test", title = "H", faction = "H
 		.join("\n"),
 		..Default::default()
 	});
-	assert_eq!(out[0], json!([{ "quest": 7, "title": "Kobold Camp Cleanup" }]));
-	assert_eq!(out[1], json!([{ "label": "Kobold Camp Cleanup", "before": "not answered", "after": "do", "off": "skip" }]));
+	// Its zone from its step's goal, its level the guide's lowest (no quest level on its accept).
+	assert_eq!(out[0], json!([{ "quest": 7, "title": "Kobold Camp Cleanup", "map": 1429, "level": 1 }]));
+	assert_eq!(out[1], json!([{ "card": "Elwynn Forest (1)", "label": "Kobold Camp Cleanup", "before": "not answered", "after": "do", "off": "skip" }]));
 }
