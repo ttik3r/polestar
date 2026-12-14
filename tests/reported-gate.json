@@ -2241,7 +2241,7 @@
 			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_plan_hiding_already_known_filter_never_suggests_trained_spells_5883"}
 		] },
 		"5901": { "tests": [
-			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-disenchant.rs", "test": "turning_off_disenchant_tooltip_hides_the_line"}
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-disenchant.rs", "test": "turning_off_disenchant_tooltip_hides_the_block"}
 		] },
 		"5948": { "tests": [
 			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_prioritizes_and_labels_mobs_that_credit_multiple_open_objectives_5948"},
