@@ -362,7 +362,11 @@ local function navBack(nav)
 	if not (own and own.atlas) then return end
 	own.atlas = nil
 	own._titleGen, own._fitGen = nil, nil
-	if own.emblem then own.emblem:Hide() end
+	if own.emblem then
+		own.emblem:Hide()
+		local hat = rawget(own.emblem, "Hat")
+		if hat then hat:Hide() end
+	end
 	nav.psFitTitle = nil
 	stepsMode(nav, own, 0)
 	own.titleHid = nil
@@ -536,6 +540,7 @@ local function header(parts)
 	own.emblem:ClearAllPoints()
 	own.emblem:SetPoint("LEFT", nav, "LEFT", 10, 0)
 	own.emblem:Show()
+	own.emblem.Hat = P.Widgets.SeasonalHat(nav.Menu, own.emblem, 16, rawget(own.emblem, "Hat"))
 	-- A Polestar without the Lookup switch: Lookup is in the menu.
 	if not nav.psButtons then nav.Lookup:Hide() end
 	-- The step count at the title's size, beside it, at the player's size
