@@ -486,7 +486,7 @@ local function pills()
 		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
 		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false,
 		mark = r.Mark:IsShown() and select(4, r.Mark:GetPoint(1)) .. "/" .. select(5, r.Mark:GetPoint(1)) or false,
-		starSize = b.Icon:GetWidth(),
+		starSize = b.Icon:GetWidth(), glyph = r.Icon:IsShown(),
 		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
 end
 Polestar.Set("ui.minimal", true)
@@ -495,6 +495,7 @@ local res = { slim = pills() }
 Polestar.Set("ui.minimal", false)
 GF.Layout()
 res.fullMark = GF.rows[1].Mark:IsShown() and select(4, GF.rows[1].Mark:GetPoint(1)) .. "/" .. select(5, GF.rows[1].Mark:GetPoint(1)) or false
+res.fullGlyph = GF.rows[1].Icon:IsShown()
 GF.rows[1].Alt:Show()
 GF.Layout()
 res.fullAlt = select(1, GF.rows[1].Alt:GetPoint(1))
@@ -518,6 +519,7 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
 	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 19], 'the star on its disc on both bars');
+	assert.deepEqual([slim.glyph, pill.glyph, out.fullGlyph], [false, false, true], "the first goal's glyph off under the badge, back in the full window");
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
 	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
 	for (const [bar, g] of [['slim', slim], ['pill', pill]]) {
