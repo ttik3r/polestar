@@ -113,26 +113,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		return table.concat(fold, "\n"), n
 	end
 
-	-- Super compact: the menu button (Polestar's star) in the card. On a step with a goal row of its own, inside the
-	-- first goal's row at its right edge, on its middle; the tick box and the row's other buttons left of it, one
-	-- glyph gap (MINI_GAP) between each. On a step whose goals a guide kind's region draws (a profession's skill
-	-- line and "Get Salt"), at the card's right edge on its middle, the regions in from the right (GF.RegionInset).
+	-- Super compact: the menu button (Polestar's star). On a step, a small badge over the card's top-left corner, the
+	-- corner of the goal's pill (or of the one pill round them all): the right edge keeps the tick boxes alone, in
+	-- one column. Elsewhere (no guide, the guide's end, the step list) the full size, in a row of its own (gearRow).
 	local MINI_BTN = 24
-	GF.MINI_GAP = 8
+	local BADGE, BADGE_GLYPH = 16, 12
+	-- The badge's middle on the rounded corner's arc (GF.PILL_R), so it stands as the corner; on a square one, near it.
+	local BADGE_IN, BADGE_IN_SQUARE = 4, 1
 	function GF.StarInRow() return GF.Minimal() and GF.State() == "steps" end
-	-- The room from a row's right edge to the star glyph's left and a gap after it.
-	local function starRoom()
-		return PAD - 3 + MINI_BTN - (MINI_BTN - GF.mini.Menu.Icon:GetWidth()) / 2 + GF.MINI_GAP
-	end
-	-- The room the regions leave at the card's right for the star, past their count column's edge (measureRow:
-	-- PAD - 4): on a step with no goal row.
-	function GF.RegionInset()
-		if not GF.StarInRow() then return 0 end
-		for i = 1, area.n do
-			if not area.items[i].psLine then return 0 end
-		end
-		return starRoom() - (PAD - 4)
-	end
 
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
@@ -237,7 +225,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local pill = GF.PillOn() and not GF.cardPill
 		local pillRows = pill or grouped
 		if person:IsShown() then
-			local nameW = cw - ICON - 10 - (GF.StarInRow() and (4 + MINI_BTN + 6) or 0)
+			local nameW = cw - ICON - 10
 			person.Name:SetWidth(nameW)
 			person.Where:SetWidth(nameW)
 			person.Why:SetWidth(nameW)
@@ -272,11 +260,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		goals:SetPoint("TOPRIGHT", card, "TOPRIGHT", 0, -y)
 		goals.Child:SetWidth(width)
 		local prev = goals.Child
-		-- The pill bar (UI/GuideFramePill.lua): each goal on its pill, PILL_GAP apart, its glyph a size up. Super
-		-- compact: the first goal keeps the room from its right edge to its tick box (the star's glyph and a gap) for
-		-- the menu button (placeMini).
-		local starAt
-		local starRoom = GF.StarInRow() and starRoom()
+		-- The pill bar (UI/GuideFramePill.lua): each goal on its pill, PILL_GAP apart, its glyph a size up.
 		for i = 1, area.n do
 			local f = area.items[i]
 			local h
@@ -286,8 +270,6 @@ ns.UI.GuideFrame.Part(function(GF)
 				inset, h = twoLines(f.Text, CARD.lineH)
 				f.Text:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -inset)
 			else
-				f.psMiniRoom = starRoom and not starAt and starRoom or nil
-				if f.psMiniRoom then starAt = f end
 				f.psCheckMid = GF.Minimal() or nil
 				if pillRows then
 					f.Icon:SetSize(ICON + 4, ICON + 4)
@@ -314,7 +296,6 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			prev = f
 		end
-		GF.starRow = starAt
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
 			-- A profession guide's tip is always open (UI/GuideFrame.lua).
@@ -823,10 +804,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h > 0 and floor(h + 0.5) or 0
 	end
 
-	-- Super compact (ui.minimal): the menu button (Polestar's star); on a step, in the first goal's row (GF.StarInRow)
-	-- or the step header's. With no step card (no guide, the guide's end, the step list) it stands in a row of its
-	-- own over the body (gearRow), clear of a banner's × and the list. miniRoom: its room off the card's width (0,
-	-- and hidden, out of the mode); placeMini places it once the card stands.
+	-- Super compact (ui.minimal): the menu button (Polestar's star); on a step, a small badge over the card's top-left
+	-- corner (GF.StarInRow), on a disc of the pill's ground ringed in the accent (none on Transparent). With no step
+	-- card (no guide, the guide's end, the step list) it stands full size in a row of its own over the body (gearRow),
+	-- clear of a banner's × and the list. miniRoom: its room off the card's width (0, and hidden, out of the mode);
+	-- placeMini places it once the card stands.
 	local function miniRoom(on)
 		local m = GF.mini
 		if not on then
@@ -838,24 +820,30 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	local function placeMini()
 		local m = GF.mini
-		m.Menu:ClearAllPoints()
-		local starRow = card:IsShown() and area.n > 0 and GF.starRow
-		if starRow then
-			-- At the first goal's right edge, on its middle, the tick box left of it (measureRow).
-			m.Menu:SetPoint("RIGHT", starRow, "RIGHT", -(PAD - 3), 0)
-		elseif card:IsShown() and GF.StarInRow() then
-			-- A step with no goal rows: in the step header, by its glyph; else at the card's right edge on its middle,
-			-- right of the regions (GF.RegionInset).
-			if person:IsShown() then
-				local _, _, _, _, iconY = person.Icon:GetPoint(1)
-				m.Menu:SetPoint("RIGHT", person, "TOPRIGHT", -(PAD - 3), (iconY or 0) - person.Icon:GetHeight() / 2)
-			else
-				m.Menu:SetPoint("RIGHT", card, "RIGHT", -(PAD - 3), 0)
-			end
+		local b = m.Menu
+		b:ClearAllPoints()
+		local badge = card:IsShown() and GF.StarInRow()
+		local size, glyph = badge and BADGE or MINI_BTN, badge and BADGE_GLYPH or 20
+		if b.psSize ~= size then
+			b.psSize = size
+			b:SetSize(size, size)
+			b.Icon:SetSize(glyph, glyph)
+			if W.SeasonalHat then b.Hat = W.SeasonalHat(b, b.Icon, glyph, rawget(b, "Hat")) end
+		end
+		local ground = badge and not GF.Transparent()
+		b.Ring:SetShown(ground)
+		b.Disc:SetShown(ground)
+		if ground then
+			W.Color(b.Ring, "accent", 0.95)
+			W.Color(b.Disc, "bg", 1)
+		end
+		if badge then
+			local x = GF.PillRound() and BADGE_IN or BADGE_IN_SQUARE
+			b:SetPoint("CENTER", card, "TOPLEFT", x, -x)
 		elseif card:IsShown() then
-			m.Menu:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
+			b:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
 		else
-			m.Menu:SetPoint("TOPRIGHT", F, "TOPRIGHT", -6, -6)
+			b:SetPoint("TOPRIGHT", F, "TOPRIGHT", -6, -6)
 		end
 		m:Show()
 	end

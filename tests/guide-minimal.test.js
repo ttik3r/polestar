@@ -36,7 +36,7 @@ local function snap()
 	return {
 		nav = P.nav:IsShown(), strip = P.strip:IsShown(), foot = P.foot:IsShown(), person = P.person:IsShown(),
 		grip = GF.grip:IsShown(), mini = GF.mini:IsShown(), compact = GF.Compact(),
-		height = px(F:GetHeight()), width = px(F:GetWidth()), starRoom = GF.rows[1].psMiniRoom or 0,
+		height = px(F:GetHeight()), width = px(F:GetWidth()), badge = select(2, GF.mini.Menu:GetPoint(1)) == P.card,
 		here = here:IsShown(), rows = rows, hereH = px(here:GetHeight()), label = here.Label:GetText() or "",
 		panel = select(4, here.Panel:GetVertexColor()), ring = here.psRing and here.psRing:IsShown() or false,
 		hereY = select(5, here:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
@@ -91,7 +91,7 @@ test('super compact keeps the goal, the gear and a While you are here line, and 
 	assert.deepEqual([mini.nav, mini.strip, mini.foot, mini.person, mini.grip], [false, false, false, false, false],
 		'no navigator, tabs, progress bar, step header or grip');
 	assert.deepEqual([mini.mini, mini.compact], [true, true], 'the gear shows; compact trims hold');
-	assert.ok(mini.starRoom >= 24, `the goal leaves room for the gear (${mini.starRoom} px)`);
+	assert.equal(mini.badge, true, "the gear a badge on the card's corner");
 	assert.ok(mini.height < full.height, `the window shrinks (${mini.height} < ${full.height})`);
 	assert.deepEqual([mini.here, mini.rows], [true, full.rows], 'While you are here and every row of it');
 	assert.match(mini.label, new RegExp(`\\(${full.rows}\\)`), 'the heading counts the rows');
@@ -379,15 +379,15 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([back.inCard, back.plain, back.wash], [true, false, true], 'back in the full window: as it was');
 });
 
-// The bar: the star on the first goal's middle, with its tick box, and no room
+// The bar: the star a small badge over the card's top-left corner, and no room
 // under the last row (the card's 6px under it read as the text sitting high).
-test("super compact puts the star on the goal's middle and leaves no room under the goals", () => {
+test("super compact puts the star on the card's corner, small, and leaves no room under the goals", () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 local function bar()
 	GF.Layout()
 	local r = GF.rows[1]
-	local _, rel, _, _, gearY = GF.mini.Menu:GetPoint(1)
-	return { onMid = rel == r and gearY == 0, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
+	local p, rel, rp = GF.mini.Menu:GetPoint(1)
+	return { corner = rel == P.card and p .. " " .. rp, small = GF.mini.Menu:GetWidth() < 20, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
 end
 Polestar.Set("ui.minimal", true)
 local mini = bar()
@@ -395,8 +395,8 @@ Polestar.Set("ui.guideTextSize", 1.5)
 Polestar.Set("guideWindow.goalSize", 1.4)
 local big = bar()
 emit({ mini = mini, big = big })`) }).emitted.at(-1);
-	assert.equal(out.mini.onMid, true, "the star on the goal's middle");
-	assert.equal(out.big.onMid, true, 'and still there with bigger goals');
+	assert.deepEqual([out.mini.corner, out.mini.small], ['CENTER TOPLEFT', true], "the star a small badge on the card's corner");
+	assert.deepEqual([out.big.corner, out.big.small], ['CENTER TOPLEFT', true], 'and still there with bigger goals');
 	assert.equal(out.mini.under, 0, 'no room under the last row in super compact');
 });
 
@@ -446,10 +446,10 @@ emit(res)`) }).emitted.at(-1);
 });
 
 // Super compact's goal bar (UI/GuideFramePill.lua): the window bare, the goal on a ground of its own and While
-// you're here plain text, the menu button (Polestar's star) at the goal's right edge, its tick box before it. The
-// Pill bar (ui.minimalPill) rounds the ground's corners; off, they are square. With no step on screen, the
-// window's ground again.
-test('super compact puts each goal on a ground over a bare window, rounded with the pill bar, the star at its right edge', () => {
+// you're here plain text, the menu button (Polestar's star) a small badge over the ground's top-left corner on a
+// disc, the tick box at the goal's right edge. The Pill bar (ui.minimalPill) rounds the ground's corners; off,
+// they are square. With no step on screen, the window's ground again.
+test('super compact puts each goal on a ground over a bare window, rounded with the pill bar, the star on its corner', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 local function pills()
 	GF.Layout()
@@ -468,10 +468,9 @@ local function pills()
 	local m = GF.Metrics()
 	local checkX = select(4, r.Check:GetPoint(1))
 	local checkLeft = F:GetWidth() + checkX - m.check
-	-- The gaps between the glyphs: the star's to the tick box, the tick box to the row's other buttons (the other
-	-- giver's ↻), which stand with it; nothing drawn by the star but the star.
-	local starIcon = GF.mini.Menu.Icon:GetWidth()
-	local starGap = -checkX - (-menuX + GF.mini.Menu:GetWidth() - (GF.mini.Menu:GetWidth() - starIcon) / 2)
+	-- The badge: a disc in the theme's ground ringed in the accent, its glyph small.
+	local b = GF.mini.Menu
+	local badgeDrawn = b.Ring:IsShown() and b.Disc:IsShown()
 	r.Alt:Show()
 	GF.Layout()
 	local alt, _, _, altX = r.Alt:GetPoint(1)
@@ -481,13 +480,13 @@ local function pills()
 	local drawn = 0
 	for _, t in ipairs({ GF.mini:GetRegions() }) do if t:IsShown() then drawn = drawn + 1 end end
 	return { bare = F.psBare or false, pill = p and p.rim.top:IsShown() or false, round = p and p.rim.c.TOPLEFT:GetTexture() ~= p.rim.top:GetTexture() or false, lit = p and p.lit or false, alt = alt, drawn = drawn,
-		starGap = starGap, altGap = altGap,
-		menuAtEdge = rel == r and menuX == -(m.pad - 3), tickLeft = px(checkLeft + m.check + 4) <= px(F:GetWidth() - (m.pad - 3) - 24),
+		badgeDrawn = badgeDrawn, altGap = altGap,
+		menuAtCorner = rel == P.card and menuX, tickEdge = -checkX <= m.pad,
 		fullW = px(P.card:GetWidth()) == px(F:GetWidth()), icon = GF.mini.Menu.psIconName,
 		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
 		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false,
 		mark = r.Mark:IsShown() and select(4, r.Mark:GetPoint(1)) .. "/" .. select(5, r.Mark:GetPoint(1)) or false,
-		starMid = rel == r and menuY == 0 and select(5, r.Check:GetPoint(1)) == 0, starSize = starIcon,
+		starSize = b.Icon:GetWidth(),
 		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
 end
 Polestar.Set("ui.minimal", true)
@@ -513,16 +512,15 @@ Polestar.Set("ui.minimalPill", false)
 res.back = pills()
 emit(res)`) }).emitted.at(-1);
 	const { slim, pill, back } = out;
-	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtEdge, slim.fullW], [true, true, false, true, true, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star at its edge');
+	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtCorner, slim.fullW], [true, true, false, true, 1, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star at its corner');
 	assert.deepEqual([pill.bare, pill.pill, pill.round, pill.lit], [true, true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
-	assert.deepEqual([pill.menuAtEdge, pill.tickLeft, pill.fullW], [true, true, true], 'the menu button at the edge, the tick box left of it, the goal full width');
+	assert.deepEqual([pill.menuAtCorner, pill.tickEdge, pill.fullW], [4, true, true], "the menu button on the pill's rounded corner, the tick box at the right edge, the goal full width");
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
-	assert.deepEqual([slim.starMid, back.starMid, slim.starSize], [true, true, 20], "the slim bar's star on the goal's middle, with the tick box, and a size up");
+	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 12], 'the star on its disc on both bars, small');
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
 	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
 	for (const [bar, g] of [['slim', slim], ['pill', pill]]) {
-		assert.equal(g.starGap, 8, `${bar}: the star's glyph 8 px from the tick box`);
 		assert.ok(Math.abs(g.altGap - 8) <= 0.5, `${bar}: the ↻ glyph 8 px from the tick box (${g.altGap})`);
 	}
 	assert.ok(pill.clear >= 0, `the goal's text stops short of the tick box (${pill.clear} px)`);

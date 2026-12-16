@@ -1436,25 +1436,21 @@ GF.Part(function(GF)
 			end
 			r.psPillMid = mid
 		end
-		-- Super compact's goal with the star in it (r.psMiniRoom: the room from the row's right edge to its tick box,
-		-- GuideFrameLayout): the tick box there, the row's other buttons GF.MINI_GAP left of it.
-		local star = r.psMiniRoom
 		local checkMid = mid or r.psCheckMid
 		if checkMid or r.psCheckMidOn then
 			r.Check:ClearAllPoints()
 			if checkMid then
-				r.Check:SetPoint("RIGHT", r, "RIGHT", -(star or (PAD - 3 + CHECK_IN)), 0)
+				r.Check:SetPoint("RIGHT", r, "RIGHT", -(PAD - 3 + CHECK_IN), 0)
 			else
 				placeCheck(r)
 			end
 			r.psCheckMidOn = checkMid
 		end
-		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button.
+		-- Right edge, outside in: the tick, an optional goal's Skip, "Other", the group finder's button. Super compact
+		-- (checkMid): those a glyph gap (8) left of the tick box.
 		local right = PAD
-		if star then
-			right = star + (r.Check:IsShown() and CHECK + GF.MINI_GAP or 4)
-		elseif r.Check:IsShown() then
-			right = right + CHECK + 4 + CHECK_IN
+		if r.Check:IsShown() then
+			right = checkMid and PAD - 3 + CHECK_IN + CHECK + 8 or right + CHECK + 4 + CHECK_IN
 		end
 		local finder = r.psFinder and r.psFinder:IsShown()
 		local buttons = r.Skip:IsShown() or r.Share:IsShown() or r.Alt:IsShown() or finder
@@ -4872,9 +4868,9 @@ GF.Part(function(GF)
 		grip:SetScript("OnHide", GF.ResizeStop)
 		GF.grip = grip
 		chrome[#chrome + 1] = grip
-		-- Super compact (ui.minimal, placed by GuideFrameLayout.lua placeMini): no bars, so the window's menu sits behind
-		-- Polestar's star (in the accent, a size over the gear's glyph) right of the step's goal and its tick box. In
-		-- compact and super compact the window itself moves the window too: a press and drag anywhere on it.
+		-- Super compact (ui.minimal, placed and sized by GuideFrameLayout.lua placeMini): no bars, so the window's menu
+		-- sits behind Polestar's star (in the accent), on a step a small badge over the card's corner on its disc (Ring,
+		-- Disc). In compact and super compact the window itself moves the window too: a press and drag anywhere on it.
 		local mini = CreateFrame("Frame", nil, F)
 		mini:SetAllPoints(F)
 		mini:SetFrameLevel(F:GetFrameLevel() + 10)
@@ -4882,6 +4878,16 @@ GF.Part(function(GF)
 		W.SetIconState(mini.Menu, true)
 		mini.Menu.Icon:SetSize(20, 20)
 		if W.SeasonalHat then mini.Menu.Hat = W.SeasonalHat(mini.Menu, mini.Menu.Icon, 20) end
+		local ring = mini.Menu:CreateTexture(nil, "BACKGROUND", nil, 1)
+		ring:SetTexture(Theme.Media("disc-32"))
+		ring:SetAllPoints(mini.Menu)
+		ring:Hide()
+		local disc = mini.Menu:CreateTexture(nil, "BACKGROUND", nil, 2)
+		disc:SetTexture(Theme.Media("disc-32"))
+		disc:SetPoint("TOPLEFT", mini.Menu, "TOPLEFT", 1, -1)
+		disc:SetPoint("BOTTOMRIGHT", mini.Menu, "BOTTOMRIGHT", -1, 1)
+		disc:Hide()
+		mini.Menu.Ring, mini.Menu.Disc = ring, disc
 		mini:Hide()
 		GF.mini = mini
 		chrome[#chrome + 1] = mini
