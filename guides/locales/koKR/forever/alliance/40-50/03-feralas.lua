@@ -28,14 +28,14 @@ return {
 	["Boat to {area:1116}"] = "배를 타고 {area:1116}(으)로",
 
 	-- Step 4: Feathermoon Stronghold
-	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7880} Ginro Hearthkindle
-	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116}은(는) {area:1108}에서 떨어진 {area:1120}에 있습니다. 해안 부두에서 배가 오갑니다. {npc:7880}은(는) 자기 건물 위층에 서 있습니다. 건물 안에서 올라가세요. 화살표는 층을 구분하지 못합니다.",
+	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7852} Pratt McGrubben · {npc:7941} Mardrack Greenwell · {npc:3936} Shandris Feathermoon · {npc:7877} Latronicus Moonspear · {npc:7880} Ginro Hearthkindle · {npc:7764} Troyas Moonbreeze · {npc:7900} Angelas Moonbreeze
+	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "",
 	-- {npc:7941} Mardrack Greenwell
 	["{npc:7941}, by the vendor stall"] = "",
-	-- {npc:3936} Shandris Feathermoon
-	["{npc:3936}, beside him"] = "{npc:3936}, 그의 옆",
-	-- {npc:7877} Latronicus Moonspear
-	["{npc:7877}, at the top of the stronghold"] = "{npc:7877}, 요새 꼭대기",
+	-- {npc:7877} Latronicus Moonspear · {npc:3936} Shandris Feathermoon
+	["{npc:7877}, beside {npc:3936}"] = "",
+	-- {npc:7880} Ginro Hearthkindle
+	["{npc:7880}, upstairs"] = "",
 	-- {npc:7764} Troyas Moonbreeze · {area:702} Rut'theran Village
 	["{npc:7764}: his answer waits in {area:702}, later"] = "{npc:7764}: 답장은 나중에 {area:702}에서 받습니다",
 
@@ -83,8 +83,6 @@ return {
 	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "",
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}, 위층",
-	-- {npc:7852} Pratt McGrubben · {npc:5296} Rage Scar Yeti
-	["{npc:7852}: {npc:5296} hides wait for the end of this guide, at 46+"] = "",
 
 	-- Step 16: Fly to Thalanaar
 	-- {area:489} Thalanaar
@@ -221,18 +219,6 @@ return {
 	-- {area:1120} Sardor Isle · {npc:7877} Latronicus Moonspear · {npc:7878} Vestia Moonspear
 	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "",
 
-	-- Step 47: Boat to Forgotten Coast
-	-- {area:1108} Forgotten Coast · {area:1115} Rage Scar Hold · {npc:7852} Pratt McGrubben
-	["Take the boat back to the {area:1108} and ride north-east to the outer western ridge of {area:1115} for {npc:7852}'s hides."] = "",
-
-	-- Step 48: Rage Scar Hold
-	-- plural, as words: Rage Scar Yetis = {npc:5296} Rage Scar Yeti · Elder Rage Scars = {npc:5297} Elder Rage Scar
-	["Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell."] = "",
-
-	-- Step 50: Pratt McGrubben
-	-- {npc:7852} Pratt McGrubben · {area:1120} Sardor Isle
-	["{npc:7852} stands right beside the flight master on {area:1120}."] = "",
-
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Boat to the {area:1108} and ride east into {area:1105}. {npc:14637}'s quests on the coast need level 45."] = "배를 타고 {area:1108}(으)로 가서 동쪽 {area:1105}(으)로 가십시오. 해안에 있는 {npc:14637}의 퀘스트는 45레벨이 필요합니다.",
 	-- ["Coming from the south: {npc:7877} and {npc:7878} first, then {npc:7900} beside {npc:7880}'s building, then the stairs. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "남쪽에서 오면 {npc:7877}와(과) {npc:7878}을(를) 먼저 만나고, 그다음 {npc:7880} 건물 옆의 {npc:7900}, 그다음 계단입니다. {npc:7880}은(는) 건물 위층에 서 있습니다. 건물 안에서 올라가세요. 화살표는 층을 구분하지 못합니다. {npc:7852}은(는) 나가는 길 비행 조련사 옆에 있습니다.",
@@ -257,10 +243,13 @@ return {
 	-- ["The {zone:1446} guide starts with the trip east, past {area:489}."] = "{zone:1446} 가이드는 {area:489}을(를) 지나 동쪽으로 가는 길로 시작합니다.",
 	-- ["grind on {npc:5292} at {area:1105}, {area:357}"] = "{area:357} {area:1105}에서 {npc:5292} 사냥",
 	-- ["if you carry {quest:1100} from {zone:1441}"] = "{zone:1441}에서 {quest:1100}을(를) 가져왔다면",
+	-- ["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116}은(는) {area:1108}에서 떨어진 {area:1120}에 있습니다. 해안 부두에서 배가 오갑니다. {npc:7880}은(는) 자기 건물 위층에 서 있습니다. 건물 안에서 올라가세요. 화살표는 층을 구분하지 못합니다.",
 	-- ["{area:978} instead of grinding"] = "사냥 대신 {area:978}",
 	-- ["{npc:14637}'s refills are level 55: skip them."] = "{npc:14637}의 재충전 퀘스트는 55레벨입니다: 건너뛰십시오.",
 	-- ["{npc:3936} then asks you to carry news to {zone:1457}: skip it, {area:976} sends you there instead."] = "이어서 {npc:3936}이(가) {zone:1457}에 소식을 전해 달라고 합니다: 건너뛰십시오. 대신 {area:976}에서 그곳으로 보내 줍니다.",
+	-- ["{npc:3936}, beside him"] = "{npc:3936}, 그의 옆",
 	-- ["{npc:7774} wanders the hills north of {npc:7765}, among the Northspring harpies; her bell is in the chest beside her."] = "{npc:7774}은(는) {npc:7765} 북쪽 언덕의 바람계곡일족 하피 사이를 떠돕니다. 샤이의 종은 그녀 옆 상자에 있습니다.",
 	-- ["{npc:7774}'s escort"] = "{npc:7774} 호위",
 	-- ["{npc:7852}'s next order, Improved Quality, wants Rage Scar hides from yetis of 46-49: skip it."] = "{npc:7852}의 다음 주문인 '품질 향상'은 46-49레벨 설인의 성난상처 가죽을 요구합니다: 건너뛰십시오.",
+	-- ["{npc:7877}, at the top of the stronghold"] = "{npc:7877}, 요새 꼭대기",
 }

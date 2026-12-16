@@ -15,6 +15,7 @@ return {
 	["Companion pets · Legacy"] = "Evcil hayvanlar · Legacy",
 	["Companion pets · Quests"] = "Evcil hayvanlar · Görevler",
 	["Companion pets · Vendors"] = "Evcil hayvanlar · Satıcılar",
+	["Feast of Winter Veil"] = "Kış Peçesi Şöleni",
 	["Mounts · Drops"] = "Binekler · Ganimet",
 	["Mounts · Legacy"] = "Binekler · Legacy",
 	["Mounts · Level 40"] = "Binekler · 40. seviye",

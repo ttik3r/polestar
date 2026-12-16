@@ -120,7 +120,7 @@ return {
 	-- Step 18: Nesingwary's camp
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["{npc:718}: Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40"] = "",
+	["{npc:718} (Shadowmaw Panthers wait for the next Stranglethorn visit at 38-40)"] = "",
 
 	-- Step 19: Elder Stranglethorn Tigers
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
@@ -141,9 +141,7 @@ return {
 	-- Step 21: Nesingwary's camp
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40."] = "",
-	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
-	["{npc:717}: {npc:729} (37) waits for the next Stranglethorn visit at 39-40"] = "",
+	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) are picked up on the next Stranglethorn visit at 38-40."] = "",
 
 	-- Step 22: Thoroughly Scavenged Supplies
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words) · {quest:97328} Anything of Value · {area:102} Ruins of Zul'Kunda
@@ -183,17 +181,25 @@ return {
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992} out of the ruins and keep him alive: Lozgil takes the news once he is safe."] = "Escolte {npc:268992} para fora das ruínas e mantenha-o vivo: Lozgil recebe a notícia quando ele estiver a salvo.",
 
-	-- Step 27: Grom'gol
-	-- {object:3202} Grom'gol (no name in this language: may be words) · {npc:2497} Nimboya · {area:35} Booty Bay
-	["Back south to {object:3202} to hand in {npc:2497}'s tusks before flying to {area:35}."] = "",
+	-- Step 27: The Vile Reef
+	-- {area:301} The Savage Coast · {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
+	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
+	["Underwater, outer western reef edge away from Gazban"] = "",
 
-	-- Step 28: Fly to Booty Bay
+	-- Step 28: Grom'gol
+	-- {object:3202} Grom'gol (no name in this language: may be words) · {npc:2497} Nimboya · {npc:2519} Kin'weelay · {area:104} Vile Reef · {area:35} Booty Bay
+	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "",
+	-- {npc:729} Sin'Dall · {zone:1435} Swamp of Sorrows
+	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
+	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "",
+
+	-- Step 29: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "Voe até {area:35}",
 	-- {object:3202} Grom'gol (no name in this language: may be words)
 	["{object:3202} flight master"] = "Mestre de voo de {object:3202}",
 
-	-- Step 29: Booty Bay
+	-- Step 30: Booty Bay
 	-- {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:4631} Wharfmaster Lozgil
 	["{npc:2495}'s shop is in the building east of the inn; {npc:2498} is on the inn's bottom floor, {npc:2496}, {npc:737} and {npc:773} upstairs beside the flight master. {npc:4631} stands on the pier."] = "A loja de {npc:2495} fica no prédio a leste da estalagem; {npc:2498} está no andar de baixo da estalagem, e {npc:2496}, {npc:737} e {npc:773}, no andar de cima, ao lado do mestre de voo. {npc:4631} fica no píer.",
 	-- {npc:2498} Crank Fizzlebub
@@ -204,25 +210,7 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil · {npc:268992} Zimmix Sputterspark
 	["{npc:4631}: {npc:268992} is safe"] = "{npc:4631}: {npc:268992} está a salvo",
 
-	-- Step 30: Fly to Grom'gol
-	-- {object:3202} Grom'gol (no name in this language: may be words)
-	["Fly to {object:3202}"] = "Voe até {object:3202}",
-	-- {area:35} Booty Bay
-	["{area:35} flight master"] = "Mestre de voo de {area:35}",
-
-	-- Step 31: The Vile Reef
-	-- {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
-	["North-west of Grom'gol, swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
-	["Underwater, outer western reef edge away from Gazban"] = "",
-
-	-- Step 32: Grom'gol
-	-- {object:3202} Grom'gol (no name in this language: may be words) · {area:104} Vile Reef · {area:35} Booty Bay · {area:392} Ratchet
-	["Back to {object:3202} to hand in the {area:104} tablet and clear your bags before flying south to {area:35} for the boat to {area:392}."] = "",
-	-- {zone:1435} Swamp of Sorrows · {zone:1445} Dustwallow Marsh · {zone:1443} Desolace · {npc:729} Sin'Dall
-	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther · Carnivorous Weeds = {npc:269175} Carnivorous Weed
-	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Enemies in the Water and the {zone:1435} run at 35-37 right after {zone:1445} and {zone:1443}; Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and Carnivorous Weeds wait for 39-40."] = "",
-
-	-- Step 34: Boat to Ratchet
+	-- Step 31: Boat to Ratchet
 	-- {area:392} Ratchet
 	["Boat to {area:392}"] = "",
 
@@ -237,6 +225,7 @@ return {
 	-- ["East of the Mosh'Ogg hills, Shadowmaw Panthers (37-38) stalk the jungle towards the lake; the Stranglethorn Tigresses roam the same ground and now and then drop a pristine fang. Snapjaw Crocolisks line the river just west of the jungle; keep their skins for {npc:2495}. Careful: Shadowmaw Panthers (level 37-38) and Elder Shadowmaw Panthers (level 42-43) use Sneak while out of combat, so they remain hidden until you get near them."] = "A leste das colinas de Mosh'Ogg, as Panteras Umbragorja (37-38) espreitam a selva rumo ao lago; as Tigresas-do-espinhaço andam pela mesma área e de vez em quando deixam cair uma presa imaculada. Crocoliscos Arapuca tomam o rio logo a oeste da selva; guarde as peles para {npc:2495}. Cuidado: as Panteras Umbragorja (nível 37-38) e as Panteras Umbragorja Anciãs (nível 42-43) ficam furtivas fora de combate, então só aparecem quando você chega perto.",
 	-- ["East of the Mosh'Ogg hills, Shadowmaw Panthers (37-38) stalk the jungle towards the lake; the Stranglethorn Tigresses roam the same ground and now and then drop a pristine fang. Snapjaw Crocolisks line the river just west of the jungle; keep their skins for {npc:2495}. Careful: Shadowmaw Panthers (level 37-38) and Elder Shadowmaw Panthers (level 42-43) use Sneak while out of combat, so they remain hidden until you get near them; the 38s can be two over you: pull them one at a time and leave the Elders alone."] = "A leste das colinas de Mosh'Ogg, as Panteras Umbragorja (37-38) espreitam a selva rumo ao lago; as Tigresas-do-espinhaço andam pela mesma área e de vez em quando deixam cair uma presa imaculada. Crocoliscos Arapuca tomam o rio logo a oeste da selva; guarde as peles para {npc:2495}. Cuidado: as Panteras Umbragorja (nível 37-38) e as Panteras Umbragorja Anciãs (nível 42-43) ficam furtivas fora de combate, então só aparecem quando você chega perto; as de nível 38 podem estar dois acima de você: puxe uma de cada vez e deixe as Anciãs em paz.",
 	-- ["Elder tigers and Lashtail raptors"] = "Tigres anciãos e Raptores Batecauda",
+	-- ["Fly to {object:3202}"] = "Voe até {object:3202}",
 	-- ["Follow the road north out of {object:3202}; Nesingwary's hunting camp sits on the hill north-east of the river. From here on, keep every page of {quest:338} you loot: {npc:716} takes them on your next Stranglethorn visit."] = "Siga a estrada para o norte saindo de {object:3202}; o acampamento de caça de Rosarães Guima fica na colina a nordeste do rio. Daqui em diante, guarde toda página de {quest:338} que saquear: {npc:716} as recebe na sua próxima visita à Selva do Espinhaço.",
 	-- ["Green Hills pages"] = "Páginas de Grande Espinhaço: Veredas",
 	-- ["Head north to {area:37}, south-east of Nesingwary's camp: the Venture Co. Geologists (34-36) work the camps by the lake and carry the Tumbled Crystals."] = "Siga para o norte até {area:37}, a sudeste do acampamento do Rosarães: os Geólogos da Empreendimentos S.A. (34-36) trabalham nos acampamentos junto ao lago e carregam os Cristais Rolados.",
@@ -285,6 +274,7 @@ return {
 	-- ["{area:102}: kill these as you meet them"] = "{area:102}: vá matando estes pelo caminho",
 	-- ["{area:2408} flight master"] = "Mestre de voo da {area:2408}",
 	-- ["{area:301}: kill these as you meet them"] = "{area:301}: vá matando estes pelo caminho",
+	-- ["{area:35} flight master"] = "Mestre de voo de {area:35}",
 	-- ["{area:35}'s and {object:3202}'s next quests are 35-38. Below 35? The Lashtail Raptors (35) hunt the slopes south of the camp, on your way back to {object:3202}: kill them until level 35. Or, with a group, run the {area:796} dungeon (Library or Armory) instead."] = "As próximas missões de {area:35} e {object:3202} são de nível 35-38. Abaixo de 35? Os Raptores Batecauda (35) caçam nas encostas ao sul do acampamento, no seu caminho de volta a {object:3202}: mate-os até o nível 35. Ou, em grupo, faça a masmorra {area:796} (Biblioteca ou Arsenal).",
 	-- ["{area:35}'s and {object:3202}'s next quests are 35-38. Still below 35 after Aggro'gosh's hand-in? The Lashtail Raptors (35) hunt the jungle just north of {object:3202}: kill them until level 35."] = "As próximas missões de {area:35} e {object:3202} são de nível 35-38. Ainda abaixo de 35 depois da entrega a Aggro'gosh? Os Raptores Batecauda (35) caçam na selva logo ao norte de {object:3202}: mate-os até o nível 35.",
 	-- ["{item:277957}, from the Bloodscalp Scouts, Hunters and Mystics"] = "{item:277957}, dos Batedores, Caçadores e Místicos Sanguescalpo",

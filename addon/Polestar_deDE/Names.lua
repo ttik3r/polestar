@@ -9011,7 +9011,7 @@ R("npc", 10080, 11956, [[
 11937	Dämonenportalwächter
 11956	Großer Bärengeist
 ]])
-R("npc", 11957, 14529, [[
+R("npc", 11957, 14528, [[
 
 11957	Großer Katzengeist
 11978	Neltharion
@@ -9095,6 +9095,7 @@ R("npc", 11957, 14529, [[
 12254	Mal der Detonation (NESH)
 12255	Mal der Detonation (NE)
 12256	Mal der Detonation (SE)
+12257	Mechanischer Yeti
 12258	Schlingwurzler
 12261	Infizierter Moosschinder
 12262	Zigguratbeschützer
@@ -9512,10 +9513,10 @@ R("npc", 11957, 14529, [[
 14526	Hastat der Uralte
 14527	Simone die Unauffällige
 14528	Pummelchen
-14529	Franklin der Freundliche
 ]])
-R("npc", 14530, 16143, [[
+R("npc", 14529, 16141, [[
 
+14529	Franklin der Freundliche
 14530	Solenor der Schlächter
 14531	Artorius der Liebenswürdige
 14532	Razzashigiftbrut
@@ -10015,10 +10016,10 @@ R("npc", 14530, 16143, [[
 16133	Mataus der Zornwirker
 16134	Rimblat Erdspalter
 16141	Ghulberserker
-16143	Schatten der Verdammnis
 ]])
-R("npc", 16145, 260422, [[
+R("npc", 16143, 260419, [[
 
+16143	Schatten der Verdammnis
 16145	Captain der Todesritter
 16154	Auferstandener Todesritter
 16156	Dunkelgeplagter Krieger
@@ -10518,10 +10519,10 @@ R("npc", 16145, 260422, [[
 260396	Flüsternder Schrecken
 260405	Werftmeister Steamfizzle
 260419	Dreschkiefer
-260422	Aschenakolyth
 ]])
-R("npc", 260428, 276891, [[
+R("npc", 260422, 276891, [[
 
+260422	Aschenakolyth
 260428	Schattentalschlinger
 260430	Schattentalmystiker
 260431	Schattentalschlinger

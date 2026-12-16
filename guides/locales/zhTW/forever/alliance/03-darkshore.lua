@@ -48,8 +48,13 @@ return {
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "海龜骨骸",
+	-- {item:12289} Sea Turtle Remains · {npc:10219} Gwennyth Bly'Leggonde
+	-- plural, as words: Darkshore Threshers = {npc:2185} Darkshore Thresher · Thresher Eyes = {item:5412} Thresher Eye
+	["Swim west of the docks for the {item:12289}, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to {npc:10219}."] = "",
 	-- {item:12289} Sea Turtle Remains
 	["{item:12289}, on the beach west of the docks; underwater"] = "{item:12289}，在碼頭西邊的海灘上；在水下",
+	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
+	["Thresher Eyes; underwater"] = "長尾鯊之眼；水下",
 
 	-- Step 7: Plagued bears
 	["Plagued bears"] = "染病的熊",
@@ -109,7 +114,13 @@ return {
 	-- {spell:18960} Teleport: Moonglade
 	["Cast {spell:18960}"] = "施放{spell:18960}",
 
-	-- Step 19: Trial of the Lake
+	-- Step 19: Dendrite Starblaze
+	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802}站在{area:2361}他那棟樓的樓上：從裡面上樓，箭頭分不清樓層。",
+	-- {npc:11802} Dendrite Starblaze
+	["{npc:11802}: the welcome from Sheldras"] = "{npc:11802}：沙德拉斯·月樹的歡迎",
+
+	-- Step 20: Trial of the Lake
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:656} Lake Elune'ara · {area:2362} Shrine of Remulos · {npc:11799} Tajarri · {quest:29} Trial of the Lake · {area:442} Auberdine
 	-- plural, as words: Shrine Baubles = {item:15877} Shrine Bauble
 	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart. Shrine Baubles lie in the containers on the floor of {area:656}, below {area:2361}: take one to the {area:2362} in the north-west, use it there and speak to {npc:11799}. {quest:29} runs on a timer: no teleport or Hearthstone until {npc:11799} has it. Then fly back to {area:442} from {area:2361}."] = "{npc:11802}站在{area:2361}他建築的樓上：從裡面走上去，箭頭無法分辨樓層。神殿靈珠在{area:2361}下方{area:656}湖底的容器裡：拿一個到西北方的{area:2362}，在那裡使用並與{npc:11799}交談。{quest:29}有時間限制：在交給{npc:11799}之前，不要傳送或使用爐石。然後從{area:2361}飛回{area:442}。",
@@ -122,22 +133,29 @@ return {
 	-- {zone:1439} Darkshore · {zone:1436} Westfall
 	["The half pendants lie in {zone:1439} and {zone:1436}: later on the route"] = "兩半墜飾在{zone:1439}和{zone:1436}：之後的路線",
 
-	-- Step 20: Blackwood furbolgs
+	-- Step 21: Moonstalkers on the way
+	["Moonstalkers on the way"] = "",
+	-- {area:456} Cliffspring River · {quest:1002} Buzzbox 323
+	["Moonstalkers (14-15) roam the hills of the loop ahead and around the {area:456} at its end: collect their fangs on the way to {quest:1002}."] = "",
+	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
+	["Moonstalker Fangs"] = "月夜猛虎的牙齒",
+
+	-- Step 22: Blackwood furbolgs
 	["Blackwood furbolgs"] = "黑木熊怪",
 	-- {area:442} Auberdine
 	-- plural, as words: Blackwood Pathfinders = {npc:2167} Blackwood Pathfinder
 	["Blackwood Pathfinders and Windtalkers hold the camp south-east of {area:442}."] = "黑木探路者和黑木風語者佔據{area:442}東南方的營地。",
 
-	-- Step 21: The Ancient Flame
+	-- Step 23: The Ancient Flame
 	-- {object:16393} Ancient Flame
 	["The {object:16393}"] = "{object:16393}",
 	-- {area:447} Ameth'Aran
 	["The flame burns in the south of {area:447}."] = "火焰在{area:447}南部燃燒。",
 
-	-- Step 22: The red crystal
+	-- Step 24: The red crystal
 	["Back north-east into the mountains to the crystal."] = "向東北回到山中的水晶那裡。",
 
-	-- Step 23: Cliffspring Falls
+	-- Step 25: Cliffspring Falls
 	-- {area:443} Ruins of Mathystra · {quest:954} Bashal'Aran
 	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "",
 	-- {item:12349} Cliffspring River Sample
@@ -147,15 +165,16 @@ return {
 	-- {item:12237} Fine Crab Chunks · {npc:2233} Encrusted Tide Crawler · {npc:2235} Reef Crawler
 	["{item:12237} from {npc:2233} and {npc:2235}, by this stop"] = "{item:12237}：掉落自此處附近的{npc:2233}和{npc:2235}",
 
-	-- Step 25: Auberdine
+	-- Step 26: Buzzbox 323
+	-- {quest:1002} Buzzbox 323 · {quest:1003} Buzzbox 525
+	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
+	["{quest:1002} stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take {quest:1003} for the southern loop later."] = "",
+
+	-- Step 28: Auberdine
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
 	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}：在{object:174795}裝滿{item:12346}",
 
-	-- Step 26: Mist's Edge
-	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
-	["Thresher Eyes; underwater"] = "長尾鯊之眼；水下",
-
-	-- Step 27: The bay wrecks
+	-- Step 29: The bay wrecks
 	["The bay wrecks"] = "海灣沉船",
 	-- {area:442} Auberdine
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
@@ -167,14 +186,6 @@ return {
 	-- {item:12237} Fine Crab Chunks
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
 	["{item:12237} from the Reef Crawlers and Encrusted Tide Crawlers on this shore, if you still need them"] = "",
-
-	-- Step 29: Darkshore: kill these as you meet them
-	-- {zone:1439} Darkshore
-	["{zone:1439}: kill these as you meet them"] = "{zone:1439}：遇到就殺",
-	-- {quest:954} Bashal'Aran · {quest:1002} Buzzbox 323
-	["Moonstalkers prowl the hills between {quest:954} and the tower. {quest:1002} stands on the hill west of the tower."] = "月夜猛虎在{quest:954}與高塔之間的丘陵徘徊。{quest:1002}站在高塔西邊的山丘上。",
-	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
-	["Moonstalker Fangs"] = "月夜猛虎的牙齒",
 
 	-- Step 31: Beached Sea Turtle
 	-- {quest:4727} Beached Sea Turtle · {npc:10219} Gwennyth Bly'Leggonde · {area:442} Auberdine
@@ -239,6 +250,7 @@ return {
 	-- ["Hearth to {area:442}"] = "用爐石回到{area:442}",
 	-- ["Hearthstone on cooldown? Follow the coast road back south."] = "爐石在冷卻中？沿海岸道路往南回去。",
 	-- ["Moonstalker Sires prowl the woods around the glaive. The {object:10076} and the {object:12666} sit at the bottom of the crater; {npc:3584} stands on its north side."] = "月夜雄虎在月刃周圍的樹林中徘徊。{object:10076}和{object:12666}在坑底；{npc:3584}站在北側。",
+	-- ["Moonstalkers prowl the hills between {quest:954} and the tower. {quest:1002} stands on the hill west of the tower."] = "月夜猛虎在{quest:954}與高塔之間的丘陵徘徊。{quest:1002}站在高塔西邊的山丘上。",
 	-- ["Night Elves fly from {area:442} to {area:702}; Skyborne take the boat from the {area:442} dock and learn the Rut'theran flight path there. Take the portal up to {npc:4217} in the {area:1658}."] = "夜精靈從{area:442}飛往{area:702}；天裔精靈從{area:442}碼頭搭船，並在那裡學習魯瑟蘭村的飛行路線。搭傳送門上到{area:1658}找{npc:4217}。",
 	-- ["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road west of the ruins."] = "沿丘陵向北。{npc:3650}在{quest:954}的廢墟中等著；野生劣魔和惡靈劣魔遍布廢墟，戴瑟雷薩特在東緣。{quest:1001}站在廢墟西邊的路旁。",
 	-- ["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road west of the ruins; a {quest:4723} lies on the shore on the way to him."] = "沿丘陵向北。{npc:3650}在{quest:954}的廢墟中等著；野生劣魔和惡靈劣魔遍布廢墟，戴瑟雷薩特在東緣。{quest:1001}站在廢墟西邊的路旁；前往它的路上，岸邊有一個{quest:4723}。",
@@ -284,4 +296,5 @@ return {
 	-- ["{quest:1003} stands west of the Grove."] = "{quest:1003}站在古樹之林西邊。",
 	-- ["{quest:87760}: {npc:10219} offers it once all nine beached remains are handed in"] = "{quest:87760}：交齊全部九具擱淺的骨骸後，{npc:10219}會提供這個任務",
 	-- ["{quest:98394} (Night Elves) and the {npc:272054} (Skyborne) wait in southern {area:493}. The three relics lie in the {area:2363}, east of them. Reports from the first weeks say a relic gives no loot while another player is looting it: wait a moment and try again."] = "{quest:98394}（夜精靈）和{npc:272054}（天裔精靈）在{area:493}南部等著。三件聖物在它們東邊的{area:2363}。最初幾週的回報指出，當另一名玩家正在拾取時，聖物不會給你任何東西：稍等一下再試。",
+	-- ["{zone:1439}: kill these as you meet them"] = "{zone:1439}：遇到就殺",
 }

@@ -27,22 +27,16 @@ return {
 	["Ride south-east off the {area:439} into {zone:1446}. {area:976} is just inside the border."] = "{area:439}에서 남동쪽 {zone:1446}(으)로 가십시오. {area:976}은(는) 경계 바로 안쪽에 있습니다.",
 	-- {quest:2864} Tran'rek
 	["{quest:2864}, north side of town"] = "{quest:2864}, 마을 북쪽",
-	-- {quest:2864} Tran'rek · {quest:3362} Thistleshrub Valley · {area:976} Gadgetzan
-	["{quest:2864}: keep it, the {quest:3362} waits for the Un'Goro guide's {area:976} landing"] = "{quest:2864}: 보관하십시오. {quest:3362}은(는) 운고로 가이드에서 {area:976}에 도착할 때 합니다",
-	-- {npc:7564} Marin Noggenfogger · {quest:3362} Thistleshrub Valley · {npc:5955} Tooga
-	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {quest:3362} right beside {npc:5955}"] = "",
+	-- {npc:7564} Marin Noggenfogger · {area:980} Thistleshrub Valley · {npc:5955} Tooga
+	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {area:980} right beside {npc:5955}"] = "",
 	-- {npc:7407} Chief Engineer Bilgewhizzle
 	["{npc:7407}, by the water tower"] = "{npc:7407}, 급수탑 옆",
 	-- {npc:7408} Spigot Operator Luglunket
 	["{npc:7408}, next to him"] = "{npc:7408}, 그의 옆",
-	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
-	["{npc:11758}: keep it, the {area:983} waits for the same landing"] = "{npc:11758}: 보관하십시오. {area:983}은(는) 같은 도착 때 합니다",
 	-- {npc:14743} Jhordy Lapforge · {quest:97536} Gnomish Garbage
 	["{npc:14743}: {quest:97536}, dump the crate five times across the desert"] = "",
 	-- {npc:7763} Curgle Cranklehop · {quest:2944} The Super Snapper FX · {zone:1425} Hinterlands
 	["{npc:7763}: {quest:2944}, take Gammerita's photo on the {zone:1425} coast"] = "",
-	-- {npc:7763} Curgle Cranklehop · {area:702} Rut'theran Village
-	["{npc:7763}: his crate goes to {area:702}, later"] = "{npc:7763}: 그의 상자는 나중에 {area:702}(으)로 갑니다",
 
 	-- Step 5: The Super Egg-O-Matic
 	-- {item:8564} Hippogryph Egg · {zone:1444} Feralas · {object:142071} Egg-O-Matic · {area:976} Gadgetzan
@@ -136,10 +130,6 @@ return {
 	-- {quest:2768} Divino-matic Rod · {npc:7604} Sergeant Bly
 	["{quest:2768}: {npc:7604}, inside"] = "{quest:2768}: {npc:7604}, 내부",
 
-	-- Step 21: Gadgetzan
-	-- {area:982} Noxious Lair · {area:976} Gadgetzan
-	["keep it: the {area:982}'s Centipaar (48-50) wait for the Un'Goro guide's {area:976} landing at about 49.5"] = "보관하십시오: {area:982}의 센티파르(48-50레벨)는 운고로 가이드에서 약 49.5레벨에 {area:976}에 도착할 때 처치합니다",
-
 	-- Step 22: Tran'rek
 	-- {area:978} Zul'Farrak · {npc:7876} Tran'rek
 	["Your {area:978} scarab shells: {npc:7876}, on the north side of town."] = "{area:978}의 풍뎅이 껍질: 마을 북쪽의 {npc:7876}.",
@@ -168,22 +158,22 @@ return {
 	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "",
 
 	-- Step 27: Dunemaul Compound
-	-- {npc:12046} Gor'marok the Ravager
 	-- plural, as words: Dunemaul Ogres = {npc:5471} Dunemaul Ogre
-	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "",
+	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide."] = "",
 	-- {item:278186} Brilliantly Polished Bangle
 	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}, 모래망치 오우거 아무에게서나",
 
 	-- Step 28: Thistleshrub Dew Collectors
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
 	["Thistleshrub Dew Collectors"] = "",
-	-- {quest:3362} Thistleshrub Valley · {item:8428} Laden Dew Gland
+	-- {area:980} Thistleshrub Valley · {item:8428} Laden Dew Gland
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
-	["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
+	["Ride west to the northern rim of {area:980} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
 
 	-- Step 29: Tooga
-	-- {npc:5955} Tooga · {quest:3362} Thistleshrub Valley
-	["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "작은 거북 {npc:5955}은(는) {quest:3362} 서쪽 가장자리의 여러 지점을 돌아다닙니다: 찾을 때까지 화살표가 한 지점에서 다음 지점으로 안내합니다. 가장자리에서 데려가고 엉겅퀴덩굴(48-50)은 건드리지 마십시오.",
+	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
+	-- was: ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "작은 거북 {npc:5955}은(는) {quest:3362} 서쪽 가장자리의 여러 지점을 돌아다닙니다: 찾을 때까지 화살표가 한 지점에서 다음 지점으로 안내합니다. 가장자리에서 데려가고 엉겅퀴덩굴(48-50)은 건드리지 마십시오."
+	["The little turtle {npc:5955} wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "",
 
 	-- Step 30: Tooga's escort
 	-- {npc:5955} Tooga
@@ -259,17 +249,10 @@ return {
 	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "",
 
 	-- Step 43: Talrendis Point
-	-- {area:3137} Talrendis Point
-	["Ride back south-west to {area:3137}."] = "",
-	-- {npc:239822} Commander Truesong · {quest:88809} Preserving Eldarath · {zone:1447} Azshara
-	["{npc:239822}: {quest:88809}, worked on the later {zone:1447} pass"] = "",
-	-- {npc:239822} Commander Truesong · {quest:88821} Making Contact · {npc:239831} Saria Fairmoon · {zone:1447} Azshara
-	["{npc:239822}: {quest:88821}, for {npc:239831} on the later {zone:1447} pass"] = "",
+	-- {area:3137} Talrendis Point · {zone:1447} Azshara · {zone:1452} Winterspring
+	["Ride back south-west to {area:3137}. Leave the higher-level {zone:1447} follow-ups (88809, 88821, 89013) until the unified {zone:1447} pass on the {zone:1452} guide."] = "",
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
 	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "",
-	-- {npc:240482} Berdun Cliffbrew · {quest:89013} Gettin' Buzzed · {zone:1447} Azshara
-	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
-	["{npc:240482}: {quest:89013}, Honey Wasps on the later {zone:1447} pass"] = "",
 
 	-- Step 45: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -359,6 +342,7 @@ return {
 	-- ["The Wanted poster by {npc:7882}"] = "{npc:7882} 옆의 현상수배 포스터",
 	-- ["The little turtle {npc:5955} hides at the north end of the valley. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "작은 거북 {npc:5955}은(는) 골짜기 북쪽 끝에 숨어 있습니다. {area:977} 바로 동쪽 물가에 있는 아내 {npc:6015}에게 데려다주십시오: 느리게 걷고 사막의 야수들이 노리니 살려 두십시오.",
 	-- ["The little turtle {npc:5955} hides at the north end of the {quest:3362}: take him from the edge and leave the Thistleshrubs (48-50) alone. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "작은 거북 {npc:5955}은(는) {quest:3362} 북쪽 끝에 숨어 있습니다. 가장자리에서 데려가고 덤불나무(48-50레벨)는 건드리지 마십시오. {area:977} 바로 동쪽 물가에 있는 아내 {npc:6015}에게 데려다주십시오: 느리게 걷고 사막의 야수들이 노리니 살려 두십시오.",
+	-- ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "작은 거북 {npc:5955}은(는) {quest:3362} 서쪽 가장자리의 여러 지점을 돌아다닙니다: 찾을 때까지 화살표가 한 지점에서 다음 지점으로 안내합니다. 가장자리에서 데려가고 엉겅퀴덩굴(48-50)은 건드리지 마십시오.",
 	-- ["The little turtle {npc:5955} wanders the west edge of the {quest:3362}, most often where the arrow leads: take him from the edge and leave the Thistleshrubs (48-50) alone. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "작은 거북 {npc:5955}은(는) {quest:3362} 서쪽 가장자리를 배회하며 대체로 화살표가 가리키는 곳에 있습니다. 가장자리에서 데려가고 가시덤불(48-50레벨)은 건드리지 마세요. {area:977} 바로 동쪽 물가의 아내 {npc:6015}에게 데려다주세요. 천천히 걷고 사막 짐승들이 노리니 살려 두세요.",
 	-- ["The {area:2240} lies on the {area:439} in south-east {zone:1441}: {npc:4454} is in the gnomes' camp beside the track, Zamek by the goblin camp."] = "{area:2240}은(는) {zone:1441} 남동쪽의 {area:439}에 있습니다. {npc:4454}은(는) 경주로 옆 노움 야영지에, 자멕은 고블린 야영지 옆에 있습니다.",
 	-- ["Underwater"] = "물속",
@@ -367,19 +351,23 @@ return {
 	-- ["for {zone:1457}, next"] = "다음에 {zone:1457}(으)로",
 	-- ["for {zone:1457}: the route takes you there at 47"] = "{zone:1457}용: 경로상 47레벨에 그곳에 갑니다",
 	-- ["grind on {npc:5471}, at the compound's south end"] = "주둔지 남쪽 끝에서 {npc:5471} 사냥",
+	-- ["keep it: the {area:982}'s Centipaar (48-50) wait for the Un'Goro guide's {area:976} landing at about 49.5"] = "보관하십시오: {area:982}의 센티파르(48-50레벨)는 운고로 가이드에서 약 49.5레벨에 {area:976}에 도착할 때 처치합니다",
 	-- ["the book on her table"] = "그녀의 탁자 위에 있는 책",
 	-- ["the soil comes from {zone:1449}, later"] = "흙은 나중에 {zone:1449}에서 얻습니다",
 	-- ["{area:702} flight master"] = "{area:702} 비행 조련사",
 	-- ["{npc:11758}, on the east side of town"] = "{npc:11758}, 마을 동쪽",
+	-- ["{npc:11758}: keep it, the {area:983} waits for the same landing"] = "{npc:11758}: 보관하십시오. {area:983}은(는) 같은 도착 때 합니다",
 	-- ["{npc:3516}, at the top of the tree"] = "{npc:3516}, 나무 꼭대기",
 	-- ["{npc:5636}, beside the flight master"] = "{npc:5636}, 비행 조련사 옆",
 	-- ["{npc:5636}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "{npc:5636}: {quest:86620}, {area:348} 바로 동쪽 언덕의 알",
 	-- ["{npc:7564}: keep it for the same landing"] = "{npc:7564}: 같은 도착 때까지 보관하십시오",
 	-- ["{npc:7583}'s next ingredient grows in the {zone:1425}, and the route never brings it back: skip it."] = "{npc:7583}의 다음 재료는 {zone:1425}에서 자라고, 경로상 다시 가져오지 않습니다: 건너뛰십시오.",
 	-- ["{npc:7740}, beside her"] = "{npc:7740}, 그녀의 옆",
+	-- ["{npc:7763}: his crate goes to {area:702}, later"] = "{npc:7763}: 그의 상자는 나중에 {area:702}(으)로 갑니다",
 	-- ["{npc:7881}'s next delivery goes back to {area:35}: skip it."] = "{npc:7881}의 다음 배달은 {area:35}(으)로 돌아갑니다: 건너뛰십시오.",
 	-- ["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907}은(는) {npc:7916} 위층에 서 있습니다. 건물 안에서 올라가십시오. 화살표는 층을 구분하지 못합니다.",
 	-- ["{npc:7907}'s next errand goes to {zone:1446}: skip it."] = "{npc:7907}의 다음 심부름은 {zone:1446}(으)로 이어집니다. 건너뛰십시오.",
 	-- ["{npc:7916}: the feathers lie in the {zone:1425}, next"] = "{npc:7916}: 깃털은 다음 {zone:1425}에 있습니다",
+	-- ["{quest:2864}: keep it, the {quest:3362} waits for the Un'Goro guide's {area:976} landing"] = "{quest:2864}: 보관하십시오. {quest:3362}은(는) 운고로 가이드에서 {area:976}에 도착할 때 합니다",
 	-- ["{zone:1457} first, while you are on this side of the sea: Troyas' answer, {npc:7763}'s crate, Tyrande and the soil errand, then the boat from {area:442} to {area:150} and the gryphon to {area:348}."] = "바다 이쪽에 있는 동안 {zone:1457}부터 들르십시오: 트로야스의 답신, {npc:7763}의 상자, 티란데와 흙 심부름. 그런 다음 {area:442}에서 배를 타고 {area:150}(으)로 가서 그리폰을 타고 {area:348}(으)로 가십시오.",
 }

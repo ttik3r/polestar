@@ -31,10 +31,10 @@ return {
 	["{npc:1343}: {npc:1416}'s package"] = "{npc:1343} : le colis de {npc:1416}",
 
 	-- Step 6: Mountaineer Rockgar
-	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands
-	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} return."] = "",
-	-- {npc:1342} Mountaineer Rockgar · {zone:1437} Wetlands · {area:836} Dun Algaz
-	["{npc:1342}: worked on the {zone:1437} guide's {area:836} pass"] = "",
+	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands · {zone:1440} Ashenvale
+	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "",
+	-- {npc:1342} Mountaineer Rockgar · {zone:1440} Ashenvale
+	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "",
 
 	-- Step 7: Silver Stream Mine
 	["East along the hills to the mine: the Miners' League crates sit in its tunnels among the Tunnel Rat kobolds."] = "À l'est le long des collines jusqu'à la mine : les caisses de la Ligue des mineurs se trouvent dans ses tunnels, parmi les kobolds Rat des tunnels.",
@@ -53,10 +53,6 @@ return {
 	["The {object:257}"] = "{object:257}",
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "Marchez vers l'est sur le barrage, descendez sa rampe est, puis revenez vers l'ouest au pied du barrage, côté terre : deux Sapeurs Sombrefer gardent le tonneau. Tuez-les, puis ouvrez le tonneau : cela termine cette quête et lance la suivante.",
-
-	-- Step 11: Stonewrought Dam
-	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
-	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
 
 	-- Step 12: The loch
 	["The loch"] = "Le loch",
@@ -413,9 +409,8 @@ return {
 	["{npc:381}, on the docks: the murlocs are for your next Redridge visit"] = "{npc:381}, sur les quais : les murlocs sont pour votre prochaine visite dans les Carmines",
 
 	-- Step 72: Fly to Stormwind
-	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
-	-- was: ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Retour à {area:442} pour les boucles du sud de {zone:1439} : le griffon jusqu'à {zone:1453}, puis le bateau au port. Pierre de foyer disponible (liée à {area:442} depuis votre première visite à {zone:1439}) ? Utilisez-la plutôt : ces étapes disparaissent dès que vous êtes à {zone:1439}."
-	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "",
+	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind · {quest:92748} Explosive Consultation · {quest:97914} Expanding Horizons · {quest:3765} The Corruption Abroad
+	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "Maître de vol de {area:69}",
 

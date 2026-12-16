@@ -27,7 +27,6 @@ return {
 
 	-- Step 5: Orgrimmar
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag · {quest:4300} Bone-Bladed Weapons · {zone:1456} Thunder Bluff · {zone:1444} Feralas
-	-- was: ["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1447}."] = "{npc:8659}在{object:172959}，就在区里最高的几栋楼之一的楼上。接了{quest:4300}先留着，再找职业训练师，然后前往{zone:1447}。"
 	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1456} and {zone:1444}."] = "{object:172959}有几栋楼特别高，{npc:8659}就在其中一栋的楼上。找他接取“{quest:4300}”，先留着。再去找职业训练师，然后出发去{zone:1456}和{zone:1444}。",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659}, upstairs in {object:172959}"] = "{npc:8659}在{object:172959}一栋建筑的楼上",
@@ -80,39 +79,45 @@ return {
 	-- {npc:7776} Talo Thornhoof
 	["{npc:7776}: the Northspring harpies, at the far end of this loop"] = "在{npc:7776}处接，北泉鹰身人在这段路线的尽头",
 
-	-- Step 16: Talo Thornhoof
+	-- Step 16: Jangdor Swiftstrider: Improved Quality
+	-- {npc:7854} Jangdor Swiftstrider · {area:1099} Camp Mojache · {quest:7734} Improved Quality
+	["{npc:7854} inside {area:1099} offers {quest:7734} for the Rage Scar yetis on the ride back from the coast."] = "",
+	-- {npc:7854} Jangdor Swiftstrider
+	["{npc:7854}, inside: Rage Scar yetis on this loop"] = "",
+
+	-- Step 17: Talo Thornhoof
 	-- {quest:3062} Dark Heart · {npc:8075} Edana Hatetalon
 	["{quest:3062}: {npc:8075} (level 50, elite) roosts above the Northspring harpies this loop ends at. Grouping up is advised: skip it if you are alone."] = "{quest:3062}要打的{npc:8075}(50级，精英)栖息在北泉鹰身人巢穴上方，就在这段路线的尽头。建议组队，独自一人就跳过。",
 
-	-- Step 17: Frayfeather Hippogryphs
+	-- Step 18: Frayfeather Hippogryphs
 	-- plural, as words: Frayfeather Hippogryphs = {npc:5300} Frayfeather Hippogryph
 	["Frayfeather Hippogryphs"] = "乱羽角鹰兽",
 	-- {quest:3128} Natural Materials
 	["The hippogryphs nest on the hills south-west of the camp. Kill one, then use the Muisek Vessel on its body. Nearly every one also drops the sinew and metallic fragments for {quest:3128}."] = "角鹰兽在营地西南的山丘上筑巢。杀一只后，对它的尸体使用角鹰兽灵魂精华容器。几乎每只还会掉落{quest:3128}需要的有弹性的肌腱和金属碎片。",
 
-	-- Step 18: Hippogryph nests
+	-- Step 19: Hippogryph nests
 	["Hippogryph nests"] = "角鹰兽巢穴",
 	-- {area:2522} Ruins of Isildien · {object:142071} Egg-O-Matic
 	["The hippogryph nests are on the hills to the south, around the {area:2522}; each holds an egg for the {object:142071}."] = "角鹰兽巢穴位于南边的山丘上，在{area:2522}周围；每个巢穴里都有一枚供{object:142071}使用的蛋。",
 
-	-- Step 20: Sprite Darters
+	-- Step 21: Sprite Darters
 	-- plural, as words: Sprite Darters = {npc:5278} Sprite Darter
 	["Sprite Darters"] = "小精龙",
 	-- {item:9589} Encrusted Minerals
 	["The faerie dragons flit around the woods just west of the camp. Use the vessel on each one you kill; they carry the {item:9589} too."] = "精灵龙在营地正西的树林里飞来飞去。每杀一只，就对尸体使用容器。它们也会掉落{item:9589}。",
 
-	-- Step 22: Wandering Forest Walkers
+	-- Step 23: Wandering Forest Walkers
 	-- plural, as words: Wandering Forest Walkers = {npc:7584} Wandering Forest Walker
 	["Wandering Forest Walkers"] = "森林漫游者",
 	-- {zone:1444} Feralas · {npc:272401} Vale Screamer
 	-- plural, as words: Splintered Logs = {item:9590} Splintered Log
 	["The treants wander the forest roads between the camp and the middle of {zone:1444}; there are only a few, so look along the paths. They carry the Splintered Logs too.\nCareful: a {npc:272401} (level 60) flies over the forest west of the camp: keep clear of it."] = "树人在营地和{zone:1444}中部之间的林间道路上游荡，数量不多，沿路找。它们也会掉落断裂的原木。\n小心，有一只{npc:272401}(60级)在营地西边的森林上空飞行，离它远点。",
 
-	-- Step 24: Zorbin Fandazzle
+	-- Step 25: Zorbin Fandazzle
 	-- {area:1108} Forgotten Coast · {npc:14637} Zorbin Fandazzle
 	["Ride north-west to the {area:1108}; {npc:14637} waits on the dock."] = "向西北骑往{area:1108}；{npc:14637}在码头上等候。",
 
-	-- Step 25: Forgotten Coast: the water and the shore
+	-- Step 26: Forgotten Coast: the water and the shore
 	-- {area:1108} Forgotten Coast
 	["{area:1108}: the water and the shore"] = "{area:1108}：水域和海岸",
 	-- {item:18904} Zorbin's Ultra-Shrinker · {npc:14637} Zorbin Fandazzle
@@ -125,72 +130,79 @@ return {
 	-- plural, as words: Deep Striders = {npc:5360} Deep Strider
 	["{item:18904}, on the Wave and Deep Striders in the water"] = "{item:18904}，对水中的海浪巨人和深海巨人使用",
 
-	-- Step 27: Forgotten Coast: the giants' hills
+	-- Step 28: Forgotten Coast: the giants' hills
 	-- {area:1108} Forgotten Coast
 	["{area:1108}: the giants' hills"] = "{area:1108}：巨人所在的山丘",
 	-- {item:18904} Zorbin's Ultra-Shrinker
 	-- plural, as words: Land Walkers = {npc:5357} Land Walker · Cliff Giants = {npc:5358} Cliff Giant · Sea Elementals = {npc:5461} Sea Elemental · Sea Sprays = {npc:5462} Sea Spray
 	["The Land Walkers and Cliff Giants roam the hills north of the dock. Zap each one with {item:18904} first: shrunken, they are no longer elite. Every zapped giant drops residue; use the Muisek Vessel on its body too.\nThe Sea Elementals and Sea Sprays along the shore have the last cores."] = "大地行者和峭壁巨人在码头北面的山丘上游荡。先对每个巨人使用{item:18904}，缩小后它们就不再是精英。每个被缩小的巨人都会掉落残渣，还要对它的尸体使用山岭巨人灵魂精华容器。\n岸边的海元素和巨型海元素会掉落剩下所需的核心。",
 
-	-- Step 29: Northspring harpies
+	-- Step 30: Northspring harpies
 	["Northspring harpies"] = "北泉鹰身人",
 	["The Northspring harpies nest on the ridges in the far north-west, past the giants' hills. The Windcallers heal, so kill them first and pull one at a time."] = "北泉鹰身人在遥远西北的山脊上筑巢，位于巨人山丘的另一边。唤风者会治疗，所以先杀她们，并且一次只拉一只。",
 
-	-- Step 30: Edana Hatetalon
+	-- Step 31: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
 	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075}（50级精英）栖息在鹰身人巢穴正北方不远处的悬崖上，身边还有其他鹰身人。",
 
-	-- Step 31: Rage Scar yetis
+	-- Step 32: Rage Scar yetis
 	["Rage Scar yetis"] = "怒痕雪人",
 	-- {quest:7738} Perfect Yeti Hide
 	["On the way back south-east towards the camp, the Rage Scar yetis live around the caves in the hills by the road. Any of them can also drop a {quest:7738}, which starts a quest of its own."] = "往东南返回营地时，路旁山丘的洞穴周围有怒痕雪人。每只都有可能掉落{quest:7738}，可以开启另一个任务。",
 	-- {quest:7738} Perfect Yeti Hide
 	["{quest:7738}, a rare drop"] = "{quest:7738}，稀有掉落",
 
-	-- Step 32: Back to Camp Mojache
+	-- Step 33: Back to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Back to {area:1099}"] = "返回{area:1099}",
 	-- {npc:7854} Jangdor Swiftstrider
 	["{npc:7854}, inside"] = "{npc:7854}：在屋内",
 
-	-- Step 34: Fly to Gadgetzan
+	-- Step 35: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "飞往{area:976}",
 	-- {area:1099} Camp Mojache
 	["{area:1099} flight master"] = "{area:1099}的飞行管理员",
 
-	-- Step 35: Gadgetzan
+	-- Step 36: Gadgetzan
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}：在屋内",
 
-	-- Step 38: Gadgetzan
-	-- {area:976} Gadgetzan · {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{area:976}'s Auction House is the last one before Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "{area:976}的拍卖行是安戈洛之前的最后一个。在那里，{npc:9623}（追捕{npc:9623}）会在护送前要一个{item:10561}，这是一件{skill:202}物品：如果你想做这条任务线，就在这里买一个。",
+	-- Step 38: Sprinkle
+	["Sprinkle"] = "",
+
+	-- Step 39: Gadgetzan
+	-- {area:976} Gadgetzan · {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley · {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
+	["{area:976}'s Auction House is the last one before Un'Goro. Take {npc:7876}'s {quest:3362} and {npc:11758}'s {quest:5863} now, right before working both on the ride south to Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "",
+	-- {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley
+	["{npc:7876}, beside the wind rider master: {quest:3362} on the ride to Un'Goro"] = "",
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, beside the wind rider master"] = "{npc:7876}，在双足飞龙管理员旁边",
+	-- {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {area:1938} Broken Pillar
+	["{npc:11758}: {quest:5863}, south of {area:1938}"] = "",
 
-	-- Step 39: The Egg-O-Matic
+	-- Step 40: The Egg-O-Matic
 	-- {object:142071} Egg-O-Matic
 	["The {object:142071}"] = "{object:142071}",
 	-- {object:142071} Egg-O-Matic
 	["The {object:142071}, in the middle of town"] = "{object:142071}，在镇子中央",
 
-	-- Step 40: Marin Noggenfogger
+	-- Step 41: Marin Noggenfogger
 	-- {zone:1449} Un'Goro Crater
 	["Pestlezugg's samples come from {zone:1449}."] = "匹斯特苏格要的样本来自{zone:1449}。",
 
-	-- Step 41: Marvon Rivetseeker
+	-- Step 42: Marvon Rivetseeker
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {zone:1449} Un'Goro Crater
 	["Ride south along the road to the {area:1938}; {npc:7771} camps beside it. From here the road west leads down into {zone:1449}, where the next guide starts."] = "沿道路向南骑往{area:1938}；{npc:7771}在旁边扎营。从这里向西的道路通往{zone:1449}，下一个指南从那里开始。",
 	-- {quest:3444} The Stone Circle · {npc:7771} Marvon Rivetseeker
 	["Keep {quest:3444}: {npc:7771}'s chest is opened on a later visit."] = "留着{quest:3444}：{npc:7771}的箱子要之后再来时才能打开。",
 
-	-- Step 42: The Dunemaul Compound
+	-- Step 43: The Dunemaul Compound
 	-- {area:1938} Broken Pillar · {npc:12046} Gor'marok the Ravager · {npc:11758} Andi Lynn · {zone:1446} Tanaris
 	["South of the {area:1938} the Dunemaul ogres hold their compound, with {npc:12046} at its eastern end: {npc:11758}'s quest, if you still carry it from {zone:1446}."] = "{area:1938}南边是砂槌食人魔的营地，{npc:12046}就在营地东端。如果还带着从{zone:1446}接的{npc:11758}的任务，就在这里做。",
 	["Below ground"] = "在地下",
 
-	-- Step 43: Thistleshrub Valley
+	-- Step 44: Thistleshrub Valley
 	-- {quest:3362} Thistleshrub Valley · {npc:7876} Tran'rek · {zone:1446} Tanaris · {area:976} Gadgetzan
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
 	["West from the compound, on the way to Un'Goro's ramp: {quest:3362}'s Gnarled Thistleshrubs and Rootshapers (49-50) are {npc:7876}'s, carried from your second {zone:1446} visit. They wander a lot: pull them one at a time. {npc:7876} takes them on the next guide's {area:976} stop."] = "从营地往西，在去安戈洛环形山入口斜坡的路上做{quest:3362}。目标是长瘤的灌木兽和灌木塑根者(49-50级)，任务是第二次去{zone:1446}时从{npc:7876}处接的。它们游荡范围很大，一次只引一只。下一份指南到{area:976}时交给{npc:7876}。",
@@ -265,6 +277,7 @@ return {
 	-- ["{area:35} first, then {zone:1447}, {zone:1444} and {zone:1446}."] = "先去{area:35}，再去{zone:1447}、{zone:1444}和{zone:1446}。",
 	-- ["{area:35} flight master"] = "{area:35}的飞行管理员",
 	-- ["{area:75} flight master"] = "{area:75}的飞行管理员",
+	-- ["{area:976}'s Auction House is the last one before Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "{area:976}的拍卖行是安戈洛之前的最后一个。在那里，{npc:9623}（追捕{npc:9623}）会在护送前要一个{item:10561}，这是一件{skill:202}物品：如果你想做这条任务线，就在这里买一个。",
 	-- ["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{zone:1456}的{npc:246344}；{zone:1454}没有圣骑士训练师",
 	-- ["{npc:2487}, on the balcony of the same building"] = "{npc:2487}在同一栋建筑的阳台上",
 	-- ["{npc:2491} sits in the {area:35} inn."] = "{npc:2491}坐在{area:35}旅店里。",

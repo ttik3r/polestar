@@ -35,8 +35,10 @@
 -- Ranking: the nearest spawn of each NPC by straight line, the player's
 -- continent first (of one spawn listed on a city's and its zone's map, the
 -- city's); the RANKED nearest of those get the route planner's
--- estimate (Journey.Estimate: flights, boats, the Hearthstone) and the
--- quickest wins.
+-- estimate (Journey.Estimate: walks, flights, boats, teleports). A route
+-- that spends the Hearthstone only beats the nearest non-hearth service
+-- when that service is at least Nav.HEARTH_MIN_TRIP away and hearthing
+-- saves at least Nav.HEARTH_MARGIN (#6503).
 --
 -- The world map's and the minimap's tracking menus carry a "Nearby services"
 -- submenu (nav.nearbyMenu).
@@ -607,6 +609,10 @@ local function estimate(p)
 	return Nav.journey.Estimate(nil, p)
 end
 
+local function estimateNoHearth(p)
+	return Nav.journey.Estimate(nil, p, nil, true)
+end
+
 function Nearby.Find(key, line)
 	key = ALIAS[key] or key
 	local kind = BY_KEY[key]
@@ -625,7 +631,20 @@ function Nearby.Find(key, line)
 	local here
 	local pc, px, py = C.GetPlayerWorldPosition()
 	if pc then here = { c = pc, wx = px, wy = py } end
-	local place, seconds = Nearby.Rank(places, here, estimate)
+	local place, seconds
+	if Nav.EstimateTravel then
+		place, seconds = Nearby.Rank(places, here, estimateNoHearth)
+		local minTrip = Nav.HEARTH_MIN_TRIP or 180
+		local margin = Nav.HEARTH_MARGIN or 120
+		if not seconds or seconds >= minTrip then
+			local hp, hs = Nearby.Rank(places, here, estimate)
+			if hp and hs and (not seconds or seconds - hs >= margin) then
+				place, seconds = hp, hs
+			end
+		end
+	else
+		place, seconds = Nearby.Rank(places, here, estimate)
+	end
 	if not place then return nil, rank and "rank" or "none", rank end
 	return place, seconds, rank
 end

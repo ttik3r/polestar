@@ -27,22 +27,16 @@ return {
 	["Ride south-east off the {area:439} into {zone:1446}. {area:976} is just inside the border."] = "{area:439} düzlüğünden güneydoğuya, {zone:1446} bölgesine git. {area:976} sınırın hemen içinde.",
 	-- {quest:2864} Tran'rek
 	["{quest:2864}, north side of town"] = "{quest:2864}, kasabanın kuzey tarafında",
-	-- {quest:2864} Tran'rek · {quest:3362} Thistleshrub Valley · {area:976} Gadgetzan
-	["{quest:2864}: keep it, the {quest:3362} waits for the Un'Goro guide's {area:976} landing"] = "{quest:2864}: elinde tut; {quest:3362}, Un'Goro rehberinde {area:976}'a indiğin zamana kalıyor",
-	-- {npc:7564} Marin Noggenfogger · {quest:3362} Thistleshrub Valley · {npc:5955} Tooga
-	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {quest:3362} right beside {npc:5955}"] = "",
+	-- {npc:7564} Marin Noggenfogger · {area:980} Thistleshrub Valley · {npc:5955} Tooga
+	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {area:980} right beside {npc:5955}"] = "",
 	-- {npc:7407} Chief Engineer Bilgewhizzle
 	["{npc:7407}, by the water tower"] = "{npc:7407}, su kulesinin yanında",
 	-- {npc:7408} Spigot Operator Luglunket
 	["{npc:7408}, next to him"] = "{npc:7408}, hemen yanında",
-	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
-	["{npc:11758}: keep it, the {area:983} waits for the same landing"] = "{npc:11758}: elinde tut; {area:983} da aynı inişe kalıyor",
 	-- {npc:14743} Jhordy Lapforge · {quest:97536} Gnomish Garbage
 	["{npc:14743}: {quest:97536}, dump the crate five times across the desert"] = "",
 	-- {npc:7763} Curgle Cranklehop · {quest:2944} The Super Snapper FX · {zone:1425} Hinterlands
 	["{npc:7763}: {quest:2944}, take Gammerita's photo on the {zone:1425} coast"] = "",
-	-- {npc:7763} Curgle Cranklehop · {area:702} Rut'theran Village
-	["{npc:7763}: his crate goes to {area:702}, later"] = "{npc:7763}: sandığı daha sonra {area:702}'e gidecek",
 
 	-- Step 5: The Super Egg-O-Matic
 	-- {item:8564} Hippogryph Egg · {zone:1444} Feralas · {object:142071} Egg-O-Matic · {area:976} Gadgetzan
@@ -135,10 +129,6 @@ return {
 	-- {quest:2768} Divino-matic Rod · {npc:7604} Sergeant Bly
 	["{quest:2768}: {npc:7604}, inside"] = "{quest:2768}: {npc:7604}, içeride",
 
-	-- Step 21: Gadgetzan
-	-- {area:982} Noxious Lair · {area:976} Gadgetzan
-	["keep it: the {area:982}'s Centipaar (48-50) wait for the Un'Goro guide's {area:976} landing at about 49.5"] = "elinde tut: {area:982}'deki Centipaar'lar (48-50), Un'Goro rehberinde yaklaşık 49,5 seviyesinde {area:976}'a indiğin zamana kalıyor",
-
 	-- Step 22: Tran'rek
 	-- {area:978} Zul'Farrak · {npc:7876} Tran'rek
 	["Your {area:978} scarab shells: {npc:7876}, on the north side of town."] = "{area:978} scarab kabukların: kasabanın kuzey tarafındaki {npc:7876}.",
@@ -167,22 +157,22 @@ return {
 	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "",
 
 	-- Step 27: Dunemaul Compound
-	-- {npc:12046} Gor'marok the Ravager
 	-- plural, as words: Dunemaul Ogres = {npc:5471} Dunemaul Ogre
-	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "",
+	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide."] = "",
 	-- {item:278186} Brilliantly Polished Bangle
 	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}, herhangi bir Dunemaul ogre'undan düşer",
 
 	-- Step 28: Thistleshrub Dew Collectors
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
 	["Thistleshrub Dew Collectors"] = "",
-	-- {quest:3362} Thistleshrub Valley · {item:8428} Laden Dew Gland
+	-- {area:980} Thistleshrub Valley · {item:8428} Laden Dew Gland
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
-	["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
+	["Ride west to the northern rim of {area:980} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
 
 	-- Step 29: Tooga
-	-- {npc:5955} Tooga · {quest:3362} Thistleshrub Valley
-	["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "Küçük kaplumbağa {npc:5955}, {quest:3362}'nin batı kenarında birkaç nokta arasında dolaşıyor: onu bulana kadar ok bir noktadan diğerine geçer. Onu kenardan al ve Thistleshrub'lara (48-50) bulaşma.",
+	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
+	-- was: ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "Küçük kaplumbağa {npc:5955}, {quest:3362}'nin batı kenarında birkaç nokta arasında dolaşıyor: onu bulana kadar ok bir noktadan diğerine geçer. Onu kenardan al ve Thistleshrub'lara (48-50) bulaşma."
+	["The little turtle {npc:5955} wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "",
 
 	-- Step 30: Tooga's escort
 	-- {npc:5955} Tooga
@@ -258,17 +248,10 @@ return {
 	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "",
 
 	-- Step 43: Talrendis Point
-	-- {area:3137} Talrendis Point
-	["Ride back south-west to {area:3137}."] = "",
-	-- {npc:239822} Commander Truesong · {quest:88809} Preserving Eldarath · {zone:1447} Azshara
-	["{npc:239822}: {quest:88809}, worked on the later {zone:1447} pass"] = "",
-	-- {npc:239822} Commander Truesong · {quest:88821} Making Contact · {npc:239831} Saria Fairmoon · {zone:1447} Azshara
-	["{npc:239822}: {quest:88821}, for {npc:239831} on the later {zone:1447} pass"] = "",
+	-- {area:3137} Talrendis Point · {zone:1447} Azshara · {zone:1452} Winterspring
+	["Ride back south-west to {area:3137}. Leave the higher-level {zone:1447} follow-ups (88809, 88821, 89013) until the unified {zone:1447} pass on the {zone:1452} guide."] = "",
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
 	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "",
-	-- {npc:240482} Berdun Cliffbrew · {quest:89013} Gettin' Buzzed · {zone:1447} Azshara
-	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
-	["{npc:240482}: {quest:89013}, Honey Wasps on the later {zone:1447} pass"] = "",
 
 	-- Step 45: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -340,17 +323,22 @@ return {
 	-- ["Take the boat from {area:442}'s dock to {area:702}; {npc:3838}, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village."] = "{area:442} iskelesinden gemiyle {area:702}'e git; hipogrif ustası {npc:3838} iskelenin hemen doğusundaki yükseltide duruyor: köye çıkarken uçuş noktasını öğren.",
 	-- ["Temple of the Moon"] = "Temple of the Moon",
 	-- ["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Kazı kampı güneyde, {area:1938} yanındadır. {npc:7771}'in dedektör miğferi, kampın çevresindeki kumlarda ve güneybatıda ogre'lara doğru yoğun şekilde bulunan {quest:3161} höyüklerini gösterir.",
+	-- ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "Küçük kaplumbağa {npc:5955}, {quest:3362}'nin batı kenarında birkaç nokta arasında dolaşıyor: onu bulana kadar ok bir noktadan diğerine geçer. Onu kenardan al ve Thistleshrub'lara (48-50) bulaşma.",
 	-- ["grind on {npc:5471}, at the compound's south end"] = "yerleşkenin güney ucunda {npc:5471} keserek XP topla",
+	-- ["keep it: the {area:982}'s Centipaar (48-50) wait for the Un'Goro guide's {area:976} landing at about 49.5"] = "elinde tut: {area:982}'deki Centipaar'lar (48-50), Un'Goro rehberinde yaklaşık 49,5 seviyesinde {area:976}'a indiğin zamana kalıyor",
 	-- ["the book on her table"] = "masasındaki kitap",
 	-- ["the soil comes from {zone:1449}, later"] = "toprak daha sonra {zone:1449}'dan gelecek",
 	-- ["{area:702} flight master"] = "{area:702} uçuş ustası",
+	-- ["{npc:11758}: keep it, the {area:983} waits for the same landing"] = "{npc:11758}: elinde tut; {area:983} da aynı inişe kalıyor",
 	-- ["{npc:3516}, at the top of the tree"] = "{npc:3516}, ağacın tepesinde",
 	-- ["{npc:5636}, beside the flight master"] = "{npc:5636}, uçuş ustasının yanında",
 	-- ["{npc:5636}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "{npc:5636}: {quest:86620}; yumurtalar {area:348}'in hemen doğusundaki tepelerde",
 	-- ["{npc:7564}: keep it for the same landing"] = "{npc:7564}: aynı iniş için elinde tut",
+	-- ["{npc:7763}: his crate goes to {area:702}, later"] = "{npc:7763}: sandığı daha sonra {area:702}'e gidecek",
 	-- ["{npc:7771}: the {item:10556} is in {area:392}, on the Un'Goro guide's flight to {area:976}, which hands it in here: keep it"] = "{npc:7771}: {item:10556} {area:392}'ta; Un'Goro rehberi {area:976}'a uçarken oraya uğrar ve onu burada teslim ettirir: elinde tut",
 	-- ["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907} üst katta, {npc:7916}'ın yukarısında duruyor: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- ["{npc:7907}'s next errand goes to {zone:1446}: skip it."] = "{npc:7907}'in sonraki işi {zone:1446}'e gidiyor: atla.",
 	-- ["{npc:7916}: the feathers lie in the {zone:1425}, next"] = "{npc:7916}: tüyler bir sonraki durak olan {zone:1425} bölgesinde",
+	-- ["{quest:2864}: keep it, the {quest:3362} waits for the Un'Goro guide's {area:976} landing"] = "{quest:2864}: elinde tut; {quest:3362}, Un'Goro rehberinde {area:976}'a indiğin zamana kalıyor",
 	-- ["{zone:1457} first, while you are on this side of the sea: Troyas' answer, {npc:7763}'s crate, Tyrande and the soil errand, then the boat from {area:442} to {area:150} and the gryphon to {area:348}."] = "Denizin bu tarafındayken önce {zone:1457}: Troyas'ın cevabı, {npc:7763}'un sandığı, Tyrande ve toprak işi; sonra {area:442}'den {area:150}'a gemi ve {area:348}'e grifon.",
 }

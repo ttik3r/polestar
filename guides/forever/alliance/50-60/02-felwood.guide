@@ -18,8 +18,9 @@ pitch Rut'theran and Darnassus deliveries first, then southern Felwood, Everlook
 # 5157 -> 5158, then Shatter Scar Vale 5156 on the ride north at ~50.9+ with turn-in on 03-winterspring's Emerald
 # Sanctuary stop; Cleansing Felwood 4101, Jadefire Glen 4421 and Felpaw 8461 wait for 03-winterspring), up to Nafien
 # at Timbermaw Hold, through the tunnel to western Winterspring (Donova's Videre Elixir 3908 -> 3909 and Everlook's
-# flight path), and Feralas' second visit (Feathermoon 2943 -> 2879, Zorbin 7003/7721, Gregan 4142/4041, Rockbiter
-# 2844 -> 2845 and Stave of Equinex 2879), ending at Thalanaar.
+# flight path), and Feralas' second visit (Feathermoon 2943 -> 2879 and 7733 Improved Quality, Zorbin 7003/7721,
+# Gregan 4142/4041, Rockbiter 2844 -> 2845, Stave of Equinex 2879 -> 2942, Rage Scar Hold 7733, and Feathermoon
+# turn-ins), flying out from Feathermoon to Everlook on the next guide.
 
 # ---------------------------------------------------------------- Teldrassil and Darnassus
 
@@ -254,6 +255,13 @@ step Feathermoon Stronghold
   fly "Feathermoon"
   zone Feralas
 
+step Pratt McGrubben: Improved Quality
+  when turnedin 2821
+  when !onquest 7733
+  when !turnedin 7733
+  zone Feralas
+  accept 7733                         -- Pratt McGrubben: Rage Scar Yetis (46-47) on your ride back south from Gregan
+
 step Feathermoon Stronghold
   when onquest 2943
   zone Feralas
@@ -333,6 +341,12 @@ step Gregan Brewspewer
   turnin 4041 direct
   collect 11243 quest 3909.1          -- Videre Elixir
 
+step Rage Scar Hold: Improved Quality
+  when onquest 7733
+  zone Feralas
+  tip Ride south-east from Gregan's camp to Rage Scar Hold (52.4,29.7) for ten Rage Scar Yeti Hides from the Rage Scar Yetis (46-47).
+  collect 18947 quest 7733 npc 5296 @52.4,29.7 map 1444 -- Rage Scar Yeti Hide
+
 step Vale Screechers: Screecher Spirits
   when onquest 3520
   zone Feralas
@@ -341,12 +355,17 @@ step Vale Screechers: Screecher Spirits
   talk 8612 quest 3520.1
 
 step Boat to Feathermoon Stronghold
-  when onquest 2942
+  when onquest 2942,7733
   zone Feralas
-  tip Ride south-west back to the Forgotten Coast dock and take the boat to Feathermoon Stronghold to turn in The Morrow Stone; the next guide flies straight out from Feathermoon.
+  tip Ride south-west back to the Forgotten Coast dock and take the boat to Feathermoon Stronghold to turn in The Morrow Stone and Improved Quality; the next guide flies straight out from Feathermoon.
   goto 43.3,42.7 "Boat to Feathermoon Stronghold"
 
 step Feathermoon Stronghold: The Morrow Stone
   when onquest 2942
   zone Feralas
   turnin 2942                         -- Troyas Moonbreeze
+
+step Feathermoon Stronghold: Improved Quality
+  when complete 7733
+  zone Feralas
+  turnin 7733                         -- Pratt McGrubben

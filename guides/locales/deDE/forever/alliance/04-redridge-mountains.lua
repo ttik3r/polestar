@@ -37,22 +37,19 @@ return {
 	-- {item:15882} Half Pendant of Aquatic Endurance · {object:177790} Strange Lockbox
 	["{item:15882}: the {object:177790}"] = "{item:15882}: {object:177790}",
 
-	-- Step 6: Elwynn Forest
-	-- {area:91} Tower of Azora
-	["The {area:91}"] = "{area:91}",
-
-	-- Step 7: Brother Paxton
-	-- {area:24} Northshire Abbey · {npc:1440} Milton Sheaf · {quest:344} Brother Paxton
-	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to Redridge."] = "",
+	-- Step 6: Brother Paxton
+	-- {area:24} Northshire Abbey · {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:91} Tower of Azora
+	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to the {area:91} and Redridge."] = "",
 	-- {quest:344} Brother Paxton · {area:24} Northshire Abbey
 	["{quest:344}, inside {area:24}"] = "",
 	-- {quest:345} Ink Supplies · {npc:341} Foreman Oslow · {area:69} Lakeshire
 	["{quest:345}: for {npc:341} in {area:69}"] = "",
 
-	-- Step 8: Theocritus
-	["On the top floor"] = "Im obersten Stockwerk",
+	-- Step 7: Theocritus
+	-- {area:91} Tower of Azora
+	["On the top floor of the {area:91}"] = "",
 
-	-- Step 9: Henze Faulk
+	-- Step 8: Henze Faulk
 	-- {area:91} Tower of Azora · {area:86} Stone Cairn Lake · {npc:6172} Henze Faulk · {item:6866} Symbol of Life · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
 	["On the road east, past the {area:91}, head north from the bridge to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "Geh auf der Straße nach Osten am {area:91} vorbei und von der Brücke nach Norden zu {area:86}. {npc:6172} liegt südlich des Sees: Benutze den {item:6866} an ihm. Die abtrünnigen Hexer der Defias um ihn herum tragen das {item:6846}.",
@@ -62,16 +59,16 @@ return {
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
 	["{item:6846}: Defias Rogue Wizards"] = "{item:6846}: Abtrünnige Hexer der Defias",
 
-	-- Step 10: Henze Faulk
+	-- Step 9: Henze Faulk
 	-- {npc:6172} Henze Faulk · {quest:1786} The Tome of Divinity · {area:86} Stone Cairn Lake · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
 	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "{npc:6172} ist schon auferweckt: Nimm bei ihm den nächsten Teil von {quest:1786} an, südlich von {area:86}. Die Defias-Schurkenzauberer ({npc:474}) um ihn herum tragen {item:6846}.",
 
-	-- Step 11: Three Corners
+	-- Step 10: Three Corners
 	-- {area:1002} Three Corners · {zone:1431} Duskwood
 	["The road east through Elwynn crosses into Redridge at {area:1002}, where the roads to Redridge, {zone:1431} and Elwynn meet: south to {zone:1431} first."] = "Die Straße nach Osten durch den Wald von Elwynn führt bei {area:1002} nach Rotkammgebirge, wo sich die Straßen nach Rotkammgebirge, {zone:1431} und Elwynn treffen: Geh zuerst nach Süden in den {zone:1431}.",
 
-	-- Step 13: Darkshire
+	-- Step 12: Darkshire
 	-- {area:1002} Three Corners · {zone:1431} Duskwood · {area:42} Darkshire
 	["Follow the road south from {area:1002} into {zone:1431}; {area:42} lies on the east side of the forest."] = "Folge der Straße von {area:1002} nach Süden in den {zone:1431}; {area:42} liegt auf der Ostseite des Waldes.",
 	-- {npc:2409} Felicia Maline
@@ -95,32 +92,32 @@ return {
 	-- {npc:633} Elaine Carevin · {npc:288} Jitters · {quest:163} Raven Hill
 	["{npc:633}: {npc:288}, at {quest:163}"] = "{npc:633}: {npc:288}, bei {quest:163}",
 
-	-- Step 14: Viktori Prism'Antras
+	-- Step 13: Viktori Prism'Antras
 	-- {npc:276} Viktori Prism'Antras · {quest:174} Look to the Stars · {item:4371} Bronze Tube
 	["{npc:276} is in her house at the east end of town. {quest:174} needs a {item:4371}, so this step shows only while you carry one: without a tube the guide passes {npc:276} and her chain."] = "{npc:276} ist in ihrem Haus am Ostende der Stadt. {quest:174} braucht {item:4371}, daher erscheint dieser Schritt nur, solange du eine dabeihast: Ohne Röhre geht der Guide an {npc:276} und ihrer Questreihe vorbei.",
 	-- {npc:276} Viktori Prism'Antras
 	["{npc:276}, inside"] = "{npc:276}, drinnen",
 
-	-- Step 15: Viktori Prism'Antras
+	-- Step 14: Viktori Prism'Antras
 	-- {npc:302} Blind Mary
 	["For {npc:302}, on the hill south-east of town"] = "Für {npc:302}, auf dem Hügel südöstlich der Stadt",
 
-	-- Step 16: Councilman Millstipe
+	-- Step 15: Councilman Millstipe
 	-- {area:717} Stockade · {zone:1453} Stormwind · {npc:270} Councilman Millstipe
 	["For your {area:717} run, in {zone:1453} at about 29: {npc:270} is in the town hall. Keep it until then."] = "Für deinen Run durch {area:717}, in {zone:1453} auf etwa Stufe 29: {npc:270} ist im Rathaus. Behalte die Quest bis dahin.",
 
-	-- Step 17: Tranquil Gardens Cemetery: kill these as you meet them
+	-- Step 16: Tranquil Gardens Cemetery: kill these as you meet them
 	-- {area:121} Tranquil Gardens Cemetery
 	["{area:121}: kill these as you meet them"] = "{area:121}: Töte diese, wenn sie dir begegnen",
 	-- {area:42} Darkshire · {npc:302} Blind Mary · {zone:1431} Duskwood · {item:2378} Skeleton Finger
 	-- plural, as words: Skeletal Warriors = {npc:48} Skeletal Warrior · Skeletal Mages = {npc:203} Skeletal Mage
 	["Skeletal Warriors and Skeletal Mages walk among the graves south-east of {area:42}, below {npc:302}'s house on the hill. Every skeleton in {zone:1431} can drop a {item:2378}.\nCareful: Because the skeletons stand near each other, running straight in tends to pull several at once."] = "Skelettkrieger und Skelettmagier laufen zwischen den Gräbern südöstlich von {area:42}, unterhalb des Hauses von {npc:302} auf dem Hügel. Jedes Skelett im {zone:1431} kann einen {item:2378} fallen lassen.\nVorsicht: Weil die Skelette nah beieinander stehen, zieht man beim direkten Hineinrennen oft mehrere auf einmal.",
 
-	-- Step 18: Watcher Dodds
+	-- Step 17: Watcher Dodds
 	-- {npc:888} Watcher Dodds · {area:245} Yorgen Farmstead
 	["{npc:888} stands south of the road, at the {area:245}."] = "{npc:888} steht südlich der Straße, beim {area:245}.",
 
-	-- Step 19: Raven Hill
+	-- Step 18: Raven Hill
 	-- {quest:163} Raven Hill · {object:673515} Memory of Valor · {npc:288} Jitters
 	["Continue west to {quest:163}. The {object:673515} glows by the ruined house south of the road; {npc:288} hides in the house at the west end of the village."] = "Geh weiter nach Westen zu {quest:163}. Die {object:673515} leuchtet beim zerstörten Haus südlich der Straße; {npc:288} versteckt sich im Haus am Westende des Dorfes.",
 	-- {item:281046} Raven Hill Tome · {object:673515} Memory of Valor
@@ -128,11 +125,11 @@ return {
 	-- {npc:272} Chef Grual · {area:42} Darkshire
 	["for {npc:272} in {area:42}"] = "für {npc:272} in {area:42}",
 
-	-- Step 20: Sven's Camp
+	-- Step 19: Sven's Camp
 	-- {npc:311} Sven Yorgen · {npc:893} Lars
 	["Follow the road north-west past the cemetery to {npc:311}'s camp on the far west edge of the forest. {npc:893} stands beside {npc:311}."] = "Folge der Straße nach Nordwesten am Friedhof vorbei zu {npc:311}s Lager am äußersten Westrand des Waldes. {npc:893} steht neben {npc:311}.",
 
-	-- Step 21: The Hushed Bank: kill these as you meet them
+	-- Step 20: The Hushed Bank: kill these as you meet them
 	-- {area:1097} The Hushed Bank
 	["{area:1097}: kill these as you meet them"] = "{area:1097}: Töte diese, wenn sie dir begegnen",
 	-- {npc:289} Abercrombie · {area:1097} The Hushed Bank · {quest:163} Raven Hill · {npc:311} Sven Yorgen · {zone:1436} Westfall
@@ -144,18 +141,18 @@ return {
 	-- {item:2251} Gooey Spider Leg · {npc:272} Chef Grual · {area:42} Darkshire
 	["{item:2251}: keep the ones these spiders drop, for {npc:272} in {area:42}"] = "{item:2251}: Behalte die, die diese Spinnen fallen lassen, für {npc:272} in {area:42}",
 
-	-- Step 22: Abercrombie
+	-- Step 21: Abercrombie
 	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
 	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
 
-	-- Step 23: Watcher Dodds
+	-- Step 22: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
 	["Head back east along the road to the {area:245}."] = "Geh zurück nach Osten entlang der Straße zum {area:245}.",
 
-	-- Step 24: Yorgen Farmstead
+	-- Step 23: Yorgen Farmstead
 	["The mound of loose dirt lies south of the farmhouse, by the old stump."] = "Der Haufen lockerer Erde liegt südlich des Bauernhauses, beim alten Baumstumpf.",
 
-	-- Step 25: Darkshire
+	-- Step 24: Darkshire
 	-- {npc:268} Sirra Von'Indi
 	["{npc:268}, inside"] = "{npc:268}, drinnen",
 	-- {npc:272} Chef Grual
@@ -167,25 +164,23 @@ return {
 	["{npc:272}: the six legs from the {area:1097}"] = "{npc:272}: die sechs Beine aus dem {area:1097}",
 	-- {npc:288} Jitters · {quest:163} Raven Hill · {zone:1431} Duskwood
 	["For {npc:288}, at {quest:163} on the next {zone:1431} loop"] = "Für {npc:288}, bei {quest:163} auf der nächsten Runde durch den {zone:1431}",
-	-- {npc:663} Calor
-	["{npc:663}, by the town hall"] = "{npc:663}, beim Rathaus",
 
-	-- Step 27: Redridge Mountains
+	-- Step 26: Redridge Mountains
 	-- {area:42} Darkshire · {area:1002} Three Corners
 	["Back north along the road from {area:42} to {area:1002}."] = "Zurück nach Norden auf der Straße von {area:42} nach {area:1002}.",
 
-	-- Step 28: Lakeridge Highway
+	-- Step 27: Lakeridge Highway
 	-- {area:68} Lake Everstill · {npc:903} Guard Howe
 	["Follow the road along the south shore of {area:68} to the gryphon master. {npc:903} stands by the road next to her."] = "Folge der Straße am Südufer von {area:68} entlang zum Greifenmeister. {npc:903} steht neben ihr an der Straße.",
 
-	-- Step 29: Lake Everstill's murlocs: kill these as you meet them
+	-- Step 28: Lake Everstill's murlocs: kill these as you meet them
 	-- {area:68} Lake Everstill
 	["{area:68}'s murlocs: kill these as you meet them"] = "Die Murlocs von {area:68}: Töte diese, wenn sie dir begegnen",
 	-- {area:68} Lake Everstill
 	-- plural, as words: Murloc Flesheaters = {npc:422} Murloc Flesheater
 	["Murloc Flesheaters and Tidecallers line the south shore of {area:68}, just east of the gryphons and the bridge. Any of them can carry a fin."] = "Murlocfleischfresser und Tidecallers säumen das Südufer von {area:68}, direkt östlich der Greifen und der Brücke. Jeder von ihnen kann eine Flosse tragen.",
 
-	-- Step 30: Lakeshire
+	-- Step 29: Lakeshire
 	-- {npc:381} Dockmaster Baren · {npc:900} Bailiff Conacher · {npc:342} Martie Jainrose · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {quest:98386} Alther's Mill
 	["Cross the long bridge north into town: {npc:381} on the docks, {npc:900} in the town hall, {npc:342} in her garden at the west end. {npc:382} and {npc:341} stand at the north end of the bridge: the Blackrock camps' quests and {quest:98386} are worked on this visit's loop east of the lake."] = "Überquere die lange Brücke nach Norden in den Ort: {npc:381} an den Docks, {npc:900} im Rathaus, {npc:342} in ihrem Garten am Westende. {npc:382} und {npc:341} stehen am Nordende der Brücke: Die Quests zu den Blackrock-Lagern und {quest:98386} erledigst du auf der Runde dieses Besuchs östlich des Sees.",
 	-- {npc:415} Verner Osgood
@@ -200,30 +195,30 @@ return {
 	["{npc:900}, in the town hall"] = "{npc:900}, im Rathaus",
 	["The Wanted poster by the inn"] = "Der Steckbrief beim Gasthaus",
 
-	-- Step 31: Bellygrub
+	-- Step 30: Bellygrub
 	-- {npc:345} Bellygrub · {area:69} Lakeshire · {npc:342} Martie Jainrose
 	["{npc:345} (level 24) roots around the pen just west of {area:69}, beside {npc:342}'s garden. Pull him away from the other boars and fight at full health."] = "{npc:345} (Stufe 24) wühlt im Gehege direkt westlich von {area:69}, neben dem Garten von {npc:342}. Zieh ihn von den anderen Ebern weg und kämpfe mit voller Gesundheit.",
 
-	-- Step 32: Martie Jainrose
+	-- Step 31: Martie Jainrose
 	-- {npc:342} Martie Jainrose
 	["{npc:342}'s garden is at the west end of town."] = "Der Garten von {npc:342} liegt am Westende der Stadt.",
 
-	-- Step 33: Rethban Caverns
+	-- Step 32: Rethban Caverns
 	-- {npc:342} Martie Jainrose · {area:98} Rethban Caverns · {quest:347} Rethban Ore
 	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "",
 
-	-- Step 34: Lakeshire
+	-- Step 33: Lakeshire
 	-- {npc:342} Martie Jainrose
 	["Back east through town from {npc:342}'s garden: two Wanted posters hang on the town hall doorway."] = "Zurück nach Osten durch die Stadt vom Garten von {npc:342}: Zwei Steckbriefe hängen am Eingang des Rathauses.",
 	["The Wanted poster on the town hall doorway"] = "Der Steckbrief am Eingang des Rathauses",
 	["The Wanted poster beside it"] = "Der Steckbrief daneben",
 
-	-- Step 35: Alther's Mill
+	-- Step 34: Alther's Mill
 	-- {quest:98386} Alther's Mill
 	-- plural, as words: Greater Tarantulas = {npc:505} Greater Tarantula · Tarantula Eggs = {object:673101} Tarantula Egg
 	["Greater Tarantulas crawl on the slopes around {quest:98386}, north-east of the lake; their Tarantula Eggs lie on the ground among them: click six."] = "Große Taranteln krabbeln an den Hängen um {quest:98386}, nordöstlich des Sees; ihre Tarantula Eggs liegen zwischen ihnen auf dem Boden: Klick sechs an.",
 
-	-- Step 36: Blackrock camps
+	-- Step 35: Blackrock camps
 	["Blackrock camps"] = "Blackrock-Lager",
 	-- {area:1000} Galardell Valley · {area:2099} Stonewatch Keep
 	["South-east from the mill, west of {area:1000}'s gnolls, to the Blackrock camps east of {area:2099}. Renegades, Grunts and Outrunners fill them; keep east of the keep, whose orcs are elite. Weapon racks and swords lie about the camps; meat haunches, grain sacks and water barrels hold the supplies."] = "Südöstlich von der Mühle, westlich der Gnolle von {area:1000}, zu den Blackrock-Lagern östlich von {area:2099}. Renegades, Grunts und Outrunners füllen sie; bleib östlich der Festung, deren Orcs Elite sind. Waffenständer und Schwerter liegen in den Lagern herum; Fleischkeulen, Getreidesäcke und Wasserfässer enthalten die Vorräte.",
@@ -232,51 +227,51 @@ return {
 	-- {item:280839} Blackrock Supplies
 	["{item:280839}: meat haunches, grain sacks, water barrels"] = "{item:280839}: Fleischkeulen, Getreidesäcke, Wasserfässer",
 
-	-- Step 37: Incinerator Gar'im
+	-- Step 36: Incinerator Gar'im
 	["Gar'im keeps to the cave at the camps' south end with his imp and two orcs. Elite: group up if you can; solo, pull the orcs at the mouth first and interrupt his fire cast."] = "Gar'im bleibt in der Höhle am Südende der Lager, mit seinem Wichtel und zwei Orcs. Elite: Bilde wenn möglich eine Gruppe; solo zieh zuerst die Orcs am Eingang und unterbrich seinen Feuerzauber.",
 
-	-- Step 38: Galardell Valley
+	-- Step 37: Galardell Valley
 	-- {npc:703} Lieutenant Fangore · {area:2099} Stonewatch Keep
 	["North up the valley's east side. Shadowhide gnolls fill it; {npc:703} (26) and his two guards stand at its north end: clear the gnolls around him first and fight at full health. Stay out of {area:2099} to the west until the watch tower: its orcs are elite."] = "Nach Norden an der Ostseite des Tals. Shadowhide-Gnolle füllen es; {npc:703} (26) und seine zwei Wachen stehen an seinem Nordende: Räum zuerst die Gnolle um ihn herum und kämpfe mit voller Gesundheit. Bleib bis zum Wachturm von {area:2099} im Westen fern: Seine Orcs sind Elite.",
 	-- {item:1075} Shadowhide Pendant
 	["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: jeder Gnoll der Schattenfelle",
 
-	-- Step 39: A Watchful Eye
+	-- Step 38: A Watchful Eye
 	-- {object:31} Old Lion Statue
 	["The {object:31} stands at the valley's east edge."] = "Der {object:31} steht am Ostrand des Tals.",
 
-	-- Step 40: Looking Further
+	-- Step 39: Looking Further
 	-- {area:2099} Stonewatch Keep
 	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
 
-	-- Step 41: Stonewatch Keep
+	-- Step 40: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
 	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "Die Festung steht neben dem Turm. {npc:334} (Elite) wartet im obersten Raum der Festung mit zwei Wachen und einem Drachen; Schattenzauberer der Blackrock (Elite) und Wachen stehen auf ihrer Westseite, zieh also auf dem Weg hinein einen nach dem anderen, und halte dich beim Betreten seines Raums an die rechte Wand, damit du ihn nicht sofort ziehst. Elite: Bilde wenn möglich eine Gruppe.",
 
-	-- Step 42: Yowler
+	-- Step 41: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
 	-- plural, as words: Redridge Alphas = {npc:445} Redridge Alpha
 	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "Geh von der Festung zurück nach Westen am Nordufer des Sees entlang und nach Norden den {area:95} hinauf. Direkt südlich von {area:997} läuft {npc:518}, ein Gnoll der Stufe 25, zwischen den Alphas der Rotkammgnolle und Mystikern umher.",
 
-	-- Step 43: Render's Valley
+	-- Step 42: Render's Valley
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {area:69} Lakeshire
 	-- plural, as words: Blackrock Champions = {npc:435} Blackrock Champion
 	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "Geh von der Festung zurück nach Westen am Nordufer des Sees entlang und nach Norden den {area:95} hinauf bis {area:997}; die Abgaben in {area:69} warten auf Keeshans Eskorte, die dort endet. Helden der Blackrock lagern im Tal.",
 	-- {npc:435} Blackrock Champion
 	["{npc:435}, below ground"] = "{npc:435}, unter der Erde",
 
-	-- Step 44: Corporal Keeshan
+	-- Step 43: Corporal Keeshan
 	-- {zone:1428} Burning Steppes · {area:69} Lakeshire
 	["Keeshan hides at the very north end of the valley, by the {zone:1428} border. Escort him down to {area:69}; Blackrock orcs ambush you on the way."] = "Keeshan versteckt sich ganz am Nordende des Tals, an der Grenze zu {zone:1428}. Eskortiere ihn hinunter nach {area:69}; Orcs der Blackrock lauern dir unterwegs auf.",
 	-- {npc:349} Corporal Keeshan
 	["{npc:349}, below ground"] = "{npc:349}, unter der Erde",
 
-	-- Step 45: Magistrate Solomon: Gath'Ilzogg
+	-- Step 44: Magistrate Solomon: Gath'Ilzogg
 	-- {npc:344} Magistrate Solomon
 	["{npc:344}, in the town hall"] = "{npc:344}, im Rathaus",
 
-	-- Step 47: Back to Lakeshire
+	-- Step 46: Back to Lakeshire
 	-- {area:69} Lakeshire
 	["Back to {area:69}"] = "Zurück nach {area:69}",
 	-- {area:69} Lakeshire · {npc:900} Bailiff Conacher · {npc:344} Magistrate Solomon · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {npc:903} Guard Howe
@@ -307,6 +302,7 @@ return {
 	-- ["Level 18 and 20 spells"] = "Zauber der Stufen 18 und 20",
 	-- ["Murloc Flesheaters and Tidecallers line the south shore east of the bridge. Any of them can carry a {item:1467} or a fin."] = "Murlocfleischfresser und Murlocgezeitenrufer säumen das Südufer östlich der Brücke. Jeder von ihnen kann {item:1467} oder eine Flosse tragen.",
 	-- ["Next: the gryphon to {area:42} for {zone:1431}'s second loop (05-duskwood)."] = "Als Nächstes: der Greif nach {area:42} für die zweite Runde durch den {zone:1431} (05-duskwood).",
+	-- ["On the top floor"] = "Im obersten Stockwerk",
 	-- ["Only once {quest:97914} is handed in: for {npc:3649}, back in {area:442} (06-ashenvale)"] = "Erst wenn {quest:97914} abgegeben ist: für {npc:3649}, zurück in {area:442} (06-ashenvale)",
 	-- ["Redridge Mongrels and other gnolls hold the hills east of {area:1002}, north of the road; Redridge Thrashers prowl among them, Poachers camp south of the road. Dire Condors and Great Goretusks roam the same hills."] = "Bastarde der Rotkammgnolle und andere Gnolle halten die Hügel östlich von {area:1002}, nördlich der Straße; Hauer der Rotkammgnolle streifen zwischen ihnen umher, Wilderer lagern südlich der Straße. Terrorkondore und Große Geiferzähne streifen durch dieselben Hügel.",
 	-- ["Redridge Mongrels and other gnolls hold the hills east of {area:1002}, north of the road; Redridge Thrashers prowl among them, Poachers camp south of the road. Redridge Brutes, for the Iron Pikes and Rivets, hold the hills further north; Dire Condors and Great Goretusks roam the hills east of them."] = "Bastarde der Rotkammgnolle und andere Gnolle halten die Hügel östlich von {area:1002}, nördlich der Straße; Hauer der Rotkammgnolle streifen zwischen ihnen umher, Wilderer lagern südlich der Straße. Schläger der Rotkammgnolle, für die Eisenspitzen und Nieten, halten die Hügel weiter nördlich; Terrorkondore und Große Geiferzähne streifen durch die Hügel östlich davon.",
@@ -320,6 +316,7 @@ return {
 	-- ["The road from Elwynn enters Redridge at {area:1002}. {npc:464} stands where the roads to Redridge and {zone:1431} meet."] = "Die Straße aus dem Wald von Elwynn erreicht das Rotkammgebirge bei {area:1002}. {npc:464} steht dort, wo sich die Straßen ins Rotkammgebirge und nach {zone:1431} treffen.",
 	-- ["The road into {zone:1429}"] = "Die Straße nach {zone:1429}",
 	-- ["The {area:442} boat docks at {area:17203}. Walk up into the city for training and {npc:1646}, then leave by the main gate and follow the road east through {zone:1429}."] = "Das Schiff aus {area:442} legt im {area:17203} an. Geh in die Stadt hinauf zum Training und zu {npc:1646}, verlass sie dann durchs Haupttor und folge der Straße nach Osten durch den {zone:1429}.",
+	-- ["The {area:91}"] = "{area:91}",
 	-- ["Tram to {zone:1455}"] = "Tiefenbahn nach {zone:1455}",
 	-- ["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Nach Westen zum unversehrten Wachturm neben {area:2099}: Klettere hinauf und lege das Glyph in das leere Gefäß oben.",
 	-- ["{area:492}: kill these as you meet them"] = "{area:492}: Töte diese, wenn sie dir begegnen",
@@ -339,6 +336,7 @@ return {
 	-- ["{npc:376}: {npc:11406} in {zone:1455} takes it, later"] = "{npc:376}: {npc:11406} in {zone:1455} nimmt sie an, später",
 	-- ["{npc:376}: {npc:258785} in {zone:1455} takes it, later"] = "{npc:376}: {npc:258785} in {zone:1455} nimmt sie an, später",
 	-- ["{npc:6122}: {npc:6244} in the {zone:1413} takes it, later"] = "{npc:6122}: {npc:6244} in {zone:1413} nimmt sie an, später",
+	-- ["{npc:663}, by the town hall"] = "{npc:663}, beim Rathaus",
 	-- ["{zone:1431} is next: follow the road west to {area:1002}, then south to {area:42}."] = "Als Nächstes {zone:1431}: Folge der Straße nach Westen bis {area:1002}, dann nach Süden nach {area:42}.",
 	-- ["{zone:1453} class quests"] = "Klassenquests in {zone:1453}",
 	-- ["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453} hat keinen Schamanenlehrer: Nimm {area:2257} vom {object:28027} nach {zone:1455}, trainiere bei {npc:258098} und fahr dann mit der Bahn zurück.",

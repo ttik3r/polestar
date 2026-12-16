@@ -1976,8 +1976,8 @@ PolestarPathData[1] = {
 		[149151] = "Blackmaw Hold",
 		[149152] = "Blackmaw Hold",
 	},
-	counts = { graph = 716, grid = 718, height = 718, floor = 641, class = 650, area = 170, arc = 589 },
-	packed = { graph = {}, grid = {}, height = {}, floor = {}, class = {}, area = {}, arc = {} },
+	counts = { graph = 716, grid = 718, height = 718, floor = 641, class = 650, area = 170, arc = 633, spawn = 390 },
+	packed = { graph = {}, grid = {}, height = {}, floor = {}, class = {}, area = {}, arc = {}, spawn = {} },
 }
 
 -- Build 70532 private field-checked corridor additions.

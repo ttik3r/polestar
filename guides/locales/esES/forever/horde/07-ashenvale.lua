@@ -169,8 +169,8 @@ return {
 	["{area:2897} flight master"] = "Maestro de vuelo de {area:2897}",
 
 	-- Step 43: Skywatcher Plateau
-	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
-	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "El campamento del Anillo de la Tierra y sus tres misiones están arriba, en {area:17045}, al norte de {zone:1456}. Vuela a {zone:1456} si conoces su ruta de vuelo y baja por un elevador; si no, vuela a {area:378} y camina al norte por {zone:1412}; luego la flecha te lleva por el extremo norte de la meseta y te sube a ella.",
+	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
+	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
 	["North of Thunder Bluff"] = "Al norte de Cima del Trueno",
 
 	-- Step 45: The Earthen Ring
@@ -208,19 +208,20 @@ return {
 	-- Step 51: Class trainer
 	["Class trainer"] = "Instructor de clase",
 
-	-- Step 52: Apothecary Zamah
-	-- {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {npc:2995} Tal
-	["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419} está en {area:2197}, las cuevas bajo {area:1640}, al oeste de {npc:2995}.",
-
-	-- Step 53: Thunder Bluff
+	-- Step 52: Thunder Bluff
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456}'s central rise"] = "Meseta central de {zone:1456}",
 
-	-- Step 54: Thunder Bluff
+	-- Step 53: Thunder Bluff
 	-- {area:1638} Thunder Bluff · {npc:2995} Tal
 	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "Entra a {area:1638} por un elevador: {npc:2995}, el maestro de jinetes del viento, está en la elevación central. Toma su ruta de vuelo si todavía no la conoces.",
-	-- {npc:3057} Cairne Bloodhoof · {area:1638} Thunder Bluff · {quest:93739} Exploring the Horde
-	["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "Habla con {npc:3057}, en {area:1638}: {quest:93739}",
+
+	-- Step 54: Cairne Bloodhoof
+	-- {npc:3057} Cairne Bloodhoof
+	["{npc:3057} stands in his tent on the central rise."] = "",
+	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
+	-- was: ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "Habla con {npc:3057}, en {area:1638}: {quest:93739}"
+	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "",
 	-- {npc:3057} Cairne Bloodhoof
 	["Talk to {npc:3057}"] = "Habla con {npc:3057}",
 
@@ -425,47 +426,27 @@ return {
 	-- {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "",
 
-	-- Step 93: Fly to Thunder Bluff
+	-- Step 93: Fly to Camp Taurajo
+	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
+	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "Maestro de vuelo de {area:484}",
 
-	-- Step 94: Melor Stonehoof
-	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441} on {area:1641} takes {quest:1131}'s rib and offers {quest:1136} (killed in {zone:1416} on 30-40/05)."] = "",
-	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441}: {quest:1136}, in {zone:1416}"] = "",
-
-	-- Step 95: Magatha Grimtotem
-	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle
-	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "",
-
-	-- Step 96: Fly to Splintertree Post
-	-- {area:431} Splintertree Post
-	["Fly to {area:431}"] = "Vuela a {area:431}",
-	-- {area:431} Splintertree Post · {quest:6383} The Ashenvale Hunt · {quest:2} Sharptalon's Claw · {quest:247} The Hunt Completed · {area:378} Camp Taurajo
-	["Now at level 30, fly to {area:431} to finish {quest:6383} ({quest:2} and {quest:247}, 5,500 XP together) before heading to {area:378}."] = "",
-
-	-- Step 97: Sharptalon
-	-- {npc:12676} Sharptalon · {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "",
-
-	-- Step 98: Fly to Splintertree Post: Sharptalon's Claw
-	-- {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["Fly to {area:431}: {quest:2}"] = "",
-	-- {quest:2} Sharptalon's Claw · {area:431} Splintertree Post · {npc:12696} Senani Thunderheart
-	["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "",
-
-	-- Step 99: Splintertree Post
-	-- {npc:12696} Senani Thunderheart
-	["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "",
-
-	-- Step 100: Fly to Camp Taurajo
-	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample
-	["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "",
-
-	-- Step 101: Tatternack Steelforge
+	-- Step 94: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
-	["{npc:3433} takes the ore sample beside the flight master. The next guide flies on from here."] = "",
+	["{npc:3433} takes the ore sample beside the flight master."] = "",
+
+	-- Step 95: Fly to Thunder Bluff
+	-- {area:378} Camp Taurajo
+	["{area:378} flight master"] = "Maestro de vuelo de {area:378}",
+
+	-- Step 96: Melor Stonehoof
+	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
+	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
+
+	-- Step 97: Magatha Grimtotem
+	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
+	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:2237} to {area:484}."] = "Vuelve al este, pasado {area:2237}, hasta {area:484}.",
@@ -478,6 +459,7 @@ return {
 	-- ["Fly from {area:392} to {area:2897} on the {zone:1440} coast."] = "Vuela de {area:392} a {area:2897}, en la costa de {zone:1440}.",
 	-- ["Fly from {zone:1456} to {area:378} and take the road south to the {area:1718} at the bottom of the {zone:1413}."] = "Vuela de {zone:1456} a {area:378} y toma el camino al sur hasta {area:1718}, en el extremo sur de {zone:1413}.",
 	-- ["Fly to {area:1638} if you know the flight path. If not, fly to {area:378}, ride west into {zone:1412} past {area:222} to {area:1638} and take its flight path from {npc:2995} on the central rise."] = "Vuela a {area:1638} si conoces la ruta de vuelo. Si no, vuela a {area:378}, cabalga al oeste hacia {zone:1412}, pasado {area:222}, hasta {area:1638} y obtén su ruta de vuelo con {npc:2995}, en la meseta central.",
+	-- ["Fly to {area:431}"] = "Vuela a {area:431}",
 	-- ["Follow the canyon east out of the mesas onto the salt flats. The goblins and gnomes of the {area:2240} are neutral and give quests to both factions."] = "Sigue el cañón al este, sal de las mesetas y llega a El Desierto de Sal. Los goblins y gnomos de {area:2240} son neutrales y dan misiones a ambas facciones.",
 	-- ["Follow the canyon west to {area:2237}."] = "Sigue el cañón al oeste hasta {area:2237}.",
 	-- ["Gazebo"] = "Cenador",
@@ -497,7 +479,9 @@ return {
 	-- ["Shadumbra"] = "Shadumbra",
 	-- ["Sharptalon"] = "Garrafilada",
 	-- ["South of Darkcloud, the harpies of {area:487}. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her. The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s; her {quest:98069} lie on the ground along the foot of the cliff and in the cave up on top."] = "Al sur de la Cumbre de la Nube Negra, las arpías de {area:487}. {npc:4490} (31) camina entre ellas: reduce las arpías a su alrededor antes de atraerla. Las Arpías estridentes, Malaplumas estridentes y Clamavientos estridentes de allí son las de {npc:4877}; sus {quest:98069} están en el suelo al pie del acantilado y en la cueva de arriba.",
+	-- ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "Habla con {npc:3057}, en {area:1638}: {quest:93739}",
 	-- ["Take a lift down from {zone:1456}. The Earthen Ring camp stands north of the bluffs: {npc:264074}, {npc:264072} and {npc:259118}."] = "Baja de {zone:1456} en un elevador. El campamento del Anillo de la Tierra está al norte de las mesetas: {npc:264074}, {npc:264072} y {npc:259118}.",
+	-- ["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "El campamento del Anillo de la Tierra y sus tres misiones están arriba, en {area:17045}, al norte de {zone:1456}. Vuela a {zone:1456} si conoces su ruta de vuelo y baja por un elevador; si no, vuela a {area:378} y camina al norte por {zone:1412}; luego la flecha te lleva por el extremo norte de la meseta y te sube a ella.",
 	-- ["The Galak camps fill the canyon north of Freewind; Scouts, Wranglers and Windchasers share every camp. A lone {npc:10617} walks between the camps: kill him when you meet him, his note starts a quest for {area:2237}."] = "Los campamentos Galak llenan el cañón al norte del Poblado Viento Libre; exploradores, vaqueros y cazavientos comparten todos los campamentos. Un {npc:10617} solitario va de un campamento a otro: mátalo cuando lo encuentres, su nota inicia una misión para {area:2237}.",
 	-- ["The fountain stands in the middle of the {area:418}, where {npc:12678} roams: use the {item:7767} there."] = "La fuente está en medio de {area:418}, por donde ronda {npc:12678}: usa allí {item:7767}.",
 	-- ["The next guide flies on from here to the Crossroads and {zone:1454}."] = "La siguiente guía sigue volando desde aquí hasta el Cruce y {zone:1454}.",
@@ -524,6 +508,7 @@ return {
 	-- ["{npc:12867} stands at the lumber camp. The night elf Outrunners stalk the woods south-east of it; they stealth, so watch for them."] = "{npc:12867} está en el aserradero. Los Avanzados de Vallefresno elfos de la noche acechan en los bosques al sureste; usan sigilo, así que estate atento.",
 	-- ["{npc:210995}, a Forever addition, stands on the west shore of {area:421} with three quick Dragonslayer quests."] = "{npc:210995}, un añadido de Forever, está en la orilla oeste de {area:421} con tres misiones rápidas de cazadragones.",
 	-- ["{npc:2986} stands on a mesa top east of the Galak camps. For the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "{npc:2986} está en lo alto de una meseta al este de los campamentos Galak. Para {quest:1149}, salta desde el final de los tablones a su lado: aterrizarás sano y salvo.",
+	-- ["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419} está en {area:2197}, las cuevas bajo {area:1640}, al oeste de {npc:2995}.",
 	-- ["{npc:4454}: his letter goes to Martek in the {zone:1418}, around level 38"] = "{npc:4454}: su carta es para Martek el Exiliado, en {zone:1418}, hacia el nivel 38",
 	-- ["{npc:4499}, a hard-hitting rock elemental, walks the cliffs of {area:482}, back west past {area:2237}. {npc:4499} is elite: grouping up is advised."] = "{npc:4499}, un elemental de roca que pega fuerte, recorre los acantilados de {area:482}, de vuelta al oeste pasando {area:2237}. {npc:4499} es élite: se recomienda ir en grupo.",
 	-- ["{npc:4877}'s two harpy quests are taken when you leave Freewind; their den comes with the next Freewind visit, at about 30."] = "Las dos misiones de arpías de {npc:4877} se aceptan al salir de Poblado Viento Libre; su guarida llega en la siguiente visita a Viento Libre, hacia el nivel 30.",

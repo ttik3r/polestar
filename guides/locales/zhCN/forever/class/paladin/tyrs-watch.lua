@@ -40,12 +40,10 @@ return {
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190}"] = "{npc:246389}和{npc:259190}",
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
-	-- was: ["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602}位于{area:156}西北的悬崖上（向西的道路始于29,46附近）。{npc:246349}在大门口等候。要塞的训练师{npc:246389}和兽栏管理员{npc:259190}站在他南边不远处的森林边缘。他们要到你10级、并完成要塞中列奥尼德的{quest:96896}之后才有任务给你，该任务是{npc:267009}任务链的最后一环，任务链起始于{area:159}东南；看到他们的任务就接受。"
 	["{npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of the gate. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "要塞的训练师{npc:246389}和兽栏管理员{npc:259190}就在大门南边的林地边缘。你得达到10级，并完成要塞里莱尼德给的“{quest:96896}”，才能接到他们的任务。这是{npc:267009}在{area:159}东南方开启的任务链的最后一环。看到两人有任务就接。",
 
 	-- Step 7: Murlocs at the Gates
 	-- {npc:246349} Breton Samuels · {area:16881} Shadowvale
-	-- was: ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "邪鳍鱼人（9-11级）潜伏在城堡东侧道路沿线的高地上，以及西南方湖泊周围的营地中，就在下行前往{area:16881}的途中。"
 	["{npc:246349} at the gate sends you after the Vile Fin murlocs (level 9-11) on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "门口的{npc:246349}要你击杀邪鳍鱼人（9-11级）。要塞东边沿路的高崖上，以及西南方湖边的几处营地里都有，前往{area:16881}时顺路就能打。",
 	-- plural, as words: Vile Fin Attackers = {npc:250283} Vile Fin Attacker
 	["Vile Fin Attackers x8"] = "邪鳍攻击者 x8",

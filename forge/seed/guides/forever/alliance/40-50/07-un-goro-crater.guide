@@ -12,10 +12,11 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # into this file.
 # Hearthstone: kept at Ironforge (bound in the Hinterlands guide), not Gadgetzan: the Burning Steppes guide opens
 # with the hearth back to Ironforge from the crater.
-# The Tanaris guide's Dunemaul Compound (5863) and Thistleshrub Valley's deeper Rootshapers (3362) are done on this
-# guide's Gadgetzan landing, along with the Noxious Lair chain (82, 10, 110, 113, 162), Sprinkle's Secret Ingredient
-# (2641 -> 2661 -> 2662), Ledger from Tanaris (4450: Overdue Package outside Theramore, turn-in at Krinkle Goodsteel),
-# and Cortello's Riddle part two (625, Bloodfen Burrow outside Theramore; part three 626 stays left out).
+# The Dunemaul Compound (5863), Thistleshrub Valley (3362), Noxious Lair Investigation (82) and Handle With Care (3022)
+# are accepted and worked directly on this guide's Gadgetzan landing, along with the Noxious Lair chain (10, 110, 113,
+# 162), Sprinkle's Secret Ingredient (2641 -> 2661 -> 2662), Ledger from Tanaris (4450: Overdue Package outside
+# Theramore, turn-in at Krinkle Goodsteel), and Cortello's Riddle part two (625, Bloodfen Burrow outside Theramore;
+# part three 626 stays left out).
 # Fix round 1 (0.4.0): this first Un'Goro visit takes Torwa, the raft, Muigin's petals and the power crystals at
 # 49-50, with no top-up to 51; the pylons (4285, 4287, 4288), the bones and the expedition (3881, 3882, 3883) and
 # A-Me 01 (4243) are taken and done on the later Un'Goro visit (the Winterspring guide's, at about 54 since the
@@ -35,16 +36,16 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # Added here: The Northern Pylon (4285) and The Eastern Pylon (4287) moved from 50-60/03-winterspring after turning in
 # Crystals of Power (4284): both are non-combat clicks along the northern/eastern rim, leaving The Western Pylon (4288)
 # and Making Sense of It (4321) for the second Un'Goro visit. Also added on the Theramore and Tanaris landing: Our Man in
-# Theramore through The Return of the King? (95194 -> 95196 -> 95198, zero combat in Theramore), Razzeric's Tweaking
-# (1187 -> 1188, crate right beside Overdue Package), and Rumors for Kravel (1117). The level 50 grind hold is removed.
+# Theramore through The Return of the King? (95194 -> 95196 -> 95198, zero combat in Theramore) and Razzeric's Tweaking
+# (1187 -> 1188, crate right beside Overdue Package). Rumors for Kravel (1117) and the level 50 grind hold are removed.
 
 step Fly to Menethil Harbor
-  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
+  skipto un-goro when !onquest 82,623,625,1187,2641,2941,3362,4450,5863,95194
   fly "Menethil Harbor"
   zone Wetlands
 
 step Boat to Theramore
-  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
+  skipto un-goro when !onquest 82,623,625,1187,2641,2941,3362,4450,5863,95194
   zone Wetlands
   goto 5.13,63.61 "Boat to Theramore"
 
@@ -91,7 +92,7 @@ step Bloodfen Burrow
   turnin 625 object 2555 @31.1,66.0 map 1445
 
 step Fly to Gadgetzan
-  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
+  skipto un-goro when !onquest 82,623,625,1187,2641,2941,3362,4450,5863,95194
   zone Dustwallow Marsh
   goto 67.5,51.2 "Theramore flight master"
   fly "Gadgetzan"
@@ -100,10 +101,9 @@ step Fly to Gadgetzan
 # ---------------------------------------------------------------- Gadgetzan
 
 step Mirage Raceway
-  when onquest 1117,1187
+  when onquest 1187
   zone Thousand Needles
-  tip Ride a minute north out of Gadgetzan onto the Shimmering Flats to hand in Kravel's rumors and Razzeric's Seaforium Booster, then ride straight back to Gadgetzan.
-  turnin 1117                         -- Kravel Koalbeard
+  tip Ride a minute north out of Gadgetzan onto the Shimmering Flats to hand in Razzeric's Seaforium Booster, then ride straight back to Gadgetzan.
   turnin 1187                         -- Razzeric
   accept 1188                         -- Razzeric: Safety First, for Shreev back in Gadgetzan
 
@@ -112,6 +112,13 @@ step Mirage Raceway: Safety First
   when available 1188
   zone Thousand Needles
   accept 1188                         -- Razzeric: catch-up if 1187 was handed in before this guide
+
+step Senior Surveyor Fizzledowser
+  when turnedin 992
+  when !onquest 82
+  when !turnedin 82
+  zone Tanaris
+  accept 82                           -- Senior Surveyor Fizzledowser: Noxious Lair Investigation
 
 step Shreev
   when onquest 1188
@@ -144,7 +151,15 @@ step Krinkle Goodsteel
   zone Tanaris
   turnin 4450                         -- Krinkle Goodsteel
 
+step Gadgetzan: desert quests
+  zone Tanaris
+  tip Before riding out into the desert, grab the remaining Gadgetzan quests from Tran'rek, Andi Lynn and Curgle Cranklehop.
+  accept 3362                         -- Tran'rek: Thistleshrub Valley
+  accept 5863                         -- Andi Lynn: The Dunemaul Compound
+  accept 3022                         -- Curgle Cranklehop: Handle With Care, for Rut'theran Village on the Felwood guide
+
 step The Noxious Lair
+  when onquest 82
   zone Tanaris
   tip Ride west to the Centipaar hive in the dunes. Any Centipaar can drop insect parts.
   tip Careful: Centipaar Swarmers cast Silithid Swarm both in and out of combat, which brings small adds that interrupt you.
@@ -165,7 +180,7 @@ step Thistleshrub Valley: kill these as you meet them
   kill 5490 quest 3362                -- Gnarled Thistleshrub
 
 step Gadgetzan
-  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
+  skipto un-goro when !onquest 82,623,625,1187,2641,2941,3362,4450,5863,95194
   tip Ride back north-east to Gadgetzan: Andi Lynn stands on the east side of town.
   turnin 5863                         -- Andi Lynn
   turnin 3362                         -- Tran'rek

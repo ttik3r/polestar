@@ -77,50 +77,45 @@ return {
 	-- {area:2897} Zoram'gar Outpost
 	["{area:2897} flight master"] = "{area:2897}飛行管理員",
 
-	-- Step 14: Druid trainer
-	["Druid trainer"] = "德魯伊訓練師",
-	-- {npc:3034} Sheal Runetotem · {zone:1412} Mulgore · {zone:1454} Orgrimmar
-	["{npc:3034} in {zone:1412}; {zone:1454} has no druid trainer"] = "{npc:3034}，在{zone:1412}；{zone:1454}沒有德魯伊訓練師",
-
-	-- Step 16: The Binding
+	-- Step 15: The Binding
 	-- {npc:5875} Gan'rul Bloodeye · {object:172960} Cleft of Shadow · {item:6626} Dogran's Pendant
 	["{npc:5875} stands in the {object:172960}. Use {item:6626} on the summoning circle there and defeat the succubus to bind her."] = "{npc:5875}站在{object:172960}。在那裡的召喚法陣使用{item:6626}，擊敗魅魔以束縛她。",
 
-	-- Step 17: Shenthul
+	-- Step 16: Shenthul
 	-- {quest:2478} Mission: Possible But Not Probable · {npc:3401} Shenthul · {object:172960} Cleft of Shadow
 	["If you did {quest:2478} with a group, {npc:3401} in the {object:172960} takes it now."] = "如果你組隊做了{quest:2478}，現在可以把它交給{object:172960}裡的{npc:3401}。",
 	-- {npc:2391} Serge Hinott · {area:272} Tarren Mill
 	["{npc:2391} in {area:272} teaches Poisons: keep it"] = "{area:272}的{npc:2391}教授毒藥：先留著",
 
-	-- Step 18: Zeppelin to Undercity
+	-- Step 17: Zeppelin to Undercity
 	-- {zone:1458} Undercity
 	["Zeppelin to {zone:1458}"] = "搭飛艇前往{zone:1458}",
 
-	-- Step 19: Brill
+	-- Step 18: Brill
 	-- {npc:246152} Shari Stilwell · {area:159} Brill
 	["{npc:246152} trains Paladins in {area:159}, a short walk north up the road from the zeppelin towers. Come back down the same road for Silverpine."] = "{npc:246152}在{area:159}訓練聖騎士，從飛艇塔沿著道路往北走一小段就到。之後沿同一條路回來前往銀松森林。",
 
-	-- Step 20: Morbin Lightbane
+	-- Step 19: Morbin Lightbane
 	-- {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {object:36126} Royal Quarter · {npc:266484} Morbin Lightbane · {npc:10181} Lady Sylvanas Windrunner
 	["For your {area:153} run: the zeppelin lands beside the ruins. Walk into the {zone:1458} through them and down to the {object:36126}: {npc:266484} stands there, near {npc:10181}."] = "為了你的{area:153}之行：飛艇降落在廢墟旁。穿過廢墟走進{zone:1458}，往下到{object:36126}：{npc:266484}站在那裡，靠近{npc:10181}。",
 
-	-- Step 21: Ruins of Lordaeron
+	-- Step 20: Ruins of Lordaeron
 	-- {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {item:268580} Intact Limbs · {npc:266484} Morbin Lightbane · {npc:250660} The Baron · {item:280438} Abominable Head · {npc:2055} Master Apothecary Faranell · {npc:256102} Crest of Lordaeron · {npc:7825} Oran Snakewrithe
 	["The {area:153} is a dungeon for a group of five, about levels 15 to 22, in the ruined city above the {zone:1458}: its portal is in the ruins you walked through.\nInside: every undead can drop {item:268580} for {npc:266484}, so clear as you go. {npc:250660} can drop an {item:280438}, which starts a quest for {npc:2055}, and a {npc:256102} found inside starts one for {npc:7825}: both are in the {zone:1458}, on this route's next stop there."] = "{area:153}是五人地城，約15到22級，位於{zone:1458}上方的廢墟城市中：傳送門就在你剛走過的廢墟裡。\n裡面：每個不死生物都可能掉落給{npc:266484}的{item:268580}，所以邊走邊清。{npc:250660}可能掉落{item:280438}，可開啟給{npc:2055}的任務；在裡面找到的{npc:256102}則會開啟給{npc:7825}的任務：兩人都在{zone:1458}，就在本路線下一次到那裡時。",
 	-- {quest:92421} Light's Justice · {item:268580} Intact Limbs
 	["{quest:92421}: the {item:268580}, inside"] = "{quest:92421}：{item:268580}，在裡面",
 
-	-- Step 22: The Sepulcher
+	-- Step 21: The Sepulcher
 	-- {zone:1421} Silverpine Forest · {area:228} The Sepulcher
 	["Out of the ruins, take the road south through Tirisfal into {zone:1421} and on to the {area:228}."] = "離開廢墟，沿道路向南穿過提里斯法進入{zone:1421}，繼續前往{area:228}。",
 
-	-- Step 23: Strange Lockbox
+	-- Step 22: Strange Lockbox
 	-- {area:240} Dead Field · {object:177844} Strange Lockbox · {item:15882} Half Pendant of Aquatic Endurance · {area:228} The Sepulcher
 	["From the zeppelin towers, run south into Silverpine and west past the {area:240} to the coast: the {object:177844} lies at the bottom of very deep water there, beside an air fissure where you can breathe. Watch your breath on the way down. It holds the {item:15882} for Trial of the Sea Lion. Then on to the {area:228}."] = "從飛艇塔出發，向南進入銀松森林，再向西經過 {area:240} 到達海岸：{object:177844} 位於那裡的深水海底，旁邊有可以呼吸的空氣裂隙。下潛時注意剩餘呼吸時間。裡面有海獅試煉所需的 {item:15882}。然後前往 {area:228}。",
 	-- {item:15882} Half Pendant of Aquatic Endurance · {object:177844} Strange Lockbox
 	["{item:15882}, from the {object:177844}"] = "{item:15882}，來自{object:177844}",
 
-	-- Step 24: The Sepulcher
+	-- Step 23: The Sepulcher
 	-- {area:228} The Sepulcher · {object:177844} Strange Lockbox · {npc:2121} Shadow Priest Allister · {npc:1937} Apothecary Renferrel
 	["Down the road through Silverpine to the {area:228}: from the zeppelin towers, south through Tirisfal; from the {object:177844}, south-east from the coast to the road. {npc:2121} and {npc:1937} stand by the crypt entrance."] = "沿著道路穿過銀松森林前往{area:228}：從飛艇塔出發的話，往南穿過提里斯法；從{object:177844}出發的話，從海岸往東南走到道路上。{npc:2121}和{npc:1937}站在墓穴入口旁。",
 	-- {npc:1937} Apothecary Renferrel · {area:272} Tarren Mill
@@ -130,17 +125,17 @@ return {
 	-- {npc:2121} Shadow Priest Allister · {area:233} Ambermill
 	["{npc:2121}: {area:233}'s pendants, on the same roads"] = "{npc:2121}：{area:233}的墜飾，在同樣的道路上",
 
-	-- Step 25: Deathguard Podrig
+	-- Step 24: Deathguard Podrig
 	-- {npc:6389} Deathguard Podrig · {item:16210} Gordon's Crate · {zone:1458} Undercity
 	["{npc:6389} stands just west of the crypt entrance: hand him {item:16210} from the {zone:1458}."] = "{npc:6389}站在墓穴入口西邊不遠處：把來自{zone:1458}的{item:16210}交給他。",
 
-	-- Step 26: High Executor Hadrec
+	-- Step 25: High Executor Hadrec
 	-- {area:236} Shadowfang Keep · {area:287} Hillsbrad · {npc:1952} High Executor Hadrec
 	["For your {area:236} run, at the end of the {area:287} guide: {npc:1952} stands below ground in the crypt."] = "為了你在{area:287}指南結尾的{area:236}之行：{npc:1952}站在墓穴的地下。",
 	-- {npc:1952} High Executor Hadrec
 	["{npc:1952}, below ground"] = "{npc:1952}，在地下",
 
-	-- Step 27: Silverpine Forest: kill these as you meet them
+	-- Step 26: Silverpine Forest: kill these as you meet them
 	-- {zone:1421} Silverpine Forest
 	["{zone:1421}: kill these as you meet them"] = "{zone:1421}：遇到就殺",
 	-- {area:233} Ambermill · {quest:516} Beren's Peril
@@ -148,11 +143,11 @@ return {
 	["South down the road past Pyrewood: Dalaran Watchers and Wizards patrol the roads around {area:233}, and south-west of the town the Ravenclaw Drudgers and Guardians haunt the ruins of {quest:516} in the south-east of the forest. Careful: High Order Mages (30) walk the same roads among the Watchers and Wizards: leave them."] = "沿路向南經過焚木村：達拉然衛士和達拉然巫師在{area:233}周圍的道路上巡邏；鎮子西南方、森林東南部的{quest:516}廢墟中，鴉爪苦工和鴉爪守護者出沒。小心：高天盟法師（30級）也在同樣的道路上，混在衛士和巫師之中：別去惹它們。",
 	["Below ground"] = "地下",
 
-	-- Step 28: Ambermill
+	-- Step 27: Ambermill
 	-- {area:233} Ambermill · {npc:2540} Dalaran Serpent · {npc:2120} Archmage Ataeric
 	["On the roads around {area:233}, step into the town's outskirts: Protectors guard them and Mages the town; both drop pendants. Careful: each Mage (15) fights with a {npc:2540} (15) beside it: pull one Mage at a time from the outskirts. Stay out of the middle, where {npc:2120} (22) stands."] = "在{area:233}周圍的道路上，走進城鎮外圍：守衛者守著外圍，法師守著城鎮；兩者都會掉落墜飾。小心：每個法師（15級）身旁都有一隻{npc:2540}（15級）一起戰鬥：從外圍一次拉一個法師。別進入中央，{npc:2120}（22級）站在那裡。",
 
-	-- Step 29: Beren's Peril
+	-- Step 28: Beren's Peril
 	-- {quest:516} Beren's Peril · {npc:1973} Ravenclaw Guardian · {item:271343} Note Scrap · {object:645153} Offering Stone (no name in this language: may be words)
 	["The Ravenclaw undead haunt the ruins of {quest:516}, east of the road in the south-east of the forest; a {npc:1973} drops the {item:271343} that leads to the {object:645153}.\nAn elite spirit (20) often stands beside the {object:645153}: pull the Ravenclaws away from the stone before you fight them."] = "渡鴉爪亡靈在森林東南、道路以東的{quest:516}廢墟出沒；一隻{npc:1973}會掉{item:271343}，它能引向{object:645153}。\n一個精英幽靈（20級）常站在{object:645153}旁：和渡鴉爪開打之前先把它們從石頭旁拉開。",
 	-- {item:271343} Note Scrap · {npc:1973} Ravenclaw Guardian
@@ -163,19 +158,19 @@ return {
 	-- plural, as words: Tortured Souls = {item:271350} Tortured Soul
 	["{item:271350}, from the Tortured Souls among the ruins; below ground"] = "{item:271350}，來自廢墟中受折磨的靈魂；在地下",
 
-	-- Step 30: The Offering of Blood
+	-- Step 29: The Offering of Blood
 	-- {item:210713} Tortured Soul · {object:645153} Offering Stone (no name in this language: may be words) · {quest:95883} The Tortured Soul
 	["The quest hands you a {item:210713}: use it beside the {object:645153} to offer your blood, then kill the elite spirit that answers.\n{quest:95883} is elite: grouping up is advised."] = "任務會給你一個{item:210713}：在{object:645153}旁使用它獻上你的血，然後擊殺回應的精英靈魂。\n{quest:95883}是精英：建議組隊。",
 	-- {item:210713} Tortured Soul · {object:645153} Offering Stone (no name in this language: may be words)
 	["{item:210713}, beside the {object:645153}: summons the elite spirit"] = "{item:210713}，在{object:645153}旁：召喚精英幽靈",
 
-	-- Step 31: Into Hillsbrad
+	-- Step 30: Into Hillsbrad
 	-- {area:287} Hillsbrad
 	["Into {area:287}"] = "進入{area:287}",
 	-- {area:285} Southpoint Tower
 	["The road east to {area:285}"] = "向東通往{area:285}的道路",
 
-	-- Step 32: Southpoint Tower
+	-- Step 31: Southpoint Tower
 	-- {area:287} Hillsbrad · {npc:2214} Deathstalker Lesh · {area:285} Southpoint Tower
 	["Back on the road south. Where it turns east into {area:287}, {npc:2214} waits at {area:285}."] = "回到道路往南走。在道路轉向東進入{area:287}的地方，{npc:2214}在{area:285}等候。",
 	-- {npc:2214} Deathstalker Lesh · {area:272} Tarren Mill
@@ -184,6 +179,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {npc:8582}"] = "返回{npc:8582}",
 	-- ["Back up to {npc:2995} on the central rise and fly to {area:1637}."] = "回到中央高台上的{npc:2995}，飛往{area:1637}。",
+	-- ["Druid trainer"] = "德魯伊訓練師",
 	-- ["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints. {npc:4276} mines in the small mine on the east side: stay with him while he mines, Venture Co. thugs come for him."] = "在菲茲克斯東邊，風險投資公司正在砍伐{area:461}；其中一個風險投資公司操作員帶著藍圖。{npc:4276}在東側的小礦坑採礦：他採礦時待在他身邊，風險投資公司的打手會來找他麻煩。",
 	-- ["Fly to {area:1637} from the {area:2897} flight master."] = "從{area:2897}的飛行管理員飛往{area:1637}。",
 	-- ["Fly to {area:1638}"] = "飛往{area:1638}",
@@ -227,6 +223,7 @@ return {
 	-- ["{npc:12736} at Zoram'gar, at 27"] = "左拉姆加的{npc:12736}，27級時",
 	-- ["{npc:12867} stands at the lumber camp. The night elf Outrunners stalk the woods south-east of it; they stealth, so watch for them."] = "{npc:12867}站在伐木營地。夜精靈的梣谷先驅者在營地東南方的樹林中潛行；他們會潛行，要留意。",
 	-- ["{npc:2995}, the wind rider master, stands on the central rise: take his flight path if you don't have it. {npc:4046} stands on {area:1639} to the east; {npc:3419} in the {area:2197}, the caves under {area:1640} to the west."] = "雙足飛龍管理員{npc:2995}站在中央高台上：如果還沒有他的飛行路線就先取得。{npc:4046}在東邊的{area:1639}；{npc:3419}在西邊{area:1640}下方洞穴裡的{area:2197}。",
+	-- ["{npc:3034} in {zone:1412}; {zone:1454} has no druid trainer"] = "{npc:3034}，在{zone:1412}；{zone:1454}沒有德魯伊訓練師",
 	-- ["{npc:3419}: her note is for {npc:2216} in {area:272}, next guide"] = "{npc:3419}：她的便條要交給下一份指南{area:272}的{npc:2216}",
 	-- ["{npc:4198}'s next quest, Ordanus, is on the Alliance side of {zone:1440}. Skip it."] = "{npc:4198}的下一個任務「奧達努斯」在{zone:1440}的聯盟那一側。跳過。",
 	-- ["{npc:4198}, outside the gate"] = "{npc:4198}，在大門外",

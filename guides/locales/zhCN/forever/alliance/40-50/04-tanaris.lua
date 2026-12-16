@@ -27,22 +27,17 @@ return {
 	["Ride south-east off the {area:439} into {zone:1446}. {area:976} is just inside the border."] = "向东南骑出{area:439}进入{zone:1446}。{area:976}就在边界内。",
 	-- {quest:2864} Tran'rek
 	["{quest:2864}, north side of town"] = "{quest:2864}，镇子北侧",
-	-- {quest:2864} Tran'rek · {quest:3362} Thistleshrub Valley · {area:976} Gadgetzan
-	["{quest:2864}: keep it, the {quest:3362} waits for the Un'Goro guide's {area:976} landing"] = "{quest:2864}：先留着，{quest:3362}等到安戈洛指南中你抵达{area:976}时再做",
-	-- {npc:7564} Marin Noggenfogger · {quest:3362} Thistleshrub Valley · {npc:5955} Tooga
-	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {quest:3362} right beside {npc:5955}"] = "{npc:7564}：灌木露水收集者（47-48级）就在{quest:3362}北缘的{npc:5955}旁边",
+	-- {npc:7564} Marin Noggenfogger · {area:980} Thistleshrub Valley · {npc:5955} Tooga
+	-- was: ["{npc:7564}: Dew Collectors (47-48) on the northern rim of {quest:3362} right beside {npc:5955}"] = "{npc:7564}：灌木露水收集者（47-48级）就在{quest:3362}北缘的{npc:5955}旁边"
+	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {area:980} right beside {npc:5955}"] = "",
 	-- {npc:7407} Chief Engineer Bilgewhizzle
 	["{npc:7407}, by the water tower"] = "{npc:7407}，在水塔旁",
 	-- {npc:7408} Spigot Operator Luglunket
 	["{npc:7408}, next to him"] = "{npc:7408}，在他旁边",
-	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
-	["{npc:11758}: keep it, the {area:983} waits for the same landing"] = "{npc:11758}：先留着，{area:983}同样等那时再去",
 	-- {npc:14743} Jhordy Lapforge · {quest:97536} Gnomish Garbage
 	["{npc:14743}: {quest:97536}, dump the crate five times across the desert"] = "{npc:14743}：接取“{quest:97536}”，在沙漠中找五处地方，分别倒出箱里的垃圾",
 	-- {npc:7763} Curgle Cranklehop · {quest:2944} The Super Snapper FX · {zone:1425} Hinterlands
 	["{npc:7763}: {quest:2944}, take Gammerita's photo on the {zone:1425} coast"] = "{npc:7763}：接取“{quest:2944}”，去{zone:1425}海岸给加莫里塔拍照",
-	-- {npc:7763} Curgle Cranklehop · {area:702} Rut'theran Village
-	["{npc:7763}: his crate goes to {area:702}, later"] = "{npc:7763}：他的箱子之后送到{area:702}",
 
 	-- Step 5: The Super Egg-O-Matic
 	-- {item:8564} Hippogryph Egg · {zone:1444} Feralas · {object:142071} Egg-O-Matic · {area:976} Gadgetzan
@@ -135,10 +130,6 @@ return {
 	-- {quest:2768} Divino-matic Rod · {npc:7604} Sergeant Bly
 	["{quest:2768}: {npc:7604}, inside"] = "{quest:2768}：{npc:7604}，在副本内",
 
-	-- Step 21: Gadgetzan
-	-- {area:982} Noxious Lair · {area:976} Gadgetzan
-	["keep it: the {area:982}'s Centipaar (48-50) wait for the Un'Goro guide's {area:976} landing at about 49.5"] = "先留着：{area:982}的森提帕尔虫（48-50级）等到安戈洛指南中你约49.5级抵达{area:976}时再打",
-
 	-- Step 22: Tran'rek
 	-- {area:978} Zul'Farrak · {npc:7876} Tran'rek
 	["Your {area:978} scarab shells: {npc:7876}, on the north side of town."] = "{area:978}的完整的圣甲虫壳：{npc:7876}，在镇子北侧。",
@@ -167,22 +158,24 @@ return {
 	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "{npc:7771}：先留着任务。{item:10556}在{area:392}，按{zone:1452}指南途经那里时再拿，之后回这里交任务",
 
 	-- Step 27: Dunemaul Compound
-	-- {npc:12046} Gor'marok the Ravager
 	-- plural, as words: Dunemaul Ogres = {npc:5471} Dunemaul Ogre
-	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "向西南前往食人魔营地，只在南端打砂槌食人魔（45-46级）。营地里的砂槌蛮兵、砂槌执行者和{npc:12046}留到安戈洛指南再打。",
+	-- was: ["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "向西南前往食人魔营地，只在南端打砂槌食人魔（45-46级）。营地里的砂槌蛮兵、砂槌执行者和{npc:12046}留到安戈洛指南再打。"
+	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide."] = "",
 	-- {item:278186} Brilliantly Polished Bangle
 	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}，任意砂槌食人魔掉落",
 
 	-- Step 28: Thistleshrub Dew Collectors
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
 	["Thistleshrub Dew Collectors"] = "灌木露水收集者",
-	-- {quest:3362} Thistleshrub Valley · {item:8428} Laden Dew Gland
+	-- {area:980} Thistleshrub Valley · {item:8428} Laden Dew Gland
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
-	["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "向西前往{quest:3362}北缘（28.2,62.9）附近，从外围逐个引出灌木露水收集者（47-48级）击杀，直到拿到{item:8428}。谷地深处的灌木塑根者（49-50级）留到安戈洛指南再打。",
+	-- was: ["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "向西前往{quest:3362}北缘（28.2,62.9）附近，从外围逐个引出灌木露水收集者（47-48级）击杀，直到拿到{item:8428}。谷地深处的灌木塑根者（49-50级）留到安戈洛指南再打。"
+	["Ride west to the northern rim of {area:980} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
 
 	-- Step 29: Tooga
-	-- {npc:5955} Tooga · {quest:3362} Thistleshrub Valley
-	["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "小海龟{npc:5955}在{quest:3362}西缘的几个地点之间游荡：箭头会从一个点带到下一个点，直到你找到他。从边缘带走他，别去招惹蓟草（48-50）。",
+	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
+	-- was: ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "小海龟{npc:5955}在{quest:3362}西缘的几个地点之间游荡：箭头会从一个点带到下一个点，直到你找到他。从边缘带走他，别去招惹蓟草（48-50）。"
+	["The little turtle {npc:5955} wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "",
 
 	-- Step 30: Tooga's escort
 	-- {npc:5955} Tooga
@@ -258,17 +251,10 @@ return {
 	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "恶鞭战士（46-47级）和恶鞭尖啸者（47-48级）盘踞在这一带的西南海岸，就在萨特营地的东北方。在这里打，避开北面的高级怪营地。",
 
 	-- Step 43: Talrendis Point
-	-- {area:3137} Talrendis Point
-	["Ride back south-west to {area:3137}."] = "向西南返回{area:3137}。",
-	-- {npc:239822} Commander Truesong · {quest:88809} Preserving Eldarath · {zone:1447} Azshara
-	["{npc:239822}: {quest:88809}, worked on the later {zone:1447} pass"] = "{npc:239822}：接取“{quest:88809}”，下次来{zone:1447}时再做",
-	-- {npc:239822} Commander Truesong · {quest:88821} Making Contact · {npc:239831} Saria Fairmoon · {zone:1447} Azshara
-	["{npc:239822}: {quest:88821}, for {npc:239831} on the later {zone:1447} pass"] = "{npc:239822}：接取“{quest:88821}”，下次来{zone:1447}时交给{npc:239831}",
+	-- {area:3137} Talrendis Point · {zone:1447} Azshara · {zone:1452} Winterspring
+	["Ride back south-west to {area:3137}. Leave the higher-level {zone:1447} follow-ups (88809, 88821, 89013) until the unified {zone:1447} pass on the {zone:1452} guide."] = "",
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
 	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "{npc:239822}：接取“{quest:92345}”后先留着，按{zone:1448}指南到{zone:1457}时交给{npc:4217}",
-	-- {npc:240482} Berdun Cliffbrew · {quest:89013} Gettin' Buzzed · {zone:1447} Azshara
-	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
-	["{npc:240482}: {quest:89013}, Honey Wasps on the later {zone:1447} pass"] = "{npc:240482}：接取“{quest:89013}”，下次来{zone:1447}时再打采蜜黄蜂",
 
 	-- Step 45: Fly to Auberdine
 	-- {area:442} Auberdine
@@ -339,6 +325,7 @@ return {
 	-- ["Hearth to {area:976}."] = "用炉石返回{area:976}。",
 	-- ["No flight path to {area:348} yet: ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "还没有{area:348}的飞行路线？从{area:271}沿路向东北骑进{zone:1425}；{area:348}就在边界另一边不远处。",
 	-- ["Portal to {zone:1438}"] = "通往{zone:1438}的传送门",
+	-- ["Ride back south-west to {area:3137}."] = "向西南返回{area:3137}。",
 	-- ["Ride back west to {area:976}."] = "向西骑回{area:976}。",
 	-- ["Ride back west to {area:976}: {npc:11758} stands on the east side of town, where you come in."] = "向西骑行返回{area:976}：{npc:11758}就在进城处的镇子东侧。",
 	-- ["Ride back west toward {area:976}. The Wastewander bandits and thieves hold the dunes on the way; any of them can carry a water pouch."] = "向西骑回{area:976}。废土强盗和废土窃贼占据着沿途的沙丘；任何一个都可能带着废土水袋。",
@@ -353,8 +340,10 @@ return {
 	-- ["Ride south to the dig camp at the {area:1938}. {npc:7771} hands you a detector helm: wear it to see the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "向南骑到{area:1938}的挖掘营地。{npc:7771}会给你一顶探测头盔：戴上它才能看到{quest:3161}土堆，营地周围和向西南通往食人魔的沙地里到处都是。",
 	-- ["Ride south-east off the {area:439} into {area:440}. {area:976} is just inside the border."] = "向东南骑出{area:439}进入{area:440}。{area:976}就在边界内。",
 	-- ["Ride south-east to {area:985}. {npc:7847} stands in the middle of the southern Wastewander camp: clear around him first."] = "向东南骑到{area:985}。{npc:7847}站在南边废土营地的中央：先清理他周围。",
+	-- ["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "向西南前往食人魔营地，只在南端打砂槌食人魔（45-46级）。营地里的砂槌蛮兵、砂槌执行者和{npc:12046}留到安戈洛指南再打。",
 	-- ["Ride south-west to the ogre compound and keep to its south end; the compound's quest waits for the Un'Goro guide.\nWhy the grind to 47: {npc:5955} waits at the edge of the {quest:3362} (mobs of 48-50). Grind it on the Dunemaul Ogres (45-46) at the compound's south end, the safer camp, not on the Brutes and Enforcers (46-48) inside."] = "向西南骑到食人魔营地，待在它的南端；营地的任务留到安戈洛指南再做。\n为什么要刷到47级：{npc:5955}在{quest:3362}边缘等候（怪物48-50级）。在营地南端较安全的地方刷砂槌食人魔（45-46级），不要去打里面的蛮兵和执行者（46-48级）。",
 	-- ["Ride south-west to the ogre compound. Brutes and Enforcers (46-48) fill it; {npc:12046} (49) stands in the middle with guards around him: clear them first.\nWhy the grind to 47: the {quest:3362} comes next, with mobs of 48-50 and quests of level 50. Grind it on the Dunemaul Ogres (45-46) at the compound's south end, the safer camp, not on the Brutes."] = "向西南骑到砂槌营地。里面满是砂槌蛮兵和砂槌执行者（46-48级）；{npc:12046}（49级）站在中间，周围有卫兵：先清理卫兵。\n为什么要刷到47级：接下来是{quest:3362}，那里的怪物是48-50级，任务是50级。在营地南端较安全的营地刷砂槌食人魔（45-46级），不要刷砂槌蛮兵。",
+	-- ["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "向西前往{quest:3362}北缘（28.2,62.9）附近，从外围逐个引出灌木露水收集者（47-48级）击杀，直到拿到{item:8428}。谷地深处的灌木塑根者（49-50级）留到安戈洛指南再打。",
 	-- ["Rizzle's plans"] = "Rizzle的设计图",
 	-- ["Step through the portal into {zone:1457}. The Temple of the Moon is in the south of the city."] = "穿过传送门进入{zone:1457}。月神殿在城市南部。",
 	-- ["Take the boat from {area:442}'s dock to {area:702}; {npc:3838}, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village."] = "从{area:442}的码头乘船前往{area:702}；角鹰兽管理员{npc:3838}站在登陆点东边的高地上：上村子的途中学习飞行路线。",
@@ -363,6 +352,7 @@ return {
 	-- ["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "挖掘营地在南面的{area:1938}。戴上{npc:7771}的探测头盔就能看见{quest:3161}的土堆。营地周围和西南通往食人魔的沙地上有很多这样的土堆。",
 	-- ["The little turtle {npc:5955} hides at the north end of the valley. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "小乌龟{npc:5955}躲在山谷北端。带他回家去找他妻子{npc:6015}，她在{area:977}东边不远处的水边：他走得慢，沙漠里的野兽会攻击他，保护好他。",
 	-- ["The little turtle {npc:5955} hides at the north end of the {quest:3362}: take him from the edge and leave the Thistleshrubs (48-50) alone. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "小乌龟{npc:5955}躲在{quest:3362}北端：从边缘把他带出来，别去惹灌木谷的蓟灌木怪（48-50级）。带他回家去找他妻子{npc:6015}，她在{area:977}东边不远处的水边：他走得慢，沙漠里的野兽会攻击他，保护好他。",
+	-- ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "小海龟{npc:5955}在{quest:3362}西缘的几个地点之间游荡：箭头会从一个点带到下一个点，直到你找到他。从边缘带走他，别去招惹蓟草（48-50）。",
 	-- ["The little turtle {npc:5955} wanders the west edge of the {quest:3362}, most often where the arrow leads: take him from the edge and leave the Thistleshrubs (48-50) alone. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "小乌龟{npc:5955}在{quest:3362}西缘游荡，大多在箭头指引处：从边缘把他带出来，别去惹灌木谷的蓟灌木怪（48-50级）。带他回家去找他妻子{npc:6015}，她在{area:977}东边不远处的水边：他走得慢，沙漠里的野兽会攻击他，保护好他。",
 	-- ["The tougher Wastewander rogues, shadow mages and assassins camp south-east of {area:976}, south of the bandits. Leave {npc:7847} in the middle of the southern camp for later."] = "更强的废土游荡者、废土暗法师和废土刺客在{area:976}东南方、强盗的南边扎营。把南边营地中间的{npc:7847}留到之后。",
 	-- ["The {area:2240} lies on the {area:439} in south-east {zone:1441}: {npc:4454} is in the gnomes' camp beside the track, Zamek by the goblin camp."] = "{area:2240} 位于 {zone:1441} 东南部的 {area:439}：{npc:4454} 在赛道旁的侏儒营地内，扎米克在地精营地旁。",
@@ -374,25 +364,33 @@ return {
 	-- ["for {zone:1457}: the route takes you there at 47"] = "交给{zone:1457}：路线会在47级带你去那里",
 	-- ["grind on {npc:5471}, at the compound's south end"] = "反复击杀{npc:5471}补足经验，在营地南端",
 	-- ["grind on {npc:5474}"] = "反复击杀{npc:5474}补足经验",
+	-- ["keep it: the {area:982}'s Centipaar (48-50) wait for the Un'Goro guide's {area:976} landing at about 49.5"] = "先留着：{area:982}的森提帕尔虫（48-50级）等到安戈洛指南中你约49.5级抵达{area:976}时再打",
 	-- ["the book on her table"] = "她桌上的书",
 	-- ["the soil comes from {zone:1449}, later"] = "土壤稍后从{zone:1449}获得",
 	-- ["{area:702} flight master"] = "{area:702}的飞行管理员",
 	-- ["{item:8593}; below ground"] = "{item:8593}：在地下",
 	-- ["{npc:11758}, on the east side of town"] = "{npc:11758}，在镇子东侧",
+	-- ["{npc:11758}: keep it, the {area:983} waits for the same landing"] = "{npc:11758}：先留着，{area:983}同样等那时再去",
 	-- ["{npc:12046}, below ground"] = "{npc:12046}：在地下",
+	-- ["{npc:239822}: {quest:88809}, worked on the later {zone:1447} pass"] = "{npc:239822}：接取“{quest:88809}”，下次来{zone:1447}时再做",
+	-- ["{npc:239822}: {quest:88821}, for {npc:239831} on the later {zone:1447} pass"] = "{npc:239822}：接取“{quest:88821}”，下次来{zone:1447}时交给{npc:239831}",
+	-- ["{npc:240482}: {quest:89013}, Honey Wasps on the later {zone:1447} pass"] = "{npc:240482}：接取“{quest:89013}”，下次来{zone:1447}时再打采蜜黄蜂",
 	-- ["{npc:3516}, at the top of the tree"] = "{npc:3516}，在树顶",
 	-- ["{npc:5594}, inside"] = "{npc:5594}：在屋内",
 	-- ["{npc:5636}, beside the flight master"] = "{npc:5636}，在飞行管理员旁",
 	-- ["{npc:5636}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "{npc:5636}：{quest:86620}，蛋在{area:348}东边不远处的山丘里",
+	-- ["{npc:7564}: Dew Collectors (47-48) on the northern rim of {quest:3362} right beside {npc:5955}"] = "{npc:7564}：灌木露水收集者（47-48级）就在{quest:3362}北缘的{npc:5955}旁边",
 	-- ["{npc:7564}: keep it for the same landing"] = "{npc:7564}：先留着，同样等那时再做",
 	-- ["{npc:7583}'s next ingredient grows in the {zone:1425}, and the route never brings it back: skip it."] = "{npc:7583}的下一种材料生长在{zone:1425}，路线不会再回来：跳过。",
 	-- ["{npc:7740}, beside her"] = "{npc:7740}，在她旁边",
+	-- ["{npc:7763}: his crate goes to {area:702}, later"] = "{npc:7763}：他的箱子之后送到{area:702}",
 	-- ["{npc:7771}: the {item:10556} is in {area:392}, on the Un'Goro guide's flight to {area:976}, which hands it in here: keep it"] = "先留着{npc:7771}的任务。{item:10556}在{area:392}，跟随安戈洛指南飞往{area:976}的途中会去取，之后回这里交任务",
 	-- ["{npc:7881}'s next delivery goes back to {area:35}: skip it."] = "{npc:7881}的下一趟送货要回{area:35}：跳过。",
 	-- ["{npc:7881}, in the port's tavern"] = "{npc:7881}，在港口的酒馆里",
 	-- ["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907}在楼上，就在{npc:7916}上方：从室内上楼，箭头无法区分楼层。",
 	-- ["{npc:7907}'s next errand goes to {zone:1446}: skip it."] = "{npc:7907}的下一个任务要去{zone:1446}：跳过。",
 	-- ["{npc:7916}: the feathers lie in the {zone:1425}, next"] = "{npc:7916}：羽毛在{zone:1425}，下一站",
+	-- ["{quest:2864}: keep it, the {quest:3362} waits for the Un'Goro guide's {area:976} landing"] = "{quest:2864}：先留着，{quest:3362}等到安戈洛指南中你抵达{area:976}时再做",
 	-- ["{quest:3362}: kill these as you meet them"] = "{quest:3362}：沿途击杀以下目标",
 	-- ["{zone:1457} first, while you are on this side of the sea: Troyas' answer, {npc:7763}'s crate, Tyrande and the soil errand, then the boat from {area:442} to {area:150} and the gryphon to {area:348}."] = "趁还在大海这一边，先去{zone:1457}：特洛亚斯的回复、{npc:7763}的箱子、泰兰德和土壤任务，然后从{area:442}乘船到{area:150}，再乘狮鹫去{area:348}。",
 }

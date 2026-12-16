@@ -48,8 +48,13 @@ return {
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "La tortuga esquelética",
+	-- {item:12289} Sea Turtle Remains · {npc:10219} Gwennyth Bly'Leggonde
+	-- plural, as words: Darkshore Threshers = {npc:2185} Darkshore Thresher · Thresher Eyes = {item:5412} Thresher Eye
+	["Swim west of the docks for the {item:12289}, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to {npc:10219}."] = "",
 	-- {item:12289} Sea Turtle Remains
 	["{item:12289}, on the beach west of the docks; underwater"] = "{item:12289}, en la playa al oeste de los muelles; bajo el agua",
+	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
+	["Thresher Eyes; underwater"] = "Ojos de trillador; bajo el agua",
 
 	-- Step 7: Plagued bears
 	["Plagued bears"] = "Osos apestados",
@@ -108,7 +113,13 @@ return {
 	-- {spell:18960} Teleport: Moonglade
 	["Cast {spell:18960}"] = "Lanza {spell:18960}",
 
-	-- Step 19: Trial of the Lake
+	-- Step 19: Dendrite Starblaze
+	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802} está en el piso de arriba de su edificio en {area:2361}: sube por dentro, la flecha no distingue los pisos.",
+	-- {npc:11802} Dendrite Starblaze
+	["{npc:11802}: the welcome from Sheldras"] = "{npc:11802}: la bienvenida de Sheldras Árbol Lunar",
+
+	-- Step 20: Trial of the Lake
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:656} Lake Elune'ara · {area:2362} Shrine of Remulos · {npc:11799} Tajarri · {quest:29} Trial of the Lake · {area:442} Auberdine
 	-- plural, as words: Shrine Baubles = {item:15877} Shrine Bauble
 	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart. Shrine Baubles lie in the containers on the floor of {area:656}, below {area:2361}: take one to the {area:2362} in the north-west, use it there and speak to {npc:11799}. {quest:29} runs on a timer: no teleport or Hearthstone until {npc:11799} has it. Then fly back to {area:442} from {area:2361}."] = "{npc:11802} está en el piso de arriba de su edificio en {area:2361}: sube por adentro, la flecha no distingue los pisos. Los adornos de altar están en los recipientes del fondo de {area:656}, debajo de {area:2361}: lleva una al {area:2362}, en el noroeste, úsala ahí y habla con {npc:11799}. {quest:29} tiene tiempo límite: nada de teletransportes ni piedra de hogar hasta que {npc:11799} la tenga. Luego vuela de vuelta a {area:442} desde {area:2361}.",
@@ -121,22 +132,29 @@ return {
 	-- {zone:1439} Darkshore · {zone:1436} Westfall
 	["The half pendants lie in {zone:1439} and {zone:1436}: later on the route"] = "Los medios colgantes están en {zone:1439} y {zone:1436}: más adelante en la ruta",
 
-	-- Step 20: Blackwood furbolgs
+	-- Step 21: Moonstalkers on the way
+	["Moonstalkers on the way"] = "Acechalunas de camino",
+	-- {area:456} Cliffspring River · {quest:1002} Buzzbox 323
+	["Moonstalkers (14-15) roam the hills of the loop ahead and around the {area:456} at its end: collect their fangs on the way to {quest:1002}."] = "",
+	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
+	["Moonstalker Fangs"] = "Colmillos de Acechalunas",
+
+	-- Step 22: Blackwood furbolgs
 	["Blackwood furbolgs"] = "Fúrbolgs Bosque Negro",
 	-- {area:442} Auberdine
 	-- plural, as words: Blackwood Pathfinders = {npc:2167} Blackwood Pathfinder
 	["Blackwood Pathfinders and Windtalkers hold the camp south-east of {area:442}."] = "Los abrecaminos y soplavientos Bosque Negro ocupan el campamento al sureste de {area:442}.",
 
-	-- Step 21: The Ancient Flame
+	-- Step 23: The Ancient Flame
 	-- {object:16393} Ancient Flame
 	["The {object:16393}"] = "{object:16393}",
 	-- {area:447} Ameth'Aran
 	["The flame burns in the south of {area:447}."] = "La llama arde en el sur de {area:447}.",
 
-	-- Step 22: The red crystal
+	-- Step 24: The red crystal
 	["Back north-east into the mountains to the crystal."] = "Vuelve al noreste, a las montañas, hasta el cristal.",
 
-	-- Step 23: Cliffspring Falls
+	-- Step 25: Cliffspring Falls
 	-- {area:443} Ruins of Mathystra · {quest:954} Bashal'Aran
 	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "Hay dos restos varados más en la costa norte, cerca de {area:443} y al norte de {quest:954}.",
 	-- {item:12349} Cliffspring River Sample
@@ -146,15 +164,16 @@ return {
 	-- {item:12237} Fine Crab Chunks · {npc:2233} Encrusted Tide Crawler · {npc:2235} Reef Crawler
 	["{item:12237} from {npc:2233} and {npc:2235}, by this stop"] = "{item:12237} de {npc:2233} y {npc:2235}, junto a esta parada",
 
-	-- Step 25: Auberdine
+	-- Step 26: Buzzbox 323
+	-- {quest:1002} Buzzbox 323 · {quest:1003} Buzzbox 525
+	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
+	["{quest:1002} stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take {quest:1003} for the southern loop later."] = "",
+
+	-- Step 28: Auberdine
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
 	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}: llena {item:12346} en {object:174795}",
 
-	-- Step 26: Mist's Edge
-	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
-	["Thresher Eyes; underwater"] = "Ojos de trillador; bajo el agua",
-
-	-- Step 27: The bay wrecks
+	-- Step 29: The bay wrecks
 	["The bay wrecks"] = "Los naufragios de la bahía",
 	-- {area:442} Auberdine
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
@@ -166,14 +185,6 @@ return {
 	-- {item:12237} Fine Crab Chunks
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
 	["{item:12237} from the Reef Crawlers and Encrusted Tide Crawlers on this shore, if you still need them"] = "{item:12237} de los reptadores de arrecife y los reptadores de marea escamados de esta orilla, si todavía los necesitas",
-
-	-- Step 29: Darkshore: kill these as you meet them
-	-- {zone:1439} Darkshore
-	["{zone:1439}: kill these as you meet them"] = "{zone:1439}: mata a estos según te los encuentres",
-	-- {quest:954} Bashal'Aran · {quest:1002} Buzzbox 323
-	["Moonstalkers prowl the hills between {quest:954} and the tower. {quest:1002} stands on the hill west of the tower."] = "Los Acechalunas merodean por las colinas entre {quest:954} y la torre. {quest:1002} está en la colina al oeste de la torre.",
-	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
-	["Moonstalker Fangs"] = "Colmillos de Acechalunas",
 
 	-- Step 31: Beached Sea Turtle
 	-- {quest:4727} Beached Sea Turtle · {npc:10219} Gwennyth Bly'Leggonde · {area:442} Auberdine
@@ -239,6 +250,7 @@ return {
 	-- ["Hearth to {area:442}"] = "Usa la Piedra de hogar para volver a {area:442}",
 	-- ["Hearthstone on cooldown? Follow the coast road back south."] = "¿Piedra de hogar en tiempo de reutilización? Sigue el camino de la costa de vuelta al sur.",
 	-- ["Moonstalker Sires prowl the woods around the glaive. The {object:10076} and the {object:12666} sit at the bottom of the crater; {npc:3584} stands on its north side."] = "Los patriarcas Acechalunas merodean por el bosque alrededor de la guja. {object:10076} y {object:12666} están en el fondo del cráter; {npc:3584} está en su lado norte.",
+	-- ["Moonstalkers prowl the hills between {quest:954} and the tower. {quest:1002} stands on the hill west of the tower."] = "Los Acechalunas merodean por las colinas entre {quest:954} y la torre. {quest:1002} está en la colina al oeste de la torre.",
 	-- ["Night Elves fly from {area:442} to {area:702}; Skyborne take the boat from the {area:442} dock and learn the Rut'theran flight path there. Take the portal up to {npc:4217} in the {area:1658}."] = "Los elfos de la noche vuelan de {area:442} a {area:702}; los Cielonatos toman el barco desde el muelle de {area:442} y aprenden allí la ruta de vuelo de la Aldea Rut'theran. Toma el portal para subir con {npc:4217} en {area:1658}.",
 	-- ["Night Elves fly from {area:442} to {area:702}; Skyborne take the boat from the {area:442} dock and learn the Rut'theran flight path. Then take the portal up to {npc:4217} in the {area:1658}."] = "Los elfos de la noche vuelan de {area:442} a {area:702}; los Cielonatos toman el barco desde el muelle de {area:442} y aprenden la ruta de vuelo de la Aldea Rut'theran. Luego toma el portal para subir con {npc:4217} en {area:1658}.",
 	-- ["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road west of the ruins."] = "Ve al norte por las colinas. {npc:3650} espera en las ruinas de {quest:954}; están llenas de grells salvajes y duendes viles, y los sátiros Deth'ryll ocupan el borde este. {quest:1001} está junto al camino al oeste de las ruinas.",
@@ -288,4 +300,5 @@ return {
 	-- ["{quest:1003} stands west of the Grove."] = "{quest:1003} está al oeste del Páramo de los Ancianos.",
 	-- ["{quest:87760}: {npc:10219} offers it once all nine beached remains are handed in"] = "{quest:87760}: {npc:10219} la ofrece cuando hayas entregado los nueve restos varados",
 	-- ["{quest:98394} (Night Elves) and the {npc:272054} (Skyborne) wait in southern {area:493}. The three relics lie in the {area:2363}, east of them. Reports from the first weeks say a relic gives no loot while another player is looting it: wait a moment and try again."] = "{quest:98394} (elfos de la noche) y {npc:272054} (Cielonato) esperan en el sur de {area:493}. Las tres reliquias están en {area:2363}, al este de ellos. Según informes de las primeras semanas, una reliquia no da botín mientras otro jugador la saquea: espera un momento y vuelve a intentarlo.",
+	-- ["{zone:1439}: kill these as you meet them"] = "{zone:1439}: mata a estos según te los encuentres",
 }

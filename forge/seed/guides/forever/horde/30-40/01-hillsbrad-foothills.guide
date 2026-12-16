@@ -96,33 +96,33 @@ pitch For characters of 29 to 31: the Battle of Hillsbrad, Tarren Mill's errands
 
 # ---------------------------------------------------------------- To Orgrimmar
 
-step Camp Taurajo flight master
-  when turnedin 1153
-  zone The Barrens
-  tip Coming from the Thousand Needles guide, you stand beside Camp Taurajo's flight master: this guide flies on from here.
-  goto 44.4,59.1 "Camp Taurajo flight master"
+step Thunder Bluff flight master
+  when turnedin 5062
+  zone Thunder Bluff
+  tip Coming from the Ashenvale & Thousand Needles guide, you stand in Thunder Bluff: this guide flies on from here.
+  goto 46.7,49.9 "Thunder Bluff flight master"
 
 step Ratchet
-  skipto tarren-mill when !turnedin 1153
+  skipto tarren-mill when !turnedin 5062
   only Shaman
   zone The Barrens
-  tip Fly to Ratchet (from Camp Taurajo if you come from the Thousand Needles guide, else from the flight master nearest you). Islen Waterseer camps on the coast a short walk south of the town; fly on to the Crossroads from Ratchet.
+  tip Fly to Ratchet (from Thunder Bluff if you come from the Thousand Needles guide, else from the flight master nearest you). Islen Waterseer camps on the coast a short walk south of the town; fly on to the Crossroads from Ratchet.
   fly "Ratchet"
   turnin 220 reward 6637              -- Islen Waterseer: your Water Sapta, for the brazier
   accept 63
 
 step Fly to the Crossroads
-  skipto tarren-mill when !turnedin 1153
+  skipto tarren-mill when !turnedin 5062
   only Shaman
   zone The Barrens
   goto 63.1,37.1 "Ratchet flight master"
   fly "Crossroads"
 
 step Fly to the Crossroads
-  skipto tarren-mill when !turnedin 1153
+  skipto tarren-mill when !turnedin 5062
   only !Shaman
   zone The Barrens
-  tip Fly to the Crossroads: from Camp Taurajo if you come from the Thousand Needles guide, else from the flight master nearest you.
+  tip Fly to the Crossroads: from Thunder Bluff if you come from the Thousand Needles guide, else from the flight master nearest you.
   fly "Crossroads"
 
 step Korran
@@ -501,16 +501,13 @@ step Level 30
   goto 68.0,24.0 map 1424 "Snapjaws"
   level 30 grind 2408                 -- grind on Snapjaw
 
-step Voidglare, Bel'varil and Tallow
+step Bel'varil and Krusk
   when level>=30
   zone Hillsbrad Foothills
-  tip Magus Wordeen Voidglare, Keeper Bel'varil and Krusk are inside the inn, Tallow just outside it. Their quests are offered from level 30; below it, the 38-39 guide's first Tarren Mill stop takes them.
-  accept 544                          -- Magus Wordeen Voidglare, inside: Prison Break In, for the 38-39 visit (the Dalaran crater's traitors are 33-35)
-  accept 93680                        -- Magus Wordeen Voidglare: Key to the City, with Prison Break In on the 38-39 visit
+  tip Keeper Bel'varil and Krusk are inside the inn. Prison Break In, Key to the City and The Hammer May Fall wait for the 35-38 return to Tarren Mill right before you work them.
   accept 556                          -- Keeper Bel'varil, inside: Stone Tokens at the southern rim of the Dalaran crater next
   accept 1361                         -- Krusk, inside: Regthar Deathgate, handed in by the Crossroads on the way to Dustwallow Marsh
-  accept 676                          -- Tallow, outside the inn: the Boulderfist ogres (32-34) on the 37-39 Arathi visit
-  note Keep Prison Break In, Key to the City, Regthar Deathgate and Hammerfall in your log for later visits.
+  note Keep Regthar Deathgate in your log for the Crossroads stop before Dustwallow Marsh.
 
 step The Dalaran crater: Stone Tokens
   when onquest 556
@@ -601,58 +598,42 @@ step Hammerfall
   accept 671                          -- Tor'gan: Foul Magics at Northfold Manor (30-32)
   accept 97539                        -- Doctor Gregory Victor, at the south gate: Plains Creepers (32-33). If he offers nothing, another player may be running Triage: wait a moment and talk to him again.
 
-step Highland Striders
+step Highland Striders and Plains Creepers
   zone Arathi Highlands
-  tip Highland Striders (30-31) roam the hills south of Hammerfall; stick to the Striders and leave the higher Highland Thrashers (33-34) alone.
+  tip Head south from Hammerfall: Highland Striders (30-31) roam the hills south of town (stick to the Striders and leave the higher Highland Thrashers 33-34 alone), and Plains Creepers (32-33) spin their webs right beside them to the south-west for Surgical Spidersilk.
   collect 4512 quest 672 npc 2559 @74.0,48.3 map 1417
+  collect 278225 quest 97539 npc 2563 @69.5,50.5 map 1417 -- Surgical Spidersilk, from Plains Creepers
 
-step Hammerfall: Raising Spirits
+step Hammerfall: Raising Spirits and Doctor Gregory Victor
   zone Arathi Highlands
-  tip Back north to Hammerfall for Tor'gan's quick chain before heading west to Northfold Manor.
+  tip Back north to Hammerfall for Tor'gan's quick chain and Doctor Gregory Victor at the south gate before heading west to Go'shek Farm and Northfold Manor.
   turnin 672                          -- Tor'gan
   accept 674
   turnin 674                          -- Gor'mul
   accept 675
   turnin 675                          -- Tor'gan
+  turnin 97539                        -- Doctor Gregory Victor, at the south gate
+  accept 92519                        -- Doctor Gregory Victor: Packaged Tonics at Go'shek Farm, on the way west to Northfold Manor
+
+step Go'shek Farm
+  when onquest 92519
+  zone Arathi Highlands
+  tip Head west-south-west to Apothecary Jorell's lab shack at Go'shek Farm: the case of Packaged Tonics sits inside.
+  collect 278462 quest 92519 @60.1,59.3 map 1417 -- Packaged Tonics
 
 step Northfold Manor
   when onquest 671
   zone Arathi Highlands
-  tip Head west across the highlands to the north-western edge of Northfold Manor (29.1,28.4 to 29.3,26.9): Syndicate Highwaymen (30-31) hold the western yards and drop Bloodstone Amulets for Tor'gan, clear of the rare mob Singer further south-east.
+  tip Continue north-west across the highlands to the north-western edge of Northfold Manor (29.1,28.4 to 29.3,26.9): Syndicate Highwaymen (30-31) hold the western yards and drop Bloodstone Amulets for Tor'gan, clear of the rare mob Singer further south-east.
   loop
   goto 29.1,28.4 map 1417 r 30
   goto 29.3,26.9 map 1417 r 30
   collect 4495 quest 671.1 npc 2586 -- Bloodstone Amulet, north-west Northfold Manor Syndicate
 
-step Hammerfall: Foul Magics
-  when complete 671
-  zone Arathi Highlands
-  tip Back east along the road to Tor'gan in Hammerfall before clearing the Plains Creepers south of town.
-  turnin 671                          -- Tor'gan
-
-step Plains Creepers
-  when onquest 97539
-  zone Arathi Highlands
-  tip South of Hammerfall, Plains Creepers (32-33) spin their webs in the grass and drop Surgical Spidersilk for Doctor Gregory Victor.
-  collect 278225 quest 97539 npc 2563 @69.5,50.5 map 1417 -- Surgical Spidersilk, from Plains Creepers
-
-step Hammerfall: Doctor Gregory Victor
-  when complete 97539
-  zone Arathi Highlands
-  tip Back north to Doctor Gregory Victor at the south gate of Hammerfall.
-  turnin 97539                        -- Doctor Gregory Victor
-  accept 92519                        -- Doctor Gregory Victor: Packaged Tonics at Go'shek Farm, just south-west of the spiders
-
-step Go'shek Farm
-  when onquest 92519
-  zone Arathi Highlands
-  tip South-west to Apothecary Jorell's lab shack at Go'shek Farm: the case of Packaged Tonics sits inside.
-  collect 278462 quest 92519 @60.1,59.3 map 1417 -- Packaged Tonics
-
 step Hammerfall
-  when onquest 92519
   zone Arathi Highlands
-  tip Back north-east to Doctor Gregory Victor at Hammerfall's south gate before flying to the Undercity.
+  tip Head back east along the road to Hammerfall for Tor'gan and Doctor Gregory Victor before flying to the Undercity.
+  turnin 671                          -- Tor'gan
   turnin 92519                        -- Doctor Gregory Victor, at the south gate
 
 # ---------------------------------------------------------------- The Undercity

@@ -31,10 +31,10 @@ return {
 	["{npc:1343}: {npc:1416}'s package"] = "{npc:1343}: {npc:1416}의 소포",
 
 	-- Step 6: Mountaineer Rockgar
-	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands
-	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} return."] = "",
-	-- {npc:1342} Mountaineer Rockgar · {zone:1437} Wetlands · {area:836} Dun Algaz
-	["{npc:1342}: worked on the {zone:1437} guide's {area:836} pass"] = "",
+	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands · {zone:1440} Ashenvale
+	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "",
+	-- {npc:1342} Mountaineer Rockgar · {zone:1440} Ashenvale
+	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "",
 
 	-- Step 7: Silver Stream Mine
 	["East along the hills to the mine: the Miners' League crates sit in its tunnels among the Tunnel Rat kobolds."] = "언덕을 따라 동쪽으로 광산까지 가세요: 광부 협회의 상자들은 터널 쥐 코볼트 사이의 갱도 안에 있습니다.",
@@ -53,10 +53,6 @@ return {
 	["The {object:257}"] = "{object:257}",
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "댐을 따라 동쪽으로 걸어가 동쪽 경사로를 내려와 댐 아래 육지 쪽을 따라 다시 서쪽으로 가세요: 검은무쇠단 공병 두 명이 통을 지킵니다. 그들을 죽인 뒤 통을 여세요: 이 퀘스트가 끝나고 다음 퀘스트가 시작됩니다.",
-
-	-- Step 11: Stonewrought Dam
-	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
-	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
 
 	-- Step 12: The loch
 	["The loch"] = "호수",
@@ -413,9 +409,8 @@ return {
 	["{npc:381}, on the docks: the murlocs are for your next Redridge visit"] = "{npc:381}, 부두 위: 멀록은 다음 레드릿지 방문을 위한 것입니다",
 
 	-- Step 72: Fly to Stormwind
-	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
-	-- was: ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "{zone:1439}의 남부 순환을 위해 {area:442}로 돌아가세요: 그리폰으로 {zone:1453}(으)로 가고, 이어서 항구에서 배를 타세요. 귀환석 준비됐나요(첫 {zone:1439} 방문 때 {area:442}에 묶였습니다)? 대신 사용하세요: 이 단계들은 {zone:1439}에 들어오면 사라집니다."
-	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "",
+	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind · {quest:92748} Explosive Consultation · {quest:97914} Expanding Horizons · {quest:3765} The Corruption Abroad
+	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "{area:69} 비행 조련사",
 

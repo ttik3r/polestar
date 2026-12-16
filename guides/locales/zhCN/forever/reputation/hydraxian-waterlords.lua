@@ -22,7 +22,6 @@ return {
 
 	-- Step 2: Pyroguard Emberseer
 	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain
-	-- was: ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}是黑石塔上层的首领，在{area:254}里面：最多十人的队伍，需要有人带着{item:12344}才能开门。每次击杀他给50声望，直到尊敬11,999/12,000。"
 	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}是{area:254}内黑石塔上层的首领，最多可组10人。每次击杀获得50点声望，最多刷到尊敬11,999/12,000。",
 	-- {npc:9816} Pyroguard Emberseer
 	["{npc:9816}: raid of ten"] = "{npc:9816}：十人团队",

@@ -31,7 +31,6 @@ return {
 
 	-- Step 4: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
-	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}（50-52）在环形山东部飞行，从避难所下方的山坡一直分布到南边；它们的翼膜鳞片要交给{npc:9998}，{npc:9997}的木牌要十只。西边的{npc:9167}留到水晶塔路线再打。"
 	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "从避难所下方的山坡往南，环形山东部上空有{npc:9166}（50-52级）和{npc:9165}（48-50级）。击杀它们，给{npc:9998}收集精细的翼手龙鳞片。{npc:9997}的告示还要求击杀10只{npc:9166}。西边的{npc:9167}留到绕行水晶塔时再打。",
 
 	-- Step 5: Power Crystals and soil
@@ -43,7 +42,6 @@ return {
 	-- Step 6: Lashers and Threshers
 	["Lashers and Threshers"] = "鞭笞者和猛击者",
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
-	-- was: ["Ride north along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "沿东侧向北骑行。血瓣花鞭笞者和血瓣花猛击者占满了丛林。"
 	["Ride south along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "沿环形山东侧向南走，丛林里到处都是血瓣花鞭笞者和血瓣花猛击者。",
 
 	-- Step 7: Un'Goro Crater: kill these as you meet them
@@ -192,7 +190,6 @@ return {
 	-- Step 36: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze · Scorching Elementals = {npc:6520} Scorching Elemental
-	-- was: ["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the path up has the fewest."] = "有生烈焰（54-55级）和灼热元素（53-54级）在 {area:537} 的山坡上游荡，上山的小路上怪物最少。"
 	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the northern rim of the peak has the fewest."] = "有生烈焰（54-55级）和灼热元素（53-54级）在{area:537}的山坡上游荡，山顶北缘的怪最少。",
 
 	-- Step 37: Krakle

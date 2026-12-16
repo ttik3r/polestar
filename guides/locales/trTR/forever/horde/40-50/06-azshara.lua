@@ -80,39 +80,45 @@ return {
 	-- {npc:7776} Talo Thornhoof
 	["{npc:7776}: the Northspring harpies, at the far end of this loop"] = "{npc:7776}: Northspring harpy'leri, bu turun en ucunda",
 
-	-- Step 16: Talo Thornhoof
+	-- Step 16: Jangdor Swiftstrider: Improved Quality
+	-- {npc:7854} Jangdor Swiftstrider · {area:1099} Camp Mojache · {quest:7734} Improved Quality
+	["{npc:7854} inside {area:1099} offers {quest:7734} for the Rage Scar yetis on the ride back from the coast."] = "",
+	-- {npc:7854} Jangdor Swiftstrider
+	["{npc:7854}, inside: Rage Scar yetis on this loop"] = "",
+
+	-- Step 17: Talo Thornhoof
 	-- {quest:3062} Dark Heart · {npc:8075} Edana Hatetalon
 	["{quest:3062}: {npc:8075} (level 50, elite) roosts above the Northspring harpies this loop ends at. Grouping up is advised: skip it if you are alone."] = "{quest:3062}: {npc:8075} (50. seviye, elit), bu turun sona erdiği Northspring harpy'lerinin yukarısında tüneklemiş. Grup kurman önerilir: yalnızsan atla.",
 
-	-- Step 17: Frayfeather Hippogryphs
+	-- Step 18: Frayfeather Hippogryphs
 	-- plural, as words: Frayfeather Hippogryphs = {npc:5300} Frayfeather Hippogryph
 	["Frayfeather Hippogryphs"] = "Frayfeather Hippogryph'ler",
 	-- {quest:3128} Natural Materials
 	["The hippogryphs nest on the hills south-west of the camp. Kill one, then use the Muisek Vessel on its body. Nearly every one also drops the sinew and metallic fragments for {quest:3128}."] = "Hipogrifler kampın güneybatısındaki tepelerde yuvalanır. Birini öldür, sonra cesedinin üzerinde Muisek Vessel'ı kullan. Neredeyse her biri {quest:3128} için gereken kiriş ve metalik parçaları da düşürür.",
 
-	-- Step 18: Hippogryph nests
+	-- Step 19: Hippogryph nests
 	["Hippogryph nests"] = "Hipogrif yuvaları",
 	-- {area:2522} Ruins of Isildien · {object:142071} Egg-O-Matic
 	["The hippogryph nests are on the hills to the south, around the {area:2522}; each holds an egg for the {object:142071}."] = "Hipogrif yuvaları güneydeki tepelerde, {area:2522} çevresinde; her birinde {object:142071} için bir yumurta var.",
 
-	-- Step 20: Sprite Darters
+	-- Step 21: Sprite Darters
 	-- plural, as words: Sprite Darters = {npc:5278} Sprite Darter
 	["Sprite Darters"] = "Sprite Darter'lar",
 	-- {item:9589} Encrusted Minerals
 	["The faerie dragons flit around the woods just west of the camp. Use the vessel on each one you kill; they carry the {item:9589} too."] = "Peri ejderhaları kampın hemen batısındaki ormanda uçuşur. Öldürdüğün her birinin üzerinde kabı kullan; {item:9589} de taşırlar.",
 
-	-- Step 22: Wandering Forest Walkers
+	-- Step 23: Wandering Forest Walkers
 	-- plural, as words: Wandering Forest Walkers = {npc:7584} Wandering Forest Walker
 	["Wandering Forest Walkers"] = "Wandering Forest Walker'lar",
 	-- {zone:1444} Feralas · {npc:272401} Vale Screamer
 	-- plural, as words: Splintered Logs = {item:9590} Splintered Log
 	["The treants wander the forest roads between the camp and the middle of {zone:1444}; there are only a few, so look along the paths. They carry the Splintered Logs too.\nCareful: a {npc:272401} (level 60) flies over the forest west of the camp: keep clear of it."] = "Treant'lar kampla {zone:1444} bölgesinin ortası arasındaki orman yollarında dolaşır; sadece birkaç tane var, bu yüzden patikalar boyunca bak. Splintered Log'ları da onlar taşır.\nDikkat: kampın batısındaki ormanın üzerinde bir {npc:272401} (60. seviye) uçar: ondan uzak dur.",
 
-	-- Step 24: Zorbin Fandazzle
+	-- Step 25: Zorbin Fandazzle
 	-- {area:1108} Forgotten Coast · {npc:14637} Zorbin Fandazzle
 	["Ride north-west to the {area:1108}; {npc:14637} waits on the dock."] = "Kuzeybatıya, {area:1108} kıyısına git; {npc:14637} iskelede bekliyor.",
 
-	-- Step 25: Forgotten Coast: the water and the shore
+	-- Step 26: Forgotten Coast: the water and the shore
 	-- {area:1108} Forgotten Coast
 	["{area:1108}: the water and the shore"] = "{area:1108}: su ve kıyı",
 	-- {item:18904} Zorbin's Ultra-Shrinker · {npc:14637} Zorbin Fandazzle
@@ -125,72 +131,79 @@ return {
 	-- plural, as words: Deep Striders = {npc:5360} Deep Strider
 	["{item:18904}, on the Wave and Deep Striders in the water"] = "{item:18904}, sudaki Wave ve Deep Strider'lara",
 
-	-- Step 27: Forgotten Coast: the giants' hills
+	-- Step 28: Forgotten Coast: the giants' hills
 	-- {area:1108} Forgotten Coast
 	["{area:1108}: the giants' hills"] = "{area:1108}: devlerin tepeleri",
 	-- {item:18904} Zorbin's Ultra-Shrinker
 	-- plural, as words: Land Walkers = {npc:5357} Land Walker · Cliff Giants = {npc:5358} Cliff Giant · Sea Elementals = {npc:5461} Sea Elemental · Sea Sprays = {npc:5462} Sea Spray
 	["The Land Walkers and Cliff Giants roam the hills north of the dock. Zap each one with {item:18904} first: shrunken, they are no longer elite. Every zapped giant drops residue; use the Muisek Vessel on its body too.\nThe Sea Elementals and Sea Sprays along the shore have the last cores."] = "Land Walker'lar ve Cliff Giant'lar iskelenin kuzeyindeki tepelerde dolaşır. Her birini önce {item:18904} ile vur: küçülünce artık elit değiller. Vurulan her dev kalıntı düşürür; cesedinin üzerinde Muisek Vessel'ı da kullan.\nSon çekirdekler kıyı boyunca dolaşan Sea Elemental'lerde ve Sea Spray'lerde.",
 
-	-- Step 29: Northspring harpies
+	-- Step 30: Northspring harpies
 	["Northspring harpies"] = "Northspring harpy'leri",
 	["The Northspring harpies nest on the ridges in the far north-west, past the giants' hills. The Windcallers heal, so kill them first and pull one at a time."] = "Northspring harpy'leri, devlerin tepelerinin ötesinde, en kuzeybatıdaki sırtlarda yuvalanır. Windcaller'lar iyileştirir, bu yüzden önce onları öldür ve birer birer çek.",
 
-	-- Step 30: Edana Hatetalon
+	-- Step 31: Edana Hatetalon
 	-- {npc:8075} Edana Hatetalon
 	["{npc:8075} (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her."] = "{npc:8075} (50. seviye, elit), harpy yuvalarının hemen kuzeyindeki uçurumda, çevresindeki harpy'lerle birlikte tüneklemiş.",
 
-	-- Step 31: Rage Scar yetis
+	-- Step 32: Rage Scar yetis
 	["Rage Scar yetis"] = "Rage Scar yetileri",
 	-- {quest:7738} Perfect Yeti Hide
 	["On the way back south-east towards the camp, the Rage Scar yetis live around the caves in the hills by the road. Any of them can also drop a {quest:7738}, which starts a quest of its own."] = "Güneydoğuya, kampa dönerken Rage Scar yetileri yolun kenarındaki tepelerde, mağaraların çevresinde yaşar. Herhangi biri ayrıca kendi görevini başlatan bir {quest:7738} düşürebilir.",
 	-- {quest:7738} Perfect Yeti Hide
 	["{quest:7738}, a rare drop"] = "{quest:7738}, nadiren düşer",
 
-	-- Step 32: Back to Camp Mojache
+	-- Step 33: Back to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Back to {area:1099}"] = "{area:1099} kampına dön",
 	-- {npc:7854} Jangdor Swiftstrider
 	["{npc:7854}, inside"] = "İçeride {npc:7854}",
 
-	-- Step 34: Fly to Gadgetzan
+	-- Step 35: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "{area:976}'a uç",
 	-- {area:1099} Camp Mojache
 	["{area:1099} flight master"] = "{area:1099} uçuş ustası",
 
-	-- Step 35: Gadgetzan
+	-- Step 36: Gadgetzan
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, içeride",
 
-	-- Step 38: Gadgetzan
-	-- {area:976} Gadgetzan · {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{area:976}'s Auction House is the last one before Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "{area:976}'daki Auction House, Un'Goro'dan önceki son Auction House. Orada {npc:9623} (Chasing {npc:9623}), eskortundan önce bir {skill:202} eşyası olan {item:10561} ister: bu zinciri istiyorsan buradan bir tane satın al.",
+	-- Step 38: Sprinkle
+	["Sprinkle"] = "",
+
+	-- Step 39: Gadgetzan
+	-- {area:976} Gadgetzan · {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley · {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
+	["{area:976}'s Auction House is the last one before Un'Goro. Take {npc:7876}'s {quest:3362} and {npc:11758}'s {quest:5863} now, right before working both on the ride south to Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "",
+	-- {npc:7876} Tran'rek · {quest:3362} Thistleshrub Valley
+	["{npc:7876}, beside the wind rider master: {quest:3362} on the ride to Un'Goro"] = "",
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, beside the wind rider master"] = "Wind rider ustasının yanında {npc:7876}",
+	-- {npc:11758} Andi Lynn · {quest:5863} The Dunemaul Compound · {area:1938} Broken Pillar
+	["{npc:11758}: {quest:5863}, south of {area:1938}"] = "",
 
-	-- Step 39: The Egg-O-Matic
+	-- Step 40: The Egg-O-Matic
 	-- {object:142071} Egg-O-Matic
 	["The {object:142071}"] = "{object:142071}",
 	-- {object:142071} Egg-O-Matic
 	["The {object:142071}, in the middle of town"] = "Kasabanın ortasında {object:142071}",
 
-	-- Step 40: Marin Noggenfogger
+	-- Step 41: Marin Noggenfogger
 	-- {zone:1449} Un'Goro Crater
 	["Pestlezugg's samples come from {zone:1449}."] = "Pestlezugg'ın örnekleri {zone:1449} bölgesinden gelir.",
 
-	-- Step 41: Marvon Rivetseeker
+	-- Step 42: Marvon Rivetseeker
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {zone:1449} Un'Goro Crater
 	["Ride south along the road to the {area:1938}; {npc:7771} camps beside it. From here the road west leads down into {zone:1449}, where the next guide starts."] = "Yol boyunca güneye, {area:1938}'a git; {npc:7771} yanında kamp kurmuş. Buradan batıya giden yol, bir sonraki rehberin başladığı {zone:1449} bölgesine iner.",
 	-- {quest:3444} The Stone Circle · {npc:7771} Marvon Rivetseeker
 	["Keep {quest:3444}: {npc:7771}'s chest is opened on a later visit."] = "{quest:3444} görevini elinde tut: {npc:7771}'ın sandığı daha sonraki bir ziyarette açılır.",
 
-	-- Step 42: The Dunemaul Compound
+	-- Step 43: The Dunemaul Compound
 	-- {area:1938} Broken Pillar · {npc:12046} Gor'marok the Ravager · {npc:11758} Andi Lynn · {zone:1446} Tanaris
 	["South of the {area:1938} the Dunemaul ogres hold their compound, with {npc:12046} at its eastern end: {npc:11758}'s quest, if you still carry it from {zone:1446}."] = "{area:1938}'ın güneyinde Dunemaul ogre'ları yerleşkelerini tutuyor, {npc:12046} doğu ucunda: {zone:1446} bölgesinden hâlâ üzerindeyse {npc:11758}'in görevi.",
 	["Below ground"] = "Yer altında",
 
-	-- Step 43: Thistleshrub Valley
+	-- Step 44: Thistleshrub Valley
 	-- {quest:3362} Thistleshrub Valley · {npc:7876} Tran'rek · {zone:1446} Tanaris · {area:976} Gadgetzan
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
 	["West from the compound, on the way to Un'Goro's ramp: {quest:3362}'s Gnarled Thistleshrubs and Rootshapers (49-50) are {npc:7876}'s, carried from your second {zone:1446} visit. They wander a lot: pull them one at a time. {npc:7876} takes them on the next guide's {area:976} stop."] = "Yerleşkeden batıya, Un'Goro rampasına giderken: {quest:3362} görevinin Gnarled Thistleshrub ve Rootshaper'ları (49-50), ikinci {zone:1446} ziyaretinden getirdiğin {npc:7876}'in işi. Çok dolaşırlar: birer birer çek. {npc:7876} bunları bir sonraki rehberin {area:976} durağında teslim alır.",
@@ -219,6 +232,7 @@ return {
 	-- ["{area:1237} flight master"] = "{area:1237} uçuş ustası",
 	-- ["{area:35} first, then {zone:1447}, {zone:1444} and {zone:1446}."] = "Önce {area:35}, sonra {zone:1447}, {zone:1444} ve {zone:1446}.",
 	-- ["{area:35} flight master"] = "{area:35} uçuş ustası",
+	-- ["{area:976}'s Auction House is the last one before Un'Goro. There, {npc:9623} (Chasing {npc:9623}) asks for a {item:10561}, an {skill:202} item, before her escort: buy one here if you want that chain."] = "{area:976}'daki Auction House, Un'Goro'dan önceki son Auction House. Orada {npc:9623} (Chasing {npc:9623}), eskortundan önce bir {skill:202} eşyası olan {item:10561} ister: bu zinciri istiyorsan buradan bir tane satın al.",
 	-- ["{npc:2487}, on the balcony of the same building"] = "Aynı binanın balkonunda {npc:2487}",
 	-- ["{npc:2491} sits in the {area:35} inn."] = "{npc:2491} {area:35} hanında oturuyor.",
 	-- ["{npc:2491}, in the inn"] = "Handa {npc:2491}",

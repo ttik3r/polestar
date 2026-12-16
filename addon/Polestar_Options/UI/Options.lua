@@ -898,6 +898,7 @@ local function buildAbout(view)
 	local emblem = W.Tex(hero, "ARTWORK", "emblem", "accent")
 	emblem:SetSize(64, 64)
 	emblem:SetPoint("TOPLEFT", hero, "TOPLEFT", -9, -16)
+	if W.SeasonalHat then emblem.Hat = W.SeasonalHat(hero, emblem, 64) end
 	local glow = W.Tex(hero, "BACKGROUND", "glow")
 	glow:SetSize(150, 150)
 	glow:SetPoint("CENTER", emblem, "CENTER", 0, 0)

@@ -46,7 +46,7 @@ next forever/alliance/03-darkshore-return
 # (1788) at the Cathedral of Light on its last Stormwind stop, at about 20-21 instead of 04's Elwynn road and
 # 05's Stormwind stop at about 26 (those steps stay for a Paladin still carrying the quests).
 # Left out:
-# A Dark Threat Looms (161) is taken from Chief Engineer Hinderweir VII and handed to Ashlan Stonesmirk in Dun Modr on 06-wetlands.
+# A Dark Threat Looms (161): carried 6 guides until grey at Dun Modr with no follow-up on the route.
 # Mountaineer Stormpike's Task and Stormpike's Order (1339, 1338): Kadrell's breadcrumb, and
 # the route reaches Stormpike from the north first (Filthy Paws, 307, has no prerequisite).
 # The tunnel post's trogg chain (224, 237, 263, 217): sixty trogg kills and four trips between
@@ -109,8 +109,8 @@ step Mountaineer Stormpike
 step Mountaineer Rockgar
   when level>=19
   zone Loch Modan
-  tip Mountaineer Rockgar stands right at Algaz Station: take The Algaz Gauntlet for your Wetlands return.
-  accept 455                                  -- Mountaineer Rockgar: worked on the Wetlands guide's Dun Algaz pass
+  tip Mountaineer Rockgar stands right at Algaz Station: take The Algaz Gauntlet for your Wetlands pass after Ashenvale.
+  accept 455                                  -- Mountaineer Rockgar: worked on the Ashenvale guide's Wetlands Dun Algaz pass
 
 step Silver Stream Mine
   only Human,NightElf,Skyborne
@@ -132,7 +132,6 @@ step The Suspicious Barrel
 
 step Stonewrought Dam
   turnin 199                                  -- Chief Engineer Hinderweir VII
-  accept 161                                  -- Chief Engineer Hinderweir VII: for Ashlan Stonesmirk in Dun Modr, on the Wetlands visit
 
 # ---------------------------------------------------------------- Thelsamar
 
@@ -574,7 +573,7 @@ step Lakeshire
 step Fly to Stormwind
   when !zone "Darkshore"
   zone Redridge Mountains
-  tip Back to Auberdine for Darkshore's southern loops: the gryphon to Stormwind, then the boat from the harbour. The hearthstone is bound in Auberdine since the first Darkshore visit, and these steps drop once you are in Darkshore.
+  tip Back to Auberdine for Darkshore's southern loops: flying to Stormwind hands in Explosive Consultation and Expanding Horizons, trains your level 20 spells, and picks up The Corruption Abroad before the boat. If you prefer to use your Auberdine Hearthstone instead, these Stormwind steps drop once you are in Darkshore.
   goto 25.5,59.4 "Lakeshire flight master" live
   fly "Stormwind"
 

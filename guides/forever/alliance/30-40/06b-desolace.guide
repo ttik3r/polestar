@@ -55,6 +55,12 @@ step Nijel's Point
   accept 1454                         -- Kreldig Ungor, if the first Desolace visit didn't take it: the wreck lies below Azore's tower
   accept 93224                        -- Captain Pentigast, if the first Desolace visit didn't give it
 
+step Kreldig Ungor: The Karnitol Shipwreck
+  when turnedin 1455
+  zone Desolace
+  tip Kreldig Ungor stands in the middle of Nijel's Point: Karnitol's Satchel drops occasionally from Slitherblade Tidehunters and Sea Witches on the north-west coast (optional).
+  accept 1456 optional                -- Kreldig Ungor: optional drop on Sar'theris Strand
+
 # ---------------------------------------------------------------- Desolace: north-west coast
 
 step Azore Aldamort
@@ -128,10 +134,10 @@ step Hornizz Brimbuzzle
   accept 6134                         -- Hornizz Brimbuzzle
 
 step Gelkis Village
-  when complete 1384
+  when complete 1382
   zone Desolace
-  tip South-west to Gelkis Village on the way to Mannoroc Coven: Uthek the Wise takes the Crude Charms from the first Desolace visit.
-  turnin 1384                         -- Uthek the Wise
+  tip South-west to Gelkis Village on the way to Mannoroc Coven: Uthek the Wise takes Strange Alliance from the first Desolace visit.
+  turnin 1382                         -- Uthek the Wise
 
 step Mannoroc Coven
   tip Head south-east into the Mannoroc Coven: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop Doomwarder Blood.

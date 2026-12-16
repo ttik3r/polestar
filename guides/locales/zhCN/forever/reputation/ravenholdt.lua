@@ -96,14 +96,12 @@ return {
 
 	-- Step 12: A Simple Request, rogues 50+ (Alliance)
 	-- {quest:8233} A Simple Request
-	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼"
 	["{quest:8233}, rogues 50+ (Alliance)"] = "“{quest:8233}”，50级及以上潜行者（联盟）",
 	-- {area:3486} Ravenholdt Manor
 	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "到了50级，职业训练师还有一封信给你，带你到{area:3486}开启一条简短的任务线，总共奖励360点声望。",
 
 	-- Step 13: A Simple Request, rogues 50+ (Horde)
 	-- {quest:8233} A Simple Request
-	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼"
 	["{quest:8233}, rogues 50+ (Horde)"] = "“{quest:8233}”，50级及以上潜行者（部落）",
 
 	-- Step 15: Azshara: Archmage Xylem

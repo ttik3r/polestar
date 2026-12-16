@@ -507,9 +507,11 @@ local function buildLook(f)
 	-- Map marks: the skin's medallion under the glyph, a dashed ring, a badge.
 	f.medal = f:CreateTexture(nil, "BORDER")
 	f.medal:SetPoint("CENTER")
+	f.medal:Hide()
 	f.ring2 = f:CreateTexture(nil, "OVERLAY")
 	f.ring2:SetTexture(MAP_MEDIA .. "ring-dashed")
 	f.ring2:SetPoint("CENTER")
+	f.ring2:Hide()
 	-- The badge: a capsule in three slices (8 + 16 + 8 px of a 32 by 16
 	-- texture), so its width follows the text, over a black rim 1.5 px wider;
 	-- regions of the pin itself, as a minimap pin may hold no frame of its own.
@@ -660,7 +662,9 @@ local function showParts(f, p, clamped)
 	f.ring:SetShown(not clamped and not icon)
 	f.icon:SetShown(not clamped and icon)
 	f.back:SetShown(not clamped and icon and (p.backdrop or skinDisc()) and true or false)
+	f.medal:Hide()
 	f.mark:SetShown(not clamped and type(p.ring) == "table")
+	f.ring2:Hide()
 	f.glow:SetShown(not clamped and p.glow and true or false)
 	f.edge:SetShown(clamped and true or false)
 	f.text:SetShown(not clamped and p.text ~= nil)

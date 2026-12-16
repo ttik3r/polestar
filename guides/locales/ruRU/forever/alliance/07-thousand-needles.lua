@@ -28,7 +28,8 @@ return {
 	["{quest:377}, from your {area:717} run: {npc:270} is in the town hall, beside Commander Althea."] = "{quest:377} из подземелья {area:717}: {npc:270} – в ратуше, рядом с командиром Алтеей.",
 
 	-- Step 7: Calor
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Вы пропустили это при прошлом посещении этих мест по маршруту: теперь это идёт первым. Это быстро и открывает следующие задания.",
+	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663} – у ратуши",
 
@@ -180,6 +181,7 @@ return {
 	-- ["The strongest worgen roam the woods south of {area:42}, west and south of the {area:121}. The {npc:511} hides in the small crypt by the cemetery."] = "Самые сильные ворги бродят по лесу к югу от поселка {area:42}, к западу и югу от места {area:121}. {npc:511} прячется в маленьком склепе у кладбища.",
 	-- ["The wreck of the Third Fleet"] = "Обломки Третьей флотилии",
 	-- ["To Theramore"] = "На остров Терамор",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Вы пропустили это при прошлом посещении этих мест по маршруту: теперь это идёт первым. Это быстро и открывает следующие задания.",
 	-- ["{area:492}, west"] = "{area:492}, запад",
 	-- ["{item:2594}, from {npc:1464}"] = "{item:2594}: продает {npc:1464}",
 	-- ["{item:2661}: the {object:331}"] = "{item:2661}: {object:331}",

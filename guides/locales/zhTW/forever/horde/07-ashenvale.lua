@@ -169,8 +169,8 @@ return {
 	["{area:2897} flight master"] = "{area:2897}飛行管理員",
 
 	-- Step 43: Skywatcher Plateau
-	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
-	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "大地之環的營地和它的三個任務在{zone:1456}以北的{area:17045}上。知道{zone:1456}的飛行點就先飛過去，再坐升降機下去；否則飛到{area:378}，向北穿過{zone:1412}步行；箭頭隨後帶你繞到高原北端並爬上去。",
+	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
+	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
 	["North of Thunder Bluff"] = "雷霆崖以北",
 
 	-- Step 45: The Earthen Ring
@@ -208,19 +208,20 @@ return {
 	-- Step 51: Class trainer
 	["Class trainer"] = "職業訓練師",
 
-	-- Step 52: Apothecary Zamah
-	-- {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {npc:2995} Tal
-	["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419}站在{area:1640}下方洞穴的{area:2197}，在{npc:2995}西邊。",
-
-	-- Step 53: Thunder Bluff
+	-- Step 52: Thunder Bluff
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456}'s central rise"] = "{zone:1456}的中央高台",
 
-	-- Step 54: Thunder Bluff
+	-- Step 53: Thunder Bluff
 	-- {area:1638} Thunder Bluff · {npc:2995} Tal
 	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "坐升降機進入{area:1638}：馭風者管理員{npc:2995}站在中央的高地上。還沒學會他的飛行點就先跟他飛一次。",
-	-- {npc:3057} Cairne Bloodhoof · {area:1638} Thunder Bluff · {quest:93739} Exploring the Horde
-	["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "與{area:1638}的{npc:3057}交談：{quest:93739}",
+
+	-- Step 54: Cairne Bloodhoof
+	-- {npc:3057} Cairne Bloodhoof
+	["{npc:3057} stands in his tent on the central rise."] = "",
+	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
+	-- was: ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "與{area:1638}的{npc:3057}交談：{quest:93739}"
+	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "",
 	-- {npc:3057} Cairne Bloodhoof
 	["Talk to {npc:3057}"] = "與{npc:3057}交談",
 
@@ -425,47 +426,27 @@ return {
 	-- {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "",
 
-	-- Step 93: Fly to Thunder Bluff
+	-- Step 93: Fly to Camp Taurajo
+	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
+	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "{area:484}飛行管理員",
 
-	-- Step 94: Melor Stonehoof
-	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441} on {area:1641} takes {quest:1131}'s rib and offers {quest:1136} (killed in {zone:1416} on 30-40/05)."] = "",
-	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441}: {quest:1136}, in {zone:1416}"] = "",
-
-	-- Step 95: Magatha Grimtotem
-	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle
-	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "",
-
-	-- Step 96: Fly to Splintertree Post
-	-- {area:431} Splintertree Post
-	["Fly to {area:431}"] = "飛往{area:431}",
-	-- {area:431} Splintertree Post · {quest:6383} The Ashenvale Hunt · {quest:2} Sharptalon's Claw · {quest:247} The Hunt Completed · {area:378} Camp Taurajo
-	["Now at level 30, fly to {area:431} to finish {quest:6383} ({quest:2} and {quest:247}, 5,500 XP together) before heading to {area:378}."] = "",
-
-	-- Step 97: Sharptalon
-	-- {npc:12676} Sharptalon · {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "",
-
-	-- Step 98: Fly to Splintertree Post: Sharptalon's Claw
-	-- {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["Fly to {area:431}: {quest:2}"] = "",
-	-- {quest:2} Sharptalon's Claw · {area:431} Splintertree Post · {npc:12696} Senani Thunderheart
-	["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "",
-
-	-- Step 99: Splintertree Post
-	-- {npc:12696} Senani Thunderheart
-	["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "",
-
-	-- Step 100: Fly to Camp Taurajo
-	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample
-	["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "",
-
-	-- Step 101: Tatternack Steelforge
+	-- Step 94: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
-	["{npc:3433} takes the ore sample beside the flight master. The next guide flies on from here."] = "",
+	["{npc:3433} takes the ore sample beside the flight master."] = "",
+
+	-- Step 95: Fly to Thunder Bluff
+	-- {area:378} Camp Taurajo
+	["{area:378} flight master"] = "{area:378}飛行管理員",
+
+	-- Step 96: Melor Stonehoof
+	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
+	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
+
+	-- Step 97: Magatha Grimtotem
+	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
+	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:2237} to {area:484}."] = "向東經過{area:2237}回到{area:484}。",
@@ -478,6 +459,7 @@ return {
 	-- ["Fly from {area:392} to {area:2897} on the {zone:1440} coast."] = "從{area:392}飛往{zone:1440}海岸的{area:2897}。",
 	-- ["Fly from {zone:1456} to {area:378} and take the road south to the {area:1718} at the bottom of the {zone:1413}."] = "從{zone:1456}飛往{area:378}，沿著道路向南前往{zone:1413}底端的{area:1718}。",
 	-- ["Fly to {area:1638} if you know the flight path. If not, fly to {area:378}, ride west into {zone:1412} past {area:222} to {area:1638} and take its flight path from {npc:2995} on the central rise."] = "如果你知道飛行路線，就飛往{area:1638}。如果不知道，飛往{area:378}，向西騎進{zone:1412}經過{area:222}前往{area:1638}，並在中央高地向{npc:2995}取得飛行路線。",
+	-- ["Fly to {area:431}"] = "飛往{area:431}",
 	-- ["Follow the canyon east out of the mesas onto the salt flats. The goblins and gnomes of the {area:2240} are neutral and give quests to both factions."] = "沿著峽谷向東離開台地，進入鹽灘。{area:2240}的哥布林和地精是中立的，會給雙方陣營任務。",
 	-- ["Follow the canyon west to {area:2237}."] = "沿著峽谷向西前往{area:2237}。",
 	-- ["Gazebo"] = "涼亭",
@@ -497,7 +479,9 @@ return {
 	-- ["Shadumbra"] = "薩杜布拉",
 	-- ["Sharptalon"] = "沙普塔隆",
 	-- ["South of Darkcloud, the harpies of {area:487}. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her. The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s; her {quest:98069} lie on the ground along the foot of the cliff and in the cave up on top."] = "暗雲峰南邊是{area:487}的鷹身人。{npc:4490}（31級）在牠們之間走動：先清掉她周圍的鷹身人再拉她。那裡的尖嘯的鷹身人、尖嘯的遊蕩者和尖嘯的喚風者是{npc:4877}的任務目標；她要的{quest:98069}散落在懸崖腳下的地上，以及上面頂端的洞穴裡。",
+	-- ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "與{area:1638}的{npc:3057}交談：{quest:93739}",
 	-- ["Take a lift down from {zone:1456}. The Earthen Ring camp stands north of the bluffs: {npc:264074}, {npc:264072} and {npc:259118}."] = "從{zone:1456}搭升降梯下去。陶土議會營地位於峭壁北邊：{npc:264074}、{npc:264072}和{npc:259118}。",
+	-- ["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "大地之環的營地和它的三個任務在{zone:1456}以北的{area:17045}上。知道{zone:1456}的飛行點就先飛過去，再坐升降機下去；否則飛到{area:378}，向北穿過{zone:1412}步行；箭頭隨後帶你繞到高原北端並爬上去。",
 	-- ["The Galak camps fill the canyon north of Freewind; Scouts, Wranglers and Windchasers share every camp. A lone {npc:10617} walks between the camps: kill him when you meet him, his note starts a quest for {area:2237}."] = "加拉克營地遍布亂風崗北邊的峽谷；每個營地都有加拉克斥候、加拉克爭鬥者和加拉克逐風者。有一個落單的{npc:10617}在營地之間走動：遇到就殺了他，他的信會開始一個交給{area:2237}的任務。",
 	-- ["The fountain stands in the middle of the {area:418}, where {npc:12678} roams: use the {item:7767} there."] = "噴泉位於{area:418}中央，{npc:12678}在那裡遊蕩：在那裡使用{item:7767}。",
 	-- ["The next guide flies on from here to the Crossroads and {zone:1454}."] = "下一份指南會從這裡飛往十字路口和{zone:1454}。",
@@ -524,6 +508,7 @@ return {
 	-- ["{npc:12867} stands at the lumber camp. The night elf Outrunners stalk the woods south-east of it; they stealth, so watch for them."] = "{npc:12867}站在伐木營地。夜精靈的梣谷先驅者在營地東南方的樹林中潛行；他們會潛行，要留意。",
 	-- ["{npc:210995}, a Forever addition, stands on the west shore of {area:421} with three quick Dragonslayer quests."] = "{npc:210995}是 Forever 新增的角色，站在{area:421}西岸，有三個快速的屠龍者任務。",
 	-- ["{npc:2986} stands on a mesa top east of the Galak camps. For the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "{npc:2986}站在加拉克營地東邊的台地頂上。為了{quest:1149}，從他旁邊的木板盡頭走下去：你會安全落地。",
+	-- ["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419}站在{area:1640}下方洞穴的{area:2197}，在{npc:2995}西邊。",
 	-- ["{npc:4454}: his letter goes to Martek in the {zone:1418}, around level 38"] = "{npc:4454}：他的信要交給{zone:1418}的馬特克，約38級時",
 	-- ["{npc:4499}, a hard-hitting rock elemental, walks the cliffs of {area:482}, back west past {area:2237}. {npc:4499} is elite: grouping up is advised."] = "{npc:4499}是一隻攻擊力很強的石元素，在{area:482}的懸崖上走動，往西回去經過{area:2237}。{npc:4499}是精英：建議組隊。",
 	-- ["{npc:4877}'s two harpy quests are taken when you leave Freewind; their den comes with the next Freewind visit, at about 30."] = "{npc:4877}的兩個鷹身人任務在離開亂風崗時接受；牠們的巢穴留到下次來亂風崗時（約30級）再處理。",

@@ -483,6 +483,7 @@ local function build()
 	F.Emblem = W.Tex(head, "ARTWORK", "emblem", "accent")
 	F.Emblem:SetSize(34, 34)
 	F.Emblem:SetPoint("TOPLEFT", head, "TOPLEFT", PAD, -30)
+	if W.SeasonalHat then F.Emblem.Hat = W.SeasonalHat(head, F.Emblem, 34) end
 	F.Glow = W.Tex(head, "BORDER", "glow")
 	F.Glow:SetSize(84, 84)
 	F.Glow:SetPoint("CENTER", F.Emblem, "CENTER", 0, 0)

@@ -60,7 +60,6 @@ return {
 	-- {item:8704} OOX-09/HL Distress Beacon · {zone:1425} Hinterlands
 	["{item:8704} in the {zone:1425}"] = "{zone:1425}的{item:8704}",
 	-- {zone:1425} Hinterlands · {area:352} Zun'watha
-	-- was: ["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Silvermane wolves, owlbeasts, Highvale elves, Witherbark and Vilebranch trolls. You can loot it from level 43."] = "{zone:1425} 的大多数怪物约每击杀100只掉落一次 OOX-09/HL 的定位器，包括银鬃狼、枭兽、高原 精灵、枯木巨魔和邪枝巨魔。43级起可拾取。"
 	["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Witherbark trolls at {area:352}, Silvermane wolves, owlbeasts, Highvale elves and Vilebranch trolls. You can loot it from level 43."] = "{zone:1425}的大多数怪物都会掉落OOX-09/HL定位器，平均约每100只掉1个。可以打{area:352}的枯木巨魔，也可以打银鬃狼、枭兽、高原精灵和邪枝巨魔。43级起可拾取。",
 	-- {area:352} Zun'watha
 	["Witherbark trolls and Silvermane wolves, {area:352}"] = "{area:352}的枯木巨魔和银鬃狼",

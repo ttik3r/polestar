@@ -239,10 +239,9 @@ fn undercity_on_a_simplified_chinese_client_the_subzones_name_the_floors_english
 // Jennea Cannon in the Wizard's Sanctum (the guide's goal: 49.56,85.80 live, z 29.7) the arrow ran a straight
 // line along the city walls, 369 yd. The client gives no height for the player, so the walk may start on any
 // storey under them: it takes the terrain buried under the streets (75 yd under the Trade District, 59.5 under
-// the Mage Quarter) and joins the Sanctum's lower floors from it. The navigation grid walks the streets, 489
-// yd, never under 87 yd. Open: the maps keep that terrain walkable.
+// the Mage Quarter) and joins the Sanctum's lower floors from it. Check the street approach separately
+// from travel through the portal inside the Sanctum.
 #[test]
-#[ignore = "open: the maps still walk the terrain under the city"]
 fn stormwind_the_walk_from_the_trade_district_to_jennea_cannon_keeps_to_the_streets_not_the_terrain_under_them_541() {
 	forge_addontest::needs!("map-frames.json");
 	let from = Pt { c: 0, x: -8868.639, y: 533.077, z: None };
@@ -323,11 +322,9 @@ fn stormwind_the_walk_from_old_town_to_the_flight_master_is_found_both_ways_and_
 // #540 (EpicTibbles), Teldrassil, Alliance: from 1438 42.10,56.59 to The Sleeping Druid at Ban'ethil Barrow
 // Den (44.94,61.59) the arrow led up the hill in front of the player, which they could not climb. The client's
 // terrain there rises from 1364 to 1403 yd in the first 40 yd at 51 to 62 degrees, and the walk goes straight
-// up it (and up two more faces past it, 56 to 61 degrees). Open: on the grid, nothing joins the ground below to
-// the Barrow Den's hilltop but faces over 50 degrees, so the pack opens the gentlest of them as the only way
-// up; whether the client walks them is #98's.
+// up it if it chooses the hilltop over Oben. The pin has no height. Oben stands
+// down in the den at 1280.4 yd, beneath an outdoor surface at about 1460 yd.
 #[test]
-#[ignore = "open: the maps still climb the face (#98)"]
 fn teldrassil_the_walk_from_42_10_56_59_to_the_sleeping_druid_does_not_climb_the_face_in_front_of_the_player_540() {
 	forge_addontest::needs!("map-frames.json");
 	let from = world(1438, 42.1, 56.59);
@@ -337,6 +334,7 @@ fn teldrassil_the_walk_from_42_10_56_59_to_the_sleeping_druid_does_not_climb_the
 	let pts = points(&got);
 	let last = pts[pts.len() - 1];
 	assert!((last.0 - to.x).hypot(last.1 - to.y) < 10.0, "to The Sleeping Druid");
+	assert!((last.2.expect("the walk chose a floor") - 1280.4).abs() < 2.0, "Oben's floor, got {last:?}");
 	// The face's middle: the ground at 1380 yd, its triangles 53 to 56 degrees.
 	let face = world(1438, 42.22, 56.29);
 	let off = off_path(&pts, face);
@@ -592,12 +590,9 @@ fn stranglethorn_the_walk_to_the_holy_spring_goes_up_the_hill_from_the_beach_and
 // Rivers (Stormwind's Mage Quarter, 105.2). The router settles such a goal on the surface nearest its height a few
 // cells away that walks to the city, so the walk to them is found at the NPC's height (Gwenna's and Connor's both
 // ways; a walk from Nissa's spot still settles on the ledge beside her, as starts do).
-// Known issue for 0.4.2: since the walking maps stopped walking through the Stonefire Tavern's wall and the Great
-// Forge's ramp walls, they have no stored way through the tavern's lower doorway or up Nissa's stairs. The walk to
-// Gwenna stops about 20 yd short outside the tavern and the walk to Nissa about 4 yd away on the floor below; the
-// old walks reached them only through the masonry. Run with --ignored once the doorway and stairs are joined.
+// Gwenna's spot here is on the customer's side of the counter. Earlier walks stopped on the street,
+// 20 yd outside the lower doorway. A walk to Nissa could stop on the floor below her stairs.
 #[test]
-#[ignore = "known issue: no stored way through the Stonefire Tavern doorway or up Nissa Firestone's stairs"]
 fn ironforge_npcs_beside_their_cells_surfaces_are_walked_to_at_their_height() {
 	let ironforge_fm = Pt { c: 0, x: -4821.1, y: -1152.4, z: Some(502.3) };
 	joined_both_ways(ironforge_fm, Pt { c: 0, x: -4842.3, y: -861.0, z: Some(502.0) }, Some("Alliance"), "Gwenna Firebrew");

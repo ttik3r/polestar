@@ -94,10 +94,6 @@ return {
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words)
 	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
 
-	-- Step 18: Sir S. J. Erlgadin
-	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "guarde-a: as Panteras Umbragorja (37-38) ficam para o guia 40-50 da Selva do Espinhaço",
-
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
 	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
@@ -140,8 +136,6 @@ return {
 	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}: basta olhar em volta do acampamento dos caçadores",
-	-- {npc:729} Sin'Dall
-	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "",
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "guarde-a: os Raptores Batecauda vêm no segundo circuito (04b), em volta da colina de {npc:729}",
@@ -265,6 +259,7 @@ return {
 	-- ["grind on {npc:1085}"] = "mate {npc:1085} até subir",
 	-- ["grind on {npc:682}"] = "mate {npc:682} até subir",
 	-- ["grind on {npc:937}"] = "mate {npc:937} até subir",
+	-- ["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "guarde-a: as Panteras Umbragorja (37-38) ficam para o guia 40-50 da Selva do Espinhaço",
 	-- ["keep it: {npc:729} (37) comes in the 40-50 Stranglethorn guide, at about 41"] = "guarde-a: {npc:729} (37) vem no guia 40-50 da Selva do Espinhaço, por volta do nível 41",
 	-- ["{area:150} flight master"] = "Mestre de voo de {area:150}",
 	-- ["{area:1537} has no druid trainer: take the {area:2257} from {object:171524} to {zone:1453} and train with {npc:5504}."] = "{area:1537} não tem instrutor de druida: pegue o {area:2257} em {object:171524} até {zone:1453} e treine com {npc:5504}.",

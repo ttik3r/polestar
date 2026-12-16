@@ -19,7 +19,9 @@ test('Horde 30-40/01-hillsbrad-foothills: adds 98094/98095, 533, 556, 1361, pins
 	assert.match(g01, /goto 45\.3,33\.6 map 1424[\s\S]*?collect 3708 quest 552\.1 npc 2248/);
 	assert.match(g01, /goto 14\.2,88\.4 map 1416[\s\S]*?collect 3714 quest 556\.1 npc 2271/);
 	assert.match(g01, /goto 29\.1,28\.4 map 1417[\s\S]*?collect 4495 quest 671\.1 npc 2586/);
-	assert.ok(g01.indexOf('turnin 671') < g01.indexOf('collect 278225 quest 97539'), '671 turns in before 97539');
+	assert.match(g01, /collect 4512 quest 672[\s\S]*?collect 278225 quest 97539/);
+	assert.ok(g01.indexOf('turnin 97539') < g01.indexOf('collect 4495 quest 671.1'), 'southern Highland Striders & Plains Creepers loop completes before west Northfold Manor loop');
+	assert.match(g01, /\bturnin 671\b/);
 	assert.doesNotMatch(g01, /\baccept 557\b/, '557 is taken in 30-40/05, not carried from 30-40/01');
 });
 
@@ -76,10 +78,19 @@ test('Horde 30-40/04-dustwallow-marsh: handles deferred Flats/Desolace II with s
 test('Horde 30-40/05-arathi-highlands and 06-badlands: Gromgol/Swamp opener, 1115/1116, 553, 1164 UC turnin, safe pins and Badlands reorder', () => {
 	const g05 = readGuide('30-40/05-arathi-highlands.guide');
 	const g06 = readGuide('30-40/06-badlands.guide');
-	for (const q of [568, 569, 95748, 95773, 97047, 97048, 1115, 1116, 93429, 93430, 1389, 1393, 495, 553, 1164]) {
+	const g40 = readGuide('40-50/01-stranglethorn-vale.guide');
+	const g42 = readGuide('40-50/02-feralas.guide');
+	for (const q of [495, 553]) {
 		assert.match(g05, new RegExp(`\\bturnin ${q}\\b`), `05-arathi turns in ${q}`);
 	}
-	assert.match(g05, /\baccept 1418\b/);
+	assert.match(g05, /\baccept 1164\b/, '05-arathi accepts 1164 in Undercity');
+	assert.match(g42, /\bturnin 1164\b/, '40-50/02-feralas turns in 1164 on the Undercity stop without mid-Arathi round-trip');
+	assert.doesNotMatch(g05, /Zeppelin to Grom'gol/, '05-arathi opens straight in Undercity without STV/Swamp detour');
+	for (const q of [568, 569, 95748, 95773, 97047, 97048, 1115, 93429, 93430, 1389, 1393]) {
+		assert.match(g40, new RegExp(`\\bturnin ${q}\\b`), `40-50/01-stranglethorn-vale turns in ${q}`);
+	}
+	assert.match(g40, /\baccept 1116\b/, '40-50/01-stranglethorn-vale accepts and completes 1116 in Swamp of Sorrows');
+	assert.match(g42, /\bturnin 1116\b/, '40-50/02-feralas turns in 1116 at Booty Bay');
 	assert.match(g05, /collect 3689 quest 544\.2 @19\.4,91\.0 map 1416/);
 	assert.match(g05, /goto 17\.5,88\.7 map 1417[\s\S]*?collect 4492 quest 666\.1/);
 	assert.match(g05, /collect 213526 "Hybrid Haunch" quest 79677\.1 .* optional/);

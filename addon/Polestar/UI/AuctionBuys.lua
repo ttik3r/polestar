@@ -94,6 +94,7 @@ function AU.Why(e)
 		return format(L["Needs %s to gather"], skill)
 	end
 	if e.why == "made" then return L["Crafted: nothing drops it"] end
+	if e.why == "listed" then return L["No known source. Auction price available."] end
 	return L["The guide sends you to the auction house for it"]
 end
 

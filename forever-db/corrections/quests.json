@@ -13588,7 +13588,21 @@
 	"93044": {
 		"set": {
 			"minLevel": 35,
-			"races": null
+			"races": null,
+			"objectives": [
+				{
+					"type": "talk",
+					"id": 253713,
+					"count": 1,
+					"text": "Speak with Mulara"
+				},
+				{
+					"type": "item",
+					"id": 255878,
+					"count": 3,
+					"text": "Tear of Theradras"
+				}
+			]
 		},
 		"source": [
 			{ "kind": "eg", "ref": "players' caches (EG Link), server quest data on build 1.60.1.70959: minLevel 35" },
@@ -13600,9 +13614,17 @@
 			{
 				"kind": "questie",
 				"ref": "QuestieDB generated Forever base, requiredRaces: 0 (every race, its reviewed assumption reviewed_shared_races) in 1.0.10 to 1.0.13, ALL_HORDE in 1.0.14"
+			},
+			{
+				"kind": "recording",
+				"ref": "data/recorded/quests.json (builds 70938, 70959): quest 93044 lists monster/talk credit on line 1 and Tear of Theradras (255878) x3 on line 2"
+			},
+			{
+				"kind": "eg",
+				"ref": "EG Link live client data, Efficient Games (efficient.games), CC BY 4.0: objective 1 Speak with Mulara (credit 254930 / NPC 253713), objective 2 Tear of Theradras (255878) x3"
 			}
 		],
-		"note": "A Cleansing Cry has no race limit: Forever's server sets no race limit (players' caches). QuestieDB 1.0.14 narrowed it to the Horde races (up to 1.0.13: no race limit), which closed it to the Alliance races. Players can take A Cleansing Cry (93044) only from level 35 on Forever; the data had 30."
+		"note": "A Cleansing Cry has no race limit: Forever's server sets no race limit (players' caches). QuestieDB 1.0.14 narrowed it to the Horde races (up to 1.0.13: no race limit), which closed it to the Alliance races. Players can take A Cleansing Cry (93044) only from level 35 on Forever; the data had 30. Its first objective is speaking with Mulara (253713) and its second is collecting 3 Tears of Theradras (255878); the merged data dropped line 1 and shifted the Tears to line 1."
 	},
 	"93045": {
 		"set": {

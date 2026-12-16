@@ -93,10 +93,6 @@ return {
 	-- {object:661516} Thoroughly Scavenged Supplies
 	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
 
-	-- Step 18: Sir S. J. Erlgadin
-	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "elinde tut: Shadowmaw Panthers (37-38) 40-50 Stranglethorn rehberini bekliyor",
-
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
 	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
@@ -139,8 +135,6 @@ return {
 	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}: avcı kampının çevresine bakman yeterli",
-	-- {npc:729} Sin'Dall
-	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "Başka bir ziyaret için elinde tut: {npc:729} (37) Lashtail tepesinde dolaşıyor.",
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "elinde tut: Lashtail Raptors ikinci turda (04b), {npc:729}'ın tepesinin çevresinde",
@@ -206,6 +200,7 @@ return {
 	-- ["Follow the main road north the length of the jungle, past the {object:3202} turn-off, to the hunters' camp just west of the road."] = "Ana yolu izleyerek ormanı boydan boya kuzeye kat et; {object:3202} sapağını geçip yolun hemen batısındaki avcı kampına git.",
 	-- ["From Nesingwary's camp head west to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "Nesingwary'nin kampından batıya, kıyının yakınındaki {area:310}'a git; çevresindeki Crystal Spine Basilisks parçaları düşürür.\nPerili ada, madenin güneybatısında, kıyının hemen açığında: kenarına varman yeterli. Dikkat: Oradaki Lesser Water Elementals 36-37. seviyede: oyalanma. Kuzeydeki Zul'Kunda Bloodscalp harabeleri ikinci Stranglethorn turunu bekliyor.",
 	-- ["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: four levels over you, leave him unless you are grouped"] = "Kampın batısındaki kıyıda bulunan Gluggle (37, nadir) {item:4614} düşürür: senden dört seviye yüksek, grupta değilsen ona bulaşma",
+	-- ["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "Başka bir ziyaret için elinde tut: {npc:729} (37) Lashtail tepesinde dolaşıyor.",
 	-- ["Level 33.2"] = "Seviye 33.2",
 	-- ["North to {area:100}"] = "Kuzeye, {area:100}'a",
 	-- ["Panthers, raptors and elder tigers"] = "Panterler, raptor'lar ve yaşlı kaplanlar",
@@ -223,6 +218,7 @@ return {
 	-- ["You know the {area:467} flight: it lands closer to {zone:1443} than {area:415} does. From the peak, follow the road south through the mountains to the {area:465}."] = "{area:467} uçuşu sende var: {area:415}'a göre {zone:1443}'e daha yakın bir yere iner. Tepeden dağların arasından güneye giden yolu izleyerek {area:465}'e git.",
 	-- ["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "34. seviye rank'ların: sınıf eğitmenleri {object:2096}, {object:2100}, Cathedral ve {object:2101} çevresinde duruyor; Druid eğitmeni {npc:5504}, {object:2101}'ın kuzeybatısında. Shaman'lar daha sonra, 30-40 içinde {zone:1455}'da eğitim alır.",
 	-- ["grind on {npc:937}"] = "{npc:937} keserek XP topla",
+	-- ["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "elinde tut: Shadowmaw Panthers (37-38) 40-50 Stranglethorn rehberini bekliyor",
 	-- ["{area:442} flight master"] = "{area:442} uçuş ustası",
 	-- ["{item:190309}, north of {area:413}"] = "{item:190309}, {area:413}'un kuzeyinde",
 	-- ["{npc:2495}: the Snapjaw Crocolisks, on the northern loop"] = "{npc:2495}: Snapjaw Crocolisks, kuzey turunda",

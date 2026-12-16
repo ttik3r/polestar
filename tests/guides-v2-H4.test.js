@@ -40,11 +40,12 @@ test('Horde 50-60/02-felwood: pure Kalimdor, Emerald Sanctuary turn-ins + one-pa
 });
 
 test('Horde 50-60/03-winterspring: safe loops on 4521.1/8461, Bloodvenom -> Ratchet -> Camp Mojache -> TB, optional Morrowgrain, defers 5082/87346 to 04', () => {
+	const g02 = readGuide('horde/50-60/02-felwood.guide');
 	const g03 = readGuide('horde/50-60/03-winterspring.guide');
 	assert.match(g03, /goto 51\.32,33\.83 map 1452 r 30/);
-	assert.match(g03, /goto 60\.9,8\.42 map 1448 r 30/);
+	assert.match(g02, /goto 60\.9,8\.42 map 1448 r 30/);
 	assert.match(g03, /\bturnin 4521\b/);
-	assert.match(g03, /\bturnin 8461\b/);
+	assert.match(g02, /\bturnin 8461\b/);
 	assert.match(g03, /\bcollect 15879 quest 6162\b/);
 	assert.match(g03, /\bturnin 3804 direct optional\b/);
 	assert.doesNotMatch(g03, /\baccept 87346\b/, 'Chieftain Bloodmaw (55-56) deferred to 04-azshara at 54+');
@@ -93,7 +94,7 @@ test('Horde 50-60/05-eastern-plaguelands: no Tarren Mill ping-pong, 5845/5846/49
 	assert.match(g04, /collect 12771 @32\.4,37\.1 map 1452/, '12771 Empty Firewater Flask points to Frostfire Hot Springs Pathfinders/Totemics, not Donova');
 	const g05 = readGuide('horde/50-60/05-eastern-plaguelands.guide');
 	assert.doesNotMatch(g05, /fly "Tarren Mill"/);
-	assert.ok(g05.indexOf('turnin 5845') < g05.indexOf('collect 15884 quest 6164'), 'Augustus runs after Of Lost Honor at 56.5+');
+	assert.ok(g05.indexOf('collect 15043 quest 5901') < g05.indexOf('collect 15884 quest 6164'), 'Augustus runs right after Terrordale termites without a 2,000+ yd return swing');
 	assert.match(g05, /use 15042 quest 5901\.1 @21\.0,30\.36 map 1423 live/);
 	assert.match(g05, /collect 15043 quest 5901 @21\.0,30\.36 map 1423 live/);
 	assert.match(g05, /turnin 5887 direct optional/);

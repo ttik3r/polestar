@@ -3183,6 +3183,53 @@ fn a_collect_before_a_repeatable_hand_in_is_not_done_by_an_earlier_round_4280() 
 }
 
 #[test]
+fn untied_collects_before_direct_turnins_finish_when_the_chain_is_done_6515() {
+	let guides = format!(
+		"{NORTHSHIRE}{}",
+		r#"
+Polestar.RegisterGuide({
+	id = "test/dalson", pack = "test", title = "Dalson", category = "Leveling", minLevel = 55, maxLevel = 60, zone = 1422,
+	steps = {
+		{ title = "Dalson's Tears farmhouse", goals = {
+			{ t = "turnin", quest = 5058, title = "Mrs. Dalson's Diary", object = 175924, objName = "Mrs. Dalson's Diary", direct = true, map = 1422, x = 47.7, y = 50.7 },
+			{ t = "collect", item = 12738, itemName = "Dalson Outhouse Key", map = 1422, x = 47.7, y = 49.9 },
+			{ t = "collect", item = 12739, itemName = "Dalson Cabinet Key", map = 1422, x = 48.1, y = 49.7 },
+			{ t = "turnin", quest = 5059, title = "Locked Away", object = 175925, objName = "Outhouse", direct = true, map = 1422, x = 48.0, y = 49.6 },
+			{ t = "turnin", quest = 5060, title = "Locked Away", object = 175926, objName = "Locked Cabinet", direct = true, map = 1422, x = 47.4, y = 49.7 },
+		} },
+		{ goals = { { t = "level", level = 61 } } },
+	},
+})
+"#
+	);
+	let db = r#"
+Polestar.QuestDB.SetMeta({ schema = 2 })
+AddRecords("quests", {
+	[5058] = { "Mrs. Dalson's Diary", 55, 51, nil, nil, nil, 175924, 175924, nil, nil, nil, nil, 1422 },
+	[5059] = { "Locked Away", 55, 51, nil, nil, nil, 175925, 175925, nil, nil, nil, { 2, 12738 }, 1422 },
+	[5060] = { "Locked Away", 55, 51, nil, nil, nil, 175926, 175926, nil, nil, nil, { 2, 12739 }, 1422 },
+})
+"#;
+	let script = r#"
+			local w = stub.world
+			{DB}
+			w.setLevel(56)
+			E.SetGuide("test/dalson"); flush()
+			local function state()
+				local v = E.GetStepView(1).goals
+				return { E.GetStepIndex(), v[1].status, v[2].status, v[3].status, v[4].status, v[5].status }
+			end
+			emit(state())
+			w.complete({ 5058, 5060 })
+			stub.fire("QUEST_LOG_UPDATE"); flush()
+			emit(state())
+		"#
+	.replace("{DB}", &format!("{}{db}", forge_addontest::questdb::ADD_RECORDS_LUA));
+	let out = run(Run { guides: &guides, full: true, script: &script, ..Default::default() });
+	assert_eq!(json!(out), json!([[1, "active", "active", "active", "active", "active"], [2, "done", "done", "done", "done", "done"],]));
+}
+
+#[test]
 fn an_objective_goal_keeps_its_compiled_position_when_no_line_names_its_target() {
 	let guides = format!("{NORTHSHIRE}{MURLOCS}");
 	let counts = run1(Run {

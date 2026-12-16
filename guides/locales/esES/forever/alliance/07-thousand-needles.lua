@@ -28,7 +28,8 @@ return {
 	["{quest:377}, from your {area:717} run: {npc:270} is in the town hall, beside Commander Althea."] = "{quest:377}, de tu incursión en {area:717}: {npc:270} está en el ayuntamiento, junto a la comandante Althea.",
 
 	-- Step 7: Calor
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Te perdiste esto en la visita anterior de la ruta a esta zona: ahora va primero. Es rápido y abre las misiones que le siguen.",
+	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}, junto al ayuntamiento",
 
@@ -181,6 +182,7 @@ return {
 	-- ["The strongest worgen roam the woods south of {area:42}, west and south of the {area:121}. The {npc:511} hides in the small crypt by the cemetery."] = "Los ferocanis más fuertes recorren el bosque al sur de {area:42}, al oeste y al sur del {area:121}. El {npc:511} se esconde en la pequeña cripta junto al cementerio.",
 	-- ["The wreck of the Third Fleet"] = "El naufragio de la Tercera Flota",
 	-- ["To Theramore"] = "A Theramore",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Te perdiste esto en la visita anterior de la ruta a esta zona: ahora va primero. Es rápido y abre las misiones que le siguen.",
 	-- ["{area:492}, west"] = "{area:492}, oeste",
 	-- ["{item:2594}, from {npc:1464}"] = "{item:2594}, de {npc:1464}",
 	-- ["{item:2661}: the {object:331}"] = "{item:2661}: el {object:331}",

@@ -21,6 +21,7 @@ next forever/horde/04-the-barrens
 # Horde 12-30 in the order the quest levels fit (2026-11-07): Hillsbrad at 22-24, between the first
 # Ashenvale visit and the Barrens' and Stonetalon's level 23-27 quests (forever/horde/04-the-barrens).
 #
+# Hearthstone: stays at the Crossroads for the return to Kalimdor in 04-the-barrens.
 # Flow: Tarren Mill (flight path; Hearthstone stays at the Crossroads for the return to Kalimdor) -> the hills west of town and Hillsbrad Fields, the lions on
 # the way back -> Tarren Mill -> Stanley and the peasants -> Tarren Mill -> Durnholde Keep -> Tarren
 # Mill -> fly to the Sepulcher (Allister: Beren's Peril, Watching the
@@ -176,6 +177,7 @@ step Shadowfang Keep
   tip Shadowfang Keep is a dungeon for a group of five, about levels 20 to 30, and a full run takes about an hour. Follow the road south from the Sepulcher: the keep stands on the hill above Pyrewood Village, its gate at the top of the path.
   tip Inside: Rethilgore first; the Deathstalker freed from the cells after him opens the courtyard door, and Deathstalker Vincent lies just inside the courtyard, to the right: hand Deathstalkers in Shadowfang in to him there. Then Razorclaw the Butcher, Baron Silverlaine, Commander Springvale, Odo the Blindwatcher, Fenrus the Devourer and Wolf Master Nandos; Archmage Arugal at the top drops his head for Dalar.
   enter "Shadowfang Keep" @44.8,67.8
+  turnin 1098                         -- Deathstalker Vincent, inside the courtyard
   complete 1014                       -- Arugal Must Die: the Head of Arugal
 
 step Dalar Dawnweaver
@@ -288,37 +290,16 @@ step Aquatic Form
   fly "Thunder Bluff"                   -- Bunthen Plainswind in Nighthaven flies druids there
   turnin 31                             -- Turak Runetotem: Aquatic Form
 
-step The Elder Crone
+step Fly to Camp Taurajo
   only Tauren,Skyborne,Druid
   zone Thunder Bluff
   when zone "Thunder Bluff"
-  when onquest 1063
-  tip Magatha Grimtotem stands on Elder Rise near Turak Runetotem; Apothecary Zamah waits in the Pools of Vision under Spirit Rise.
-  turnin 1063                         -- Magatha Grimtotem
-  accept 1064                         -- Magatha Grimtotem
-  turnin 1064                         -- Apothecary Zamah
-  accept 1065                         -- Journey to Tarren Mill, handed in on 30-40/01-hillsbrad-foothills
-
-step Forsaken Aid
-  only Tauren,Skyborne,Druid
-  zone Thunder Bluff
-  when zone "Thunder Bluff"
-  when turnedin 1063
-  when available 1064
-  tip Magatha Grimtotem stands on Elder Rise near Turak Runetotem; Apothecary Zamah waits in the Pools of Vision under Spirit Rise.
-  accept 1064                         -- Magatha Grimtotem
-  turnin 1064                         -- Apothecary Zamah
-  accept 1065                         -- Journey to Tarren Mill, handed in on 30-40/01-hillsbrad-foothills
-
-step Back to the Crossroads
-  only Tauren,Skyborne,Druid
-  zone Thunder Bluff
-  when zone "Thunder Bluff"
-  tip Train with Turak Runetotem. Before you fly on, Tah Winterhoof and Zangen Stonehoof, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly on to the Crossroads, where the next guide starts.
+  tip Train with Turak Runetotem. Before you fly on, Tah Winterhoof and Zangen Stonehoof, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly direct to Camp Taurajo, where the next guide starts.
   train class
   accept 97538                        -- Tah Winterhoof: Pigments for Paints, the Mirkweed in Mirkfallon Lake by Sun Rock
   accept 1195                         -- Zangen Stonehoof: The Sacred Flame, the phial from Ashenvale's Laughing Sisters
-  fly "Crossroads"
+  fly "Camp Taurajo"
+  zone The Barrens
 
 step Zeppelin to Orgrimmar
   zone Tirisfal Glades

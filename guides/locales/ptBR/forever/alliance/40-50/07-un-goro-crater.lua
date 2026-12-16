@@ -44,8 +44,8 @@ return {
 	["Theramore flight master"] = "Mestre de voo de Theramore",
 
 	-- Step 9: Mirage Raceway
-	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:4452} Kravel Koalbeard · {npc:4706} Razzeric · {item:5862} Seaforium Booster
-	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4452}'s rumors and {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "",
+	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:4706} Razzeric · {item:5862} Seaforium Booster
+	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "",
 	-- {npc:4706} Razzeric · {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
 	["{npc:4706}: {quest:1188}, for {npc:4708} back in {area:976}"] = "",
 
@@ -53,69 +53,78 @@ return {
 	-- {npc:4706} Razzeric
 	["{npc:4706}: catch-up if 1187 was handed in before this guide"] = "",
 
-	-- Step 12: Gadgetzan
+	-- Step 13: Gadgetzan
 	-- {area:976} Gadgetzan
 	["The flight lands in {area:976}."] = "",
 
-	-- Step 13: Sprinkle
-	-- {npc:7583} Sprinkle · {item:8526} Violet Tragan · {zone:1425} Hinterlands
-	["Hand {npc:7583} the {item:8526} from the {zone:1425} lake."] = "",
+	-- Step 14: Sprinkle
+	["Sprinkle"] = "",
+	-- {item:8526} Violet Tragan · {zone:1425} Hinterlands
+	["Hand Sprinkle the {item:8526} from the {zone:1425} lake."] = "",
 
-	-- Step 14: Delivery for Marin
-	-- {npc:7583} Sprinkle · {npc:7564} Marin Noggenfogger
-	["Take {npc:7583}'s delivery right beside her to {npc:7564}."] = "",
+	-- Step 15: Delivery for Marin
+	-- {npc:7564} Marin Noggenfogger
+	["Take Sprinkle's delivery right beside her to {npc:7564}."] = "",
 
-	-- Step 16: The Noxious Lair
+	-- Step 17: Gadgetzan: desert quests
+	-- {area:976} Gadgetzan
+	["{area:976}: desert quests"] = "",
+	-- {area:976} Gadgetzan · {npc:7876} Tran'rek · {npc:11758} Andi Lynn · {npc:7763} Curgle Cranklehop
+	["Before riding out into the desert, grab the remaining {area:976} quests from {npc:7876}, {npc:11758} and {npc:7763}."] = "",
+	-- {npc:7763} Curgle Cranklehop · {quest:3022} Handle With Care · {area:702} Rut'theran Village · {zone:1448} Felwood
+	["{npc:7763}: {quest:3022}, for {area:702} on the {zone:1448} guide"] = "",
+
+	-- Step 18: The Noxious Lair
 	-- {npc:4196} Silithid Swarm
 	-- plural, as words: Centipaar Swarmers = {npc:5457} Centipaar Swarmer
 	["Ride west to the Centipaar hive in the dunes. Any Centipaar can drop insect parts.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "Cavalgue para oeste até a colmeia Centiparte nas dunas. Qualquer Centiparte pode deixar cair partes de inseto.\nCuidado: Enxameadores Centiparte lançam {npc:4196} dentro e fora de combate, o que traz pequenos adds que interrompem você.",
 
-	-- Step 17: Dunemaul Compound
+	-- Step 19: Dunemaul Compound
 	-- {npc:12046} Gor'marok the Ravager
 	["Ride south to the ogre compound. Brutes and Enforcers (46-48) fill it; {npc:12046} (49) stands in the middle with guards around him: clear them first."] = "Cavalgue para o sul até o complexo dos ogros. Brutos e Impositores (46-48) o enchem; {npc:12046} (49) fica no meio, cercado de guardas: limpe-os primeiro.",
 	-- {npc:12046} Gor'marok the Ravager
 	["{npc:12046}, below ground"] = "{npc:12046}, no subterrâneo",
 
-	-- Step 18: Thistleshrub Valley: kill these as you meet them
+	-- Step 20: Thistleshrub Valley: kill these as you meet them
 	-- {quest:3362} Thistleshrub Valley
 	["{quest:3362}: kill these as you meet them"] = "{quest:3362}: vá matando estes pelo caminho",
 	-- {quest:3362} Thistleshrub Valley
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
 	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "",
 
-	-- Step 19: Gadgetzan
+	-- Step 21: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn
 	["Ride back north-east to {area:976}: {npc:11758} stands on the east side of town."] = "Cavalgue de volta para nordeste até {area:976}: {npc:11758} fica no lado leste da cidade.",
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, lá dentro",
 
-	-- Step 20: The Gaping Chasm
+	-- Step 22: The Gaping Chasm
 	-- {area:1938} Broken Pillar · {area:981} The Gaping Chasm
 	["Ride south past the {area:1938} to the {area:981}, the Hazzali tunnels; Scrimshank's gear lies deep inside.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "Cavalgue para o sul, passando por {area:1938}, até {area:981}, os túneis dos Hazzali; o aparelho do Anilhacido está lá no fundo.\nCuidado: um inseto guarda o aparelho. Muitos insetos patrulham os túneis, alguns de nível 50, então as lutas costumam trazer bicho a mais.",
 	-- {item:8593} Scrimshank's Surveying Gear
 	["{item:8593}; below ground"] = "{item:8593}; no subterrâneo",
 
-	-- Step 21: Gadgetzan
+	-- Step 23: Gadgetzan
 	-- {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus · {zone:1448} Felwood
 	["For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it"] = "",
 
-	-- Step 23: Torwa Pathfinder
+	-- Step 25: Torwa Pathfinder
 	-- {area:976} Gadgetzan · {zone:1449} Un'Goro Crater · {npc:9619} Torwa Pathfinder
 	["Ride west out of {area:976} to the long ramp down into {zone:1449}. {npc:9619} camps at the foot of the ramp, in the south-east corner of the crater."] = "Siga para o oeste, saindo de {area:976}, até a longa rampa que desce para {zone:1449}. {npc:9619} acampa ao pé da rampa, no canto sudeste da cratera.",
 
-	-- Step 24: Fresh Threshadon Carcass
+	-- Step 26: Fresh Threshadon Carcass
 	-- {npc:9619} Torwa Pathfinder · {item:280459} Crystal Infused Scale
 	-- plural, as words: Venomhide Ravasaurs = {npc:6508} Venomhide Ravasaur
 	["The dead Threshadon lies by the water north of {npc:9619}.\nCareful: Venomhide Ravasaurs (50-51) hunt along the water there: pull them one at a time before you loot the carcass.\nAny ravasaur may drop a {item:280459}: right-click it, {npc:9619} takes it."] = "O Debulhadon morto está junto à água, ao norte de {npc:9619}.\nCuidado: Ravassauros Pelenosos (50-51) caçam ao longo da água ali: puxe um de cada vez antes de saquear a carcaça.\nQualquer ravassauro pode deixar cair uma {item:280459}: clique com o botão direito nela, {npc:9619} a recebe.",
 
-	-- Step 25: Torwa Pathfinder
+	-- Step 27: Torwa Pathfinder
 	-- {quest:87494} Microcrystal Contamination
 	["{quest:87494}, if a ravasaur dropped the scale"] = "{quest:87494}, se um ravassauro deixou cair a escama",
 	-- {area:1943} Ironstone Plateau
 	-- was: ["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 56"] = "Os gorilas de {area:1943} carregam as peles: guarde para a segunda visita a Un'Goro, por volta do nível 56"
 	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "",
 
-	-- Step 26: Lar'korwi Mates and the raft
+	-- Step 28: Lar'korwi Mates and the raft
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["Lar'korwi Mates and the raft"] = "Lar'korwi Fêmeas e a jangada",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
@@ -124,11 +133,11 @@ return {
 	-- {item:11107} A Small Pack
 	["{item:11107}, underwater"] = "",
 
-	-- Step 27: Torwa Pathfinder
+	-- Step 29: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
 	["Back east to {npc:9619} with the glands."] = "Volte para o leste até {npc:9619} com as glândulas.",
 
-	-- Step 28: Marshal's Refuge
+	-- Step 30: Marshal's Refuge
 	-- {npc:271301} Power Crystal · {object:157936} Un'Goro Dirt Pile
 	["Ride north-west to the refuge.\nGive the elite devilsaurs and stegodons a wide berth. Pick up every {npc:271301} and {object:157936} you pass from here on."] = "Cavalgue para noroeste até o refúgio.\nPasse bem longe dos Demossauros e Estegodons elite. Daqui em diante, pegue todo {npc:271301} e {object:157936} que encontrar.",
 	-- {npc:9998} Shizzle
@@ -143,7 +152,7 @@ return {
 	-- was: ["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 56."] = "{npc:9272}, {npc:9271}, {npc:9270} e {npc:9618} têm missões entre monstros de nível 51-55: deixe-as para a segunda visita a Un'Goro, por volta do nível 56."
 	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "",
 
-	-- Step 29: Fire Plume Ridge and the eastern jungle
+	-- Step 31: Fire Plume Ridge and the eastern jungle
 	-- {area:537} Fire Plume Ridge
 	["{area:537} and the eastern jungle"] = "{area:537} e a selva leste",
 	-- {quest:3764} Un'Goro Soil · {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:9165} Fledgling Pterrordax
@@ -152,18 +161,18 @@ return {
 	-- {item:11316} Bloodpetal
 	["{item:11316}, from the Lashers and Threshers"] = "{item:11316}, das Açoitadeiras e Debulhadoras",
 
-	-- Step 30: Un'Goro Soil
+	-- Step 32: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil
 	-- plural, as words: Bloodpetal Threshers = {npc:6511} Bloodpetal Thresher
 	["Pick up {quest:3764} from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
 	-- {quest:3764} Un'Goro Soil
 	["{quest:3764}, from the Threshers and the dirt piles"] = "{quest:3764}, das Debulhadoras e dos montes de terra",
 
-	-- Step 31: Lakkari Tar Pits
+	-- Step 33: Lakkari Tar Pits
 	-- plural, as words: Tar Lords = {npc:6519} Tar Lord
 	["Crystal clusters stand all over the crater. The pits' Tar Lords (53-54) and the oozes around them (50-54) are over you: take the clusters on the jungle's north-eastern edge, among the Lashers and young beasts (48-50)."] = "Há aglomerados de cristais por toda a cratera. Os Senhores do Piche (53-54) dos poços e os limos ao redor (50-54) estão acima do seu nível: pegue os aglomerados na borda nordeste da selva, entre as Açoitadeiras e as feras jovens (48-50).",
 
-	-- Step 32: Marshal's Refuge
+	-- Step 34: Marshal's Refuge
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, no subterrâneo",
 	-- {npc:9117} J.D. Collie
@@ -174,19 +183,19 @@ return {
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	["For {npc:7775} in {zone:1444}: keep it"] = "Para {npc:7775}, em {zone:1444}: guarde",
 
-	-- Step 33: Northern Pylon
+	-- Step 35: Northern Pylon
 	-- was: ["Northern Pylon"] = "Torre de Cristal Norte"
 	["Northern Pylon"] = "",
 	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
 	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
 
-	-- Step 34: Eastern Pylon
+	-- Step 36: Eastern Pylon
 	-- was: ["Eastern Pylon"] = "Torre de Cristal Leste"
 	["Eastern Pylon"] = "",
 	-- {object:164957} Eastern Crystal Pylon
 	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
 
-	-- Step 35: Marshal's Refuge
+	-- Step 37: Marshal's Refuge
 	-- {npc:9117} J.D. Collie · {area:541} Marshal's Refuge
 	["Ride back to {npc:9117} in the cave at {area:541}."] = "",
 

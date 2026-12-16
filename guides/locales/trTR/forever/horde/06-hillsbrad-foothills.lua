@@ -95,6 +95,8 @@ return {
 	-- Step 17: Shadowfang Keep
 	-- {area:236} Shadowfang Keep · {area:228} The Sepulcher · {area:204} Pyrewood Village · {npc:4444} Deathstalker Vincent · {quest:1098} Deathstalkers in Shadowfang · {npc:3886} Razorclaw the Butcher · {npc:3887} Baron Silverlaine · {npc:4278} Commander Springvale · {npc:4279} Odo the Blindwatcher · {npc:4274} Fenrus the Devourer · {npc:3927} Wolf Master Nandos · {npc:4275} Archmage Arugal · {npc:1938} Dalar Dawnweaver
 	["{area:236} is a dungeon for a group of five, about levels 20 to 30, and a full run takes about an hour. Follow the road south from the {area:228}: the keep stands on the hill above {area:204}, its gate at the top of the path.\nInside: Rethilgore first; the Deathstalker freed from the cells after him opens the courtyard door, and {npc:4444} lies just inside the courtyard, to the right: hand {quest:1098} in to him there. Then {npc:3886}, {npc:3887}, {npc:4278}, {npc:4279}, {npc:4274} and {npc:3927}; {npc:4275} at the top drops his head for {npc:1938}."] = "{area:236}, beş kişilik bir grup için, yaklaşık 20-30. seviyelere yönelik bir zindandır; tam bir tur yaklaşık bir saat sürer. {area:228} kasabasından yolu güneye takip et: kale {area:204} köyünün üstündeki tepede, kapısı patikanın en üstündedir.\nİçeride: önce Rethilgore; ondan sonra hücrelerden kurtarılan Deathstalker avlu kapısını açar ve {npc:4444} avlunun hemen içinde, sağda yatar: {quest:1098} görevini orada ona teslim et. Sonra {npc:3886}, {npc:3887}, {npc:4278}, {npc:4279}, {npc:4274} ve {npc:3927}; en tepedeki {npc:4275}, {npc:1938} için kafasını düşürür.",
+	-- {npc:4444} Deathstalker Vincent
+	["{npc:4444}, inside the courtyard"] = "",
 	-- {quest:1014} Arugal Must Die · {item:5442} Head of Arugal
 	["{quest:1014}: the {item:5442}"] = "{quest:1014}: {item:5442}",
 
@@ -162,35 +164,30 @@ return {
 	-- {npc:11798} Bunthen Plainswind · {area:2361} Nighthaven
 	["{npc:11798} in {area:2361} flies druids there"] = "{area:2361}'daki {npc:11798} Druid'leri oraya uçurur",
 
-	-- Step 32: The Elder Crone
-	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {npc:3033} Turak Runetotem · {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["{npc:4046} stands on {area:1639} near {npc:3033}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "",
-	-- {quest:1065} Journey to Tarren Mill
-	["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "",
-
-	-- Step 34: Back to the Crossroads
-	["Back to the Crossroads"] = "Crossroads'a dönüş",
-	-- {npc:3033} Turak Runetotem · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof
-	-- was: ["Train with {npc:3033}. {npc:3419}, in the {area:2197} under {area:1640}, takes Lydon's toxin if you carry it. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly on to the Crossroads, where the next guide starts."] = "{npc:3033} ile eğitim al. {area:1640} altındaki {area:2197} içinde bulunan {npc:3419}, üzerindeyse Lydon'un toksinini alır. Uçmadan önce wind rider ustasının kısa bir yürüyüş doğusundaki {npc:3024} ve {npc:4721}, sonraki rehberlerin yürüyüşlerinde yapılan iki görev verir; sonra sonraki rehberin başladığı Crossroads'a uç."
-	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly on to the Crossroads, where the next guide starts."] = "",
+	-- Step 32: Fly to Camp Taurajo
+	-- {area:378} Camp Taurajo
+	["Fly to {area:378}"] = "{area:378}'ya uç",
+	-- {npc:3033} Turak Runetotem · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof · {area:378} Camp Taurajo
+	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly direct to {area:378}, where the next guide starts."] = "",
 	-- {npc:3024} Tah Winterhoof · {quest:97538} Pigments for Paints · {area:464} Mirkfallon Lake
 	["{npc:3024}: {quest:97538}, the Mirkweed in {area:464} by Sun Rock"] = "{npc:3024}: {quest:97538}, Sun Rock yakınındaki {area:464} gölünde yetişen Mirkweed",
 	-- {npc:4721} Zangen Stonehoof · {quest:1195} The Sacred Flame · {zone:1440} Ashenvale
 	-- plural, as words: Laughing Sisters = {npc:4054} Laughing Sister
 	["{npc:4721}: {quest:1195}, the phial from {zone:1440}'s Laughing Sisters"] = "{npc:4721}: {quest:1195}, {zone:1440} bölgesindeki Laughing Sister'lardan çıkan şişe",
 
-	-- Step 35: Zeppelin to Orgrimmar
+	-- Step 33: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Zeppelin to {zone:1454}"] = "{zone:1454} zeplini",
 
-	-- Step 36: Orgrimmar
+	-- Step 34: Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454} uçuş ustası",
 
-	-- Step 37: Orgrimmar
+	-- Step 35: Orgrimmar
 	["Train before you fly on: the next guide flies from here."] = "Uçmadan önce eğitim al: sonraki rehber buradan uçar.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to the Crossroads"] = "Crossroads'a dönüş",
 	-- ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues, Watchmen and Shadow Mages hold the camps along the way; the Shadow Mages carry Lydon's Vials of Innocent Blood."] = "Drull ve {npc:2238}, {area:275} kalesinin avlu binalarında zincirlidir. Kilitleri için anahtar gerekir: {npc:2427} {item:3467} eşyasını, {npc:2428} de {item:3499} eşyasını taşır; ikisi de kalededir. Onları öldür, sonra iki kilidi de aç.\n{area:272} kasabasından {area:275} kalesine giderken güneydoğuya, tepelere doğru git. Yol boyunca kampları Rogue, Watchman ve Shadow Mage'ler tutar; Lydon'un Vials of Innocent Blood şişeleri Shadow Mage'lerdedir.",
 	-- ["Drull's ball and chain"] = "Drull'un gülle ve zinciri",
 	-- ["The Peasants work the fields south of the farmhouses.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "Peasant'lar çiftlik evlerinin güneyindeki tarlalarda çalışır.\nDikkat: kaçan bir köylü belediye binasına ulaşırsa {area:287} piyadeleri dahil çok sayıda düşman getirebilir; yavaşlatma, kökleme ya da benzeri etkiler kaçmalarını engeller. Kirin Tor Guard'lar (55) çiftliklerin kuzeyinde, Alterac'a çıkan yolda durur: tarlalardan ayrılma.",

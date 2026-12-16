@@ -105,6 +105,7 @@ local function buildFullArt(stage)
 	art.Glow:SetSize(76, 76)
 	art.Emblem = W.Tex(art, "ARTWORK", "emblem", "accent")
 	art.Emblem:SetSize(28, 28)
+	if W.SeasonalHat then art.Emblem.Hat = W.SeasonalHat(art, art.Emblem, 28) end
 	art.Badges = {}
 	for i, b in ipairs(FULL_BADGES) do
 		local pill = CreateFrame("Frame", nil, art)

@@ -32,13 +32,20 @@ return {
 	-- {npc:5396} Captain Pentigast · {zone:1443} Desolace
 	["{npc:5396}, if the first {zone:1443} visit didn't give it"] = "",
 
-	-- Step 5: Azore Aldamort
+	-- Step 5: Kreldig Ungor: The Karnitol Shipwreck
+	-- {npc:5638} Kreldig Ungor · {area:608} Nijel's Point · {item:6245} Karnitol's Satchel
+	-- plural, as words: Slitherblade Tidehunters = {npc:4716} Slitherblade Tidehunter
+	["{npc:5638} stands in the middle of {area:608}: {item:6245} drops occasionally from Slitherblade Tidehunters and Sea Witches on the north-west coast (optional)."] = "",
+	-- {npc:5638} Kreldig Ungor · {area:598} Sar'theris Strand
+	["{npc:5638}: optional drop on {area:598}"] = "",
+
+	-- Step 6: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:2405} Ethel Rethor · {zone:1443} Desolace
 	["{npc:11863}'s tower stands on the hill at the ruins of {area:2405}, west across the north of {zone:1443}."] = "La tour de {npc:11863} se dresse sur la colline aux ruines d'{area:2405}, à l'ouest en traversant le nord de {zone:1443}.",
 	-- {npc:11863} Azore Aldamort · {zone:1443} Desolace
 	["{npc:11863}, if the first {zone:1443} visit didn't take the sceptre back to him"] = "",
 
-	-- Step 6: Azore Aldamort
+	-- Step 7: Azore Aldamort
 	-- {zone:1443} Desolace · {area:2405} Ethel Rethor · {npc:11863} Azore Aldamort
 	-- was: ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the wreck."] = "Suivez la route vers l'ouest à travers le nord de {zone:1443} jusqu'aux ruines d'{area:2405}. La tour d'{npc:11863} se dresse sur la colline, sur le chemin de l'épave."
 	["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the coast."] = "",
@@ -47,18 +54,18 @@ return {
 	-- {npc:11863} Azore Aldamort · {zone:1443} Desolace
 	["{npc:11863}, if the first {zone:1443} visit didn't give it"] = "",
 
-	-- Step 7: Karnitol's Chest
+	-- Step 8: Karnitol's Chest
 	-- {npc:11863} Azore Aldamort
 	["The wrecked ship's chest lies just south-west of {npc:11863}'s tower."] = "Le coffre du navire échoué se trouve juste au sud-ouest de la tour d'{npc:11863}.",
 
-	-- Step 8: Claim Rackmore's Treasure!
+	-- Step 9: Claim Rackmore's Treasure!
 	-- {object:177787} Rackmore's Log · {object:35251} Karnitol's Chest · {zone:1443} Desolace
 	["{object:177787} lies beside {object:35251}, if you didn't take it on your first {zone:1443} visit. His silver key drops from the Drysnap crabs around the wreck; the golden one comes from the Slitherblade naga on the north-west coast, next."] = "Le {object:177787} se trouve à côté du {object:35251}, si vous ne l'avez pas pris lors de votre première visite à {zone:1443}. Sa clé en argent est lâchée par les crabes Claquesec autour de l'épave ; la clé en or provient des nagas Ondulame de la côte nord-ouest, ensuite.",
 	-- {object:177787} Rackmore's Log · {zone:1443} Desolace
 	["{object:177787}, if the first {zone:1443} visit didn't take it"] = "",
 	["Underwater"] = "Sous l'eau",
 
-	-- Step 9: Sar'theris Strand: kill these as you meet them
+	-- Step 10: Sar'theris Strand: kill these as you meet them
 	-- {area:598} Sar'theris Strand
 	["{area:598}: kill these as you meet them"] = "{area:598} : tuez-les au passage",
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle · {item:15766} Gem of the Serpent · {object:177673} Serpent Statue · {npc:12369} Lord Kragaru · {quest:6027} Book of the Ancients
@@ -71,49 +78,48 @@ return {
 	-- {item:15766} Gem of the Serpent · {object:177673} Serpent Statue
 	["{item:15766}, on the {object:177673}"] = "{item:15766}, sur la {object:177673}",
 
-	-- Step 10: Rackmore's Chest
+	-- Step 11: Rackmore's Chest
 	-- {object:177673} Serpent Statue
 	["Rackmore's chest lies just south-east of the {object:177673}."] = "Le coffre de Rackmore se trouve juste au sud-est de la {object:177673}.",
 
-	-- Step 12: Bibbly F'utzbuckle
+	-- Step 13: Bibbly F'utzbuckle
 	-- {area:2407} Kormek's Hut
 	["Follow the road south to {area:2407}."] = "Suivez la route vers le sud jusqu'à {area:2407}.",
 	-- {npc:11438} Bibbly F'utzbuckle · {zone:1443} Desolace
 	["{npc:11438}, if the first {zone:1443} visit didn't give it"] = "",
 
-	-- Step 13: Maraudine centaurs
+	-- Step 14: Maraudine centaurs
 	["Maraudine centaurs"] = "Centaures maraudine",
 	-- {area:607} Valley of Spears · {npc:11863} Azore Aldamort
 	["The Maraudine centaurs hold the {area:607} south-west of {npc:11863}'s tower; every kind drops the totems."] = "",
 
-	-- Step 14: Melizza Brimbuzzle
+	-- Step 15: Melizza Brimbuzzle
 	-- {npc:11863} Azore Aldamort · {area:607} Valley of Spears · {npc:12277} Melizza Brimbuzzle · {area:596} Kodo Graveyard
 	-- was: ["{npc:12277} is held in the centaur camp west of the graveyard. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277} est retenue au camp de centaures à l'ouest du cimetière. Libérez-la et gardez-la en vie à la sortie ; elle s'arrête près du cimetière.\nAttention : six centaures attaquent pendant l'escorte, et vous ne pouvez pas les éliminer avant : ils n'apparaissent que pendant l'escorte et arrivent liés. Dans les enregistrements des joueurs, 14 des 30 personnes qui l'ont prise ont échoué au moins une fois. Venez avec un ami, ou passez-la si vous êtes seul. Éliminer les centaures normaux sur le chemin avant de commencer aide."
 	["Head south from {npc:11863}'s tower into the {area:607}: {npc:12277} is held in the centaur camp west of the {area:596}. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "",
 	-- {npc:12277} Melizza Brimbuzzle
 	["escort {npc:12277} back toward the graveyard"] = "escortez {npc:12277} jusqu'au cimetière",
 
-	-- Step 15: Kodo Graveyard
+	-- Step 16: Kodo Graveyard
 	-- {npc:6019} Hornizz Brimbuzzle · {area:596} Kodo Graveyard · {npc:12277} Melizza Brimbuzzle · {object:176751} Kodo Bones
 	["{npc:6019} stands at the edge of the {area:596}, east of where {npc:12277} stops; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "",
 
-	-- Step 16: Flesh Picker
+	-- Step 17: Flesh Picker
 	-- {npc:217590} Flesh Picker · {area:596} Kodo Graveyard · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
 	["A {npc:217590} crawls about the {area:596}: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "Un {npc:217590} rampe dans {area:596} : ouvrez {item:213565} de {npc:217412} et utilisez son {item:213562} sur l'un d'eux. Ne le tuez pas.",
 	-- {item:213562} Bug Catching Net · {npc:217590} Flesh Picker · {item:213567} Flesh Picker Specimen
 	["{item:213562}, on a {npc:217590}: the {item:213567}"] = "{item:213562}, sur un {npc:217590} : {item:213567}",
 
-	-- Step 18: Hornizz Brimbuzzle
+	-- Step 19: Hornizz Brimbuzzle
 	-- {quest:6134} Ghost-o-plasm Round Up · {area:2657} Valley of Bones
 	-- plural, as words: Magrami Spectres = {npc:11560} Magrami Spectre · Magram Necrokhans = {npc:253274} Magram Necrokhan
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:6134}'s magnets draw the Magrami Spectres a few yards from the Magram Necrokhans and Corpsefeeders (45, elite) in the {area:2657}. Skip it if you are alone."] = "Ce sont des monstres élites : il est conseillé de former un groupe, cherchez des joueurs avec qui la faire. Les aimants de {quest:6134} attirent les Spectres magrami à quelques mètres des Nécrokhans magram et des Dévoreurs de cadavres (45, élites) dans la {area:2657}. Passez-la si vous êtes seul.",
 
-	-- Step 19: Gelkis Village
-	-- {area:606} Gelkis Village · {area:602} Mannoroc Coven · {npc:5397} Uthek the Wise · {zone:1443} Desolace
-	-- plural, as words: Crude Charms = {item:6079} Crude Charm
-	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes the Crude Charms from the first {zone:1443} visit."] = "",
+	-- Step 20: Gelkis Village
+	-- {area:606} Gelkis Village · {area:602} Mannoroc Coven · {npc:5397} Uthek the Wise · {quest:1382} Strange Alliance · {zone:1443} Desolace
+	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes {quest:1382} from the first {zone:1443} visit."] = "",
 
-	-- Step 20: Mannoroc Coven
+	-- Step 21: Mannoroc Coven
 	-- {area:602} Mannoroc Coven · {item:6252} Doomwarder Blood · {npc:5760} Lord Azrethoc
 	-- plural, as words: Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Felhound Brains = {item:6250} Felhound Brain · Nether Maidens = {npc:4679} Nether Maiden · Nether Wings = {item:6251} Nether Wing · Doomwarder Captains = {npc:4680} Doomwarder Captain
 	["Head south-east into the {area:602}: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop {item:6252}.\nCareful: Nether Sorceresses (39-40) stand beside the Doomwarder Captains, and {npc:5760}, a level 40 elite, walks the coven's middle among the Mage Hunters: pull mobs out to you. Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "",
@@ -127,19 +133,19 @@ return {
 	-- plural, as words: Doomwarder Captains = {npc:4680} Doomwarder Captain
 	["{item:6252}, from the Doomwarder Captains"] = "{item:6252}, sur les Capitaines de la Garde funeste",
 
-	-- Step 21: The Valley of Bones
+	-- Step 22: The Valley of Bones
 	-- {area:2657} Valley of Bones
 	["The {area:2657}"] = "{area:2657}",
 	-- {area:2657} Valley of Bones
 	-- plural, as words: Undead Ravagers = {npc:11561} Undead Ravager · Magram Necromancers = {npc:253272} Magram Necromancer
 	["East from the south end of the Coven into the western edge of the {area:2657}: Undead Ravagers roam the bone fields here, clear of Magram Necromancers (42-43) to the north-east and the level 45 elites further east. Pull the Ravagers out to you on the western edge."] = "",
 
-	-- Step 22: The ghost magnets
+	-- Step 23: The ghost magnets
 	["The ghost magnets"] = "Les aimants fantômes",
 	-- plural, as words: Magrami Spectres = {npc:11560} Magrami Spectre
 	["Magrami Spectres appear on the fields' eastern side; the Necrokhans and Corpsefeeders (45, elite) walk close by: keep the group together."] = "",
 
-	-- Step 25: Nijel's Point
+	-- Step 26: Nijel's Point
 	-- {area:608} Nijel's Point · {npc:5396} Captain Pentigast · {npc:5638} Kreldig Ungor · {npc:1182} Brother Anton
 	["Return to {area:608} (your Hearthstone is bound here): {npc:5396} stands at its south end, {npc:5638} in the middle, {npc:1182} to the north."] = "",
 	-- {npc:5637} Roetten Stonehammer · {zone:1455} Ironforge
@@ -147,7 +153,7 @@ return {
 	-- {npc:3980} Raleigh the Devout · {area:271} Southshore
 	["for {npc:3980} in {area:271}: keep it"] = "pour {npc:3980} à {area:271} : gardez-la",
 
-	-- Step 26: Fly to Theramore
+	-- Step 27: Fly to Theramore
 	["Fly to Theramore"] = "Volez jusqu'à Theramore",
 	["The next guide starts in Theramore."] = "Le guide suivant commence à Theramore.",
 

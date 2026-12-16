@@ -444,6 +444,7 @@ test('a FAQ file with a bad shape is refused with a line naming the file and the
 test('the shipped FAQ loads', () => {
 	const faq = loadFaq(FAQ_DIR);
 	assert.deepEqual(faq.find((e) => e.file === 'dungeons.md').commands, ['!dungeons', '!dung']);
+	assert.deepEqual(faq.find((e) => e.file === 'games.md').commands, ['!games', '!arcade', '!minigames']);
 	assert.deepEqual(faq.find((e) => e.file === 'gear.md').commands, ['!gear', '!upgrades']);
 	assert.deepEqual(faq.find((e) => e.file === 'pray.md').commands, ['!pray', '!faith']);
 });

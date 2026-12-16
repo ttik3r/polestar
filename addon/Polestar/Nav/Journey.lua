@@ -127,9 +127,9 @@ end
 -- end cannot be placed, or across continents without the planner. `budgeted`
 -- (the public API only) may answer nil, "busy": the planner's frame budget is
 -- spent, and no straight line stands in for it (second review P2).
-function Journey.Estimate(from, to, budgeted)
+function Journey.Estimate(from, to, budgeted, noHearth)
 	if Nav.EstimateTravel then
-		local s, why = Nav.EstimateTravel(from, to, budgeted)
+		local s, why = Nav.EstimateTravel(from, to, budgeted, noHearth)
 		if s then return s end
 		if why == "busy" then return nil, "busy" end
 	end
@@ -453,13 +453,14 @@ end
 -- not a stop: the leg after it is, so a follower's pin does not hop between
 -- path nodes as the route is planned again.
 local function stopAhead(t)
+	local T = Nav.travel
+	if T and T.CheckingBorder and T.CheckingBorder() then return nil end
 	local legs, ci = Nav.GetRoute()
 	if not (legs and ci) then return nil end
 	while ci < #legs and legs[ci].via do ci = ci + 1 end
 	local leg = ci < #legs and legs[ci]
 	local to = leg and leg.to
 	if not (to and to.c and to.wx and to.wy) then return nil end
-	local T = Nav.travel
 	local zone = T and T.ZoneOf and T.ZoneOf(to.map, to.c, to.wx, to.wy)
 	for _, map in ipairs({ to.map or false, zone or false, t.map }) do
 		local x, y = onMap(map, to.c, to.wx, to.wy)

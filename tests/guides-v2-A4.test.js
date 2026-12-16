@@ -68,6 +68,8 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		assert.ok(idx3661 >= 0 && idx8460 > idx3661, 'Darnassus/Rut\'theran hand-ins run before Felwood combat');
 		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 2942), '2942 The Morrow Stone accepted');
 		assert.ok(list.some(({ goal }) => goal.verb === 'turnin' && goal.quest === 2942), '2942 The Morrow Stone turned in');
+		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 7733), '7733 Improved Quality accepted on Feralas pass');
+		assert.ok(list.some(({ goal }) => goal.verb === 'turnin' && goal.quest === 7733), '7733 Improved Quality turned in at Feathermoon');
 		const step978 = fel.ast.steps.find((s) => s.goals.some((g) => g.verb === 'accept' && g.quest === 978));
 		assert.ok(step978, '978 accept step exists');
 		assert.ok(
@@ -76,12 +78,23 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		);
 	});
 
-	test('03-winterspring unifies Azshara 51-55, adds Later Satyr + Strange Sources, and pins elites', () => {
+	test('03-winterspring unifies Azshara 51-55, drops Pass 2 Felwood and 5534 bounces, visits Ravencrest once, and pins elites', () => {
 		const ws = readGuide('forever/alliance/50-60/03-winterspring.guide');
 		const list = allGoals(ws.ast);
-		for (const qid of [3601, 5534, 86746, 86796, 88812, 89038, 4906, 4842]) {
+		for (const qid of [3601, 86746, 86796, 88812, 89038, 4906, 4842, 5156, 5159, 5165, 5249, 86611, 4101]) {
 			assert.ok(list.some(({ goal }) => goal.quest === qid), `03-winterspring includes quest ${qid}`);
 		}
+		assert.ok(!list.some(({ goal }) => goal.quest === 5534), '03-winterspring drops 5534 Shattered Strand <-> Kim\'jael bounce');
+		// Direct Ratchet -> Gadgetzan flight: no Pass 2 Astranaar flight before Un'Goro.
+		const idxIslen = ws.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 5158));
+		const idxGad = ws.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'fly' && g.location === 'Gadgetzan'));
+		const idxAst = ws.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'fly' && g.location === 'Astranaar'));
+		assert.ok(idxIslen >= 0 && idxGad === idxIslen + 1 && idxAst > idxGad, 'flies straight Ratchet -> Gadgetzan without Pass 2 Felwood bounce');
+		// Single Ravencrest Monument visit: 89038 and 88812 back-to-back before Talrendis Point turn-in.
+		const idx89038 = ws.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'collect' && g.quest === 89038));
+		const idx88812 = ws.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'kill' && g.quest === 88812));
+		const idxTalTurn = ws.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 88809));
+		assert.ok(idx89038 >= 0 && idx88812 === idx89038 + 1 && idxTalTurn > idx88812, 'Ravencrest Monument visited once for 89038 and 88812');
 		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 88813 && goal.optional), '88813 stays optional');
 		assert.match(ws.text, /goto 58\.10,27\.77 r 12[\s\S]*collect 10717 quest 3601\.1/, '3601 pinned to eastern crates loop');
 		assert.match(ws.text, /goto 56\.2,20\.1 r 15[\s\S]*collect 235470 quest 86926\.1/, '86926.1 pinned away from Blackmaw Thrall');
@@ -104,17 +117,18 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		const g3501 = list.filter(({ goal }) => goal.quest === 3501);
 		assert.ok(g3501.length > 0 && g3501.every(({ goal }) => goal.optional), '3501 Kum\'isha stays optional');
 		assert.match(bs.text, /goto 63\.05,54\.34 r 20[\s\S]*goto 89\.34,50\.65 r 20[\s\S]*collect 11467 quest 4283\.1 optional/, '4283.1 keeps the safe worg medallion loop optional so players are not forced to farm 50 medallions');
-		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 4283 && !goal.optional), '4283 is still accepted at Morgan\'s Vigil so medallions track as you quest');
+		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 4283 && goal.optional), '4283 accept is optional so solo players never leak a dead quest slot');
 		assert.ok(!list.some(({ goal }) => goal.verb === 'abandon' && goal.quest === 4283), '4283 is never auto-abandoned');
-		const turnin4283Step = bs.ast.steps.find((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 4283));
+		const idx3825 = bs.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 3825));
+		const idx4283Loop = bs.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'collect' && g.quest === 4283));
+		const idx4283Turn = bs.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 4283));
+		assert.ok(idx3825 >= 0 && idx4283Loop === idx3825 + 1 && idx4283Turn === idx4283Loop + 1, 'optional 4283 worg loop sits right between Morgan\'s Vigil 3825 and 4283 turn-ins');
+		const turnin4283Step = bs.ast.steps[idx4283Turn];
 		assert.ok(turnin4283Step && turnin4283Step.goals.every((g) => g.quest === 4283) && (turnin4283Step.when || []).some((p) => p.k === 'complete' && !p.neg && p.q === 4283), '4283 turn-in sits in its own when complete 4283 step at Oralius');
 		assert.match(bs.text, /goto 57\.32,41\.66 r 15[\s\S]*interact 153556 quest 3701\.1/, '3701.1 pinned to southern Ruins of Thaurissan');
-		const aerieOut = bs.ast.steps.find((s) => s.title === 'Fly to Nethergarde Keep' && s.goals.some((g) => /Aerie Peak/.test(g.text || g.label || '')));
-		assert.ok(aerieOut, '01-burning-steppes has Aerie Peak departure after 2944 catch-up');
-		assert.ok((aerieOut.when || []).some((p) => p.k === 'zone' && !p.neg && p.name === 'The Hinterlands'), 'Aerie Peak departure stays active while in The Hinterlands');
-		assert.ok(!(aerieOut.when || []).some((p) => p.k === 'complete' && p.neg && p.q === 2944), 'Aerie Peak departure is not disabled when 2944 completes');
-		const ifOut2944 = bs.ast.steps.find((s) => s.title === 'Fly to Nethergarde Keep' && s.goals.some((g) => /Ironforge/.test(g.text || g.label || '')) && (s.when || []).some((p) => p.k === 'complete' && !p.neg && p.q === 2944));
-		assert.ok(ifOut2944 && (ifOut2944.when || []).some((p) => p.k === 'zone' && p.neg && p.name === 'The Hinterlands'), 'Ironforge 2944-complete departure does not trigger while still in The Hinterlands');
+		assert.ok(!bs.ast.steps.some((s) => (s.when || []).some((p) => p.k === 'group' && [].concat(p.q).includes(2944))), 'dead group 2944 Aerie Peak branches removed');
+		const nethFlights = bs.ast.steps.filter((s) => s.title === 'Fly to Nethergarde Keep');
+		assert.equal(nethFlights.length, 1, 'single clean Ironforge -> Nethergarde Keep flight');
 	});
 
 	test('04-western-plaguelands removes mid-guide bounces, orders 57-58 targets last, runs pre-Hyjal Kalimdor sweep, and keeps 6182-6186 out', () => {
@@ -124,8 +138,11 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		for (const qid of [6182, 6183, 6184, 6185, 6186, 6164]) {
 			assert.ok(!list.some(({ goal }) => goal.quest === qid), `04-wpl does not include ${qid}`);
 		}
-		for (const qid of [4808, 4809, 92859, 4864, 4441, 4442, 4507, 4508, 4510, 4906, 939, 5086, 5163]) {
+		for (const qid of [4808, 4809, 92859, 4864, 4507, 4508, 4510, 4906, 939, 5086]) {
 			assert.ok(list.some(({ goal }) => goal.quest === qid), `04-wpl pre-Hyjal sweep includes quest ${qid}`);
+		}
+		for (const qid of [4441, 4442, 5163]) {
+			assert.ok(!list.some(({ goal }) => goal.quest === qid), `04-wpl drops multi-flight bounce quest ${qid}`);
 		}
 		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 4901 && goal.optional), '4901 escort stays optional');
 		assert.match(wpl.text, /goto 67\.4,35\.2 r 15[\s\S]*kill 7439 quest 8464\.1/, '8464.1 pinned to western Winterfall entrance');
@@ -135,12 +152,15 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		const idx5149 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'accept' && g.quest === 5149));
 		assert.ok(idx5142 >= 0 && idx5149 >= idx5142, '5142 Little Pamela turned in before accepting 5149');
 		assert.ok(!list.some(({ goal }) => goal.quest === 5601), '5601 Sister Pamela omitted so 5142 Little Pamela stays open');
-		const idx6389 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 6389));
+		const idx5903 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 5903));
 		const idx5542_3 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.quest === 5542 && g.oi === 3));
-		const idx5781 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.quest === 5781 && g.oi === 1));
+		const idx5904 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 5904));
 		const idx6023 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.quest === 6023 && g.oi === 2));
-		assert.ok(idx6389 >= 0 && idx5542_3 > idx6389 && idx5781 > idx6389 && idx6023 > idx6389,
-			'5903-6389 runs before 5542.3, 5781.1, and 6023.2');
+		const idx6389 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 6389));
+		const idxFlySW = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'fly' && g.location === 'Stormwind'));
+		assert.ok(idx5903 >= 0 && idx5542_3 > idx5903, '5903 turns in before 5542.3 Frenzied Plaguehounds');
+		assert.ok(idx5904 > idx5542_3 && idx6023 === idx5904 + 1, '5904->6389 Termite Barrel runs on the single Northridge visit right beside 6023');
+		assert.ok(idx6389 > idx6023 && idx6389 < idxFlySW, '6389 turns in at Chillwind Camp before flying to Stormwind');
 		const g5225 = list.filter(({ goal }) => goal.quest === 5225);
 		assert.ok(g5225.length > 0 && g5225.every(({ goal }) => goal.optional), '5225 Soulwrath cauldron stays optional');
 		assert.match(wpl.text, /use 11833 quest 4507\.1 @43\.5,81\.0 map 1449/, '4507.1 lure uses crystal spell-focus location');
@@ -199,9 +219,12 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		assert.ok(!list.some(({ goal }) => goal.quest === 6606), 'Horde-only quest 6606 removed');
 		assert.ok(!sil.ast.steps.some((s) => s.zone === 'Azshara'), 'no Azshara revisit in 06-silithus');
 		assert.ok(sil.ast.steps[0].goals.some((g) => g.verb === 'accept' && g.quest === 93406), 'starts at Everlook Innkeeper Vizzie (93406)');
-		for (const qid of [93406, 969, 5163]) {
+		for (const qid of [93406, 969]) {
 			assert.ok(list.some(({ goal }) => goal.quest === qid), `06-silithus includes quest ${qid}`);
 		}
+		assert.ok(!list.some(({ goal }) => goal.quest === 5163), '06-silithus cuts 5163 3-flight detour');
+		const ruth = sil.ast.steps.find((s) => s.title === "Fly to Rut'theran Village");
+		assert.ok(ruth && !(ruth.when || []).some((p) => p.k === 'onquest' && [].concat(p.q).some((q) => q === 4508 || q === 4986)), 'Fly to Rut\'theran Village removes dead 4508/4986 conditions');
 		assert.ok(
 			sil.ast.steps.some((s) => s.title === "Fly to Marshal's Refuge" && (s.when || []).some((p) => p.k === 'zone' && p.neg && p.name === 'Winterspring')),
 			'Fallback flight to Marshal\'s Refuge from Azshara/Felwood preserved',

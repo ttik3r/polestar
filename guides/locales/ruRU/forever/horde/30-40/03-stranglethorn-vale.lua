@@ -120,7 +120,7 @@ return {
 	-- Step 18: Nesingwary's camp
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["{npc:718}: Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40"] = "",
+	["{npc:718} (Shadowmaw Panthers wait for the next Stranglethorn visit at 38-40)"] = "",
 
 	-- Step 19: Elder Stranglethorn Tigers
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
@@ -141,9 +141,7 @@ return {
 	-- Step 21: Nesingwary's camp
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40."] = "",
-	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
-	["{npc:717}: {npc:729} (37) waits for the next Stranglethorn visit at 39-40"] = "",
+	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) are picked up on the next Stranglethorn visit at 38-40."] = "",
 
 	-- Step 22: Thoroughly Scavenged Supplies
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words) · {quest:97328} Anything of Value · {area:102} Ruins of Zul'Kunda
@@ -183,17 +181,25 @@ return {
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992} out of the ruins and keep him alive: Lozgil takes the news once he is safe."] = "Выведите NPC {npc:268992} из руин и сохраните ему жизнь: Подгребай примет новости, когда он будет в безопасности.",
 
-	-- Step 27: Grom'gol
-	-- {object:3202} Grom'gol · {npc:2497} Nimboya · {area:35} Booty Bay
-	["Back south to {object:3202} to hand in {npc:2497}'s tusks before flying to {area:35}."] = "",
+	-- Step 27: The Vile Reef
+	-- {area:301} The Savage Coast · {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
+	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
+	["Underwater, outer western reef edge away from Gazban"] = "",
 
-	-- Step 28: Fly to Booty Bay
+	-- Step 28: Grom'gol
+	-- {object:3202} Grom'gol · {npc:2497} Nimboya · {npc:2519} Kin'weelay · {area:104} Vile Reef · {area:35} Booty Bay
+	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "",
+	-- {npc:729} Sin'Dall · {zone:1435} Swamp of Sorrows
+	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
+	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "",
+
+	-- Step 29: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "Летите: {area:35}",
 	-- {object:3202} Grom'gol
 	["{object:3202} flight master"] = "",
 
-	-- Step 29: Booty Bay
+	-- Step 30: Booty Bay
 	-- {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:4631} Wharfmaster Lozgil
 	["{npc:2495}'s shop is in the building east of the inn; {npc:2498} is on the inn's bottom floor, {npc:2496}, {npc:737} and {npc:773} upstairs beside the flight master. {npc:4631} stands on the pier."] = "Лавка NPC {npc:2495} – в здании к востоку от таверны; {npc:2498} на нижнем этаже таверны, {npc:2496}, {npc:737} и {npc:773} – наверху, рядом с распорядителем полетов. {npc:4631} стоит на пристани.",
 	-- {npc:2498} Crank Fizzlebub
@@ -204,25 +210,7 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil · {npc:268992} Zimmix Sputterspark
 	["{npc:4631}: {npc:268992} is safe"] = "{npc:4631}: {npc:268992} в безопасности",
 
-	-- Step 30: Fly to Grom'gol
-	-- {object:3202} Grom'gol
-	["Fly to {object:3202}"] = "Летите: {object:3202}",
-	-- {area:35} Booty Bay
-	["{area:35} flight master"] = "Распорядитель полетов: {area:35}",
-
-	-- Step 31: The Vile Reef
-	-- {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
-	["North-west of Grom'gol, swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
-	["Underwater, outer western reef edge away from Gazban"] = "",
-
-	-- Step 32: Grom'gol
-	-- {object:3202} Grom'gol · {area:104} Vile Reef · {area:35} Booty Bay · {area:392} Ratchet
-	["Back to {object:3202} to hand in the {area:104} tablet and clear your bags before flying south to {area:35} for the boat to {area:392}."] = "",
-	-- {zone:1435} Swamp of Sorrows · {zone:1445} Dustwallow Marsh · {zone:1443} Desolace · {npc:729} Sin'Dall
-	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther · Carnivorous Weeds = {npc:269175} Carnivorous Weed
-	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Enemies in the Water and the {zone:1435} run at 35-37 right after {zone:1445} and {zone:1443}; Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and Carnivorous Weeds wait for 39-40."] = "",
-
-	-- Step 34: Boat to Ratchet
+	-- Step 31: Boat to Ratchet
 	-- {area:392} Ratchet
 	["Boat to {area:392}"] = "",
 
@@ -233,6 +221,7 @@ return {
 	-- ["Dustwallow's quests are 35-38. Still below 36 after {object:3202}'s hand-ins? The Snapjaw Crocolisks (35-36) line the river just east of the camp, below the Mosh'Ogg hills: kill them until level 36, then walk back to the zeppelin tower. Leave the Mosh'Ogg ogres (36-37) above them alone."] = "Задания Пылевых топей 35-38 уровня. Все еще ниже 36 после сдачи заданий в месте {object:3202}? Кроколиски-хрустогрызы (35-36) лежат вдоль реки сразу к востоку от лагеря, ниже холмов Мош'Огг: убивайте их до 36 уровня, затем возвращайтесь к башне дирижаблей. Огров Мош'Огг (36-37) над ними не трогайте.",
 	-- ["East of the Mosh'Ogg hills, Shadowmaw Panthers (37-38) stalk the jungle towards the lake; the Stranglethorn Tigresses roam the same ground and now and then drop a pristine fang. Snapjaw Crocolisks line the river just west of the jungle; keep their skins for {npc:2495}. Careful: Shadowmaw Panthers (level 37-38) and Elder Shadowmaw Panthers (level 42-43) use Sneak while out of combat, so they remain hidden until you get near them; the 38s can be two over you: pull them one at a time and leave the Elders alone."] = "К востоку от холмов Мош'Огг тенебрюхие пантеры (37-38) крадутся по джунглям в сторону озера; там же бродят тигрицы Тернистой долины, с которых иногда падает безупречный клык. Кроколиски-хрустогрызы лежат вдоль реки сразу к западу от джунглей; сохраняйте их шкуры для NPC {npc:2495}. Осторожно: тенебрюхие пантеры (37-38 уровня) и старые тенебрюхие пантеры (42-43 уровня) вне боя используют Незаметность, поэтому не видны, пока вы не подойдете близко; 38-е могут быть на два уровня выше вас: выманивайте их по одному, а старых не трогайте.",
 	-- ["Elder tigers and Lashtail raptors"] = "Старые тигры и ящеры-кнутохвосты",
+	-- ["Fly to {object:3202}"] = "Летите: {object:3202}",
 	-- ["Follow the road north out of {object:3202}; Nesingwary's hunting camp sits on the hill north-east of the river. From here on, keep every page of {quest:338} you loot: {npc:716} asks for them later."] = "Идите по дороге на север из места {object:3202}; охотничий лагерь Эрнестуэя — на холме к северо-востоку от реки. С этого момента сохраняйте каждую страницу из книги «{quest:338}»: позже их попросит {npc:716}.",
 	-- ["Follow the road south to {area:35} at the southern tip of the vale and enter through the tunnel in the cliffs. Stay on the road: the jungle beside it is well above your level. {npc:2858}, the Horde flight master, waits on the upper deck."] = "Идите по дороге на юг к месту {area:35} на южной оконечности долины и войдите через туннель в скалах. Не сходите с дороги: джунгли рядом намного выше вашего уровня. {npc:2858}, распорядитель полетов Орды, ждет на верхней палубе.",
 	-- ["Green Hills pages"] = "Страницы «Зеленых холмов»",
@@ -264,6 +253,7 @@ return {
 	-- ["{area:102}: kill these as you meet them"] = "{area:102}: убивайте их по пути",
 	-- ["{area:2408} flight master"] = "Распорядитель полетов: {area:2408}",
 	-- ["{area:301}: kill these as you meet them"] = "{area:301}: убивайте их по пути",
+	-- ["{area:35} flight master"] = "Распорядитель полетов: {area:35}",
 	-- ["{item:277957}, from the Bloodscalp Scouts, Hunters and Mystics"] = "{item:277957} – с разведчиков, охотников и мистиков из племени Кровавого Скальпа",
 	-- ["{item:5852}, in {object:20691}"] = "{item:5852}, в объекте {object:20691}",
 	-- ["{npc:2464} stands in the middle of {object:3202}, {npc:2497} near the zeppelin tower, {npc:2465} beside the flight master."] = "{npc:2464} стоит в центре места {object:3202}, {npc:2497} — у башни дирижаблей, {npc:2465} — рядом с распорядителем полетов.",

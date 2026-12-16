@@ -44,7 +44,6 @@ return {
 
 	-- Step 8: Brackenwall Village
 	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4883} Krak · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
-	-- was: ["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}、{npc:4502}和{npc:4501}（在地下）都在村里；他们的任务目标在本次要去的{area:511}。"
 	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "{npc:4500}、{npc:4502}、{npc:4883}和{npc:4501}（在地下）都在村里。这趟要做的任务涉及血沼迅猛龙和{area:511}。",
 	-- {npc:4883} Krak · {quest:98192} Skin Careful, Skin Sharp
 	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "向{npc:4883}接取“{quest:98192}”，南下前往泥链营地的路上猎杀血沼迅猛龙",

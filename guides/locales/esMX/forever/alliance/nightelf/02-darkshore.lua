@@ -91,14 +91,14 @@ return {
 	-- Step 14: Auberdine
 	-- {npc:3693} Terenthis · {npc:3649} Thundris Windweaver
 	["{npc:3693}: for {npc:3649}, at the north end of the village"] = "{npc:3693}: para {npc:3649}, en el extremo norte del pueblo",
-	-- {npc:6301} Gorbold Steelhand · {zone:1439} Darkshore
-	["{npc:6301}, on the way north: the bay wrecks, on your next {zone:1439} visit"] = "{npc:6301}, de camino al norte: los naufragios de la bahía, en tu próxima visita a {zone:1439}",
-
-	-- Step 15: Auberdine
 	-- {npc:3701} Tharnariun Treetender
 	["{npc:3701}: the bears are on the loop ahead"] = "{npc:3701}: los osos están en el circuito que sigue",
+	-- {npc:6301} Gorbold Steelhand · {zone:1439} Darkshore
+	["{npc:6301}, on the way north: the bay wrecks, on your next {zone:1439} visit"] = "{npc:6301}, de camino al norte: los naufragios de la bahía, en tu próxima visita a {zone:1439}",
 	-- {npc:3649} Thundris Windweaver · {area:445} Cliffspring Falls
 	["{npc:3649}: his sample comes from the {area:445}, at the end of the next loop"] = "{npc:3649}: su muestra viene de {area:445}, al final del siguiente circuito",
+
+	-- Step 15: Auberdine
 	["Fill the tube at the moonwell in the village"] = "Llena el tubo en el pozo de la luna del pueblo",
 
 	-- Step 16: Cerellean Whiteclaw
@@ -166,51 +166,58 @@ return {
 	["West along the north shore: the {quest:4725} lies on the beach north of {quest:954}, among Reef Crawlers and Greymist Warriors (15). Then south-west down to {area:442}."] = "Al oeste por la orilla norte: la {quest:4725} está en la playa al norte de {quest:954}, entre reptadores de arrecife y guerreros Brumagris (15). Luego baja al suroeste hasta {area:442}.",
 
 	-- Step 29: Auberdine
+	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston · {zone:1453} Stormwind
+	["{npc:3649}: for {npc:1646} in {zone:1453}, on the walk from the boat"] = "{npc:3649}: para {npc:1646} en {zone:1453}, en la caminata desde el barco",
+
+	-- Step 30: Thundris Windweaver
+	-- {npc:3649} Thundris Windweaver · {quest:4763} The Blackwood Corrupted · {zone:1439} Darkshore
+	-- was: ["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell in the middle of the village now."] = "Desde el nivel 15, {npc:3649} también tiene {quest:4763}: sus muestras vienen del campamento Bosque Negro del norte en tu próxima visita a {zone:1439}. Llena ahora su cuenco en el pozo de la luna del centro del pueblo."
+	["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell as you walk south through the village."] = "",
+
+	-- Step 31: Elisa Steelhand
+	["talk to the trainer"] = "habla con el instructor",
+
+	-- Step 32: Kurdram Stonehammer
+	-- {npc:6297} Kurdram Stonehammer · {npc:6300} Elisa Steelhand · {quest:97948} Camping 101: Mining
+	["{npc:6297}, beside {npc:6300}: {quest:97948}"] = "{npc:6297}, junto a {npc:6300}: {quest:97948}",
+
+	-- Step 33: Jenna Lemkenilli
+	-- {npc:11037} Jenna Lemkenilli · {npc:6300} Elisa Steelhand · {quest:97941} Camping 101: Engineering
+	["{npc:11037}, beside {npc:6300}: {quest:97941}"] = "{npc:11037}, junto a {npc:6300}: {quest:97941}",
+
+	-- Step 34: Auberdine
 	-- {npc:3657} Sentinel Elissa Starbreeze · {npc:3693} Terenthis · {area:444} Tower of Althalaxx · {zone:1439} Darkshore
 	["{npc:3657}, beside {npc:3693}: for Balthule at the {area:444}, on your next {zone:1439} visit"] = "{npc:3657}, junto a {npc:3693}: para Balthule en {area:444}, en tu próxima visita a {zone:1439}",
 	-- {npc:3701} Tharnariun Treetender · {npc:6788} Den Mother · {zone:1439} Darkshore
 	["{npc:3701}: the {npc:6788}, on your next {zone:1439} visit"] = "{npc:3701}: la {npc:6788}, en tu próxima visita a {zone:1439}",
 	-- {npc:3583} Barithras Moonshade · {area:445} Cliffspring Falls · {zone:1439} Darkshore
 	["{npc:3583}: the cave by the {area:445}, on your next {zone:1439} visit"] = "{npc:3583}: la cueva junto a {area:445}, en tu próxima visita a {zone:1439}",
-	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston · {zone:1453} Stormwind
-	["{npc:3649}: for {npc:1646} in {zone:1453}, on the walk from the boat"] = "{npc:3649}: para {npc:1646} en {zone:1453}, en la caminata desde el barco",
 
-	-- Step 30: Elisa Steelhand
-	["talk to the trainer"] = "habla con el instructor",
-
-	-- Step 31: Kurdram Stonehammer
-	-- {npc:6297} Kurdram Stonehammer · {npc:6300} Elisa Steelhand · {quest:97948} Camping 101: Mining
-	["{npc:6297}, beside {npc:6300}: {quest:97948}"] = "{npc:6297}, junto a {npc:6300}: {quest:97948}",
-
-	-- Step 32: Jenna Lemkenilli
-	-- {npc:11037} Jenna Lemkenilli · {npc:6300} Elisa Steelhand · {quest:97941} Camping 101: Engineering
-	["{npc:11037}, beside {npc:6300}: {quest:97941}"] = "{npc:11037}, junto a {npc:6300}: {quest:97941}",
-
-	-- Step 33: Thundris Windweaver
-	-- {npc:3649} Thundris Windweaver · {quest:4763} The Blackwood Corrupted · {zone:1439} Darkshore
-	["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell in the middle of the village now."] = "Desde el nivel 15, {npc:3649} también tiene {quest:4763}: sus muestras vienen del campamento Bosque Negro del norte en tu próxima visita a {zone:1439}. Llena ahora su cuenco en el pozo de la luna del centro del pueblo.",
+	-- Step 35: Auberdine Moonwell
+	-- {item:12346} Empty Cleansing Bowl · {npc:10219} Gwennyth Bly'Leggonde
+	["Fill the {item:12346} at the moonwell in the middle of the village before heading south to {npc:10219}."] = "",
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
 	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}: llena {item:12346} en {object:174795}",
 
-	-- Step 34: Anaya's Pendant
+	-- Step 37: Anaya's Pendant
 	-- {area:447} Ameth'Aran · {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
 	["From level 15: south-east to the {area:447} ruins for {item:5382} before the boat.\nCareful: {npc:3667} (16) walks the ruins: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "",
 	-- {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner
 	["{item:5382}: {npc:3667}'s ghost walks the ruins"] = "{item:5382}: el fantasma de {npc:3667} recorre las ruinas",
 
-	-- Step 35: Cerellean Whiteclaw
+	-- Step 38: Cerellean Whiteclaw
 	-- {npc:3644} Cerellean Whiteclaw
 	["{npc:3644} waits where the pier meets the shore, on the way to the boat."] = "{npc:3644} espera donde el muelle se une con la orilla, de camino al barco.",
 
-	-- Step 36: Boat to Stormwind Harbor
+	-- Step 39: Boat to Stormwind Harbor
 	-- {area:17203} Stormwind Harbor
 	["Boat to {area:17203}"] = "Barco al {area:17203}",
 
-	-- Step 37: Manifest Clerk Philmor
+	-- Step 40: Manifest Clerk Philmor
 	-- {npc:268511} Manifest Clerk Philmor · {npc:483} Elaine Trias · {object:2096} Trade District
 	["Off the boat, {npc:268511} stands on the harbor: his shipment goes to {npc:483}' cheese shop in the {object:2096}, beside the flight master."] = "Al bajar del barco, {npc:268511} está en el puerto: su envío va a la quesería de {npc:483} en {object:2096}, junto al maestro de vuelo.",
 
-	-- Step 38: Stormwind flight master
+	-- Step 41: Stormwind flight master
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Maestro de vuelo de {zone:1453}",
 	-- {npc:483} Elaine Trias
@@ -218,7 +225,7 @@ return {
 	-- {object:460004} Gatehouse Door (no name in this language: may be words)
 	["Up the stairs in her shop: leave the shipment at the {object:460004}"] = "Sube la escalera de su tienda: deja el envío en {object:460004}",
 
-	-- Step 39: Baros Alexston
+	-- Step 42: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square · {object:2096} Trade District · {zone:1436} Westfall · {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["{npc:1646} stands in {object:2098}, west of the {object:2096}: his compass is in his old house in {zone:1436}, on the way. His reply to {npc:3649} goes back to {area:442} with you."] = "{npc:1646} está en {object:2098}, al oeste de {object:2096}: su brújula está en su vieja casa de {zone:1436}, de camino. Su respuesta para {npc:3649} vuelve contigo a {area:442}.",
 	-- {npc:1646} Baros Alexston · {npc:3649} Thundris Windweaver
@@ -226,23 +233,23 @@ return {
 	-- {npc:1646} Baros Alexston · {quest:97926} Making Do · {npc:3649} Thundris Windweaver · {zone:1439} Darkshore
 	["{npc:1646}: {quest:97926}, for {npc:3649} on your next {zone:1439} visit"] = "{npc:1646}: {quest:97926}, para {npc:3649} en tu próxima visita a {zone:1439}",
 
-	-- Step 40: Woo Ping
+	-- Step 43: Woo Ping
 	-- {spell:202} Two-Handed Swords · {npc:11867} Woo Ping · {object:2096} Trade District
 	["While you're here: learn {spell:202} from {npc:11867} ({object:2096}, 10 silver); two-handers level a Warrior fastest."] = "Ya que estás aquí: aprende {spell:202} con {npc:11867} ({object:2096}, 10 de plata); con armas de dos manos un guerrero sube de nivel más rápido.",
 
-	-- Step 41: Woo Ping
+	-- Step 44: Woo Ping
 	-- {npc:11867} Woo Ping · {object:2096} Trade District
 	["While you're here: learn Swords from {npc:11867} ({object:2096}, 10 silver); a sword in the main hand levels a Rogue steadily."] = "Ya que estás aquí: aprende Espadas con {npc:11867} ({object:2096}, 10 de plata); una espada en la mano principal hace subir de nivel a un pícaro a buen ritmo.",
 
-	-- Step 42: Druid trainer
+	-- Step 45: Druid trainer
 	["Druid trainer"] = "Instructor de druidas",
 	-- {npc:5504} Sheldras Moontree · {zone:1453} Stormwind · {area:87} Goldshire
 	["{npc:5504} in {zone:1453}; {area:87} has no druid trainer"] = "{npc:5504} en {zone:1453}; {area:87} no tiene instructor de druidas",
 
-	-- Step 44: Class trainer
+	-- Step 47: Class trainer
 	["Class trainer"] = "Instructor de clase",
 
-	-- Step 45: Shaman trainer
+	-- Step 48: Shaman trainer
 	["Shaman trainer"] = "Instructor de chamanes",
 	-- {npc:257446} Teo Hammerstorm · {zone:1426} Dun Morogh · {area:87} Goldshire
 	["{npc:257446} in {zone:1426}; {area:87} has no shaman trainer"] = "{npc:257446} en {zone:1426}; {area:87} no tiene instructor de chamanes",
@@ -253,6 +260,7 @@ return {
 	-- ["Blackwood Pathfinders and Windtalkers hold the camp south-east of {area:442}.\nCareful: the Windtalkers (13-14) cast from range and the furbolgs stand in pairs: pull them one at a time."] = "Los Abrecaminos Bosque Negro y los Hablavientos ocupan el campamento al sureste de {area:442}.\nCuidado: los Hablavientos (13-14) lanzan hechizos a distancia y los fúrbolgs están en parejas: atráelos de uno en uno.",
 	-- ["Careful: {npc:3667} (16) is over you: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "Cuidado: {npc:3667} (16) está por encima de ti: atráela sola con la salud llena. {npc:2184}, una rara (17), también recorre las ruinas: déjala tranquila.",
 	-- ["Climb the eastern mountains east of {area:447}; the {object:175524} sits on a ledge."] = "Sube a las montañas al este de {area:447}; el {object:175524} está en una cornisa.",
+	-- ["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell in the middle of the village now."] = "Desde el nivel 15, {npc:3649} también tiene {quest:4763}: sus muestras vienen del campamento Bosque Negro del norte en tu próxima visita a {zone:1439}. Llena ahora su cuenco en el pozo de la luna del centro del pueblo.",
 	-- ["Into {area:148}"] = "Hacia {area:148}",
 	-- ["North along the hills to {npc:3650}, then west down to {area:442}."] = "Al norte por las colinas hasta {npc:3650}, luego al oeste, bajando hasta {area:442}.",
 	-- ["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {object:17183} stands by the road west of the ruins; a {quest:4723} lies on the shore on the way to him."] = "Al norte por las colinas. {npc:3650} espera en las ruinas de {quest:954}; las llenan grells salvajes y duendes viles, y los sátiros Deth'ryll ocupan el borde este. {object:17183} está junto al camino al oeste de las ruinas; un {quest:4723} yace en la orilla, de camino hacia él.",

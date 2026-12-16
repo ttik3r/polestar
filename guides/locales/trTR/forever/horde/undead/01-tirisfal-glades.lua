@@ -517,16 +517,19 @@ return {
 	-- {npc:246378} Danitha Morr
 	["{npc:246378}, inside the keep"] = "{npc:246378}, kalenin içinde",
 
-	-- Step 90: The Undercity
-	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter · {item:6284} Runes of Summoning · {npc:4606} Aelthalyste · {object:36070} War Quarter · {npc:4568} Anastasia Hartwell
-	["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661}, {area:153}'ın altında, zeplin kulelerinin yanında. {npc:5675} {object:36082}'da: yanındaki çağırma dairesinin üzerinde {item:6284}'ı kullan ve voidwalker'ı yen. {npc:4606} {object:36070}'da. {npc:4568} da {object:36082}'da.",
-
-	-- Step 92: Brill
+	-- Step 90: Brill
 	-- {npc:2132} Carolai Anise
 	["{npc:2132}, inside"] = "{npc:2132}, içeride",
-	-- {area:159} Brill · {zone:1421} Silverpine Forest
-	["The next guide walks south from {area:159} into {zone:1421}."] = "Sonraki rehber {area:159}'den güneye, {zone:1421}'a yürüyor.",
+
+	-- Step 91: The Undercity
+	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {zone:1421} Silverpine Forest · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter · {item:6284} Runes of Summoning · {npc:4606} Aelthalyste · {object:36070} War Quarter · {npc:4568} Anastasia Hartwell
+	-- was: ["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661}, {area:153}'ın altında, zeplin kulelerinin yanında. {npc:5675} {object:36082}'da: yanındaki çağırma dairesinin üzerinde {item:6284}'ı kullan ve voidwalker'ı yen. {npc:4606} {object:36070}'da. {npc:4568} da {object:36082}'da."
+	["{object:1661} is under the {area:153}, beside the zeppelin towers, on the way south into {zone:1421}. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "",
+	-- {area:1497} Undercity · {zone:1421} Silverpine Forest
+	["The next guide walks south from the {area:1497} into {zone:1421}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Dry Branches, {area:159}'in güneybatı kenarı çevresinde yerde duruyor.",
+	-- ["The next guide walks south from {area:159} into {zone:1421}."] = "Sonraki rehber {area:159}'den güneye, {zone:1421}'a yürüyor.",
+	-- ["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661}, {area:153}'ın altında, zeplin kulelerinin yanında. {npc:5675} {object:36082}'da: yanındaki çağırma dairesinin üzerinde {item:6284}'ı kullan ve voidwalker'ı yen. {npc:4606} {object:36070}'da. {npc:4568} da {object:36082}'da.",
 }

@@ -1146,8 +1146,8 @@
 						"quest": 4061,
 						"goal": "accept"
 					},
-					"note": "the WANTED poster, the first Kargath stop (~51)",
-					"gate": 54
+					"note": "the WANTED poster, the first Kargath stop (~54+)",
+					"gate": 54.7
 				}
 			],
 			"run": {

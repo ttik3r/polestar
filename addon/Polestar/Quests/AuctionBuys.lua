@@ -36,16 +36,19 @@
 --      crates below that chance do not count. A chance the data does not know
 --      (0) is left out. An item the quest database knows no source
 --      for is judged by the Codex (loaded for it, never in combat): listed
---      when a profession makes it, or when the guide's goal for it stands at
---      an auctioneer; left out otherwise (a container, a quest or a gift the
---      guide already has a way to).
+--      when a profession makes it, when the guide's goal for it stands at
+--      an auctioneer, or when the Codex knows no source for it either (a
+--      fished item) and Materials.Price has a price for it (the auction
+--      house has had it); left out otherwise (a container, a quest or a
+--      gift the guide already has a way to, or no price yet).
 --
 --   AuctionBuys.On()
 --   AuctionBuys.List(scope) -> list, pending   scope "guide" (the running guide's quests) | "all"
 --       list: { { item, name, need, have, count, quests = { { id, title } }, why, kills, skill }, ... }
 --       in guide order, then log order; why "farm" (kills: the farm's kills or loots on average),
 --       "gather" (skill: the gathering skill line the character lacks), "made" (a profession makes
---       it), "ah" (the guide's goal stands at an auctioneer). pending: an item still waits on the
+--       it), "ah" (the guide's goal stands at an auctioneer), "listed" (no known source, and a price
+--       source has seen it at the auction house). pending: an item still waits on the
 --       client or the Codex. AUCTION_BUYS_CHANGED(arrived, same) fires once a burst of changes is over;
 --       arrived: something a judgement waited for came (an item, the quest database, the Codex);
 --       same: every list handed out before or during the burst reads the same now.
@@ -187,7 +190,7 @@ local function atAuctioneer(goal, X)
 	return false
 end
 
--- An item the quest database knows no source for: "made" | "ah" | false | nil (the Codex waits).
+-- An item the quest database knows no source for: "made" | "ah" | "listed" | false | nil (the Codex waits).
 local function sourceless(id, goal)
 	local X = ns.Codex
 	if not (X and X.IsLoaded and X.Item) then return false end
@@ -200,9 +203,14 @@ local function sourceless(id, goal)
 	end
 	if atAuctioneer(goal, X) then return "ah" end
 	local item = X.Item(id)
-	for _, s in ipairs(item and item.sources or {}) do
+	local sources = item and item.sources or {}
+	for _, s in ipairs(sources) do
 		if s.type == "craft" then return "made" end
 	end
+	-- No source anywhere (a fished item, #6426): listed once a price source has seen it at the
+	-- auction house. MATERIALS_PRICES judges again when a price comes.
+	local M = ns.Materials
+	if #sources == 0 and M and M.Price and M.Price(id, 1) then return "listed" end
 	return false
 end
 

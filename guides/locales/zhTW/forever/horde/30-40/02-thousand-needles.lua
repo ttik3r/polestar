@@ -148,8 +148,6 @@ return {
 	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "",
 	-- {npc:4452} Kravel Koalbeard · {quest:1111} Wharfmaster Dizzywig · {area:392} Ratchet
 	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "",
-	-- {npc:4454} Fizzle Brassbolts · {zone:1418} Badlands
-	["{npc:4454}: his letter goes to Martek in the {zone:1418}, at 39"] = "{npc:4454}：他的信要交給{zone:1418}的馬特克，39級時",
 	-- {npc:4630} Pozzik · {area:392} Ratchet
 	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "",
 
@@ -178,8 +176,8 @@ return {
 	["{npc:5641} and {npc:4498}"] = "{npc:5641}和{npc:4498}",
 
 	-- Step 32: Extinguished Campfire
-	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire (no name in this language: may be words) · {npc:11438} Bibbly F'utzbuckle · {area:603} Sargeron
-	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it on your walk back south-west from {area:603}."] = "",
+	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire (no name in this language: may be words) · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:603} Sargeron
+	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it at {area:2407} on your walk north-east to {area:603}."] = "",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire (no name in this language: may be words)
 	["{quest:79229}: the {object:417353}"] = "",
 
@@ -205,24 +203,24 @@ return {
 	-- {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
 	["{npc:4498}: {item:6441} at {area:603}, next"] = "",
 
-	-- Step 37: Sargeron
+	-- Step 37: Kormek's Hut
+	-- {area:597} Ghost Walker Post · {area:603} Sargeron · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
+	["On your walk north-east from {area:597} toward {area:603}, {npc:11438} waits beside {area:2407} right on the way."] = "",
+	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
+	["{npc:11438}: for Tokal in {area:35}, next guide"] = "",
+
+	-- Step 38: Sargeron
 	-- {area:603} Sargeron
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue
-	["North-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
+	["Continue north-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
 
-	-- Step 38: Sargeron: Shadowstalker Scalp
+	-- Step 39: Sargeron: Shadowstalker Scalp
 	-- {item:6441} Shadowstalker Scalp · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
 	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "",
 	-- {item:6441} Shadowstalker Scalp
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
 	["{item:6441}, from Hatefury Shadowstalkers"] = "",
-
-	-- Step 39: Kormek's Hut
-	-- {area:603} Sargeron · {area:597} Ghost Walker Post · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
-	["South-west from {area:603} towards {area:597}: {npc:11438} waits beside {area:2407} right on the way."] = "",
-	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
-	["{npc:11438}: for Tokal in {area:35}, next guide"] = "",
 
 	-- Step 40: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:5600} Khan Dez'hepah · {zone:1443} Desolace
@@ -354,6 +352,7 @@ return {
 	-- ["{npc:3428}'s {quest:1145} needed level 29 on the last guide's Crossroads stop: take it now, on a short flight to the Crossroads and back."] = "{npc:3428}的{quest:1145}在上一份指南到十字路口時需要29級：現在接取，短程飛去十字路口再飛回來。",
 	-- ["{npc:3428}: for {npc:4485} in {zone:1454}"] = "{npc:3428}：交給{zone:1454}的{npc:4485}",
 	-- ["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, later on the route"] = "{npc:4452}：他的零件訂單要送給{area:392}的{quest:1111}，在後面的路線上",
+	-- ["{npc:4454}: his letter goes to Martek in the {zone:1418}, at 39"] = "{npc:4454}：他的信要交給{zone:1418}的馬特克，39級時",
 	-- ["{npc:4485} stands in the {object:172958}."] = "{npc:4485}站在{object:172958}。",
 	-- ["{npc:4630}: for Gazlowe in {area:392}, later on the route"] = "{npc:4630}：交給{area:392}的加茲魯維，路線後面會去",
 	-- ["{npc:4671}, on the way south"] = "{npc:4671}，在南下的路上",

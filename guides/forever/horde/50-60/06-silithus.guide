@@ -10,6 +10,7 @@ pitch Gadgetzan first, then Silithus, Un'Goro and back to Tanaris and Orgrimmar.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Added here: Dearest Natalia (8304).
+# Hearthstone: stays bound from earlier (Everlook or Orgrimmar), not Cenarion Hold: Silithus's loops return on mount and the exit flies to Orgrimmar.
 # Left out: Little Pamela (5142).
 # Moved out (2026-11-20): the Western and Eastern Plaguelands block (the Bulwark cauldrons to Mission Accomplished!,
 # Unfinished Business, Andorhal's towers and Chromie, Tirion's hunts and Redemption, Mercutio) went to 50-60/05's single
@@ -44,6 +45,13 @@ step Gaeriyan
   use 11243
   accept 3913
 
+step Gaeriyan
+  when onquest 3913
+  tip Alive again in the graveyard just east of Gadgetzan, use A Conspicuous Gravestone right beside you before riding into town. Linken's sword goes back to Linken in Un'Goro: keep it.
+  turnin 3913                         -- A Conspicuous Gravestone
+  accept 3914
+  note Linken's Sword goes back to Linken in Un'Goro: keep it.
+
 step Sprinkle
   when onquest 5163
   tip Only if you carry Umi's third prank: Sprinkle stands in Gadgetzan.
@@ -69,13 +77,6 @@ step Alchemist Pestlezugg
   accept 4507                         -- Inside
 
 # ---------------------------------------------------------------- Tanaris
-
-step Gaeriyan
-  when onquest 3913
-  tip Alive again, go to A Conspicuous Gravestone in the graveyard just east of Gadgetzan and use it: it takes the quest. Linken's sword goes back to Linken in Un'Goro: keep it.
-  turnin 3913                         -- A Conspicuous Gravestone
-  accept 3914
-  note Linken's Sword goes back to Linken in Un'Goro: keep it.
 
 step Marvon Rivetseeker
   when complete 3444
@@ -123,11 +124,13 @@ step Layo Starstrike
   accept 1126
 
 step Cenarion Hold
-  tip Ride west from Valor's Rest to the walled hold in the middle of the desert. Beetix Ficklespragg stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
+  tip Ride west from Valor's Rest to the walled hold in the middle of the desert. Beetix Ficklespragg stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take Bor Wildmane's Secret Communication and Commander Mar'alith's Dearest Natalia now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps.
   accept 8277                         -- Beetix Ficklespragg
   turnin 8276                         -- Windcaller Proudhorn
   accept 8280
   accept 8284                         -- Geologist Larksbane
+  accept 8318                         -- Bor Wildmane, on the west side of the Hold
+  accept 8304                         -- Commander Mar'alith
   getfp "Cenarion Hold"
 
 step Calandrath
@@ -207,8 +210,6 @@ step Sandy Cookbook
 
 step Cenarion Hold
   tip Beetix and Noggle Ficklespragg stand upstairs in their building: go up inside, the arrow cannot tell the floors apart.
-  accept 8318                         -- Bor Wildmane, on the west side of the Hold
-  accept 8304                         -- Commander Mar'alith
   turnin 8281                         -- Windcaller Proudhorn
   turnin 8278                         -- Beetix Ficklespragg
   accept 8282                         -- Noggle Ficklespragg

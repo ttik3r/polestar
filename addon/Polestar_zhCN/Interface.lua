@@ -1479,6 +1479,7 @@ L["Click to unpin it from Free mode"] = "点击将其从自由模式中取消置
 L["Click to make it Free mode's first quest"] = "点击让自由模式优先处理此任务"
 
 -- Quests/Tooltips.lua
+L["Use %s on %s"] = "使用%s（目标：%s）"
 L["Starts a quest"] = "开始任务"
 L["%d/%d (not accepted)"] = "%d/%d（未接受）"
 
@@ -2191,6 +2192,8 @@ L["Require Ctrl+Alt-click"] = "需要Ctrl+Alt+点击"
 L["Use Ctrl+Alt-click for Lookup instead of Alt-click. This replaces Ctrl+Alt-click item marking; the marking keys still work."] = "查询改用Ctrl+Alt+点击，而非Alt+点击。这会替代Ctrl+Alt+点击标记物品的功能；标记按键仍然可用。"
 
 -- Dungeons/Dungeons.lua
+L["Go down to the Underbelly and follow the sewer pipe in Cantrips & Crows to the portal."] = "进入达拉然下水道，沿“咒语和乌鸦”里的管道前往传送门。"
+L["Open the Sewer Grate with the Dalaran Sewer Key, then follow the pipe to the portal. One key opens it for the group."] = "用达拉然下水道钥匙打开下水道格栅，沿管道前往传送门。整个小队只需一把钥匙。"
 L["Dungeon quests, bosses and entrances"] = "地下城任务、首领和入口"
 L["Dungeons"] = "地下城"
 L["A page per dungeon and raid: every quest with where to get it, its chain and rewards, the bosses and the entrance."] = "每个地下城和团队一页：所有任务及其获取地点、任务链和奖励，以及首领和入口。"
@@ -2233,8 +2236,8 @@ L["Comes back at %s with %s: %s"] = "在%s带着%s回来：%s"
 L["Left out because you skipped them: %s"] = "因你跳过了相关任务，路线略过：%s"
 L["%s needs %s: its page has a guide to it."] = "%s 需要 %s，可在该地下城页面查看对应的指南。"
 L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "打完后，回到「地下城」窗口点击「交还任务」。之前勾选的地下城会保留。"
--- L["Quest log at start: %d/%d, estimated peak %d."] = ""
--- L["You may need more room at step %d (%s)."] = ""
+L["Quest log at start: %d/%d, estimated peak %d."] = "开始时任务日志已用 %d/%d 格，预计最多占用 %d 格。"
+L["You may need more room at step %d (%s)."] = "到步骤 %d（%s）时，可能得在任务日志里多留些空位。"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -2376,6 +2379,7 @@ L["Crafting"] = "制造"
 L["Paired guides"] = "配对指南"
 
 -- UI/GuideFrame.lua
+L["Progress includes skipped steps and steps completed out of order."] = "进度包含已跳过和未按顺序完成的步骤。"
 L["Left out: %s"] = "此处略过：%s"
 L["Points the arrow at every quest ready to hand in."] = "箭头会指向所有可交还的任务。"
 L["Location"] = "位置"
@@ -3299,6 +3303,7 @@ L["Polestar Guides is turned off in the AddOns list, so Polestar has no guides t
 L["Part of Polestar is turned off in the AddOns list (%s), so its settings cannot open. Turn it on for all your characters and reload?"] = "插件列表中停用了部分 Polestar 组件（%s），无法打开对应设置。要为所有角色启用这些组件并重载界面吗？"
 
 -- UI/Options.lua
+L["Suggest using the Hearthstone item when it saves travel time. Astral Recall follows Class teleports."] = "若能节省时间，提示使用物品“炉石”。星界传送由“职业传送”设置控制。"
 L["Dungeon quests you pass"] = "顺路接地下城任务"
 L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = "路过任务给予者时，顺手接取地下城任务或任务链的第一步。地下城等级最多比你高10级，且任务日志至少要空出5格。"
 L["Hide the pins with the guide"] = "随指南隐藏地图标记"
@@ -5417,7 +5422,7 @@ L["Class looks"] = "职业皮肤"
 L["Pick a theme for every Polestar window: Polestar looks, Class looks, or the game's own WoW Forever, Blizzard and Classic art. Style, compact mode and background colours work across all of them."] = "为所有 Polestar 窗口选择主题。可选 Polestar 皮肤、职业皮肤，或游戏自带的无限服、暴雪和经典旧世美术风格。所有主题均支持调整样式、紧凑模式和背景颜色。"
 L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."] = "为所有 Polestar 窗口选择纯色背景，或保留“皮肤默认”以匹配当前主题。点击“背景”旁的色块可自定义颜色。"
 L["Muted text"] = "淡色文字"
--- L["Old looks"] = ""
+L["Old looks"] = "旧版皮肤"
 L["Older Polestar looks and skins from other addons. A click puts one on; right-click goes back to the default look."] = "可选用 Polestar 的旧版外观或其他插件提供的皮肤。点击应用，右键点击恢复默认外观。"
 
 -- UI/Looks/GuideWindow.lua
@@ -6083,6 +6088,7 @@ L["Play next"] = "玩下一个"
 L["Start"] = "开始"
 L["Other guides"] = "其他指南"
 L["Review %d skipped"] = "查看 %d 个已跳过"
+L["Resume earlier steps"] = "继续之前的步骤"
 L["Next in your route · your level %d"] = "路线中的下一个 · 你的等级 %d"
 L["Next in your route"] = "路线中的下一个"
 L["A later guide"] = "后续指南"
@@ -6880,7 +6886,7 @@ L["Debug off."] = "调试已关闭。"
 L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, reset, debug."] = "/polestar finder：打开面板。其他命令：search、stop、announce、on、off、test、reset、debug。"
 L["Every sound Polestar plays, each with its own switch."] = "Polestar 播放的所有声音，每个都有各自的开关。"
 L["Quest complete"] = "任务完成"
--- L["The game's quest complete chime when a quest in your log has all its objectives done and is ready to hand in. Off while the game's sound effects are off."] = ""
+L["The game's quest complete chime when a quest in your log has all its objectives done and is ready to hand in. Off while the game's sound effects are off."] = "任务日志中的任务达成所有目标、可以交还时，播放游戏自带的任务完成提示音。关闭游戏音效后不播放。"
 
 -- UI/Upgrades.lua
 L["Empty slot"] = "空装备栏位"

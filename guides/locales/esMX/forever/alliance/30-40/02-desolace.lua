@@ -62,27 +62,23 @@ return {
 	-- {item:190309} Wooden Figurine · {area:413} Maestra's Post
 	["{item:190309}, north of {area:413}"] = "{item:190309}, al norte de {area:413}",
 
-	-- Step 13: Reclaiming the Charred Vale
-	-- {area:460} Sun Rock Retreat · {area:465} Charred Vale · {area:467} Stonetalon Peak · {zone:1443} Desolace
-	["Follow the road west past {area:460} (Horde) into the {area:465}: clear six each of the Bloodfury Harpies, Ambushers, Slayers and Roguefeathers (23-26), then head north to {area:467} to hand in before heading south into {zone:1443}."] = "",
-
-	-- Step 14: Nijel's Point
+	-- Step 13: Nijel's Point
 	-- {area:460} Sun Rock Retreat · {area:465} Charred Vale · {zone:1443} Desolace · {area:608} Nijel's Point
 	["Follow the road west past {area:460} (Horde) and south-west through the {area:465} into {zone:1443}; {area:608} stands at the top of the pass."] = "Sigue el camino hacia el oeste pasando por {area:460} (Horda) y hacia el suroeste por {area:465} hasta {zone:1443}; {area:608} está en lo alto del paso.",
 	-- {npc:5638} Kreldig Ungor · {npc:11863} Azore Aldamort · {area:599} Thunder Axe Fortress
 	["{npc:5638}: the wreck's chest lies below {npc:11863}'s tower, on the way to {area:599}"] = "{npc:5638}: el cofre del naufragio está debajo de la torre de {npc:11863}, de camino a {area:599}",
 
-	-- Step 15: Malem chest
+	-- Step 14: Malem chest
 	["Malem chest"] = "Cofre de los Malem",
 	-- {area:608} Nijel's Point
 	["The chest lies in the ruins south-west of {area:608}."] = "El cofre está en las ruinas al suroeste de {area:608}.",
 
-	-- Step 16: Sargeron
+	-- Step 15: Sargeron
 	-- {area:603} Sargeron · {area:608} Nijel's Point
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue · Hatefury Tricksters = {npc:4671} Hatefury Trickster
 	["The Hatefury satyrs hold the ruins of {area:603}, east of {area:608}.\nCareful: Hatefury Rogues spawn stealthed, and Hatefury Tricksters have a poison proc on their attacks."] = "Los sátiros Odio Feroz ocupan las ruinas de {area:603}, al este de {area:608}.\nCuidado: Los pícaros Odio Feroz aparecen en sigilo, y los tramposos Odio Feroz envenenan con sus ataques.",
 
-	-- Step 18: Nijel's Point
+	-- Step 17: Nijel's Point
 	-- {npc:5642} Vahlarriel Demonslayer · {area:599} Thunder Axe Fortress
 	["{npc:5642}: the Burning Blade in {area:599}, where her search leads"] = "{npc:5642}: el Filo Ardiente en {area:599}, adonde lleva su búsqueda",
 	-- {npc:5752} Corporal Melkins
@@ -92,11 +88,11 @@ return {
 	-- {npc:5396} Captain Pentigast · {quest:1382} Strange Alliance
 	["{npc:5396}: {quest:1382}, kill Magram centaurs to reach Friendly with Gelkis"] = "",
 
-	-- Step 19: Azore Aldamort
+	-- Step 18: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:599} Thunder Axe Fortress
 	["{npc:11863}'s tower stands on the hill west of {area:599}: take his quest first, the sceptre he wants is in the fortress."] = "La torre de {npc:11863} está en la colina al oeste de {area:599}: acepta primero su misión; el cetro que quiere está en la fortaleza.",
 
-	-- Step 20: Karnitol's Chest
+	-- Step 19: Karnitol's Chest
 	-- {npc:11863} Azore Aldamort · {object:177787} Rackmore's Log
 	["The wrecked ship lies just south-west of {npc:11863}'s tower; its chest sits beside {object:177787}."] = "El barco naufragado está justo al suroeste de la torre de {npc:11863}; su cofre está junto a {object:177787}.",
 	-- {npc:5638} Kreldig Ungor
@@ -104,29 +100,29 @@ return {
 	-- {object:177787} Rackmore's Log
 	["{object:177787}, beside the chest: its two keys drop only while you have the quest"] = "{object:177787}, junto al cofre: sus dos llaves solo caen mientras tienes la misión",
 
-	-- Step 21: Rackmore's Silver Key
+	-- Step 20: Rackmore's Silver Key
 	-- {item:15878} Rackmore's Silver Key
 	-- plural, as words: Drysnap Crawlers = {npc:11562} Drysnap Crawler
 	["West to the shore: the Drysnap Crawlers and Pincers (33-35) on the beach and the clam beds around the wreck carry {item:15878}, about one in seven."] = "Al oeste hasta la orilla: los reptadores y tenazarios Golpeseco (33-35) de la playa y los bancos de almejas alrededor del naufragio llevan la {item:15878}, más o menos uno de cada siete.",
 	-- {item:15878} Rackmore's Silver Key
 	["{item:15878}, from the Drysnap crabs"] = "{item:15878}, de los cangrejos Secachasquido",
 
-	-- Step 22: Sar'theris Strand
+	-- Step 21: Sar'theris Strand
 	-- {area:598} Sar'theris Strand · {item:15881} Rackmore's Golden Key
 	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it. Work the Naga, Sorceresses and Warriors (32-34) of the strand's southern half until it drops.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), and Tidehunters (36-37) swim off the northern tip: on the way to the chest, keep to the beach and swim straight across."] = "Sigue al norte hasta {area:598} por la {item:15881}: cualquier Filozante puede soltarla. Caza a los nagas, hechiceras y guerreros (32-34) de la mitad sur de la playa hasta que caiga.\nCuidado: los mirmidones (34-35) ocupan la mitad norte de la playa con las brujas de mar y los oráculos (34-36, lanzadores de hechizos), y los cazamareas (36-37) nadan frente a la punta norte: de camino al cofre, quédate en la playa y cruza nadando en línea recta.",
 	-- {item:15881} Rackmore's Golden Key
 	["{item:15881}, from the Slitherblade naga"] = "{item:15881}, de los nagas Filozante",
 
-	-- Step 23: Rackmore's Chest
+	-- Step 22: Rackmore's Chest
 	-- {area:2406} Ranazjar Isle · {object:177786} Rackmore's Chest · {object:177673} Serpent Statue
 	["Swim out to {area:2406} off the far northern tip: {object:177786} stands on the shore beside the {object:177673}. Open it with both keys; leave the statue alone."] = "Nada hasta {area:2406}, frente a la punta norte: {object:177786} está en la orilla junto a {object:177673}. Ábrelo con ambas llaves; no toques la estatua.",
 
-	-- Step 24: Dalinda Malem
+	-- Step 23: Dalinda Malem
 	-- {npc:11863} Azore Aldamort · {npc:5644} Dalinda Malem
 	["Back south-east past {npc:11863}'s tower to the Burning Blade's fortress: {npc:5644} hides inside it."] = "De vuelta al sureste pasando la torre de {npc:11863} hasta la fortaleza del Filo Ardiente: {npc:5644} se esconde dentro.",
 	["Inside"] = "Adentro",
 
-	-- Step 25: Tyranis Malem and the Seer
+	-- Step 24: Tyranis Malem and the Seer
 	-- {npc:5643} Tyranis Malem
 	["{npc:5643} and the Seer"] = "{npc:5643} y el vidente",
 	-- {npc:5643} Tyranis Malem · {npc:13019} Burning Blade Seer · {npc:5642} Vahlarriel Demonslayer
@@ -136,7 +132,7 @@ return {
 	-- {quest:5741} Sceptre of Light
 	["{quest:5741}; on the top floor"] = "{quest:5741}; en el piso de arriba",
 
-	-- Step 26: Escort Dalinda Malem
+	-- Step 25: Escort Dalinda Malem
 	-- {npc:5644} Dalinda Malem
 	["Escort {npc:5644}"] = "Escolta a {npc:5644}",
 	-- {npc:5644} Dalinda Malem
@@ -145,26 +141,26 @@ return {
 	-- {npc:5644} Dalinda Malem · {npc:5642} Vahlarriel Demonslayer · {area:608} Nijel's Point
 	["Lead {npc:5644} out of the fortress; she walks off once you are clear of it. {npc:5642} takes the turn-in at {area:608} at the end of the guide."] = "Saca a {npc:5644} de la fortaleza; se va por su cuenta una vez fuera. {npc:5642} recibe la entrega en {area:608} al final de la guía.",
 
-	-- Step 27: Azore Aldamort
+	-- Step 26: Azore Aldamort
 	-- {npc:11863} Azore Aldamort · {area:2407} Kormek's Hut
 	["Back west up the hill to {npc:11863}'s tower with the sceptre, then south along the road to {area:2407}."] = "De vuelta al oeste subiendo la colina hasta la torre de {npc:11863} con el cetro, y luego al sur por el camino hasta {area:2407}.",
 	-- {npc:11863} Azore Aldamort · {npc:12369} Lord Kragaru · {object:177673} Serpent Statue
 	["{npc:11863}: {npc:12369} (38) rises at the {object:177673}, for the south loop at the end of 30-40 (06b): keep it"] = "{npc:11863}: {npc:12369} (38) se alza en la {object:177673}, para el circuito sur al final de 30-40 (06b): guárdala",
 
-	-- Step 28: Bibbly F'utzbuckle
+	-- Step 27: Bibbly F'utzbuckle
 	-- {area:2407} Kormek's Hut · {npc:11596} Smeed Scrabblescrew · {npc:11438} Bibbly F'utzbuckle · {object:176751} Kodo Bones · {area:596} Kodo Graveyard
 	["{area:2407} stands by the road south of the fortress, on the way to {npc:11596}'s camp. {npc:11438} collects {object:176751}; they lie among the skeletons of the {area:596}, where {npc:11596}'s kodos are."] = "{area:2407} está junto al camino al sur de la fortaleza, de camino al campamento de {npc:11596}. {npc:11438} junta {object:176751}; están entre los esqueletos de {area:596}, donde están los kodos de {npc:11596}.",
+
+	-- Step 28: Cork Gizelton: Bodyguard for Hire
+	-- {npc:11625} Cork Gizelton · {zone:1443} Desolace · {quest:5821} Bodyguard for Hire · {area:609} Kolkar Village · {npc:11596} Smeed Scrabblescrew
+	["Optional: {npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (north of {area:609}, around 60,38 to 66,37) before heading south to {npc:11596}'s camp. Join the escort if the caravan is waiting there on your way south; otherwise skip it rather than waiting."] = "",
+	["Escort Gizelton Caravan past Kolkar Centaur Village"] = "",
 
 	-- Step 29: Smeed Scrabblescrew
 	-- {npc:11596} Smeed Scrabblescrew · {area:609} Kolkar Village · {area:596} Kodo Graveyard
 	["{npc:11596}'s camp is on the road south of {area:609}, by the {area:596}."] = "El campamento de {npc:11596} está en el camino al sur de {area:609}, junto a {area:596}.",
 
-	-- Step 30: Cork Gizelton: Bodyguard for Hire
-	-- {npc:11625} Cork Gizelton · {zone:1443} Desolace · {quest:5821} Bodyguard for Hire · {area:609} Kolkar Village · {npc:11596} Smeed Scrabblescrew
-	["{npc:11625}'s caravan makes a roughly hour-long loop through {zone:1443} and offers {quest:5821} only while paused at its northern camp (north of {area:609}, around 60,38 to 66,37) before heading south to {npc:11596}'s camp. Join the escort if the caravan is waiting there; otherwise skip this escort rather than waiting for the next loop."] = "",
-	["Escort Gizelton Caravan past Kolkar Centaur Village"] = "",
-
-	-- Step 31: Kodo Bones
+	-- Step 30: Kodo Bones
 	-- {area:596} Kodo Graveyard · {npc:11438} Bibbly F'utzbuckle · {object:176751} Kodo Bones · {object:417353} Extinguished Campfire · {quest:79229} Highway Robbery
 	["West into the {area:596} first: {npc:11438}'s {object:176751} lie among the skeletons on its western side. Just north of them an {object:417353} starts {quest:79229}, also for {npc:11438}."] = "Primero al oeste, hacia {area:596}: los {object:176751} de {npc:11438} están entre los esqueletos de su lado oeste. Justo al norte de ellos, una {object:417353} inicia {quest:79229}, también para {npc:11438}.",
 	-- {item:13703} Kodo Bone
@@ -172,7 +168,7 @@ return {
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire
 	["{quest:79229}: the {object:417353}"] = "{quest:79229}: la {object:417353}",
 
-	-- Step 32: Kodo Graveyard
+	-- Step 31: Kodo Graveyard
 	-- {npc:11596} Smeed Scrabblescrew · {item:13892} Kodo Kombobulator · {npc:4702} Ancient Kodo
 	-- plural, as words: Ancient Kodos = {npc:4702} Ancient Kodo
 	["Use {npc:11596}'s {item:13892} on an Aged, Dying or {npc:4702}: it becomes a tamed kodo that follows you. Walk it back to {npc:11596}'s camp; there, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: the Ancient Kodos (36-37) hit hard: tame them, don't fight them."] = "Usa {item:13892} de {npc:11596} en un kodo anciano, moribundo o {npc:4702}: se convierte en un kodo domado que te sigue. Llévalo al campamento de {npc:11596}; allí habla con el kodo: eso lo cuenta y te deja domar el siguiente. Cinco kodos, de uno en uno. Cuidado: los kodos antiguos (36-37) pegan fuerte: dómalos, no luches con ellos.",
@@ -181,51 +177,40 @@ return {
 	-- {npc:11596} Smeed Scrabblescrew
 	["the tamed kodo, at {npc:11596}'s camp: talk to it, five times"] = "el kodo domado, en el campamento de {npc:11596}: habla con él, cinco veces",
 
-	-- Step 33: Kodo Graveyard: hides and venom
+	-- Step 32: Kodo Graveyard: hides and venom
 	-- {area:596} Kodo Graveyard
 	["{area:596}: hides and venom"] = "{area:596}: pieles y veneno",
 	-- plural, as words: Aged Kodos = {npc:4700} Aged Kodo · Scorpashi Lashers = {npc:4697} Scorpashi Lasher · Ancient Kodos = {npc:4702} Ancient Kodo
 	["The Aged Kodos in the graveyard drop the hides, and the Scorpashi Lashers that hunt around it carry the venom. Careful: the Ancient Kodos (36-37) hit hard: fight only the Aged Kodos."] = "Los kodos ancianos ({npc:4700}) del cementerio sueltan las pieles, y los azotadores Scorpashi ({npc:4697}) que cazan a su alrededor llevan el veneno. Cuidado: los kodos antiguos ({npc:4702}, 36-37) pegan fuerte: lucha solo con los kodos ancianos.",
 
-	-- Step 35: Magram Village north-west edge
+	-- Step 34: Magram Village north-west edge
 	-- {area:604} Magram Village
 	["{area:604} north-west edge"] = "",
-	-- {npc:11596} Smeed Scrabblescrew · {area:604} Magram Village
+	-- {npc:11596} Smeed Scrabblescrew · {area:604} Magram Village · {npc:5397} Uthek the Wise · {area:606} Gelkis Village · {zone:1443} Desolace
 	-- plural, as words: Magram Scouts = {npc:4638} Magram Scout · Magram Guardians = {npc:255560} Magram Guardian
-	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs. Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "",
+	["South-east from {npc:11596}'s camp to the north-western edge of {area:604}: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs ({npc:5397} takes the hand-in in {area:606} on your next {zone:1443} visit). Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge."] = "",
 	-- {quest:1382} Strange Alliance
 	["{quest:1382}: Friendly with Gelkis"] = "",
 
-	-- Step 36: Gelkis Village
-	-- {zone:1443} Desolace · {area:606} Gelkis Village · {npc:5397} Uthek the Wise · {quest:1384} Raid on the Kolkar · {area:609} Kolkar Village
-	["West across southern {zone:1443} to {area:606}: {npc:5397} stands at its centre. Take {quest:1384} for the {area:609} stop next; {npc:5397} takes it back on the south loop (30-40/06b)."] = "",
-	-- {npc:5397} Uthek the Wise
-	-- plural, as words: Crude Charms = {item:6079} Crude Charm
-	["{npc:5397}: Crude Charms from the Kolkar next, turnin on 30-40/06b"] = "",
-
-	-- Step 37: Kolkar Village
-	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast · {npc:5397} Uthek the Wise · {npc:11596} Smeed Scrabblescrew
-	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear · Crude Charms = {item:6079} Crude Charm
+	-- Step 35: Kolkar Village
+	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast · {npc:11596} Smeed Scrabblescrew
+	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear
 	-- was: ["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "Al noreste del campamento de {npc:11596} hasta {area:609}, de camino de vuelta a {area:608}: todos los Kolkar sueltan orejas de centauro para {npc:5752} y {quest:93224} para {npc:5396}. Los Magram al sureste del campamento de {npc:11596} también los sueltan, pero en su aldea hay necrománticos (42-43) y guardianes (39-41): quédate con los Kolkar (30-35)."
-	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752}, {quest:93224} for {npc:5396} and Crude Charms for {npc:5397}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "",
+	["North-east to {area:609} on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "",
 
-	-- Step 38: Kormek's Hut
+	-- Step 36: Kormek's Hut
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:35} Booty Bay
 	["North-west from {area:609} back along the road to {area:608}: {npc:11438} waits at {area:2407}. He sends you after the robber to {area:35}, where the next guide ends: keep it."] = "Al noroeste de {area:609}, de vuelta por el camino hasta {area:608}: {npc:11438} espera en {area:2407}. Te manda tras el ladrón hasta {area:35}, donde termina la siguiente guía: guárdala.",
 	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
 	["{npc:11438}: Tokal waits in {area:35}, at the end of the next guide"] = "{npc:11438}: Tokal espera en {area:35}, al final de la siguiente guía",
 
-	-- Step 39: Nijel's Point
-	-- {npc:5638} Kreldig Ungor · {zone:1443} Desolace
-	["{npc:5638}: the satchel lies off the north-west coast, on {zone:1443}'s south loop at the end of 30-40: keep it"] = "{npc:5638}: la mochila está frente a la costa noroeste, en el circuito sur de {zone:1443} al final de 30-40: guárdala",
-
-	-- Step 40: Fly to Auberdine
+	-- Step 38: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "Vuela a {area:442}",
 	-- {area:608} Nijel's Point
 	["{area:608} flight master"] = "Maestro de vuelo de {area:608}",
 
-	-- Step 41: Boat to Stormwind Harbor
+	-- Step 39: Boat to Stormwind Harbor
 	-- {area:17203} Stormwind Harbor
 	["Boat to {area:17203}"] = "Barco al {area:17203}",
 
@@ -251,6 +236,7 @@ return {
 	-- ["{item:190309}, north of {area:413}"] = "{item:190309}, al norte de {area:413}",
 	-- ["{npc:3649}: {item:279915}, from Sylessa in Menethil"] = "{npc:3649}: {item:279915}, de Sylessa en Menethil",
 	-- ["{npc:5638}: the satchel lies off the north-west coast, on the south loop at the end of 30-40 (06-badlands): keep it"] = "{npc:5638}: la mochila está frente a la costa noroeste, en el circuito sur al final de 30-40 (06-badlands): consérvala",
+	-- ["{npc:5638}: the satchel lies off the north-west coast, on {zone:1443}'s south loop at the end of 30-40: keep it"] = "{npc:5638}: la mochila está frente a la costa noroeste, en el circuito sur de {zone:1443} al final de 30-40: guárdala",
 	-- ["{npc:5644} hides inside the Burning Blade's fortress south-west of {area:608}."] = "{npc:5644} se esconde dentro de la fortaleza del Filo Ardiente, al suroeste de {area:608}.",
 	-- ["{object:177787}, beside the chest: keep it, its keys and chest come on {zone:1443}'s south loop at the end of 30-40"] = "{object:177787}, junto al cofre: guárdalo, sus llaves y el cofre vienen en el circuito sur de {zone:1443} al final de 30-40",
 }

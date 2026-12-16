@@ -23,11 +23,11 @@ return {
 
 	-- Step 2: Arathi Basin (battleground)
 	-- {zone:1461} Arathi Basin
-	["{zone:1461} (battleground)"] = "",
+	["{zone:1461} (battleground)"] = "{zone:1461}（战场）",
 	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突袭据点就是点击旗帜直到它转变：无需守住。总共需4枚奖章：1枚交给{npc:14984}，3枚交给准将。无限的 PvP 装备除了荣誉，也需要荣誉奖章：交还前先想好要买什么。最多携带30枚{zone:1461}奖章：达到上限前先交还或花掉。",
 	-- {zone:1461} Arathi Basin
-	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "找任意战场军官或打开战场界面，排队进入{zone:1461}战场。",
 	["Assault the Mine banner"] = "突袭矿洞旗帜",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "突袭 {area:3422} 的旗帜",
@@ -53,7 +53,7 @@ return {
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "60级且声望友善时，{npc:14983}会要求己方同时控制四个据点：一次性奖励200声望。完成后会解锁崇拜任务{quest:8115}。",
 	-- {zone:1461} Arathi Basin
-	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "在{zone:1461}战场内同时控制4个基地。可找任意战场军官或在战场界面排队。",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "阿拉索联军刷到尊敬",
@@ -86,7 +86,7 @@ return {
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "达到崇拜后，{npc:14983} 会要求你的队伍同时占据全部五个基地。奖励200声望和 {item:20132}，这是取得该物品的唯一途径。",
 	-- {zone:1461} Arathi Basin
-	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "在{zone:1461}战场内同时控制全部5个基地。可找任意战场军官或在战场界面排队。",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire

@@ -118,7 +118,6 @@ return {
 	-- {area:16919} Hall of Thanes · {npc:261319} Durgen Dirgehammer · {area:2437} Ragefire Chasm
 	["{area:16919}: {npc:261319} (or {area:2437})"] = "{area:16919}：{npc:261319}（或 {area:2437}）",
 	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:250657} Rath'mael
-	-- was: ["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153}（无限版本，{zone:1420}）：{npc:256035}"
 	["{area:153} (Forever's, {zone:1420}): {npc:250657}"] = "{area:153}（无限服，{zone:1420}）：{npc:250657}",
 	-- {area:718} Wailing Caverns · {npc:3678} Disciple of Naralex
 	["{area:718} (appears after the {npc:3678}'s event)"] = "{area:718}（在{npc:3678}的事件之后出现）",
@@ -169,20 +168,17 @@ return {
 	-- {npc:10184} Onyxia
 	["Raids: {npc:10184}"] = "团队副本：{npc:10184}",
 	-- {npc:10184} Onyxia · {area:2159} Onyxia's Lair · {zone:1445} Dustwallow Marsh · {item:16309} Drakefire Amulet · {zone:1428} Burning Steppes · {area:340} Kargath · {zone:1418} Badlands · {npc:10363} General Drakkisath
-	-- was: ["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "击杀{npc:10184}可获得一点。{area:2159}是{zone:1445}的40人团队副本，12月9日起开放。每名团队成员背包中都必须有{item:16309}：联盟任务链从{zone:1428}的“黑龙的威胁”开始，部落任务链从{area:340}（{zone:1418}）的“鲜血与雷鸣”开始；两条任务链最终都要在黑石塔上层对付{npc:10363}。"
 	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "击杀{npc:10184}可得1点。{area:2159}是位于{zone:1445}的40人团队副本。每位团员的背包里都必须有{item:16309}。联盟从{zone:1428}的“黑龙的威胁”开始做开门任务，部落则从{zone:1418}的{area:340}接取“鲜血与雷鸣”。两条任务链最后都要到黑石塔上层击杀{npc:10363}。",
 
 	-- Step 22: Raids: Hyjal Summit
 	["Raids: Hyjal Summit"] = "团队副本：海加尔峰",
 	-- {zone:2482} Mount Hyjal
-	-- was: ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "击败海加尔峰全部13名首领可得一点。海加尔峰是无限服新增的20人团队副本，位于 {zone:2482} 山顶、诺达希尔附近，12月9日开放；我们的数据中尚无这些首领，因此击败全部13名后请手动勾选。"
 	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil; its bosses are not in our data, so tick it off once all 13 are down."] = "击败海加尔峰全部13名首领，合计可得1点。海加尔峰是无限服新增的20人团队副本，位于{zone:2482}山顶的诺达希尔附近。指南尚未收录这些首领，击败全部13名首领后请手动勾选。",
 	["all 13 Hyjal Summit bosses"] = "海加尔峰的全部13个首领",
 
 	-- Step 23: Raids: Barrow Deeps
 	["Raids: Barrow Deeps"] = "团队副本：古墓深渊",
 	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:1216} Blackmaw Hold
-	-- was: ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "击败 深穴 的全部 8 名首领可获得一点。深穴 是无限新增的 10 人团队副本，位于 {zone:2482} 下方，可从 {zone:2482}、{zone:1452} 或 {area:1216} 进入，12 月 9 日开放；我们的数据尚未收录其首领，因此全部击败 8 名后请自行勾选。"
 	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216}; its bosses are not in our data, so tick it off once all 8 are down."] = "击败深穴全部8名首领，合计可得1点。深穴是无限服新增的10人团队副本，位于{zone:2482}地下，可从{zone:2482}、{zone:1452}或{area:1216}进入。指南尚未收录这些首领，击败全部8名首领后请手动勾选。",
 	["all 8 Barrow Deeps bosses"] = "古墓深渊的全部8个首领",
 

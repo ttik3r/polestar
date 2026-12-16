@@ -121,19 +121,22 @@ and finer evidence for local walks. Thank you, Leffe.
 Use the reviewed **derived** format-5 pack, not an installed copy of the
 regional addons. Its `Polestar_Nav/PACK.json` is the input manifest. The two
 continent folders and `Polestar_Nav/Nav` each also contain a derived
-`TerminalGround.lua`. Keep that input outside the checkout. No client archives,
-unprocessed navigation maps, recordings or router scripts are import inputs.
+`TerminalGround.lua`. Keep that input outside the checkout. Set `NAV_GRID`
+to the matching walking grid used to pack the maps.
 
 From a checkout with the destination addon's TOC headers present, run:
 
 ```sh
-node tools/lib/nav/import-regions.js "$DERIVED_ADDONS" addon
+node tools/lib/nav/import-regions.js "$DERIVED_ADDONS" addon "$NAV_GRID"
 forge nav check
 ```
 
 The importer pins the source manifest and all three sidecars by SHA-256 and
 checks every source part against the manifest. It groups existing compressed
-pages by region without rebaking geometry. `Polestar_Nav/PACK.json` records
+pages by region. The grid supplies the smaller walking cells used to trace
+turns onto and off the lift landings and to check room around walls in
+passes and at zone crossings. An import without the grid argument
+omits both additions. `Polestar_Nav/PACK.json` records
 the pins, resulting data hashes and loader hashes. Run over a 0.4.2 checkout,
 it also deletes that release's 127 `Polestar_Nav_R*` region folders once each
 matches the hashes 0.4.2's `PACK.json` pinned.

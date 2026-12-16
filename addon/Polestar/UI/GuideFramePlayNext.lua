@@ -25,7 +25,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.PlayNext = PN
 
 	local empty
-	local card, other, skips, carried
+	local card, other, skips, resume, carried
 	GF.Bind(function(p)
 		empty = p.empty
 		if other or not empty then return end
@@ -33,6 +33,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		other.psTip = L["Open the guide menu"]
 		other.psAction = function() UI.ShowPicker() end
 		other:Hide()
+		-- Over it, when the guide's final step finished ahead of earlier
+		-- unskipped steps (#6482): clear the early end and pick up there.
+		resume = W.Link(empty, L["Resume earlier steps"], function()
+			if ns.Engine and ns.Engine.ResetProgress then ns.Engine.ResetProgress() end
+		end, { role = "note" })
+		resume.psTip = L["Your manual check-offs and skipped steps in the current guide are cleared from your last quest progress on. Quests you have done stay done, and the guide stays where they put you."]
+		resume:Hide()
 		-- Over it, while the guide holds the player's skips: the step list,
 		-- where each one has its Unskip (UI/StepList.lua).
 		skips = W.Link(empty, "", function() if UI.StepList then UI.StepList.Toggle(true) end end, { role = "note" })
@@ -55,7 +62,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not other then return end
 		local clear = GF.Transparent and GF.Transparent() or false
 		if card then UI.NextCard.Style(card, clear) end
-		for _, l in ipairs({ other, skips, carried.More }) do
+		for _, l in ipairs({ other, skips, resume, carried.More }) do
 			if l and l.Label then Theme.SetOutline(l.Label, clear and GF.Outline and GF.Outline() or nil) end
 		end
 	end
@@ -71,12 +78,14 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	function PN.other() return other end
 	function PN.skips() return skips end
+	function PN.resume() return resume end
 	function PN.carried() return carried end
 
 	function PN.Hide()
 		if card then card:Hide() end
 		if other then other:Hide() end
 		if skips then skips:Hide() end
+		if resume then resume:Hide() end
 		if carried then carried:Hide() end
 	end
 
@@ -85,6 +94,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		local n = UI.StepList and UI.StepList.Skips and UI.StepList.Skips() or 0
 		if n > 0 then W.SetLinkText(skips, string.format(L["Review %d skipped"], n)) end
 		skips:SetShown(n > 0)
+	end
+
+	-- The resume link: shown when the guide ended ahead of unskipped open steps.
+	local function paintResume()
+		local E = ns.Engine
+		resume:SetShown(E and E.EndedOpen and E.EndedOpen() and true or false)
 	end
 
 	-- What the next guide holds for this character: "24 quests · 34 steps".
@@ -109,6 +124,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	function PN.Paint(nextGuide, fromId)
 		if not other then return end
 		other:Show()
+		paintResume()
 		paintSkips()
 		if not nextGuide then
 			if card then card:Hide() end
@@ -135,6 +151,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	function PN.Choice(fromId)
 		if not other then return end
 		other:Show()
+		paintResume()
 		paintSkips()
 		PN.Style()
 		local E = ns.Engine

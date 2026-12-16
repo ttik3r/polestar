@@ -142,7 +142,8 @@ local CHOKE_ICON = {
 
 local function updateRoute(world)
 	local legs, ci
-	if Nav.GetRoute then legs, ci = Nav.GetRoute() end
+	local T = Nav.travel
+	if Nav.GetRoute and not (T and T.CheckingBorder and T.CheckingBorder()) then legs, ci = Nav.GetRoute() end
 	if not (world and legs and #legs > 1) then
 		Pins.ClearLayer(ROUTE)
 		return
@@ -482,10 +483,12 @@ end
 -- own line does while the target is handed to it (Nav/Handoff.lua).
 local function updateTrail(world, minimap)
 	local target = Nav.GetTarget()
+	local T = Nav.travel
 	local lines = ns.RouteLines and ns.RouteLines.Active()
 	-- "Route line on the minimap" off takes the trail off it too; the pin stays.
 	minimap = minimap and ns.Get("nav.minimapRoute") ~= false
-	if lines or Nav.HandedOff() or not (target and ns.Get("nav.trailDots") and (world or minimap)) then
+	if lines or Nav.HandedOff() or (T and T.CheckingBorder and T.CheckingBorder())
+		or not (target and ns.Get("nav.trailDots") and (world or minimap)) then
 		Pins.ClearTrail()
 		return
 	end

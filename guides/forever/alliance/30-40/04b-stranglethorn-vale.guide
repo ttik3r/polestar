@@ -38,6 +38,11 @@ step Collin Mauren
   tip Collin Mauren is in the Slaughtered Lamb, in the Mage Quarter.
   turnin 1078                         -- In the Slaughtered Lamb, if you still carry it
 
+step Archmage Malin
+  zone Stormwind City
+  tip Archmage Malin stands in the Slaughtered Lamb in the Mage Quarter: his letter goes to Skuerto at Refuge Pointe in the next guide.
+  accept 690                          -- Archmage Malin: for Skuerto at Refuge Pointe
+
 step Kimberly Grant
   when onquest 98156
   zone Stormwind City
@@ -69,10 +74,11 @@ step Rebel Camp
   accept 210                          -- Corporal Kaleb, if the first Stranglethorn loop didn't give it: for Krazek in Booty Bay
 
 step Nesingwary's Expedition
-  tip South along the road: the hunters' tents stand just west of it. Ajeck and Hemet gave you these on the first loop: take them now only if you didn't.
+  tip South along the road: the hunters' tents stand just west of it.
   turnin 5762                         -- Hemet Nesingwary, from Thousand Needles
   accept 188                          -- Ajeck Rouack. Keep it for the later visit if you skip Sin'Dall on the raptor hill.
   accept 195                          -- Hemet Nesingwary, if the first Stranglethorn loop didn't give it: the Lashtail Raptors, after the jungle ruins
+  accept 192                          -- Sir S. J. Erlgadin: keep it, the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide
 
 step Bookie Herod
   when onquest 200

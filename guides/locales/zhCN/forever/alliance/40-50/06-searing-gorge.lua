@@ -167,8 +167,8 @@ return {
 	["{area:1446} flight master"] = "{area:1446}的飞行管理员",
 
 	-- Step 44: Hall of Explorers
-	-- {npc:8256} Curator Thorius · {quest:3371} Dwarven Justice · {npc:8417} Dying Archaeologist · {area:1443} Slag Pit
-	["{npc:8256}: {quest:3371}, for the {npc:8417} in the {area:1443}"] = "{npc:8256}：接取“{quest:3371}”，交给{area:1443}的{npc:8417}",
+	-- {npc:8256} Curator Thorius · {area:1443} Slag Pit
+	["{npc:8256} (skip Dwarven Justice back into the {area:1443})"] = "",
 	-- {npc:9616} Laris Geardawdle · {zone:1448} Felwood
 	["{npc:9616}: the oozes are in {zone:1448}, keep it"] = "{npc:9616}：软泥怪在{zone:1448}，留着它",
 
@@ -191,48 +191,36 @@ return {
 	-- {object:32359} Military Ward
 	["Xiggs waits in the {object:32359}."] = "希克斯在{object:32359}等候。",
 
-	-- Step 49: Fly to Thorium Point
-	-- {area:1446} Thorium Point
-	["Fly to {area:1446}"] = "飞往{area:1446}",
-	-- {area:1446} Thorium Point · {npc:8417} Dying Archaeologist · {area:1443} Slag Pit · {area:1438} Nethergarde Keep
-	["Fly back to {area:1446} for the quick hand-in to the {npc:8417} in the {area:1443} before heading south to {area:1438}."] = "飞回{area:1446}，先去{area:1443}找{npc:8417}交个任务，再往南去{area:1438}。",
-	-- {zone:1455} Ironforge
-	-- was: ["{zone:1455} flight master"] = "{zone:1455}飞行管理员"
-	["{zone:1455} flight master"] = "{zone:1455}飞行管理员",
-
-	-- Step 50: Dying Archaeologist
-	-- {area:1443} Slag Pit · {npc:8417} Dying Archaeologist
-	["Drop into the northern {area:1443} entrance and speak with the {npc:8417} at 41.0,25.7 (skip his group follow-up Release Them)."] = "从{area:1443}北边的入口跳下去，在（41.0,25.7）与{npc:8417}交谈。跳过他的后续组队任务“释放他们”。",
-	-- {npc:8417} Dying Archaeologist
-	["{npc:8417}, below ground"] = "{npc:8417}，在地下",
-
-	-- Step 51: Fly to Nethergarde Keep
+	-- Step 49: Fly to Nethergarde Keep
 	-- {area:1438} Nethergarde Keep
 	["Fly to {area:1438}"] = "飞往{area:1438}",
-	-- {area:1438} Nethergarde Keep · {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows
-	["Fly down to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "向南飞往{area:1438}，交掉{zone:1419}的任务，再经{zone:1435}前往卡利姆多。",
+	-- {zone:1455} Ironforge · {area:1438} Nethergarde Keep · {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows
+	-- was: ["Fly down to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "向南飞往{area:1438}，交掉{zone:1419}的任务，再经{zone:1435}前往卡利姆多。"
+	["Fly straight down from {zone:1455} to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "",
+	-- {zone:1455} Ironforge
+	["{zone:1455} flight master"] = "{zone:1455}飞行管理员",
 
-	-- Step 52: Lieutenant Connar
+	-- Step 50: Lieutenant Connar
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {area:1440} Serpent's Coil · {zone:1419} Blasted Lands
 	["{npc:266524} stands inside {area:1438} where the gryphon lands (leave his {area:1440} follow-up for the later {zone:1419} pass at 55+)."] = "{npc:266524}就在{area:1438}内的狮鹫降落点。他让你去{area:1440}的后续任务，留到55级以上再来{zone:1419}时做。",
 
-	-- Step 53: Bloodmage Lynnore
+	-- Step 51: Bloodmage Lynnore
 	-- {area:1438} Nethergarde Keep · {zone:1435} Swamp of Sorrows · {npc:7506} Bloodmage Lynnore · {zone:1419} Blasted Lands
 	["On the ride north out of {area:1438} toward the {zone:1435}, stop by {npc:7506} at the camp beside the northern road (leave Chains That Bind for the later {zone:1419} pass)."] = "从{area:1438}向北出发，前往{zone:1435}，途中顺道去北边路旁的营地找{npc:7506}。“囚缚链环”留到下次来{zone:1419}时再做。",
 
-	-- Step 54: Jarquia
+	-- Step 52: Jarquia
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:9916} Jarquia · {item:11723} Goodsteel's Balanced Flameberge
 	["Ride north out of {zone:1419} and east to the {zone:1435} coast around 91.2,65.4: kill {npc:9916} (level 46) for {item:11723}."] = "向北离开{zone:1419}，再向东前往{zone:1435}海岸（91.2,65.4）附近，击杀{npc:9916}（46级），拾取{item:11723}。",
 
-	-- Step 55: A Soggy Scroll
+	-- Step 53: A Soggy Scroll
 	-- {zone:1435} Swamp of Sorrows · {object:2553} A Soggy Scroll
 	["Ride west across the {zone:1435} to the bridge at the western border (22.7,48.1): {object:2553} sits under the bridge."] = "向西穿过{zone:1435}，前往西部边界的桥（22.7,48.1）。{object:2553}就在桥下。",
 
-	-- Step 56: A Soggy Scroll
+	-- Step 54: A Soggy Scroll
 	-- {quest:624} Cortello's Riddle · {object:2555} Musty Scroll · {zone:1445} Dustwallow Marsh
 	["{quest:624}: {object:2555} in {zone:1445}, next guide"] = "{quest:624}：{object:2555}在{zone:1445}，下一篇指南再去找",
 
-	-- Step 57: Darkshire
+	-- Step 55: Darkshire
 	-- {zone:1430} Deadwind Pass · {area:42} Darkshire · {area:150} Menethil Harbor
 	["Ride west through {zone:1430} to {area:42} for the flight to {area:150}."] = "向西穿过{zone:1430}，前往{area:42}，再飞往{area:150}。",
 	-- {area:42} Darkshire
@@ -245,6 +233,10 @@ return {
 	-- ["Culling the Competition"] = "工作机会：肃清竞争对手",
 	-- ["Dark Iron dwarves: kill these as you meet them"] = "黑铁矮人：沿途击杀",
 	-- ["Dorius stands by the road beside the {area:247}. Escort him north-east to {area:1959} and keep him alive; when it is over, read the {object:175704} he leaves on the road."] = "杜里奥斯·裂石在{area:247}旁的路边。向东北护送他到{area:1959}，确保他存活；结束后阅读他留在路上的{object:175704}。",
+	-- ["Drop into the northern {area:1443} entrance and speak with the {npc:8417} at 41.0,25.7 (skip his group follow-up Release Them)."] = "从{area:1443}北边的入口跳下去，在（41.0,25.7）与{npc:8417}交谈。跳过他的后续组队任务“释放他们”。",
+	-- ["Fly back to {area:1446} for the quick hand-in to the {npc:8417} in the {area:1443} before heading south to {area:1438}."] = "飞回{area:1446}，先去{area:1443}找{npc:8417}交个任务，再往南去{area:1438}。",
+	-- ["Fly down to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "向南飞往{area:1438}，交掉{zone:1419}的任务，再经{zone:1435}前往卡利姆多。",
+	-- ["Fly to {area:1446}"] = "飞往{area:1446}",
 	-- ["For {npc:8256} in {area:1537}, later"] = "之后交给{area:1537}的{npc:8256}",
 	-- ["From {area:144} ride south into the {zone:1418}, then west past the Horde town of {area:340} (give it room) and up the trail into {zone:1427}. {area:1446} is the scaffolded camp on the north-west rim."] = "从{area:144}向南骑进{zone:1418}，然后向西经过部落城镇{area:340}（离远点），沿小路上到{zone:1427}。{area:1446}是西北边缘搭着脚手架的营地。",
 	-- ["Golems and elementals"] = "傀儡和元素",
@@ -287,6 +279,8 @@ return {
 	-- ["grind on {npc:9318}"] = "反复击杀{npc:9318}补足经验",
 	-- ["{area:1442}: kill these as you meet them"] = "{area:1442}：沿途击杀以下目标",
 	-- ["{npc:6734}: the last guide hearths you here, so this usually ticks at once"] = "{npc:6734}：上一份指南用炉石把你送到这里，所以这一步通常会立即完成",
+	-- ["{npc:8256}: {quest:3371}, for the {npc:8417} in the {area:1443}"] = "{npc:8256}：接取“{quest:3371}”，交给{area:1443}的{npc:8417}",
+	-- ["{npc:8417}, below ground"] = "{npc:8417}，在地下",
 	-- ["{npc:8509} and the dragonflight's hoard are beside Velarok, on the rim south of {area:1446}."] = "{npc:8509}和黑龙军团的宝藏就在Velarok旁边，位于{area:1446}南边的边缘上。",
 	-- ["{object:147516} dwarves"] = "{object:147516}矮人",
 	-- ["{quest:3453} lies on the ground at Velarok's feet; {quest:3462} stands beside him."] = "{quest:3453}就放在Velarok脚边的地上；{quest:3462}站在他身旁。",

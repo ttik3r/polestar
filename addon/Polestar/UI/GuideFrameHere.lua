@@ -137,6 +137,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local h = max(GF.HERE_H, y + 3 + 3)
 		hb:SetSize(width, h)
 		here:SetHeight(h)
+		-- Super compact with ui.minimalPanels: on the goal's ground, unlit (UI/GuideFramePill.lua).
+		GF.Pill(here, GF.PanelPill(), false)
 		-- The layout's and the skin's turn (hooks.guideHere(here, width)): the heading and the rows stand where
 		-- Polestar puts them. Also when the panel lays itself out alone (GF.HereChanged, GF.HereMoved: a distance
 		-- changed and the height held), where no guideLayout follows.

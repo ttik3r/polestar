@@ -140,27 +140,23 @@ return {
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, beside the inn"] = "{npc:2486}, 여관 옆",
 
-	-- Step 24: Krazek
-	-- {npc:773} Krazek · {object:56910} Salty Sailor Tavern · {npc:4452} Kravel Koalbeard · {area:2240} Mirage Raceway · {zone:1446} Tanaris
-	["{npc:773} stands upstairs in the {object:56910}: his note goes to {npc:4452} at the {area:2240} on the Un'Goro guide's {zone:1446} landing."] = "",
-
-	-- Step 25: Caravaneer Ruzzgot
+	-- Step 24: Caravaneer Ruzzgot
 	-- {npc:3945} Caravaneer Ruzzgot · {quest:95295} I Know a Guy · {zone:2548} Riverglades
 	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "",
 
-	-- Step 26: Caravaneer Ruzzgot
+	-- Step 25: Caravaneer Ruzzgot
 	-- {quest:95322} Get the Goods · {area:35} Booty Bay
 	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "",
 
-	-- Step 27: Oglethorpe Obnoticus
+	-- Step 26: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	["Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}."] = "",
 
-	-- Step 28: Oglethorpe Obnoticus
+	-- Step 27: Oglethorpe Obnoticus
 	-- {zone:1425} The Hinterlands · {npc:7406} Oglethorpe Obnoticus
 	["Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too."] = "",
 
-	-- Step 29: Wild Shore: kill these as you meet them
+	-- Step 28: Wild Shore: kill these as you meet them
 	-- {area:43} Wild Shore
 	["{area:43}: kill these as you meet them"] = "{area:43}: 만나는 대로 처치하세요",
 	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
@@ -173,33 +169,33 @@ return {
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
 	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "",
 
-	-- Step 30: Princess Poobah
+	-- Step 29: Princess Poobah
 	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
 	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "",
 
-	-- Step 33: The Bloodsail captains
+	-- Step 32: The Bloodsail captains
 	["The Bloodsail captains"] = "붉은해적단 선장들",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
 	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "",
 	-- {quest:624} Cortello's Riddle
 	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "",
 
-	-- Step 35: Bloodsail Trunk
+	-- Step 34: Bloodsail Trunk
 	["Bloodsail Trunk"] = "",
 	-- {area:35} Booty Bay
 	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "",
 
-	-- Step 36: Naga Explorers
+	-- Step 35: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "{npc:1907}",
 	["Leave town by the tunnel and ride north along the coast past the Bloodsail camp: the naga comb the beaches beyond it and drop the reeds."] = "터널로 마을을 나와 붉은해적단 야영지를 지나 해안을 따라 북쪽으로 가십시오. 그 너머 해변을 뒤지는 나가가 갈대를 떨어뜨립니다.",
 
-	-- Step 37: Zanzil's village
+	-- Step 36: Zanzil's village
 	["Zanzil's village"] = "잔질의 마을",
 	-- {npc:2537} Chucky "Ten Thumbs"
 	["Ride on north along the coast to Zanzil's village. Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "해안을 따라 북쪽 잔질의 마을로 계속 가십시오. 모든 잔질 추종자가 혼합물을 떨어뜨릴 수 있습니다. {npc:2537}은(는) 야영지 남쪽을 돌아다닙니다.",
 
-	-- Step 38: Maury "Club Foot" Wilkins and Jon-Jon
+	-- Step 37: Maury "Club Foot" Wilkins and Jon-Jon
 	-- {npc:2535} Maury "Club Foot" Wilkins
 	-- was: ["{npc:2535} and {npc:2536}"] = "{npc:2535}와(과) {npc:2536}"
 	["{npc:2535} and Jon-Jon"] = "",
@@ -208,20 +204,20 @@ return {
 	-- {item:3925} Jon-Jon's Golden Spyglass · {npc:2536} Jon-Jon the Crow
 	["{item:3925}, from {npc:2536}"] = "",
 
-	-- Step 39: Gorilla hills
+	-- Step 38: Gorilla hills
 	["Gorilla hills"] = "고릴라 언덕",
 	-- {area:35} Booty Bay · {npc:1449} Witch Doctor Unbagwa
 	-- plural, as words: Gorilla Fangs = {item:2799} Gorilla Fang · Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["Ride back south-east to the Mistvale gorilla hills above {area:35}. {npc:1449} sits among the gorillas: take ten Gorilla Fangs from the Elder Mistvale Gorillas first."] = "남동쪽으로 돌아가 {area:35} 위쪽 안개계곡고릴라 언덕으로 가십시오. {npc:1449}은(는) 고릴라들 사이에 있습니다. 먼저 덩치큰 안개계곡고릴라에게서 고릴라 송곳니 10개를 모으십시오.",
 
-	-- Step 40: Unbagwa's ritual
+	-- Step 39: Unbagwa's ritual
 	["Unbagwa's ritual"] = "운바그와의 의식",
 	-- {npc:1514} Mokk the Savage
 	["Hand in the fangs and stay: three waves of gorillas come, {npc:1514} last.\nCareful: three waves of gorillas come one after another with little rest between, then {npc:1514}. Start at full health and mana, and stay near Unbagwa. Some classes find it hard alone: a friend makes it easy."] = "송곳니를 건네고 그 자리에 머무르십시오. 고릴라가 세 차례 몰려오고, 마지막에 {npc:1514}이(가) 나옵니다.\n주의: 고릴라 세 무리가 쉴 틈 없이 연달아 몰려온 뒤 {npc:1514}이(가) 나타납니다. 생명력과 마나를 가득 채우고 시작하고, 운바그와 근처에 머무르십시오. 일부 직업은 혼자 하기 어렵습니다. 친구와 함께하면 쉽습니다.",
 	-- {npc:1449} Witch Doctor Unbagwa · {area:1742} Spirit Den
 	["{npc:1449}, inside {area:1742}"] = "{npc:1449}, {area:1742} 안",
 
-	-- Step 42: Booty Bay
+	-- Step 41: Booty Bay
 	["Ride back down to town."] = "다시 마을로 내려가십시오.",
 	-- {npc:2616} Privateer Groy
 	["for {npc:2616} in Theramore: keep it, the Un'Goro guide lands there"] = "테라모어의 {npc:2616}에게: 간직하십시오. 운고로 가이드가 그곳에서 끝납니다",
@@ -229,15 +225,15 @@ return {
 	["{npc:2498}'s next Zanzil errand starts in {zone:1441}: skip it."] = "{npc:2498}의 다음 잔질 심부름은 {zone:1441}에서 시작합니다. 건너뛰세요.",
 	["MacKinley's next task sends you after elite ogres: skip it."] = "맥킨리의 다음 임무는 정예 오우거를 잡으러 보냅니다. 건너뛰세요.",
 
-	-- Step 44: Fin Fizracket
+	-- Step 42: Fin Fizracket
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, by the inn"] = "",
 
-	-- Step 46: Monogrammed Sash
+	-- Step 44: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "정예 몹입니다. 파티를 권장하니 사람을 구하세요. {quest:8552}은(는) 2인 파티가 필요합니다. 혼자라면 건너뛰세요. 경로에서 경험치를 다시 채워 줍니다.",
 
-	-- Step 50: Negolash's bait
+	-- Step 48: Negolash's bait
 	-- {npc:1494} Negolash
 	["{npc:1494}'s bait"] = "",
 	-- {npc:1494} Negolash · {quest:619} Enticing Negolash · {area:35} Booty Bay · {item:4595} Junglevine Wine · {npc:2832} Nixxrax Fillamug
@@ -248,7 +244,7 @@ return {
 	-- {object:2289} Ruined Lifeboat · {npc:1494} Negolash
 	["{object:2289}: the food goes in, {npc:1494} comes"] = "",
 
-	-- Step 51: Facing Negolash
+	-- Step 49: Facing Negolash
 	-- {npc:1494} Negolash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "",
 

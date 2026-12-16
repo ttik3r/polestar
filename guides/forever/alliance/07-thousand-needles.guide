@@ -10,6 +10,7 @@ next forever/alliance/30-40/01-hillsbrad-foothills
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Added here: Look to the Stars (181), The Weathered Grave (225).
+# Hearthstone: stays at Menethil Harbor for 30-40/01-hillsbrad-foothills.
 # Since 2026-11-07 the Wetlands and Ashenvale's 27-32 quests come before this guide (06-wetlands).
 # Thousand Needles' Mirage Raceway is done at 33-34 with Dustwallow Marsh, in 30-40/03.
 # Fix round 2026-11-20: 05-duskwood finishes The Night Watch (57), the Insane Ghoul (177) and, from level 28, Proving
@@ -55,7 +56,7 @@ step Calor
   when !onquest 173
   when !turnedin 173
   zone Duskwood
-  tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
+  tip Calor stands by the town hall in Darkshire; take Worgen in the Woods before heading into Brightwood.
   accept 173                              -- Calor, by the town hall
 
 step Nightbane Shadow Weavers

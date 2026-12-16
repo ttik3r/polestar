@@ -28,14 +28,14 @@ return {
 	["Boat to {area:1116}"] = "{area:1116}'a giden gemi",
 
 	-- Step 4: Feathermoon Stronghold
-	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7880} Ginro Hearthkindle
-	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116}, {area:1108} açıklarındaki {area:1120} adasında yer alır: kıyıdaki iskeleden kalkan gemi oraya geçer. {npc:7880} kendi binasının üst katında duruyor: içeriden yukarı çık, ok katları ayırt edemez.",
+	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7852} Pratt McGrubben · {npc:7941} Mardrack Greenwell · {npc:3936} Shandris Feathermoon · {npc:7877} Latronicus Moonspear · {npc:7880} Ginro Hearthkindle · {npc:7764} Troyas Moonbreeze · {npc:7900} Angelas Moonbreeze
+	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "",
 	-- {npc:7941} Mardrack Greenwell
 	["{npc:7941}, by the vendor stall"] = "",
-	-- {npc:3936} Shandris Feathermoon
-	["{npc:3936}, beside him"] = "{npc:3936}, hemen yanında",
-	-- {npc:7877} Latronicus Moonspear
-	["{npc:7877}, at the top of the stronghold"] = "{npc:7877}, kalenin en üstünde",
+	-- {npc:7877} Latronicus Moonspear · {npc:3936} Shandris Feathermoon
+	["{npc:7877}, beside {npc:3936}"] = "",
+	-- {npc:7880} Ginro Hearthkindle
+	["{npc:7880}, upstairs"] = "",
 	-- {npc:7764} Troyas Moonbreeze · {area:702} Rut'theran Village
 	["{npc:7764}: his answer waits in {area:702}, later"] = "{npc:7764}: cevabı daha sonra {area:702}'de seni bekliyor",
 
@@ -83,8 +83,6 @@ return {
 	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "",
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}, üst katta",
-	-- {npc:7852} Pratt McGrubben · {npc:5296} Rage Scar Yeti
-	["{npc:7852}: {npc:5296} hides wait for the end of this guide, at 46+"] = "",
 
 	-- Step 16: Fly to Thalanaar
 	-- {area:489} Thalanaar
@@ -221,18 +219,6 @@ return {
 	-- {area:1120} Sardor Isle · {npc:7877} Latronicus Moonspear · {npc:7878} Vestia Moonspear
 	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "",
 
-	-- Step 47: Boat to Forgotten Coast
-	-- {area:1108} Forgotten Coast · {area:1115} Rage Scar Hold · {npc:7852} Pratt McGrubben
-	["Take the boat back to the {area:1108} and ride north-east to the outer western ridge of {area:1115} for {npc:7852}'s hides."] = "",
-
-	-- Step 48: Rage Scar Hold
-	-- plural, as words: Rage Scar Yetis = {npc:5296} Rage Scar Yeti · Elder Rage Scars = {npc:5297} Elder Rage Scar
-	["Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell."] = "",
-
-	-- Step 50: Pratt McGrubben
-	-- {npc:7852} Pratt McGrubben · {area:1120} Sardor Isle
-	["{npc:7852} stands right beside the flight master on {area:1120}."] = "",
-
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Coming from the south: {npc:7877} and {npc:7878} first, then {npc:7900} beside {npc:7880}'s building, then the stairs. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "Güneyden geliyorsan: önce {npc:7877} ve {npc:7878}, sonra {npc:7880}'ın binasının yanındaki {npc:7900}, ardından merdivenler. {npc:7880} kendi binasının üst katında duruyor: içeriden yukarı çık, ok katları ayırt edemez. {npc:7852} çıkış yolunda, uçuş ustasının yanında.",
 	-- ["Ironfur bears"] = "Ironfur ayıları",
@@ -241,6 +227,9 @@ return {
 	-- ["Ride north-east to the night elf outpost on the {zone:1441} border."] = "Kuzeydoğuya, {zone:1441} sınırındaki Night Elf karakoluna git.",
 	-- ["Ride to {area:489}"] = "{area:489}'a git",
 	-- ["The {area:1121} is the island just south of {area:1120}: swim over. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "{area:1121}, {area:1120}'ın hemen güneyindeki adadır: yüzerek geç. Adayı Hatecrest Serpent Guard'lar ve Sorceress'ler tutuyor; {npc:8136} (seviye 47) adanın güney ucundaki mağarada bekliyor. Önce korumalarını çek.",
+	-- ["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116}, {area:1108} açıklarındaki {area:1120} adasında yer alır: kıyıdaki iskeleden kalkan gemi oraya geçer. {npc:7880} kendi binasının üst katında duruyor: içeriden yukarı çık, ok katları ayırt edemez.",
+	-- ["{npc:3936}, beside him"] = "{npc:3936}, hemen yanında",
 	-- ["{npc:3936}: {quest:4267}, for {npc:7740} on the {zone:1446} guide's {zone:1457} stop: keep it"] = "{npc:3936}: {quest:4267}, {zone:1446} rehberinin {zone:1457} durağındaki {npc:7740} için: elinde tut",
 	-- ["{npc:7852}'s next order, Improved Quality, wants Rage Scar hides from yetis of 46-49: skip it."] = "{npc:7852}'ın sonraki siparişi Improved Quality, 46-49 seviyesindeki yetilerden Rage Scar derisi istiyor: atla.",
+	-- ["{npc:7877}, at the top of the stronghold"] = "{npc:7877}, kalenin en üstünde",
 }

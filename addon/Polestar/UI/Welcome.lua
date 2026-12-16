@@ -338,6 +338,7 @@ local function emblem(parent, size, x, y, bloom, beamH)
 	local e = W.Tex(parent, "ARTWORK", "emblem", "accent")
 	e:SetSize(size, size)
 	e:SetPoint("CENTER", parent, "TOPLEFT", x, -y)
+	if W.SeasonalHat then e.Hat = W.SeasonalHat(parent, e, size) end
 	local glow = W.Tex(parent, "BORDER", "glow", nil, 3)
 	glow:SetSize(bloom, bloom)
 	glow:SetPoint("CENTER", e, "CENTER", 0, 0)

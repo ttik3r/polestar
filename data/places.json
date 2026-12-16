@@ -7020,6 +7020,26 @@
 				}
 			],
 			"issue": 5818
+		},
+		{
+			"id": "6497-ruuzel-zoram-islet",
+			"faction": "Alliance",
+			"quest": 1009,
+			"objective": 1,
+			"at": {
+				"map": 1440,
+				"x": 7.98,
+				"y": 14.07,
+				"frame": "live"
+			},
+			"note": "Ruuzel: point Ring of Zoram at the small islet off the northern tip of the Zoram Strand where Ruuzel stands (matching the step's tip and 45/50 player recordings at 6.49,13.3), instead of letting coastal drops pull the arrow to the southern shore.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6497 (0.5.0.1 Beta): Ruuzel's islet for Ring of Zoram (item 5445) is at 7.98,14.07 live on map 1440; data/recorded/quests.json: 45/50 Alliance recordings finish at 6.49,13.3"
+				}
+			],
+			"issue": 6497
 		}
 	]
 }

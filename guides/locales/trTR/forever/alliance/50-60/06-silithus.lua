@@ -33,48 +33,28 @@ return {
 	-- {area:2255} Everlook
 	["{area:2255} hand-ins"] = "",
 
-	-- Step 6: Fly to Gadgetzan
-	-- {area:976} Gadgetzan
-	["Fly to {area:976}"] = "{area:976}'a uç",
-	-- {area:2255} Everlook · {area:976} Gadgetzan · {zone:1446} Tanaris
-	["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "",
-	["Maethrya, the Alliance flight master"] = "Maethrya, Alliance uçuş ustası",
-
-	-- Step 7: Gadgetzan: Sprinkle
-	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["{npc:7583} stands in the northern half of {area:976}."] = "",
-	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["{npc:7583}, in {area:976}"] = "",
-
-	-- Step 8: Fly to Marshal's Refuge from Tanaris
-	-- {area:541} Marshal's Refuge · {zone:1446} Tanaris
-	["Fly to {area:541} from {zone:1446}"] = "",
-	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly west from {area:976} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
-
-	-- Step 9: Marshal's Refuge: Quixxil
-	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["{npc:10977} stands near the tents of {area:541} on your way west to {zone:1451}."] = "",
-	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge
-	["{npc:10977}, in {area:541}"] = "",
-
-	-- Step 10: Fly to Marshal's Refuge
+	-- Step 6: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "{area:541}'e uç",
+	-- {area:2255} Everlook · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+	["Maethrya, the Alliance flight master"] = "Maethrya, Alliance uçuş ustası",
+
+	-- Step 7: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
 	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "{zone:1451}'a giriş yolu olan {zone:1449} bölgesindeki {area:541}'e uç.",
 
-	-- Step 12: Into Silithus
+	-- Step 8: Into Silithus
 	-- {zone:1451} Silithus
 	["Into {zone:1451}"] = "{zone:1451} bölgesine",
 	-- {area:541} Marshal's Refuge · {zone:1451} Silithus
 	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "Binekle {area:541}'den batıya, kraterin {zone:1451}'a açılan kuzeybatı geçidine git.",
 
-	-- Step 13: Layo Starstrike
+	-- Step 9: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "{npc:13220}, geçidin çıktığı yerde, {area:3077}'te durur.",
 
-	-- Step 16: Cenarion Hold
+	-- Step 12: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Ride on west to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Binekle batıya, {area:3425}'a devam et. {npc:15189} binasının üst katında durur: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {npc:15183} Geologist Larksbane
@@ -82,27 +62,26 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: his Twilight texts come from the dig"] = "{npc:15306}: Twilight metinleri kazı alanından gelir",
 
-	-- Step 17: Silithus: kill these as you meet them
+	-- Step 13: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451}: karşına çıktıkça bunları öldür",
-	-- {npc:15185} Brood of Nozdormu · {area:2300} Caverns of Time
+	-- {npc:15185} Brood of Nozdormu
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
-	-- was: ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "Dredge Strikers kalenin kuzeybatısındaki kumullarda kazı yapar; Stonelash Scorpids ve Sand Skitterers her yerde dolaşır.\nDikkat: {npc:15185} (62, elit), güneybatıda, 21,82 civarında Caverns of Time'ın girişini korur: oraya yaklaşma."
-	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "",
+	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "Dredge Strikers kalenin kuzeybatısındaki kumullarda kazı yapar; Stonelash Scorpids ve Sand Skitterers her yerde dolaşır.\nDikkat: {npc:15185} (62, elit), güneybatıda, 21,82 civarında Caverns of Time'ın girişini korur: oraya yaklaşma.",
 
-	-- Step 18: Cenarion Hold
+	-- Step 14: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:3425}'a dön. {npc:15189} binasının üst katında durur: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189}, upstairs"] = "{npc:15189}, üst katta",
 
-	-- Step 19: Silithus: kill these as you meet them
+	-- Step 15: Silithus: kill these as you meet them
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher · Stonelash Pincers = {npc:11736} Stonelash Pincer · Rock Stalkers = {npc:11739} Rock Stalker
 	["From the hold, west into the sands: Dredge Crushers dig there; Stonelash Pincers, Flayers and Rock Stalkers hunt the same sands."] = "Kaleden batıya, kumlara git: Dredge Crushers orada kazı yapar; Stonelash Pincers, Flayers ve Rock Stalkers da aynı kumlarda avlanır.",
 	-- {npc:11741} Dredge Crusher
 	["{npc:11741} walks around here: look inside the circle on the map"] = "{npc:11741} burada dolaşır: haritadaki dairenin içine bak",
 
-	-- Step 20: Cenarion Hold
+	-- Step 16: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189} binasının üst katında durur: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {npc:15190} Noggle Ficklespragg · {npc:15189} Beetix Ficklespragg
@@ -110,7 +89,7 @@ return {
 	-- {npc:15181} Commander Mar'alith
 	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "{npc:15181} (58. seviyeden itibaren): Bronzebeard's Encampment daha sonra, güneye giderken gelir",
 
-	-- Step 21: Hive'Ashi: kill these as you meet them
+	-- Step 17: Hive'Ashi: kill these as you meet them
 	-- {area:2742} Hive'Ashi
 	["{area:2742}: kill these as you meet them"] = "{area:2742}: karşına çıktıkça bunları öldür",
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
@@ -122,87 +101,81 @@ return {
 	-- {quest:8323} True Believers
 	["Ten more for {quest:8323}"] = "{quest:8323} için 10 tane daha",
 
-	-- Step 23: Southwind Village
+	-- Step 19: Southwind Village
 	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "İşkence görmüş druidler ve nöbetçiler kalenin doğusundaki yıkık köyde dolaşır.",
 
-	-- Step 24: Layo Starstrike
+	-- Step 20: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["Ride north-east to {npc:13220} at {area:3077}."] = "Binekle kuzeydoğuya, {area:3077}'teki {npc:13220} yanına git.",
 
-	-- Step 25: The Hive'Ashi tower
+	-- Step 21: The Hive'Ashi tower
 	-- {area:2742} Hive'Ashi
 	["The {area:2742} tower"] = "{area:2742} kulesi",
 	-- {area:2742} Hive'Ashi · {area:2738} Southwind Village
 	["Ride back south-west to the {area:2742} tower in {area:2738}; climb it and kill the ambushers that rise for the encrusted object."] = "Binekle güneybatıya, {area:2738} köyündeki {area:2742} kulesine dön; kuleye tırman ve kabuklu nesne için ortaya çıkan pusucuları öldür.",
 
-	-- Step 26: Layo Starstrike
+	-- Step 22: Layo Starstrike
 	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
 	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
 
-	-- Step 27: Hermit Ortell
+	-- Step 23: Hermit Ortell
 	-- {area:2738} Southwind Village
 	["The hermit hides among the rocks south-east of {area:2738}."] = "Münzevi, {area:2738} köyünün güneydoğusundaki kayaların arasında saklanır.",
 	["Below ground"] = "Yer altında",
 
-	-- Step 28: Bronzebeard's Encampment
+	-- Step 24: Bronzebeard's Encampment
 	["Bronzebeard's Encampment"] = "Bronzebeard's Encampment",
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper · {npc:15190} Noggle Ficklespragg
 	["Ride south-west to the dwarves' camp near the southern mountains and question {npc:15171} and {npc:15170}. {npc:15190}'s satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away."] = "Binekle güneybatıya, güney dağlarının yakınındaki cüce kampına git ve {npc:15171} ve {npc:15170} ile konuş. {npc:15190}'in çantası kampın güneydoğusundaki kumlarda durur; orada elit bir akrep olan Deathclasp devriye gezer: o uzaktayken çantayı kap.",
 
-	-- Step 29: Brann Bronzebeard's Lost Letter
+	-- Step 25: Brann Bronzebeard's Lost Letter
 	-- {area:2742} Hive'Ashi · {npc:15170} Rutgar Glyphshaper
 	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "Bir {area:2742} silithidinden: Bronzebeard's Encampment'teki {npc:15170} için",
 
-	-- Step 31: The Twilight Post
+	-- Step 27: The Twilight Post
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
 	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "Dikkat: Twilight Keepers 60. seviyededir: önce her birinin etrafındaki tarikatçıları temizle, sonra Keeper'la canın tam doluyken dövüş.\n{npc:11803}, en güneybatıdaki tarikatçı kampını tutar.",
 
-	-- Step 32: Twilight Keeper Mayna
+	-- Step 28: Twilight Keeper Mayna
 	["Ride north along the west side to Mayna's small camp.\nCareful: Mayna is level 60: clear her camp first and fight her at full health."] = "Batı kenarı boyunca kuzeye, Mayna'nın küçük kampına git.\nDikkat: Mayna 60. seviyededir: önce kampını temizle ve onunla canın tam doluyken dövüş.",
 
-	-- Step 33: Twilight Keeper Havunth
+	-- Step 29: Twilight Keeper Havunth
 	-- {area:3425} Cenarion Hold
 	["Havunth's camp sits just west of {area:3425}.\nCareful: Havunth is level 60: clear his camp first and fight him at full health."] = "Havunth'un kampı {area:3425}'un hemen batısındadır.\nDikkat: Havunth 60. seviyededir: önce kampını temizle ve onunla canın tam doluyken dövüş.",
 
-	-- Step 34: Hermit Ortell
+	-- Step 30: Hermit Ortell
 	["Ride back south-east to the hermit."] = "Binekle güneydoğuya, münzeviye dön.",
 	["Hand him the ten texts you kept"] = "Sakladığın 10 metni ona ver",
 
-	-- Step 35: Cenarion Hold
+	-- Step 31: Cenarion Hold
 	-- {npc:15190} Noggle Ficklespragg
 	["{npc:15190} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15190} binasının üst katında durur: içeriden yukarı çık, ok katları ayırt edemez.",
 
-	-- Step 36: Fly to Everlook: Umi Rumplesnicker
-	-- {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
-	["Fly to {area:2255}: {npc:10305}"] = "",
-	-- {area:2255} Everlook · {area:493} Moonglade · {item:12928} Umi's Mechanical Yeti
-	["Hop north to {area:2255} on your way to {area:493} to return {item:12928}."] = "",
-
-	-- Step 38: Fly to Moonglade
+	-- Step 32: Fly to Moonglade
 	-- {area:493} Moonglade
 	["Fly to {area:493}"] = "{area:493}'e uç",
 	-- {area:493} Moonglade · {zone:1457} Darnassus
 	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
 
-	-- Step 39: Nighthaven
+	-- Step 33: Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
 	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
 
-	-- Step 40: Fly to Rut'theran Village
+	-- Step 34: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "{area:702}'e uç",
 
-	-- Step 42: Erelas Ambersky
+	-- Step 36: Erelas Ambersky
 	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
 	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
 
-	-- Step 46: Arch Druid Fandral Staghelm
+	-- Step 40: Arch Druid Fandral Staghelm
 	-- {npc:3516} Arch Druid Fandral Staghelm
 	["{npc:3516}, upstairs"] = "{npc:3516}, üst katta",
 
-	-- Step 47: Level 60
+	-- Step 41: Level 60
 	["Level 60"] = "60. seviye",
 	-- {area:3425} Cenarion Hold · {area:2057} Scholomance · {area:2279} Stratholme · {area:3197} Chillwind Camp · {area:2268} Light's Hope Chapel · {zone:1451} Silithus
 	-- plural, as words: Twilight Avengers = {npc:11880} Twilight Avenger · Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker
@@ -210,6 +183,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "Dredge Strikers kalenin kuzeybatısındaki kumullarda kazı yapar; Stonelash Scorpids ve Sand Skitterers her yerde dolaşır.\nDikkat: {npc:15185} (62, elit), güneybatıda, 21,82 civarında Caverns of Time'ın girişini korur: oraya yaklaşma.",
+	-- ["Fly to {area:976}"] = "{area:976}'a uç",
 	-- ["The Ice Thistle yetis (53-57) in the hills east of {area:2255} carry the {item:258323}: take it from the ones at the edge of the hills."] = "{area:2255}'un doğusundaki tepelerde dolaşan Ice Thistle yetileri (53-57) {item:258323} taşır: tepelerin kenarındakilerden al.",
 	-- ["{npc:13220}'s next task goes to {zone:1450}: skip it."] = "{npc:13220} sıradaki görevinde seni {zone:1450} bölgesine gönderir: atla.",
 	-- ["{zone:1451}: {area:3425}'s quests, to 60."] = "{zone:1451}: {area:3425} görevleri, 60. seviyeye kadar.",

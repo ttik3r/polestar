@@ -16,15 +16,18 @@ next forever/alliance/40-50/05-the-hinterlands
 # (95296, 95383, 95312, 95321).
 # Order: Rut'theran Village and Darnassus run at the end of 40-50/03-feralas (with hearth back to Feathermoon). After
 # Gadgetzan's desert loop, this guide flies north to Astranaar to sweep south-west Azshara's level 45-48 quests
-# (5535, 5536, 88807, 88857, 89001, plus accepts 88809, 88821, 89013, 92345 for later Azshara/Darnassus passes), then
-# flies Talrendis Point -> Auberdine -> boat Menethil Harbor -> Southshore (1052, 95786), picks up The Orphan (96797)
-# from Orphan Matron Aria outside Dalaran, and rides up to Aerie Peak to take the Hinterlands quests together.
+# (5535, 5536, 88807, 88857, 89001, plus 92345 for Darnassus; the later Azshara follow-ups 88809, 88821, 89013 are
+# picked up on 50-60/03-winterspring's Talrendis Point arrival), then flies Talrendis Point -> Auberdine -> boat
+# Menethil Harbor -> Southshore (with fallback turn-ins for 1052 and 95786 if not already turned in on 40-50/02),
+# picks up The Orphan (96797) from Orphan Matron Aria outside Dalaran, and rides up to Aerie Peak to take the
+# Hinterlands quests together.
 # Also added at Mirage Raceway: Razzeric's Tweaking (1187, crate beside Goodsteel's outside Theramore on 40-50/07).
 # Mirage Raceway (fix round 2026-11-20): Keeping Pace (1190), Zamek's Distraction (1191) and Rizzle's Schematics (1194)
 # are given by Pozzik, Zamek and Rizzle's plans within the raceway's two camps once News for Fizzle (1137) is handed in
 # there: a diversion and a click on the plans, no race to wait for; 3,300 XP on the stop the route already makes.
-# The Dunemaul Compound (5863, Brutes 46-48 and Gor'marok 49) and Thistleshrub Valley's deeper Rootshapers (3362, 48-50)
-# wait for the Un'Goro guide's Gadgetzan landing. The Thirsty Goblin (2605) hunts outer northern Dew Collectors (47-48)
+# The Dunemaul Compound (5863, Brutes 46-48 and Gor'marok 49), Thistleshrub Valley's deeper Rootshapers (3362, 48-50),
+# Noxious Lair Investigation (82) and Handle With Care (3022) are accepted directly on the Un'Goro guide's Gadgetzan
+# landing instead of filling the quest log across the Hinterlands and Searing Gorge. The Thirsty Goblin (2605) hunts outer northern Dew Collectors (47-48)
 # at 28.2,62.9 right beside Tooga at 46.8+, turning in 2605 -> 2606 -> accept 2641 (Sprinkle's Secret Ingredient) before
 # leaving Gadgetzan so 40-50/05 picks the Violet Tragan and 40-50/07 finishes 2641 -> 2661 -> 2662.
 # Left out: Rhapsody's Kalimdor Kocktail (1452) and Rhapsody's Tale (1469), dropped when the early Hinterlands detour left 40-50/02.
@@ -70,18 +73,15 @@ step Gadgetzan
   zone Tanaris
   tip Ride south-east off the Shimmering Flats into Tanaris. Gadgetzan is just inside the border.
   turnin 2864                         -- Tran'rek, north side of town
-  accept 3362                         -- Tran'rek: keep it, the Thistleshrub Valley waits for the Un'Goro guide's Gadgetzan landing
   accept 992                          -- Senior Surveyor Fizzledowser
   getfp "Gadgetzan" npc 7823          -- Bera Stonehammer
   accept 2605                         -- Marin Noggenfogger: Dew Collectors (47-48) on the northern rim of Thistleshrub Valley right beside Tooga
   accept 1690                         -- Chief Engineer Bilgewhizzle, by the water tower
   accept 1707                         -- Spigot Operator Luglunket, next to him
   sethome "Gadgetzan" npc 7733        -- Innkeeper Fizzgrimble
-  accept 5863                         -- Andi Lynn: keep it, the Dunemaul Compound waits for the same landing
   accept 97536                        -- Jhordy Lapforge: Gnomish Garbage, dump the crate five times across the desert
   turnin 2941                         -- Curgle Cranklehop
   accept 2944                         -- Curgle Cranklehop: The Super Snapper FX, take Gammerita's photo on the Hinterlands coast
-  accept 3022                         -- Curgle Cranklehop: his crate goes to Rut'theran Village, later
 
 step The Super Egg-O-Matic
   when has 8564
@@ -205,7 +205,6 @@ step Zul'Farrak
 
 step Gadgetzan
   turnin 992                          -- Senior Surveyor Fizzledowser
-  accept 82                           -- keep it: the Noxious Lair's Centipaar (48-50) wait for the Un'Goro guide's Gadgetzan landing at about 49.5
 
 step Tran'rek
   when dungeon "Zul'Farrak"
@@ -367,14 +366,11 @@ step The western shore
 
 step Talrendis Point
   zone Azshara
-  tip Ride back south-west to Talrendis Point.
+  tip Ride back south-west to Talrendis Point. Leave the higher-level Azshara follow-ups (88809, 88821, 89013) until the unified Azshara pass on the Winterspring guide.
   turnin 88807                        -- Commander Truesong
   turnin 88857
-  accept 88809                        -- Commander Truesong: Preserving Eldarath, worked on the later Azshara pass
-  accept 88821                        -- Commander Truesong: Making Contact, for Saria Fairmoon on the later Azshara pass
   accept 92345                        -- Commander Truesong: Beneath Nordrassil, for Mathrengyl Bearwalker in Darnassus on the Felwood guide: keep it
   turnin 89001                        -- Berdun Cliffbrew
-  accept 89013                        -- Berdun Cliffbrew: Gettin' Buzzed, Honey Wasps on the later Azshara pass
 
 step Shadowsong Shrine
   zone Azshara

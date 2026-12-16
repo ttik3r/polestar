@@ -129,6 +129,6 @@ PolestarPathData[2991] = {
 		[52850] = "Rohashi Spires",
 		[52851] = "Rohashi Spires",
 	},
-	counts = { graph = 30, grid = 31, height = 31, floor = 31, class = 29, area = 11, arc = 26 },
-	packed = { graph = {}, grid = {}, height = {}, floor = {}, class = {}, area = {}, arc = {} },
+	counts = { graph = 30, grid = 31, height = 31, floor = 31, class = 29, area = 11, arc = 30, spawn = 22 },
+	packed = { graph = {}, grid = {}, height = {}, floor = {}, class = {}, area = {}, arc = {}, spawn = {} },
 }

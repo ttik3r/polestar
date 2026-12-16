@@ -93,7 +93,7 @@ next forever/alliance/05-duskwood
 # 30-40/03-ashenvale), Priests their level 20 spell: Arcane Feedback (5676,
 # Human, here), Chastise (5645, Dwarf) and Contingency Plan (94819,
 # Gnome) for Ironforge in 06-wetlands, Elune's Grace (5673, Night Elf) for
-# Darnassus at the start of 06-wetlands. Night Elf and Skyborne Druids fetch
+# Darnassus on 06-wetlands' Auberdine stop. Night Elf and Skyborne Druids fetch
 # the Westfall half pendant for Trial of the Sea Lion (272), only while it is
 # in the log: the lockbox gives the half to no one else (#1386). Train in
 # Stormwind on the way; Shamans trained in Ironforge minutes before, on 06-ashenvale's Ironforge stop.
@@ -162,19 +162,16 @@ step Half Pendant of Aquatic Endurance
   tip Fly to Sentinel Hill and head north-west to the coast: the Strange Lockbox lies on the sea floor off the shore. Then head east along the road through Elwynn.
   collect 15882 x1                            -- Half Pendant of Aquatic Endurance: the Strange Lockbox
 
-step Elwynn Forest
-  zone Elwynn Forest
-  goto 65.2,69.7 "The Tower of Azora"
-
 step Brother Paxton
   when onquest 344
   zone Elwynn Forest
-  tip Quick stop north in Northshire Abbey to hand Milton Sheaf's message to Brother Paxton before heading east to Redridge.
+  tip Quick stop north in Northshire Abbey to hand Milton Sheaf's message to Brother Paxton before heading east to the Tower of Azora and Redridge.
   turnin 344                                  -- Brother Paxton, inside Northshire Abbey
   accept 345                                  -- Ink Supplies: for Foreman Oslow in Lakeshire
 
 step Theocritus
-  accept 94                           -- On the top floor
+  zone Elwynn Forest
+  accept 94                           -- On the top floor of the Tower of Azora
 
 step Henze Faulk
   only Human,Paladin
@@ -299,8 +296,6 @@ step Darkshire
   accept 240                              -- For Jitters, at Raven Hill on the next Duskwood loop
   turnin 56                               -- Commander Althea Ebonlocke
   accept 57
-  level 23
-  accept 173                              -- Calor, by the town hall
 
 step Madame Eva
   turnin 148

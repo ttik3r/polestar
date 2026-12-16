@@ -34,8 +34,12 @@ describe('Alliance 45-52 (Band A3) route v2', () => {
 			assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `04-tanaris accepts ${qid}`);
 			assert.ok(list.some(({ goal }) => goal.verb === 'turnin' && goal.quest === qid), `04-tanaris turns in ${qid}`);
 		}
-		for (const qid of [88809, 88821, 92345, 89013]) {
-			assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `04-tanaris accepts follow-up ${qid} for later passes`);
+		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 92345), '04-tanaris accepts 92345 for Darnassus');
+		for (const qid of [88809, 88821, 89013]) {
+			assert.ok(!list.some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `04-tanaris defers ${qid} to 50-60/03-winterspring`);
+		}
+		for (const qid of [3362, 5863, 3022, 82]) {
+			assert.ok(!list.some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `04-tanaris defers ${qid} to 40-50/07-un-goro-crater`);
 		}
 
 		// Danger pins keep SW Azshara clear of Mosshoof Stags (49-51) and northern Blackmaw elites.
@@ -60,23 +64,24 @@ describe('Alliance 45-52 (Band A3) route v2', () => {
 		const hin = readGuide('forever/alliance/40-50/05-the-hinterlands.guide');
 		const sg = readGuide('forever/alliance/40-50/06-searing-gorge.guide');
 
-		// 03-feralas: conditional Night Elf Sisters In Duty (98096) gated on 98067.
-		const g98096 = allGoals(fer.ast).find(({ goal }) => goal.verb === 'accept' && goal.quest === 98096);
+		// 03-feralas: conditional Night Elf Sisters In Duty (98096) gated on 98067; 7733 moved to 50-60/02-felwood.
+		const ferGoals = allGoals(fer.ast);
+		const g98096 = ferGoals.find(({ goal }) => goal.verb === 'accept' && goal.quest === 98096);
 		assert.ok(g98096, '03-feralas accepts 98096 Sisters In Duty');
 		assert.ok((g98096.step.when || []).some((p) => p.k === 'turnedin' && p.q === 98067), '98096 gated on turnedin 98067');
+		assert.ok(!ferGoals.some(({ goal }) => goal.quest === 7733), '03-feralas moves 7733 off its boat bounce to 50-60/02-felwood');
 
-		// 05-the-hinterlands: Our Man in Theramore (95194) and Rumors for Kravel (1117).
+		// 05-the-hinterlands: Our Man in Theramore (95194), and drops duplicate 1117.
 		const hinGoals = allGoals(hin.ast);
 		assert.ok(hinGoals.some(({ goal }) => goal.verb === 'accept' && goal.quest === 95194), '05-the-hinterlands accepts 95194');
-		const g1117 = hinGoals.find(({ goal }) => goal.verb === 'accept' && goal.quest === 1117);
-		assert.ok(g1117 && (g1117.step.when || []).some((p) => p.k === 'turnedin' && p.q === 1116), '1117 gated on turnedin 1116');
+		assert.ok(!hinGoals.some(({ goal }) => goal.quest === 1117), '05-the-hinterlands drops 1117 Mirage Raceway follow-up');
 
-		// 06-searing-gorge: Burning Beast (81900), Dwarven Justice (3371, never 3372!), The Orphan turn-in (96797), and Priest/Mage 8254/8250.
+		// 06-searing-gorge: Burning Beast (81900), The Orphan turn-in (96797), Priest/Mage 8254/8250, and cuts 3371 Ironforge -> Thorium Point flight bounce.
 		const sgGoals = allGoals(sg.ast);
 		assert.ok(sgGoals.some(({ goal }) => goal.verb === 'accept' && goal.quest === 81900), '06-searing-gorge accepts 81900');
 		assert.ok(sgGoals.some(({ goal }) => goal.verb === 'turnin' && goal.quest === 81900), '06-searing-gorge turns in 81900');
-		assert.ok(sgGoals.some(({ goal }) => goal.verb === 'accept' && goal.quest === 3371), '06-searing-gorge accepts 3371');
-		assert.ok(sgGoals.some(({ goal }) => goal.verb === 'turnin' && goal.quest === 3371), '06-searing-gorge turns in 3371');
+		assert.ok(!sgGoals.some(({ goal }) => goal.quest === 3371), '06-searing-gorge cuts 3371 Ironforge -> Thorium Point flight bounce');
+		assert.ok(!sgGoals.some(({ goal }) => goal.verb === 'fly' && goal.location === 'Thorium Point'), '06-searing-gorge flies Ironforge -> Nethergarde Keep directly');
 		assert.ok(!sgGoals.some(({ goal }) => goal.quest === 3372), '06-searing-gorge never takes group follow-up 3372');
 		assert.ok(sgGoals.some(({ goal }) => goal.verb === 'turnin' && goal.quest === 96797), '06-searing-gorge turns in 96797');
 		assert.ok(sgGoals.some(({ goal }) => goal.verb === 'accept' && goal.quest === 8254), '06-searing-gorge accepts Priest 8254');
@@ -92,8 +97,12 @@ describe('Alliance 45-52 (Band A3) route v2', () => {
 		const list = allGoals(ug.ast);
 
 		assert.ok(!list.some(({ goal }) => goal.verb === 'level'), '07-un-goro-crater has no level 50 grind hold');
-		for (const qid of [95194, 95196, 95198, 1187, 1188, 1117]) {
+		for (const qid of [95194, 95196, 95198, 1187, 1188]) {
 			assert.ok(list.some(({ goal }) => goal.verb === 'turnin' && goal.quest === qid), `07-un-goro-crater turns in ${qid}`);
+		}
+		assert.ok(!list.some(({ goal }) => goal.quest === 1117), '07-un-goro-crater drops 1117');
+		for (const qid of [3362, 5863, 3022, 82]) {
+			assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `07-un-goro-crater accepts deferred Gadgetzan quest ${qid}`);
 		}
 		// Never takes elite follow-up 95262 (Blazeroar).
 		assert.ok(!list.some(({ goal }) => goal.quest === 95262), '07-un-goro-crater skips elite 95262');

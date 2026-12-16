@@ -186,6 +186,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.minimal"] = function() GF.ApplyStyle(); GF.ApplyLock(); GF.ApplyCompact() end,
 		["ui.minimalPill"] = function() GF.ApplyStyle(); GF.ApplyCompact() end,
 		["ui.minimalDetailTip"] = function() GF.Render(); GF.Layout() end,
+		["ui.minimalGoals"] = function() GF.Render(); GF.Layout() end,
+		["ui.minimalPanels"] = function() GF.Layout() end,
 		-- A part hidden or shown again (While you're here fills again: GF.FillHere).
 		["ui.minimalOrder"] = function() GF.Render(); GF.Layout() end,
 		["ui.width"] = function() GF.ApplyWidth() end,

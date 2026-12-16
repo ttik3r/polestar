@@ -109,7 +109,6 @@ return {
 	-- Step 25: Felmusk satyrs
 	["Felmusk satyrs"] = "魔草萨特",
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
-	-- was: ["North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "在碎木岗哨西北，魔草萨特在树林里扎营。每个萨特都可能掉落角。小心：魔草潜行者和魔草捕猎者会潜行移动，毫无预警地加入战斗。"
 	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "魔草萨特（25-27级）在碎木岗哨西北边的树林里扎营。所有萨特都可能掉落萨特的角。小心，魔草潜行者和魔草巡影者会潜行，可能突然加入战斗。",
 
 	-- Step 26: Shadumbra
@@ -168,8 +167,8 @@ return {
 	["{area:2897} flight master"] = "{area:2897}的飞行管理员",
 
 	-- Step 43: Skywatcher Plateau
-	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
-	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "大地之环营地及其3个任务都在{zone:1456}北面的{area:17045}上。如果已开通{zone:1456}的飞行点，就飞过去再乘升降梯下去；否则飞往{area:378}，穿过{zone:1412}向北走。之后跟着箭头绕到高地北端，再走上去。",
+	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
+	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
 	["North of Thunder Bluff"] = "雷霆崖以北",
 
 	-- Step 45: The Earthen Ring
@@ -207,19 +206,20 @@ return {
 	-- Step 51: Class trainer
 	["Class trainer"] = "职业训练师",
 
-	-- Step 52: Apothecary Zamah
-	-- {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {npc:2995} Tal
-	["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419}站在{area:1640}下方洞穴中的{area:2197}，在{npc:2995}西边。",
-
-	-- Step 53: Thunder Bluff
+	-- Step 52: Thunder Bluff
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456}'s central rise"] = "{zone:1456}的中央高台",
 
-	-- Step 54: Thunder Bluff
+	-- Step 53: Thunder Bluff
 	-- {area:1638} Thunder Bluff · {npc:2995} Tal
 	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "乘升降梯进入{area:1638}。双足飞龙管理员{npc:2995}在中央高地；若尚未开通飞行点，先找他开通。",
-	-- {npc:3057} Cairne Bloodhoof · {area:1638} Thunder Bluff · {quest:93739} Exploring the Horde
-	["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "与{area:1638}的{npc:3057}交谈：{quest:93739}",
+
+	-- Step 54: Cairne Bloodhoof
+	-- {npc:3057} Cairne Bloodhoof
+	["{npc:3057} stands in his tent on the central rise."] = "",
+	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
+	-- was: ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "与{area:1638}的{npc:3057}交谈：{quest:93739}"
+	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "",
 	-- {npc:3057} Cairne Bloodhoof
 	["Talk to {npc:3057}"] = "与{npc:3057}交谈",
 
@@ -424,52 +424,35 @@ return {
 	-- {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "先留着{npc:2986}的{quest:1150}，约30级下次来乱风岗时再打格林卡。",
 
-	-- Step 93: Fly to Thunder Bluff
+	-- Step 93: Fly to Camp Taurajo
+	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
+	-- was: ["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "飞往{area:378}，在飞行管理员旁交还{quest:1153}。"
+	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "{area:484}的飞行管理员",
 
-	-- Step 94: Melor Stonehoof
-	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441} on {area:1641} takes {quest:1131}'s rib and offers {quest:1136} (killed in {zone:1416} on 30-40/05)."] = "在{area:1641}把{quest:1131}的肋骨交给{npc:3441}，再接取{quest:1136}（在30-40级指南第05篇中前往{zone:1416}击杀目标）。",
-	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441}: {quest:1136}, in {zone:1416}"] = "{npc:3441}：{quest:1136}，目标在{zone:1416}",
-
-	-- Step 95: Magatha Grimtotem
-	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle
-	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "向东过桥到{area:1639}找{npc:4046}。她的后续任务《阿利卡拉》要返回{area:2097}和白沙岗哨，后面的路线不会再去，跳过这个任务。",
-
-	-- Step 96: Fly to Splintertree Post
-	-- {area:431} Splintertree Post
-	["Fly to {area:431}"] = "飞往{area:431}",
-	-- {area:431} Splintertree Post · {quest:6383} The Ashenvale Hunt · {quest:2} Sharptalon's Claw · {quest:247} The Hunt Completed · {area:378} Camp Taurajo
-	["Now at level 30, fly to {area:431} to finish {quest:6383} ({quest:2} and {quest:247}, 5,500 XP together) before heading to {area:378}."] = "现在已到30级，先飞往{area:431}完成{quest:6383}（{quest:2}和{quest:247}共奖励5,500点经验），再前往{area:378}。",
-
-	-- Step 97: Sharptalon
-	-- {npc:12676} Sharptalon · {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "{npc:12676}（31级）在战歌伐木营地东南边的树林里游荡，从{area:431}向南走一小段就到。把它单独引到远离灰谷先驱者的地方击杀，拾取它的爪子，接取{quest:2}。",
-
-	-- Step 98: Fly to Splintertree Post: Sharptalon's Claw
-	-- {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["Fly to {area:431}: {quest:2}"] = "飞往{area:431}：{quest:2}",
-	-- {quest:2} Sharptalon's Claw · {area:431} Splintertree Post · {npc:12696} Senani Thunderheart
-	["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "你已接取{quest:2}，飞往{area:431}找{npc:12696}交还任务。",
-
-	-- Step 99: Splintertree Post
-	-- {npc:12696} Senani Thunderheart
-	["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "向北返回碎木岗哨，找飞行管理员旁的{npc:12696}交还最后两个狩猎任务。",
-
-	-- Step 100: Fly to Camp Taurajo
-	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample
-	["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "飞往{area:378}，在飞行管理员旁交还{quest:1153}。",
-
-	-- Step 101: Tatternack Steelforge
+	-- Step 94: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
-	["{npc:3433} takes the ore sample beside the flight master. The next guide flies on from here."] = "把矿石样本交给飞行管理员旁的{npc:3433}。下一篇指南会从这里起飞。",
+	["{npc:3433} takes the ore sample beside the flight master."] = "",
+
+	-- Step 95: Fly to Thunder Bluff
+	-- {area:378} Camp Taurajo
+	["{area:378} flight master"] = "{area:378}的飞行管理员",
+
+	-- Step 96: Melor Stonehoof
+	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
+	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
+
+	-- Step 97: Magatha Grimtotem
+	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
+	-- was: ["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "向东过桥到{area:1639}找{npc:4046}。她的后续任务《阿利卡拉》要返回{area:2097}和白沙岗哨，后面的路线不会再去，跳过这个任务。"
+	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:2237} to {area:484}."] = "向东经过{area:2237}，返回{area:484}。",
 	-- ["Back east past {area:2237}: the {item:12732} grows on the ground among the Grimtotem camps below {area:2097}. Start with the three plants close together at the camps' north-western edge, where the arrow points, and stay on that side; the agave comes back while you work.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "向东返回，经过{area:2237}。{item:12732}长在{area:2097}下方的恐怖图腾营地里。从箭头指向的营地西北边缘开始采，那里的三株挨得很近。留在这一侧，采集时龙舌兰会刷新。\n小心，从坐标约36,35起，营地南边和东边有肆虐的元素生物（38–40级）和{npc:216463}（38级精英）。采龙舌兰时别越过它们。",
 	-- ["Back east to {area:484}: it lies on the way from {area:487} to {npc:2986}'s mesa."] = "向东回到{area:484}：它就在从{area:487}去{npc:2986}所在平顶山的路上。",
+	-- ["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "向北返回碎木岗哨，找飞行管理员旁的{npc:12696}交还最后两个狩猎任务。",
 	-- ["Back south-west to {area:421}. Befouled Water Elementals drift around its shores; the gazebo stands on the island, overlooking the Alliance outpost."] = "向西南回到{area:421}。污浊的水元素在湖岸周围漂浮；瞭望台在岛上，俯瞰着联盟的前哨站。",
 	-- ["Back to Zoram'gar from the ruins before heading east for good."] = "从遗迹返回佐拉姆加，再向东离开，不再折返。",
 	-- ["Back to {area:484}. The {area:2240}'s quests come with the next visit to the {area:439}, at 33."] = "返回 {area:484}。{area:2240} 的任务留到下次去 {area:439} 时再做，届时为 33 级。",
@@ -484,6 +467,9 @@ return {
 	-- ["Fly from {zone:1456} to {area:378}. {npc:5899}'s hut stands on the ridge above the quilboar watering hole south of the camp, on the road to the {area:1718}."] = "从{zone:1456}飞往{area:378}。{npc:5899}的小屋在营地南边野猪人水坑上方的山脊上，就在通往{area:1718}的路上。",
 	-- ["Fly to {area:1638} if you know the flight path. If not, fly to {area:378}, head west into {zone:1412} past {area:222} to {area:1638} and take its flight path from {npc:2995} on the central rise."] = "如果已开通飞行路线，就飞往 {area:1638}。否则先飞往 {area:378}，向西进入 {zone:1412}，经过 {area:222} 到达 {area:1638}，并找中央高地上的 {npc:2995} 开通飞行路线。",
 	-- ["Fly to {area:1638} if you know the flight path. If not, fly to {area:378}, ride west into {zone:1412} past {area:222} to {area:1638} and take its flight path from {npc:2995} on the central rise."] = "如果你知道飞行路线，就飞往{area:1638}。否则飞往{area:378}，向西骑马进入{zone:1412}，经过{area:222}前往{area:1638}，在中央高台的{npc:2995}处开通飞行路线。",
+	-- ["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "飞往{area:378}，在飞行管理员旁交还{quest:1153}。",
+	-- ["Fly to {area:431}"] = "飞往{area:431}",
+	-- ["Fly to {area:431}: {quest:2}"] = "飞往{area:431}：{quest:2}",
 	-- ["Follow the canyon east out of the mesas onto the salt flats. The goblins and gnomes of the {area:2240} are neutral and give quests to both factions."] = "沿峡谷向东离开石柱区，来到盐滩。{area:2240}的地精和侏儒是中立的，为两个阵营提供任务。",
 	-- ["Follow the canyon west to {area:2237}."] = "沿峡谷向西前往{area:2237}。",
 	-- ["Gazebo"] = "瞭望台",
@@ -500,6 +486,7 @@ return {
 	-- ["North of the camp, spiders overrun the burial ground at {area:17044}. Use {npc:264074}'s {item:273015} on the Gnawed Corpses; the Spinners drop the {item:273181}. {npc:264082} (30, elite) sits at the north end: leave her unless you do {quest:96261} with a group; her {item:273658} starts {quest:96294}."] = "在营地北边，蜘蛛占据了{area:17044}的墓地。对被啃咬的尸体使用{npc:264074}的{item:273015}；那里的蜘蛛掉落{item:273181}。{npc:264082}（30级，精英）在北端：除非组队做{quest:96261}，否则别惹她；她的{item:273658}可以开始{quest:96294}。",
 	-- ["North up the road to {area:431} and {area:428} beside it."] = "沿道路向北前往{area:431}和旁边的{area:428}。",
 	-- ["North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "在碎木岗哨西北，魔草萨特在树林里扎营。每个萨特都可能掉落角。小心：魔草潜行者和魔草捕猎者会潜行移动，毫无预警地加入战斗。",
+	-- ["Now at level 30, fly to {area:431} to finish {quest:6383} ({quest:2} and {quest:247}, 5,500 XP together) before heading to {area:378}."] = "现在已到30级，先飞往{area:431}完成{quest:6383}（{quest:2}和{quest:247}共奖励5,500点经验），再前往{area:378}。",
 	-- ["On the road south to the {area:485}, turn east into the {area:359} dig. {npc:3421} hides at its south edge. {object:3646} stands on the bottom floor of the dwarves' fortress, beside {npc:3414} (30) and his Officers (26): pull them to you one at a time."] = "沿道路向南前往{area:485}，途中向东转入{area:359}挖掘场。{npc:3421}藏在南侧边缘。{object:3646}在矮人要塞的底层，旁边有{npc:3414}（30级）和他的军官（26级）：每次只引一个出来。",
 	-- ["On the way back north-east to Splintertree: {npc:12676} prowls the woods south-east of the Warsong lumber camp."] = "在向东北返回碎木岗哨的路上：{npc:12676}在战歌伐木营地东南的树林里徘徊。",
 	-- ["Paladins know {area:1638}'s flight path from {npc:246344}'s training."] = "圣骑士在接受 {npc:246344} 训练时，已学会 {area:1638} 的飞行路线。",
@@ -510,7 +497,9 @@ return {
 	-- ["Short of 28.9? The Grimtotem around these camps (27-29) are the right level: kill a few more before the climb to {npc:10646}. Past it, this step skips itself. Or, with a group, run the {area:2797} dungeon or the {area:1717} dungeon instead."] = "还没到 28.9 级？这些营地周围的恐怖图腾成员（27-29 级）等级正合适：爬山去找 {npc:10646} 前，再杀一些。已超过这个进度则自动跳过此步骤。也可组队前往 {area:2797} 副本或 {area:1717} 副本。",
 	-- ["South of Darkcloud, the harpies of {area:487}. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her. The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s."] = "在黑云峰南边是{area:487}的鹰身人。{npc:4490}（31级）在它们中间走动：引她之前先清掉她周围的鹰身人。那里的尖啸的鹰身人、尖啸的游荡者和尖啸的唤风者是{npc:4877}要的。",
 	-- ["South of Darkcloud, the harpies of {area:487}. {npc:4490} (31) walks among them: thin out the harpies around her before you pull her. The Screeching Harpies, Roguefeathers and Windcallers there are {npc:4877}'s; her {quest:98069} lie on the ground along the foot of the cliff and in the cave up on top."] = "黑云峰南侧是 {area:487} 的鹰身人。{npc:4490}（31 级）在它们之间走动：引她之前，先清掉周围的鹰身人。那里的尖啸的鹰身人、尖啸的游荡者和尖啸的唤风者是 {npc:4877} 要你击杀的目标；她的 {quest:98069} 散落在崖脚沿线的地面和崖顶洞穴内。",
+	-- ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "与{area:1638}的{npc:3057}交谈：{quest:93739}",
 	-- ["Take a lift down from {zone:1456}. The Earthen Ring camp stands north of the bluffs: {npc:264074}, {npc:264072} and {npc:259118}."] = "从{zone:1456}乘升降梯下去。大地之环的营地在高崖北边：{npc:264074}、{npc:264072}和{npc:259118}。",
+	-- ["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "大地之环营地及其3个任务都在{zone:1456}北面的{area:17045}上。如果已开通{zone:1456}的飞行点，就飞过去再乘升降梯下去；否则飞往{area:378}，穿过{zone:1412}向北走。之后跟着箭头绕到高地北端，再走上去。",
 	-- ["The Galak camps fill the canyon north of Freewind; Scouts, Wranglers and Windchasers share every camp. A lone {npc:10617} walks between the camps: kill him when you meet him, his note starts a quest for {area:2237}."] = "加拉克半人马的营地遍布乱风岗北边的峡谷；每个营地都有加拉克斥候、加拉克争斗者和加拉克逐风者。一个落单的{npc:10617}在营地之间走动：遇到就杀死他，他的信件可以开始一个{area:2237}的任务。",
 	-- ["The fountain stands in the middle of the {area:418}, where {npc:12678} roams: use the {item:7767} there."] = "喷泉在{area:418}中央，{npc:12678}在那一带游荡：在那里使用{item:7767}。",
 	-- ["The fountain stands in the middle of the {area:418}: use the {item:7767} there."] = "喷泉在{area:418}中央：在那里使用{item:7767}。",
@@ -529,6 +518,7 @@ return {
 	-- ["West of Whitereach the wyverns nest on the {area:482} cliffs; the eggs lie in the nests. {npc:10427} waits on the east side of the nesting grounds: free him and keep him alive on the walk back to {area:2237}.\nCareful: Wyverns at level 28-29 fly overhead and can be pulled without warning. A group of three wyverns can ambush you once you pass the first pillar at the bottom."] = "在白沙岗哨西边，双足飞龙栖息于 {area:482} 的悬崖，蛋就在巢里。{npc:10427} 在巢区东侧等候：救出他，并在返回 {area:2237} 的途中保护他。\n小心：28-29 级的双足飞龙在头顶飞行，可能毫无预警地被引来。经过底部第一根石柱后，可能遭到三只双足飞龙的伏击。",
 	-- ["West of Whitereach the wyverns nest on the {area:482} cliffs; the eggs lie in the nests. {npc:10427} waits on the east side of the nesting grounds: free him and keep him alive on the walk back to {area:2237}.\nCareful: Wyverns at level 28-29 fly overhead and can be pulled without warning. A group of three wyverns can ambush you once you pass the first pillar at the bottom. Highperch Patriarchs (30-31) and the rare Heartrazor (32) nest here too: pull around them."] = "在白沙岗哨西边，双足飞龙在{area:482}的悬崖上筑巢；蛋就在巢里。{npc:10427}在筑巢地东侧等候：救出他，并在走回{area:2237}的路上保护他。\n小心：28-29级的双足飞龙在头顶飞行，可能毫无预警地被引来。经过底部第一根石柱后，可能遭到三只双足飞龙的伏击。雌性风巢飞龙（30-31级）和稀有怪心刃（32级）也栖息在这里：绕开它们拉怪。",
 	-- ["While you're at the lake: Befouled Water Elementals drift around its shores; the gazebo stands on the island, overlooking the Alliance outpost."] = "既然到了湖边：污浊的水元素在湖岸周围漂浮；瞭望台在岛上，俯瞰着联盟的前哨站。",
+	-- ["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "你已接取{quest:2}，飞往{area:431}找{npc:12696}交还任务。",
 	-- ["grind on the Grimtotem below {area:2097}"] = "击杀 {area:2097} 下方的恐怖图腾成员刷经验",
 	-- ["grind on {npc:4100}"] = "击杀{npc:4100}刷经验",
 	-- ["grind on {npc:4249}"] = "击杀{npc:4249}刷经验",
@@ -540,6 +530,7 @@ return {
 	-- ["{npc:10079}, at the top of the lift"] = "{npc:10079}，在升降梯顶部",
 	-- ["{npc:10428}'s next quest, Sacred Fire, ends in {zone:1456}, off this route. Skip it."] = "{npc:10428}的下一个任务（生命圣火）在{zone:1456}结束，不在本路线上。跳过它。",
 	-- ["{npc:12196}, beside her"] = "{npc:12196}，在她旁边",
+	-- ["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "{npc:12676}（31级）在战歌伐木营地东南边的树林里游荡，从{area:431}向南走一小段就到。把它单独引到远离灰谷先驱者的地方击杀，拾取它的爪子，接取{quest:2}。",
 	-- ["{npc:12676}, a big nightsaber, prowls the woods south-east of the Warsong lumber camp, on the way north to Splintertree. Her claw starts the next hunt quest."] = "{npc:12676} 是一只巨大的夜刃豹，在战歌伐木营地东南面的树林中徘徊，位于向北通往碎木岗哨的路上。她的爪子可以触发下一个狩猎任务。",
 	-- ["{npc:12676}, a big nightsaber, prowls the woods south-east of the Warsong lumber camp. Her claw starts the next hunt quest."] = "{npc:12676}是一只巨大的夜刃豹，在战歌伐木营地东南的树林里潜行。它的爪子可以开始下一个狩猎任务。",
 	-- ["{npc:12696}, once all three hunts are in"] = "{npc:12696}，三个狩猎任务全部交还后",
@@ -558,7 +549,12 @@ return {
 	-- ["{npc:2986} stands on a mesa top east of the Galak camps. For the {quest:1149}, walk off the end of the planks beside him: you land safely."] = "{npc:2986}站在加拉克营地东边的一座石柱顶上。做{quest:1149}时，从他旁边的木板尽头走下去：你会安全落地。",
 	-- ["{npc:2986}'s mesa is north-east of Freewind."] = "{npc:2986} 所在的台地在乱风岗东北侧。",
 	-- ["{npc:2986}'s mesa is north-east of Freewind; from him, head south-east out to the {area:439}."] = "{npc:2986}所在的平顶山在乱风岗东北；从他那里向东南前往{area:439}。",
+	-- ["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419}站在{area:1640}下方洞穴中的{area:2197}，在{npc:2995}西边。",
+	-- ["{npc:3433} takes the ore sample beside the flight master. The next guide flies on from here."] = "把矿石样本交给飞行管理员旁的{npc:3433}。下一篇指南会从这里起飞。",
+	-- ["{npc:3441} on {area:1641} takes {quest:1131}'s rib and offers {quest:1136} (killed in {zone:1416} on 30-40/05)."] = "在{area:1641}把{quest:1131}的肋骨交给{npc:3441}，再接取{quest:1136}（在30-40级指南第05篇中前往{zone:1416}击杀目标）。",
 	-- ["{npc:3441} on {area:1641} takes {quest:1131}'s rib."] = "到{area:1641}找{npc:3441}，把{quest:1131}的肋骨交给他。",
+	-- ["{npc:3441}: {quest:1136}, in {zone:1416}"] = "{npc:3441}：{quest:1136}，目标在{zone:1416}",
+	-- ["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "向东过桥到{area:1639}找{npc:4046}。她的后续任务《阿利卡拉》要返回{area:2097}和白沙岗哨，后面的路线不会再去，跳过这个任务。",
 	-- ["{npc:4454}: his letter goes to Martek in the {zone:1418}, around level 38"] = "{npc:4454}：他的信要交给{zone:1418}的马特克，大约38级时",
 	-- ["{npc:4499}, a hard-hitting rock elemental, walks the cliffs of {area:482}, back west past {area:2237}. {npc:4499} is elite: grouping up is advised."] = "{npc:4499} 是一只攻击很重的岩石元素，在向西经过 {area:2237} 后的 {area:482} 悬崖间巡逻。{npc:4499} 是精英：建议组队。",
 	-- ["{npc:4499}, a hard-hitting rock elemental, walks the cliffs of {area:482}. {npc:4499} is elite: grouping up is advised."] = "{npc:4499}是一个攻击力很高的石元素，在{area:482}的悬崖上走动。{npc:4499}是精英：建议组队。",

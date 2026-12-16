@@ -1053,7 +1053,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/codex.rs", "test": "buildcodex_gives_each_npc_place_the_height_of_its_spawn_within_15_yards_1024" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/codex.rs", "test": "spawn_heights_round_trip_through_codex_lua_on_the_point_they_belong_to_1024" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "the_pick_up_guide_s_goals_at_an_npc_carry_the_height_of_its_spawn_so_the_arrow_walks_to_its_floor_1024" },
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "z1_a_walk_to_apothecary_zamah_with_her_height_ends_in_the_pools_of_vision_without_it_on_spirit_rise_above_1024" }
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "z1_apothecary_zamah_is_reached_in_the_pools_of_vision_with_or_without_a_height_1024" }
 		] },
 		"1026": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_quest_the_codex_gives_no_side_whose_follow_up_is_the_alliance_s_is_never_in_a_horde_pick_up_1026_in_search_of_thaelrid" },
@@ -1633,7 +1633,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_waiting_quest_s_line_is_plain_text_marked_accent_never_a_colour_code_the_window_prints_1993" }
 		] },
 		"1999": { "tests": [
-			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's report (#1999): Feralas never grinds on Rage Scar yetis and keeps Improved Quality (7733) on outer 46-47 yetis after 46+" }
+			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's report (#1999): Feralas never grinds on Rage Scar yetis and Improved Quality (7733) runs on outer 46-47 yetis on the 50-60/02-felwood pass" }
 		] },
 		"2014": { "tests": [
 			{ "node": "tests/data-corrections.test.js", "test": "Henrig Lonebrow's Journal lies where players loot it now, its old spot gone (#2014)" }
@@ -2287,6 +2287,9 @@
 		] },
 		"6342": { "tests": [
 			{"node": "tests/data-corrections.test.js", "test": "Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)"}
+		] },
+		"6497": { "tests": [
+			{"node": "tests/guides-reported-alliance-1-30.test.js", "test": "Ashenvale (#6497): data/places.json pins Alliance Ruuzel (1009.1) to the northern Zoram Strand islet"}
 		] }
 	},
 	"seedDrift": {

@@ -12,9 +12,10 @@ next forever/alliance/40-50/07-un-goro-crater
 # Added here: WANTED: Overseer Maltorius (7701), The Flame's Casing (3452), The Horn of the Beast (3181), Ledger from
 # Tanaris (4450: Goodsteel Ledger, 20 Glassweb Spider leg shafts on the clean south-eastern hills, and Jarquia in Swamp
 # of Sorrows), Cortello's Riddle (624 -> 625 at A Soggy Scroll on the same Swamp of Sorrows -> Darkshire pass),
-# The Burning Beast (81900, Weathered Etching to Bloodmage Lynnore on the ride out of Nethergarde Keep), Dwarven Justice
-# (3371, Curator Thorius to the Dying Archaeologist, skipping group follow-up 3372), The Orphan hand-in (96797 at
-# Lieutenant Connar in Nethergarde Keep), and level-50 Priest/Mage Azshara breadcrumbs (8254, 8250) in Mystic Ward.
+# The Burning Beast (81900, Weathered Etching to Bloodmage Lynnore on the ride out of Nethergarde Keep), The Orphan
+# hand-in (96797 at Lieutenant Connar in Nethergarde Keep), and level-50 Priest/Mage Azshara breadcrumbs (8254, 8250)
+# in Mystic Ward. Dwarven Justice (3371) is left out to avoid a single-quest Ironforge -> Thorium Point -> Nethergarde
+# Keep flight bounce into the Slag Pit.
 # Solo changes: opens with Hearth to Ironforge (bound on the Hinterlands guide) before the short flight to Thelsamar,
 # avoiding the four-hop flight from Booty Bay; JOB OPPORTUNITY: Culling the Competition (7729, Dark Iron Taskmasters 46
 # and Slavers 44, non-elite) now runs solo; the three artificial group-compensation grinds (48.27, 48.66, 48.98) are removed.
@@ -293,8 +294,7 @@ step Fly to Ironforge
 
 step Hall of Explorers
   accept 3448                         -- Historian Karnik
-  turnin 3368                         -- Curator Thorius
-  accept 3371                         -- Curator Thorius: Dwarven Justice, for the Dying Archaeologist in the Slag Pit
+  turnin 3368                         -- Curator Thorius (skip Dwarven Justice back into the Slag Pit)
   accept 4512                         -- Laris Geardawdle: the oozes are in Felwood, keep it
 
 step Mystic Ward
@@ -318,25 +318,13 @@ step Xiggs Fuselighter
   accept 3451
   turnin 3451
 
-# ---------------------------------------------------------------- Dwarven Justice & Swamp of Sorrows
-
-step Fly to Thorium Point
-  when onquest 3371
-  zone Ironforge
-  tip Fly back to Thorium Point for the quick hand-in to the Dying Archaeologist in the Slag Pit before heading south to Nethergarde Keep.
-  goto 55.9,47.9 "Ironforge flight master"
-  fly "Thorium Point"
-  zone Searing Gorge
-
-step Dying Archaeologist
-  when onquest 3371
-  zone Searing Gorge
-  tip Drop into the northern Slag Pit entrance and speak with the Dying Archaeologist at 41.0,25.7 (skip his group follow-up Release Them).
-  turnin 3371                         -- Dying Archaeologist, below ground
+# ---------------------------------------------------------------- Blasted Lands & Swamp of Sorrows
 
 step Fly to Nethergarde Keep
   when onquest 4450,624,96797,81900
-  tip Fly down to Nethergarde Keep for the Blasted Lands hand-ins and Swamp of Sorrows on your way to Kalimdor.
+  zone Ironforge
+  tip Fly straight down from Ironforge to Nethergarde Keep for the Blasted Lands hand-ins and Swamp of Sorrows on your way to Kalimdor.
+  goto 55.9,47.9 "Ironforge flight master"
   fly "Nethergarde Keep"
   zone Blasted Lands
 

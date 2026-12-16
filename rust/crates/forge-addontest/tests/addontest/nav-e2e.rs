@@ -1271,12 +1271,11 @@ fn z1_a_guide_goal_at_andron_gant_is_walked_to_his_floor_with_his_height_without
 }
 
 // #1024 (Pilk): Apothecary Zamah stands in the Pools of Vision, under Spirit Rise in Thunder Bluff (her spawn
-// height 112; the shaman trainers' hut right above her at 138). On the shipped maps her point has four surfaces:
-// Spirit Rise (138, outdoors), the Pools of Vision (112 and 126, indoors) and a roof (158). Walked to from the
-// flight master with her height the path ends in the Pools; without it (the pick-up guide's goals had none) it
-// ends up on Spirit Rise, out of the cave.
+// height 112, the shaman trainers' hut right above her at 138). A marker at
+// her spot with no height should also take the cave walk. A marker explicitly
+// on the upper floor at that same spot must still reach Spirit Rise.
 #[test]
-fn z1_a_walk_to_apothecary_zamah_with_her_height_ends_in_the_pools_of_vision_without_it_on_spirit_rise_above_1024() {
+fn z1_apothecary_zamah_is_reached_in_the_pools_of_vision_with_or_without_a_height_1024() {
 	skip_unless_ready!();
 	let script = r#"
 local Path = Polestar_NavEngine
@@ -1290,14 +1289,15 @@ local function lastZ(z)
 	local pts = Path.FindSync(1, { x = FLIGHT[1], y = FLIGHT[2] }, { x = ZAMAH[1], y = ZAMAH[2], z = z })
 	return pts and #pts >= 3 and pts[#pts - 1].z or false
 end
-emit({ surfaces = surfaces, withZ = lastZ(ZAMAH[3]), withoutZ = lastZ(nil) })"#;
+emit({ surfaces = surfaces, withZ = lastZ(ZAMAH[3]), withoutZ = lastZ(nil), above = lastZ(138) })"#;
 	let out = emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], addons: vec![Addon::name("Polestar_Nav")], script: script.into(), ..Default::default() }).remove(0);
 	eprintln!("{out}");
 	let pools: Vec<f64> = out["surfaces"].as_array().unwrap().iter().filter(|s| s["area"] == "The Pools of Vision").map(|s| f(&s["z"])).collect();
 	assert!(pools.iter().any(|z| (z - 112.0).abs() <= 4.0), "her point has the Pools of Vision's floor at her height: {}", out["surfaces"]);
 	let (with_z, without_z) = (f(&out["withZ"]), f(&out["withoutZ"]));
 	assert!((with_z - 112.0).abs() <= 8.0, "with her height the walk ends in the Pools of Vision ({with_z})");
-	assert!(without_z > 130.0, "without it, on Spirit Rise above her ({without_z})");
+	assert!((without_z - 112.0).abs() <= 8.0, "the map supplies her floor ({without_z})");
+	assert!(f(&out["above"]) > 130.0, "an explicit goal on Spirit Rise stays above the Pools");
 }
 
 #[test]
@@ -1643,7 +1643,7 @@ emit(out)"#
 // #4515 (Malifax) on the shipped maps: they call the Marsh Flesheaters' spot at the west end of the Misty Reed Strand
 // (Swamp of Sorrows 62.00,83.30, z 12.1) the Blasted Lands, 25 yd from the Swamp's own ground. From west of Stonard
 // (35.55,62.39) a plan before the player's walk is measured (no walkCost: the first plan, or one after moving on) went
-// by the pass into the Blasted Lands and back; with the strand's own crossing it walks across the swamp, measured or not.
+// by the pass into the Blasted Lands and back. The coastal strip opens directly onto the swamp.
 #[test]
 fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_the_blasted_lands_pass_4515() {
 	skip_unless_ready!();
@@ -1673,9 +1673,10 @@ fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_
 		true,
 	);
 	assert_eq!(out["zone"], 1419, "the walking maps put the spot in the Blasted Lands");
-	// Across the swamp to the strand's own crossing (data/crossings.json), never through the pass near Stonard.
+	// Across the swamp to the strand, never through the pass near Stonard.
 	for key in ["estimate", "measured"] {
 		let legs: Vec<&str> = out[key].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
+		assert_eq!(legs.len(), 1, "{key}: one walk to the shore: {legs:?}");
 		assert!(legs.iter().all(|l| l.starts_with("walk|")), "{key}: walks only: {legs:?}");
 		assert!(!legs.iter().any(|l| l.ends_with("|carbonite-blasted-lands--swamp-of-sorrows")), "{key}: not by the Blasted Lands pass: {legs:?}");
 		assert_eq!(legs.last().copied(), Some("walk|Kill Marsh Flesheater"), "{key}: {legs:?}");
@@ -1724,7 +1725,19 @@ fn ashenvale_40_70_from_the_crossroads_the_route_lands_where_the_engines_walk_is
 		r.target = { tx, ty }
 		r.splinter = { splinter.wx, splinter.wy }
 		local cost = N.walk.Measured(tc, tx, ty, false, tz)
-		r.measured = { sun = cost(1, sun.wx, sun.wy, false, sun.z), splinter = cost(1, splinter.wx, splinter.wy, false, splinter.z) }
+		-- The live batch must price the selected landing. Sun Rock is in
+		-- Stonetalon, across a closed border, so the planner prices its way
+		-- to the crossing instead of requesting a direct walk from there.
+		-- Measure that alternative separately, after recording the live choice.
+		r.measured = { splinter = assert(cost(1, splinter.wx, splinter.wy, false, splinter.z)) }
+		N.walk.Measure(tc, tx, ty, false, { sun, splinter }, tz, "ridge")
+		for _ = 1, 400 do
+			stub.advance(0.05)
+			local both = N.walk.Measured(tc, tx, ty, false, tz)
+			r.measured.sun = both and both(1, sun.wx, sun.wy, false, sun.z)
+			if r.measured.sun then break end
+		end
+		assert(type(r.measured.sun) == "number")
 		r.straight = { sun = dist(sun.wx, sun.wy, tx, ty), splinter = dist(splinter.wx, splinter.wy, tx, ty) }
 		-- The engine's walk from Sun Rock Retreat: how far it runs from the straight line over the ridge.
 		local pts = E.FindSync(1, { x = sun.wx, y = sun.wy }, { x = tx, y = ty })
@@ -2267,7 +2280,7 @@ fn t_234_floor_off_the_undercitys_south_lift_indoors_the_walk_to_the_plundering_
 // floor to Brill the walk went out through the sewers. The router joins the landings of Polestar_Nav's lift
 // chokepoints; the way in and out is one fixed chain (crossings.json, undercity-south-lift: Fitz's own walk), from the
 // south lift's bottom landing up through the entrance hall and out of the front, both ways (its three nodes over the
-// Ruins' courtyard and gate since 2026-10-25: three more legs out).
+// Ruins' courtyard and gate since 2026-10-25 and the throne-room node of #5154: nine legs out).
 #[test]
 fn lifts_from_the_undercitys_lower_floor_to_brill_the_walk_goes_to_the_south_lift_rides_it_up_and_follows_the_fixed_way_out_from_brill_in_the_same_way_down() {
 	skip_unless_ready!();
@@ -2329,6 +2342,7 @@ fn lifts_from_the_undercitys_lower_floor_to_brill_the_walk_goes_to_the_south_lif
 	let want = [
 		"walk|Walk to the lift",
 		"lift|Ride the elevator up",
+		"walk|Follow the path out",
 		"walk|Follow the path out",
 		"walk|Follow the path out",
 		"walk|Follow the path out",
@@ -4350,6 +4364,504 @@ fn darkcloud_pinnacle_from_the_great_lifts_top_the_route_to_lakota_windsong_walk
 	}
 }
 
+/// Offline route callers can ask for a line without selecting a player profile.
+#[test]
+fn a_map_only_query_across_a_lift_has_a_boarding_point() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local line = assert(Polestar_NavEngine.FindSync(1,
+			{x=-4797.91667,y=-2014.58333,z=-56},
+			{x=-4306.25,y=-1872.91667,z=92}))
+		local seen = 0
+		for i,p in ipairs(line) do
+			if p.boarding then
+				assert(p.rideFrom == line[i-1])
+				assert(p.z > p.rideFrom.z+100)
+				seen = seen+1
+			end
+		end
+		emit(seen)"#,
+		true,
+	);
+	assert_eq!(out, 1);
+}
+
+/// At two bends the centres of adjacent walking cells give a line that
+/// clips a wall. Stay on the same floor and pass on the open side.
+#[test]
+fn narrow_passages_keep_the_walk_on_the_clear_side_of_the_wall() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local P = Polestar_NavEngine
+		local function check(map, a, b, x, y, z)
+			local pts, reason, _, job = P.FindSync(map, a, b, {profile="Alliance", walkLevel=60})
+			assert(pts and job.walkChecked and not job.reached, tostring(reason))
+			local function clear(a, b)
+				return P.Sight(map, a.x, a.y, a.z, b.x, b.y, b.z, "Alliance", true)
+			end
+			local xs, ys, zs = {covered={}}, {}, {}
+			for i,p in ipairs(pts) do
+				xs[i], ys[i], zs[i], xs.covered[i] = p.x, p.y, p.z, p.covered
+			end
+			local n = N.follow.Smooth(xs, ys, zs, #pts, function(x,y,u,v,h,z)
+				return P.Sight(map,x,y,z,u,v,h,"Alliance",true)
+			end, true)
+			local function kept(j,p) return xs[j]==p.x and ys[j]==p.y and zs[j]==p.z end
+			for i = 2, #pts - 1 do
+				local p = pts[i]
+				if (p.x-x)^2 + (p.y-y)^2 < .01 and p.z == z then
+					local left, right = pts[i-1], pts[i+1]
+					for j = 2, n - 1 do
+						if kept(j-1,left) and kept(j,p) and kept(j+1,right) then
+							return p.covered and clear(left,p) and clear(p,left) and clear(p,right) and clear(right,p)
+						end
+					end
+				end
+			end
+			return false
+		end
+		emit({
+			check(0, {x=-5710.4166666667,y=-2585.4166666667,z=341},
+				{x=-5560.4166666667,y=-2347.9166666667,z=400,reach=10}, -5559.4167,-2440.5833,400),
+			check(1, {x=1958.05611590005,y=-715.670356885608,z=112},
+				{x=1518.4,y=-573.4}, 1943.75,-734.25,114),
+			check(1, {x=1958.05611590005,y=-715.670356885608,z=112},
+				{x=1902.0833333333,y=-718.75}, 1943.75,-734.25,114)
+		})"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([true, true, true]));
+}
+
+/// The two legs in Feralas are clear. A straight walk across the
+/// shallow bend loses the ground link before reaching the far side.
+#[test]
+fn open_walks_visit_the_bend_before_heading_on_across_feralas() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local map = 1444
+		local x,y,z = -4569.7916666667,2357.2916666667,-1.4907932281
+		local tx,ty,tz = -4511.4583333333,2315.625,1.581733942
+		local bx,by = -4556.25,2343.75
+		local u,v = C.WorldToMap(1,tx,ty,map)
+		w.faction = "Alliance"
+		w.setLevel(60)
+		place(map,x,y,z)
+		stub.advance(1)
+		N.Sample()
+		N.SetTarget(map,u,v,"Goal",nil,nil,tz)
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		for _=1,100 do N.Sample(); stub.advance(.05) end
+		local first = aim()
+		local c,gx,gy = N.GetTargetWorld()
+		local along,off,inside = N.walk.Progress(c,gx,gy)
+		assert(first.measured and along and off)
+		place(map,bx,by,.1155)
+		stub.advance(.05)
+		local after = aim()
+		emit({
+			(first.x-bx)^2+(first.y-by)^2 < .05^2,
+			not inside,
+			after.measured and after.x > bx+5 and after.y < by-2
+		})
+		"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([true, true, true]));
+}
+
+/// The mesa road comes within 30 yards of the player. Following it
+/// down to the Great Lift and going back up loses a short dry path.
+#[test]
+fn the_walk_across_the_top_of_darkcloud_pinnacle_is_priced_before_the_great_lift() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local x,y,z = -4836.458333333333,-2161.4583333333335,81.55543518066406
+		local tx,ty,tz = -4823.958333333333,-2240.625,91.40301513671875
+		local u,v = C.WorldToMap(1,tx,ty,1413)
+		w.faction = "Horde"
+		w.setLevel(60)
+		place(1441,x,y,z)
+		stub.advance(1)
+		N.Sample()
+		N.SetTarget(1413,u,v,"Goal",nil,nil,tz)
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		for _=1,100 do N.Sample(); stub.advance(.05) end
+		local first = aim()
+		local c,gx,gy,gz = N.GetTargetWorld()
+		local left = N.walk.CheckedLeft(c,gx,gy,gz,x,y)
+		emit({#N.GetRoute(), first.measured and first.y < y or false, left and left < 100 or false})
+		"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([1, true, true]));
+}
+
+/// A short move onto the starting cell can point behind the player.
+/// In the Badlands and Searing Gorge approaches a sample on the next
+/// straight held that turn. Going into Ashenvale there were two such
+/// turns before the path settled on its way south.
+#[test]
+fn short_bends_at_the_start_of_an_open_walk_do_not_send_the_player_back() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.setLevel(60)
+		local function forward(c, map, x,y,z, goal, tx,ty,tz)
+			N.ClearTarget()
+			place(map,x,y,z)
+			stub.advance(1)
+			N.Sample()
+			local u,v = C.WorldToMap(c,tx,ty,goal)
+			N.SetTarget(goal,u,v,"Goal",nil,nil,tz)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			for _=1,100 do N.Sample(); stub.advance(.05) end
+			local first = aim()
+			assert(first.measured and not N.noWalk)
+			local dx,dy = first.x-x,first.y-y
+			local gx,gy = tx-x,ty-y
+			return dx*gx+dy*gy > .5*sqrt((dx*dx+dy*dy)*(gx*gx+gy*gy))
+		end
+		emit({
+			forward(0,1432,-6190.625,-4196.875,472.12298584,1418,-6276.041666666667,-4196.875,426.10900879),
+			forward(0,1428,-7576.041666666667,428.125,163.37580872,1427,-7490.625,432.291666666667,161.61344910),
+			forward(1,1439,4057.291666666667,334.375,173.52200317,1440,4003.125,346.875,181.78097534)
+		})
+		"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([true, true, true]));
+}
+
+/// A turn back through the player's own cell, or across a step
+/// with no return, must keep its next bend. Losing it can strand a
+/// walker or alternate their aim at high update rates.
+#[test]
+fn the_walk_keeps_a_bend_after_an_uncertain_departure() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local function kept(c, x,y,z, tx,ty,tz)
+			local p,_,_,job = E.FindSync(c,{map=c,x=x,y=y,z=z},{map=c,x=tx,y=ty,z=tz},
+				{profile="Alliance",style="balanced",walkLevel=60})
+			assert(p and job.walkChecked and #p>4)
+			return not not p[4].terrainTurn
+		end
+		emit({
+			kept(0,432.291666666667,1571.875,134.82426453,515.625,1486.4583333333333,116.97145844),
+			kept(1,-3117.7083333333335,359.375,293.71356201,-3096.875,442.70833333333337,290.08779907)
+		})
+		"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([true, true]));
+}
+
+/// The goal cell touches water in the Wetlands. Cutting the first
+/// bend crosses that water over thirty yards before the target.
+#[test]
+fn the_walk_follows_the_bank_before_the_last_step_to_the_water() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.setLevel(60)
+		local x,y,z = -4615.625,-3344.7916666666665,176.89433288574
+		local tx,ty,tz = -4580.208333333334,-3332.2916666666665,176.62844848633
+		local a,b = {map=0,x=x,y=y,z=z}, {map=0,x=tx,y=ty,z=tz}
+		local opts = {profile="Alliance",style="balanced",walkLevel=60}
+		local line,price,_,job = E.FindSync(0,a,b,opts)
+		assert(line and job.walkChecked and #line == 4 and line.wet > 0)
+		local function holds(height)
+			N.ClearTarget()
+			place(1437,x,y,height)
+			stub.advance(1)
+			N.Sample()
+			local u,v = C.WorldToMap(0,tx,ty,1437)
+			N.SetTarget(1437,u,v,"Goal",nil,nil,tz)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			for _=1,100 do N.Sample(); stub.advance(.05) end
+			local first = aim()
+			return first.measured and (first.x-line[2].x)^2+(first.y-line[2].y)^2 < .01
+		end
+		local along, blind = holds(z), holds(0)
+		opts.waterWalking = true
+		local ghost = E.FindSync(0,a,b,opts)
+		assert(ghost and price > 0)
+		for _,p in ipairs(ghost) do assert(not p.terrainTurn) end
+		emit({not not line[2].terrainTurn, not line[3].terrainTurn, along, blind})
+		"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([true, true, true, true]));
+}
+
+/// A short last step can still turn across the water. A long step
+/// can descend from a higher bank. Keep the usual freedom to approach
+/// the water in those cases and on a nearly straight walk.
+#[test]
+fn a_turn_at_the_water_or_a_bank_above_it_is_not_a_straight_dry_approach() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local function free(c,x,y,z,tx,ty,tz)
+			local a,b = {map=c,x=x,y=y,z=z}, {map=c,x=tx,y=ty,z=tz}
+			local line,_,_,job = E.FindSync(c,a,b,{profile="Alliance",style="balanced",walkLevel=60})
+			assert(line and job.walkChecked and #line >= 4 and line.wet > 0)
+			for _,p in ipairs(line) do if p.terrainTurn then return false end end
+			return true
+		end
+		emit({
+			free(1,7515.625,-496.875,-.16939154,7480.208333333334,-426.041666666667,-1.13535845),
+			free(0,2709.375,-219.791666666667,42.96490479,2628.125,-207.291666666667,19.98088646),
+			free(0,747.125,-46.625,40.82632446,726.041666666667,46.875,31.79221916)
+		})
+		"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([true, true, true]));
+}
+
+/// A checked walk along the high ground enters the Blasted Lands
+/// with about 42 yd left. The way back to the pass is over 600 yd.
+#[test]
+fn crossing_into_the_blasted_lands_keeps_the_last_turn_on_the_high_ground() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local tx,ty,tz = -10832.291666666668,-3557.2916666666665,145.30551147460938
+		local u,v = C.WorldToMap(0,tx,ty,1419)
+		w.faction = "Alliance"
+		w.setLevel(60)
+		place(1435,-10807.291666666668,-3642.7083333333335,132.9962)
+		stub.advance(1)
+		N.Sample()
+		N.SetTarget(1419,u,v,"Goal",nil,nil,tz)
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		for _=1,100 do N.Sample(); stub.advance(.05) end
+		for _,p in ipairs({
+			{-10810.4167,-3638.1833,135.7184},
+			{-10810.4167,-3624.1833,136.2398},
+			{-10819.3262,-3614.0071,131.7617},
+			{-10827.2458,-3606.0875,131.2821},
+			{-10833.1855,-3600.1478,133.9115},
+		}) do
+			place(1435,p[1],p[2],p[3])
+			for _=1,4 do N.Sample(); stub.advance(.05) end
+		end
+		local first = N.travel.CurrentLeg()
+		local c,x,y,z = N.GetTargetWorld()
+		local left = N.walk.CheckedLeft(c,x,y,z,-10834.1755,-3599.1579)
+		assert(first and left and left < 50 and left > 35)
+		place(1419,-10834.1755,-3599.1579,135.5164)
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		for _=1,20 do N.Sample(); stub.advance(.05) end
+		local nextAim = aim()
+		emit({N.travel.CurrentLeg()==first, #N.GetRoute(), nextAim.measured and nextAim.y > -3600 or false})
+		"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([true, 1, true]));
+}
+
+/// On the approach to Nethergarde a walk could turn back toward a wall
+/// every other frame. Check the first second, before the next jump.
+#[test]
+fn nethergarde_approach_keeps_moving_around_the_wall() {
+	skip_unless_ready!();
+	for hz in [10, 20] {
+		for height in ["z", "0"] {
+			let out = run(
+				&format!(
+					r#"
+					local map, hz = 1419, {hz}
+					local x, y, z = -10907.291666666668, -3481.7708333333335, 65.759300231933594
+					local tx, ty, tz = -10919.791666666668, -3473.9583333333335, 64.954307556152344
+					local u, v = C.WorldToMap(0, tx, ty, map)
+					local playerZ = {height}
+					w.faction = "Alliance"
+					w.setLevel(50)
+					place(map, x, y, playerZ)
+					stub.advance(1)
+					N.Sample()
+					N.SetTarget(map, u, v, "Goal", nil, nil, tz)
+					stub.fire("ZONE_CHANGED_NEW_AREA")
+					local sx, sy, steps, shut = x, y, 0, 0
+					for i = 1, 100 do
+						for j = 1, 20/hz do stub.advance(.05) end
+						local state, _, _, dx, dy = N.Sample()
+						if state ~= "routing" then
+							local c, ax, ay = N.walk.LastAim()
+							assert(c == 0 and not N.noWalk and dx and dy)
+							if not N.Path.Sight(c, x,y,z, ax,ay,nil, "Alliance", true) then shut = shut + 1 end
+							local d = sqrt(dx*dx + dy*dy)
+							assert(d > 0)
+							local step = math.min(d, 7/hz)
+							x, y = x + dx*step/d, y + dy*step/d
+							place(map, x, y, playerZ)
+							steps = steps + 1
+							if steps == hz then break end
+						end
+					end
+					emit({{steps, shut, (x-sx)^2+(y-sy)^2 > 6^2}})
+					"#
+				),
+				true,
+			);
+			assert_eq!(out, serde_json::json!([hz, 0, true]), "{hz} Hz, height {height}");
+		}
+	}
+}
+
+/// At the side entrance to Orgrimmar, two long walks in the same
+/// direction are offset by one cell. Cutting across the short link
+/// sent a walker back to the corner when the far line closed again.
+#[test]
+fn narrow_passages_keep_both_corners_on_the_way_into_orgrimmar() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local P, F = Polestar_NavEngine, N.follow
+		local function sight(x,y,X,Y,Z,z) return P.Sight(1,x,y,z,X,Y,Z,"Horde") end
+		local function reach(x,y,X,Y,z) return P.Sight(1,x,y,z,X,Y,nil,"Horde",true) end
+		local function walk(a)
+			local b = {x=1622.9166666667,y=-4160.4166666667,z=44,reach=10}
+			local line,why,_,job = P.FindSync(1,a,b,{profile="Horde",walkLevel=60})
+			assert(line and job.walkChecked,tostring(why))
+			local xs,ys,zs,left = {covered={}},{},{},{}
+			for i,p in ipairs(line) do
+				xs[i],ys[i],zs[i],xs.covered[i] = p.x,p.y,p.z,p.covered
+			end
+			local n = F.Smooth(xs,ys,zs,#line,sight,true)
+			left[n] = 0
+			for i=n-1,1,-1 do
+				left[i] = left[i+1]+math.sqrt((xs[i]-xs[i+1])^2+(ys[i]-ys[i+1])^2)
+			end
+			local state,x,y = {},a.x,a.y
+			F.Reset(state)
+			F.Mark(xs,ys,zs,left,n,state)
+			local dx,dy,turns = nil,nil,0
+			for i=1,130 do
+				local u,v = F.Step(xs,ys,zs,left,n,state,x,y,nil,50,sight,true,reach)
+				assert(u and v)
+				local p,q = u-x,v-y
+				local d = math.sqrt(p*p+q*q)
+				if d>=1 then
+					if dx and dx*p+dy*q < -.8660254*d then turns = turns+1 end
+					dx,dy = p/d,q/d
+				end
+				if d>0 then
+					local s = math.min(1.4,d)/d
+					x,y = x+p*s,y+q*s
+				end
+			end
+			assert(y < -3890)
+			return turns
+		end
+		emit({walk({x=1554.6289846151,y=-3848.9396086698,z=48}),
+			walk({x=1547.6324238883,y=-3848.8802153223,z=44})})"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([0, 0]));
+}
+
+/// An approach that misses a ramp takes the same alternative in a batch
+/// with a ceiling or a per-destination budget as in a stand-alone search.
+#[test]
+fn lift_approach_costs_do_not_depend_on_the_neighbouring_batch_targets() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local P = Polestar_NavEngine
+		local a = {x=-4713.541666666667,y=-1817.708333333333,z=-50.890625}
+		local b = {x=-4621.875,y=-1828.125,z=84.65625}
+		local c = {x=-4623.958333333333,y=-1846.875,z=85.953125,bound=true}
+		local opts = {profile="Horde",walkLevel=60}
+		local path,price,_,job = P.FindSync(1,a,b,opts)
+		assert(path and job.walkChecked)
+		local deck
+		for _,p in ipairs(path) do if p.boarding then deck=p end end
+		assert(deck and deck.detail and deck.rideFrom.detail)
+		local function batch(source,targets,reverse)
+			local costs,_,_,yards = P.FindManySync(1,source,targets,opts,reverse)
+			assert(math.abs(costs[2]-price)<.01, "different route price in a batch")
+			assert(math.abs(yards[2]-job.yards)<.01, "different route length in a batch")
+		end
+		batch(a,{a,b,b})
+		batch(a,{c,b})
+		batch(b,{b,a,a},true)
+		emit(true)"#,
+		true,
+	);
+	assert_eq!(out, true);
+}
+
+/// Projecting across the shaft skips the ride when a bend of the approach
+/// lines up with the far landing. Walk the real approach up to boarding.
+#[test]
+fn walk_to_the_boarding_deck_before_taking_the_great_lift_or_a_thunder_bluff_lift() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		local grid, results = stub.navNs.PathGrid, {}
+		w.setLevel(60)
+		Polestar.CharState().flags.taxiSeen = {[0]=true,[1]=true}
+		local function board(map,x,y,z,goal,gx,gy,gz)
+			N.ClearTarget()
+			place(map,x,y,z)
+			stub.advance(1)
+			N.Sample()
+			local u,v = C.WorldToMap(1,gx,gy,goal)
+			N.SetTarget(goal,u,v,"Goal",nil,nil,gz)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			for i=1,100 do N.Sample(); stub.advance(.05) end
+			local st = grid.State(1)
+			for i=1,450 do
+				for _=1,4 do N.Sample(); stub.advance(.05) end
+				local leg = N.travel.CurrentLeg()
+				if leg and leg.kind == "lift" then
+					assert(math.abs(leg.from.z-z) <= 3, "boarding on the wrong deck")
+					results[#results+1] = leg.side
+					return
+				end
+				local _,_,_,dx,dy = N.Sample()
+				assert(dx, "lost the lift approach")
+				local length = sqrt(dx*dx+dy*dy)
+				assert(length > .01, "stalled before boarding")
+				local t = math.min(1,1.4/length)
+				x,y = x+dx*t,y+dy*t
+				local k,cell = grid.locate(st,x,y)
+				local node = assert(grid.standing(st,k,cell,z))
+				local h = grid.zOf(grid.grid(st,k),node)
+				assert(math.abs(h-z) <= 10, "jumped to another deck before the ride")
+				z = h
+				local prev = map
+				map = N.danger.ZoneAt(1,x,y) or map
+				place(map,x,y,z)
+				if map ~= prev then stub.fire("ZONE_CHANGED_NEW_AREA") end
+			end
+			error("never reached the lift")
+		end
+		for _,side in ipairs({"Alliance","Horde"}) do
+			w.faction = side
+			w.race = side == "Horde" and "Orc" or "Human"
+			w.raceName = w.race
+			board(1441,-4797.91667,-2014.58333,-56,1413,-4306.25,-1872.91667,92)
+			board(1413,-4306.25,-1872.91667,92,1441,-4797.91667,-2014.58333,-56)
+			board(1412,-1181.25,-235.41667,24,1456,-1143.75,31.25,144)
+		end
+		board(1412,-1402.08333,118.75,18,1456,-1197.91667,31.25,132)
+		emit(results)"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!(["bottom", "top", "bottom", "bottom", "top", "bottom", "bottom"]));
+}
+
 #[test]
 fn mesa_elevator_boards_the_departure_floor_in_both_directions() {
 	skip_unless_ready!();
@@ -4840,6 +5352,72 @@ function flatFollow(c, x, y, secs, reach, ax, ay, r, R)
 	return { arrived = false, left = floor(dist(x, y, tx, ty)), outs = outs, near = near, far = far }
 end
 "#;
+
+#[test]
+fn goldshire_the_upstairs_trainer_is_not_reached_from_the_inn_floor_below() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.setLevel(10)
+		place(1429, -9459.375, 44.792, 0)
+		stub.advance(.25)
+		local gx, gy = C.WorldToMap(0, -9471.7, 34.5, 1429)
+		N.SetTarget(1429, gx, gy, "Zaldimar Wefhellt", nil, "npc", 63.9)
+		for _=1,60 do N.Sample(); stub.advance(.05) end
+		w.indoors = true
+		for _,p in ipairs({{-9461.458,38.542},{-9461.458,36.458},{-9463.542,36.458},{-9465.625,36.458}}) do
+			place(1429, p[1], p[2], 0)
+			stub.advance(.3)
+			N.Sample()
+		end
+		local state, distance = N.Sample()
+		emit({state=state, distance=distance, tracked=N.walk.Floor(0,-9465.625,36.458), hint=N.FloorHint(), height=C.PlayerHeight()})"#,
+		true,
+	);
+	assert_eq!(out["height"], "zero", "{out}");
+	assert_eq!(out["tracked"], 57.0, "{out}");
+	assert_eq!(out["hint"], "up", "{out}");
+	assert_eq!(out["state"], "travel", "{out}");
+	assert!(f(&out["distance"]) > 30.0, "walk around to the stairs: {out}");
+}
+
+#[test]
+fn t_6501_banethil_room_changes_stay_below_ground_even_after_tracking_the_floor() {
+	skip_unless_ready!();
+	for (name, start, goal) in [
+		("Oben to Lynessa", "9745.790625, 1528.9341326", "44.63, 58.87, 'Lynessa', nil, nil, 1257.4"),
+		("Oben to Rageclaw", "9745.790625, 1528.9341326", "45.53, 58.58, 'Rageclaw', 'e', nil, 1257.3"),
+		("Rageclaw to Oben", "9843.19125, 1496.3474702", "44.89, 61.45, 'Oben', nil, nil, 1280.4"),
+		("Fangs to Raven Claw", "9844.54875, 1555.9199624", "45.61, 57.35, 'Raven Claw', 'e', nil, 1278.8"),
+		("Raven Claw to Oben", "9884.934375, 1492.2741374", "44.89, 61.45, 'Oben', nil, nil, 1280.4"),
+	] {
+		let script = r#"
+			w.faction = "Alliance"
+			w.race, w.raceName, w.indoors = "NightElf", "Night Elf", true
+			w.setLevel(10)
+			local x,y = __START__
+			place(1438,x,y,0)
+			stub.advance(1)
+			N.Sample()
+			for i = 1,20 do N.walk.Track(1,x,y); stub.advance(0.05) end
+			N.SetTarget(1438, __GOAL__)
+			local r = flatFollow(1,x,y,150,5)
+			r.height = C.PlayerHeight()
+			r.floor = N.walk.Floor(1, select(2, C.GetPlayerWorldPosition()))
+			local _,_,_,z = N.GetTargetWorld()
+			r.goal = z
+			emit(r)"#
+			.replace("__START__", start)
+			.replace("__GOAL__", goal);
+		let out = run(&[FLAT_FOLLOW, &script].concat(), true);
+		assert_eq!(out["height"], "zero", "{name}: {out}");
+		assert!(out["arrived"].as_f64().is_some(), "{name}: {out}");
+		assert_eq!(out["outs"], 0, "{name}: never follow the path out: {out}");
+		let floor = out["floor"].as_f64().unwrap_or(-1.0);
+		assert!((floor - out["goal"].as_f64().unwrap()).abs() < 5.0, "{name}: finish on the room's floor: {out}");
+	}
+}
 
 /// #3449 (0.4.2, every Night Elf): at Ban'ethil Barrow Den's mouth, the step to the Chest of the Raven Claw (in the
 /// den's lower east room, 64 yd off and 50 yd down) showed "Follow the path out" and a bearing that swung back and
@@ -5446,6 +6024,119 @@ fn t_4186_walking_timbermaw_hold_s_tunnel_to_winterspring_the_route_never_leads_
 	assert_eq!(f(&out["backs"]), 0.0, "inside the tunnel, no route leads back to the Felwood mouth: {out}");
 }
 
+/// From Dun Morogh back through North Gate Pass. Without a player height
+/// the walk used to start below the ramp and discard the goal's floor.
+#[test]
+fn a_return_walk_after_climbing_the_ramp_starts_on_its_connected_surface() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.race, w.raceName = "Horde", "Orc", "Orc"
+		w.setLevel(60)
+		Polestar.CharState().flags.taxiSeen = {[0]=true,[1]=true}
+		local W = N.walk
+		local x,y = -4944.6,-2309
+		place(1426,x,y,0)
+		for i=1,5 do W.Track(0,x,y); stub.advance(.3) end
+		assert(W.Floor(0,x,y) == 410, "initial road height")
+		x,y = -4943.75,-2297.91667
+		place(1426,x,y,0)
+		stub.advance(1)
+		N.Sample()
+		local gx,gy = -4831.25,-2602.08333
+		local u,v = C.WorldToMap(0,gx,gy,1432)
+		N.SetTarget(1432,u,v,"Goal",nil,nil,352)
+		stub.fire("ZONE_CHANGED_NEW_AREA")
+		for i=1,100 do N.Sample(); stub.advance(.05) end
+		local checked, dropped = false, false
+		for _,q in ipairs(finds) do
+			if dist(q.to[1],q.to[2],gx,gy) < 1 and dist(q.from[1],q.from[2],x,y) < 1 then
+				if not q.to[3] then dropped = true end
+				if q.from[3] == 416 and q.to[3] == 352 and q.points then checked = true end
+			end
+		end
+		emit({ W.Floor(0,x,y),checked,dropped,not not N.noWalk })"#,
+		true,
+	);
+	assert_eq!(out, serde_json::json!([416, true, false, false]));
+}
+
+/// Follow the live route across a zone change. Advancing along the original
+/// search result would hide shortcuts across a bend onto the mountain above.
+#[test]
+fn covered_turns_stay_on_the_passage_floor_in_both_directions() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.race, w.raceName = "Alliance", "Human", "Human"
+		w.setLevel(60)
+		Polestar.CharState().flags.taxiSeen = {[0]=true,[1]=true}
+		local grid, results = stub.navNs.PathGrid, {}
+		local function walk(c, map, x, y, z, goal, gx, gy, gz, height)
+			local function stand()
+				place(map, x, y, height and z or 0)
+				w.indoors = not height
+			end
+			N.ClearTarget()
+			stand()
+			stub.advance(1)
+			N.Sample()
+			local u, v = C.WorldToMap(c, gx, gy, goal)
+			N.SetTarget(goal, u, v, "Goal", nil, nil, gz)
+			stand()
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			for i = 1, 100 do N.Sample(); stub.advance(.05) end
+			local lastX, lastY
+			for i = 1, 500 do
+				for _ = 1, 4 do N.Sample(); stub.advance(.05) end
+				if dist(x,y,gx,gy) <= 10 then
+					assert(math.abs(z-gz) <= 10, "reached the wrong floor")
+					return i
+				end
+				local state, _, _, dx, dy = N.Sample()
+				assert(dx and not N.noWalk, "lost the walk to " .. goal .. " in " .. tostring(state))
+				local d = sqrt(dx*dx+dy*dy)
+				assert(d > .01, "stopped before the exit")
+				local step = math.min(d, 1.4)
+				dx, dy = dx/d, dy/d
+				if d >= 1 then
+					assert(not lastX or dx*lastX + dy*lastY >= -.866, "turned back through the pass")
+					lastX, lastY = dx, dy
+				end
+				x, y = x+dx*step, y+dy*step
+				-- The next floor is read from the walking map at the new
+				-- position, independently of the destination or current leg.
+				local st = grid.State(c)
+				local k, cell = grid.locate(st,x,y)
+				local node = assert(grid.standing(st,k,cell,z), "left mapped ground")
+				local h = grid.zOf(grid.grid(st,k),node)
+				assert(math.abs(h-z) <= 10, string.format(
+					"changed floors on step %d toward %d (height %s) at %.3f,%.3f from %g to %g",
+					i, goal, tostring(height), x, y, z, h))
+				z = h
+				local prev = map
+				map = N.danger.ZoneAt(c,x,y) or map
+				stand()
+				if prev ~= map then stub.fire("ZONE_CHANGED_NEW_AREA") end
+			end
+			error("did not finish the walk to " .. goal)
+		end
+		local function both(c,m,x,y,z,g,a,b,d)
+			for _,height in ipairs({true,false}) do
+				results[#results+1] = walk(c,m,x,y,z,g,a,b,d,height)
+				results[#results+1] = walk(c,g,a,b,d,m,x,y,z,height)
+			end
+		end
+		-- Ground on both approaches to Timbermaw and the Ironforge gate.
+		both(1,1448,7010.41667,-2135.41667,587,1450,7452.08333,-2185.41667,498)
+		both(1,1452,6806.25,-2310.41667,580,1448,6997.91667,-2197.91667,587)
+		both(0,1455,-4885.41667,-1060.41667,504,1426,-5202.08333,-693.75,438)
+		emit(results)"#,
+		true,
+	);
+	assert_eq!(out.as_array().unwrap().len(), 12);
+}
+
 /// The Sapphires of Aku'Mai (quest 6563; Fitz's in-game check): the crystals grow in the tunnels under
 /// the Zoram Strand, below the sunken ruins at its north end, which players reach by the stairs into the ruins' pit and
 /// a swim under a wall. The guide's way in, a goto at the top of those stairs (14.5,14.2), had been reached earlier,
@@ -5877,6 +6568,232 @@ fn floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildi
 		eprintln!("better than floorwalk-known.json (lower it): {better:?}");
 	}
 	assert!(worse.is_empty(), "the floor while walking got worse: {worse:?}");
+}
+
+/// #6004 (Giribaldi_TTV, Alliance Gnome Priest 31, 0.4.5.1): from Misty Shore (Alterac Mountains) and the Dawning
+/// Isles (Silverpine Forest) in Lordamere Lake, the journey to The Scarlet Key in Tirisfal Glades forced "Walk to
+/// Silverpine Forest" and "Walk to Tirisfal Glades" (via the western road crossing) instead of swimming directly
+/// across the lake. When the walking engine proves a shorter direct swim/walk across a closed zone border, the planner
+/// must take it instead of detouring to the zone crossings.
+#[test]
+fn t_6004_from_lordamere_lake_and_the_dawning_isles_the_route_to_tirisfal_swims_direct_not_by_silverpine_crossings() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.race, w.raceName, w.class, w.className, w.faction, w.level = "Gnome", "Gnome", "PRIEST", "Priest", "Alliance", 31
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = { [0] = true }
+		flags.taxi = {}
+		for _, id in ipairs({ 19, 12, 6, 5, 7, 4, 14, 2, 8 }) do flags.taxi[id] = true end
+		local function check(smap, sx, sy, tmap, tx, ty, label)
+			N.ClearTarget()
+			local _, sp = C_Map.GetWorldPosFromMapPos(smap, CreateVector2D(sx / 100, sy / 100))
+			place(smap, sp.x, sp.y, nil)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			N.SetTarget(tmap, tx, ty, label)
+			for _ = 1, 200 do N.Sample(); stub.advance(0.05) end
+			local legs, ci = N.GetRoute()
+			local out = {}
+			for i = ci or 1, #(legs or {}) do
+				local l = legs[i]
+				out[#out + 1] = l.kind .. "|" .. tostring(l.label) .. (l.crossing and ("|" .. l.crossing) or "")
+			end
+			return out
+		end
+		emit({
+			misty = check(1416, 26.0, 41.0, 1420, 85.30, 32.10, "Collect The Scarlet Key"),
+			dawning = check(1421, 74.0, 26.0, 1420, 85.30, 32.10, "Collect The Scarlet Key"),
+			midlake = check(1421, 76.0, 15.0, 1420, 85.30, 32.10, "Collect The Scarlet Key"),
+			shore = check(1421, 74.0, 26.0, 1420, 72.0, 72.0, "Tirisfal Shore"),
+		})"#,
+		true,
+	);
+	for k in ["misty", "dawning", "midlake", "shore"] {
+		let legs = strs(&out[k]);
+		assert!(!legs.iter().any(|l| l.contains("Walk to Silverpine Forest") || l.contains("Walk to Tirisfal Glades")), "{k}: must swim/walk direct, no crossing detour: {legs:?}");
+		assert!(legs.last().is_some_and(|l| l.starts_with("walk|")), "{k}: ends with direct walk: {legs:?}");
+	}
+}
+
+/// #5852 (Femme, Tauren Shaman 13, 0.4.5): Perith Stormhoof inside Palemane Rock cave (Mulgore 33.08,65.84 live) lies
+/// over a chunk the walking maps assign to Shen'dralas (2652). From anywhere in Mulgore (Bloodhoof Village, Bael'dun
+/// Digsite, or outside Palemane Rock), the initial plan and settled route must stay in Mulgore and never route via
+/// Desolace or Shen'dralas.
+#[test]
+fn t_5852_palemane_rock_cave_in_mulgore_never_routes_through_desolace_or_shendralas() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.race, w.raceName, w.class, w.className, w.faction, w.level = "Tauren", "Tauren", "SHAMAN", "Shaman", "Horde", 13
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = {}
+		flags.taxi = {}
+		local function check(sx, sy)
+			N.ClearTarget()
+			local _, sp = C_Map.GetWorldPosFromMapPos(1412, CreateVector2D(sx / 100, sy / 100))
+			place(1412, sp.x, sp.y, nil)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			N.SetTarget(1412, 33.08, 65.84, "Accept The Longwalkers")
+			local legs0, ci0 = N.GetRoute()
+			local init = {}
+			for i = ci0 or 1, #(legs0 or {}) do init[#init + 1] = legs0[i].kind .. "|" .. tostring(legs0[i].label) end
+			for _ = 1, 200 do N.Sample(); stub.advance(0.05) end
+			local legs, ci = N.GetRoute()
+			local settled = {}
+			for i = ci or 1, #(legs or {}) do settled[#settled + 1] = legs[i].kind .. "|" .. tostring(legs[i].label) end
+			return { init = init, settled = settled }
+		end
+		emit({
+			palemane = check(35.65, 65.03),
+			digsite = check(33.1, 54.8),
+			bloodhoof = check(47.0, 60.0),
+		})"#,
+		true,
+	);
+	for k in ["palemane", "digsite", "bloodhoof"] {
+		for phase in ["init", "settled"] {
+			let legs = strs(&out[k][phase]);
+			assert!(!legs.iter().any(|l| l.contains("Desolace") || l.contains("Shen'dralas")), "{k} ({phase}): must never route through Desolace or Shen'dralas: {legs:?}");
+		}
+	}
+}
+
+/// #5774 (bron), #5399 (vimdiesel), #5733 (Spenny): walking south from Wetlands through the Dun Algaz tunnels toward
+/// Loch Modan and the Badlands, the old crossing spanned 598 yd from the lower north mouth (53.97,70.33) to the upper
+/// south exit (1432 @ 25.57,10.47) as a hand-made straight line through mountain walls, and climbing the switchback
+/// (51.24,70.50) looped back east to 53.97,70.33. With the crossing placed at the actual zone border inside the upper
+/// tunnel (1437 @ 55.82,87.08 <-> 1432 @ 25.53,6.93), the arrow follows the real tunnel path (measured, not hand-made)
+/// and never loops back toward the north mouth.
+#[test]
+fn t_5774_walking_dun_algaz_tunnel_from_wetlands_to_loch_modan_uses_real_path_and_never_loops() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.level = "Horde", 38
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = { [0] = true }
+		flags.taxi = {}
+		local function check(sx, sy, sz, tmap, tx, ty)
+			N.ClearTarget()
+			local _, sp = C_Map.GetWorldPosFromMapPos(1437, CreateVector2D(sx / 100, sy / 100))
+			place(1437, sp.x, sp.y, sz)
+			stub.fire("ZONE_CHANGED_NEW_AREA")
+			stub.advance(1)
+			N.Sample()
+			N.SetTarget(tmap, tx, ty, "Target")
+			for _ = 1, 200 do N.Sample(); stub.advance(0.05) end
+			local state, dist, _, dn, dw, measured = N.Sample()
+			local legs, ci = N.GetRoute()
+			local cur = legs and legs[ci or 1]
+			local aimWx, aimWy = dn and (sp.x + dn) or nil, dw and (sp.y + dw) or nil
+			return {
+				measured = measured == true,
+				handmade = cur and cur.handmade == true or false,
+				label = cur and cur.label or "",
+				toWx = cur and cur.to and cur.to.wx or nil,
+				toWy = cur and cur.to and cur.to.wy or nil,
+				aimWx = aimWx,
+				aimWy = aimWy,
+			}
+		end
+		emit({
+			lower5774 = check(53.50, 70.32, 45, 1418, 42.37, 52.62),
+			lower5399 = check(54.41, 70.88, 42, 1418, 42.37, 52.62),
+			upper5733 = check(51.24, 70.50, 73, 1418, 42.37, 52.62),
+		})"#,
+		true,
+	);
+	for k in ["lower5774", "lower5399", "upper5733"] {
+		assert_eq!(out[k]["measured"], true, "{k}: arrow must follow the walking engine path through the tunnel, not a hand-made straight line: {}", out[k]);
+		assert_eq!(out[k]["handmade"], false, "{k}: current leg must not be handmade: {}", out[k]);
+		// Must not point back to the old north mouth at (-4086.4, -2621.5).
+		if let Some(wx) = out[k]["toWx"].as_f64() {
+			assert!(wx < -4300.0, "{k}: current leg target must be south at the border/goal, not back at the north mouth (-4086): {}", out[k]);
+		}
+	}
+}
+
+/// #5154 (frFR reporter, 0.4.4.2): standing in the Ruins of Lordaeron throne room (1458 @ 65.99,29.45, tracked floor
+/// z 63, height zero from the client) fell into a 77-yard gap between nodes 5 and 6 of undercity-south-lift, so the
+/// planner dropped out of the chain and routed down the Undervator and right back up the lift before leaving.
+#[test]
+fn t_5154_outside_lordaeron_throne_room_leaves_through_the_ruins_not_down_and_up_the_lift() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.level = "Horde", 54
+		IsIndoors = function() return nil end
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = { [0] = true, [1] = true }
+		flags.taxi = {}
+		local function walkTo(map, x, y)
+			local _, p = C_Map.GetWorldPosFromMapPos(map, CreateVector2D(x / 100, y / 100))
+			place(map, p.x, p.y, nil)
+			N.Sample()
+			stub.advance(0.6)
+		end
+		-- Walk south from the outdoor courtyard (66.35, 4.5) in steps under JUMP (30 yd) into the Ruins throne room
+		-- (65.99, 29.45) with client height zero so the floor tracker holds the Ruins floor (~62-63), matching the
+		-- report's "z 63 · height zero". Then clear and set Nat Pagle fresh from the throne room.
+		N.SetTarget(1420, 61.9, 52.3, "Brill")
+		for _, pt in ipairs({
+			{ 66.35, 4.5 }, { 66.6, 7.5 }, { 67.0, 10.5 }, { 66.8, 13.5 }, { 66.5, 16.5 },
+			{ 66.8, 19.5 }, { 67.5, 22.5 }, { 67.0, 25.5 }, { 66.4, 27.5 }, { 65.99, 29.45 },
+		}) do
+			walkTo(1458, pt[1], pt[2])
+		end
+		N.ClearTarget()
+		N.SetTarget(1445, 58.50, 60.00, "Nat Pagle")
+		for _ = 1, 120 do N.Sample(); stub.advance(0.05) end
+		local _, p = C_Map.GetWorldPosFromMapPos(1458, CreateVector2D(65.99 / 100, 29.45 / 100))
+		local fz = N.walk.Floor(0, p.x, p.y)
+		local legs, ci = N.GetRoute()
+		local route = {}
+		for i = ci or 1, #(legs or {}) do route[#route + 1] = legs[i].kind .. "|" .. tostring(legs[i].label) end
+		emit({ fz = fz, route = route })"#,
+		true,
+	);
+	let fz = out["fz"].as_f64();
+	assert!(fz.is_some_and(|z| (55.0..=70.0).contains(&z)), "lordaeron throne room: floor tracker should hold the Ruins floor (~63): {out}");
+	let legs = strs(&out["route"]);
+	assert!(!legs.iter().any(|l| l.starts_with("lift|") || l.contains("Undervator")), "lordaeron throne room: must leave through the Ruins, never ride an elevator: {legs:?}");
+	assert!(legs.first().is_some_and(|l| l.starts_with("walk|Follow the path")), "lordaeron throne room: captured by the chain on the way out: {legs:?}");
+}
+
+/// #5745 (Hawdyha, 0.4.4.2): Frosthowl (npc 271587, quest 98326) stands at the back of The Grizzled Den (1426 @
+/// 39.33,48.79 era) with no spawnz entry, so the walk from the hilltop above the cave (43.76,50.26 live) crossed the
+/// ridge above the cave (z 418) instead of going down to the cave mouth (42.42,54.45) and inside (z 347).
+#[test]
+fn t_5745_grizzled_den_frosthowl_walks_down_to_cave_mouth_and_inside() {
+	skip_unless_ready!();
+	let repo = addons_dir().parent().unwrap().to_path_buf();
+	let gh: Value = serde_json::from_str(&std::fs::read_to_string(repo.join("data/goal-heights.json")).unwrap()).unwrap();
+	let z = gh["points"].as_array().unwrap().iter().find(|p| p["map"] == 1426 && p["x"] == 39.33 && p["y"] == 48.79 && p["frame"] == "era").and_then(|p| p["z"].as_f64());
+	let z_lua = z.map_or("nil".to_string(), |v| format!("{v}"));
+	let script = format!(
+		r#"
+		local _, start = C_Map.GetWorldPosFromMapPos(1426, CreateVector2D(43.76 / 100, 50.26 / 100))
+		local c, gx, gy = C.MapToWorld(1426, 39.33, 48.79, "e")
+		local _, mouth = C_Map.GetWorldPosFromMapPos(1426, CreateVector2D(42.42 / 100, 54.45 / 100))
+		local pts = E.FindSync(c, {{ x = start.x, y = start.y, z = 456 }}, {{ x = gx, y = gy, z = {z_lua} }}, {{ profile = "Alliance", style = "fastest", walkLevel = 10 }})
+		local yd, nearMouth = 0, 1e9
+		if pts then
+			for i = 1, #pts do
+				if i > 1 then yd = yd + dist(pts[i].x, pts[i].y, pts[i-1].x, pts[i-1].y) end
+				local dm = dist(pts[i].x, pts[i].y, mouth.x, mouth.y)
+				if dm < nearMouth then nearMouth = dm end
+			end
+		end
+		emit({{ ok = pts ~= nil, yd = floor(yd), endz = pts and pts[#pts].z or nil, nearMouth = floor(nearMouth), z = {z_lua} }})"#
+	);
+	let out = run(&script, true);
+	assert_eq!(out["ok"], true, "walk to Frosthowl must succeed: {out}");
+	assert!(out["endz"].as_f64().is_some_and(|ez| (340.0..=355.0).contains(&ez)), "must end on the cave floor (~347), not the hilltop (~418): {out}");
+	assert!(out["nearMouth"].as_f64().is_some_and(|d| d <= 35.0), "must pass through the Grizzled Den mouth (42.42,54.45): {out}");
 }
 
 /// A JSON value as a Lua table constructor.

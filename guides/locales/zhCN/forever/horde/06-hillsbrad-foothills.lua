@@ -66,7 +66,6 @@ return {
 	["{area:286}: kill these as you meet them"] = "{area:286}：沿途遇到就击杀",
 	-- {area:287} Hillsbrad · {npc:2335} Magistrate Burnside
 	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
-	-- was: ["The Peasants work the fields south of the farmhouses.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "希尔斯布莱德农民在农舍南边的田里干活。\n小心，农民逃到市政厅可能会引来一大群敌人，包括{area:287}的步兵。用减速、定身等效果拦住他们。农场北边通往奥特兰克的上坡路上有肯瑞托卫兵（55级），留在田里。"
 	["Work the eastern fields north of the road, away from {area:287} town hall where {npc:2335} (30) stands.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "在大路以北的东边田地里打怪，远离{area:287}的市政厅，{npc:2335}（30级）就在那里。\n小心，逃跑的农夫一旦跑到市政厅，可能会引来大批敌人，包括{area:287}的步兵。用减速、定身等效果阻止他们逃跑。农场北边通往奥特兰克的路上有肯瑞托卫兵（55级），留在田地里。",
 
 	-- Step 11: Tarren Mill
@@ -94,6 +93,8 @@ return {
 	-- Step 17: Shadowfang Keep
 	-- {area:236} Shadowfang Keep · {area:228} The Sepulcher · {area:204} Pyrewood Village · {npc:4444} Deathstalker Vincent · {quest:1098} Deathstalkers in Shadowfang · {npc:3886} Razorclaw the Butcher · {npc:3887} Baron Silverlaine · {npc:4278} Commander Springvale · {npc:4279} Odo the Blindwatcher · {npc:4274} Fenrus the Devourer · {npc:3927} Wolf Master Nandos · {npc:4275} Archmage Arugal · {npc:1938} Dalar Dawnweaver
 	["{area:236} is a dungeon for a group of five, about levels 20 to 30, and a full run takes about an hour. Follow the road south from the {area:228}: the keep stands on the hill above {area:204}, its gate at the top of the path.\nInside: Rethilgore first; the Deathstalker freed from the cells after him opens the courtyard door, and {npc:4444} lies just inside the courtyard, to the right: hand {quest:1098} in to him there. Then {npc:3886}, {npc:3887}, {npc:4278}, {npc:4279}, {npc:4274} and {npc:3927}; {npc:4275} at the top drops his head for {npc:1938}."] = "{area:236}是适合20-30级左右五人小队的地下城，完整打一次约需一小时。从{area:228}沿道路向南：城堡位于{area:204}上方的山丘上，大门在山路顶端。\n副本内：先打雷希戈尔；在他之后从牢房里救出的亡灵卫士会打开庭院的门，{npc:4444}就躺在庭院入口内右侧：在那里把{quest:1098}交给他。然后是{npc:3886}、{npc:3887}、{npc:4278}、{npc:4279}、{npc:4274}和{npc:3927}；顶层的{npc:4275}掉落他的头颅，交给{npc:1938}。",
+	-- {npc:4444} Deathstalker Vincent
+	["{npc:4444}, inside the courtyard"] = "",
 	-- {quest:1014} Arugal Must Die · {item:5442} Head of Arugal
 	["{quest:1014}: the {item:5442}"] = "{quest:1014}：{item:5442}",
 
@@ -161,35 +162,32 @@ return {
 	-- {npc:11798} Bunthen Plainswind · {area:2361} Nighthaven
 	["{npc:11798} in {area:2361} flies druids there"] = "{area:2361}的{npc:11798}载德鲁伊飞往那里",
 
-	-- Step 32: The Elder Crone
-	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {npc:3033} Turak Runetotem · {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["{npc:4046} stands on {area:1639} near {npc:3033}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "{npc:4046}在{area:1639}上，离{npc:3033}不远。{npc:3419}在{area:1640}下方的{area:2197}等你。",
-	-- {quest:1065} Journey to Tarren Mill
-	["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "{quest:1065}，在30-40级指南第01篇《希尔斯布莱德丘陵》中交还",
-
-	-- Step 34: Back to the Crossroads
-	["Back to the Crossroads"] = "返回十字路口",
-	-- {npc:3033} Turak Runetotem · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof
-	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly on to the Crossroads, where the next guide starts."] = "向{npc:3033}训练。继续飞行前，风骑士管理员东边不远处的{npc:3024}和{npc:4721}会给你两个任务，在接下来几份指南的路上完成；然后飞往十字路口，下一份指南从那里开始。",
+	-- Step 32: Fly to Camp Taurajo
+	-- {area:378} Camp Taurajo
+	["Fly to {area:378}"] = "飞往{area:378}",
+	-- {npc:3033} Turak Runetotem · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof · {area:378} Camp Taurajo
+	-- was: ["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly on to the Crossroads, where the next guide starts."] = "向{npc:3033}训练。继续飞行前，风骑士管理员东边不远处的{npc:3024}和{npc:4721}会给你两个任务，在接下来几份指南的路上完成；然后飞往十字路口，下一份指南从那里开始。"
+	["Train with {npc:3033}. Before you fly on, {npc:3024} and {npc:4721}, a short walk east of the wind rider master, give two quests worked on the next guides' walks; then fly direct to {area:378}, where the next guide starts."] = "",
 	-- {npc:3024} Tah Winterhoof · {quest:97538} Pigments for Paints · {area:464} Mirkfallon Lake
 	["{npc:3024}: {quest:97538}, the Mirkweed in {area:464} by Sun Rock"] = "{npc:3024}：{quest:97538}，在烈日石居旁的{area:464}采集暗色草",
 	-- {npc:4721} Zangen Stonehoof · {quest:1195} The Sacred Flame · {zone:1440} Ashenvale
 	-- plural, as words: Laughing Sisters = {npc:4054} Laughing Sister
 	["{npc:4721}: {quest:1195}, the phial from {zone:1440}'s Laughing Sisters"] = "{npc:4721}：{quest:1195}，从{zone:1440}的欢笑姐妹身上获得小瓶",
 
-	-- Step 35: Zeppelin to Orgrimmar
+	-- Step 33: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["Zeppelin to {zone:1454}"] = "乘飞艇前往{zone:1454}",
 
-	-- Step 36: Orgrimmar
+	-- Step 34: Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454}飞行管理员",
 
-	-- Step 37: Orgrimmar
+	-- Step 35: Orgrimmar
 	["Train before you fly on: the next guide flies from here."] = "继续飞行前先训练：下一份指南从这里起飞。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back down to Masoj on the hillside above {area:290}."] = "下山回到{area:290}上方山坡上的马索吉那里。",
+	-- ["Back to the Crossroads"] = "返回十字路口",
 	-- ["Back to {area:272}"] = "返回{area:272}",
 	-- ["Cast {spell:18960}. Join the two pendant halves at the {area:2362}, on the north-west shore of the lake, before you see {npc:11802} in {area:2361}. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "施放{spell:18960}，先在湖西北岸的{area:2362}合并两半吊坠，再去{area:2361}找{npc:11802}。{npc:11802}在所在建筑的楼上：从屋内上楼，箭头无法区分楼层。",
 	-- ["Darthalia's next {quest:528} and Lydon's Elixir of Agony are for the next visit, at about 30."] = "达萨利亚的下一个{quest:528}和林度恩的苦痛药剂留到约30级下次来时再做。",
@@ -265,8 +263,10 @@ return {
 	-- ["{npc:270438}, once {quest:98094} is in"] = "{npc:270438}，接到{quest:98094}后",
 	-- ["{npc:3419}: the {item:5638}, for {area:461} in the next guide"] = "{npc:3419}：{item:5638}，用于下一份指南中的{area:461}",
 	-- ["{npc:3442}, by the docks in {area:392}"] = "{npc:3442}，在{area:392}的码头旁",
+	-- ["{npc:4046} stands on {area:1639} near {npc:3033}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "{npc:4046}在{area:1639}上，离{npc:3033}不远。{npc:3419}在{area:1640}下方的{area:2197}等你。",
 	-- ["{npc:5899}'s hut stands on the ridge above the quilboar watering hole, south of {area:378}, on the way to {area:359}."] = "{npc:5899}的小屋在{area:378}南边野猪人水坑上方的山脊上，就在前往{area:359}的路上。",
 	-- ["{npc:5899}: the blue waterskin is filled in {zone:1440}, next guide"] = "{npc:5899}：蓝色水袋在{zone:1440}装满，见下一个指南",
 	-- ["{npc:5899}: the red waterskin from {area:272}"] = "{npc:5899}：{area:272}的红色水袋",
+	-- ["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "{quest:1065}，在30-40级指南第01篇《希尔斯布莱德丘陵》中交还",
 	-- ["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}是一头巨大的鱼龙，在{area:391}外的浅水中游动，位于{npc:3388}东边。",
 }

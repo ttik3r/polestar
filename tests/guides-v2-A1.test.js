@@ -85,4 +85,53 @@ describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 			assert.ok(Array.isArray(g.spots) && g.spots.length >= 2 && g.spots.every((s) => !s.alt), `299.${oi} uses outer dig loop`);
 		}
 	});
+
+	test('route-flow audit (Alliance 1-30): eliminates backtracks, grey carries, and stranded flights', { skip }, () => {
+		// 455 The Algaz Gauntlet runs in 06-ashenvale after Thelgen Rock and turns in at Valstag Ironjaw, not 06-wetlands.
+		const wl = goals('forever/alliance/06-wetlands.guide');
+		assert.ok(!wl.some(({ goal }) => goal.quest === 455), '06-wetlands drops 455 Algaz Gauntlet ping-pong');
+		assert.ok(!wl.some(({ goal }) => goal.quest === 161), '06-wetlands drops grey 161 turn-in');
+		assert.ok(!wl.some(({ goal }) => goal.t === 'accept' && goal.quest === 689), '06-wetlands defers 689 to 30-40/05-arathi-highlands');
+		assert.ok(wl.some(({ goal }) => goal.t === 'accept' && goal.quest === 634), '06-wetlands keeps 634 while standing at Dun Modr');
+		const flyMen = wl.find(({ step, goal }) => goal.t === 'fly' && step.title === 'Fly to Menethil Harbor');
+		assert.ok(flyMen && (flyMen.step.when || []).some((p) => p.k === 'zone' && p.neg && p.name === 'Wetlands'), 'Fly to Menethil Harbor gated with when !zone "Wetlands"');
+		const priest5673 = at(wl, 'turnin 5673', is('turnin', 5673));
+		const flyAst = at(wl, 'fly Astranaar', (g) => g.t === 'fly' && g.location === 'Astranaar');
+		assert.ok(priest5673 < flyAst && flyAst - priest5673 <= 8, 'Night Elf Priest 5673 turn-in sits on the Auberdine stop right before Astranaar');
+
+		const ash = goals('forever/alliance/06-ashenvale.guide');
+		const thelgen = at(ash, 'collect 280319 (Thelgen Rock 98282)', (g) => g.t === 'collect' && g.item === 280319 && g.quest === 98282);
+		const algaz = at(ash, 'complete 455', (g) => g.t === 'complete' && g.quest === 455);
+		const valstag = at(ash, 'turnin 455', is('turnin', 455));
+		assert.ok(thelgen < algaz && algaz < valstag, '06-ashenvale completes 455 after Thelgen Rock and hands in at Valstag Ironjaw');
+		assert.ok(!ash.some(({ goal }) => goal.quest === 1057), '06-ashenvale drops grey-carry 1057');
+
+		// 05-duskwood: Brother Paxton (347->346) runs before Caretaker Folsom (70->72), and Rogue 2359 sits in Old Town.
+		const dw = goals('forever/alliance/05-duskwood.guide');
+		assert.ok(at(dw, 'turnin 347', is('turnin', 347)) < at(dw, 'turnin 70', is('turnin', 70)), '05-duskwood visits Brother Paxton before Caretaker Folsom');
+		assert.ok(at(dw, 'turnin 346', is('turnin', 346)) > at(dw, 'turnin 70', is('turnin', 70)), '05-duskwood hands 346 in inside Stormwind');
+
+		// 04-redridge: Brother Paxton (344->345) runs before Tower of Azora (accept 94), and 173 is deferred to 07-thousand-needles.
+		const rr = goals('forever/alliance/04-redridge-mountains.guide');
+		assert.ok(at(rr, 'turnin 344', is('turnin', 344)) < at(rr, 'accept 94', is('accept', 94)), '04-redridge visits Brother Paxton before Tower of Azora');
+		assert.ok(!rr.some(({ goal }) => goal.quest === 173), '04-redridge defers 173 to 07-thousand-needles');
+
+		// 03-darkshore: Buzzbox 1001/1002 runs in Loop 1/2, Loop 2 Buzzbox 323 is gated on onquest 1002 so Night Elves skip it,
+		// Loop 3 keeps the turnedin-1002 catch-up for 1003, and Skyborne 94914 turns in at Dendrite Starblaze.
+		const ds = goals('forever/alliance/03-darkshore.guide');
+		assert.ok(at(ds, 'turnin 1001', is('turnin', 1001)) < at(ds, 'accept 1002', is('accept', 1002)), '03-darkshore chains Buzzbox 411 -> 1002 on Loop 1');
+		const b1002 = ds[at(ds, 'turnin 1002', is('turnin', 1002))];
+		assert.ok((b1002.step.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(1002)), 'Loop 2 Buzzbox 323 is gated on onquest 1002 so Night Elves skip Cliffspring');
+		const a1003s = ds.filter(({ goal }) => is('accept', 1003)(goal));
+		assert.equal(a1003s.length, 2, '03-darkshore has both Loop 2 (onquest 1002) and Loop 3 (turnedin 1002) accepts for 1003');
+		assert.ok((a1003s[1].step.when || []).some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(1002)), 'Loop 3 retains Night Elf catch-up accept for 1003');
+		assert.ok(ds.some(({ goal }) => goal.t === 'turnin' && goal.quest === 94914), '03-darkshore turns in Skyborne 94914 at Dendrite Starblaze');
+
+		// 03-darkshore-return: 3765 turnin gated on onquest 3765; 03-loch-modan drops grey 161.
+		const dsr = goals('forever/alliance/03-darkshore-return.guide');
+		const t3765 = dsr[at(dsr, 'turnin 3765', is('turnin', 3765))];
+		assert.ok((t3765.step.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(3765)), '03-darkshore-return gates turnin 3765 on onquest 3765');
+		const lm = goals('forever/alliance/03-loch-modan.guide');
+		assert.ok(!lm.some(({ goal }) => goal.quest === 161), '03-loch-modan drops grey 161');
+	});
 });

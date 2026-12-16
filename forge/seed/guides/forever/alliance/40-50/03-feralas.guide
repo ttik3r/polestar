@@ -14,10 +14,10 @@ con Boats to and from the island
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Rise of the Silithid (4267), From Port to Port (95219, Friz's delivery from the Riverglades), the
-# Hippogryph Egg pickup for The Super Egg-O-Matic (2741, handed in at the Egg-O-Matic in Gadgetzan on 40-50/04), and
-# Pratt's Improved Quality (7733, run after Isle of Dread at 46+ on the outer western Rage Scar Yetis 46-47 at 52.4,29.7,
-# clear of the inner-cave Elder Rage Scars 48-49).
+# Added here: Rise of the Silithid (4267), From Port to Port (95219, Friz's delivery from the Riverglades), and the
+# Hippogryph Egg pickup for The Super Egg-O-Matic (2741, handed in at the Egg-O-Matic in Gadgetzan on 40-50/04).
+# Pratt's Improved Quality (7733) moves to 50-60/02-felwood's northern Feralas loop (which already sails out from
+# Feathermoon and rides past Rage Scar Hold, avoiding a late 2-boat single-quest detour here).
 # Order: the Isle of Dread (2870, Lord Shalzaru 47) runs after the eastern mainland loop so you face him at 46+, not 45.
 # Rut'theran Village and Darnassus (2939-2941, 2972, 4267, 3661) now run at the end of this guide from Feathermoon
 # Stronghold, hearthing straight back to Feathermoon before Thalanaar: this removes the cross-continent detour from
@@ -51,14 +51,14 @@ step Boat to Feathermoon Stronghold
 # ---------------------------------------------------------------- Feathermoon
 
 step Feathermoon Stronghold
-  tip Feathermoon Stronghold stands on Sardor Isle, off the Forgotten Coast: the boat from the coast's dock crosses to it. Ginro Hearthkindle stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.
-  getfp "Feathermoon" npc 8019        -- Fyldren Moonfeather
-  turnin 95219 "From Port to Port"                        -- Mardrack Greenwell, by the vendor stall
+  tip Feathermoon Stronghold stands on Sardor Isle, off the Forgotten Coast: the boat from the coast's dock crosses to it. Sweep from the north courtyard (Pratt, Mardrack, inn, flight master) south to Shandris and Latronicus, then east to Ginro (upstairs in his building: go up inside, the arrow cannot tell the floors apart), Troyas and Angelas.
   accept 2821                         -- Pratt McGrubben
-  accept 2866                         -- Shandris Feathermoon, beside him
+  turnin 95219 "From Port to Port"    -- Mardrack Greenwell, by the vendor stall
   sethome "Feathermoon Stronghold" npc 7736 -- Innkeeper Shyria
-  accept 4124                         -- Latronicus Moonspear, at the top of the stronghold
-  turnin 4124                         -- Ginro Hearthkindle
+  getfp "Feathermoon" npc 8019        -- Fyldren Moonfeather
+  accept 2866                         -- Shandris Feathermoon
+  accept 4124                         -- Latronicus Moonspear, beside Shandris
+  turnin 4124                         -- Ginro Hearthkindle, upstairs
   accept 4125
   accept 2939                         -- Troyas Moonbreeze: his answer waits in Rut'theran Village, later
   accept 2982                         -- Angelas Moonbreeze
@@ -124,7 +124,6 @@ step Feathermoon Stronghold
   turnin 4130                         -- Ginro Hearthkindle
   accept 4131
   turnin 2821                         -- Pratt McGrubben
-  accept 7733                         -- Pratt McGrubben: Rage Scar Yeti hides wait for the end of this guide, at 46+
 
 step Fly to Thalanaar
   when taxi "Thalanaar"
@@ -315,25 +314,6 @@ step Feathermoon Stronghold
   turnin 2870                         -- Latronicus Moonspear
   accept 2871
   turnin 2871                         -- Vestia Moonspear
-
-step Boat to The Forgotten Coast
-  zone Feralas
-  tip Take the boat back to the Forgotten Coast and ride north-east to the outer western ridge of Rage Scar Hold for Pratt's hides.
-  goto 31.0,39.8 "Boat to The Forgotten Coast"
-
-step Rage Scar Hold
-  zone Feralas
-  tip Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell.
-  collect 18947 quest 7733 npc 5296 @52.4,29.7 map 1444 -- Rage Scar Yeti Hide
-
-step Boat to Feathermoon Stronghold
-  zone Feralas
-  goto 43.3,42.7 "Boat to Feathermoon Stronghold"
-
-step Pratt McGrubben
-  zone Feralas
-  tip Pratt McGrubben stands right beside the flight master on Sardor Isle.
-  turnin 7733                         -- Pratt McGrubben
 
 step Angelas Moonbreeze
   when level>=46

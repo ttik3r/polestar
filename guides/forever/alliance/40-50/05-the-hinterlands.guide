@@ -29,8 +29,8 @@ next forever/alliance/40-50/06-searing-gorge
 # over the player. Since the 0.4.3 route round 40-50/01 no longer takes the first four for this stop: carried from
 # there through the Riverglades they held the quest log at 36.
 # Also added here: Our Man in Theramore (95194, Master Mathias Shaw in Stormwind on the way to Booty Bay, finished on
-# 40-50/07's Theramore landing) and Rumors for Kravel (1117, Krazek in Booty Bay when 1116 is done, handed in on
-# 40-50/07's Mirage Raceway stop).
+# 40-50/07's Theramore landing). Parts for Kravel / Rumors for Kravel (1112-1117) stay left out to avoid the
+# single-delivery Mirage Raceway bounce.
 
 step Wildhammer Keep
   zone The Hinterlands
@@ -168,12 +168,6 @@ step Fin Fizracket
   tip Group quest: Stranglethorn Fever ends at Witch Doctor Unbagwa in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then Mokk the Savage (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along.
   accept 348                          -- Fin Fizracket, beside the inn
 
-step Krazek
-  when turnedin 1116
-  zone Stranglethorn Vale
-  tip Krazek stands upstairs in the Salty Sailor Tavern: his note goes to Kravel Koalbeard at the Mirage Raceway on the Un'Goro guide's Tanaris landing.
-  accept 1117                         -- Krazek: Rumors for Kravel
-
 step Caravaneer Ruzzgot
   when onquest 95295
   zone Stranglethorn Vale
@@ -279,12 +273,6 @@ step Booty Bay
   turnin 621                          -- Crank Fizzlebub, inside
   note MacKinley's next task sends you after elite ogres: skip it.
   turnin 609                          -- "Sea Wolf" MacKinley, on the top floor
-
-step Krazek
-  when turnedin 1116
-  zone Stranglethorn Vale
-  tip Krazek stands upstairs in the Salty Sailor Tavern: his note goes to Kravel Koalbeard at the Mirage Raceway on the Un'Goro guide's Tanaris landing.
-  accept 1117                         -- Krazek: Rumors for Kravel
 
 step Fin Fizracket
   when complete 348

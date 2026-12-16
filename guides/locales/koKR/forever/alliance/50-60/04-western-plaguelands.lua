@@ -366,9 +366,9 @@ return {
 	-- Step 59: Plaguewood: Termites and Carrion Worms
 	-- {area:2277} Plaguewood
 	["{area:2277}: Termites and Carrion Worms"] = "",
-	-- {area:2277} Plaguewood · {object:177491} Termite Barrel
+	-- {area:2277} Plaguewood · {area:3197} Chillwind Camp
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
-	["Ride west into the {area:2277} for Dumah's termite mounds and any last Carrion Worm meat; save the level 57-58 Frenzied Plaguehounds until right after your {object:177491} hand-ins at 56+."] = "",
+	["Ride west into the {area:2277} for Dumah's termite mounds and any last Carrion Worm meat; save the level 57-58 Frenzied Plaguehounds until after {area:3197} once you reach 56."] = "",
 
 	-- Step 60: Egan
 	-- {area:2627} Terrordale · {npc:11038} Caretaker Alen · {npc:11140} Egan · {npc:16184} Nerubian Overseer · {area:2626} Terrorweb Tunnel
@@ -379,26 +379,26 @@ return {
 	-- Step 61: Tirion Fordring: Bats and Carrion Worms
 	-- {npc:1855} Tirion Fordring
 	["{npc:1855}: Bats and Carrion Worms"] = "",
-	-- {area:2627} Terrordale · {area:2626} Terrorweb Tunnel · {npc:16184} Nerubian Overseer · {npc:1855} Tirion Fordring · {quest:5543} Blood Tinged Skies · {quest:5544} Carrion Grubbage · {object:177491} Termite Barrel
-	["Cross south-west from {area:2627} past the {area:2626} — watch for the level 60 elite {npc:16184} patrolling the {area:2626} mouth — to {npc:1855}'s hut to turn in {quest:5543} and {quest:5544} before clearing Dumah's {object:177491} at Chillwind and Northridge."] = "",
+	-- {area:2627} Terrordale · {area:2626} Terrorweb Tunnel · {npc:16184} Nerubian Overseer · {npc:1855} Tirion Fordring · {quest:5543} Blood Tinged Skies · {quest:5544} Carrion Grubbage
+	["Cross south-west from {area:2627} past the {area:2626} — watch for the level 60 elite {npc:16184} patrolling the {area:2626} mouth — to {npc:1855}'s hut to turn in {quest:5543} and {quest:5544} before clearing Dumah's termites at Chillwind."] = "",
 
 	-- Step 62: Chillwind Camp: Termite Barrel
-	-- {zone:1422} Western Plaguelands · {area:3197} Chillwind Camp · {object:177491} Termite Barrel
-	["Cross back into {zone:1422} to {area:3197} to pick up Dumah's {object:177491} for Northridge Lumber Mill."] = "",
+	-- {zone:1422} Western Plaguelands · {area:3197} Chillwind Camp · {item:15043} Plagueland Termites · {object:177491} Termite Barrel · {npc:1855} Tirion Fordring
+	["Cross back into {zone:1422} to {area:3197} to hand in {item:15043} and pick up Dumah's {object:177491} — you will place it at Northridge Lumber Mill on the same visit as Radley and Durgen after {npc:1855}'s chain."] = "",
 	-- {quest:5903} A Plague Upon Thee
-	["{quest:5903}: place the termite barrel at Northridge Lumber Mill"] = "",
+	["{quest:5903}: placed at Northridge Lumber Mill alongside Radley and Durgen"] = "",
 
-	-- Step 63: Northridge Lumber Mill: Termite Barrel
-	-- {area:3422} Lumber Mill · {object:177491} Termite Barrel
-	["Northridge {area:3422}: {object:177491}"] = "",
-	["Ride north to the center of Northridge Lumber Mill and set Dumah's termite barrel down."] = "",
+	-- Step 63: Level 56
+	["Level 56"] = "56레벨",
+	-- {npc:11886} Mercutio Filthgorger · {npc:11611} Cavalier Durgen · {npc:1855} Tirion Fordring
+	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound · Cannibal Ghouls = {npc:8530} Cannibal Ghoul
+	["Frenzied Plaguehounds (57-58), {npc:11886} (57) and {npc:11611} (57) come next. Still short of 56? Clear Cannibal Ghouls (54) on the western ridge near {npc:1855}'s hut until level 56."] = "",
+	-- plural, as words: Cannibal Ghouls = {npc:8530} Cannibal Ghoul
+	["Cannibal Ghouls"] = "",
+	-- {npc:8530} Cannibal Ghoul
+	["grind on {npc:8530} (54)"] = "",
 
-	-- Step 64: Chillwind Camp: A Plague Upon Thee
-	-- {area:3197} Chillwind Camp · {npc:11611} Cavalier Durgen
-	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
-	["Hand Dumah's last turn-in back at {area:3197} (pushing you past 56 before the Frenzied Plaguehounds, Mercutio and {npc:11611})."] = "",
-
-	-- Step 65: Plaguewood: Frenzied Plaguehounds
+	-- Step 64: Plaguewood: Frenzied Plaguehounds
 	-- {area:2277} Plaguewood
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
 	["{area:2277}: Frenzied Plaguehounds"] = "",
@@ -406,45 +406,52 @@ return {
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
 	["Cross east into the {zone:1423} and up to the {area:2277} (now at 56+) for {npc:1855}'s five Frenzied Plaguehounds.\nCareful: The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous."] = "",
 
-	-- Step 66: Tirion Fordring
+	-- Step 65: Tirion Fordring
 	-- {npc:1855} Tirion Fordring
 	["Ride south-west to {npc:1855}'s hut."] = "",
 
-	-- Step 68: Tirion Fordring
+	-- Step 67: Tirion Fordring
 	["Listen to his story"] = "그의 이야기를 들으세요",
 	-- {quest:5781} Of Forgotten Memories · {npc:11886} Mercutio Filthgorger · {area:2261} Undercroft
 	["{quest:5781}: {npc:11886} (57) in the {area:2261}"] = "",
 
-	-- Step 69: Undercroft
+	-- Step 68: Undercroft
 	-- {area:2261} Undercroft · {npc:11886} Mercutio Filthgorger
 	["Cross the river south-east to the {area:2261}, the crypt in the south-west of the zone. Click the loose dirt mound to summon {npc:11886} (57) and his four non-elite adds.\nCareful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot: clear the ghouls nearby first and pull carefully."] = "",
 	-- {item:14613} Taelan's Hammer · {npc:11886} Mercutio Filthgorger
 	["{item:14613}, from {npc:11886}"] = "",
 
-	-- Step 70: Tirion Fordring
+	-- Step 69: Tirion Fordring
 	-- {quest:5845} Of Lost Honor · {area:2277} Plaguewood
 	["{quest:5845}: the symbol lies underwater in the lake south of the {area:2277}"] = "",
 
-	-- Step 71: Eastern Plaguelands
+	-- Step 70: Eastern Plaguelands
 	-- {area:2277} Plaguewood · {area:2268} Light's Hope Chapel
 	["Ride to the lake south of the {area:2277}, north-west of {area:2268}."] = "",
 	-- {quest:5845} Of Lost Honor
 	["The lake for {quest:5845}"] = "{quest:5845}용 호수",
 
-	-- Step 72: Of Lost Honor
+	-- Step 71: Of Lost Honor
 	["Underwater"] = "물속",
 
-	-- Step 73: Tirion Fordring
+	-- Step 72: Tirion Fordring
 	-- {npc:1855} Tirion Fordring · {zone:1422} Western Plaguelands
 	["West across the zone to {npc:1855}'s hut on the way back to the {zone:1422}."] = "",
 	-- {quest:5846} Of Love and Family · {npc:11936} Artist Renfray · {area:2298} Caer Darrow · {area:3197} Chillwind Camp
 	["{quest:5846}: {npc:11936} stands at {area:2298}, south of Andorhal on the way back to {area:3197}"] = "",
 
+	-- Step 73: Northridge Lumber Mill: Termite Barrel
+	-- {area:3422} Lumber Mill · {object:177491} Termite Barrel
+	["Northridge {area:3422}: {object:177491}"] = "",
+	-- {zone:1422} Western Plaguelands
+	["Cross back into the {zone:1422} and ride north-west to Northridge Lumber Mill: set Dumah's termite barrel down in the center of the camp on the way to Radley and Durgen."] = "",
+
 	-- Step 74: Radley and Durgen
 	-- was: ["Radley and Durgen"] = "래들리와 드루겐"
 	["Radley and Durgen"] = "",
-	-- {zone:1422} Western Plaguelands · {npc:11613} Huntsman Radley · {npc:11610} Kirsta Deepshadow · {npc:11611} Cavalier Durgen · {area:190} Hearthglen
-	["Cross back into the {zone:1422} and ride north-west to Northridge Lumber Mill (now at 56+): {npc:11613} (56) walks the camp east of {npc:11610} and {npc:11611} (57) guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "",
+	-- {npc:11613} Huntsman Radley · {npc:11610} Kirsta Deepshadow · {npc:11611} Cavalier Durgen · {area:190} Hearthglen
+	-- was: ["{npc:11613} walks the Northridge camp east of {npc:11610}; {npc:11611} guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "{npc:11613}은(는) {npc:11610} 동쪽의 북마루 벌목지를 돌아다니고, {npc:11611}은(는) {area:190} 남쪽 진입로의 탑을 지킵니다.\n주의: 탑 아래에 경비병이 서 있고, 하나가 더 탑 주위를 순찰합니다. 두르겐과 싸우기 전에 처치해 싸움에 끼어들지 않게 하세요."
+	["{npc:11613} (56) walks the camp east of {npc:11610} and {npc:11611} (57) guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "",
 
 	-- Step 75: Kirsta Deepshadow
 	-- {npc:11610} Kirsta Deepshadow
@@ -485,17 +492,17 @@ return {
 	-- {area:2298} Caer Darrow · {area:3197} Chillwind Camp
 	["Ride west from {area:2298} to {area:3197}."] = "",
 
-	-- Step 84: Chillwind Camp: Gahrron's Withering hand-in
+	-- Step 85: Chillwind Camp: Gahrron's Withering hand-in
 	-- {area:3197} Chillwind Camp · {area:201} Gahrron's Withering
 	["{area:3197}: {area:201} hand-in"] = "",
 
-	-- Step 85: Fly to Stormwind
+	-- Step 86: Fly to Stormwind
 	-- {zone:1453} Stormwind
 	["Fly to {zone:1453}"] = "",
 	-- {area:3197} Chillwind Camp
 	["{area:3197} flight master"] = "{area:3197} 비행 조련사",
 
-	-- Step 86: Stormwind
+	-- Step 87: Stormwind
 	-- {npc:10778} Janice Felstone · {npc:10782} Royal Factor Bathrilor · {object:2096} Trade District · {npc:3520} Ol' Emma · {npc:14722} Clavicus Knavingham · {item:14047} Runecloth
 	["{npc:10778}'s parcel goes to {npc:10782} in the {object:2096}, then {npc:3520} takes her own errand on the canals. {npc:14722} takes sixty Silk, sixty Mageweave and sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "",
 	-- {npc:3520} Ol' Emma
@@ -505,91 +512,91 @@ return {
 	-- {npc:14722} Clavicus Knavingham · {object:2096} Trade District
 	["{npc:14722}, in the {object:2096}"] = "{npc:14722}, {object:2096} 안",
 
-	-- Step 87: Fly to Menethil Harbor
+	-- Step 88: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Fly to {area:150}"] = "{area:150}(으)로 비행",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453} 비행 조련사",
 
-	-- Step 88: Boat to Theramore
+	-- Step 89: Boat to Theramore
 	-- {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
 	["Take the boat to Theramore to finish your level 55-57 Un'Goro, {zone:1452} and {zone:1448} quests before {zone:2482}."] = "",
 
-	-- Step 89: Fly to Gadgetzan
+	-- Step 90: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	-- was: ["Fly to {area:976}"] = "{area:976}(으)로 날아가기"
 	["Fly to {area:976}"] = "",
 	-- {area:976} Gadgetzan · {quest:4005} Aquementas
 	["Fly south from Theramore to {area:976} for {quest:4005} and Un'Goro's level 55-56 finishes."] = "",
 
-	-- Step 90: Gadgetzan: Pawn Captures Queen
+	-- Step 91: Gadgetzan: Pawn Captures Queen
 	-- {area:976} Gadgetzan · {quest:4507} Pawn Captures Queen · {npc:5594} Alchemist Pestlezugg · {npc:10041} Gorishi Hive Queen · {npc:5411} Krinkle Goodsteel
 	["Before riding out from {area:976}, grab {quest:4507} from {npc:5594} inside town for the {npc:10041} (level 56) in southern Un'Goro, and hand Arbington's note to {npc:5411}."] = "",
 	-- {npc:5594} Alchemist Pestlezugg
 	["{npc:5594}, inside"] = "{npc:5594}, 내부",
 
-	-- Step 91: Krinkle Goodsteel: Mold Rhymes With...
+	-- Step 92: Krinkle Goodsteel: Mold Rhymes With...
 	-- {npc:5411} Krinkle Goodsteel · {area:976} Gadgetzan
 	["{npc:5411}, in {area:976}"] = "",
 
-	-- Step 92: Aquementas
+	-- Step 93: Aquementas
 	-- {area:976} Gadgetzan · {quest:4005} Aquementas
 	["Ride south-east from {area:976} to the stone circle in the desert to summon {quest:4005} (54)."] = "",
 
-	-- Step 93: The Bait for Lar'korwi
+	-- Step 94: The Bait for Lar'korwi
 	-- {zone:1446} Tanaris · {zone:1449} Un'Goro Crater · {npc:9684} Lar'korwi
 	["Ride west from {zone:1446} down the ramp into {zone:1449} and north to {npc:9684}'s lair (56) in the eastern jungle to draw him out and claim his head."] = "",
 
-	-- Step 94: The Mighty U'cha
+	-- Step 95: The Mighty U'cha
 	-- {area:1943} Ironstone Plateau · {npc:9622} U'cha · {npc:9619} Torwa Pathfinder
 	["Ride north-west to {area:1943}'s deepest cave for {npc:9622} (55), then hand his pelt to {npc:9619} by the ramp."] = "",
 	["Below ground"] = "지하",
 
-	-- Step 96: Slithering Scar: Pawn Captures Queen
+	-- Step 97: Slithering Scar: Pawn Captures Queen
 	-- {area:540} Slithering Scar · {npc:10041} Gorishi Hive Queen
 	["Ride south-west into the {area:540} hive to the crystal chamber: triggering the lure beside the crystal calls out waves of Gorishi guards before the {npc:10041} (56) appears."] = "",
 	-- {item:11833} Gorishi Queen Lure
 	["{item:11833}, at the crystal"] = "",
 
-	-- Step 97: Marshal's Refuge: Linken's Adventure
+	-- Step 98: Marshal's Refuge: Linken's Adventure
 	-- {area:541} Marshal's Refuge · {quest:4005} Aquementas · {npc:9117} J.D. Collie · {npc:8737} Linken
 	["Ride north-west to {area:541} and hand in {quest:4005} to {npc:9117} in the cave behind {npc:8737}."] = "",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, 지하",
 
-	-- Step 99: Fly to Gadgetzan: Pawn Captures Queen
+	-- Step 100: Fly to Gadgetzan: Pawn Captures Queen
 	-- {area:976} Gadgetzan · {quest:4507} Pawn Captures Queen
 	["Fly to {area:976}: {quest:4507}"] = "",
 	-- {area:976} Gadgetzan · {item:11835} Gorishi Queen Brain · {area:2255} Everlook
 	["Hop east to {area:976} to turn in the {item:11835} before flying north to {area:2255}."] = "",
 
-	-- Step 100: Gadgetzan: Calm Before the Storm
+	-- Step 101: Gadgetzan: Calm Before the Storm
 	-- {quest:4508} Calm Before the Storm · {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus
 	["{quest:4508}: for {npc:7740} in {zone:1457} on 06-silithus, keep it"] = "",
 
-	-- Step 101: Fly to Everlook
+	-- Step 102: Fly to Everlook
 	-- {area:2255} Everlook
 	["Fly to {area:2255}"] = "{area:2255}(으)로 날아가기",
 	-- {area:2255} Everlook · {zone:1452} Winterspring · {zone:1448} Felwood · {zone:2482} Mount Hyjal
 	["Fly north to {area:2255} in {zone:1452} for the level 55-57 {zone:1452} and {zone:1448} quests before entering {zone:2482} at 57+."] = "",
 
-	-- Step 102: Felnok Steelspring
+	-- Step 103: Felnok Steelspring
 	-- {quest:4808} Felnok Steelspring · {quest:4809} Chillwind Horns · {area:2255} Everlook
 	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera
 	["Hand Tinkee's letter to {quest:4808} and pick up {quest:4809} — the Chillwind Chimaeras around {area:2255} carry them."] = "",
 
-	-- Step 104: Everlook: Shroud of the Winter Wilds
+	-- Step 105: Everlook: Shroud of the Winter Wilds
 	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {zone:2482} Mount Hyjal · {quest:92859} Shroud of the Winter Wilds · {npc:11188} Evie Whirlbrew · {area:2256} Darkwhisper Gorge
 	["Bind your Hearthstone at {npc:11118} for the {area:2255} and {zone:2482} sweeps ahead, and take {quest:92859} from {npc:11188} before heading east and south — it rewards three Potions of Winterspring Shrouding to get past the elite demons in {area:2256} on your way into {zone:2482}."] = "",
 
-	-- Step 105: Chillwind Horns and Chimaera Fur
+	-- Step 106: Chillwind Horns and Chimaera Fur
 	-- {quest:4809} Chillwind Horns
 	["{quest:4809} and Chimaera Fur"] = "",
 	-- {area:2255} Everlook · {npc:10468} Felnok Steelspring · {npc:11188} Evie Whirlbrew · {item:281241} Chillwind Chimaera Fur
 	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Uncracked Chillwind Horns = {item:12444} Uncracked Chillwind Horn
 	["Kill Chillwind Chimaeras around {area:2255} for {npc:10468}'s eight Uncracked Chillwind Horns and {npc:11188}'s five {item:281241}."] = "",
 
-	-- Step 106: Pristine Yeti Horns
+	-- Step 107: Pristine Yeti Horns
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
 	["Pristine Yeti Horns"] = "온전한 설인 뿔",
 	-- {area:2255} Everlook
@@ -599,30 +606,30 @@ return {
 	-- plural, as words: Ice Thistle Matriarchs = {npc:7459} Ice Thistle Matriarch
 	["{item:12367}, from Ice Thistle Matriarchs and Patriarchs"] = "",
 
-	-- Step 107: Winterfall Village
+	-- Step 108: Winterfall Village
 	-- {area:2244} Winterfall Village · {npc:11556} Salfa · {npc:10738} High Chief Winterfall
 	["Clear {area:2244} just east of the yetis for {npc:11556} (55-58), working the western entrance along this loop away from {npc:10738}."] = "",
 	-- {npc:7439} Winterfall Shaman · {npc:10738} High Chief Winterfall
 	["{npc:7439}, western entrance away from {npc:10738}"] = "",
 
-	-- Step 108: Jaron's Wagon: Enraged Wildkin
+	-- Step 109: Jaron's Wagon: Enraged Wildkin
 	-- {area:2244} Winterfall Village · {object:175586} Jaron's Wagon · {area:2245} Mazthoril · {quest:4863} Enraged Wildkin · {item:12525} Jaron's Supplies
 	["Ride south-east from {area:2244} to {object:175586} at {area:2245} to start {quest:4863} and loot {item:12525} right beside it."] = "",
 
-	-- Step 109: Mazthoril Owlbeasts: Blue-feathered Amulet
+	-- Step 110: Mazthoril Owlbeasts: Blue-feathered Amulet
 	-- {item:12524} Blue-feathered Amulet
 	["Mazthoril Owlbeasts: {item:12524}"] = "",
 	-- {area:2245} Mazthoril
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
 	["Kill Crazed and Moontouched Owlbeasts (56-58) strictly west of {area:2245} along this loop, clear of Hailspite patrolling east of the ruins."] = "",
 
-	-- Step 110: Ranshalla
+	-- Step 111: Ranshalla
 	-- {area:2244} Winterfall Village · {area:2245} Mazthoril · {npc:10300} Ranshalla · {quest:4901} Guardians of the Altar · {area:2250} Owl Wing Thicket
 	["Ride south-east from {area:2244} to {area:2245} and find {npc:10300} by the campfire. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "",
 	-- {quest:4901} Guardians of the Altar
 	["{quest:4901} (optional cave escort)"] = "",
 
-	-- Step 112: Escort Ranshalla
+	-- Step 113: Escort Ranshalla
 	-- {npc:10300} Ranshalla
 	["Escort {npc:10300}"] = "",
 	-- {npc:10300} Ranshalla · {area:2250} Owl Wing Thicket · {object:177404} Altar of Elune
@@ -630,35 +637,27 @@ return {
 	-- {npc:10300} Ranshalla · {object:177404} Altar of Elune
 	["Escort {npc:10300} to the {object:177404}"] = "",
 
-	-- Step 113: Winterspring Owls
+	-- Step 114: Winterspring Owls
 	-- plural, as words: Winterspring Owls = {npc:7455} Winterspring Owl
 	["Winterspring Owls"] = "",
 	-- {area:2255} Everlook
 	-- plural, as words: Winterspring Owls = {npc:7455} Winterspring Owl · Winterspring Owl Feathers = {item:281242} Winterspring Owl Feather
 	["On the ride back north toward {area:2255}, kill Winterspring Owls west of town for five Winterspring Owl Feathers."] = "",
 
-	-- Step 114: Everlook hand-ins
+	-- Step 115: Everlook hand-ins
 	-- {area:2255} Everlook
 	["{area:2255} hand-ins"] = "",
 	-- {area:2256} Darkwhisper Gorge · {zone:2482} Mount Hyjal
 	["Keep the Potions of Winterspring Shrouding Evie Whirlbrew gives you — you will drink one at the mouth of {area:2256} to ride past the elite demons into {zone:2482}."] = "",
 
-	-- Step 115: Felnok Steelspring: Chillwind Horns hand-in
+	-- Step 116: Felnok Steelspring: Chillwind Horns hand-in
 	-- {npc:10468} Felnok Steelspring · {quest:4809} Chillwind Horns
 	["{npc:10468}: {quest:4809} hand-in"] = "",
 
-	-- Step 116: Umi Rumplesnicker
-	-- {npc:10305} Umi Rumplesnicker · {npc:10978} Legacki · {area:2255} Everlook
+	-- Step 117: Umi Rumplesnicker
+	-- {npc:10305} Umi Rumplesnicker · {npc:12257} Mechanical Yeti · {zone:1446} Tanaris
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
-	["Hand the Pristine Yeti Horns to {npc:10305} and take her final errand; {npc:10978} stands just south-east of Umi inside {area:2255}."] = "",
-	-- {quest:977} Are We There, Yeti? · {npc:10978} Legacki · {npc:7583} Sprinkle · {area:976} Gadgetzan · {npc:10977} Quixxil · {area:541} Marshal's Refuge
-	["{quest:977}: {npc:10978} here, {npc:7583} in {area:976}, {npc:10977} in {area:541} on 06-silithus"] = "",
-	-- {npc:10978} Legacki · {area:2255} Everlook
-	["{npc:10978}, in {area:2255}"] = "",
-
-	-- Step 117: Umi Rumplesnicker: Are We There, Yeti?
-	-- {npc:10305} Umi Rumplesnicker
-	["{npc:10305}: catch-up if 977 was handed in before this guide"] = "",
+	["Hand the Pristine Yeti Horns to {npc:10305} (skip her final {npc:12257} delivery across {zone:1446} and Un'Goro)."] = "",
 
 	-- Step 118: Starfall Village: Enraged Wildkin
 	-- {area:2253} Starfall Village · {npc:9298} Donova Snowden · {quest:4864} Enraged Wildkin
@@ -750,14 +749,17 @@ return {
 	["{npc:11020}, below ground"] = "{npc:11020}, 지하",
 
 	-- Step 136: Shadow Hold: A Final Blow
-	-- {area:1770} Shadow Hold · {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan
-	["Continue into {area:1770}'s deepest chamber for {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57). Clear nearby cultists first."] = "",
+	-- {area:1770} Shadow Hold · {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan · {item:11511} Cenarion Beacon · {npc:9528} Arathandris Silversky
+	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
+	["Continue into {area:1770}'s deepest chamber for {npc:9861} (52), {npc:9860} (54) and {npc:9517} (57). Clear nearby cultists first; if you carry a {item:11511} from {npc:9528}, they can also drop optional Corrupted Soul Shards."] = "",
 	-- {npc:9861} Moora
 	["{npc:9861}, below ground"] = "{npc:9861}, 지하",
 	-- {npc:9860} Salia
 	["{npc:9860}, below ground"] = "{npc:9860}, 지하",
 	-- {npc:9517} Shadow Lord Fel'dan
 	["{npc:9517}; below ground"] = "{npc:9517}; 지하",
+	-- {item:11515} Corrupted Soul Shard · {item:11511} Cenarion Beacon
+	["{item:11515}, if you carry a {item:11511}"] = "",
 
 	-- Step 137: The Emerald Sanctuary: Greta Mosshoof
 	-- {area:2479} Emerald Sanctuary · {npc:10922} Greta Mosshoof
@@ -769,86 +771,77 @@ return {
 	-- {area:2479} Emerald Sanctuary · {npc:11019} Jessir Moonbow
 	["The {area:2479}: {npc:11019}"] = "",
 
-	-- Step 139: Jadefire Run
+	-- Step 139: Arathandris Silversky
+	-- {npc:9528} Arathandris Silversky · {area:1770} Shadow Hold
+	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
+	["{npc:9528} takes the six Corrupted Soul Shards from {area:1770} on the spot."] = "",
+
+	-- Step 140: Jadefire Run
 	-- {area:2479} Emerald Sanctuary · {area:2618} Jadefire Run · {npc:10648} Xavaric · {quest:939} Flute of Xavaric · {item:11674} Jadefire Felbind
 	["Ride north-west from the {area:2479} to {area:2618} for {npc:10648} (55) and any remaining satyrs; loot the {quest:939} from {npc:10648} and take his quest while clearing satyrs for {item:11674}."] = "",
 
-	-- Step 140: The Emerald Sanctuary: Further Corruption
+	-- Step 141: The Emerald Sanctuary: Further Corruption
 	-- {area:2479} Emerald Sanctuary · {quest:4906} Further Corruption
 	["The {area:2479}: {quest:4906}"] = "",
-	-- {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {quest:4441} Felbound Ancients · {zone:1457} Darnassus
-	["Back to {npc:9116} at the {area:2479}. Take {quest:4441} — you are flying straight to {zone:1457}'s Temple of the Moon next."] = "",
+	-- {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary
+	["Back to {npc:9116} at the {area:2479}."] = "",
 	-- {npc:9116} Eridan Bluewind
 	["{npc:9116}, inside"] = "{npc:9116}, 내부",
-	-- {quest:4441} Felbound Ancients · {zone:1457} Darnassus
-	["{quest:4441}: fill the vial at the Temple of the Moon in {zone:1457}"] = "",
+	-- {npc:9116} Eridan Bluewind · {quest:4441} Felbound Ancients · {zone:1457} Darnassus · {zone:1448} Felwood · {quest:4261} Ancient Spirit · {npc:3848} Kayneth Stillwind · {zone:1440} Ashenvale
+	["{npc:9116}'s next task, {quest:4441}, bounces to {zone:1457} and back to {zone:1448}, and {quest:4261} escorts Arei across {zone:1448} to {npc:3848} in {zone:1440}: skip them."] = "",
 
-	-- Step 141: Fly to Rut'theran Village
+	-- Step 142: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "{area:702}(으)로 날아가기",
-	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7916} Erelas Ambersky · {npc:7907} Daryn Lightwind · {item:9328} Super Snapper FX · {quest:4441} Felbound Ancients · {area:2255} Everlook · {zone:2482} Mount Hyjal
+	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7916} Erelas Ambersky · {npc:7907} Daryn Lightwind · {item:9328} Super Snapper FX · {area:2255} Everlook · {zone:2482} Mount Hyjal
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather
-	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins (and {npc:7916} / {npc:7907} if you carry Moontouched Feathers or a completed {item:9328}), before flying back to {area:415} for {quest:4441} (if you carry it) and returning to {area:2255} for {zone:2482}."] = "",
+	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins (and {npc:7916} / {npc:7907} if you carry Moontouched Feathers or a completed {item:9328}) before hearthing to {area:2255} for {zone:2482}."] = "",
 
-	-- Step 142: Fly to Rut'theran Village: The Super Snapper FX
+	-- Step 143: Fly to Rut'theran Village: The Super Snapper FX
 	-- {area:702} Rut'theran Village · {quest:2944} The Super Snapper FX
 	["Fly to {area:702}: {quest:2944}"] = "",
 	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {npc:7907} Daryn Lightwind · {area:2255} Everlook · {zone:2482} Mount Hyjal
 	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} to hand your Gammerita snapshot to {npc:7907} before returning to {area:2255} for {zone:2482}."] = "",
 
-	-- Step 143: Erelas Ambersky: Moontouched Wildkin
+	-- Step 144: Erelas Ambersky: Moontouched Wildkin
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla · {area:2255} Everlook · {zone:2482} Mount Hyjal
 	["If you picked up {quest:978} late, hand the feathers to {npc:7916} beside the flight master and take {quest:979} for {area:2255}'s stop before {zone:2482}."] = "",
 
-	-- Step 144: Erelas Ambersky: Find Ranshalla (late catch-up)
+	-- Step 145: Erelas Ambersky: Find Ranshalla (late catch-up)
 	-- {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla
 	["{npc:7916}: {quest:979} (late catch-up)"] = "",
 	-- {quest:978} Moontouched Wildkin · {quest:979} Find Ranshalla · {npc:7916} Erelas Ambersky
 	["{quest:978} is already handed in: take {quest:979} from {npc:7916} beside the flight master."] = "",
 
-	-- Step 145: Daryn Lightwind: The Super Snapper FX
-	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky · {zone:1428} Burning Steppes · {area:1116} Feathermoon Stronghold · {zone:1444} Feralas
-	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita on the {zone:1428} catch-up, hand it in here (his follow-up, Return to Troyas, goes back to {area:1116} in {zone:1444}: skip it)."] = "",
+	-- Step 146: Daryn Lightwind: The Super Snapper FX
+	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky · {zone:1425} Hinterlands · {area:1116} Feathermoon Stronghold · {zone:1444} Feralas
+	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita in the {zone:1425}, hand it in here (his follow-up, Return to Troyas, goes back to {area:1116} in {zone:1444}: skip it)."] = "",
 	-- {npc:7907} Daryn Lightwind
 	["{npc:7907}, upstairs"] = "",
 
-	-- Step 147: Gracina Spiritmight: Calm Before the Storm
-	-- {npc:7740} Gracina Spiritmight · {npc:9116} Eridan Bluewind · {npc:4155} Idriana · {zone:1457} Darnassus
-	["{npc:7740} stands in the Temple of the Moon; dip {npc:9116}'s vial in the moonwell beside her, then take {npc:4155}'s hand-in at the {zone:1457} bank just north of the temple."] = "",
-	-- {item:5646} Vial of Blessed Water
-	["{item:5646}, Temple of the Moon moonwell"] = "",
+	-- Step 148: Gracina Spiritmight: Calm Before the Storm
+	-- {npc:7740} Gracina Spiritmight · {npc:4155} Idriana · {zone:1457} Darnassus
+	["{npc:7740} stands in the Temple of the Moon, then take {npc:4155}'s hand-in at the {zone:1457} bank just north of the temple."] = "",
 	-- {npc:4155} Idriana · {zone:1457} Darnassus
 	["{npc:4155}, {zone:1457} bank"] = "",
 
-	-- Step 149: Mathrengyl Bearwalker
+	-- Step 150: Mathrengyl Bearwalker
 	-- {npc:4217} Mathrengyl Bearwalker
 	["{npc:4217}, upstairs"] = "{npc:4217}, 위층",
 
-	-- Step 150: Fly to Astranaar: Felbound Ancients
-	-- {area:415} Astranaar · {quest:4441} Felbound Ancients
-	["Fly to {area:415}: {quest:4441}"] = "",
-	-- {area:702} Rut'theran Village · {area:415} Astranaar · {area:2479} Emerald Sanctuary · {quest:4441} Felbound Ancients · {quest:4442} Purified! · {area:2255} Everlook
-	["Step back through the portal to {area:702}, fly to {area:415} and ride north to the {area:2479} to hand in {quest:4441} and {quest:4442} before hearthing to {area:2255}."] = "",
-	-- {area:702} Rut'theran Village
-	["{area:702} flight master"] = "{area:702} 비행 조련사",
-
-	-- Step 151: Eridan Bluewind: Purified!
-	-- {npc:9116} Eridan Bluewind · {quest:4261} Ancient Spirit · {zone:1448} Felwood · {npc:3848} Kayneth Stillwind · {zone:1440} Ashenvale
-	["{npc:9116}'s next task, {quest:4261}, escorts Arei across {zone:1448} and turns in to {npc:3848} in {zone:1440}: skip it."] = "",
-
-	-- Step 152: Return to Everlook
+	-- Step 151: Return to Everlook
 	-- {area:2255} Everlook
 	["Return to {area:2255}"] = "",
 	-- {area:2255} Everlook · {area:702} Rut'theran Village · {zone:2482} Mount Hyjal
 	["Hearth back to {area:2255} (or fly from {area:702}) to enter {zone:2482} at 57.3+."] = "",
 
-	-- Step 153: Ranshalla (late catch-up)
+	-- Step 152: Ranshalla (late catch-up)
 	-- {npc:10300} Ranshalla
 	["{npc:10300} (late catch-up)"] = "",
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {area:702} Rut'theran Village · {npc:10300} Ranshalla · {area:2245} Mazthoril · {zone:2482} Mount Hyjal · {quest:4901} Guardians of the Altar · {area:2250} Owl Wing Thicket
 	["If you just handed {quest:978} to {npc:7916} at {area:702}, ride south to {npc:10300}'s campfire at {area:2245} before {zone:2482}. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "",
 
-	-- Step 154: Escort Ranshalla (late catch-up)
+	-- Step 153: Escort Ranshalla (late catch-up)
 	-- {npc:10300} Ranshalla
 	["Escort {npc:10300} (late catch-up)"] = "",
 	-- {npc:10300} Ranshalla · {area:2250} Owl Wing Thicket · {object:177404} Altar of Elune · {area:2255} Everlook · {zone:2482} Mount Hyjal
@@ -988,6 +981,7 @@ return {
 	-- ["{area:442} flight master"] = "{area:442} 비행 조련사",
 	-- ["{area:489} flight master"] = "{area:489} 비행 조련사",
 	-- ["{area:538}: kill these as you meet them"] = "{area:538}: 만나는 대로 처치하세요",
+	-- ["{area:702} flight master"] = "{area:702} 비행 조련사",
 	-- ["{area:976} flight master"] = "{area:976} 비행 조련사",
 	-- ["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}: 처치할 때 {item:12846}을(를) 착용하세요",
 	-- ["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}: 처치할 때 {quest:5401}을(를) 착용하세요",

@@ -25,7 +25,6 @@ return {
 	["The grells west of the tree"] = "巨树西边的小劣魔",
 	-- {item:3297} Fel Moss · {npc:1989} Grellkin
 	-- plural, as words: Grells = {npc:1988} Grell · Gnarlpine Totems = {item:279082} Gnarlpine Totem
-	-- was: ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "小劣魔（2-3级）在巨树西边的树林里、图腾旁携带{item:3297}。更北边的{npc:1989}是3-4级：图腾旁的小劣魔就足够了。"
 	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "巨树西边的树林里，瘤背图腾旁的小劣魔（2至3级）会掉落{item:3297}。更北边的{npc:1989}有3至4级，只打图腾旁的小劣魔就够了。",
 
 	-- Step 4: Back at Aldrassil
@@ -443,7 +442,6 @@ return {
 	-- {area:186} Dolanaar
 	["{area:186} again"] = "再次回到{area:186}",
 	-- {area:259} Lake Al'Ameth · {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
-	-- was: ["{npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "除树叶和药瓶外，{npc:6094}还需要一个{item:159}。如果之前喝掉了，请在交任务前向本旅店的{npc:6736}再买一个。"
 	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "从{area:259}向西北返回{area:186}。除了叶片和空瓶，{npc:6094}还要一瓶{item:159}。如果已经喝掉了，交任务前先在这家旅店找{npc:6736}再买一瓶。",
 
 	-- Step 70: Taming the Beast
@@ -461,7 +459,6 @@ return {
 
 	-- Step 71: Ursal the Mauler
 	-- {area:186} Dolanaar · {area:478} Pools of Arlithrien
-	-- was: ["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "从{area:259}向西南，经过{area:478}：大槌乌萨尔在岛屿最南端活动。\n小心：营地中有许多约9-11级的瘤背熊怪，站位密集，容易一次引到多只。挑战大槌乌萨尔前，先逐个清理它们。"
 	["South-west from {area:186}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "从{area:186}向西南走，经过{area:478}。大槌乌萨尔在岛的最南端游荡。\n小心，营地里的瘤背熊怪大约有9至11级，站得很密，很容易一次引到好几只。先逐只清掉，再打大槌乌萨尔。",
 
 	-- Step 72: Dolanaar

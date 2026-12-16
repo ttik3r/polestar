@@ -49,45 +49,45 @@ return {
 	-- {area:16737} Bristle Hills · {npc:255906} Snargl
 	["West into the {area:16737}: the Redridge gnolls camp on the slopes all the way from the hills west of the lumber camp to the pass you came in by. The stolen saw blades lie only in the western camps, near the pass.\nCareful: {npc:255906}, an elite gnoll (level 40), roams the south-western camps: pull the gnolls away from him."] = "서쪽 {area:16737}으로 가세요. 붉은마루 놀은 벌목장 서쪽 언덕부터 들어온 고개까지 비탈 곳곳에 진을 치고 있습니다. 도난당한 톱날은 고개 근처 서쪽 야영지에만 있습니다.\n주의: 정예 놀(40레벨) {npc:255906}이(가) 남서쪽 야영지를 돌아다닙니다. 놀들을 그에게서 떼어내 끌어오세요.",
 
-	-- Step 9: Southern Watch
+	-- Step 9: Gelinda Coppergleam
+	-- {area:16737} Bristle Hills · {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
+	["East from the {area:16737} on the way back to {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "",
+
+	-- Step 10: The Cinderscale hollow
+	["The Cinderscale hollow"] = "잿빛비늘 분지",
+	-- {item:271611} Cubic Draconia
+	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "새끼용은 분지 곳곳에 둥지를 틀고 있고, 전사(41-42레벨)는 분지 안쪽 {item:271611} 옆을 지킵니다. 희귀 정예 비룡 스칼다론도 이곳에 나타날 수 있습니다: 파티가 없다면 건드리지 마십시오.",
+
+	-- Step 12: Southern Watch
 	-- {area:16744} Southern Watch
 	["Back east along the road to {area:16744}."] = "길을 따라 동쪽 {area:16744}으로 돌아가세요.",
 
-	-- Step 11: Holmsby farm
+	-- Step 14: Holmsby farm
 	["Holmsby farm"] = "홈스비 농장",
 	-- {area:16744} Southern Watch
 	["Back past {area:16744} and south to the Holmsbys' farm by the river."] = "{area:16744}을(를) 다시 지나 남쪽 강가의 홈스비 농장으로 가십시오.",
 
-	-- Step 12: Benjy Wheeler
+	-- Step 15: Benjy Wheeler
 	-- {area:16725} Wheeler's Grange · {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner
 	["North-east across the fields to {area:16725}: {npc:258317} wants the Mudfin murlocs on the river thinned out, the same murlocs whose heads {npc:256438} needs, so one pass along the river does both."] = "들판을 가로질러 북동쪽 {area:16725}(으)로 가십시오: {npc:258317}은(는) 강가의 진흙지느러미 멀록 수를 줄여 달라고 합니다. {npc:256438}에게 필요한 머리도 같은 멀록에게서 나오므로, 강을 따라 한 번만 돌면 둘 다 끝납니다.",
 
-	-- Step 13: Meadowsbrook and the river
+	-- Step 16: Meadowsbrook and the river
 	-- {area:16735} Meadowsbrook
 	["{area:16735} and the river"] = "{area:16735}와(과) 강",
 	-- {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner · {npc:258588} Jumbo Crawfish · {npc:258935} Curly · {npc:259049} Robbie Holmsby · {area:16735} Meadowsbrook · {npc:263380} Ghostmaw
 	-- plural, as words: Mudfin Warriors = {npc:258574} Mudfin Warrior
 	["Back south-west along the river: kill the Mudfin Warriors and Oracles on the banks for {npc:258317} (they drop {npc:256438}'s heads) and the {npc:258588} in the shallows for the shells. {npc:258935}, one of {npc:256438}'s lumberjacks, is stuck on the bank just north-west of the murlocs; {npc:259049}'s hat lies on the riverbank among them; the fresh manure is in the fields of {area:16735}, between the river and the farm. {npc:263380}, an elite (level 42), prowls the river: if he comes your way, back off and let him pass."] = "강을 따라 남서쪽으로 돌아가십시오: {npc:258317}을(를) 위해 강둑의 진흙지느러미 전사와 진흙지느러미 점쟁이를 처치하고({npc:256438}의 머리를 떨어뜨립니다), 껍데기를 얻으려면 얕은 물의 {npc:258588}을(를) 처치하십시오. {npc:256438}의 벌목꾼 중 하나인 {npc:258935}은(는) 멀록들 바로 북서쪽 강둑에 갇혀 있습니다. {npc:259049}의 모자는 멀록들 사이 강둑에 있고, 신선한 거름은 강과 농장 사이 {area:16735}의 들판에 있습니다. 정예 {npc:263380}(42레벨)이(가) 강을 배회합니다: 다가오면 물러나서 지나가게 두십시오.",
 
-	-- Step 14: Meadowsbrook: Jumbo Crawfish Shells
+	-- Step 17: Meadowsbrook: Jumbo Crawfish Shells
 	-- {area:16735} Meadowsbrook
 	-- plural, as words: Jumbo Crawfish Shells = {item:266157} Jumbo Crawfish Shell
 	["{area:16735}: Jumbo Crawfish Shells"] = "",
 	-- {npc:263380} Ghostmaw
 	["Work the crawfish along the southern riverbanks along this loop. Careful: {npc:263380} (elite, 42) patrols the river here — watch the water and let him pass before pulling."] = "",
 
-	-- Step 16: Watcher Fredericks
+	-- Step 19: Watcher Fredericks
 	-- {npc:259051} Watcher Fredericks · {area:16744} Southern Watch
 	["{npc:259051} keeps the west end of {area:16744}."] = "{npc:259051}은(는) {area:16744}의 서쪽 끝을 지킵니다.",
-
-	-- Step 17: Gelinda Coppergleam
-	-- {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
-	["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "{area:16744}을(를) 지나 남서쪽으로 가십시오: 탐광꾼 {npc:262399}이(가) 잿빛비늘 용족의 분지 옆에 야영하고 있습니다.",
-
-	-- Step 18: The Cinderscale hollow
-	["The Cinderscale hollow"] = "잿빛비늘 분지",
-	-- {item:271611} Cubic Draconia
-	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "새끼용은 분지 곳곳에 둥지를 틀고 있고, 전사(41-42레벨)는 분지 안쪽 {item:271611} 옆을 지킵니다. 희귀 정예 비룡 스칼다론도 이곳에 나타날 수 있습니다: 파티가 없다면 건드리지 마십시오.",
 
 	-- Step 20: Turner's Logging Camp
 	["North up the road to the lumber camp."] = "길을 따라 북쪽의 벌목장으로 가십시오.",
@@ -630,6 +630,7 @@ return {
 	-- ["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north; {quest:95124} (level 45) stands by the middle one, with her loot chest beside her. Keep an eye out for {npc:259758} on the way."] = "다시 해적 절벽으로 가십시오. 야영지 아래 정박한 배 세 척에 남쪽부터 북쪽 순서로 위즈버즈의 폭약을 설치하십시오. {quest:95124}(45레벨)은(는) 가운데 배 옆에 전리품 상자와 함께 있습니다. 가는 길에 {npc:259758}을(를) 주의하십시오.",
 	-- ["South-east out of the hills towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "언덕에서 남동쪽 항구 쪽으로 나가십시오. 부두 북쪽 해변의 해안 게가 내장을 가장 빨리 모으는 방법입니다. {npc:259758}도 이 해변까지 내려와 돌아다닙니다.",
 	-- ["South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "항구에서 해안을 따라 남서쪽으로 가십시오. 바닷물 멀록이 해변에 진을 치고 있습니다. 가는 길에 길가에 칠한 가죽이 펼쳐져 있는데, 부두의 {npc:260231}을(를) 위한 {quest:95260}이(가) 시작됩니다.",
+	-- ["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "{area:16744}을(를) 지나 남서쪽으로 가십시오: 탐광꾼 {npc:262399}이(가) 잿빛비늘 용족의 분지 옆에 야영하고 있습니다.",
 	-- ["The crawlers and {npc:260235}"] = "게와 {npc:260235}",
 	-- ["The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them."] = "교단의 야영지가 리프탄 북쪽과 서쪽 골짜기를 채우고 있습니다. 붙잡힌 파홀드 정찰병을 보이는 대로 풀어 주고, {npc:257591}을(를) 위해 {npc:258652}을(를) 처치하십시오. 그녀의 영혼석이 그것을 담습니다. 황혼의 집행자(정예, 45레벨)가 야영지를 순찰하니 끌어오기 전마다 이동 경로를 확인하십시오. {npc:256881}와(과) {npc:256891}(정예, 46)이(가) 골짜기 끝의 요새를 지키고 있으니 교단원을 그들에게서 떨어뜨려 끌어내십시오.",
 	-- ["The cultists fill the streets and fields of {area:16723}. Start at the ritual circles in the middle (fill Claire's catalyst there), then work west through the burnt houses to the edge of town. The charms, pages and finger bones drop from the cultists; keep the {item:266148} the Twilight Raiders drop: five, one for each grave west of Elbrim's farm.\nKeep the {item:4338} they drop: {npc:263613} in {area:16724} asks for twenty when you are back there. Now and then a cultist drops the {quest:94885}: right-click it to start the quest.\nCareful: {npc:256899}, an elite ogre (level 41), walks the western streets of {area:16723}, around 44-47,47-52. Pull the cultists out towards you and let him pass; players died here more than anywhere else in the zone.\n{npc:263380}, the river's elite (level 42), can wander up from the south-western fields: let him pass."] = "{area:16723}의 거리와 들판에 광신도들이 가득합니다. 가운데 의식 원에서 시작해(그곳에서 클레어의 촉매를 채우십시오) 불탄 집들을 지나 서쪽 마을 끝까지 가십시오. 부적, 쪽지, 손가락뼈는 광신도에게서 떨어집니다. 황혼의 습격자가 떨어뜨리는 {item:266148}은(는) 보관하십시오: 다섯 개, 엘브림의 농장 서쪽 무덤마다 하나씩.\n그들이 떨어뜨리는 {item:4338}도 보관하십시오: {area:16724}에 돌아가면 {npc:263613}이(가) 스무 개를 요구합니다. 가끔 광신도가 {quest:94885}을(를) 떨어뜨립니다: 오른쪽 클릭하여 퀘스트를 시작하십시오.\n주의: 정예 오우거 {npc:256899}(41레벨)이(가) {area:16723}의 서쪽 거리 44-47,47-52 부근을 돌아다닙니다. 광신도를 끌어내고 그는 지나가게 두십시오. 이 지역에서 플레이어가 가장 많이 죽은 곳입니다.\n강의 정예 {npc:263380}(42레벨)이(가) 남서쪽 들판에서 올라올 수 있습니다: 지나가게 두십시오.",

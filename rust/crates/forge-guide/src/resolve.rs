@@ -74,7 +74,7 @@ fn loop_target(g: &V) -> bool {
 /// turnin and talk goals.
 const LOOP_NPC_VERBS: [&str; 3] = ["accept", "turnin", "talk"];
 const ON_STEP_ONLY: [&str; 8] = ["goto", "talk", "hearth", "die", "getfp", "fly", "vendor", "task"];
-const CATEGORIES: [&str; 9] = ["Leveling", "Class", "Professions", "Reputation", "Legacy", "Exploration", "Collectibles", "Miscellaneous", "Dungeons"];
+const CATEGORIES: [&str; 10] = ["Leveling", "Class", "Professions", "Reputation", "Legacy", "Exploration", "Collectibles", "Events", "Miscellaneous", "Dungeons"];
 /// Guide kinds (`kind`), each a set of guide window parts and menu entries (addon Core/GuideKinds.lua).
 const KINDS: [&str; 8] = ["leveling", "profession", "reputation", "dungeon", "class", "collectible", "exploration", "misc"];
 

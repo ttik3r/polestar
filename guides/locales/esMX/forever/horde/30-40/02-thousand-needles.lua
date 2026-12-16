@@ -148,8 +148,6 @@ return {
 	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "",
 	-- {npc:4452} Kravel Koalbeard · {quest:1111} Wharfmaster Dizzywig · {area:392} Ratchet
 	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "",
-	-- {npc:4454} Fizzle Brassbolts · {zone:1418} Badlands
-	["{npc:4454}: his letter goes to Martek in the {zone:1418}, at 39"] = "{npc:4454}: su carta va para Martek en {zone:1418}, a nivel 39",
 	-- {npc:4630} Pozzik · {area:392} Ratchet
 	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "",
 
@@ -178,8 +176,8 @@ return {
 	["{npc:5641} and {npc:4498}"] = "{npc:5641} y {npc:4498}",
 
 	-- Step 32: Extinguished Campfire
-	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire · {npc:11438} Bibbly F'utzbuckle · {area:603} Sargeron
-	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it on your walk back south-west from {area:603}."] = "",
+	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:603} Sargeron
+	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it at {area:2407} on your walk north-east to {area:603}."] = "",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire
 	["{quest:79229}: the {object:417353}"] = "{quest:79229}: la {object:417353}",
 
@@ -205,24 +203,24 @@ return {
 	-- {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
 	["{npc:4498}: {item:6441} at {area:603}, next"] = "",
 
-	-- Step 37: Sargeron
+	-- Step 37: Kormek's Hut
+	-- {area:597} Ghost Walker Post · {area:603} Sargeron · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
+	["On your walk north-east from {area:597} toward {area:603}, {npc:11438} waits beside {area:2407} right on the way."] = "",
+	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
+	["{npc:11438}: for Tokal in {area:35}, next guide"] = "",
+
+	-- Step 38: Sargeron
 	-- {area:603} Sargeron
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue
-	["North-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
+	["Continue north-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
 
-	-- Step 38: Sargeron: Shadowstalker Scalp
+	-- Step 39: Sargeron: Shadowstalker Scalp
 	-- {item:6441} Shadowstalker Scalp · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
 	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "",
 	-- {item:6441} Shadowstalker Scalp
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
 	["{item:6441}, from Hatefury Shadowstalkers"] = "",
-
-	-- Step 39: Kormek's Hut
-	-- {area:603} Sargeron · {area:597} Ghost Walker Post · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
-	["South-west from {area:603} towards {area:597}: {npc:11438} waits beside {area:2407} right on the way."] = "",
-	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
-	["{npc:11438}: for Tokal in {area:35}, next guide"] = "",
 
 	-- Step 40: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:5600} Khan Dez'hepah · {zone:1443} Desolace
@@ -380,6 +378,7 @@ return {
 	-- ["{npc:3428}'s {quest:1145} needed level 29 on the last guide's Crossroads stop: take it now, on a short flight to the Crossroads and back."] = "{quest:1145} de {npc:3428} requería nivel 29 en la parada del Cruce de la guía anterior: tómala ahora, con un vuelo corto al Cruce y de vuelta.",
 	-- ["{npc:3428}: for {npc:4485} in {zone:1454}"] = "{npc:3428}: para {npc:4485} en {zone:1454}",
 	-- ["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, later on the route"] = "{npc:4452}: su pedido de piezas va para {quest:1111} en {area:392}, más adelante en la ruta",
+	-- ["{npc:4454}: his letter goes to Martek in the {zone:1418}, at 39"] = "{npc:4454}: su carta va para Martek en {zone:1418}, a nivel 39",
 	-- ["{npc:4485} stands in the {object:172958}."] = "{npc:4485} está en {object:172958}.",
 	-- ["{npc:4630}: for Gazlowe in {area:392}, later on the route"] = "{npc:4630}: para Gazlowe en {area:392}, más adelante en la ruta",
 	-- ["{npc:4671}, on the way south"] = "{npc:4671}, de camino al sur",

@@ -474,8 +474,27 @@ step Fly to Undercity
 step Mirelle Tremayne
   when complete 97884
   zone Undercity
-  tip In the War Quarter: turn in the blacksmithing book from Sunnyglade to Mirelle Tremayne before taking the Grom'gol zeppelin.
+  tip In the War Quarter: turn in the blacksmithing book from Sunnyglade to Mirelle Tremayne if you still carry it.
   turnin 97884                          -- Mirelle Tremayne
+
+step Oran Snakewrithe
+  when complete 2782
+  zone Undercity
+  tip Oran Snakewrithe stands in the Magic Quarter: hand in Rin'ji's Secret while it pays full experience.
+  turnin 2782                           -- Oran Snakewrithe
+  turnin 8273 direct                    -- Oran Snakewrithe: Oran's Gratitude
+
+step Oran Snakewrithe: Lines of Communication
+  when complete 2995
+  zone Undercity
+  tip Oran Snakewrithe stands in the Magic Quarter: hand in Lines of Communication from Highvale.
+  turnin 2995                           -- Oran Snakewrithe
+
+step Apothecary Zinge
+  when complete 864
+  zone Undercity
+  tip In the Apothecarium, right beside Chemists Fuely and Cuely: hand in Return to Apothecary Zinge from Tanaris Field Sampling.
+  turnin 864                            -- Apothecary Zinge, the Apothecarium
 
 step Chemist Fuely
   when level>=48
@@ -525,12 +544,27 @@ step Ironjaw Basilisks
   tip Ride south along the road towards Booty Bay; the Ironjaw Basilisks bask on the rocks east of it in the middle of the jungle.
   collect 3911 quest 589                -- Below ground
 
+step Oglethorpe Obnoticus
+  when complete 2767
+  zone Stranglethorn Vale
+  tip Only if you escorted the Feralas robot: Oglethorpe Obnoticus has his workshop on the upper ring of Booty Bay.
+  turnin 2767                           -- Oglethorpe Obnoticus, inside
+
+step Oglethorpe Obnoticus
+  when complete 648
+  zone Stranglethorn Vale
+  tip Only if you escorted the Tanaris robot: Oglethorpe Obnoticus takes it too.
+  turnin 648                            -- Oglethorpe Obnoticus, inside
+
+step Oglethorpe Obnoticus
+  when complete 836
+  zone Stranglethorn Vale
+  tip Only if you escorted the Hinterlands robot: Oglethorpe Obnoticus takes OOX-09/HL as well.
+  turnin 836                            -- Oglethorpe Obnoticus, inside
+
 step Booty Bay
   zone Stranglethorn Vale
   tip Continue south into Booty Bay. Oglethorpe Obnoticus has his workshop on the upper ring of the bay; Whiskey Slim and Crank Fizzlebub sit in the inn.
-  turnin 2767 optional                  -- Oglethorpe Obnoticus, inside
-  turnin 648 optional
-  turnin 836 optional                   -- Oglethorpe Obnoticus: OOX-09/HL
   turnin 3721 direct optional
   turnin 2874                           -- "Sea Wolf" MacKinley, on the top floor: Stoley's shipment from Tanaris
   accept 608                            -- Fleet Master Seahorn, on the balcony of the same building

@@ -36,8 +36,8 @@ return {
 	-- {npc:269577} Dorgaron · {area:346} Hammertoe's Digsite · {area:345} Agmond's End
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
 	["{npc:269577} of the Explorers' League camps at the foot of the pass. His artifacts drop from the Shadowforge diggers at {area:346} and the Stonevault Bonesnappers at {area:345}, and the helmet lies in the Shadowforge camp."] = "探险者协会的{npc:269577}在山口脚下扎营。他要的文物由{area:346}的暗炉挖掘者和{area:345}的石窟断骨者掉落，头盔则在暗炉营地里。",
-	-- {npc:269577} Dorgaron · {item:278404} Pristine Mattock · {zone:1418} Badlands
-	["{npc:269577}: keep it, the {item:278404} waits for the 40-50 {zone:1418} visit"] = "{npc:269577}：保留它，{item:278404}留到40-50级再来{zone:1418}时交",
+	-- {npc:269577} Dorgaron · {quest:97617} Safety Checks · {zone:1418} Badlands
+	["{npc:269577}: {quest:97617}, handed back on the ride north out of the {zone:1418}"] = "",
 
 	-- Step 8: Hammertoe's Digsite
 	-- {zone:1432} Loch Modan · {zone:1418} Badlands · {npc:2910} Prospector Ryedol · {npc:2860} Sigrun Ironhew
@@ -66,14 +66,14 @@ return {
 	-- Step 12: Valley of Fangs
 	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618}和{npc:2817}一起在{zone:1418}中部的{area:1877}扎营。",
-	-- {area:345} Agmond's End · {zone:1418} Badlands
-	["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "先留着，等40-50级再来{zone:1418}时，到{area:345}打石窟穴居人（39-41级）",
+	-- {quest:1106} Martek the Exiled · {area:345} Agmond's End
+	-- plural, as words: Indurium Flakes = {item:5797} Indurium Flake
+	["{quest:1106}: Indurium Flakes at {area:345} next"] = "",
 
 	-- Step 13: Agmond's End
-	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {zone:1418} Badlands
-	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "残破的矮人骸骨就在{area:345}外围。在骸骨处交还“{quest:738}”，接取“{quest:739}”，留到40-50级再来{zone:1418}时做。别引到营地深处的石窟穴居人（39-41级）。塞尔杜林坐在更南边的营地废墟旁。",
-	-- {quest:739} Murdaloc · {zone:1418} Badlands
-	["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "先留着，等40-50级重返{zone:1418}时再打{quest:739}和石窟断骨者",
+	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {npc:269577} Dorgaron · {item:278404} Pristine Mattock
+	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Indurium Flakes = {item:5797} Indurium Flake · Unstudied Artifacts = {item:278402} Unstudied Artifact
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739}. Work the northern excavation entrance first for {quest:739} (42), Stonevault Bonesnappers (39-41), Indurium Flakes, {npc:269577}'s remaining Unstudied Artifacts, and the {item:278404} in the middle of the camp.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "",
 
 	-- Step 14: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
@@ -112,8 +112,10 @@ return {
 	["{item:4631}; below ground"] = "{item:4631}：在地下",
 
 	-- Step 20: Valley of Fangs
-	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:2817}在{area:1877}扎营，就在{area:1517}与{area:345}之间的路旁。",
+	-- {npc:2817} Rigglefuzz · {npc:4618} Martek the Exiled · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
+	["{npc:2817} and {npc:4618} camp together in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
+	-- {quest:1137} News for Fizzle · {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
+	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1441}, keep it"] = "",
 
 	-- Step 21: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -132,11 +134,26 @@ return {
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Giant Buzzards = {npc:2831} Giant Buzzard · Elder Crag Coyotes = {npc:2729} Elder Crag Coyote
 	["The Rock Elementals roam south-east of {npc:2921}; Giant Buzzards and Elder Crag Coyotes share the plain to their west. Careful: a {npc:269756}, a level 42 elite, drifts about the {area:1878}: give it a wide berth."] = "石元素在{npc:2921}东南方游荡；巨型秃鹫和老峭壁山狗分布在它们西边的平原上。小心：一个42级精英{npc:269756}在{area:1878}四处飘荡：离它远点。",
 
-	-- Step 25: To Stoutlager Inn
+	-- Step 25: Dorgaron
+	-- {zone:1432} Loch Modan · {npc:269577} Dorgaron · {quest:97617} Safety Checks
+	["Ride north to the foot of the pass into {zone:1432}: {npc:269577} takes {quest:97617}."] = "",
+
+	-- Step 26: Into Loch Modan
+	-- {zone:1432} Loch Modan
+	["Into {zone:1432}"] = "进入{zone:1432}",
+
+	-- Step 27: Prospector Ironband
+	-- {zone:1432} Loch Modan · {quest:739} Murdaloc · {quest:704} Agmond's Fate · {zone:1418} Badlands
+	["Through the pass into {zone:1432} and east along the south shore to Ironband's dig site: hand in {quest:739} and take {quest:704} for your next {zone:1418} visit."] = "",
+	-- {npc:1344} Prospector Ironband · {area:1517} Uldaman · {zone:1418} Badlands
+	-- plural, as words: Carved Stone Urns = {item:4610} Carved Stone Urn
+	["{npc:1344}: the Carved Stone Urns lie in the {area:1517} dig, on the next {zone:1418} visit (40-50/02)"] = "",
+
+	-- Step 28: To Stoutlager Inn
 	-- {area:2101} Stoutlager Inn
 	["To {area:2101}"] = "前往{area:2101}",
 
-	-- Step 26: Thelsamar
+	-- Step 29: Thelsamar
 	-- {npc:1470} Ghak Healtouch
 	["{npc:1470}, in the inn; below ground"] = "{npc:1470}，位于旅店地下室",
 
@@ -153,6 +170,8 @@ return {
 	-- ["For {npc:4454} at the {area:2240}: the {zone:1446} guide passes him at 45, keep it"] = "交给{area:2240}的{npc:4454}：{zone:1446}指南在45级时会经过，先留着",
 	-- ["Greater Rock Elementals"] = "{npc:2736}",
 	-- ["Head north-east to the dwarven ruins in the north of the {zone:1418}; the chest sits among the Shadowforge dwarves. {npc:2745} nearby is elite: give him room."] = "向东北前往{zone:1418}北侧的矮人废墟，箱子在暗炉矮人之间。附近的{npc:2745}是精英，注意避开。",
+	-- ["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "先留着，等40-50级再来{zone:1418}时，到{area:345}打石窟穴居人（39-41级）",
+	-- ["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "先留着，等40-50级重返{zone:1418}时再打{quest:739}和石窟断骨者",
 	-- ["Lesser Rock Elementals"] = "{npc:2735}",
 	-- ["Maraudine centaurs"] = "玛洛迪半人马",
 	-- ["Off the boat, walk up the pier to Baldruc, the flight master by the gate of {area:514}."] = "下船后沿码头前往{area:514}大门旁的飞行管理员巴德拉克。",
@@ -177,6 +196,7 @@ return {
 	-- ["The Shadowforge dwarves camp just north of the digsite; the crumpled map lies among their tents. Tunnelers and Darkweavers carry Ryedol's pick. Crag Coyotes roam the slopes around it."] = "暗炉矮人在挖掘场北边不远处扎营；弄皱的地图在他们的帐篷之间。暗炉隧道工和暗炉巫师带着勘察员雷杜尔的镐。{npc:2727}在周围的山坡上游荡。",
 	-- ["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower; Karnitol's satchel lies on the sea floor off it, and any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "滑刃纳迦占据着{npc:11863}的塔楼北边的西北海岸；卡尼托的挎包就在近海的海底，任何纳迦都可能掉落拉克摩尔的金钥匙。游到最北端外海的{area:2406}，对{object:177673}使用{item:15766}：{npc:12369}（38级）会出现；杀死他获得{quest:6027}。",
 	-- ["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower; Karnitol's satchel lies on the sea floor off it. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "滑刃纳迦占据着{npc:11863}的塔楼北边的西北海岸；卡尼托的挎包就在近海的海底。游到最北端外海的{area:2406}，对{object:177673}使用{item:15766}：{npc:12369}（38级）会出现；杀死他获得{quest:6027}。",
+	-- ["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "残破的矮人骸骨就在{area:345}外围。在骸骨处交还“{quest:738}”，接取“{quest:739}”，留到40-50级再来{zone:1418}时做。别引到营地深处的石窟穴居人（39-41级）。塞尔杜林坐在更南边的营地废墟旁。",
 	-- ["The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south."] = "破损的骷髅就在食人魔东边、石窟穴居人营地边缘；周围的石窟断骨者和石窟萨满祭司掉落碎片。迷失者塞尔杜林坐在更南边的废弃营地旁。",
 	-- ["The clams lie on Stranglethorn's north-west coast, in the next guide: keep it"] = "蚌壳在荆棘谷西北海岸，在下一份指南里：先留着",
 	-- ["The demons gather at the {area:602} in southern {zone:1443}: felhounds (Mana Eaters, Mage and Ley Hunters), Nether Maidens and Sisters, and Doomwarder Captains around the pit."] = "恶魔聚集在{zone:1443}南部的{area:602}：地狱犬（{npc:4678}、法师猎手和{npc:4685}）、{npc:4679}和地狱修女，以及坑周围的{npc:4680}。",
@@ -211,6 +231,8 @@ return {
 	-- ["{npc:12369}, a centaur chieftain, camps on the north-west coast, north of {npc:11863}'s tower."] = "{npc:12369}是一个半人马首领，在{npc:11863}的塔北边的西北海岸扎营。",
 	-- ["{npc:1470}, in the inn"] = "{npc:1470}，在旅店里",
 	-- ["{npc:217590}: catch it, for My Little Friends"] = "{npc:217590}：抓住它，用于我的小朋友们",
+	-- ["{npc:269577}: keep it, the {item:278404} waits for the 40-50 {zone:1418} visit"] = "{npc:269577}：保留它，{item:278404}留到40-50级再来{zone:1418}时交",
+	-- ["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:2817}在{area:1877}扎营，就在{area:1517}与{area:345}之间的路旁。",
 	-- ["{npc:2920}, beside {npc:2921}"] = "{npc:2920}，在{npc:2921}旁边",
 	-- ["{npc:2920}, beside {npc:2921}, trades for {item:2868}, a blacksmith's craft: this step shows only when you carry a pair."] = "{npc:2920}就在{npc:2921}旁边，可以用锻造制作的{item:2868}与他交换；只有携带一副时才会显示本步骤。",
 	-- ["{npc:2920}, beside {npc:2921}, wants {item:2868}, a blacksmith's craft: skip him unless you carry a pair."] = "{npc:2920}在{npc:2921}旁，需要锻造制作的{item:2868}：身上没有一副就跳过。",

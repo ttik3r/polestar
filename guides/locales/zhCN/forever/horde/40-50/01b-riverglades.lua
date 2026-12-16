@@ -133,7 +133,7 @@ return {
 
 	-- Step 27: Rog'mar
 	-- {area:16743} Rog'mar · {area:117} Grom'gol Base Camp · {zone:1444} Feralas · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
-	["Ride back to {area:16743} (keep your Hearthstone at {area:117} for the {zone:1444} guide): {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "",
+	["Ride back to {area:16743} (keep your Hearthstone at {area:117} for the {zone:1444} guide): {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "返回{area:16743}。炉石继续绑定在{area:117}，{zone:1444}指南要用。先找要塞西侧的{npc:263190}，再向东穿过要塞，依次找{npc:256418}、烹饪篝火旁的{npc:256655}、{npc:256657}和{npc:258031}。",
 	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
 	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "向{npc:263190}接取“{quest:95033}”（至少40级），按{zone:1444}指南到达{area:1099}时交给{npc:8115}",
 	-- {npc:256655} Gorg
@@ -444,15 +444,13 @@ return {
 
 	-- Step 92: Rog'mar
 	-- {area:16743} Rog'mar · {area:16726} Bolder'ok · {npc:256418} Krom'rosh · {npc:255829} Clugfist · {npc:258570} Da'grosh
-	-- was: ["Back to {area:16743}: from {area:16726} south-west down the river, or from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "返回{area:16743}。从{area:16726}出发就沿河往西南走，从港口出发就用绑定在要塞的炉石。{npc:256418}在要塞中央。听到{npc:255829}捎来的消息后，他要去找在西边的部下{npc:258570}。"
-	["Back to {area:16743}: from {area:16726} south-west down the river, or west from the port. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "",
+	["Back to {area:16743}: from {area:16726} south-west down the river, or west from the port. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "返回{area:16743}，可从{area:16726}沿河向西南走，也可从港口向西走。去要塞中央找{npc:256418}。他收到{npc:255829}的消息后，正在寻找西边的部下{npc:258570}。",
 	-- {quest:94744} The Wayward Warrior · {npc:258570} Da'grosh · {area:16723} Sunnyglade
 	["{quest:94744}: for {npc:258570}, west of {area:16723}"] = "{quest:94744}：交给{area:16723}西边的{npc:258570}",
 
 	-- Step 94: Fly to Kargath
 	-- {npc:258570} Da'grosh · {npc:256899} Chogg'Zac · {zone:2548} Riverglades · {area:16743} Rog'mar · {npc:255993} Grakna · {area:340} Kargath · {area:3} Badlands
-	-- was: ["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Back to {area:16743} from the port, where your Hearthstone is set: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "本篇后续路线要去西边{npc:258570}的营地，须先击败{npc:256899}。跳过他的话，{zone:2548}路线就到这里。从港口用炉石返回{area:16743}，炉石已绑在那里。找要塞中央的驭风者管理员{npc:255993}，飞到{area:340}（位于{area:3}），下一篇指南从那里开始。"
-	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Ride back to {area:16743} from the port: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "",
+	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Ride back to {area:16743} from the port: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "本篇后续路线要去西边{npc:258570}的营地，得先击败{npc:256899}。如果跳过他，{zone:2548}的路线就到这里。从港口返回{area:16743}，找要塞中央的驭风者管理员{npc:255993}，飞到{area:3}的{area:340}。下一篇指南从那里开始。",
 
 	-- Step 95: Da'grosh
 	-- {area:16743} Rog'mar · {area:16723} Sunnyglade · {area:16685} Twilight's Shroud · {npc:258570} Da'grosh · {npc:256418} Krom'rosh

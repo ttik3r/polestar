@@ -129,6 +129,14 @@ step Camp Mojache
   accept 4120                         -- Talo Thornhoof: the bears and wolves are in Felwood (50-60/02), handed in on 50-60/03's Camp Mojache stop
   accept 3063                           -- Talo Thornhoof: the Northspring harpies, at the far end of this loop
 
+step Jangdor Swiftstrider: Improved Quality
+  when turnedin 2822
+  when !onquest 7734
+  when !turnedin 7734
+  zone Feralas
+  tip Jangdor Swiftstrider inside Camp Mojache offers Improved Quality for the Rage Scar yetis on the ride back from the coast.
+  accept 7734                         -- Jangdor Swiftstrider, inside: Rage Scar yetis on this loop
+
 step Talo Thornhoof
   when group 3062
   tip Dark Heart: Edana Hatetalon (level 50, elite) roosts above the Northspring harpies this loop ends at. Grouping up is advised: skip it if you are alone.
@@ -266,9 +274,11 @@ step Sprinkle
 
 step Gadgetzan
   zone Tanaris
-  tip Gadgetzan's Auction House is the last one before Un'Goro. There, A-Me 01 (Chasing A-Me 01) asks for a Mithril Casing, an Engineering item, before her escort: buy one here if you want that chain.
+  tip Gadgetzan's Auction House is the last one before Un'Goro. Take Tran'rek's Thistleshrub Valley and Andi Lynn's The Dunemaul Compound now, right before working both on the ride south to Un'Goro. There, A-Me 01 (Chasing A-Me 01) asks for a Mithril Casing, an Engineering item, before her escort: buy one here if you want that chain.
   accept 2661
+  accept 3362                         -- Tran'rek, beside the wind rider master: Thistleshrub Valley on the ride to Un'Goro
   accept 4504                         -- Tran'rek, beside the wind rider master
+  accept 5863                         -- Andi Lynn: The Dunemaul Compound, south of Broken Pillar
   sethome "Gadgetzan"
 
 step The Egg-O-Matic

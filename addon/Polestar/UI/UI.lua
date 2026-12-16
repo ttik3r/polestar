@@ -26,6 +26,8 @@ ns.RegisterDefaults("ui", {
 	minimal = false, -- super compact: the step's goal and a gear in one slim bar, no tabs, navigator or progress bar
 	minimalPill = false, -- super compact: the goal's ground over the world rounded into a pill, else square (UI/GuideFramePill.lua)
 	minimalDetailTip = false, -- super compact: the dim line under each goal moved into its tooltip (GuideFrame paint)
+	minimalGoals = false, -- super compact: every open goal of the step's focus on a pill of its own, not only the current one (GuideFrame paint)
+	minimalPanels = false, -- super compact: the Journey and While you're here on the goal's ground too (GF.PanelPill, UI/GuideFramePill.lua)
 	minimalOrder = "otherTab,notice,goal,here,journey", -- super compact: its parts top to bottom (GF.MiniOrder; the Order row in Settings)
 	style = "standard", -- "standard" | "transparent"
 	backing = "soft", -- transparent: "soft" (a light shade behind each line) | "dark" (a dark backing) | "none" (GuideFrame GF.SHADE, GF.VEIL)
@@ -394,7 +396,7 @@ end
 -- own mark (the hub's), Favorites and Lookup the picker's two extra entries.
 UI.CATEGORY_ICON = {
 	Leveling = "icon-level", Class = "icon-train", Professions = "icon-craft", Reputation = "icon-rep", Exploration = "icon-explore",
-	Legacy = "icon-achieve", Collectibles = "icon-collect", Miscellaneous = "icon-treasure", Dungeons = "icon-dungeon",
+	Legacy = "icon-achieve", Collectibles = "icon-collect", Events = "icon-treasure", Miscellaneous = "icon-treasure", Dungeons = "icon-dungeon",
 	Favorites = "star", Lookup = "search",
 }
 

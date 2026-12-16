@@ -109,9 +109,9 @@
 			"arrived": true
 		},
 		"uc-apothecarium-fm-2244": {
-			"right": 144,
-			"wrong": 57,
-			"arrived": false
+			"right": 178,
+			"wrong": 23,
+			"arrived": true
 		},
 		"dalaran-paige-3560": {
 			"right": 0,

@@ -72,8 +72,6 @@ return {
 	-- Step 14: Dun Modr
 	-- {area:205} Dun Modr · {npc:1071} Longbraid the Grim · {npc:1073} Ashlan Stonesmirk · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
 	["North along the road to {area:205}. {npc:1071}, {npc:1073} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites."] = "",
-	-- {npc:1073} Ashlan Stonesmirk · {zone:1432} Loch Modan
-	["{npc:1073}, if you still carry it from {zone:1432}"] = "",
 
 	-- Step 15: Motley Garmason
 	-- {quest:303} The Dark Iron War
@@ -183,54 +181,47 @@ return {
 	["On the top floor"] = "На верхнем этаже",
 
 	-- Step 38: Menethil Harbor
-	-- {npc:4455} Red Jack Flint · {quest:1132} Fiora Longears
-	["{npc:4455}, by the keep's door: for {quest:1132} in Theramore, in the next guide"] = "",
-
-	-- Step 39: Menethil Harbor
 	-- {npc:2104} Captain Stoutfist · {area:2103} Menethil Keep
 	["{npc:2104} stands on the top floor of {area:2103}: go up inside, the arrow cannot tell the floors apart."] = "{npc:2104} стоит на верхнем этаже ({area:2103}): поднимитесь внутри, стрелка не различает этажи.",
 	-- {npc:2104} Captain Stoutfist · {npc:270637} Howin Kindfeather
 	["{npc:2104}: for {npc:270637}, back east along the road"] = "{npc:2104}: для NPC {npc:270637}, назад на восток по дороге",
 
-	-- Step 40: Howin Kindfeather
+	-- Step 39: Howin Kindfeather
 	-- {area:1025} The Green Belt · {npc:270637} Howin Kindfeather · {npc:1244} Rethiel the Greenwarden
 	["Back east along the road to the {area:1025}: {npc:270637} camps among the Fenrunners, just west of {npc:1244}. Then west again to Menethil for the boat."] = "Назад на восток по дороге в {area:1025}: {npc:270637} стоит лагерем среди топяных бегунов, чуть западнее NPC {npc:1244}. Затем снова на запад к Гавани Менетилов на корабль.",
 
-	-- Step 41: Menethil Harbor
+	-- Step 40: Menethil Harbor
 	-- {npc:2094} James Halloran · {npc:1239} First Mate Fitzsimmons · {area:2104} Deepwater Tavern
 	["{npc:2094} stands by the docks; {npc:1239} sits in the {area:2104}, south of the keep."] = "{npc:2094} стоит у причалов; {npc:1239} сидит в таверне ({area:2104}), к югу от крепости.",
 	-- {npc:1464} Innkeeper Helbrek · {npc:1239} First Mate Fitzsimmons
 	["{npc:1464}, beside {npc:1239}: the walk back from the wreck"] = "",
 
-	-- Step 42: Captain Halyndor
+	-- Step 41: Captain Halyndor
 	-- {npc:1160} Captain Halyndor · {npc:270589} Nightveiled Rotheap · {zone:1437} Wetlands
 	["North along the coast from Menethil to the wreck of the Intrepid: {npc:1160} (30) is aboard, and the locked strongbox sits in the wreck. Careful: {npc:270589}, a level 31-32 elite, roams the {zone:1437}: give it a wide berth."] = "На север вдоль берега от Менетила к обломкам «Отважного»: {npc:1160} (30) на борту, запертый сейф – в обломках. Осторожно: {npc:270589}, элита 31-32-го уровня, бродит по зоне {zone:1437}: обходите его стороной.",
 	-- {item:2629} Intrepid Strongbox Key · {npc:1160} Captain Halyndor
 	["{item:2629}, from {npc:1160}"] = "{item:2629} – от NPC {npc:1160}",
 
-	-- Step 43: Glorin Steelbrow
+	-- Step 42: Glorin Steelbrow
 	-- {npc:1217} Glorin Steelbrow · {area:2104} Deepwater Tavern
 	["Back south to Menethil: {npc:1217} stands in the {area:2104}."] = "Назад на юг в Менетил: {npc:1217} стоит в таверне ({area:2104}).",
 	-- {npc:1284} Archbishop Benedictus · {zone:1453} Stormwind
 	["For {npc:1284} in {zone:1453}, at the end of this guide"] = "Для NPC {npc:1284} ({zone:1453}), в конце этого гайда",
 
-	-- Step 44: Level 30.8
+	-- Step 43: Level 30.8
 	["Level 30.8"] = "",
 	-- {quest:474} Defeat Nek'rosh · {area:133} Gnomeregan · {area:796} Scarlet Monastery
 	["Skipped {quest:474} and short of 30.8? Kill the Bluegill murlocs on the coast south of Menethil until level 30.8. Or, with a group, run the {area:133} dungeon or the {area:796} dungeon (Graveyard) instead."] = "",
 	-- {npc:1418} Bluegill Raider
 	["grind on {npc:1418}"] = "убивайте цель {npc:1418}",
 
-	-- Step 45: Boat to Southshore
+	-- Step 44: Boat to Southshore
 	-- {area:271} Southshore
 	["Boat to {area:271}"] = "Корабль: {area:271}",
 
-	-- Step 46: Southshore
-	-- {npc:2711} Phin Odelic · {npc:2430} Chef Jessen · {npc:2382} Darren Malvew · {npc:2381} Micha Yance · {npc:2438} Bartolo Ginsetti · {npc:2366} Barkeep Kelly · {quest:98463} Talk of the Town
-	-- was: ["Off the boat, walk up the pier into town: {npc:2711} and Lieutenant Farren stand by the inn, {npc:2705} below it and {npc:2430} upstairs, {npc:2382} east of it; the flight master is at the north end, {npc:2381} and {npc:2438} between her and the inn, Maleb in the town hall at the west side."] = "Сойдя с корабля, поднимитесь по пирсу в город: {npc:2711} и лейтенант Фаррен стоят у таверны, {npc:2705} – под ней, {npc:2430} – наверху, {npc:2382} – к востоку от нее; распорядитель полетов – в северной части, {npc:2381} и {npc:2438} – между ней и таверной, Малеб – в ратуше на западной стороне."
-	["Off the boat, walk up the pier into town: {npc:2711} and Lieutenant Farren stand by the inn, {npc:2430} upstairs, {npc:2382} east of it; the flight master is at the north end, {npc:2381} and {npc:2438} between her and the inn, Maleb in the town hall at the west side.\n{npc:2366} may not offer {quest:98463} on Forever: if she doesn't, skip it."] = "",
-	-- {npc:2711} Phin Odelic
-	["{npc:2711}: his trail leads to Arathi"] = "{npc:2711}: его след ведет в Арати",
+	-- Step 45: Southshore
+	-- {npc:2705} Brewmeister Bilger · {npc:2366} Barkeep Kelly · {npc:2430} Chef Jessen · {npc:2381} Micha Yance · {quest:98463} Talk of the Town
+	["Off the boat, walk up the pier into town: Lieutenant Farren, {npc:2705} and {npc:2366} stand in the inn, {npc:2430} upstairs; {npc:2381} and the flight master stand at the north end.\n{npc:2366} may not offer {quest:98463} on Forever: if she doesn't, skip it."] = "",
 	-- {npc:2228} Lieutenant Farren Orinelle
 	["{npc:2228}, inside"] = "{npc:2228}, внутри",
 	-- {npc:2705} Brewmeister Bilger · {area:290} Dun Garok
@@ -239,127 +230,120 @@ return {
 	["{npc:2366}, in the inn: for {area:35} (the {zone:1434} guide)"] = "",
 	-- {npc:2430} Chef Jessen
 	["{npc:2430}, upstairs"] = "{npc:2430}, наверху",
-	-- {npc:2382} Darren Malvew
-	["{npc:2382}: the lions come later"] = "{npc:2382}: львы будут позже",
-	-- {item:3713} Soothing Spices · {npc:2381} Micha Yance
-	["{item:3713}, from {npc:2381}"] = "{item:3713}: продает {npc:2381}",
-	-- {npc:2276} Magistrate Henry Maleb · {zone:1417} Arathi Highlands
-	-- was: ["{npc:2276}, inside: keep it, the Syndicate camp waits for the road north to Arathi (05-arathi-highlands)"] = "{npc:2276}, внутри: оставьте его, лагерь Синдиката – по пути на север в Арати (05-arathi-highlands)"
-	["{npc:2276}, inside: keep it, the Syndicate camp waits for the road north to Arathi (the {zone:1417} guide)"] = "",
 
-	-- Step 47: Bartolo Ginsetti
+	-- Step 46: Bartolo Ginsetti
 	-- {npc:2438} Bartolo Ginsetti · {item:3719} Hillman's Cloak · {skill:165} Leatherworking · {item:2997} Bolt of Woolen Cloth · {skill:197} Tailoring
 	["{npc:2438} makes a yeti fur cloak for anyone who brings a {item:3719} ({skill:165}) and a {item:2997} ({skill:197}); no vendor sells either, so this step shows only when you carry both."] = "",
 	-- {npc:2438} Bartolo Ginsetti · {item:3719} Hillman's Cloak · {item:2997} Bolt of Woolen Cloth
 	["{npc:2438}, between the flight master and the inn: he wants a {item:3719} and a {item:2997} too"] = "",
 
-	-- Step 48: Torn Fin murlocs
+	-- Step 47: Torn Fin murlocs
 	["Torn Fin murlocs"] = "Мурлоки из племени Рваного Плавника",
 	-- {area:295} Western Strand · {area:271} Southshore
 	["The Torn Fin murlocs crowd the {area:295}, south-west of {area:271}.\nCareful: One camp holds a tight cluster of Oracles that all aggro together."] = "Мурлоки из племени Рваного Плавника толпятся здесь: {area:295}, к юго-западу (ориентир: {area:271}).\nОсторожно: в одном из лагерей тесно стоят оракулы, которые нападают все вместе.",
 
-	-- Step 49: Farren
+	-- Step 48: Farren
 	["Farren"] = "Фаррен",
 	["Inside"] = "Внутри",
 
-	-- Step 50: Murloc heads
+	-- Step 49: Murloc heads
 	["Murloc heads"] = "Головы мурлоков",
 	["Back to the same murlocs; not every one drops a head."] = "Назад к тем же мурлокам; голова падает не с каждого.",
 
-	-- Step 52: Daggerspine naga
+	-- Step 51: Daggerspine naga
 	["Daggerspine naga"] = "Наги из клана Пронзающего Гребня",
 	-- {area:271} Southshore
 	["The naga hold the shore south-east of {area:271}."] = "Наги занимают берег к юго-востоку (ориентир: {area:271}).",
 
-	-- Step 53: Dun Garok
+	-- Step 52: Dun Garok
 	-- {area:290} Dun Garok · {item:279389} Sack of Homebrew Hops
 	["East from the naga shore to the Alliance dwarves' fortress at {area:290}: deliver the Fallrook Varietal and pick up the {item:279389} inside."] = "",
 	["Fallrook Varietal"] = "",
 
-	-- Step 54: Farren
+	-- Step 53: Farren
 	-- {object:2117} Stormwind Keep
 	["A report for {object:2117}; inside"] = "Донесение: {object:2117}; внутри",
 	-- {npc:2705} Brewmeister Bilger
 	["{npc:2705}, in the same inn"] = "",
 
-	-- Step 56: Southshore
+	-- Step 54: Southshore
 	-- {npc:251493} Captain McManus · {quest:98059} Hillsbrad's Hoard · {item:279386} Sealed Company Request · {area:287} Hillsbrad · {area:271} Southshore
 	["{npc:251493} stands north-west of the flight master, on the way north to the yeti cave.\n{quest:98059}: {npc:251493} hands you a {item:279386} for the {area:287} council, in the farms west of {area:271}."] = "{npc:251493} стоит к северо-западу от распорядителя полетов, по пути на север к пещере йети.\n{quest:98059}: {npc:251493} дает вам {item:279386} для совета ({area:287}), на фермах к западу от {area:271}.",
 
-	-- Step 57: Yeti cave
+	-- Step 55: Yeti cave
 	["Yeti cave"] = "Пещера йети",
 	-- {area:271} Southshore · {area:277} Foothill Caverns · {npc:13602} The Abominable Greench
 	-- plural, as words: Giant Yetis = {npc:2251} Giant Yeti
 	["The yetis live in the cave in the hills north of {area:271}.\nStay in the {area:277}: the cave further north has Mountain and Giant Yetis (32-34) in pairs and {npc:13602}, a level 36 elite."] = "Йети живут в пещере на холмах к северу (ориентир: {area:271}).\nОставайтесь здесь: {area:277}. В пещере дальше к северу парами ходят горные и гигантские йети (32-34) и {npc:13602}, элита 36-го уровня.",
 
-	-- Step 58: Hillsbrad Fields
+	-- Step 56: Hillsbrad Fields
 	-- {area:271} Southshore · {area:286} Hillsbrad Fields
 	["West from {area:271} to the {area:286} farms."] = "На запад от {area:271} к фермам ({area:286}).",
 
-	-- Step 59: Hillsbrad council
+	-- Step 57: Hillsbrad council
 	-- {area:287} Hillsbrad
 	["{area:287} council"] = "",
 	-- {item:279386} Sealed Company Request · {area:287} Hillsbrad
 	["Use the {item:279386} at the {area:287} council."] = "",
 
-	-- Step 60: Snapjaws
+	-- Step 58: Snapjaws
 	["Snapjaws"] = "Хрустогрызы",
 	-- {area:271} Southshore · {area:272} Tarren Mill
 	["The Snapjaw turtles bask along the river east of {area:271}, south of {area:272} (Horde)."] = "Черепахи-хрустогрызы греются у реки к востоку (ориентир: {area:271}), южнее места {area:272} (Орда).",
 
-	-- Step 62: Fly to Ironforge
+	-- Step 59: Southshore
+	-- {item:3713} Soothing Spices · {npc:2381} Micha Yance
+	["{item:3713}, from {npc:2381}"] = "{item:3713}: продает {npc:2381}",
+
+	-- Step 60: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "Лететь в {area:1537}",
 	-- {area:271} Southshore
 	["{area:271} flight master"] = "Распорядитель полетов: {area:271}",
 
-	-- Step 63: Hall of Explorers
+	-- Step 61: Hall of Explorers
 	-- {npc:1356} Prospector Stormpike · {npc:2916} Historian Karnik · {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
 	["{npc:1356}, {npc:2916} and {npc:5637} stand in the {object:32356}, north-east of the flight master."] = "",
 	["Level 30 and 32 spells"] = "Заклинания 30 и 32-го уровней",
 
-	-- Step 66: Sara Balloo
+	-- Step 64: Sara Balloo
 	-- {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["{npc:2695}: for King Magni, on the same {zone:1455} stop"] = "{npc:2695}: для короля Магни, в ту же остановку ({zone:1455})",
 
-	-- Step 67: King Magni Bronzebeard
+	-- Step 65: King Magni Bronzebeard
 	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
 	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
 
-	-- Step 68: Grand Mason Marblesten
-	-- {npc:2790} Grand Mason Marblesten · {zone:1416} Alterac Mountains
-	["{npc:2790}: for {zone:1416} in 30-40/05"] = "",
-
-	-- Step 69: Tram to Stormwind
+	-- Step 67: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "Поезд до {zone:1453}",
 
-	-- Step 70: Elling Trias
+	-- Step 68: Elling Trias
 	-- {object:2096} Trade District
 	["The cheese shop in the {object:2096}."] = "Сырная лавка, район {object:2096}.",
 
-	-- Step 71: Dashel Stonefist
+	-- Step 69: Dashel Stonefist
 	-- {npc:4961} Dashel Stonefist · {object:2100} Old Town
 	["{npc:4961} waits in the Pig and Whistle tavern in {object:2100}; he and his two thugs fight you, but stop once beaten."] = "{npc:4961} ждет в таверне «Свинья и свисток» ({object:2100}); он и двое его громил нападут на вас, но после поражения остановятся.",
 	-- {npc:4961} Dashel Stonefist
 	["Beat {npc:4961} and his thugs: they give up"] = "",
 
-	-- Step 72: The Islander
+	-- Step 70: The Islander
 	-- {npc:5479} Wu Shen · {object:2100} Old Town · {npc:6236} Klannoc Macleod · {area:720} Fray Island · {zone:1413} Barrens · {area:392} Ratchet · {zone:1434} Stranglethorn Vale
 	-- was: ["{npc:5479} trains warriors in {object:2100}, beside the Pig and Whistle. {npc:6236} waits on {area:720} in the {zone:1413}, on the way to {area:392} much later (40-50/01)."] = "{npc:5479} обучает воинов ({object:2100}), рядом с таверной «Свинья и свисток». {npc:6236} ждет здесь: {area:720} ({zone:1413}), по пути в {area:392} гораздо позже (40-50/01)."
 	["{npc:5479} trains warriors in {object:2100}, beside the Pig and Whistle. {npc:6236} waits on {area:720} in the {zone:1413}, on the way to {area:392} much later (the 40-50 {zone:1434} guide)."] = "",
 
-	-- Step 74: Cathedral of Light
+	-- Step 72: Cathedral of Light
 	["Cathedral of Light"] = "Собор Света",
 
-	-- Step 76: Mage Quarter
-	-- {npc:2708} Archmage Malin · {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {npc:5081} Connor Rivers · {object:2101} Mage Quarter
-	["{npc:2708} and {npc:4078} are in the {object:2164}; {npc:5081} south of the {object:2101}."] = "{npc:2708} и {npc:4078} – здесь: {object:2164}; {npc:5081} – к югу (ориентир: {object:2101}).",
+	-- Step 74: Mage Quarter
+	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {npc:5081} Connor Rivers · {object:2101} Mage Quarter
+	["{npc:4078} is in the {object:2164} (his scale hunt is optional); {npc:5081} stands south of the {object:2101}."] = "",
 	-- {npc:4078} Collin Mauren · {area:2240} Mirage Raceway
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk
-	["{npc:4078}: the Saltstone Basilisks at the {area:2240} drop the scales, in the next guide"] = "{npc:4078}: чешуя падает с просоленных василисков ({area:2240}), в следующем гайде",
+	["{npc:4078}: optional scales from the Saltstone Basilisks at the {area:2240}"] = "",
 
-	-- Step 77: Druid training
+	-- Step 75: Druid training
 	["Druid training"] = "Обучение друида",
 	-- {zone:1455} Ironforge · {npc:5504} Sheldras Moontree · {zone:1453} Stormwind · {object:2101} Mage Quarter
 	["{zone:1455} has no druid trainer: {npc:5504} stands in {zone:1453}, north-west of the {object:2101}."] = "В городе {zone:1455} нет учителя друидов: {npc:5504} стоит в городе {zone:1453}, к северо-западу от места {object:2101}.",
@@ -401,10 +385,14 @@ return {
 	-- ["{npc:2104} stands in {area:2103}; {npc:2094} stands by the north gate."] = "{npc:2104} – здесь: {area:2103}; {npc:2094} стоит у северных ворот.",
 	-- ["{npc:2276}, inside: keep it, the Syndicate camp waits for the road north to Arathi (05-arathi-highlands)"] = "{npc:2276}, внутри: оставьте его, лагерь Синдиката – по пути на север в Арати (05-arathi-highlands)",
 	-- ["{npc:2366}, in the inn: for {area:35} (04-stranglethorn-vale)"] = "{npc:2366}, в таверне: для {area:35} (04-stranglethorn-vale)",
+	-- ["{npc:2382}: the lions come later"] = "{npc:2382}: львы будут позже",
 	-- ["{npc:2438} also wants a {item:3719}, a {item:2997} and {item:2321}: crafted or bought; the cloak is turned in when you are back in {area:271} later."] = "{npc:2438} также нужны {item:3719}, {item:2997} и {item:2321}: изготовьте или купите; плащ сдается позже, когда вернетесь сюда: {area:271}.",
 	-- ["{npc:251493} stands north-west of the flight master, on the way north to the yeti cave."] = "{npc:251493} стоит к северо-западу от распорядителя полетов, по пути на север к пещере йети.",
 	-- ["{npc:270844}: for {npc:3649} in {area:442} (02-desolace)"] = "{npc:270844}: для NPC {npc:3649} ({area:442}, 02-desolace)",
+	-- ["{npc:2708} and {npc:4078} are in the {object:2164}; {npc:5081} south of the {object:2101}."] = "{npc:2708} и {npc:4078} – здесь: {object:2164}; {npc:5081} – к югу (ориентир: {object:2101}).",
+	-- ["{npc:2711}: his trail leads to Arathi"] = "{npc:2711}: его след ведет в Арати",
 	-- ["{npc:2784}, the {object:171709}"] = "{npc:2784}, {object:171709}",
+	-- ["{npc:4078}: the Saltstone Basilisks at the {area:2240} drop the scales, in the next guide"] = "{npc:4078}: чешуя падает с просоленных василисков ({area:2240}), в следующем гайде",
 	-- ["{npc:5479} trains warriors in {object:2100}, beside the Pig and Whistle. {npc:6236} waits on {area:720} in the {zone:1413}, on the way to {area:392} much later (40-50/01)."] = "{npc:5479} обучает воинов ({object:2100}), рядом с таверной «Свинья и свисток». {npc:6236} ждет здесь: {area:720} ({zone:1413}), по пути в {area:392} гораздо позже (40-50/01).",
 	-- ["{npc:5683} waits north of {area:205} by the {area:881}; {npc:271322} a short walk further north-east."] = "{npc:5683} ждет к северу (ориентир: {area:205}), у места {area:881}; {npc:271322} – чуть дальше на северо-восток.",
 	-- ["{npc:5683} waits on the road north of {area:205}, towards the {area:880}; {npc:271322} a short walk further north-east."] = "{npc:5683} ждет на дороге к северу (ориентир: {area:205}), в сторону места {area:880}; {npc:271322} – чуть дальше на северо-восток.",

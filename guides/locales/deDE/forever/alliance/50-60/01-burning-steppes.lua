@@ -47,23 +47,11 @@ return {
 	-- {area:144} Thelsamar
 	["{area:144} flight master"] = "Flugmeister in {area:144}",
 
-	-- Step 11: Fly to Aerie Peak
-	-- {area:348} Aerie Peak
-	["Fly to {area:348}"] = "Flieg nach {area:348}",
-
-	-- Step 12: The Super Snapper FX
-	-- {item:9328} Super Snapper FX · {zone:1425} Hinterlands · {area:307} Overlook Cliffs
-	["Gammerita need not die: target her and use the {item:9328}. She is a level 48 elite, so keep your distance.\nGammerita walks the {zone:1425} shore below the {area:307}, from the arrow south to about 75,66 and north to about 82,52: if she isn't at the arrow, follow the shore."] = "Gammerita muss nicht sterben: Ziel sie an und benutze den {item:9328}. Sie ist eine Elite der Stufe 48, also halte Abstand.\nGammerita läuft die Küste von {zone:1425} unterhalb des {area:307} ab, vom Pfeil nach Süden bis etwa 75,66 und nach Norden bis etwa 82,52: Wenn sie nicht am Pfeil ist, folge der Küste.",
-	-- {item:9328} Super Snapper FX
-	["the {item:9328} on Gammerita: no kill"] = "den {item:9328} bei Gammerita: kein Kill",
-
-	-- Step 13: Fly to Nethergarde Keep
+	-- Step 11: Fly to Nethergarde Keep
 	-- {area:1438} Nethergarde Keep
 	["Fly to {area:1438}"] = "Flieg nach {area:1438}",
-	-- {area:348} Aerie Peak
-	["{area:348} flight master"] = "Flugmeister von {area:348}",
 
-	-- Step 17: Ambassador Ardalan
+	-- Step 12: Ambassador Ardalan
 	-- {area:1438} Nethergarde Keep
 	["Ardalan is inside {area:1438}."] = "Ardalan ist in {area:1438}.",
 	-- {quest:2990} Thadius Grimshade
@@ -73,27 +61,27 @@ return {
 	-- {npc:3546} Bernie Heisten · {quest:87295} Deflective Surface
 	["{npc:3546}: {quest:87295}, the scales come from the basilisks ahead"] = "{npc:3546}: {quest:87295}, die Schuppen stammen von den Basilisken vor dir",
 
-	-- Step 18: Lieutenant Connar: Into the Darkness
+	-- Step 13: Lieutenant Connar: Into the Darkness
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {area:1440} Serpent's Coil
 	["{npc:266524} stands inside {area:1438}: his follow-up sends you into {area:1440} just south of the keep."] = "",
 
-	-- Step 19: Swamp of Sorrows
+	-- Step 14: Swamp of Sorrows
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:10996} Fallen Hero · {area:75} Stonard
 	["Ride north out of the {zone:1419} into the {zone:1435}: the {npc:10996} stands by the road from the {zone:1419}. Keep clear of {area:75}, the Horde town to the north-east."] = "Reite nach Norden aus den {zone:1419} hinaus in die {zone:1435}: Der {npc:10996} steht an der Straße, die aus den {zone:1419} kommt. Halte dich von {area:75} fern, der Stadt der Horde im Nordosten.",
 
-	-- Step 20: Fallen Hero of the Horde
+	-- Step 15: Fallen Hero of the Horde
 	-- was: ["Listen to his tale, then ride back south to Kum'isha."] = "Hör dir seine Geschichte an und reite dann zurück nach Süden zu Kum'isha."
 	["Listen to his tale, then ride back south to the bloodmages."] = "",
 
-	-- Step 21: Back to the Blasted Lands
+	-- Step 16: Back to the Blasted Lands
 	-- {zone:1419} Blasted Lands
 	["Back to the {zone:1419}"] = "Zurück in die {zone:1419}",
 
-	-- Step 22: Bloodmage Lynnore: The Burning Beast
+	-- Step 17: Bloodmage Lynnore: The Burning Beast
 	-- {quest:81917} Chains That Bind
 	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "",
 
-	-- Step 24: Blasted Lands: kill these as you meet them
+	-- Step 19: Blasted Lands: kill these as you meet them
 	-- {zone:1419} Blasted Lands
 	["{zone:1419}: kill these as you meet them"] = "{zone:1419}: Töte diese, sobald sie dir begegnen",
 	-- {zone:1419} Blasted Lands · {npc:5982} Black Slayer · {npc:221740} Calefactus the Unleashed · {npc:247015} Vek'zol · {npc:8301} Clack the Reaver · {npc:8298} Akubar the Seer · {area:1440} Serpent's Coil · {item:8244} Flawless Draenethyst Sphere
@@ -105,14 +93,14 @@ return {
 	-- plural, as words: Redstone Basilisks = {npc:5990} Redstone Basilisk
 	["{item:280181}, from the Redstone Basilisks south-west of the keep"] = "",
 
-	-- Step 25: Shadowsworn Cultists: Chains That Bind
+	-- Step 20: Shadowsworn Cultists: Chains That Bind
 	-- {quest:81917} Chains That Bind
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
 	["Shadowsworn Cultists: {quest:81917}"] = "",
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
 	["The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south-east of the basilisks."] = "",
 
-	-- Step 26: Serpent's Coil: Sergeant Danneth
+	-- Step 21: Serpent's Coil: Sergeant Danneth
 	-- {area:1440} Serpent's Coil · {area:1438} Nethergarde Keep · {npc:266508} Sergeant Danneth · {npc:7666} Archmage Allistarj
 	["Ride into the {area:1440} caverns just south-east of {area:1438} to find {npc:266508} and escort him safely back out.\nCareful: {npc:7666} (58, elite) guards the deeper western cavern away from Danneth's ledge — stay along the entry passage to Danneth."] = "",
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
@@ -122,98 +110,90 @@ return {
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
 	["Escort {npc:266508} out of {area:1440}"] = "",
 
-	-- Step 27: Kum'isha the Collector
+	-- Step 22: Kum'isha the Collector
 	-- {item:10593} Imperfect Draenethyst Fragment · {area:2517} Rise of the Defiler · {npc:7664} Razelikh the Defiler · {npc:247015} Vek'zol
 	["Optional: if an {item:10593} dropped from the beasts you hunted, Kum'isha waits at the {area:2517} south-west of the keep. Approach straight from the keep along the road and leave the same way.\nCareful: Felcular, {npc:7664} and Ilifar are all level 60 elites, and {npc:247015} (55, elite) patrols near Kum'isha's hill (about 50,35): slip in from the keep road and leave without pulling the Dreadmaul or Shadowsworn camps around it."] = "",
 	-- {npc:7363} Kum'isha the Collector
 	["{npc:7363} walks around here: look inside the circle on the map"] = "{npc:7363} läuft hier umher: Schau in den Kreis auf der Karte",
 
-	-- Step 28: The bloodmages
+	-- Step 23: The bloodmages
 	["The bloodmages"] = "Die Blutmagier",
 	-- {zone:1419} Blasted Lands
 	-- was: ["Ride north to the bloodmages' camp beside the road into the {zone:1419}."] = "Reite nach Norden zum Lager der Blutmagier neben der Straße in die {zone:1419}."
 	["Ride north-west to the bloodmages' camp beside the road into the {zone:1419}."] = "",
 	["The bloodmages' second tier pays for the same parts with a buff item and no experience: skip it."] = "Die zweite Stufe der Blutmagier bezahlt dieselben Teile mit einem Buff-Gegenstand und ohne Erfahrung: Überspring sie.",
 
-	-- Step 29: Bloodmage Lynnore: Chains That Bind hand-in
+	-- Step 24: Bloodmage Lynnore: Chains That Bind hand-in
 	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind
 	["{npc:7506}: {quest:81917} hand-in"] = "",
 
-	-- Step 30: Nethergarde Keep
+	-- Step 25: Nethergarde Keep
 	-- {area:1438} Nethergarde Keep · {npc:3546} Bernie Heisten · {npc:266524} Lieutenant Connar · {area:2418} Morgan's Vigil
 	["Back to {area:1438} to hand {npc:3546} his basilisk scales and finish {npc:266524}'s chain before flying north to {area:2418}."] = "",
 
-	-- Step 31: Lieutenant Connar: A Heavy Responsibility
+	-- Step 26: Lieutenant Connar: A Heavy Responsibility
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {npc:266593} Sergeant Danneth · {quest:96812} Thicker Than Water · {npc:34365} Orphan Matron Aria · {area:3197} Chillwind Camp
 	["Report back to {npc:266524} inside {area:1438}, then speak with {npc:266593} nearby to take {quest:96812} for {npc:34365} on the way to {area:3197}."] = "",
 	-- {quest:96812} Thicker Than Water · {npc:34365} Orphan Matron Aria
 	["{quest:96812}: handed in to {npc:34365} on 04-western-plaguelands"] = "",
 
-	-- Step 32: Fly to Morgan's Vigil
+	-- Step 27: Fly to Morgan's Vigil
 	-- {area:2418} Morgan's Vigil
 	["Fly to {area:2418}"] = "Flieg nach {area:2418}",
 	-- {area:1438} Nethergarde Keep
 	["{area:1438} flight master"] = "Flugmeister von {area:1438}",
 
-	-- Step 33: Fly to Lakeshire
+	-- Step 28: Fly to Lakeshire
 	-- {area:69} Lakeshire
 	["Fly to {area:69}"] = "Flieg nach {area:69}",
 
-	-- Step 34: Morgan's Vigil flight master
+	-- Step 29: Morgan's Vigil flight master
 	-- {area:2418} Morgan's Vigil
 	["{area:2418} flight master"] = "Flugmeister von {area:2418}",
 	-- {area:69} Lakeshire · {zone:1428} Burning Steppes · {area:2418} Morgan's Vigil
 	["Ride east out of {area:69} and up the pass into the {zone:1428}: {area:2418} stands at the top."] = "Reite nach Osten aus {area:69} hinaus und den Pass hinauf in die {zone:1428}: {area:2418} liegt oben.",
 
-	-- Step 35: Morgan's Vigil
-	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {quest:4283} FIFTY! YEP! · {npc:9177} Oralius
-	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Blackrock Medallions = {item:11467} Blackrock Medallion
-	["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take {area:249} and {quest:4283} from {npc:9177}: the Ember Worgs and Blackrock orcs you fight across the Steppes drop Blackrock Medallions as you go."] = "",
+	-- Step 30: Morgan's Vigil
+	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {npc:9177} Oralius · {quest:4283} FIFTY! YEP!
+	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Ember Worgs = {npc:9690} Ember Worg
+	["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take {area:249} from {npc:9177}; {quest:4283} is optional if you want to gather fifty Blackrock Medallions from the Ember Worgs and Blackrock orcs across the Steppes."] = "",
 	-- {npc:9177} Oralius · {quest:4283} FIFTY! YEP!
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Ember Worgs = {npc:9690} Ember Worg
-	["{npc:9177}: {quest:4283}, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes"] = "",
+	["{npc:9177}: optional {quest:4283}, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes"] = "",
 
-	-- Step 36: Dreadmaul Rock
+	-- Step 31: Dreadmaul Rock
 	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {npc:9602} Hahk'Zor · {npc:9604} Gorgon'och
 	-- plural, as words: Firegut Ogres = {npc:7033} Firegut Ogre · Firegut Brutes = {npc:7035} Firegut Brute · Escaped Core Hounds = {npc:227746} Escaped Core Hound
 	["Ride north from {area:2418} to {area:249}: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.\nCareful: Firegut Brutes (52-53) and the Firegut chiefs {npc:9602} and {npc:9604} (54) hold the east side of {area:249}, and Escaped Core Hounds (level 60) and Volchan (60, rare) roam the Steppes around the rock: pull the ogres on the rock itself."] = "",
 	-- {npc:7034} Firegut Ogre Mage
 	["{npc:7034}, below ground"] = "{npc:7034}, unterirdisch",
 
-	-- Step 37: Morgan's Vigil: Gor'tesh
+	-- Step 32: Morgan's Vigil: Gor'tesh
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {quest:3824} Gor'tesh the Brute Lord
 	["Return south to {npc:9177} at {area:2418} to unlock {quest:3824} before riding west."] = "",
 
-	-- Step 38: Gor'tesh the Brute Lord
+	-- Step 33: Gor'tesh the Brute Lord
 	-- {zone:1428} Burning Steppes · {npc:9176} Gor'tesh · {quest:4283} FIFTY! YEP!
 	-- plural, as words: Blackrock Worgs = {npc:7055} Blackrock Worg · Blackrock Medallions = {item:11467} Blackrock Medallion
 	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for {quest:4283} as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "",
 
-	-- Step 39: Burning Steppes: FIFTY! YEP!
-	-- {area:2418} Morgan's Vigil · {area:251} Flame Crest
-	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg · Ember Worgs = {npc:9690} Ember Worg
-	["Optional: Blackrock Medallions drop across the Steppes as you quest. If you want to finish all fifty now rather than keeping the quest for later, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can move straight on to {area:251} at any time."] = "",
-	-- {item:11467} Blackrock Medallion
-	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg
-	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "",
-
-	-- Step 40: Flame Crest
+	-- Step 34: Flame Crest
 	-- {npc:9176} Gor'tesh · {area:251} Flame Crest
 	["Ride north-east from {npc:9176} to the goblin camp on {area:251}."] = "",
 	-- {npc:9536} Maxwort Uberglint · {quest:4296} Tablet of the Seven · {area:250} Ruins of Thaurissan
 	["{npc:9536}: {quest:4296}, south-west in the {area:250}"] = "",
 
-	-- Step 41: Tablet of the Seven
+	-- Step 35: Tablet of the Seven
 	-- {area:250} Ruins of Thaurissan · {quest:4296} Tablet of the Seven · {npc:8978} Thauris Balgarr
 	["Ride south-west into the {area:250} to the giant dwarf statue and copy the {quest:4296} at its foot. Watch for {npc:8978} (57, rare) nearby."] = "",
 
-	-- Step 42: Ruins of Thaurissan: kill these as you meet them
+	-- Step 36: Ruins of Thaurissan: kill these as you meet them
 	-- {area:250} Ruins of Thaurissan
 	["{area:250}: kill these as you meet them"] = "{area:250}: Töte sie, wenn du ihnen begegnest",
 	-- {item:12284} Draco-Incarcinatrix 900 · {npc:7047} Black Broodling · {area:251} Flame Crest · {npc:8981} Malfunctioning Reaver · {npc:7040} Black Dragonspawn
 	["Use the {item:12284} on a {npc:7047} on the slopes east of {area:251} just before it dies, then loot the essence it leaves.\nCareful: a {npc:8981} (level 56, rare) walks the slopes by the broodlings, Volchan (60, a rare fire elemental) roams the hills east of {area:251}, and the {npc:7040} and Wyrmkin around them are elite: use the Incarcinatrix on a broodling at the edge and look around before each pull."] = "Benutze den {item:12284} auf einem {npc:7047} an den Hängen östlich von {area:251}, kurz bevor er stirbt, dann plündere die Essenz, die er hinterlässt.\nVorsicht: Ein {npc:8981} (Stufe 56, selten) läuft an den Hängen bei den Broodlings, Volchan (60, ein seltenes Feuerelementar) streift durch die Hügel östlich von {area:251}, und die {npc:7040} und Wyrmkin um sie herum sind Eliten: Benutze den Incarcinatrix bei einem Broodling am Rand und sieh dich vor jedem Pull um.",
 
-	-- Step 43: Ruins of Thaurissan: Thaurissan Relics
+	-- Step 37: Ruins of Thaurissan: Thaurissan Relics
 	-- {area:250} Ruins of Thaurissan
 	-- plural, as words: Thaurissan Relics = {object:153556} Thaurissan Relic
 	["{area:250}: Thaurissan Relics"] = "",
@@ -221,11 +201,11 @@ return {
 	-- plural, as words: Thaurissan Relics = {object:153556} Thaurissan Relic
 	["Gather twelve Thaurissan Relics along the southern edge of the ruins below {area:251}, well clear of {npc:8978} (57, rare) to the west."] = "",
 
-	-- Step 44: Flame Crest
+	-- Step 38: Flame Crest
 	-- {quest:4808} Felnok Steelspring · {area:2255} Everlook · {zone:1452} Winterspring · {zone:2482} Mount Hyjal
 	["Ends with {quest:4808} in {area:2255}, {zone:1452} (after {zone:2482}): keep it"] = "",
 
-	-- Step 45: Cyrus Therepentous
+	-- Step 39: Cyrus Therepentous
 	-- {npc:9459} Cyrus Therepentous · {item:10569} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt
 	-- plural, as words: Frenzied Black Drakes = {npc:9461} Frenzied Black Drake
 	-- was: ["Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "Öffne den {item:10569} aus {zone:1427} wegen seines {item:10575}, dann sag {npc:9459}, dass du Beweise für deine Taten bringst: kein Drache zu bekämpfen.\nVorsicht: Volchan (60, ein seltenes Feuerelementar) streift durch die Hügel um {npc:9459}s Höhle: wenn er da ist, warte, bis er vorbeizieht."
@@ -234,36 +214,44 @@ return {
 	-- {item:10575} Black Dragonflight Molt
 	["{item:10575}, from the hoard"] = "{item:10575}, aus dem Hort",
 
-	-- Step 47: A Taste of Flame
+	-- Step 41: A Taste of Flame
 	-- {npc:9461} Frenzied Black Drake
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:9461} is a level 54 elite: most classes solo it at level 56, but you may need help. Skip it if you are alone."] = "Das sind Elite-Mobs: Eine Gruppe zu finden ist empfehlenswert, such Leute, mit denen du es machst. {npc:9461} ist ein Elite der Stufe 54: Die meisten Klassen können ihn mit Stufe 56 allein besiegen, aber du brauchst vielleicht Hilfe. Überspringe ihn, wenn du allein bist.",
 
-	-- Step 49: Morgan's Vigil: Ogre Head On A Stick
+	-- Step 43: Morgan's Vigil: Ogre Head On A Stick
 	-- {area:2418} Morgan's Vigil
 	["{area:2418}: Ogre Head On A Stick"] = "",
 	-- {area:2418} Morgan's Vigil · {npc:9176} Gor'tesh · {area:249} Dreadmaul Rock
 	["Ride south to {area:2418} to turn in {npc:9176}'s head and take the quick follow-up back atop {area:249}."] = "",
 
-	-- Step 50: Dreadmaul Rock summit
+	-- Step 44: Dreadmaul Rock summit
 	-- {area:249} Dreadmaul Rock
 	["{area:249} summit"] = "",
 	-- {object:160840} Soft Dirt Mound · {area:249} Dreadmaul Rock · {area:2418} Morgan's Vigil
 	["The {object:160840} waits at the top of {area:249}, north of {area:2418}."] = "",
 
-	-- Step 51: Morgan's Vigil
+	-- Step 45: Morgan's Vigil
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {zone:1455} Ironforge
 	["Ride back south to {npc:9177} at {area:2418}, then fly straight north to {zone:1455} for the Plaguelands."] = "",
 
-	-- Step 52: Morgan's Vigil: FIFTY! YEP!
+	-- Step 46: Burning Steppes: FIFTY! YEP!
+	-- {quest:4283} FIFTY! YEP! · {area:2418} Morgan's Vigil · {zone:1455} Ironforge
+	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg · Ember Worgs = {npc:9690} Ember Worg
+	["Optional: if you took {quest:4283} and want to finish the remaining Blackrock Medallions before leaving the Steppes, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can fly straight north to {zone:1455} at any time."] = "",
+	-- {item:11467} Blackrock Medallion
+	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg
+	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "",
+
+	-- Step 47: Morgan's Vigil: FIFTY! YEP!
 	-- {npc:9177} Oralius
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion
 	["Hand your fifty Blackrock Medallions to {npc:9177} before flying north."] = "",
 
-	-- Step 53: Fly to Ironforge
+	-- Step 48: Fly to Ironforge
 	-- {area:1537} Ironforge · {zone:1423} Eastern Plaguelands
 	["Fly north to {area:1537} for the Western and {zone:1423}."] = "",
 
-	-- Step 54: Royal Historian Archesonus
+	-- Step 49: Royal Historian Archesonus
 	-- {object:171709} High Seat
 	["Archesonus stands beside King Magni in the {object:171709}: the relics you read in the Steppes are his."] = "Archesonus steht neben König Magni im {object:171709}: Die Relikte, die du in der Steppe gelesen hast, gehören ihm.",
 
@@ -290,6 +278,7 @@ return {
 	-- ["Fly to {area:150}"] = "Flieg nach {area:150}",
 	-- ["Fly to {area:150} and take the boat to {area:442}, then the boat on to {area:702}."] = "Flieg nach {area:150} und nimm das Boot nach {area:442}, dann das Boot weiter nach {area:702}.",
 	-- ["Fly to {area:271}"] = "Flieg nach {area:271}",
+	-- ["Fly to {area:348}"] = "Flieg nach {area:348}",
 	-- ["Fly to {area:415}"] = "Flieg nach {area:415}",
 	-- ["Fly to {area:702}"] = "Flieg nach {area:702}",
 	-- ["Follow the road west, then climb north to the goblin camp on {area:251}."] = "Folge der Straße nach Westen und klettere dann nach Norden zum Goblinlager am {area:251}.",
@@ -299,6 +288,7 @@ return {
 	-- ["For {zone:1453}: keep it"] = "Für {zone:1453}: Behalte es",
 	-- ["From the {area:442} dock, fly to {area:415}."] = "Flieg vom Steg in {area:442} nach {area:415}.",
 	-- ["From {area:415}, ride east along the road past {area:2358} into {zone:1447}: {area:1235} lies just over the border, in {zone:1447}'s south-west corner."] = "Reite von {area:415} nach Osten die Straße entlang, an {area:2358} vorbei, nach {zone:1447}: {area:1235} liegt gleich hinter der Grenze, in der Südwestecke von {zone:1447}.",
+	-- ["Gammerita need not die: target her and use the {item:9328}. She is a level 48 elite, so keep your distance.\nGammerita walks the {zone:1425} shore below the {area:307}, from the arrow south to about 75,66 and north to about 82,52: if she isn't at the arrow, follow the shore."] = "Gammerita muss nicht sterben: Ziel sie an und benutze den {item:9328}. Sie ist eine Elite der Stufe 48, also halte Abstand.\nGammerita läuft die Küste von {zone:1425} unterhalb des {area:307} ab, vom Pfeil nach Süden bis etwa 75,66 und nach Norden bis etwa 82,52: Wenn sie nicht am Pfeil ist, folge der Küste.",
 	-- ["Get off your mount before you talk to {npc:8395}: he teleports you up to {npc:8379}'s tower on the cliff above his camp."] = "Steig von deinem Reittier ab, bevor du mit {npc:8395} sprichst: Er teleportiert dich hinauf zum Turm von {npc:8379} auf der Klippe über seinem Lager.",
 	-- ["Hearth back to {zone:1455}'s inn."] = "Ruhestein zurück zum Gasthaus von {zone:1455}.",
 	-- ["Help her escape the camp"] = "Hilf ihr, aus dem Lager zu fliehen",
@@ -394,11 +384,13 @@ return {
 	-- ["grind on {npc:9690}"] = "Grinde an {npc:9690}",
 	-- ["keep it: the {area:199} cauldron waits for the {zone:1422} guide"] = "Behalte es: Der Kessel von {area:199} wartet auf den Guide für {zone:1422}",
 	-- ["keep it: the {area:199} cauldron waits for the {zone:1452} guide's Chillwind stop, at about 55"] = "Behalte sie: Der Kessel von {area:199} wartet auf den Halt im Lager Kühlwind im Guide für {zone:1452}, etwa auf Stufe 55",
+	-- ["the {item:9328} on Gammerita: no kill"] = "den {item:9328} bei Gammerita: kein Kill",
 	-- ["{area:197}: kill these as you meet them"] = "{area:197}: Töte sie, wenn du ihnen begegnest",
 	-- ["{area:199} cauldron"] = "Kessel im {area:199}",
 	-- ["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge."] = "{area:2418} liegt im Südosten der Steppe, oben am Pass von Rotkammgebirge herauf.",
 	-- ["{area:3197} first, then the {zone:1428} and the {zone:1419}, then {zone:1447}."] = "Zuerst {area:3197}, dann {zone:1428} und {zone:1419}, danach {zone:1447}.",
 	-- ["{area:3197} flight master"] = "Flugmeister in {area:3197}",
+	-- ["{area:348} flight master"] = "Flugmeister von {area:348}",
 	-- ["{area:442} flight master"] = "Flugmeister von {area:442}",
 	-- ["{item:11467}; inside"] = "{item:11467}; drinnen",
 	-- ["{item:20028}, from the blood elf surveyors and reclaimers"] = "{item:20028}, von den Blutelfen-Vermessern und -Rückgewinnern",

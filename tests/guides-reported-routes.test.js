@@ -547,7 +547,8 @@ test('#213: quests whose giver the route already stands at are taken there, not 
 	for (const [guide, quest, withGoals, what] of [
 		[TIRISFAL, 365, [is('accept', 590), is('accept', 8)], "Calvin's duel at Solliden or Calvin's letter on the walk in from Deathknell"],
 		[TANARIS_ALLIANCE, 2781, [is('accept', 2875)], "Andre Firebeard's poster at Steamwheedle Port"],
-		[STRANGLETHORN_HORDE, 192, [is('turnin', 191)], "Panther Mastery's second turn-in"],
+		// (Horde Panther Mastery 192 is now deferred from 30-40/03-stranglethorn-vale to 40-50/01-stranglethorn-vale's
+		// Nesingwary stop right before working Shadowmaw Panthers so it does not occupy a quest-log slot across 3 guides.)
 	]) {
 		const list = goals(guide);
 		const take = at(list, `${guide}: accept ${quest}`, is('accept', quest));
@@ -2039,9 +2040,16 @@ test('Horde 40-60 accept levels: quests are taken where the route reaches their 
 	for (const q of [348, 2872]) assert.ok(step(stv, 'accept', q) > step(stv, 'turnin', 595), `${q} not on arrival`);
 	assert.ok(!stv.some(({ goal }) => is('accept', 586)(goal) || is('accept', 2864)(goal)), "586 and Tran'rek are not taken at 40-42");
 	const fer2 = g('40-50/02-feralas');
-	// Fix round 2026-11-20 (#3071): Kebok's hand-in waits for all 18 tusks in its own step; Krazek's Tran'rek is the
-	// next step, upstairs beside him.
-	assert.equal(step(fer2, 'accept', 2864), step(fer2, 'turnin', 209) + 1, "Tran'rek with Kebok's tusks");
+	// Booty Bay opens the guide for Kebok's tusks (209) if completed in 40-50/01; on the return Booty Bay call
+	// Krazek offers Tran'rek (2864) right before the catch-up turnin 209 for players who cleared Zul'Mamwe here.
+	const krazek2864 = step(fer2, 'accept', 2864);
+	const kebokHits = fer2.filter(({ goal }) => is('turnin', 209)(goal));
+	assert.equal(kebokHits.length, 2, '40-50/02 keeps both the Booty Bay arrival hand-in and the post-Zul\'Mamwe catch-up hand-in for 209');
+	for (const h of kebokHits) {
+		assert.ok((h.step.when || []).some((p) => p.k === 'complete' && !p.neg && [].concat(p.q).includes(209)), 'each Kebok 209 turn-in is gated on when complete 209');
+	}
+	assert.ok(kebokHits[0].s < step(fer2, 'turnin', 584), 'opening Booty Bay hand-in for 209 runs before Grom\'gol');
+	assert.equal(kebokHits[1].s, krazek2864 + 1, "catch-up Kebok 209 turn-in sits right after Tran'rek on the return Booty Bay stop");
 	const hin5 = g('40-50/05-the-hinterlands');
 	assert.ok(at(hin5, 'accept 586', is('accept', 586)) < at(hin5, 'kill 586', (x) => x.t === 'kill' && x.quest === 586), '586 taken before its Skullsplitters on 40-50/05 (at 49+)');
 	assert.ok(!g('40-50/03-feralas').some(({ goal }) => is('accept', 4120)(goal)), 'The Strength of Corruption is not taken at 46');
@@ -2352,7 +2360,7 @@ test('#1415: no quest- or group-gated step in the Alliance 1-30 guides is made o
 test('Felwood, both sides: the Deadwood Ritual Totem is worked in the Felpaw Village step and handed in to Kernda on the later pass', { skip }, () => {
 	for (const [felwood, later] of [
 		['forever/alliance/50-60/03-winterspring.guide', 'forever/alliance/50-60/03-winterspring.guide'], // Felpaw Village deferred to 03 at 53-54+
-		['forever/horde/50-60/03-winterspring.guide', 'forever/horde/50-60/07-felwood.guide'],
+		['forever/horde/50-60/02-felwood.guide', 'forever/horde/50-60/07-felwood.guide'], // Deadwood of the North (8461/8470/8465) folded into 02-felwood entry
 	]) {
 		const list = goals(felwood);
 		const totem = list[at(list, `${felwood}: collect 20741`, (g) => g.t === 'collect' && g.item === 20741)];
@@ -2437,7 +2445,8 @@ test('use lines for an earlier guide\'s quest item are bound to the objective', 
 // group steps say so.
 test('Walking elites: Gammerita\'s and Grel\'borg\'s steps say where they walk', { skip }, () => {
 	const src = (f) => fs.readFileSync(path.join(OFFICIAL_DIR, f), 'utf8');
-	for (const f of ['forever/alliance/50-60/01-burning-steppes.guide', 'forever/horde/40-50/05-the-hinterlands.guide']) assert.match(src(f), /tip Gammerita walks the [^\n]*shore below the Overlook Cliffs/, f);
+	assert.match(src('forever/alliance/40-50/05-the-hinterlands.guide'), /Gammerita[^\n]*walks the [^\n]*beach/, 'forever/alliance/40-50/05-the-hinterlands.guide');
+	assert.match(src('forever/horde/40-50/05-the-hinterlands.guide'), /tip Gammerita walks the [^\n]*shore below the Overlook Cliffs/, 'forever/horde/40-50/05-the-hinterlands.guide');
 	assert.match(src('forever/alliance/30-40/05-arathi-highlands.guide'), /tip Grel'borg walks from the arrow north-east/);
 });
 
@@ -2534,7 +2543,7 @@ const SECOND_VISITS = [
 	{ guide: 'forever/alliance/07-thousand-needles.guide', who: { race: 'Dwarf', raceName: 'Dwarf', faction: 'Alliance', cls: 'HUNTER', className: 'Hunter', level: 29 }, starters: [173], opens: [221], done: 'w.onQuest(173, { { required = 6 } })' },
 	{ guide: 'forever/alliance/40-50/01-stranglethorn-vale.guide', who: { race: 'Gnome', raceName: 'Gnome', faction: 'Alliance', cls: 'MAGE', className: 'Mage', level: 39 }, starters: [606], opens: [607], done: 'w.onQuest(606, { { required = 5 } })' },
 	// (Alliance 40-50/07: 2605 -> 2606 now finishes on 40-50/04-tanaris's northern Thistleshrub rim at 46.8+ to unlock 2641 in 05-the-hinterlands.)
-	{ guide: 'forever/horde/40-50/04-tanaris.guide', who: { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'SHAMAN', className: 'Shaman', level: 48 }, starters: [992], opens: [82], done: 'w.onQuest(992, { { required = 1 } })' },
+	// (Horde 40-50/04: 992 -> 82 is now accepted and finished in one sweep on 40-50/04-tanaris instead of carried from 40-50/02-feralas.)
 ];
 
 // The statuses of the accepts of `quests` (comma-joined per quest when the guide has several), and what the plan left out.
@@ -3244,7 +3253,7 @@ for (const guide of FRESH_OPEN) {
 // quests the chain takes on, so a jump on "none of the carried quests" cut them for chain players too. They jump, for
 // a player who has not handed in the previous guide's last quest, to the guide's first step in its own zone.
 const FRESH_AFTER = [
-	{ guide: 'forever/horde/30-40/01-hillsbrad-foothills.guide', before: 'forever/horde/07-ashenvale.guide', quest: 1153 },
+	{ guide: 'forever/horde/30-40/01-hillsbrad-foothills.guide', before: 'forever/horde/07-ashenvale.guide', quest: 5062 },
 	{ guide: 'forever/alliance/04-redridge-mountains.guide', before: 'forever/alliance/06-ashenvale.guide', quest: 1075 },
 ];
 
@@ -3286,7 +3295,7 @@ emit({ i = i, title = E.GetGuide().steps[i].title, maps = maps })`,
 		};
 		const fresh = first('');
 		assert.equal(fresh.title, 'Tarren Mill', `a fresh open starts in Tarren Mill: ${JSON.stringify(fresh)}`);
-		const chain = first('w.complete({ 1153 })');
+		const chain = first('w.complete({ 5062 })');
 		assert.notEqual(chain.title, 'Tarren Mill', `off the previous guide the opening stays: ${JSON.stringify(chain)}`);
 	} finally {
 		pack.dispose();

@@ -99,7 +99,6 @@ return {
 	-- Step 12: Webwood Lurker
 	-- {area:186} Dolanaar · {npc:3601} Dazalar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker
-	-- was: ["Webwood Lurkers (level 5-6) creep through the woods just north-east, south-west and east of {area:186}. The rod's channel only works on a living beast, standing still while it hits you; moving, attacking it or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. Their {spell:1265843} roots you but does not break the channel. Each rod goes back to {npc:3601}."] = "树林潜伏者（5-6级）在{area:186}东北面、西南面和东面不远处的树林里活动。驯兽棒只能对活着的野兽生效。引导时站着别动，任由它攻击你。移动、攻击野兽或他人协助都会打断引导，并消耗一次充能。驯兽棒的充能有限，用完后要重新接任务。它们的{spell:1265843}会使你定身，但不会打断引导。每根驯兽棒都要交还给{npc:3601}。"
 	["Webwood Lurkers (level 5-6) creep through the woods just north-east, south-west and east of {area:186}. The rod's channel only works on a living beast, standing still while it hits you; moving, attacking it or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. Their Web roots you but does not break the channel. Each rod goes back to {npc:3601}."] = "树林潜伏者（5-6级）在{area:186}东北、西南和东边不远处的树林里活动。驯兽棒只能对活着的野兽生效。引导时站着别动，任由它攻击你。移动、还击或其他人帮忙都会打断引导，并消耗一次充能。驯兽棒的充能有限，用完后要重新接取任务。蛛网会使你定身，但不会打断引导。每根驯兽棒都要交还给{npc:3601}。",
 	-- {item:15921} Taming Rod
 	["Use the {item:15921} on a living spider"] = "对活着的树林潜伏者使用{item:15921}",

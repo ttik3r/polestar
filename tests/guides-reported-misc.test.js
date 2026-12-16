@@ -47,6 +47,26 @@ const {
 	forRace,
 } = require('./helpers/guides-reported');
 
+test('the shared Winter Veil route picks up both nearby chains for the character’s faction before the lore trip', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/events/winter-veil/feast-of-winter-veil.guide');
+	const diag = new Diagnostics();
+	const { steps } = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+	assert.deepEqual(diag.errors, []);
+	const accepts = steps.flatMap((step) => step.goals.filter((goal) => goal.verb === 'accept').map((goal) => ({ step, goal })));
+	const quests = new Set([7025, 7042, 8762, 7062, 6962, 6963, 8746, 6964]);
+	for (const [faction, cookies, greench, metzen, reason] of [
+		['Alliance', 7025, 7042, 8762, 7062],
+		['Horde', 6962, 6963, 8746, 6964],
+	]) {
+		const own = accepts.filter(({ goal }) => quests.has(goal.quest) && goal.only.factions.includes(faction));
+		assert.deepEqual(own.map(({ goal }) => goal.quest), [cookies, greench, metzen, reason], faction);
+		for (const [quest, level] of [[greench, 30], [metzen, 40]]) {
+			const { step } = own.find(({ goal }) => goal.quest === quest);
+			assert.ok(step.when.some((condition) => condition.k === 'level' && condition.op === '>=' && condition.n === level), `${faction}: ${quest} requires level ${level}`);
+		}
+	}
+});
+
 test('Forever follow-ups are taken only once the quests before them are handed in', { skip }, () => {
 	for (const [guide, quest, after, optional] of [
 		[MULGORE, 99081, [99079]],

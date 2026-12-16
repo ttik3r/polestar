@@ -8,15 +8,14 @@
 return {
 	-- Guide
 	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
-	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Zuerst {area:976}, dann {zone:1451}, Un'Goro und zurück nach {zone:1446}."
 	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "Zuerst {area:976}, dann {zone:1451}, Krater von Un'Goro und zurück nach {zone:1446} und {zone:1454}.",
 
 	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "Zurück aus {zone:2482}",
-	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {npc:7583} Sprinkle · {area:541} Marshal's Refuge · {zone:1451} Silithus
+	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {area:541} Marshal's Refuge · {zone:1451} Silithus
 	-- was: ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Zurück von {zone:2482}: Flieg von {area:2255} nach {area:976} für {npc:9299}, {npc:7583} und Pestlezugg, dann weiter nach {area:541} und {zone:1451}."
-	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, Sprinkle and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
 	["Yugrek, the Horde flight master"] = "Yugrek, der Horde-Flugmeister",
 
 	-- Step 2: Gaeriyan
@@ -27,24 +26,26 @@ return {
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
 	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "{npc:9299} ist dir bereits begegnet. Er ist nur als Geist zu sehen, nachdem du {item:11243} getrunken hast, in der Felsspalte direkt nördlich des Friedhofs gleich östlich von {area:976}.",
 
-	-- Step 4: Sprinkle
-	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["Only if you carry Umi's third prank: {npc:7583} stands in {area:976}."] = "",
-	-- {npc:7583} Sprinkle · {item:12928} Umi's Mechanical Yeti
-	["Scare {npc:7583} with {item:12928}"] = "Verscheuche {npc:7583} mit {item:12928}",
+	-- Step 4: Gaeriyan
+	-- {area:976} Gadgetzan · {object:148504} A Conspicuous Gravestone · {npc:8737} Linken
+	["Alive again in the graveyard just east of {area:976}, use {object:148504} right beside you before riding into town. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "",
+	-- {quest:3914} Linken's Sword · {npc:8737} Linken
+	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} geht zurück zu {npc:8737} in Un'Goro: Behalte sie.",
 
-	-- Step 5: Alchemist Pestlezugg
+	-- Step 5: Sprinkle
+	["Sprinkle"] = "",
+	-- {area:976} Gadgetzan
+	["Only if you carry Umi's third prank: Sprinkle stands in {area:976}."] = "",
+	-- {item:12928} Umi's Mechanical Yeti
+	-- was: ["Scare {npc:7583} with {item:12928}"] = "Verscheuche {npc:7583} mit {item:12928}"
+	["Scare Sprinkle with {item:12928}"] = "",
+
+	-- Step 6: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
 	["Inside: {quest:4493}, if you took it in {zone:1454} on the {zone:1447} guide"] = "Drinnen: {quest:4493}, falls du sie im Guide für {zone:1447} in {zone:1454} angenommen hast",
 
-	-- Step 6: Alchemist Pestlezugg
+	-- Step 7: Alchemist Pestlezugg
 	["Inside"] = "Drinnen",
-
-	-- Step 8: Gaeriyan
-	-- {object:148504} A Conspicuous Gravestone · {area:976} Gadgetzan · {npc:8737} Linken
-	["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Wieder belebt, geh zu {object:148504} auf dem Friedhof direkt östlich von {area:976} und benutze es: Es nimmt die Quest an. {npc:8737}s Schwert geht zurück an {npc:8737} in Un'Goro: Behalte es.",
-	-- {quest:3914} Linken's Sword · {npc:8737} Linken
-	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} geht zurück zu {npc:8737} in Un'Goro: Behalte sie.",
 
 	-- Step 9: Marvon Rivetseeker
 	-- {npc:7771} Marvon Rivetseeker · {area:1336} Lost Rigger Cove · {area:976} Gadgetzan
@@ -81,8 +82,11 @@ return {
 	["Ride south-west to the ruins of {area:2738}. The {object:179565} for {npc:11801} sits inside one of the ruined houses."] = "Reite nach Südwesten zu den Ruinen vom {area:2738}. Der {object:179565} für {npc:11801} steht in einem der verfallenen Häuser.",
 
 	-- Step 16: Cenarion Hold
-	-- {area:3077} Valor's Rest · {npc:15189} Beetix Ficklespragg
-	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Reite von {area:3077} nach Westen zur ummauerten Festung in der Mitte der Wüste. {npc:15189} steht oben in seinem Gebäude: geh drinnen hoch, der Pfeil kann die Stockwerke nicht unterscheiden.",
+	-- {area:3077} Valor's Rest · {npc:15189} Beetix Ficklespragg · {npc:15306} Bor Wildmane · {quest:8318} Secret Communication · {npc:15181} Commander Mar'alith · {quest:8304} Dearest Natalia
+	-- plural, as words: Encrypted Twilight Texts = {item:20404} Encrypted Twilight Text
+	["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Take {npc:15306}'s {quest:8318} and {npc:15181}'s {quest:8304} now so Encrypted Twilight Texts drop naturally while clearing the Twilight camps."] = "",
+	-- {npc:15306} Bor Wildmane
+	["{npc:15306}, on the west side of the Hold"] = "{npc:15306}, auf der Westseite der Burg",
 
 	-- Step 17: Calandrath
 	-- {skill:185} Cooking · {npc:15174} Calandrath
@@ -155,8 +159,6 @@ return {
 	-- Step 31: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg · {npc:15190} Noggle Ficklespragg
 	["{npc:15189} and {npc:15190} stand upstairs in their building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189} und {npc:15190} stehen oben in ihrem Gebäude: Geht drinnen hinauf, der Pfeil kann die Stockwerke nicht unterscheiden.",
-	-- {npc:15306} Bor Wildmane
-	["{npc:15306}, on the west side of the Hold"] = "{npc:15306}, auf der Westseite der Burg",
 
 	-- Step 32: Calandrath
 	-- {npc:15174} Calandrath · {object:180503} Sandy Cookbook
@@ -292,6 +294,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A torn scroll lies at the entrance of the {area:2261}, the crypt south of the {area:2260}."] = "Eine zerrissene Schriftrolle liegt am Eingang von {area:2261}, der Gruft südlich von {area:2260}.",
+	-- ["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Wieder belebt, geh zu {object:148504} auf dem Friedhof direkt östlich von {area:976} und benutze es: Es nimmt die Quest an. {npc:8737}s Schwert geht zurück an {npc:8737} in Un'Goro: Behalte es.",
 	-- ["Andorhal watchtowers and silos"] = "Wachtürme und Silos von Andorhal",
 	-- ["Back east past the {area:202} to {area:201}, the farm under the eastern hills: {npc:11078} guards its cauldron. Kill him for the key, then use the cauldron."] = "Zurück nach Osten an {area:202} vorbei zu {area:201}, der Farm unter den östlichen Hügeln: {npc:11078} bewacht ihren Kessel. Töte ihn für den Schlüssel und benutze dann den Kessel.",
 	-- ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Zurück von {zone:2482}: Flieg von {area:2255} nach {area:976} für {npc:9299}, {npc:7583} und Pestlezugg, dann weiter nach {area:541} und {zone:1451}.",
@@ -345,10 +348,12 @@ return {
 	-- ["Ride south-west to {npc:10667} in Andorhal."] = "Reite nach Südwesten zu {npc:10667} in Andorhal.",
 	-- ["Ride to {area:2262} in the south-west; Pamela plays among the houses. {npc:11886} lurks in the {area:2261}, the crypt just west of the town.\nCareful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot."] = "Reite nach {area:2262} im Südwesten; Pamela spielt zwischen den Häusern. {npc:11886} lauert in {area:2261}, der Gruft direkt westlich der Stadt.\nVorsicht: Etwa vier Nicht-Elite-Adds kommen mit Mercutio. Sie laufen zum Grab, statt sofort zu erscheinen.",
 	-- ["Ride to {area:2262} in the south-west; {npc:10926} plays among the houses. {npc:11886} lurks in the {area:2261}, the crypt just west of the town."] = "Reite nach {area:2262} im Südwesten; {npc:10926} spielt zwischen den Häusern. {npc:11886} lauert im Tiefgewölbe ({area:2261}), der Gruft gleich westlich des Orts.",
+	-- ["Ride west from {area:3077} to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Reite von {area:3077} nach Westen zur ummauerten Festung in der Mitte der Wüste. {npc:15189} steht oben in seinem Gebäude: geh drinnen hoch, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- ["Ride west to the Horde camp north of {area:2744}."] = "Reite nach Westen zum Lager der Horde nördlich vom {area:2744}.",
 	-- ["Ride west to the walled hold in the middle of the desert."] = "Reite nach Westen zur ummauerten Burg mitten in der Wüste.",
 	-- ["Ride west to the walled hold in the middle of the desert. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Reite nach Westen zur ummauerten Festung mitten in der Wüste. {npc:15189} steht oben in seinem Gebäude: Geh drinnen hinauf, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- ["Scare {npc:10977} with {npc:10980}"] = "Erschrecke {npc:10977} mit {npc:10980}",
+	-- ["Scare {npc:7583} with {item:12928}"] = "Verscheuche {npc:7583} mit {item:12928}",
 	-- ["Scarlet Crusade"] = "Scharlachroter Kreuzzug",
 	-- ["Scourge Champions"] = "Champions der Geißel",
 	-- ["Scourge Champions roam the {area:2270}, north of the chapel. Pass {npc:11063}'s {item:13156} over each one you kill: the skulls that resonate are the ones he wants."] = "Champions der Geißel streifen durch das Tal ({area:2270}) nördlich der Kapelle. Führe {npc:11063}s {item:13156} über jeden, den du tötest: Die Schädel, die mitschwingen, sind die, die er will.",

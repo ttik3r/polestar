@@ -1,5 +1,465 @@
 # Changelog
 
+## 0.5.0.3 (2026-12-16)
+
+### For players
+
+- Unready quest turn-ins whose earlier objectives in the guide are still open (including steps hidden by an update) no longer take focus or point the arrow to the hand-in NPC, and redirect the arrow back to the missing objective once ready goals on the step are done (thanks @diegopzz, @PRDesrochers, @lwojtanowski, Arasal, and Iska, #6420, #6514, #6546).
+- Auction house buys: a tradeable quest item with no known source,
+  such as a fished one (Raw Winter Squid for Winter Frontier Fishery), is now
+  listed once the auction house has a price for it from your own searches,
+  Auctionator, Forever Profiteer or TSM (thanks Hgiacoman, #6426).
+- Lookup / Free Mode: item drop selection now weighs travel time plus expected farm time from your current location instead of sending you across zones for a slightly higher drop rate (#6446).
+- Bag marks: Auctionator's Selling tab item icons now show Polestar's quest item marks so items needed for quests are easy to spot before listing (thanks imp, #6470).
+- Finishing a leveling guide's final step early while earlier steps remain
+  unfinished now shows a **Resume earlier steps** link on the Guide complete
+  page so you can jump straight back to the first open step without clearing
+  completed quests (#6482, thanks Broski).
+- Free mode: when a quest ready for turn-in has a required item sitting in the bank instead of your bags (such as item-started quests like An Old History Book), Free mode now directs you to the nearest bank to withdraw it before sending you to the turn-in NPC (thanks code, #6483).
+- NPC service map markers: added an "Only learned professions" option under Profession trainers (in Settings and the map tracking menu) to show only trainers for professions the current character has learned.
+- Ashenvale: pointed *Ruuzel* (quest `1009`, Ring of Zoram) at the northern Zoram Strand islet (`1440` `@7.98, 14.07`), matching the step tip and player recordings instead of coastal Lady Vespia spawns (#6497).
+- Nearby services: no longer picks a distant service via Hearthstone (such as Ironforge's bank while standing in Stormwind) when a non-hearth service is nearby; hearthing only wins when the nearest non-hearth service is at least 3 minutes away and hearthing saves at least 2 minutes.
+- Profession shopping lists no longer keep previously latched or skipped book/recipe purchases (such as *Expert First Aid - Under Wraps*) after the skill cap or recipe has been learned (#6513).
+- Untied item collects before a `turnin ... direct` step (such as the outhouse
+  and cabinet keys at Dalson's Tears) now finish when that direct hand-in chain
+  is already completed (#6515, thanks riprekt).
+- Fixed Turkish characters (`ğ`, `Ğ`, `ı`, `İ`, `ş`, `Ş`) rendering as boxes in Polestar-populated game tooltips by temporarily using `FiraSans-Regular` on affected lines and restoring the original font on reuse or clear (#6542).
+- Tanaris (Alliance 40–50): removed the Shaman-only quest *Challenge of the Desert Wolf* (95753) from the general route fixes so non-Shaman characters are no longer sent to the Odd Totem (thanks Rowley, GABR1).
+- Super compact mode (`ui.minimal`) no longer draws scroll bars over the
+  goal pills or body when constrained by height, while keeping `0.5` px
+  rounding tolerances consistent with `psOver` (#6569).
+- The quest item button offers a quest-starting item from the current step
+  before items for nearby work (thanks Meta).
+- Telf Joolam's Call of Fire hand-in step (1525) in The Barrens now waits until
+  both objectives are complete, and the Fire Tar objective notes the Reagent
+  Pouch in Drygulch Ravine so Shamans who arrive without the pouch are not
+  sent across Durotar early (thanks Ezekiyl, #6585).
+- Class training reminders show the trainer you walk up to, even when another
+  trainer is on the guide route (thanks Jankyy AF).
+- Centaur Clans: the Gelkis step for A Cleansing Cry now counts your Tears of
+  Theradras as you collect them.
+- In another race's starting zone, a quest you can only get after one your
+  race cannot take is no longer listed: Thunderhorn's Report in Mulgore,
+  behind the Tauren-only well quests, for Orcs, Trolls, Undead and Skyborne
+  (#6587, thanks Diskmaster).
+- Zone crossings and mountain detours: removed the walled-off Terrorweb Tunnel
+  crossing between Western and Eastern Plaguelands and the cliff-top Misty Reed
+  Strand crossing between Blasted Lands and Swamp of Sorrows, moved the Dun
+  Algaz tunnel crossing to the real zone border, and closed the Undercity
+  Ruins throne-room lift-chain gap (thanks Mischievous, Enutie and bron).
+- Zone-edge caves and swims: caves beneath a neighbouring zone's mountain ridge
+  (such as Palemane Rock, Uldaman and Hillsbrad's Yeti Cave) and ground steps
+  beneath Thunder Bluff stay in their own zone, shorter measured cross-border
+  swims win over long road detours, and Grizzled Den cave targets keep their
+  cave-floor height (thanks Femme, Giribaldi_TTV and Hawdyha).
+- The arrow follows the lower passage to Rageclaw and Lynessa in Ban'ethil
+  Barrow Den and the east turn beneath the Blackfathom ruins for Researching
+  the Corruption. It can also find an underground walk to the Chest of the
+  Raven Claw without sending you back to the entrance. At Darkcloud Pinnacle
+  it connects the rope bridges and keeps the climb down to the valley (#6501).
+- Skipping a boat between Menethil Harbor, Southshore and Auberdine no longer
+  sends you back to board the same ship for a different stop.
+- Crossing a zone boundary near your goal can now keep you on the short,
+  checked walk instead of sending you back through a distant pass. This
+  helps on the high ground near Nethergarde Keep.
+- Near a zone border, Polestar can now follow a shorter winding path that
+  stays close to your goal, including the walk from Westfall into Stranglethorn.
+  If neither the goal nor a distant pass has a mapped approach, crossing the
+  zone line no longer sends you back to that same pass.
+- At a lift, a route update while you wait or ride no longer sends you
+  back to the boarding point.
+- Polestar follows the bends in long passes with a checked walking route,
+  including North Gate Pass between Dun Morogh and Loch Modan. If combat
+  held up a search for a nearby crossing, Polestar retries it afterward.
+- Polestar keeps the turn onto a bridge when the zone changes and follows
+  both corners of narrow entrances like the one into Orgrimmar.
+- Approaching a short bridge from the side keeps the turn onto the bridge.
+  This avoids a trip down to the riverbank on the way into Duskwood.
+- In Ironforge, the walking route to Innkeeper Firebrew now goes through
+  the lower door of the Stonefire Tavern. The last few yards to the
+  counter may still show as unmapped.
+- Polestar can now take a series of short drops down a hillside when the
+  walking map shows room to land and walk between them. From Evenshade's
+  Overlook, you can head down into the Valley of Bones and still take the
+  road back up.
+- On the walk from Dustwallow Marsh to the Barrens, the arrow now follows
+  the bend on the hillside instead of cutting straight up the steep slope
+  (thanks Hotline).
+- Looking up a destination on one floor no longer changes the route to
+  another floor at the same spot. This also fixes an error that could
+  interrupt navigation when two searches finished together.
+- Polestar follows tight hillside bends that could leave you standing still. A new estimate for a much longer trip through another pass no longer interrupts a shorter walk you are following to the goal.
+- The arrow now follows tight bends on hills where the path doubles back above or below you. It could stop at your feet or point back around a corner.
+- The arrow no longer sends you back and forth at tight turns on the way
+  between Modera and Ansirem in Dalaran or on the stairs down in Goldshire.
+- If you use Shortest Path Forever, Polestar now sends the destination's
+  height when known, even when only the floor changes.
+- Polestar can find short walks along a hillside even when the nearest
+  road is on another level. Changing route preferences also gives a
+  previously blocked path a fresh check.
+- After a climb, Polestar checks the uphill path from your last position. It could start the next walk below the road and turn you back on the way to Loch Modan.
+- Walking directions keep the turns onto lift platforms and off the other side.
+  Walking past a lift on the ground is less likely to trigger a ride.
+- Coming down from Thunder Bluff, the walk to the lift now goes around
+  a raised ledge on the way to the ramp.
+- Near Darkcloud Pinnacle, Polestar now checks for a short walk into
+  the Barrens before sending you down to the Great Lift and back up.
+- Walking routes keep the bends around obstacles on open ground. This fixes
+  a spot near Nethergarde Keep where directions could keep turning you back.
+- Directions to a marker with no height can use the floor of a nearby NPC or quest object.
+  This keeps the walk to Oben Rageclaw in Ban'ethil Barrow Den off the hillside above him.
+- When the zone changes inside a tunnel, Polestar keeps the turns to the same exit while you follow the path. It could send you back toward the entrance halfway through.
+- Polestar follows the bends under a mountain through to the exit. It could cut through a tunnel wall or switch to the slope above before the last turn.
+- A new path that arrives while you're walking through a pass now picks up where you are. Polestar could skip the last bend when the next step was a ride.
+- Polestar follows the turns into and out of a tunnel even where the open ground above looks clear. You can still walk straight through a level hall or along a ramp.
+- Leaving Ironforge, Polestar keeps you on the city floor when the game cannot report your height.
+- Walking directions give walls more room at narrow bends such as the ones
+  in South Gate Pass and the tunnel between Ashenvale and Stonetalon.
+- After a delay crossing a portal to Xylem's Tower or the Wizard's Sanctum,
+  the arrow can now recognize the landing and continue to your destination
+  without sending you back through the same portal.
+- When a destination sits at the water's edge, the walk can follow
+  the bends along the bank instead of cutting through the water early.
+- The arrow can guide you closer to Pa'zula in Durotar, Jarkal Mossmeld in
+  the Badlands and Innkeeper Firebrew in Ironforge. It still marks the last
+  steps as unmapped when the walking map ends outside.
+- On open ground, a new walk is less likely to send you a few yards
+  away from your destination and then turn you around.
+- The arrow keeps guiding you upstairs to Zaldimar Wefhellt in Goldshire
+  when it can tell you're on the floor below. At Xylem's Tower it follows
+  the path across the plateau to the return portal (#4457).
+- A diagonal walk across clear ground can now finish even if there's a
+  gap in the map off to one side. This fixes some routes that stopped
+  a few yards short of the destination.
+- Two paths to the Thunder Bluff lifts now follow the ramp around the corner
+  instead of asking you to cut across a gap or jump onto the ramp.
+- At the Stormwind tram, the arrow can now recognize the platform and
+  plan for the next train without sending you back to the door.
+- After a detour in the Undercity, the arrow can find the ramp to the bat
+  handler again even if an earlier walk ended on the floor below (#2244).
+- Polestar now checks for a nearby path across a zone border before sending you to a distant pass. If combat held up the search, it tries again as soon as the fight ends.
+- A walk into Ironforge now keeps the turn beside the gate when starting
+  near a wall. On level city floors you can still take the open aisle.
+- On the way down to the river between Westfall and Stranglethorn Vale,
+  Polestar now takes a shorter drop a few steps to the side.
+- Pause now stays paused after leaving a dungeon, raid, battleground or arena
+  when **Auto-resume pause after** is set to **Until I resume it**, and a new
+  **Auto-resume when leaving a dungeon** switch under Settings > Guide > While
+  you play > Pause lets you turn off instance auto-resume on its own.
+- 1-60 leveling route flow and quest-log cleanup (both factions): eliminated
+  multi-flight bounces and cross-zone zig-zags (including Horde's 30-40
+  Stranglethorn, Swamp and Arathi swing, Ashenvale exit, and Azshara/Felwood
+  loops, plus Alliance's Felwood, Western Plaguelands, Silithus, Searing
+  Gorge, Stranglethorn, and Wetlands detours), cleared solo never-handed
+  quest-log leaks, deferred premature multi-guide quest pickups so solo peak
+  quest logs drop by 3-5 slots, and tightened guide validation against
+  semi-orphan accepts and thin flight round-trips.
+- Travel routing no longer breaks flights at Ironforge (or Stormwind) to send
+  you through the Deeprun Tram once both cities' flight paths are available;
+  the tram is still used when either flight path is missing.
+- Travel routing and quest-log planning: added a level-41 danger floor for
+  Riverglades and restored Shen'dralas zone levels so lower-level routes no
+  longer detour through high-level passes; prevented multi-hop transport
+  chains from chasing fragile future departures and level-filtered flight-path
+  hints; fixed quest-log off-route checks for prerequisite chains, skipped
+  dungeons, unmet reputation gates, and auto-passed conditional steps.
+- After a reworked guide updates, a completed turn-in or section that moved later in the route no longer jumps your place ahead or hides still-open steps before it (thanks Arasal and Prisana, #6507, #6549).
+- When a guide update passes one objective of a multi-step quest behind you while another objective stays ahead, the passed objective still appears in Still to do and guides the arrow back before the turn-in (thanks Arasal, #6505).
+- Items gathered ahead of a later quest `use` step (such as Samuel's Remains before Marla's Grave) now hold their step until looted instead of being skipped, and redirect the arrow back to the source if missing from your bags (thanks Donkeyman, #6552).
+- Follow one Feast of Winter Veil guide under Events. It picks the route for
+  your faction, gathers the nearby quest pickups before you leave the holiday
+  vendors, and lets you bake Gingerbread Cookies or get them ready-made.
+- Feast of Winter Veil: Polestar's main menu emblems, minimap button, and floating launcher button wear a seasonal Santa hat automatically from December 15 through January 2.
+- Simplified Chinese guides now warn about level 60 earth elementals and use
+  the in-game name for the troll remains on Mount Hyjal.
+- Simplified Chinese now covers the Dalaran entrance directions, quest log
+  space estimates and more guide and settings prompts.
+- Simplified Chinese guides now show 108 more quest titles, five NPC names and
+  eleven object names before the client has cached them.
+- Simplified Chinese now covers the revised Mount Hyjal approach, other
+  leveling routes and battleground reputation steps.
+- Simplified Chinese now covers the rogue prerequisite, Darkmoon Faire notes
+  for Dungeon Set 2 and updated recipe vendors in both cooking guides.
+
+## 0.5.0.2 (2026-12-15)
+
+### For players
+
+- Leveling guides: added four early flight-path pickups (Alliance: Talrendis Point at Forest Song with flight shortcuts on later Ashenvale/Azshara visits, Thalanaar during the 34–35 Thousand Needles stop, and Ironforge on Westfall Shaman/Hall of Thanes visits; Horde: Moonglade while passing through Timbermaw Hold in 53–54 Winterspring with a Bloodvenom Post flight shortcut on the next guide).
+- Reporting a player from chat no longer throws a Lua error blamed on
+  Polestar. Polestar's logo on its party chat lines now sits beside the
+  sender's name, and the line itself shows as the game sends it, with the
+  game's star: swapping the logo into the line left the game's chat history
+  unable to remove a reported player's lines (thanks joshvette001, #4684).
+- Mulgore exploration now guides both factions to reachable discovery points
+  at The Venture Co. Mine, Bael'dun Digsite, and Palemane Rock (#5344, thanks
+  acsezen and the players who recorded the discoveries).
+- Professions and navigation: stop routing Fishing, Cooking, smart vendor
+  buys, and Nearby services to Desolace's Gizelton Caravan vendors
+  (Vendor-Tron 1000 and Super-Seller 680), who despawn while traveling,
+  whenever a permanent town vendor is available (thanks Synn and
+  Trainerredstone7).
+- Eastern Plaguelands: A Wee Bit O' Necromancy now chains from Oi! and Oh No
+  Ye Don't!, places Orthas by the Undercroft, and explains killing a
+  Slack-Jawed Ghoul to make him appear (thanks Dorebellious).
+- Maraudon: The Pariah's Instructions now notes on its accept step that
+  Centaur Pariah patrols the road south of Mannoroc Coven in southern Desolace
+  (thanks Traxinder).
+- Dungeon pick-up guides and quest lookups: an item a rare drops most often
+  but common mobs drop too is collected from the common mobs. Sunken Temple's
+  Rhapsody's Kalimdor Kocktail leads to the Ironfur bears for the Ironfur
+  Livers, not to Old Grizzlegut (thanks Mandorina, #5568).
+- The Auction House shopping list combines the same material across profession sections. A second search keeps the quantity you still need (thanks Megabite).
+- The Cozy Sleeping Bag guide keeps the Wet Job hand-in at Stonewrought Dam after a guide update, including on characters whose earlier update passed it (thanks JanitorHead).
+- Dynamic Questing checks fewer steps when you accept or hand in a quest, especially with a full quest log (thanks easkyy).
+- In a group, Polestar leaves Jail Break!, Escape Through Stealth and The Great Masquerade for you to accept when everyone is ready (thanks imp).
+- Escort steps with a helper `use` item before `complete` (such as Spraggle's Canteen on A Little Help From My Friends and the Horn of Awakening on Kerlonian Evershade) now aim at the escort destination instead of sticking on the item's coordinates (#5786; reported by Blackfall; thanks diegopzz, #6309).
+- Tanaris (`Gahz'ridian`, Horde and Alliance): added a note that digging one Gahz'ridian mound causes the next to appear nearby (#6307, thanks diegopzz and charlesketchup).
+- Onyxia attunement and Lookup quest steps: quests that require speaking to
+  another NPC before the turn-in appears (such as Squire Rowe for Stormwind
+  Rendezvous) now add that talk as a goal before the turn-in so the arrow and
+  target button lead to them first (thanks imp).
+- "While you're here" no longer offers dungeon key or quest items from
+  another open tab when those items only drop inside an instance
+  (thanks imp).
+- Azshara routing now treats Archmage Xylem's tower plateau as an isolated area reached only by Sanath Lim-yo's and Nyrill's teleports, so ground routes in Azshara no longer try to walk up the cliff to Nyrill (#5879) (thanks 大地瓜).
+- The Horde Stranglethorn guide's Mistvale gorilla loop reaches the northern
+  Scaring Shaky spawns (#6003, thanks acsezen and bron).
+- Weaponsmith mastery quests in Stratholme (Sweet Serenity, Snakestone of the
+  Shadow Huntress, Corruption) now check that your character knows Weaponsmith
+  and has not chosen a competing weapon mastery (#6163, thanks diegopzz,
+  adempehlivan, and Silyca).
+- Azshara / Lookup: Return to Rageroar requires Thinning Their Forces as well as Master Feardred before Korsa offers it (#6303, thanks diegopzz and SumnDaiy).
+- Redridge Mountains: warn on the Looking Further step that level 24-27 Blackrock elites guard Stonewatch Keep and the watch tower stairs (#6305, thanks diegopzz and Jazzman).
+- The Fishing + Cooking guide now includes vendor steps to buy the Expert
+  Fishing and Expert Cookbook books before reading them (#6186, thanks
+  diegopzz and navago777).
+- Cave and mine mouth `goto` steps that share their step title (such as Azurelode Mine and The Grizzled Den) now guide players to the entrance first instead of hiding as headers or clearing early when another drop on the same step is already done (#6088, #6256; reported by cmcawesome, imp).
+- Wetlands & Ashenvale: the second visit to Krolg (hand in Raene's Cleansing, take the next part) now has its own step to use Dartol's Rod of Transformation again, so the item button is back when the furbolg form from the first visit has worn off (#6105, thanks Gillesf31).
+- Several dungeons' pick-up guide: with Dire Maul chosen, it now takes you
+  inside Dire Maul once before sending you to Rabine Saturna for A Reliquary
+  of Purity, as Dire Maul's own pick-up guide does, unless you have been
+  inside already (thanks Tiken54, #6109).
+- Stopped single-player recording drops from adding new high-chance droppers to quest items that already have known droppers, such as Chakuyak showing up as the source for Prairie Wolf Heart in Mulgore (#6113).
+- Nearby Services' Class Trainer lookup in Stranglethorn Vale now routes Horde Hunters to Kragg in Grom'gol Base Camp instead of Ormak Grimshot in Orgrimmar (#6115, thanks bron).
+- The 3D arrow switches to sharper art sooner and aligns both images
+  as it turns to reduce double edges (thanks Lele).
+- Stratholme: Key to the City and pick-up guides now route through the unlocked
+  Main Gate instead of the locked Eastwall Gate until you hold the key (#6129,
+  #6242; reported by derylioN and imp; thanks XRealismX, #6133).
+- City of Dalaran: Alliance characters carrying the Dalaran Sewer Key now get
+  directions to the outside grate. Without it, they get directions through
+  Cantrips & Crows. The attunement guide waits for you to enter the dungeon
+  before it finishes (thanks Matt).
+- The "quests aren't part of your route" line in the guide window now updates
+  its count right away when you accept or abandon a quest on the current step
+  (#6162, thanks diegopzz and lordp).
+- Desolace: Test Your Theory now sends you to Uthek's Staff by the ritual site before the Accursed Skull and Nerlokh, instead of only to Nerlokh (thanks Flyk3, #6144).
+- **Blackrock Spire:** Stop sending the pick-up guide after Scarshield Quartermaster for *Blackhand's Command* while Blackwing Lair is not open yet (reported by WaceTygr in #6148).
+- Travel routing no longer cuts through the other faction's capital cities (such as routing Alliance players through Orgrimmar between Durotar and Azshara or The Barrens), while still planning routes that start or end inside those cities. (#6156)
+- While Nat Pagle, Angler Extreme is in your log, the fishing guide points to
+  the lowest-level available water if all spots for a quest fish are above
+  your level or cross higher-level transit zones. The row still shows the
+  recommended level (#6191, thanks willsarg and Zunia).
+- Target list close-mob matching and unit plate scanning now ignore player-controlled units (such as tamed hunter pets sharing a quest mob's name). (#6168)
+- The target button names Black Broodlings while you collect Broodling
+  Essence and Tinkee Steamboil when you can hand it in (thanks Tiken54).
+- The target button and target list no longer offer a quest's turn-in NPC while an earlier objective of that same quest in the same step is still unfinished, switching to the turn-in NPC once the objective completes.
+- The first step of a combined dungeon pickup guide estimates how many quest
+  log slots the route will need at once and names the first stop where you
+  may run out of room (thanks Tiken54).
+- Search for “anvil” in Go to, choose Anvil in Nearby or type `/polestar near anvil` to find the closest anvil listed for your faction in the Blacksmithing guide (#6329, thanks willsarg and Zunia).
+- Dungeon pick-up steps and dungeon corpse runs now keep the entrance floor
+  height so paths enter cave and underground portals directly (thanks Kyrian).
+- Thousand Needles (Alliance): note on the Hardened Tortoise Shell collect line that Sparkleshell Snappers and Borers drop it as well as Sparkleshell Tortoises (#6304, thanks diegopzz and beatzkillzzzz).
+- "While you're here" no longer duplicates items from another open tab that
+  your active guide already collects, and keeps other-tab suggestions steady
+  without re-chiming while matching creatures are nearby (#6222).
+- Druid Cat Form guides now include an optional task reminding you to click the entrance statue at the Stormrage Barrow Dens for stealth before gathering the relics (#6223; reported by Meta; thanks diegopzz, #6269).
+- Of Forgotten Memories, looked up from a quest chain, now says that
+  Mercutio Filthgorger only appears once you click the loose dirt mound in the
+  Undercroft, and that four non-elite adds come with him.
+- Of Lost Honor, looked up from a quest chain, now says the Symbol of Lost
+  Honor lies on the floor of the lake by Northdale and is picked up by clicking
+  it, so it is no longer read as something to kill.
+- A Serving of Strength's Rog'mar Trainees now read "Use Hearty Stew on Rog'mar
+  Trainee" on their tooltip and in the quest's lookup, not "Kill Rog'mar
+  Trainee": you feed them, you don't kill them.
+- Lookup quest steps placed inside a dungeon or raid now show the dungeon label and group finder prompt (#6265, thanks diegopzz and imp).
+- Dungeon and lookup guides now add an optional step goal to use the
+  Extra-Dimensional Ghost Revealer and offer it on the quest item button at
+  Anthion Harmon (Stratholme gate) and Bodley (Blackrock Spire entrance)
+  (thanks imp, #6240).
+- Added Mature Paletusk as a Chunk of Boar Meat dropper for Paletusk Harvesting
+  in Riverglades so target recommendations pick Mature Paletusk instead of
+  classic-zone boars (thanks bron, #6241).
+- Dungeon Set 2 guides now point the Enchanted Leather step to the Auction House first, with Lhara at the Darkmoon Faire as an alternative (#6243, #6347, #6370; reported by Lyssa, CwH, and Dee; thanks diegopzz, #6268).
+- Releasing spirit no longer prints a premature Spirit Healer distance from the spot where you died before the client moves you to the graveyard and populates your corpse location.
+- Chromie in Western Plaguelands is no longer listed as an unconditional vendor so While you're here stops offering sell stops before her quests unlock trading (#6267; reported by Ceaser; thanks diegopzz, #6272).
+- When a completed guide's next guide has a long title, the Guide End popup now uses "Start guide" instead of overflowing over the Close button.
+- If you skipped the ingredient choice in Cooking and Next could go no further after Clamlette Surprise, it now shows the choice again so you can continue with meat or fish (#6277, thanks Philipp // Flitzy).
+- Profession guides: mid-section material catch-up steps (for example Heavy Hide and Salt before Guardian Gloves in Leatherworking) keep their full needed count until their own craft stretch starts, instead of subtracting materials consumed by earlier stretches in the same section (thanks to Stahli).
+- Riverglades: on the Ombassa step (King of the Wild Plains, Alliance and Horde), add a use row for Tallstrider Call and note that it summons Ombassa at the clearing (#6302, thanks diegopzz and Geekmandem).
+- Conjure Water (Arcane Refreshment): point Lorekeeper Lydros at the Dire Maul North portal (62.5, 24.9) and Hydrospawn at the East portal (64.8, 30.0) in the Eldre'Thalas courtyard instead of the outside Meeting Stone.
+- Group Finder can rejoin its channel when you press Find a group or Test, including after you free a chat channel slot (thanks TobiasGoetz).
+- Felwood (Shadow Hold): lead to the Shadow Hold cave mouth (`35.12, 60.09`) before A Final Blow and Rakaiah steps entering from outside the cave (#6328) (thanks jerge).
+- Class guides: Dungeon Set 2 guides for all nine classes now start at level 58
+  on the opening solo steps through Stable Ectoplasm (moving to 59 for Magma
+  Lord Bokk), matching when the quests open in Forever (thanks Paolo).
+- The Barrens (Chol'aruk): lead to the Thorn Hill cave mouth (`58.16, 25.03`) before heading inside for Chol'aruk (#6375) (thanks Endecs).
+- Guides (Alliance and Horde 50-60): Ursolan, Blackmaw, and Gorn One Eye quests in Azshara and Timbermaw Hold now show only once you are Neutral with Timbermaw Hold, so players below Neutral are not sent to hostile or silent furbolgs after handing in The Legashi Threat at Ekkal. Thanks to Olsarge and chazragg (#6383).
+- Lookup: quests, quest rewards and NPCs whose giver or turn-in stands inside a
+  dungeon or raid with no outdoor coordinates (such as Falrin Treeshaper in
+  Dire Maul West for Falrin's Vendetta) now appear in Lookup and build a guide
+  to the dungeon's entrance instead of showing no source (thanks imp).
+- Arrow: switching between looks that share the same arrow style (such as WoW Forever and Blizzard) while standing still no longer leaves the old dart texture overlapping the new skin's dart outline (thanks to pch, #6404).
+- Settings: the Tab style dropdown now displays "Default (...)" instead of a raw internal key (such as "strip") when a saved tab style matches the active layout's default (#6407).
+- Nightclaw Druids Reputation: show 200 reputation per repeatable five-ear turn-in for More Al'Aketh Ears, fix Mercy Falls on Deaf Ears to say five ears, and update the turn-in counts in the Nightclaw Druids and Shadowgale Squirrel guides (#6408; reported by Hevlon; thanks kaeldrin-gh, #6439).
+- Dungeon suggestions: automatic dungeon-unlock popups no longer appear once a
+  character reaches max level (60); `/polestar dungeontoast` still shows them
+  on demand (thanks imp).
+- Navigation and battleground guides: when a step targets inside a battleground
+  (Alterac Valley, Warsong Gulch, Arathi Basin or Darkspear Islands) while you
+  are outside it, the arrow now hides cleanly instead of leaving floating
+  "On another continent" text without a pointer, and battleground reputation
+  guides clearly label inside-battleground steps and queue cues right on the
+  rows (thanks imp).
+- Quest log & tooltips: install QuestGuides hooks, build the index, and redraw quest log book marks when enabling "Guides for each quest" or switching from Lite Mode to Full Mode after login (#6423).
+- Travel routing: replans when a measured overland crossing or hub walk takes noticeably longer than its straight-line estimate (for example leaving Nethergarde Keep around its cliffs instead of flying from Nethergarde Keep), rather than only on the final walk leg to the destination (thanks to edvinklaebo, #6424).
+- Go to: add Pet trainer as a searchable service and allow partial service prefixes combined with a place name (e.g. searching "Tier" or "Tier Darnassus" in German (#6435; thanks kaeldrin-gh, #6441).
+- Group Finder waits for default zone channels (such as General) before joining its hidden channel on slow logins so it does not take slot /1, ignores disabled channel entries, and automatically leaves and rejoins once if sending fails with InvalidChannel (#6447; reported by Gugnak).
+- While you're here: hold back a click goal (such as Marla's Grave) when an earlier use goal on the same step and objective requires an item you do not have yet (thanks Donkeyman).
+- While you're here waits until you have the Etched Phial before suggesting
+  the moonwell and shows the use step before the filled phial
+  (#6491, thanks diegopzz and Meta).
+- Auction house buys now leaves enough room for long quest names and prices so they stay clear of the next item (thanks imp).
+- Routes from mainland Blasted Lands (Nethergarde Keep and Serpent's Coil) to Swamp of Sorrows now take the road pass instead of trying to climb the coastal cliffs toward Misty Reed Strand (#6481, #6444) (thanks yesdog96).
+- The arrow now follows the northern trail between Mulgore and the Stonetalon Mountains without sending you back to the pass farther south (thanks PierreAnken).
+- The "Along the way" heading no longer shows a past step number ("until step N") when an unfinished quest from an earlier along-the-way step is still being held past that step (reported by Beemer).
+- Performance: the Characters page's snapshot of your character no longer
+  reads every dungeon's guide page again after Polestar learns a new name (an
+  NPC, an item or a quest seen for the first time). It counts your
+  attunements from a list it keeps, which saves a short stutter while
+  levelling.
+- Performance: ticking off a goal, a kill or an item, costs less in the
+  background. The Characters page's snapshot of your character no longer
+  writes after every tab update, and a write between two bigger ones reads
+  only what changed: your professions, materials and attunements are read
+  again when they change (a bag change, a skill, a quest handed in) or every
+  minute; money, level, XP and zone stay current. What is saved when you log
+  out is unchanged. The materials counted for the guides you have open are
+  worked out again only when you open or close a guide or one's steps are
+  replaced, not at every goal.
+- Performance: standing still with the arrow shown costs less. After a second
+  without moving, the arrow checks every quarter second instead of twenty
+  times a second whether anything changed. Moving, turning, looking around,
+  mounting, a loading screen, a new zone and every setting or target change
+  bring it back at once, and the arrow still turns with you in every frame. A
+  teleport that gives none of those signs shows within about a quarter of a
+  second.
+- Performance: a guide open in a tab behind the shown one is no longer worked out
+  again for every quest-log update, XP tick or coin looted that changes nothing
+  in it, such as a kill for another quest while a free-mode tab is shown.
+- Enchanting: fixed a Lua error in "Disenchant greens you have" when item data arrives during a bag scan (thanks Tiken54).
+- The Dungeon Set 2 guides lead you to the dungeon for each missing armor
+  piece, then to Deliana or Mokvar to exchange it (thanks stabaho).
+- Dungeon Set 2 target buttons skip summoning triggers and keep the bosses
+  you can target (thanks 阿言YUI).
+- Elwynn Forest (Human), Northshire Abbey: Marshal McBride's follow-ups, Report to Goldshire and The Adventurer, are taken right after his hand-in, before the optional walk to Brother Paxton for the Nibbled-On Book (#6126, thanks RuggedJar).
+- Latin American Spanish (esMX): the Atlas layout's settings (where its cards
+  stand, the step card's spacing and the XP row's height) now read in Spanish
+  instead of English (15 interface texts, thanks kinyenzm).
+- Guides, quest markers and Free mode now wait for your faction before suggesting faction-specific routes, then refresh when you choose a side.
+- Minimap: quest, target, and mob markers now show on square minimaps instead of being clipped invisible, while non-edge pins stay inside cropped minimap faces.
+- Free mode can point to the objectives of a quest you already took, even when
+  its giver has no known location (thanks hgiacoman).
+- French: translated dungeon quest routes, quest prerequisites, skipped steps and the window for handing in completed quests.
+- Picking up money, gaining XP or reputation, exploring and achievement progress
+  no longer make Polestar work the guide out again until something has looked
+  at that kind of fact (a step's goal, a price check, a reputation lookup):
+  fights and looting stutter less until then, and the saving ends for that
+  kind of fact for the rest of the session once it is looked at.
+- Hover over the guide progress bar to see your step number alongside the
+  count of steps done, including skipped steps.
+- Use Hearthstone under Guide > Arrow & routes lets you turn off Hearthstone
+  suggestions. Astral Recall follows the Class teleports setting.
+- Inn pins now show your faction’s inns and shared inns, including when you change sides after login.
+- Items a guide in any open tab still needs are kept and marked, not only
+  those of the active guide (#5727, thanks ManuelROAL).
+- Lite Mode keeps the flight-map destination highlight when it is enabled,
+  while automatic flight selection and gossip skipping remain off.
+- Lite Mode: Dynamic Questing ("While you're here") now stays enabled in Lite Mode for nearby quest objectives, hand-ins, flight paths, and dungeon quests (along with its sound, toast, and Settings controls), while extra helpers (sell and repair reminders, gathering spots, items for other guides, and step-keybind targeting) stay off.
+- Mining routes for crafting materials name the area's veins on the arrow when known, so a Bronze Bar step can say "Mine Tin Veins" (thanks Arka).
+- Mount Hyjal: added Shroud of the Winter Wilds prep steps for players
+  arriving without a Potion of Winterspring Shrouding, added a gorge-mouth
+  step prompting you to activate the shroud before crossing Darkwhisper Gorge,
+  and moved Horde Shroud of the Winter Wilds ahead of Mount Hyjal so both
+  factions arrive with potions (thanks Malifax, Roji).
+- Sell reminders and Nearby skip shared vendors in enemy towns, including Targot Jinglepocket at Refuge Pointe for Horde players (thanks Xotchil). Horde cooks also skip Alfred Copperworth.
+- OpenMap Flightmap now shows the guide's destination ring. In Full Mode,
+  you can also find the marker and automatic flight settings under Quality
+  of Life > Travel > Flights. In Lite Mode, you can toggle the marker under
+  Guide > Arrow & routes (thanks Syntax555, #6416).
+- Painted zone headers in the guide menu's details pane for every Classic and Forever zone.
+- Super compact's Pill bar keeps its rounded pill in every skin. Celestial,
+  Obsidian, Folio, Tactical, Ember, Mocha, Forest, Nord, Rosé Pine, Halo
+  Craft and the class skins no longer lay their square live-goal band and gold
+  edge bar over it (closes #6390).
+- Lookup and dungeon routes now skip hostile quest givers and hand-ins. Faction checks also cover quests that start at an item, a notice or a shared NPC.
+- Removed the class trainer side panel (and its Options toggles under Quality of Life > Leveling > Trainers). Level-up spell cards, old-rank action bar upgrades, and class trainer reminders remain.
+- Bug reports now include the NPC ID when the arrow points to a service with a known NPC.
+- The route planner no longer measures every place's walk to the target again
+  when a new flight master or inn comes into reach or a measure goes stale: it
+  keeps the walks it has found and measures only the places it is missing, and
+  no more than once every 30 seconds for the same target, so less frame time
+  goes to route measuring while you ride.
+- Navigation: after a long search, the arrow asks for a new walk less often when you ride off the drawn line, so the walking router spends less time. It waits five seconds at most, and indoors and in capital cities it asks as often as before.
+- Scarlet Subterfuge (5862) now notes that you must speak to Myranda the Hag
+  to put on the Scarlet Illusion disguise before entering Hearthglen (#6216,
+  thanks xaring, CwH, and Mox).
+- The settings window scroll bar's bottom arrow no longer sits behind the bottom-right resize handle on pages without a footer in game looks (WoW Forever, Blizzard Style, and Classic WoW UI).
+- Performance: standing still on a step with several open kill or collect
+  spots, Polestar does less in the background. The arrival check, twice a
+  second, skips the work of picking the nearest spot again while nothing it
+  reads has changed. Moving, fighting, dwelling at a camp and every other
+  change are noticed as before.
+- All steps opens faster on long guides by building the cards in view and
+  reusing them as you scroll (thanks Syntax555, #6062).
+- The target button and step key no longer try to mark an NPC when they find no target (thanks Tiken54).
+- After a guide update, training checkmarks and skips stay with the same
+  profession rank or class training stop (thanks Fitz).
+- The White Kitten and Ancona Chicken guides wait for you to buy the pet.
+  Single-pet purchases lead straight to the seller and skip companions you
+  already know (thanks Haeleos).
+- Guides: mobs that share their spawn points with other mobs in the walk data
+  (Elwynn's Murloc Foragers, Westfall's Defias Pillagers, Un'Goro's gorillas and
+  37 more) get the ground they walk as their spawn area, like other walking
+  mobs, so a step for them covers where they roam.
+- What's new, Install, and other windows no longer open with blank text on a
+  cold client start when using an addon font such as Celestial's Open Sans.
+- Zephras Isle: Blood Tithe no longer holds the step on listening to Alvarion
+  Windfield's optional story for either faction (thanks Maazias).
+- Simplified Chinese guides can show 85 more NPC names before the client
+  has cached them (thanks 阿言YUI).
+
+### For guide authors
+
+- Add-on API: `Polestar.Hooks.PinLines(owner, fn(tooltip, layer, pin))` adds
+  lines to a map pin's tooltip, on the world map and the minimap, after the
+  pin's own: `layer` is the name the pin's layer was set under, `pin` the pin
+  as Polestar gave it (an available quest's has `kind` and `refs`, its quest
+  ids). Registering again replaces the owner's callback and `nil` removes it,
+  as the other hooks do. Cowboy Mode uses it to say what a quest marker's
+  quest is (Dungeon, Raid, breadcrumb, what it leads to), in place of
+  wrapping the pins' tooltip functions.
+
+### For contributors
+
+- playtest: `--skill <Profession>=<rank>` starts the simulated player with the
+  profession at that rank, whether the guide teaches it or not, so the steps
+  behind `when skill` play from the first step on — the coverage the
+  professions epic's pilot needs (#681).
+
 ## 0.5.0.1 (2026-12-14)
 
 ### For players

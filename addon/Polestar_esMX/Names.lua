@@ -9877,7 +9877,7 @@ R("npc", 10426, 11821, [[
 11813	Kerr Vistaferro
 11821	Darn Ganchagarra
 ]])
-R("npc", 11822, 14123, [[
+R("npc", 11822, 14031, [[
 
 11822	Celador de Claro de la Luna
 11823	Vark Marca de Guerra
@@ -10019,6 +10019,7 @@ R("npc", 11822, 14123, [[
 12254	Marca de detonación ()
 12255	Marca de detonación (CLS)
 12256	Marca de detonación (SE)
+12257	Yeti mecánico
 12258	Latisable
 12261	Arrancamusgo infectado
 12262	Protector Ziggurat
@@ -10378,10 +10379,10 @@ R("npc", 11822, 14123, [[
 14029	Activador Ichman
 14030	Activador Slidore
 14031	Activador Vipore
-14123	Sacudidor Quijacero
 ]])
-R("npc", 14182, 15557, [[
+R("npc", 14123, 15556, [[
 
+14123	Sacudidor Quijacero
 14182	Cazador de recompensas Kolark
 14183	Artillero Sheldonore
 14185	Najak Malditor
@@ -10881,10 +10882,10 @@ R("npc", 14182, 15557, [[
 15553	Máquina voladora del doctor Weavil
 15554	Número dos
 15556	Ancestro Parterroca
-15557	Ancestro Rocaestruendo
 ]])
-R("npc", 15558, 212261, [[
+R("npc", 15557, 212252, [[
 
+15557	Ancestro Rocaestruendo
 15558	Ancestro Venaplata
 15559	Ancestro Altacumbre
 15560	Ancestro Petraforte
@@ -11384,10 +11385,10 @@ R("npc", 15558, 212261, [[
 211967	Cadáver de acechador sanguijuela
 212159	Viejo Serra'kis
 212252	Gólem de la cosecha V000-A
-212261	Exánime despierto
 ]])
-R("npc", 212334, 244530, [[
+R("npc", 212261, 244525, [[
 
+212261	Exánime despierto
 212334	Cultor Crepuscular muerto
 212692	Elemental atado
 212699	Arquera Ala de Plata
@@ -11887,10 +11888,10 @@ R("npc", 212334, 244530, [[
 244425	Matriarca Piel de Corteza
 244517	Sefira Brillo Eterno
 244525	Oso de Hyjal
-244530	Oso de Hyjal corrupto
 ]])
-R("npc", 244808, 256434, [[
+R("npc", 244530, 256433, [[
 
+244530	Oso de Hyjal corrupto
 244808	Aramis Manomartillo
 244949	Pollo
 245999	Anomalía Arcana
@@ -12390,10 +12391,10 @@ R("npc", 244808, 256434, [[
 256398	Kodo de carga fuera de servicio
 256399	Mula de carga fuera de servicio
 256433	Ebanista
-256434	Leñador del aserradero de Turner
 ]])
-R("npc", 256492, 264795, [[
+R("npc", 256434, 264773, [[
 
+256434	Leñador del aserradero de Turner
 256492	Plumaverde
 256507	Belann Vientosauco
 256514	Bandido contemplativo
@@ -12893,10 +12894,10 @@ R("npc", 256492, 264795, [[
 264713	Comandante Haalien
 264770	Mampostero Connery
 264773	Jefe Toof
-264795	Marn Corneu
 ]])
-R("npc", 264797, 276796, [[
+R("npc", 264795, 276793, [[
 
+264795	Marn Corneu
 264797	Aisarra Noctuprado
 264845	Mampostero Connery
 264850	Halcón
@@ -13396,10 +13397,10 @@ R("npc", 264797, 276796, [[
 276788	Caballo marrón
 276790	Yegua zaina
 276793	Caballo de guerra esquelético ocre
-276796	Caballo de guerra esquelético verde
 ]])
-R("npc", 276797, 279414, [[
+R("npc", 276796, 279414, [[
 
+276796	Caballo de guerra esquelético verde
 276797	Caballo de guerra esquelético morado
 276800	Raptor oliva presto
 276801	Raptor naranja presto

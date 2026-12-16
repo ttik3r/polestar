@@ -1205,8 +1205,9 @@ M.shopping = function(view, kind)
 	if not (G and view) then return nil end
 	local sec = a.sectionOf(view.index)
 	local rows, at = {}, {}
+	local applies = a.shoppingStepApplies or a.stepApplies
 	for s, step in ipairs(G.steps) do
-		if a.sectionOf(s) == sec and a.stepApplies(step) then
+		if a.sectionOf(s) == sec and applies(step) then
 			for _, goal in ipairs(step.goals or {}) do
 				if materialGoal(goal) and a.goalApplies(goal) then
 					local r = at[goal.item]

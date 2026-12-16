@@ -2816,7 +2816,7 @@
 					173
 				],
 				"faction": "Alliance",
-				"why": "#1114: Calor offers Worgen in the Woods from level 23. The route reaches Darkshire's first visit at 22.1-23.1 and its second (Sirra Von'Indi's hand-in) at 23.15 or more on every branch, and the quest's worgen are hunted on the Duskwood return anyway, so it is taken on the second visit, behind its own level-23 gate (guide-fixes duskwood-worgen-in-the-woods-level-23) that holds back nothing else."
+				"why": "#1114: Calor offers Worgen in the Woods from level 23. Since the 0.5.1 route-flow cleanup, Calor is deferred off 04-redridge-mountains and taken on 07-thousand-needles's Duskwood return right before hunting its worgen, cutting multi-guide log carry."
 			},
 			{
 				"a": [
@@ -5744,18 +5744,6 @@
 			},
 			{
 				"a": [
-					"accept",
-					690
-				],
-				"b": [
-					"accept",
-					1078
-				],
-				"faction": "Alliance",
-				"why": "Retrieval for Mauren (1078, eight Crystalized Scales from the Saltstone Basilisks at the Mirage Raceway, for Collin Mauren in Stormwind's Slaughtered Lamb) was taken in 06-ashenvale's Stormwind visit at about 25 and carried nine levels and four guides to the Raceway in 30-40/03. Collin stands in the Slaughtered Lamb beside Archmage Malin, whom 30-40/01's Mage Quarter stop visits at about 32, right before 30-40/03 crosses to the Raceway: the quest is taken there. The hand-in stays on 30-40/04's Stormwind stop."
-			},
-			{
-				"a": [
 					"turnin",
 					2972
 				],
@@ -6817,7 +6805,7 @@
 					1456
 				],
 				"faction": "Alliance",
-				"why": "Complete Karnitol's Satchel (1456 -> 1457) on the first Desolace visit (30-40/02) at Sar'theris Strand and turn in 1457 at Ironforge at the end of 30-40/05, retiring the second Desolace revisit (30-40/06b)."
+				"why": "Take and complete Karnitol's Satchel (1456 -> 1457) on the later Desolace visit (30-40/06b-desolace) at Sar'theris Strand so 1456 is not carried unworked across 30-40/02-06 and never leaks out of the quest log."
 			},
 			{
 				"a": [
@@ -6962,6 +6950,100 @@
 				],
 				"faction": "Horde",
 				"why": "30-40/03-stranglethorn-vale: finish The Vile Reef (629), Snapjaw Crocolisks (577) and Mosh'Ogg camp (569) before Headhunting (582) and Bloody Bone Necklaces (596) at Zul'Kunda so players enter Zul'Kunda higher and work the southern shore away from Nezzliok and Gan'zulah."
+			},
+			{
+				"a": [
+					"turnin",
+					344
+				],
+				"b": [
+					"accept",
+					94
+				],
+				"faction": "Alliance",
+				"why": "04-redridge-mountains: visit Brother Paxton (344 -> 345) in Northshire Abbey before riding south to Tower of Azora (94), cutting a 1,736-yd reversal.",
+				"issue": "-"
+			},
+			{
+				"a": [
+					"turnin",
+					347
+				],
+				"b": [
+					"turnin",
+					70
+				],
+				"faction": "Alliance",
+				"why": "05-duskwood: visit Brother Paxton (347 -> 346) in Northshire Abbey right after Goldshire and before Caretaker Folsom (70 -> 72) in Stormwind, cutting a ~2,000-yd Stormwind <-> Northshire reversal.",
+				"issue": "-"
+			},
+			{
+				"a": [
+					"task",
+					455
+				],
+				"b": [
+					"turnin",
+					455
+				],
+				"faction": "Alliance",
+				"why": "06-ashenvale: clear The Algaz Gauntlet (455) right after Thelgen Rock and turn it in at Valstag Ironjaw in Menethil Harbor, cutting the 5,081-yd 06-wetlands ping-pong.",
+				"issue": "-"
+			},
+			{
+				"a": [
+					"turnin",
+					5903
+				],
+				"b": [
+					"task",
+					5542,
+					3
+				],
+				"faction": "Alliance",
+				"why": "50-60/04-western-plaguelands: hand in Plagueland Termites (5903) before Frenzied Plaguehounds (5542.3) for level cushion, while deferring Termite Barrel (5904 -> 6389) onto the single Northridge Lumber Mill visit alongside Radley and Durgen (6023).",
+				"issue": "-"
+			},
+			{
+				"a": [
+					"turnin",
+					5904
+				],
+				"b": [
+					"turnin",
+					6389
+				],
+				"faction": "Alliance",
+				"why": "50-60/04-western-plaguelands: place the Termite Barrel (5904 -> 6389) on the single Northridge Lumber Mill visit alongside 6023/6025 and hand 6389 in at Chillwind Camp before flying to Stormwind.",
+				"issue": "-"
+			},
+			{
+				"a": [
+					"task",
+					89038,
+					1
+				],
+				"b": [
+					"task",
+					88812,
+					1
+				],
+				"faction": "Alliance",
+				"why": "50-60/03-winterspring: finish Mark of the Queen (89038) and Reclaiming Ravencrest (88812) on one single Ravencrest Monument visit before returning to Saria Fairmoon and Talrendis Point.",
+				"issue": "-"
+			},
+			{
+				"a": [
+					"turnin",
+					95786
+				],
+				"b": [
+					"turnin",
+					1052
+				],
+				"faction": "Alliance",
+				"why": "40-50/02-badlands: hand in Loremaster Dibbs (95786) and Raleigh the Devout (1052) during the Southshore stop instead of carrying both four more guides to 40-50/04-tanaris.",
+				"issue": "-"
 			}
 		],
 		"notes": [
@@ -6991,7 +7073,8 @@
 			"Alliance 1-30 fix pass (2026-11-20): Night Elf Darkshore now does the Cliffspring River sample (4762) and the turtle north of Bashal'Aran (4725), so on 03-darkshore's second loop a Night Elf walked from Auberdine up to the falls for the Beached Sea Turtle there (4727) and Fruit of the Sea's crab chunks (1138), back to Auberdine to hand them in, then north again to the bay wrecks, the Tower and the cave beside the same falls (flow audit: a 1,616-yard backtrack, about 3.2 km in all). For Night Elves the turtle (53.06,18.09, north of the falls; objects.json 176196) and the chunks (item 12237, from the bay's Reef Crawlers and Encrusted Tide Crawlers) are taken on the north loop and handed in on its last Auberdine stop; other races keep them on the second loop, where the falls are on their way (`only Dwarf,Gnome,Human,Skyborne` there). Hand edits.",
 			"Alliance 40-50 fix round 2 (0.4.0): Snuff and Dizzy's Eye (587, 576) point at the Bloodsail camp north of Booty Bay (28.0,70.5; Raiders and Mages 39-41) instead of the Wild Shore's 41-45 pirates; Un'Goro's petals and soil at the Lashers and Threshers (56.6,35.0; 48-50) and J.D. Collie's crystals at the clusters on the jungle's north-eastern edge (72.2,21.1; Lashers, young Diemetradons and Pterrordax 48-50), away from the Flayers, Trappers, Tar Lords and oozes (50-54). Stranglethorn's three top-ups (42.16 at Zul'Mamwe, 42.16 on the basilisks, 42.46 in Dustwallow) are replaced by one top-up to 44.4 on the Riverglades' first Eastsea camp (buccaneers and musketeers 41-43) before the pirates' second wave (43-45), right before the content that needs it. Un'Goro's 49.79 top-up, shown only to players under the plan, points at the eastern jungle's Lashers and Threshers (48-50) instead of the Pterrordax (50-52); Azshara's 50.4 top-up (Highborne Apparitions 45-46, four under the player) is gone. Riverglades: In Need of Relief (96125) is taken on Watcher Cornelius's first hand-in stop and Out in the Field (95329) on the Saving Sunnyglade hand-in, where their givers stand; Claire's catalyst is filled first on the Sunnyglade step. Hand edits.",
 			"Horde 40-60 route rework (2026-12-11, hand edits): cuts one-quest detours while keeping high-value chains through shorter batched travel and adding verified on-path quests so the solo route reaches 60 without a closing grind. 40-50/01 flies all classes straight Kargath -> Grom'gol (no Undercity hop for To Steal From Thieves 1164) and moves Venture Co. Mining (600) after Jungle Stalkers. 40-50/02 flies Stonard -> Grom'gol -> zeppelin Undercity (~6.9m vs 12.9m four-hop flight), keeping Apothecary Zinge's chain (232-864), Lines of Communication (2995), Yagyin's Digest (728), Undead riding and Undercity training, pins Marsh Oracles (1428.3) to Misty Reed Strand clear of level-50 Swamp Talkers, takes Dunemaul Dues (97530) in Steamwheedle Port, and turns in Lost Rigger Cove at Steamwheedle before Waterspring Field so Caliph Scorpidsting (2781) is met at 45+. 40-50/03 flies Orgrimmar -> Brackenwall for Dustwallow first, then hearths to Camp Mojache (bound in 02-feralas) for the Muisek hand-in and flies directly to Gadgetzan on 40-50/04. 40-50/04 adds Oasis (97540) and Gritty Business (97534), moves Noxious Lair (82) after Dunemaul/Tooga pinned to Centipaar Tunnelers (47-48), and pins Searing Gorge south of Lieutenant Skarresh. 40-50/05 adds Witch Doctor Ti'ik (98203) and The Swamp Talker (2623), moves Saltwater Snapjaws (7815) after first Revantusk hand-ins, and pins Blasted Lands boars to northern Ashmane Boar fields. 40-50/06 removes the two-quest Azshara Loh'atu stub (5535/5536 move to 50-60/02 so Azshara is one complete visit), keeps 4120 at Camp Mojache, and flies Orgrimmar -> Thunder Bluff -> Camp Mojache. 50-60/01 moves Super Sticky (4504) to Loop 2 pinned to Tar Beasts (50-51) and pins Diemetradon Scales (4503.1) to Diemetradons (51-52). 50-60/02 moves Dalson's Tears farmhouse (5058-5060, mobs 55-56) to 50-60/05, unifies all of Azshara (5535, 5536, 91488 Home on the Range, 91608 Gettin' Buzzed) in one pass, binds Orgrimmar before Splintertree Post (skipping Jes'rimon's Valormok bounce 3563), and pins Putrescent Wolf Organs (86577.2) to Felpaw Ravagers in Irontree Woods alongside 4120. 50-60/03 routes Bloodvenom -> Ratchet (Liv, Islen) -> Camp Mojache (4120) -> Evoroot & Gregan (3909/4041 Videre Elixir) -> Shadowprey -> Thunder Bluff (keeping all ~29.7k XP of 4120 + Linken while eliminating 50-60/04's TB -> Ratchet -> Orgrimmar bounce via hearth Orgrimmar and saving ~5.2m of flights), pins Yetis (3783) and Chimaeras (4809) to 53-55 spawns west of Lake Kel'Theril, and exits past level 54 so the Thunder Bluff bounce never fires. 50-60/05 removes the mid-EPL Tarren Mill flight ping-pong and consolidates Andorhal into a single visit at 55+ after Dalson's Tears (5058-5060), Writhing Haunt, Sorrow Hill (5142 Little Pamela) and Darrowshire, pinning Annals of Darrowshire (5154) to the south-west town hall doorway. 50-60/07 removes the level 59.72 grind and adds Shroud of the Winter Wilds (92859). Round 4 real-data pass: moves Riding at 40 in 40-50/01 to the Grom'gol stop after Booty Bay and Zul'Mamwe (level 40.2+ across all branches), removes hearth goals from 40-50/03 and 50-60/04 so the arrow decides, restores Thunder Bluff Paladin training in 40-50/02, and collects Blood Red Key (13140) on 50-60/05's Shadow Hold clear (at 55.7+) to activate 5202 -> 5203 -> 5204 -> 5385 (+23,350 quest XP, recordings: Horde 8-13/13 @med 55.5-56.4, Alliance 20-36/41 @med 55.5-56.3) so every Horde branch finishes above 60 on real data with zero grind.",
-			"Horde 30-40 route v2 (2026-12-11, hand edits): eliminates all 30-40 grind holds (156m -> 0.0m) and clears every actionable Horde 30-40 target, over, pack, mixed and elite danger flag (16 -> 0). 30-40/01-hillsbrad-foothills adds Scout Support -> Valuable Vantages (98094 -> 98095), Regthar Deathgate (1361), completes Infiltration (533) and Stone Tokens (556, pinned to 14.2,88.4..17.6,91.2 clear of Kirin Tor Enforcers and Kegan Darkmar), pins Helcular's Rod (552.1) to the lower cave mouth (Cave Yetis 30-31 clear of Hulking Mountain Lions), and runs Hammerfall's Northfold Manor (671, pinned NW clear of Singer) before Plains Creepers (97539) and Ward Restocking (92519). 30-40/02-thousand-needles drops the level-32 hold, defers Southern Flats (1175.2/3, 1147, 1148), Kodo Roundup (5561) and Other Fish to Fry (6143) to 30-40/04, and orders Sceptre of Light (5741) after Sargeron at 32+. 30-40/03-stranglethorn-vale drops the level-35 hold, adds Parts for Kravel (1112), pins Lake Nazferiti (213.1), Bloodscalp Ears (189.1), Zimmix (97328/97329) and The Vile Reef (629.1, outer western reef clear of Gazban), moves level 35-37 Stranglethorn and Swamp loops into 30-40/05's Grom'gol opener at 35+, and defers level 36-38 northern Stranglethorn (570, 582, 596, 97453, plus 192/188 work) to 40-50/01. 30-40/04-dustwallow-marsh runs Ratchet -> Crossroads (1361 -> 1362) -> Gadgetzan -> Southern Flats & Mirage Raceway (1175.2/3, 1147, 1148, 1112 -> 1114 -> 1115) -> Dustwallow Marsh (making Theramore Docks 1202 required and pinned to outer east pilings 71.8,51.2, pinning Mirefin 1177.1, Darkfang 1322.1, Infiltrators 1201.1 and Darkmist 1206.1, making Stinky's Escape 1270 all-class at 36+, adding The Black Shield 1276) -> direct flight Brackenwall -> Shadowprey -> Desolace II (pinning Valley of Spears 93225/1366, adding Bodyguard for Hire 5821, skipping over-level 5381/5581/6134/6027 at 0m grind). 30-40/05-arathi-highlands opens via Grom'gol at 35+ for Lashtail Raptors (195/568), Gurubashi Legends (95748), Enemies in the Water (95773), Snapjaws (577), Mosh'Ogg (569), Kurzen (97047 -> 97048), Kravel's Rumormonger -> Dream Dust (1115 -> 1116) and Swamp of Sorrows (93429, 93430, 1389, 1393, Stonard FP, 1418), then takes the Grom'gol -> Undercity zeppelin for 495, 1164 (turned in at Undercity before Faldir's Cove), Alterac (544.2 pinned clear of Arcane Sentry, 553 Helcular's Revenge), Arathi, and Faldir's Cove (666.1 pinned western sea floor clear of Prince Nazjak, 79677 optional & pinned, skipping over-level 662/664). 30-40/06-badlands turns in Neeka Bloodscar (1418), orders coyotes/buzzards/ogres and Jarkal (2258, 2258.3 pinned western flats) before Rock Elementals (711) and Stonevault troggs (1108) at 38+. 40-50/01-stranglethorn-vale carries Wave-1 seam steps for deferred 570 -> 572, 582 -> 584, 596, 97453 and catch-up guards on 95748, 195, 1389 and 1393."
+			"Horde 30-40 route v2 (2026-12-11, hand edits): eliminates all 30-40 grind holds (156m -> 0.0m) and clears every actionable Horde 30-40 target, over, pack, mixed and elite danger flag (16 -> 0). 30-40/01-hillsbrad-foothills adds Scout Support -> Valuable Vantages (98094 -> 98095), Regthar Deathgate (1361), completes Infiltration (533) and Stone Tokens (556, pinned to 14.2,88.4..17.6,91.2 clear of Kirin Tor Enforcers and Kegan Darkmar), pins Helcular's Rod (552.1) to the lower cave mouth (Cave Yetis 30-31 clear of Hulking Mountain Lions), and runs Hammerfall's Northfold Manor (671, pinned NW clear of Singer) before Plains Creepers (97539) and Ward Restocking (92519). 30-40/02-thousand-needles drops the level-32 hold, defers Southern Flats (1175.2/3, 1147, 1148), Kodo Roundup (5561) and Other Fish to Fry (6143) to 30-40/04, and orders Sceptre of Light (5741) after Sargeron at 32+. 30-40/03-stranglethorn-vale drops the level-35 hold, adds Parts for Kravel (1112), pins Lake Nazferiti (213.1), Bloodscalp Ears (189.1), Zimmix (97328/97329) and The Vile Reef (629.1, outer western reef clear of Gazban), moves level 35-37 Stranglethorn and Swamp loops into 30-40/05's Grom'gol opener at 35+, and defers level 36-38 northern Stranglethorn (570, 582, 596, 97453, plus 192/188 work) to 40-50/01. 30-40/04-dustwallow-marsh runs Ratchet -> Crossroads (1361 -> 1362) -> Gadgetzan -> Southern Flats & Mirage Raceway (1175.2/3, 1147, 1148, 1112 -> 1114 -> 1115) -> Dustwallow Marsh (making Theramore Docks 1202 required and pinned to outer east pilings 71.8,51.2, pinning Mirefin 1177.1, Darkfang 1322.1, Infiltrators 1201.1 and Darkmist 1206.1, making Stinky's Escape 1270 all-class at 36+, adding The Black Shield 1276) -> direct flight Brackenwall -> Shadowprey -> Desolace II (pinning Valley of Spears 93225/1366, adding Bodyguard for Hire 5821, skipping over-level 5381/5581/6134/6027 at 0m grind). 30-40/05-arathi-highlands opens via Grom'gol at 35+ for Lashtail Raptors (195/568), Gurubashi Legends (95748), Enemies in the Water (95773), Snapjaws (577), Mosh'Ogg (569), Kurzen (97047 -> 97048), Kravel's Rumormonger -> Dream Dust (1115 -> 1116) and Swamp of Sorrows (93429, 93430, 1389, 1393, Stonard FP, 1418), then takes the Grom'gol -> Undercity zeppelin for 495, 1164 (turned in at Undercity before Faldir's Cove), Alterac (544.2 pinned clear of Arcane Sentry, 553 Helcular's Revenge), Arathi, and Faldir's Cove (666.1 pinned western sea floor clear of Prince Nazjak, 79677 optional & pinned, skipping over-level 662/664). 30-40/06-badlands turns in Neeka Bloodscar (1418), orders coyotes/buzzards/ogres and Jarkal (2258, 2258.3 pinned western flats) before Rock Elementals (711) and Stonevault troggs (1108) at 38+. 40-50/01-stranglethorn-vale carries Wave-1 seam steps for deferred 570 -> 572, 582 -> 584, 596, 97453 and catch-up guards on 95748, 195, 1389 and 1393.",
+			"Alliance 1-60 route-flow and quest-lifecycle audit (2026-12-15): eliminated cross-zone flight bounces (50-60/03-winterspring Pass 2 Felwood flight bounce, 50-60/04-wpl 4441/4442 Astranaar bounce and 5163 3-flight detour, 40-50/06-searing-gorge 3371 Ironforge -> Thorium Point bounce, 40-50/01-stv 1112 Mirage Raceway bounce and 670/667 Refuge Pointe bounce), consolidated repeated zone/hub trips (06-ashenvale 455, 05-duskwood 347->346, 04-redridge 344->345, 03-darkshore Buzzbox 1001/1002 & Auberdine hub loops, 30-40/02-desolace Gelkis reversal & optional 5821, 30-40/06-badlands un-deferred Agmond's End 1108/739/97617, 40-50/01b-riverglades Gelinda order, 40-50/02-badlands Southshore 95786/1052, 40-50/03-feralas -> 50-60/02-felwood 7733 move, 50-60/03-winterspring single Ravencrest visit & dropped 5534, 50-60/04-wpl single Northridge Termite Barrel visit), cut premature quest-log hoards (689, 173, 1132 dup, 505/564/659/92432, 690, 188/192, 3362/5863/3022/82, 88809/88821/89013; kept 634 at 06-wetlands Dun Modr and 1106 at 30-40/03-ashenvale Raceway to avoid extra detours), and cleared all four Alliance never-handed quest-log leaks (1078, 1456, 4283, 5163)."
 		],
 		"never": [
 			{
@@ -9412,6 +9495,26 @@
 			{
 				"q": 706,
 				"why": "Fiery Blaze Enchantments (Alliance 40-50/01-stranglethorn-vale, Hammertoe's Digsite) was a required accept whose only work, the Black Drake's Heart (a 2% drop from the Badlands' Scalding Whelps and Scorched Guardians), and its hand-in to Sigrun Ironhew are optional, so players carried it unfinished out of the Badlands. The accept is optional too."
+			},
+			{
+				"q": 1078,
+				"faction": "Alliance",
+				"why": "Alliance route-flow audit: Retrieval for Mauren (1078, level 26) is accepted optionally in 30-40/01-hillsbrad-foothills to match its optional scale collection in 30-40/03-ashenvale so solo players never carry a dead slot."
+			},
+			{
+				"q": 1456,
+				"faction": "Alliance",
+				"why": "Alliance route-flow audit: The Karnitol Shipwreck (1456) accept is marked optional at Nijel's Point in 30-40/06b-desolace to match its optional naga satchel drop and turn-in."
+			},
+			{
+				"q": 4283,
+				"faction": "Alliance",
+				"why": "Alliance route-flow audit: FIFTY! YEP! (4283) accept is marked optional at Morgan's Vigil in 50-60/01-burning-steppes to match its optional 50-medallion worg loop so solo players never carry a dead slot to 60."
+			},
+			{
+				"q": 5821,
+				"faction": "Alliance",
+				"why": "Alliance route-flow audit: Bodyguard for Hire (5821) on Cork Gizelton's wandering Desolace caravan is marked fully optional and moved north of Smeed Scrabblescrew in 30-40/02-desolace so players never stall waiting on the caravan."
 			}
 		],
 		"group": [
@@ -12912,15 +13015,6 @@
 				"reason": "Mount Hyjal (both factions): Arch Absolution (level 60, 3,300 XP) follows Cleansing Winds and wards Archimonde's remains (70.7,40.5) with Marn's incense, non-combat and clear of elites. Players' recordings (to 2026-12-11): 44 people handed it in solo with 0 abandons (22 Alliance at median 59.8, 22 Horde at median 59.5)."
 			},
 			{
-				"q": 161,
-				"after": [
-					"turnin",
-					199
-				],
-				"reason": "A Dark Threat Looms (161, 1,350 XP, zero combat): taken from Chief Engineer Hinderweir VII right after 199 on 03-loch-modan and handed to Ashlan Stonesmirk in Dun Modr on 06-wetlands (players' recordings: 39 completions).",
-				"issue": "-"
-			},
-			{
 				"q": 686,
 				"after": [
 					"turnin",
@@ -12963,15 +13057,6 @@
 					1465
 				],
 				"reason": "Strange Alliance (1382, 2,050 XP + Magram kills): taken from Captain Pentigast in Nijel's Point, worked on the north-west edge of Magram Village (32-34 scouts/wranglers) and handed to Uthek the Wise in Gelkis Village on Desolace's first visit (30-40/02) for extra mid-30s XP.",
-				"issue": "-"
-			},
-			{
-				"q": 1384,
-				"after": [
-					"turnin",
-					1382
-				],
-				"reason": "Raid on the Kolkar (1384, 2,550 XP): taken from Uthek the Wise right after Strange Alliance (1382), Crude Charms gathered with the Kolkar Village step in 30-40/02-desolace, and handed in at Gelkis Village on 30-40/06b-desolace.",
 				"issue": "-"
 			},
 			{
@@ -13060,11 +13145,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 95753,
-				"reason": "Alliance 40-50 route rework: Challenge of the Desert Wolf (1,950 XP, 6 Alliance takes in recordings at 48-50): non-combat Odd Totem run right between Sandsorrow Watch and the Broken Pillar in 40-50/04-tanaris.",
-				"issue": "-"
-			},
-			{
 				"q": 2944,
 				"after": [
 					"turnin",
@@ -13095,7 +13175,7 @@
 			},
 			{
 				"q": 7733,
-				"reason": "Alliance 40-50 route rework: Improved Quality (4,400 XP + kills, 27 completions in recordings): lifted from skip and placed after Isle of Dread on 40-50/03-feralas at 46.1+, pinned to the outer western Rage Scar Yetis (5296, level 46-47 at 52.4,29.7, 113 yd clear of the inner-cave Elder Rage Scars 48-49).",
+				"reason": "Alliance 40-60 route flow: Improved Quality (4,400 XP + kills, 27 completions in recordings): worked on 50-60/02-felwood's Feralas loop right after Gregan Brewspewer (at 51+, well above the 46-47 outer Rage Scar Yetis at 52.4,29.7), accepting from Pratt McGrubben on Feathermoon arrival and turning in on the return boat.",
 				"issue": "#1999"
 			},
 			{
@@ -13166,11 +13246,6 @@
 			{
 				"q": 4864,
 				"reason": "Alliance 50-60 rework: Enraged Wildkin (32 recorded Alliance hand-ins) moves to 06-silithus's Everlook loop at 58.3+ where the Mazthoril owlbeasts are at level.",
-				"issue": "-"
-			},
-			{
-				"q": 5163,
-				"reason": "Alliance 50-60 rework: Are We There, Yeti? part 3 (17 recorded Alliance hand-ins, zero combat) scares Legacki, Sprinkle and Quixxil on 06-silithus's Everlook -> Gadgetzan -> Un'Goro -> Everlook loop. | Re-included in the 1-60 route rework (2026-12-12): picked up on 50-60/04-western-plaguelands' Everlook stop (scaring Legacki there) and finished across 06-silithus' existing Gadgetzan, Marshal's Refuge and Everlook stops. [Supersedes prior skip: Alliance 50-60 rework (2026-12-11): Are We There, Yeti? part 3 (5163) requires an extra Silithus -> Everlook flyback for one turn-in (7,750 XP, well below the band XP/min average), so the chain stops cleanly at Pristine Yeti Horns (977) in Everlook.]",
 				"issue": "-"
 			},
 			{
@@ -14280,6 +14355,67 @@
 				"faction": "Horde",
 				"reason": "Horde 30-40 route v2 (2026-12-11): Drowned Sorrows (664) asks for level 39-40 Daggerspine Sorceresses on the zero-grind Arathi pass (37.0); left out.",
 				"issue": "-"
+			},
+			{
+				"q": 1057,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Reclaiming the Charred Vale (1057, level 27) was carried eight guides from 06-ashenvale to 30-40/02-desolace where it turned grey and forced a Stonetalon Peak detour; dropped."
+			},
+			{
+				"q": 161,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: A Dark Threat Looms (161, level 18) was carried six guides from 03-loch-modan to 06-wetlands where it turned grey; dropped."
+			},
+			{
+				"q": 1112,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Parts for Kravel (1112-1117) forced a solitary Theramore -> Gadgetzan -> Mirage Raceway -> Hearth detour at the start of 40-50/01-stranglethorn-vale; left out."
+			},
+			{
+				"q": 670,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Sunken Treasure part 5 (670) and Death From Below (667) forced a second Thelsamar -> Refuge Pointe flight-and-ride detour in 40-50/02-badlands; Faldir's Cove stops at 669."
+			},
+			{
+				"q": 667,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Death From Below (667) skipped with 670 to remove the second Refuge Pointe detour in 40-50/02-badlands."
+			},
+			{
+				"q": 1384,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Raid on the Kolkar (1384) caused a 3,271-yd Gelkis Village reversal in 30-40/02-desolace and a four-guide carry; 1382 now hands in on 30-40/06b-desolace without taking 1384."
+			},
+			{
+				"q": 3371,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Dwarven Justice (3371) forced a solitary Ironforge -> Thorium Point -> Nethergarde Keep flight bounce into the Slag Pit with no solo follow-up; dropped."
+			},
+			{
+				"q": 5534,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Kim'jael's \"Missing\" Equipment (5534) forced a 3,750-yd Shattered Strand <-> Kim'jael reversal in 50-60/03-winterspring; dropped."
+			},
+			{
+				"q": 5163,
+				"faction": "Alliance",
+				"reason": "Alliance route-flow audit: Are We There, Yeti? part 3 (5163) forced a three-flight Gadgetzan / Marshal's Refuge / Silithus -> Everlook flyback at the end of 50-60/06-silithus; dropped."
+			},
+			{
+				"q": 1063,
+				"faction": "Horde",
+				"reason": "The Barrens / Stonetalon: once 05-stonetalon-mountains dropped its Thunder Bluff detour, The Elder Crone (1063 -> 1064 -> 1065) rode the quest log across five guides until 30-40/01-hillsbrad-foothills at level 30 where the level-18 chain was grey, and 1067 -> 1086 became unreachable. Dropped from the solo route."
+			},
+			{
+				"q": 1418,
+				"faction": "Horde",
+				"reason": "Swamp of Sorrows / Badlands: 30-40/05-arathi-highlands now heads straight from Orgrimmar to the Undercity and Tarren Mill without a Stonard detour, and Report to Helgrum (1420) has no prerequisite."
+			},
+			{
+				"q": 95753,
+				"faction": "Alliance",
+				"reason": "Challenge of the Desert Wolf (95753) is a Shaman-only class quest (classes mask 64 in forever-db/data/quest.jsonl); it was included in the Alliance 40-50 Tanaris route without a class gate and sent non-Shamans to Odd Totem.",
+				"issue": "#6560"
 			}
 		],
 		"revert": [
@@ -18556,6 +18692,486 @@
 				],
 				"faction": "Alliance",
 				"why": "Alliance 1-32 pass (nightelf/02-darkshore): turn in the second-loop Darkshore quests in Auberdine (985, 4813, 2138, 4762, 4728, 4725) to reach level 15+ before taking on Anaya Dawnrunner (963, level 16), raising the step guard from level 14.5 to level 15."
+			},
+			{
+				"a": [
+					"accept",
+					95774
+				],
+				"b": [
+					"accept",
+					1528
+				],
+				"faction": "Horde",
+				"why": "The Barrens (02-the-barrens): every Horde branch is over level 20 at the Crossroads after Agama'gor; taking the level-20 Orgrimmar/Thunder Bluff training trip right after Crossroads (accept 95774) and before Ratchet and Northwatch Hold lets Shamans meet Islen Waterseer on the walk to Northwatch without a double Ratchet flight."
+			},
+			{
+				"a": [
+					"accept",
+					1530
+				],
+				"b": [
+					"task",
+					891
+				],
+				"faction": "Horde",
+				"why": "The Barrens (02-the-barrens): Shamans visit Islen Waterseer on the walk south from Ratchet to Northwatch Hold after training at level 20."
+			},
+			{
+				"a": [
+					"turnin",
+					913
+				],
+				"b": [
+					"accept",
+					6541
+				],
+				"faction": "Horde",
+				"why": "The Barrens (02-the-barrens): pick up Report to Kadrak (6541) on the final Crossroads stop instead of carrying it across five earlier Crossroads visits."
+			},
+			{
+				"a": [
+					"turnin",
+					408
+				],
+				"b": [
+					"turnin",
+					1471
+				],
+				"faction": "Horde",
+				"why": "Tirisfal Glades (undead/01-tirisfal-glades): turn in Brill quests before the Undercity class stop so Warlocks, Priests and Mages continue straight south into Silverpine Forest without backtracking to Brill."
+			},
+			{
+				"a": [
+					"turnin",
+					98093
+				],
+				"b": [
+					"task",
+					843
+				],
+				"faction": "Horde",
+				"why": "The Barrens (04-the-barrens): hand Field to Clear (98093) back to Sulhasa in her tree on the way south to Bael Modan instead of backtracking past her after Bael Modan."
+			},
+			{
+				"a": [
+					"turnin",
+					1153
+				],
+				"b": [
+					"turnin",
+					1131
+				],
+				"faction": "Horde",
+				"why": "Ashenvale & Thousand Needles (07-ashenvale): fly Freewind Post -> Camp Taurajo (1153) -> Thunder Bluff (1131, 5062) without bouncing back north to Splintertree Post and south again to Camp Taurajo."
+			},
+			{
+				"a": [
+					"turnin",
+					1131
+				],
+				"b": [
+					"accept",
+					1136
+				],
+				"faction": "Horde",
+				"why": "Thunder Bluff (30-40/04-dustwallow-marsh): defer Frostmaw (1136) from 07-ashenvale to Melor Stonehoof on 30-40/04 right before 30-40/05-arathi-highlands, freeing a quest-log slot across four guides."
+			},
+			{
+				"a": [
+					"task",
+					97539
+				],
+				"b": [
+					"turnin",
+					672
+				],
+				"faction": "Horde",
+				"why": "Arathi Highlands (30-40/01-hillsbrad-foothills): combine Highland Striders (672) and Plains Creepers (97539) into one southern loop out of Hammerfall."
+			},
+			{
+				"a": [
+					"task",
+					92519
+				],
+				"b": [
+					"task",
+					671
+				],
+				"faction": "Horde",
+				"why": "Arathi Highlands (30-40/01-hillsbrad-foothills): visit Go'shek Farm (92519) on the ride west to Northfold Manor (671) so Hammerfall runs in two loops instead of four."
+			},
+			{
+				"a": [
+					"turnin",
+					495
+				],
+				"b": [
+					"accept",
+					544
+				],
+				"faction": "Horde",
+				"why": "Hillsbrad Foothills (30-40/05-arathi-highlands): accept Prison Break In (544) on the Tarren Mill stop right before working it instead of carrying it across four guides from 30-40/01."
+			},
+			{
+				"a": [
+					"turnin",
+					495
+				],
+				"b": [
+					"accept",
+					93680
+				],
+				"faction": "Horde",
+				"why": "Hillsbrad Foothills (30-40/05-arathi-highlands): accept Key to the City (93680) on the Tarren Mill stop right before working it instead of carrying it from 30-40/01."
+			},
+			{
+				"a": [
+					"turnin",
+					495
+				],
+				"b": [
+					"accept",
+					676
+				],
+				"faction": "Horde",
+				"why": "Hillsbrad Foothills (30-40/05-arathi-highlands): accept The Hammer May Fall (676) on the Tarren Mill stop right before Arathi instead of carrying it from 30-40/01."
+			},
+			{
+				"a": [
+					"turnin",
+					1114
+				],
+				"b": [
+					"accept",
+					1106
+				],
+				"faction": "Horde",
+				"why": "Thousand Needles (30-40/04-dustwallow-marsh): accept Martek the Exiled (1106) from Fizzle Brassbolts on the second Mirage Raceway visit instead of carrying it from 30-40/02."
+			},
+			{
+				"a": [
+					"turnin",
+					79229
+				],
+				"b": [
+					"task",
+					1434
+				],
+				"faction": "Horde",
+				"why": "Desolace (30-40/02-thousand-needles): hand Highway Robbery (79229) to Bibbly F'utzbuckle at Kormek's Hut on the walk north-east to Sargeron instead of passing him and returning."
+			},
+			{
+				"a": [
+					"turnin",
+					629
+				],
+				"b": [
+					"turnin",
+					575
+				],
+				"faction": "Horde",
+				"why": "Stranglethorn Vale (30-40/03-stranglethorn-vale): loot The Vile Reef tablet (629) and turn it in at Grom'gol before flying once to Booty Bay, eliminating two flights."
+			},
+			{
+				"a": [
+					"turnin",
+					195
+				],
+				"b": [
+					"accept",
+					192
+				],
+				"faction": "Horde",
+				"why": "Stranglethorn Vale (40-50/01-stranglethorn-vale): accept Panther Mastery (192) at Nesingwary's camp right before killing Shadowmaw Panthers instead of carrying it from 30-40/03."
+			},
+			{
+				"a": [
+					"turnin",
+					195
+				],
+				"b": [
+					"accept",
+					188
+				],
+				"faction": "Horde",
+				"why": "Stranglethorn Vale (40-50/01-stranglethorn-vale): accept Tiger Mastery (188) at Nesingwary's camp right before killing Sin'Dall instead of carrying it from 30-40/03."
+			},
+			{
+				"a": [
+					"turnin",
+					711
+				],
+				"b": [
+					"accept",
+					568
+				],
+				"faction": "Horde",
+				"why": "Eastern Kingdoms (30-40/05 -> 40-50/01): send 30-40/05 straight from Orgrimmar to Undercity, Alterac, Arathi and Badlands, and fold northern Stranglethorn (568, 569, 95748, 95773, 97047) and Swamp of Sorrows (1116, 93429, 93430, 1389, 1393) into 40-50/01."
+			},
+			{
+				"a": [
+					"turnin",
+					1164
+				],
+				"b": [
+					"accept",
+					232
+				],
+				"faction": "Horde",
+				"why": "Undercity (40-50/02-feralas): turn in To Steal From Thieves (1164) on the regular Undercity stop instead of flying Hammerfall -> Undercity -> Hammerfall mid-Arathi."
+			},
+			{
+				"a": [
+					"turnin",
+					97884
+				],
+				"b": [
+					"accept",
+					232
+				],
+				"faction": "Horde",
+				"why": "Undercity (40-50/02-feralas): turn in Armory of Sunnyglade (97884) to Mirelle Tremayne on the first Undercity stop after Riverglades instead of carrying it four more guides."
+			},
+			{
+				"a": [
+					"turnin",
+					584
+				],
+				"b": [
+					"accept",
+					2932
+				],
+				"faction": "Horde",
+				"why": "Stranglethorn Vale (40-50/02-feralas): defer Grim Message (2932) from 40-50/01 to Nimboya on 40-50/02's Grom'gol stop after Bloodscalp Clan Heads."
+			},
+			{
+				"a": [
+					"turnin",
+					1116
+				],
+				"b": [
+					"accept",
+					580
+				],
+				"faction": "Horde",
+				"why": "Stranglethorn Vale (40-50/02-feralas): defer Whiskey Slim's Lost Grog (580) from 40-50/01 to Booty Bay on 40-50/02 right before heading to the Hinterlands."
+			},
+			{
+				"a": [
+					"turnin",
+					95326
+				],
+				"b": [
+					"turnin",
+					699
+				],
+				"faction": "Horde",
+				"why": "Stranglethorn Vale (40-50/02-feralas): fly to Booty Bay first for Ruzzgot (95295 -> 95322 -> 95325), work Lake Nazferiti on the Grom'gol loop, turn in 95326 -> 95327 on the Booty Bay return, and turn in 573 on the Stonard -> Grom'gol zeppelin stop."
+			},
+			{
+				"a": [
+					"turnin",
+					3123
+				],
+				"b": [
+					"accept",
+					7734
+				],
+				"faction": "Horde",
+				"why": "Feralas (40-50/06-azshara): defer Improved Quality (7734) from 40-50/02 to Jangdor Swiftstrider on 40-50/06's Camp Mojache arrival right before working the Rage Scar yetis."
+			},
+			{
+				"a": [
+					"turnin",
+					992
+				],
+				"b": [
+					"accept",
+					2781
+				],
+				"faction": "Horde",
+				"why": "Tanaris (40-50/04-tanaris): defer Caliph Scorpidsting (2781), Andre Firebeard (2875), Dunemaul Dues (97530) and Gadgetzan Water Survey (992) from 40-50/02 to 40-50/04 where they are worked."
+			},
+			{
+				"a": [
+					"turnin",
+					2782
+				],
+				"b": [
+					"accept",
+					4293
+				],
+				"faction": "Horde",
+				"why": "Undercity (40-50/05-the-hinterlands): turn in completed Rin'ji's Secret (2782 -> 8273), Lines of Communication (2995) and Return to Apothecary Zinge (864) on the Hinterlands guide's Undercity stop instead of carrying them five guides to 50-60/04."
+			},
+			{
+				"a": [
+					"turnin",
+					2995
+				],
+				"b": [
+					"accept",
+					4293
+				],
+				"faction": "Horde",
+				"why": "Undercity (40-50/05-the-hinterlands): hand in Lines of Communication (2995) at Oran Snakewrithe on the Undercity stop right after Highvale."
+			},
+			{
+				"a": [
+					"turnin",
+					864
+				],
+				"b": [
+					"accept",
+					4293
+				],
+				"faction": "Horde",
+				"why": "Undercity (40-50/05-the-hinterlands): hand in Return to Apothecary Zinge (864) right beside Chemists Fuely and Cuely in the Apothecarium."
+			},
+			{
+				"a": [
+					"turnin",
+					3129
+				],
+				"b": [
+					"accept",
+					3362
+				],
+				"faction": "Horde",
+				"why": "Tanaris (40-50/06-azshara): defer Thistleshrub Valley (3362) and The Dunemaul Compound (5863) from 40-50/04 to 40-50/06's Gadgetzan stop right before working them."
+			},
+			{
+				"a": [
+					"turnin",
+					3129
+				],
+				"b": [
+					"accept",
+					5863
+				],
+				"faction": "Horde",
+				"why": "Tanaris (40-50/06-azshara): defer The Dunemaul Compound (5863) from 40-50/04 to 40-50/06's Gadgetzan stop right before working it."
+			},
+			{
+				"a": [
+					"turnin",
+					8465
+				],
+				"b": [
+					"turnin",
+					3908
+				],
+				"faction": "Horde",
+				"why": "Felwood & Winterspring (50-60/02-felwood): complete Deadwood of the North (8461 -> 8465) at Nafien and turn in to Salfa on entry into Winterspring, eliminating 50-60/03's 2,888-yd backtrack from Everlook."
+			},
+			{
+				"a": [
+					"turnin",
+					3563
+				],
+				"b": [
+					"task",
+					91500
+				],
+				"faction": "Horde",
+				"why": "Azshara (50-60/04-azshara): complete Magus Rimtori (91500 -> 91531) on the first Valormok stop at level 54+ instead of flying back from Everlook a second time."
+			},
+			{
+				"a": [
+					"turnin",
+					87346
+				],
+				"b": [
+					"turnin",
+					5085
+				],
+				"faction": "Horde",
+				"why": "Felwood & Winterspring (50-60/04-azshara): kill Chieftain Bloodmaw (87346) right after accepting it from Gorn One Eye instead of crossing Timbermaw Hold a second time."
+			},
+			{
+				"a": [
+					"turnin",
+					6390
+				],
+				"b": [
+					"accept",
+					8276
+				],
+				"faction": "Horde",
+				"why": "Orgrimmar (50-60/05-eastern-plaguelands): defer Taking Back Silithus (8276) from 50-60/04 to 50-60/05's Orgrimmar hearth stop."
+			},
+			{
+				"a": [
+					"turnin",
+					4985
+				],
+				"b": [
+					"task",
+					5233
+				],
+				"faction": "Horde",
+				"why": "Western Plaguelands (50-60/05-eastern-plaguelands): clear Writhing Haunt Cauldron (5233 -> 5234) right outside Mulgris's farmhouse instead of backtracking 1,821 yd from Andorhal."
+			},
+			{
+				"a": [
+					"task",
+					5901
+				],
+				"b": [
+					"accept",
+					6164
+				],
+				"faction": "Horde",
+				"why": "Eastern Plaguelands (50-60/05-eastern-plaguelands): finish Augustus' Receipt Book (6164) in Terrordale right after Plague Termites instead of swinging back from Caer Darrow."
+			},
+			{
+				"a": [
+					"turnin",
+					5086
+				],
+				"b": [
+					"accept",
+					3912
+				],
+				"faction": "Horde",
+				"why": "Winterspring (50-60/07-felwood): defer Meet at the Grave (3912) from 50-60/04 to Donova Snowden in 50-60/07 right before Silithus."
+			},
+			{
+				"a": [
+					"accept",
+					969
+				],
+				"b": [
+					"turnin",
+					4741
+				],
+				"faction": "Horde",
+				"why": "Winterspring & Felwood (50-60/07-felwood): pick up A Little Luck / Luck Be With You (6606 / 969) in Everlook on entry before flying to Bloodvenom Post, eliminating the 4,672-yd Everlook backtrack."
+			},
+			{
+				"a": [
+					"turnin",
+					3913
+				],
+				"b": [
+					"turnin",
+					4494
+				],
+				"faction": "Horde",
+				"why": "Tanaris (50-60/06-silithus): hand A Grave Situation (3913 -> 3914) in at the graveyard right after Gaeriyan before riding into Gadgetzan."
+			},
+			{
+				"a": [
+					"accept",
+					8318
+				],
+				"b": [
+					"task",
+					8280
+				],
+				"faction": "Horde",
+				"why": "Silithus (50-60/06-silithus): accept Secret Communication (8318) and Dearest Natalia (8304) on the first Cenarion Hold stop so texts drop naturally during the Twilight camp clears."
 			}
 		],
 		"leftout": [
@@ -19327,15 +19943,9 @@
 				"issue": "-"
 			},
 			{
-				"q": 1117,
-				"guide": "forever/alliance/40-50/05-the-hinterlands",
-				"reason": "Rumors for Kravel (1117) needs Dream Dust in the Swamp (1116) from 40-50/01-stranglethorn-vale and is gated with when turnedin 1116 so fresh starters skip it cleanly.",
-				"issue": "-"
-			},
-			{
 				"q": 1188,
 				"guide": "forever/alliance/40-50/07-un-goro-crater",
-				"reason": "Safety First (1188) needs Razzeric's Tweaking (1187) from 40-50/04-tanaris and is gated with when onquest 1187,1117 so fresh starters skip it cleanly.",
+				"reason": "Safety First (1188) needs Razzeric's Tweaking (1187) from 40-50/04-tanaris and is gated with when onquest 1187 so fresh starters skip it cleanly.",
 				"issue": "-"
 			},
 			{
@@ -19467,25 +20077,19 @@
 			{
 				"q": 88809,
 				"guide": "forever/alliance/50-60/03-winterspring",
-				"reason": "Alliance 50-60 v2: Preserving Eldarath (88809) follows Slay the Spitelash (88807) from 40-50/04-tanaris (which already accepts 88809); the catch-up step on 03-winterspring is gated with when turnedin 88807 so fresh starters skip it cleanly.",
+				"reason": "Preserving Eldarath (88809) follows Slay the Spitelash (88807) from 40-50/04-tanaris and is now accepted on 50-60/03-winterspring's Talrendis Point arrival (gated with when turnedin 88807) instead of filling the quest log for five guides.",
 				"issue": "-"
 			},
 			{
 				"q": 88821,
 				"guide": "forever/alliance/50-60/03-winterspring",
-				"reason": "Alliance 50-60 v2: Making Contact (88821) follows Slay the Spitelash (88807) from 40-50/04-tanaris (which already accepts 88821); the catch-up step on 03-winterspring is gated with when turnedin 88807 so fresh starters skip it cleanly.",
+				"reason": "Making Contact (88821) follows Slay the Spitelash (88807) from 40-50/04-tanaris and is now accepted on 50-60/03-winterspring's Talrendis Point arrival (gated with when turnedin 88807) instead of filling the quest log for five guides.",
 				"issue": "-"
 			},
 			{
 				"q": 89013,
 				"guide": "forever/alliance/50-60/03-winterspring",
-				"reason": "Alliance 50-60 v2: Gettin' Buzzed (89013) follows Home on the Range (89001) from 40-50/04-tanaris (which already accepts 89013); the catch-up step on 03-winterspring is gated with when turnedin 89001 so fresh starters skip it cleanly.",
-				"issue": "-"
-			},
-			{
-				"q": 5163,
-				"guide": "forever/alliance/50-60/04-western-plaguelands",
-				"reason": "Alliance 50-60 v2: Are We There, Yeti? part 3 (5163) follows part 2 (977) from 03-winterspring, scares Legacki on 04-western-plaguelands' pre-Hyjal Everlook sweep and finishes on 06-silithus; characters without 977 skip it cleanly via when complete 977.",
+				"reason": "Gettin' Buzzed (89013) follows Home on the Range (89001) from 40-50/04-tanaris and is now accepted on 50-60/03-winterspring's Talrendis Point arrival (gated with when turnedin 89001) instead of filling the quest log for five guides.",
 				"issue": "-"
 			},
 			{
@@ -19528,18 +20132,6 @@
 				"q": 3788,
 				"guide": "forever/alliance/50-60/02-felwood",
 				"reason": "Alliance 50-60 v2: Jonespyre's Request (3788) follows Morrowgrain Research (3781) on 02-felwood's Feathermoon stop; characters without 3781 skip it cleanly via when turnedin 3781.",
-				"issue": "-"
-			},
-			{
-				"q": 4441,
-				"guide": "forever/alliance/50-60/04-western-plaguelands",
-				"reason": "Alliance 50-60 v2: Felbound Ancients (4441) follows Flute of Xavaric (939) on 04-western-plaguelands' pre-Hyjal Felwood/Darnassus sweep; characters without 4906/939 skip it cleanly.",
-				"issue": "-"
-			},
-			{
-				"q": 4442,
-				"guide": "forever/alliance/50-60/04-western-plaguelands",
-				"reason": "Alliance 50-60 v2: Purified! (4442) follows Felbound Ancients (4441) on 04-western-plaguelands' pre-Hyjal Felwood/Darnassus sweep; characters without 4441 skip it cleanly via when complete 4441.",
 				"issue": "-"
 			},
 			{
@@ -19597,14 +20189,80 @@
 			},
 			{
 				"q": 3912,
-				"guide": "forever/horde/50-60/04-azshara",
-				"reason": "It needs 4 quests from 02-felwood/03-winterspring first (The Videre Elixir (3909), It's a Secret to Everybody (3908), It's a Secret to Everybody (3845), It's a Secret to Everybody (3844); about 16,550 XP of work at this visit's level): too long to bring back.",
+				"guide": "forever/horde/50-60/07-felwood",
+				"reason": "Meet at the Grave (3912) needs 4 quests from 02-felwood/03-winterspring first (The Videre Elixir (3909), It's a Secret to Everybody (3908, 3845, 3844)) and is now deferred from 50-60/04-azshara to Donova Snowden on 50-60/07-felwood right before Silithus: too long to bring back for a fresh starter.",
 				"issue": "#2635"
 			},
 			{
 				"q": 979,
 				"guide": "forever/alliance/50-60/04-western-plaguelands",
 				"reason": "Late-pickup catch-up only: normal players turn in Moontouched Wildkin (978) and take Find Ranshalla (979) on 03-winterspring's Rut'theran Village stop; 04-western-plaguelands hands in 978 and offers 979 only when a character arrives with late-collected feathers."
+			},
+			{
+				"q": 689,
+				"guide": "forever/alliance/30-40/05-arathi-highlands",
+				"reason": "A King's Tribute (689) follows A Royal Tribute (686) from 06-wetlands and is now accepted on 30-40/05-arathi-highlands's Ironforge stop (gated with when turnedin 686) instead of filling a quest-log slot across six guides.",
+				"issue": "-"
+			},
+			{
+				"q": 1456,
+				"guide": "forever/alliance/30-40/06b-desolace",
+				"reason": "The Karnitol Shipwreck (1456) follows 1455 from 30-40/02-desolace and is now accepted optionally at Nijel's Point on 30-40/06b-desolace (gated with when turnedin 1455) so it neither occupies a log slot across three guides nor stalls players who skip the naga drop.",
+				"issue": "-"
+			},
+			{
+				"q": 82,
+				"guide": "forever/alliance/40-50/07-un-goro-crater",
+				"reason": "Noxious Lair Investigation (82) follows Gadgetzan Water Survey (992) from 40-50/04-tanaris and is now accepted on 40-50/07-un-goro-crater's Gadgetzan landing (gated with when turnedin 992) instead of filling the quest log across the Hinterlands and Searing Gorge.",
+				"issue": "-"
+			},
+			{
+				"q": 7733,
+				"guide": "forever/alliance/50-60/02-felwood",
+				"reason": "Improved Quality (7733) follows The Mark of Quality (2821) from 40-50/03-feralas and now runs on 50-60/02-felwood's Feralas pass (gated with when turnedin 2821), eliminating two boat rides and an out-and-back detour in 40-50/03-feralas.",
+				"issue": "-"
+			},
+			{
+				"q": 192,
+				"guide": "forever/alliance/30-40/04b-stranglethorn-vale",
+				"reason": "Panther Mastery (192) follows 191 from 30-40/04-stranglethorn-vale and is now accepted on 30-40/04b-stranglethorn-vale right before working Shadowmaw Panthers instead of filling the quest log across two guides.",
+				"issue": "-"
+			},
+			{
+				"q": 1106,
+				"guide": "forever/horde/30-40/04-dustwallow-marsh",
+				"reason": "Martek the Exiled (1106) follows Salt Flat Venom (1104) and Hardened Shells (1105) from 30-40/02-thousand-needles and is now accepted on 30-40/04-dustwallow-marsh's Mirage Raceway stop instead of filling the quest log across Stranglethorn Vale.",
+				"issue": "-"
+			},
+			{
+				"q": 1136,
+				"guide": "forever/horde/30-40/04-dustwallow-marsh",
+				"reason": "Frostmaw (1136) follows Steelsnap (1131) from 07-ashenvale and is now accepted from Melor Stonehoof on 30-40/04-dustwallow-marsh right before Alterac instead of filling the quest log across four guides.",
+				"issue": "-"
+			},
+			{
+				"q": 192,
+				"guide": "forever/horde/40-50/01-stranglethorn-vale",
+				"reason": "Panther Mastery (192) follows 191 from 30-40/03-stranglethorn-vale and is now accepted on 40-50/01-stranglethorn-vale right before working Shadowmaw Panthers instead of filling the quest log across three guides.",
+				"issue": "-"
+			},
+			{
+				"q": 188,
+				"guide": "forever/horde/40-50/01-stranglethorn-vale",
+				"reason": "Tiger Mastery (188) follows 187 from 30-40/03-stranglethorn-vale and is now accepted on 40-50/01-stranglethorn-vale right before hunting Sin'Dall instead of filling the quest log across three guides.",
+				"issue": "-"
+			},
+			{
+				"q": 7734,
+				"guide": "forever/horde/40-50/06-azshara",
+				"reason": "Improved Quality (7734) follows The Mark of Quality (2822) from 40-50/02-feralas and is now accepted at Camp Mojache on 40-50/06-azshara right before working Rage Scar yetis instead of filling the quest log across four guides.",
+				"issue": "-"
+			},
+			{
+				"q": 3569,
+				"guide": "forever/horde/50-60/04-azshara",
+				"reason": "Seeping Corruption (3569) follows 3568 (taken in 40-50/05-the-hinterlands, collected in 50-60/02-felwood) and hands in right beside Chemist Cuely in Undercity on 50-60/04-azshara; fresh starters without 3568 skip it cleanly.",
+				"issue": "-"
 			}
 		]
 	}

@@ -857,6 +857,7 @@ fn every_maps_setting_is_registered_with_a_label_and_help_map_features_on_the_ma
 		"maps.travelMinimap",
 		"maps.zoneLevels",
 		"maps.servicePins",
+		"maps.serviceKnownProfessions",
 		"maps.serviceMinimap",
 	]
 	.iter()

@@ -21,66 +21,49 @@ return {
 	-- plural, as words: Raging Owlbeasts = {npc:7451} Raging Owlbeast
 	["Ride west along the road from {area:2255}: Raging Owlbeasts roam the hills north of {area:2251}. Pull them one at a time along the western slope clear of denser packs."] = "",
 
-	-- Step 3: Nafien
-	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {quest:8461} Deadwood of the North · {npc:15395} Nafien
-	["Ride through {area:1769} to its {zone:1448} mouth: take {quest:8461} from {npc:15395} right outside the tunnel."] = "",
+	-- Step 3: Salfa
+	-- {quest:8465} Speak to Salfa · {zone:1452} Winterspring · {zone:1448} Felwood
+	["Only if you still carry {quest:8465}: hand it in right outside the {zone:1452} mouth of the tunnel before riding down {zone:1448}."] = "",
 
-	-- Step 4: Felpaw Village: Deadwood furbolgs
-	-- {area:1762} Felpaw Village
-	["{area:1762}: Deadwood furbolgs"] = "",
-	-- {area:1762} Felpaw Village · {quest:8470} Deadwood Ritual Totem
-	-- plural, as words: Deadwood Gardeners = {npc:7154} Deadwood Gardener
-	["Work the Deadwood Gardeners, Warriors and Pathfinders along the western edge of {area:1762} (60.9,8.4 to 61.2,7.8), clear of denser packs. If a {quest:8470} drops, right-click it; don't stay to farm one."] = "",
-	-- {quest:8470} Deadwood Ritual Totem
-	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "",
-
-	-- Step 6: Kernda
-	-- {npc:11558} Kernda
-	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}이(가) 이 주변을 배회합니다. 지도 원 안을 살펴보세요.",
-
-	-- Step 7: Salfa
-	-- {zone:1452} Winterspring · {zone:1448} Felwood
-	["Step out the {zone:1452} mouth of the tunnel to hand Salfa Nafien's message before riding back through the tunnel down {zone:1448}."] = "",
-
-	-- Step 8: Moonglade flight path
+	-- Step 4: Moonglade flight path
 	-- {area:493} Moonglade
 	["{area:493} flight path"] = "",
-	-- {area:1769} Timbermaw Hold · {area:493} Moonglade · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1448} Felwood · {area:1997} Bloodvenom Post
-	["Step back into {area:1769}, take its north-west branch into {area:493} and learn the flight path from {npc:12740} beside {area:656} before riding back through the tunnel down {zone:1448}: the next guide can then fly straight back here from {area:1997}."] = "",
+	-- {area:493} Moonglade · {area:1769} Timbermaw Hold · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1448} Felwood
+	["If you have not learned {area:493}'s flight path yet, dip through {area:1769}'s north-west branch to {npc:12740} beside {area:656} before riding south down {zone:1448}."] = "",
 
-	-- Step 9: Bloodvenom Post
+	-- Step 5: Bloodvenom Post
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1997} Bloodvenom Post
 	["Ride back through {area:1769} and south down the {zone:1448} road to {area:1997}."] = "",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
 	["{npc:10306}'s Moontouched Owlbeasts are 57-58, in {zone:1452}: keep it for the {zone:1423} guide's {zone:1452} stop."] = "",
 
-	-- Step 10: Emerald Sanctuary: Shatter Scar
+	-- Step 6: Emerald Sanctuary: Shatter Scar
 	-- {area:2479} Emerald Sanctuary
 	["{area:2479}: Shatter Scar"] = "",
 	-- {area:2479} Emerald Sanctuary · {area:1766} Shatter Scar Vale · {quest:4102} Cleansing Felwood
 	["Ride south to the {area:2479} to hand in {area:1766}, Corrupted Waters, {quest:4102} and Putrescent Organs."] = "",
 
-	-- Step 11: Emerald Sanctuary: Greta Mosshoof
+	-- Step 7: Emerald Sanctuary: Greta Mosshoof
 	-- {npc:10922} Greta Mosshoof · {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["{npc:10922}: {quest:5158}, for {npc:5901} by {area:392}"] = "",
 
-	-- Step 12: Emerald Sanctuary: Seeking Spiritual Aid
+	-- Step 8: Emerald Sanctuary: Seeking Spiritual Aid
 	-- {npc:10922} Greta Mosshoof
 	["{npc:10922}: catch-up if 5157 was handed in earlier"] = "",
 
-	-- Step 13: Emerald Sanctuary: Maybess Riverbreeze
+	-- Step 9: Emerald Sanctuary: Maybess Riverbreeze
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "성소 서쪽의 {npc:9529}",
 	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
 	["{npc:9529}: take a {item:11511} if you want Corrupted Soul Shards in {area:1770} later"] = "",
 
-	-- Step 15: Overlord Ror
+	-- Step 11: Overlord Ror
 	-- {area:1761} Deadwood Village · {npc:9464} Overlord Ror · {npc:9620} Dreka'Sur · {area:1997} Bloodvenom Post
 	["Ride just south of the Sanctuary to the far south end of {area:1761} for {npc:9464}; {npc:9620} takes his tusks at {area:1997} on 50-60/05."] = "",
 
-	-- Step 16: Fly to Ratchet
+	-- Step 12: Fly to Ratchet
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "",
 	-- {zone:1448} Felwood · {area:431} Splintertree Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer
@@ -88,70 +71,70 @@ return {
 	-- {area:431} Splintertree Post
 	["{area:431} flight master"] = "",
 
-	-- Step 17: Liv Rizzlefix
+	-- Step 13: Liv Rizzlefix
 	-- {area:392} Ratchet · {object:149036} Marvon's Chest
 	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "리브의 작업장은 {area:392} 부두 북쪽 끝에 있으며, {object:149036}은(는) 그 안에 있습니다.",
 	["Inside"] = "내부",
 
-	-- Step 18: Islen Waterseer
+	-- Step 14: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
 	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "정화된 물은 {zone:1448}의 {area:2479}(으)로 갑니다. 나중을 위해 보관하세요.",
 
-	-- Step 19: Fly to Camp Mojache
+	-- Step 15: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Fly to {area:1099}"] = "{area:1099}(으)로 날아가기",
 	-- {area:392} Ratchet
 	["{area:392} flight master"] = "{area:392} 비행 조련사",
 
-	-- Step 21: Evoroot
+	-- Step 17: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth
 	["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "",
 
-	-- Step 22: The Videre Elixir
+	-- Step 18: The Videre Elixir
 	-- {npc:7775} Gregan Brewspewer · {area:976} Gadgetzan
 	["Back south to {npc:7775}. Keep the elixir and don't drink it yet: it kills you, and that is how you meet Gaeriyan by {area:976} later."] = "남쪽의 {npc:7775}에게 돌아가세요. 비약은 보관하고 아직 마시지 마세요. 마시면 죽는데, 나중에 {area:976} 근처에서 가에리얀을 만나는 방법이 바로 그것입니다.",
 	-- {item:11243} Videre Elixir · {npc:7775} Gregan Brewspewer
 	["{item:11243}, {npc:7775}'s reward"] = "{item:11243}, {npc:7775}의 보상",
 
-	-- Step 24: Fly to Thunder Bluff
+	-- Step 20: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "{area:1638}(으)로 날아가기",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408} 비행 조련사",
 
-	-- Step 26: Bluff Runner Windstrider
+	-- Step 22: Bluff Runner Windstrider
 	-- {npc:10881} Bluff Runner Windstrider · {npc:14728} Rumstag Proudstrider · {area:1641} Hunter Rise
 	-- was: ["{npc:10881} and {npc:14728} stand on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "{npc:10881}과(와) {npc:14728}은(는) {area:1641}에 서 있습니다. 럼스태그의 기부는 양모, 비단천, 마법천 각 60개가 필요합니다. 가진 만큼 제출하고 나머지는 건너뛰세요."
 	["{npc:10881} and {npc:14728} stand on the central rise, not on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "",
 
-	-- Step 27: Ghede
+	-- Step 23: Ghede
 	-- {npc:9076} Ghede · {area:1639} Elder Rise
 	["{npc:9076} stands on {area:1639}."] = "{npc:9076}은(는) {area:1639}에 서 있습니다.",
 
-	-- Step 28: Elder Rise
+	-- Step 24: Elder Rise
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {npc:246344} Alodan the Hopeful
 	["{npc:3033} on {area:1639}; {npc:246344}"] = "{area:1639}의 {npc:3033}, {npc:246344}",
 	-- {quest:1123} Rabine Saturna · {area:493} Moonglade
 	-- was: ["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123}은(는) {zone:1450}에서 기다립니다. 나중을 위해 보관하세요."
 	["{quest:1123} waits in {area:493}: keep it for later."] = "",
 
-	-- Step 29: Nara Wildmane
+	-- Step 25: Nara Wildmane
 	-- {npc:5770} Nara Wildmane · {area:1639} Elder Rise
 	["{npc:5770} stands on {area:1639} beside Hamuul."] = "",
 
-	-- Step 30: Bashana Runetotem
+	-- Step 26: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
 	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. Growing ten takes time, so the quest is optional."] = "",
 
-	-- Step 32: Magatha Grimtotem
+	-- Step 28: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {zone:1447} Azshara · {area:1237} Valormok
 	["{npc:4046} stands on {area:1639}: take her payment back to Jediga in {zone:1447} (handed in on 50-60/05's {area:1237} stop)."] = "",
 	-- {npc:4046} Magatha Grimtotem · {zone:1447} Azshara
 	["Delivery to {npc:4046}, from Jediga in {zone:1447}"] = "",
 
-	-- Step 33: Magatha Grimtotem: Payment
+	-- Step 29: Magatha Grimtotem: Payment
 	-- {npc:4046} Magatha Grimtotem
 	["{npc:4046}: Payment"] = "",
 	-- {quest:3562} Magatha's Payment to Jediga
@@ -211,6 +194,7 @@ return {
 	-- ["{npc:10881} and {npc:14728} stand on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "{npc:10881}과(와) {npc:14728}은(는) {area:1641}에 서 있습니다. 럼스태그의 기부는 양모, 비단천, 마법천 각 60개가 필요합니다. 가진 만큼 제출하고 나머지는 건너뛰세요.",
 	-- ["{npc:11118}: the last guide binds here, so this usually ticks at once"] = "{npc:11118}: 이전 가이드에서 이곳에 귀환 지점을 정하므로 보통 바로 완료됩니다",
 	-- ["{npc:11556} stands right at the {zone:1452} exit of {area:1769}'s tunnel, where you come out."] = "{npc:11556}은(는) {area:1769} 터널의 {zone:1452} 쪽 출구, 나오는 바로 그 자리에 서 있습니다.",
+	-- ["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}이(가) 이 주변을 배회합니다. 지도 원 안을 살펴보세요.",
 	-- ["{npc:7775}, a dwarf, camps in the {area:1137} north-west of {area:1099}. He brews the {item:11243} only from an {item:11242} you bring him."] = "드워프 {npc:7775}은(는) {area:1099} 북서쪽 {area:1137}에 야영하고 있습니다. 그는 당신이 가져온 {item:11242}(으)로만 {item:11243}을(를) 만듭니다.",
 	-- ["{npc:7775}, a dwarf, camps in the {area:1137} north-west of {area:1099}; he has the elixir."] = "드워프 {npc:7775}은(는) {area:1099} 북서쪽 {area:1137}에 야영하고 있습니다. 그가 비약을 가지고 있습니다.",
 	-- ["{npc:9087} buys {item:11040} grown from your {quest:3761}."] = "{npc:9087}은(는) {quest:3761}(으)로 기른 {item:11040}을(를) 삽니다.",

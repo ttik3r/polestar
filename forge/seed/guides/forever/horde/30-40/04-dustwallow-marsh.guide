@@ -124,12 +124,13 @@ step Moktar Krin
 step Mirage Raceway
   when onquest 1175,1112
   zone Thousand Needles
-  tip East to Mirage Raceway for Trackmaster Zherin and Kravel Koalbeard.
+  tip East to Mirage Raceway for Trackmaster Zherin, Kravel Koalbeard and Fizzle Brassbolts.
   turnin 1175                         -- Trackmaster Zherin
   turnin 1112                         -- Kravel Koalbeard: Parts for Kravel
   accept 1114                         -- Kravel Koalbeard: Delivery to the Gnomes
   turnin 1114                         -- Fizzle Brassbolts, right beside Kravel
-  accept 1115                         -- Kravel Koalbeard: The Rumormonger, for Krazek in Booty Bay next guide
+  accept 1106                         -- Fizzle Brassbolts: Martek the Exiled, in the Badlands
+  accept 1115                         -- Kravel Koalbeard: The Rumormonger, for Krazek in Booty Bay
 
 step Mirage Raceway: Delivery to the Gnomes
   when turnedin 1112
@@ -137,7 +138,8 @@ step Mirage Raceway: Delivery to the Gnomes
   zone Thousand Needles
   accept 1114                         -- Kravel Koalbeard: catch-up if 1112 was handed in before this guide
   turnin 1114                         -- Fizzle Brassbolts, right beside Kravel
-  accept 1115                         -- Kravel Koalbeard: The Rumormonger, for Krazek in Booty Bay next guide
+  accept 1106                         -- Fizzle Brassbolts: Martek the Exiled, in the Badlands
+  accept 1115                         -- Kravel Koalbeard: The Rumormonger, for Krazek in Booty Bay
 
 step Fly to Camp Taurajo
   skipto dustwallow when !onquest 1361,1112,1147,1175
@@ -446,12 +448,20 @@ step Ghost Walker Post
 
 step Thunder Bluff
   zone Thunder Bluff
-  tip Hearth back to Shadowprey Village (bound on your arrival here) and fly to Thunder Bluff for Krog's Black Shield turn-in (Mosarn stands on the lower rise) and Druid training on Elder Rise.
+  tip Hearth back to Shadowprey Village (bound on your arrival here) and fly to Thunder Bluff for Krog's Black Shield turn-in (Mosarn stands on the lower rise), Melor Stonehoof on Hunter Rise and Druid training on Elder Rise.
   goto 21.6,74.0 map 1443 "Shadowprey Village flight master"
   fly "Thunder Bluff"
   turnin 1276                         -- Mosarn
   accept 1205                         -- Melor Stonehoof, Hunter Rise: Deadmire in Dustwallow Marsh, killed on 40-50/03
   train class only Druid
+
+step Melor Stonehoof: Frostmaw
+  when turnedin 1131
+  when !onquest 1136
+  when !turnedin 1136
+  zone Thunder Bluff
+  tip Melor Stonehoof on Hunter Rise also offers Frostmaw, killed inside Growless Cave in Alterac Mountains in the next guide.
+  accept 1136                         -- Melor Stonehoof: Frostmaw, in Alterac Mountains next guide
 
 step Crossroads
   when complete 1148

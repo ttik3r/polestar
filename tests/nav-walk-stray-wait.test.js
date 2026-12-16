@@ -102,6 +102,24 @@ const SECOND = (cpu, waits) => `
 	assert(stray(${cpu}) == 2)
 	emit(sample(120, -300, { ${waits} }))`;
 
+test('a capital fallback keeps the named floor for a new walk after leaving the line (#2244)', () => {
+	const requests = run(`
+		N.travel.ZoneOf = function() return 1458 end
+		nav.place(0, 0)
+		local m, x, y = nav.mapPoint(0, -600)
+		N.SetTarget(m, x, y, "Bat handler", nil, "npc", -43)
+		N.Sample()
+		local a = fake.last().to.z
+		fake.fail(1, "no safe walking route")
+		local b = fake.last().to.z
+		fake.resolve(5, 0, 0, 0, -300, 0, -600)
+		local held = sample(0, 0, { 3, 3 })[2]
+		local moved = sample(60, -200, { 2.2 })[1]
+		emit({a, b or false, held, moved, fake.last().to.z or false})
+	`);
+	assert.deepEqual(requests, [-43, false, 2, 3, -43]);
+});
+
 test('after a stray\'s search of 400 ms a further stray asks again after 5 s, Walk.costMax, not 2 or 32', () => {
 	assert.deepEqual(run(SECOND(400, '4.5, 0.6')), [2, 3], 'not 4.7 s on, asked at 5.3 s');
 });
@@ -392,4 +410,53 @@ test('a floor-correction search that replaces a stray in flight sets no cost', (
 	assert.equal(out.cost, false, 'the replacement\'s answer is no stray\'s');
 	// At least the stray's own ask (a build that tracks the floor less closely adds the floor re-ask of that one, so no exact count).
 	assert.ok(out.next[0] > out.floor[0], 'the next stray asks at the usual rate, not after 5 s');
+});
+
+test('only a current complete walk under the same or stricter danger rules can keep its price', () => {
+	const checks = run(`
+		local danger = {[1428]=20}
+		N.danger.Level = function() return 37 end
+		N.danger.Table = function() return danger end
+		nav.place(0,0)
+		target(0,-600)
+		N.Sample()
+		local job = fake.last()
+		job.walkChecked = true
+		fake.resolve(5, 0,0, 0,-300, 0,-600)
+		N.Sample()
+		local function usable(dx)
+			return N.walk.CheckedLeft(job.map,job.to.x,job.to.y,job.to.z,dx or 0,0) ~= nil
+		end
+		local same, moved = usable(), usable(60)
+		danger = {}
+		local safer = usable()
+		danger = {[1428]=20,[1436]=3}
+		local newlyDangerous = usable()
+		danger = {[1428]=20}
+		N.danger.Level = function() return 38 end
+		local changed = usable()
+		N.danger.Level = function() return 37 end
+		stub.now = stub.now + 3
+		emit({same, moved, safer, newlyDangerous, changed, usable()})
+	`);
+	assert.deepEqual(checks, [true, false, true, false, false, false]);
+});
+
+test('a partial approach or an unchecked line cannot outbid another crossing', () => {
+	for (const job of ['job.reached = {x=0,y=-500}', 'job.walkChecked = false']) {
+		const [available, accepted] = run(`
+			nav.place(0,0)
+			target(0,-600)
+			N.Sample()
+			local job = fake.last()
+			job.walkChecked = true
+			${job}
+			fake.resolve(5, 0,0, 0,-300, 0,-500)
+			N.Sample()
+			emit({N.walk.LiveLeft(job.map,job.to.x,job.to.y,job.to.z) ~= nil,
+				N.walk.CheckedLeft(job.map,job.to.x,job.to.y,job.to.z,0,0) ~= nil})
+		`);
+		assert.equal(available, true);
+		assert.equal(accepted, false);
+	}
 });

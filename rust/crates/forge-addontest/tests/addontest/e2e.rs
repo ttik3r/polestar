@@ -380,7 +380,10 @@ fn the_map_page_gathers_every_map_setting_from_its_modules_into_the_declared_tab
 	);
 	assert_eq!(out["trail"], json!({ "shown": true, "enabled": true }), "route lines off: the trail dots' row");
 	let mut rares: Vec<String> =
-		["maps.dockPins", "maps.dungeonPins", "maps.innPins", "maps.taxiPins", "maps.travelMinimap", "maps.serviceMinimap", "maps.servicePins"].iter().map(|s| s.to_string()).collect();
+		["maps.dockPins", "maps.dungeonPins", "maps.innPins", "maps.taxiPins", "maps.travelMinimap", "maps.serviceKnownProfessions", "maps.serviceMinimap", "maps.servicePins"]
+			.iter()
+			.map(|s| s.to_string())
+			.collect();
 	rares.extend(
 		["repair", "mailbox", "class", "weapon", "auctioneer", "banker", "battlemaster", "spirithealer", "stablemaster", "transmogrifier", "trainer", "vendor"]
 			.iter()

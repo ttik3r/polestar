@@ -154,9 +154,77 @@ return {
 	-- {item:7908} Klaven Mortwake's Journal
 	["{item:7908}, in the chest"] = "{item:7908}, in der Truhe",
 
-	-- Step 29: Master Mathias Shaw
-	-- {area:1519} Stormwind · {object:2100} Old Town
-	["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "Geh nach Norden durch Elwynn nach {area:1519}; Mathias Shaw ist bei SI:7 in {object:2100}.",
+	-- Step 29: Elwynn Forest
+	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
+	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "Von {area:94} nach Norden durch den Wald von Elwynn: {area:87} liegt an der Straße nach {zone:1453}.",
+
+	-- Step 30: Class trainer
+	["Class trainer"] = "Klassenlehrer",
+	["Your new spells"] = "Deine neuen Zauber",
+
+	-- Step 31: Innkeeper Farley
+	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
+	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}: {npc:295} ist im Lion's Pride Inn in {area:87}; die Kiste mit dem Brief steht oben.",
+	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
+	["{item:910}, from the {object:1560} upstairs"] = "{item:910}, von dem {object:1560} oben",
+
+	-- Step 32: Brother Paxton: Rethban Ore
+	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
+	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
+	["{npc:951}, inside {area:24}"] = "",
+	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
+
+	-- Step 33: Brother Paxton: Return to Kristoff
+	-- {quest:346} Return to Kristoff
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
+
+	-- Step 34: Caretaker Folsom
+	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
+	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "Weiter nach {zone:1453}: {npc:297} (der Pfeil zeigt ihn) nimmt den Brief entgegen; der {object:1561} neben ihm enthält den nächsten Hinweis.",
+	-- {object:1561} Sealed Crate
+	["{object:1561}, beside him"] = "{object:1561}, neben ihm",
+
+	-- Step 36: Bishop Farthing
+	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
+	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Weiter nach {zone:1453}: {npc:1212} steht in der Kathedrale des Lichts, auf dem Weg zum Greifenmeister. Seine nächste Quest ist für {npc:1217} in {area:150}, wo der Flug landet.",
+	-- {npc:1212} Bishop Farthing
+	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}, in der Kathedrale des Lichts",
+	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
+	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "Für {npc:1217} in {area:150} (der {zone:1437} Guide)",
+
+	-- Step 37: Gazin Tenorm
+	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
+	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Weiter nach {zone:1453}: {npc:6173} und {npc:6171} sind in der Kathedrale des Lichts, auf dem Weg zum Greifenmeister.",
+	["Cathedral of Light"] = "Kathedrale des Lichts",
+
+	-- Step 38: Gazin Tenorm
+	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
+	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "Das {item:6846} ist bereits bei {npc:6173}: nimm den letzten Teil von {quest:1787} von ihm, im Lichtdom.",
+
+	-- Step 39: Duthorian Rall
+	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
+	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171} steht im Lichtdom, neben {npc:6173}.",
+	-- {npc:6171} Duthorian Rall
+	["{npc:6171}: Redemption"] = "{npc:6171}: Erlösung",
+
+	-- Step 40: Stormwind
+	-- {zone:1453} Stormwind · {object:28027} Dwarven District
+	["{zone:1453}'s {object:28027}"] = "Das {object:28027} von {zone:1453}",
+
+	-- Step 41: Tram to Ironforge
+	-- {zone:1455} Ironforge
+	["Tram to {zone:1455}"] = "Tiefenbahn nach {zone:1455}",
+
+	-- Step 42: Shaman training
+	["Shaman training"] = "Schamanentraining",
+	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
+	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453} hat keinen Schamanenlehrer: Nimm {area:2257} vom {object:28027} nach {zone:1455}, trainiere bei {npc:258098} und fahr dann mit der Bahn zurück.",
+
+	-- Step 43: Master Mathias Shaw
+	-- {object:2100} Old Town
+	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "",
 	-- {npc:332} Master Mathias Shaw · {item:18160} Recipe: Thistle Tea
 	["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}: Gifte und {item:18160}",
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil
@@ -167,74 +235,6 @@ return {
 	["{item:3372}: {npc:1313}, Alchemy Supplies"] = "{item:3372}: {npc:1313}, Alchemiebedarf",
 	-- {item:4371} Bronze Tube · {object:2096} Trade District · {npc:5519} Billibub Cogspinner
 	["{item:4371}: the Auction House, {object:2096}; {npc:5519} keeps one and is nearly always sold out"] = "{item:4371}: das Auktionshaus, {object:2096}; {npc:5519} hat eine und ist fast immer ausverkauft",
-
-	-- Step 30: Elwynn Forest
-	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
-	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "Von {area:94} nach Norden durch den Wald von Elwynn: {area:87} liegt an der Straße nach {zone:1453}.",
-
-	-- Step 31: Class trainer
-	["Class trainer"] = "Klassenlehrer",
-	["Your new spells"] = "Deine neuen Zauber",
-
-	-- Step 32: Innkeeper Farley
-	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
-	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}: {npc:295} ist im Lion's Pride Inn in {area:87}; die Kiste mit dem Brief steht oben.",
-	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
-	["{item:910}, from the {object:1560} upstairs"] = "{item:910}, von dem {object:1560} oben",
-
-	-- Step 33: Caretaker Folsom
-	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
-	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "Weiter nach {zone:1453}: {npc:297} (der Pfeil zeigt ihn) nimmt den Brief entgegen; der {object:1561} neben ihm enthält den nächsten Hinweis.",
-	-- {object:1561} Sealed Crate
-	["{object:1561}, beside him"] = "{object:1561}, neben ihm",
-
-	-- Step 34: Brother Paxton: Rethban Ore
-	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
-	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
-	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:951}, inside {area:24}"] = "",
-	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
-	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
-
-	-- Step 35: Brother Paxton: Return to Kristoff
-	-- {quest:346} Return to Kristoff
-	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
-
-	-- Step 37: Bishop Farthing
-	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
-	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Weiter nach {zone:1453}: {npc:1212} steht in der Kathedrale des Lichts, auf dem Weg zum Greifenmeister. Seine nächste Quest ist für {npc:1217} in {area:150}, wo der Flug landet.",
-	-- {npc:1212} Bishop Farthing
-	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}, in der Kathedrale des Lichts",
-	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "Für {npc:1217} in {area:150} (der {zone:1437} Guide)",
-
-	-- Step 38: Gazin Tenorm
-	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
-	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Weiter nach {zone:1453}: {npc:6173} und {npc:6171} sind in der Kathedrale des Lichts, auf dem Weg zum Greifenmeister.",
-	["Cathedral of Light"] = "Kathedrale des Lichts",
-
-	-- Step 39: Gazin Tenorm
-	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
-	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "Das {item:6846} ist bereits bei {npc:6173}: nimm den letzten Teil von {quest:1787} von ihm, im Lichtdom.",
-
-	-- Step 40: Duthorian Rall
-	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
-	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171} steht im Lichtdom, neben {npc:6173}.",
-	-- {npc:6171} Duthorian Rall
-	["{npc:6171}: Redemption"] = "{npc:6171}: Erlösung",
-
-	-- Step 41: Stormwind
-	-- {zone:1453} Stormwind · {object:28027} Dwarven District
-	["{zone:1453}'s {object:28027}"] = "Das {object:28027} von {zone:1453}",
-
-	-- Step 42: Tram to Ironforge
-	-- {zone:1455} Ironforge
-	["Tram to {zone:1455}"] = "Tiefenbahn nach {zone:1455}",
-
-	-- Step 43: Shaman training
-	["Shaman training"] = "Schamanentraining",
-	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
-	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453} hat keinen Schamanenlehrer: Nimm {area:2257} vom {object:28027} nach {zone:1455}, trainiere bei {npc:258098} und fahr dann mit der Bahn zurück.",
 
 	-- Step 44: Rogue training
 	["Rogue training"] = "Schurkentraining",
@@ -253,6 +253,7 @@ return {
 	-- ["From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders these graves too, and {npc:771} (32, rare) haunts the west part: keep away from both."] = "Ab Stufe 28: Die Skeletträuber, Healers und Warders stehen im Westteil des {area:492}, direkt östlich von {npc:311}s Lager.\nVorsicht: Die Warders sind 28-29 und die Skelette stehen dicht beieinander: Ziehe einen nach dem anderen.\nVorsicht: {npc:522}, eine Elite (35), streift ebenfalls durch diese Gräber, und {npc:771} (32, selten) spukt im Westteil herum: Halte dich von beiden fern.",
 	-- ["Head back east along the road to the {area:245}."] = "Geh zurück nach Osten entlang der Straße zum {area:245}.",
 	-- ["Head back east to {area:42}."] = "Geh zurück nach Osten nach {area:42}.",
+	-- ["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "Geh nach Norden durch Elwynn nach {area:1519}; Mathias Shaw ist bei SI:7 in {object:2100}.",
 	-- ["Head north through Elwynn to {zone:1453}; Mathias Shaw is at SI:7 in {object:2100}."] = "Geh durch Elwynn nach Norden nach {zone:1453}; Mathias Shaw ist bei SI:7 in der {object:2100}.",
 	-- ["Head south through the cemetery towards {area:94}. Skeletal Fiends and Skeletal Horrors walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "Geh südlich durch den Friedhof in Richtung {area:94}. Skeletal Fiends und Skeletal Horrors laufen in seiner südlichen Hälfte umher. {npc:522}, ein Elite, wandert über die Gräber: Halte dich von ihm fern.",
 	-- ["Head west along the road out of {area:94} into {area:40}. {npc:7024} watches {npc:7053}'s tower from the hills just inside the border. The {npc:7051} (level 23) guarding the tower carries its key; Klaven's journal is in the chest at the top."] = "Geh von {area:94} entlang der Straße nach Westen hinaus nach {area:40}. {npc:7024} beobachtet den Turm von {npc:7053} von den Hügeln knapp hinter der Grenze. Die {npc:7051} (Stufe 23), die den Turm bewacht, trägt den Schlüssel dazu; Klavens Tagebuch liegt in der Truhe ganz oben.",

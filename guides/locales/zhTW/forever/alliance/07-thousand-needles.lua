@@ -28,7 +28,8 @@ return {
 	["{quest:377}, from your {area:717} run: {npc:270} is in the town hall, beside Commander Althea."] = "你{area:717}之行的{quest:377}：{npc:270}在市政廳，在指揮官艾爾希亞旁邊。",
 
 	-- Step 7: Calor
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路線之前來這裡時錯過了這一步：現在先做它。它很快，還會開啟後面的任務。",
+	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}，在市政廳旁",
 
@@ -181,6 +182,7 @@ return {
 	-- ["The strongest worgen roam the woods south of {area:42}, west and south of the {area:121}. The {npc:511} hides in the small crypt by the cemetery."] = "最強的狼人在{area:42}南邊、{area:121}西邊和南邊的樹林中遊蕩。{npc:511}躲在墓園旁的小墓穴裡。",
 	-- ["The wreck of the Third Fleet"] = "第三艦隊的殘骸",
 	-- ["To Theramore"] = "前往塞拉摩",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路線之前來這裡時錯過了這一步：現在先做它。它很快，還會開啟後面的任務。",
 	-- ["{area:492}, west"] = "{area:492}西側",
 	-- ["{item:2594}, from {npc:1464}"] = "{item:2594}，向{npc:1464}購買",
 	-- ["{item:2661}: the {object:331}"] = "{item:2661}：{object:331}",

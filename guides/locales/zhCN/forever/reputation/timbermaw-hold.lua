@@ -175,7 +175,6 @@ return {
 
 	-- Step 41: Winterfall Village
 	-- {area:2244} Winterfall Village · {zone:1452} Winterspring · {area:2255} Everlook · {npc:10199} Grizzle Snowpaw · {npc:10738} High Chief Winterfall
-	-- was: ["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. Keep every {item:21383} you loot (10 reputation each later). The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244} 位于 {zone:1452} 东部，刚过 {area:2255} 就到。保留所有拾取到的 {item:21383}（之后每个值10声望）。萨满祭司、冬泉巢穴守卫 和 冬泉巨熊怪 共用刷新点，因此要击杀村内所有熊怪，让需要的种类刷出来；村庄西南面不远的山脊上还有更多 冬泉巨熊怪。{npc:10199}（稀有）和后方洞穴内的 {npc:10738} 各给25声望，直到崇拜。联盟：冬刃豹训练师的“冬泉熊怪的侵扰”也要求击杀这些萨满祭司和 冬泉巨熊怪。"
 	["{area:2244} lies in the east of {zone:1452}, just past {area:2255}. The Shamans, Den Watchers and Ursas share their spawn points, so kill every furbolg in the village to make the ones you need appear; more Ursas walk the ridge just south-west of the village. {npc:10199} (rare) and {npc:10738}, in the cave at the back, give 25 until Exalted. Alliance: the Wintersaber Trainers' Winterfall Intrusion asks for the same Shamans and Ursas."] = "{area:2244}位于{zone:1452}东部，刚过{area:2255}就到。冬泉萨满祭司、冬泉巢穴守卫和冬泉巨熊怪共用刷新点，把村里的熊怪都杀掉，才能更快刷出需要的种类。村子西南边不远的山脊上还有更多冬泉巨熊怪。击杀{npc:10199}（稀有）和村子后方洞穴里的{npc:10738}各给25点声望，直到崇拜。联盟玩家还可以同时做冬刃豹训练师的《冬泉熊怪的侵扰》，目标也是冬泉萨满祭司和冬泉巨熊怪。",
 	-- {npc:10199} Grizzle Snowpaw
 	["{npc:10199}, rare"] = "{npc:10199}，稀有",
@@ -186,7 +185,6 @@ return {
 	-- {npc:11556} Salfa
 	["Back to {npc:11556}"] = "回到{npc:11556}那里",
 	-- {quest:8466} Feathers for Grazle · {quest:8467} Feathers for Nafien · {quest:8469} Beads for Salfa · {item:21383} Winterfall Spirit Beads
-	-- was: ["{quest:8466}, {quest:8467} and {quest:8469} are open now: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "现在已可接受 {quest:8466}、{quest:8467} 和 {quest:8469}：每 5 根羽毛或 5 颗珠串换取 50 点声望，可以无限重复。先不要交还。"
 	["{quest:8466}, {quest:8467} and {quest:8469} are open now, so {item:21383} start dropping: 50 reputation for 5 feathers or 5 beads, as often as you like. Do not hand them in yet."] = "现在可以接取{quest:8466}、{quest:8467}和{quest:8469}了，{item:21383}也开始掉落。每交5根羽毛或5串珠子可获得50点声望，次数不限。先别交。",
 
 	-- Step 43: Neutral to Friendly

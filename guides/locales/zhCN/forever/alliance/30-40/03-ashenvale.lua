@@ -177,8 +177,6 @@ return {
 	["From Theramore follow the road north-west through the marsh into the {zone:1413} and up the coast to {area:392}: Stranglethorn starts at {area:35}, across the sea. {area:392}'s gryphon master stands above the dock; {npc:3391} is upstairs in the house above it; {quest:1111} waits on the dock by the boat."] = "从塞拉摩沿路向西北穿过沼泽进入{zone:1413}，再沿海岸北上到{area:392}：荆棘谷从海对面的{area:35}开始。{area:392}的狮鹫管理员站在码头上方；{npc:3391}在码头上方那栋房子的楼上；{quest:1111}在码头边船旁等着。",
 	-- {npc:3391} Gazlowe · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["{npc:3391}: for {npc:4631}, on {area:35}'s dock where the boat lands"] = "{npc:3391}：交给{npc:4631}，在{area:35}船靠岸的码头上",
-	-- {quest:1111} Wharfmaster Dizzywig · {quest:1112} Parts for Kravel · {area:2240} Mirage Raceway
-	["{quest:1111}: {quest:1112}, for {area:2240} at the start of 40-50/01 (keep it)"] = "向{quest:1111}接取“{quest:1112}”，留到40–50级荆棘谷指南开头再去{area:2240}交",
 
 	-- Step 31: Fly to Talrendis Point
 	-- {area:3137} Talrendis Point
@@ -243,5 +241,6 @@ return {
 	-- ["{object:669176}: for {npc:3961} in {area:415}"] = "{object:669176}：交给{area:415}的{npc:3961}",
 	-- ["{quest:1111}: for {npc:3945} in {area:35}, where the boat lands"] = "{quest:1111}：交给{area:35}的{npc:3945}，在船靠岸处",
 	-- ["{quest:1111}: {quest:1039}, from {npc:8026} in {zone:1457}"] = "{quest:1111}：{quest:1039}，由{zone:1457}的{npc:8026}给予",
+	-- ["{quest:1111}: {quest:1112}, for {area:2240} at the start of 40-50/01 (keep it)"] = "向{quest:1111}接取“{quest:1112}”，留到40–50级荆棘谷指南开头再去{area:2240}交",
 	-- ["{zone:1453} flight master"] = "{zone:1453}飞行管理员",
 }

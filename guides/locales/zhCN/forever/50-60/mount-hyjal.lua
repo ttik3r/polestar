@@ -16,26 +16,26 @@ return {
 
 	-- Step 2: Shroud of the Winter Wilds
 	-- {area:2256} Darkwhisper Gorge · {quest:92859} Shroud of the Winter Wilds · {npc:11188} Evie Whirlbrew · {area:2255} Everlook · {zone:1452} Winterspring · {area:616} Mount Hyjal
-	["{area:2256} is lined with level 57-61 elite demons. Take {quest:92859} from {npc:11188} in {area:2255} — it rewards three Potions of Winterspring Shrouding, which shrink enemies' detection range in {zone:1452} while mounted so you can cross into {area:616} safely (skip this step if you plan to stealth or take a summon)."] = "",
+	["{area:2256} is lined with level 57-61 elite demons. Take {quest:92859} from {npc:11188} in {area:2255} — it rewards three Potions of Winterspring Shrouding, which shrink enemies' detection range in {zone:1452} while mounted so you can cross into {area:616} safely (skip this step if you plan to stealth or take a summon)."] = "{area:2256}沿途都是57-61级的精英恶魔。在{area:2255}找{npc:11188}接取“{quest:92859}”，完成后可获得3瓶冬泉隐遁药水。在{zone:1452}，药水能缩小敌人的警戒范围，骑乘时也有效，让你安全进入{area:616}。打算潜行过去或让人拉你过去的话，可以跳过这一步。",
 
 	-- Step 3: Chimaera Fur and Owl Feathers
-	["Chimaera Fur and Owl Feathers"] = "",
+	["Chimaera Fur and Owl Feathers"] = "奇美拉的皮毛和巨枭的羽毛",
 	-- {item:281241} Chillwind Chimaera Fur · {area:2255} Everlook
 	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Winterspring Owl Feathers = {item:281242} Winterspring Owl Feather · Winterspring Owls = {npc:7455} Winterspring Owl
-	["Collect five {item:281241} from Chillwind Chimaeras around {area:2255} and five Winterspring Owl Feathers from Winterspring Owls just west of town."] = "",
+	["Collect five {item:281241} from Chillwind Chimaeras around {area:2255} and five Winterspring Owl Feathers from Winterspring Owls just west of town."] = "在{area:2255}附近击杀冰风奇美拉，收集5份{item:281241}。再到镇子西边击杀冬泉巨枭，收集5根冬泉巨枭的羽毛。",
 
 	-- Step 4: Evie Whirlbrew: Shroud of the Winter Wilds
 	-- {npc:11188} Evie Whirlbrew · {area:2255} Everlook · {area:2256} Darkwhisper Gorge
-	["Hand the fur and feathers to {npc:11188} in {area:2255} for three Potions of Winterspring Shrouding. Save them for the mouth of {area:2256} next."] = "",
+	["Hand the fur and feathers to {npc:11188} in {area:2255} for three Potions of Winterspring Shrouding. Save them for the mouth of {area:2256} next."] = "把皮毛和羽毛交给{area:2255}的{npc:11188}，换取3瓶冬泉隐遁药水。留到接下来抵达{area:2256}入口时再用。",
 	-- {npc:11188} Evie Whirlbrew · {item:281234} Potion of Winterspring Shrouding
-	["{npc:11188}: rewards 3x {item:281234} (281234)"] = "",
+	["{npc:11188}: rewards 3x {item:281234} (281234)"] = "{npc:11188}奖励{item:281234}×3（281234）",
 
 	-- Step 5: Ride to Darkwhisper Gorge
 	-- {area:2256} Darkwhisper Gorge
-	["Ride to {area:2256}"] = "",
+	["Ride to {area:2256}"] = "前往{area:2256}",
 	-- {area:2249} Frostwhisper Gorge · {area:2256} Darkwhisper Gorge
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["Ride south down the road through {area:2249} to the mouth of {area:2256}. Frostmaul Giants and Preservers (59-60, elite) flank the road through {area:2249}: stay on the road and keep moving."] = "",
+	["Ride south down the road through {area:2249} to the mouth of {area:2256}. Frostmaul Giants and Preservers (59-60, elite) flank the road through {area:2249}: stay on the road and keep moving."] = "沿路向南穿过{area:2249}，到达{area:2256}入口。{area:2249}的道路两旁有霜槌巨人和霜槌保卫者（59-60级精英），沿大路走，别停留。",
 	-- {area:2249} Frostwhisper Gorge
 	["The road through {area:2249}"] = "穿过{area:2249}的道路",
 	-- {area:2256} Darkwhisper Gorge
@@ -43,14 +43,14 @@ return {
 
 	-- Step 6: Winterspring Shroud
 	-- {area:2256} Darkwhisper Gorge · {zone:1452} Winterspring
-	["Best timed right here at the mouth of {area:2256}: the shroud lasts 10 minutes in {zone:1452} and works while mounted, shrinking enemies' detection range rather than giving full invisibility. Dismiss your pet first (pets do not get the shroud and will pull the elites), and still steer clear of patrols."] = "",
+	["Best timed right here at the mouth of {area:2256}: the shroud lasts 10 minutes in {zone:1452} and works while mounted, shrinking enemies' detection range rather than giving full invisibility. Dismiss your pet first (pets do not get the shroud and will pull the elites), and still steer clear of patrols."] = "最好就在{area:2256}入口喝药。效果在{zone:1452}持续10分钟，骑乘时也有效。药水只能缩小敌人的警戒范围，无法让你完全隐形。先解散宠物，宠物不会获得药水效果，容易引到精英怪。沿途仍要避开巡逻怪。",
 
 	-- Step 7: Into Mount Hyjal
 	-- {area:616} Mount Hyjal
 	["Into {area:616}"] = "进入{area:616}",
 	-- {area:2256} Darkwhisper Gorge · {npc:10201} Lady Hederine · {spell:1310655} Winterspring Shroud · {area:616} Mount Hyjal · {npc:11188} Evie Whirlbrew · {area:2255} Everlook · {quest:92859} Shroud of the Winter Wilds
 	-- plural, as words: Hederine Slayers = {npc:7463} Hederine Slayer
-	["Careful: Hederine Slayers, Initiates and Manastalkers (57-58, elite) line {area:2256} from its mouth to the zone line, with {npc:10201} (61) on its east side. With {spell:1310655} active (or stealth), follow the arrows' line straight through the western tunnel into {area:616} and give patrols room. If you already spent all three potions, {npc:11188} in {area:2255} offers a repeatable turn-in of {quest:92859} for more."] = "",
+	["Careful: Hederine Slayers, Initiates and Manastalkers (57-58, elite) line {area:2256} from its mouth to the zone line, with {npc:10201} (61) on its east side. With {spell:1310655} active (or stealth), follow the arrows' line straight through the western tunnel into {area:616} and give patrols room. If you already spent all three potions, {npc:11188} in {area:2255} offers a repeatable turn-in of {quest:92859} for more."] = "小心，从{area:2256}入口到区域交界处，沿途都有赫达琳屠杀者、赫达琳新兵和赫达琳魔行者（57-58级精英），东侧还有{npc:10201}（61级）。趁{spell:1310655}生效时或在潜行状态下，跟着箭头穿过西边的隧道，直达{area:616}，注意避开巡逻怪。3瓶药水都用完了，可以回{area:2255}找{npc:11188}重复交“{quest:92859}”补充。",
 	["Turn west here"] = "在这里转向西边",
 
 	-- Step 8: The road in
@@ -637,12 +637,11 @@ return {
 	-- Step 137: Dae'gun
 	-- {area:16866} Dae'gun · {npc:259695} Renalard · {npc:265788} Kal'tinzan · {item:253249} Horde Flag · {object:656786} Troll Remains (no name in this language: may be words) · {quest:96998} Tribal Colors · {npc:255183} Jezerelle the Swaying · {npc:267439} Doomguard Xarkul
 	-- plural, as words: Felguard Sentinels = {npc:249229} Felguard Sentinel · Defiling Hounds = {npc:249230} Defiling Hound · Legion Hulks = {npc:249238} Legion Hulk
-	-- was: ["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire, and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "边做任务边往西折返，穿过{area:16866}。这里到处都是恶魔卫士哨兵和亵渎猎犬，猎犬身上有精华，部落基地里散落着金属丝、废金属和粪便。沿途点燃两堆篝火，侦察中央的部落哨塔，在塔西边拿走阿兹加洛的灰烬，再收集被遗弃的补给品。少量补给就在{npc:259695}西北边，其余在西半边。对恶魔使用{npc:259695}给的一撮狐狸毛，趁它分心时拿补给。\n部落玩家：这里的恶魔还会掉落{npc:265788}要的部落纹章碎片。旧{item:253249}立在南边篝火以北的营地，在营地东侧边缘的巨魔骸骨处接取{quest:96998}。\n小心，军团巨兽（60级稀有精英）会在{area:16866}各营地巡逻，绕开它们。{npc:255183}（61级稀有）会在南边篝火以北的营地巡逻，离她远点。\n小心，末日守卫（58-59级精英）混在恶魔中，{npc:267439}（61级精英）也会在营地巡逻。把猎犬和哨兵拉出来，远离这些精英。"
-	["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "边做任务边向西折返，穿过{area:16866}。这里到处都是恶魔卫士哨兵和亵渎猎犬，猎犬会掉落精华，部落基地的废墟里散落着磨损的线缆、扭曲金属碎片和钙化的粪便。沿途点燃两堆篝火，侦察中央的部落哨塔，在塔西边拿走阿兹加洛的灰烬，再收集被遗弃的补给品。少量补给就在{npc:259695}西北边，其余都在西半边。对恶魔使用{npc:259695}给的一撮狐狸毛，趁它分心时拿补给。\n部落玩家留意，这里的恶魔还会掉落{npc:265788}要的部落纹章碎片。旧{item:253249}立在南侧篝火以北的营地，把旗帜周围的恶魔卫士哨兵逐个引开。在营地东缘的巨魔骸骨处接取{quest:96998}。\n小心，军团巨兽（60级稀有精英）在{area:16866}各处营地巡逻，注意避开。{npc:255183}（61级稀有）在南侧篝火以北的营地巡逻，离她远点。\n小心，末日守卫（58-59级精英）混在恶魔中，{npc:267439}（61级精英）也在营地巡逻。把猎犬和哨兵引到身边，远离这些精英再打。",
+	["Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them."] = "边做任务边向西折返，穿过{area:16866}。这里到处都是恶魔卫士哨兵和亵渎猎犬，猎犬会掉落精华，部落基地的废墟里散落着磨损的线缆、扭曲金属碎片和钙化的粪便。沿途点燃两堆篝火，侦察中央的部落哨塔，在塔西边拿走阿兹加洛的灰烬，再收集被遗弃的补给品。少量补给就在{npc:259695}西北边，其余都在西半边。对恶魔使用{npc:259695}给的一撮狐狸毛，趁它分心时拿补给。\n部落玩家留意，这里的恶魔还会掉落{npc:265788}要的部落纹章碎片。旧{item:253249}立在南侧篝火以北的营地，把旗帜周围的恶魔卫士哨兵逐个引开。在营地东缘的巨魔遗骸处接取{quest:96998}。\n小心，军团巨兽（60级稀有精英）在{area:16866}各处营地巡逻，注意避开。{npc:255183}（61级稀有）在南侧篝火以北的营地巡逻，离她远点。\n小心，末日守卫（58-59级精英）混在恶魔中，{npc:267439}（61级精英）也在营地巡逻。把猎犬和哨兵引到身边，远离这些精英再打。",
 	["light it"] = "点燃它",
 	["scout the Horde tower"] = "侦察部落哨塔",
 	-- {object:656786} Troll Remains (no name in this language: may be words) · {quest:96998} Tribal Colors · {npc:244511} Zet'gan · {area:16848} Elderwild
-	["{object:656786}: {quest:96998}, for {npc:244511} in {area:16848}; keep it"] = "在巨魔骸骨处接取{quest:96998}，先留着，之后去{area:16848}找{npc:244511}交任务。",
+	["{object:656786}: {quest:96998}, for {npc:244511} in {area:16848}; keep it"] = "在巨魔遗骸处接取{quest:96998}，先留着，之后去{area:16848}找{npc:244511}交任务。",
 
 	-- Step 139: Drawing Down the Malevolent
 	-- {npc:263394} Bethra'zel the Feeble · {npc:252457} Mazzogore · {npc:263406} Elaena Moonwhisper
@@ -765,17 +764,15 @@ return {
 	-- Step 173: The Blackthorne camps
 	["The Blackthorne camps"] = "黑棘营地",
 	-- {npc:260674} Ve'han Talongrasp · {npc:40833} Tiala Whitemane
-	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "黑棘邪教徒在永恒之巅东北的山坡上扎营。邪教徒是60级，营地里还有精英 黑棘斥候、黑棘牧师 和黑棘信使，引怪时要小心。首领{npc:260674}（60级精英）就在怪群里，绕开他。甘苏罗克是61级精英奇美拉，在营地北面的山脊游荡。\n用{npc:40833}的法杖可解除契约成员的护盾。黑棘邪教徒和黑棘专家也计入希萨莉的任务进度。邪教徒掉落匕首，专家掉落法杖；荆棘种子在附近树林里，角鹰兽和奇美拉在周围山坡上游荡。这一段的路线记录还在补充，发现问题请反馈。"
 	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "黑棘邪教徒（60级）在永恒之巅东北的山坡上扎营。营地里还有精英怪黑棘前锋、黑棘牧师和一名黑棘信使，引怪时要小心。首领{npc:260674}（60级精英）就在怪群中，别招惹他。甘苏罗克（61级精英奇美拉）也在营地北面的山脊上游荡。\n用{npc:40833}的法杖驱散黑棘契约成员的结界。击杀黑棘邪教徒和黑棘专家也计入希萨莉的任务进度。邪教徒掉落邪恶仪式克里斯匕首，专家掉落退缩的瘤树皮法杖，荆棘种子在附近的树林里。",
 
 	-- Step 174: The Blackthorne camps
 	-- {npc:260674} Ve'han Talongrasp
-	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "黑棘邪教徒在永恒之巅东北的山坡上扎营（60级，混有精英 黑棘斥候、黑棘牧师 和一名黑棘信使，拉怪时小心）。首领{npc:260674}（60级精英）就在怪群中，绕开他。甘苏罗克（61级精英奇美拉）也会在营地北边的山脊上巡逻。\n黑棘邪教徒身上有邪恶仪式克里斯匕首，黑棘专家身上有法杖。荆棘种子在附近林子里，角鹰兽和奇美拉在四周山坡上游荡。我们的路线记录还没完成这段，如有出入请告诉我们。"
 	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "黑棘邪教徒（60级）在永恒之巅东北的山坡上扎营。营地里还有精英怪黑棘前锋、黑棘牧师和一名黑棘信使，引怪时要小心。首领{npc:260674}（60级精英）就在怪群中，别招惹他。甘苏罗克（61级精英奇美拉）也在营地北面的山脊上游荡。\n黑棘邪教徒掉落邪恶仪式克里斯匕首，黑棘专家掉落退缩的瘤树皮法杖，荆棘种子在附近的树林里。",
 
 	-- Step 177: Fly to Everlook
 	-- {area:2255} Everlook · {npc:41861} Fayran Elthas
-	["Hearth back to {area:2255} (still bound from the start of this guide), or fly there with {npc:41861}."] = "",
+	["Hearth back to {area:2255} (still bound from the start of this guide), or fly there with {npc:41861}."] = "用炉石返回{area:2255}（本篇指南开始时绑定的地点），也可以找{npc:41861}飞过去。",
 
 	-- Step 178: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {zone:1452} Winterspring

@@ -114,7 +114,6 @@ step Rethiel the Greenwarden
 step Dun Modr
   tip North along the road to Dun Modr. Longbraid the Grim, Ashlan Stonesmirk and Rhag Garmason stand together in the dwarves' camp on the east side of the road; the Dark Iron ruins west of it are full of elites.
   turnin 472                              -- Longbraid the Grim
-  turnin 161 optional                     -- Ashlan Stonesmirk, if you still carry it from Loch Modan
   accept 631                          -- Rhag Garmason
 
 step Motley Garmason
@@ -244,10 +243,6 @@ step Menethil Harbor
   turnin 98223                        -- On the top floor
 
 step Menethil Harbor
-  tip West along the road to Menethil.
-  accept 1132                         -- Red Jack Flint, by the keep's door: for Fiora Longears in Theramore, in the next guide
-
-step Menethil Harbor
   tip Captain Stoutfist stands on the top floor of Menethil Keep: go up inside, the arrow cannot tell the floors apart.
   when group 474
   turnin 474
@@ -293,21 +288,15 @@ step Boat to Southshore
 
 step Southshore
   zone Hillsbrad Foothills
-  tip Off the boat, walk up the pier into town: Phin Odelic and Lieutenant Farren stand by the inn, Chef Jessen upstairs, Darren Malvew east of it; the flight master is at the north end, Micha Yance and Bartolo Ginsetti between her and the inn, Maleb in the town hall at the west side.
+  tip Off the boat, walk up the pier into town: Lieutenant Farren, Brewmeister Bilger and Barkeep Kelly stand in the inn, Chef Jessen upstairs; Micha Yance and the flight master stand at the north end.
   tip Barkeep Kelly may not offer Talk of the Town on Forever: if she doesn't, skip it.
-  # An Alarming Request requires level 30 (Forever's quest data, quest 92432, checked 2026-10-14).
-  accept 659                          -- Phin Odelic: his trail leads to Arathi
   turnin 98219 npc 2228               -- Lieutenant Farren Orinelle, inside
   accept 536                          -- Lieutenant Farren Orinelle
   sethome "Southshore" npc 2352       -- Innkeeper Anderson
   accept 98071                        -- Brewmeister Bilger, in the inn: Dun Garok lies just east of the naga shore
   accept 98463 optional               -- Barkeep Kelly, in the inn: for Booty Bay (the Stranglethorn Vale guide)
   accept 555                          -- Chef Jessen, upstairs
-  accept 564                          -- Darren Malvew: the lions come later
   getfp "Southshore" npc 2432         -- Darla Harris
-  buy 3713 x1 npc 2381                -- Soothing Spices, from Micha Yance
-  accept 505                          -- Magistrate Henry Maleb, inside: keep it, the Syndicate camp waits for the road north to Arathi (the Arathi Highlands guide)
-  accept 92432 "An Alarming Request" npc 247264 lvl 30 -- Emissary Jacques
 
 step Bartolo Ginsetti
   when has 3719
@@ -354,9 +343,6 @@ step Farren
   turnin 562                          -- Inside
   accept 563                          -- A report for Stormwind Keep; inside
   turnin 98071                        -- Brewmeister Bilger, in the same inn
-
-step Southshore
-  buy 3713 x1 npc 2381                -- Soothing Spices, from Micha Yance
 
 step Southshore
   zone Hillsbrad Foothills
@@ -432,7 +418,6 @@ step King Magni Bronzebeard
 step Grand Mason Marblesten
   when onquest 686
   turnin 686
-  accept 689                          -- Grand Mason Marblesten: for Alterac Mountains in 30-40/05
 
 step Tram to Stormwind
   zone Ironforge
@@ -472,9 +457,8 @@ step Elling Trias
   accept 1248
 
 step Mage Quarter
-  tip Archmage Malin and Collin Mauren are in the Slaughtered Lamb; Connor Rivers south of the Mage Quarter.
-  accept 690                          -- Archmage Malin
-  accept 1078                         -- Collin Mauren: the Saltstone Basilisks at the Mirage Raceway drop the scales, in the next guide
+  tip Collin Mauren is in the Slaughtered Lamb (his scale hunt is optional); Connor Rivers stands south of the Mage Quarter.
+  accept 1078 optional                -- Collin Mauren: optional scales from the Saltstone Basilisks at the Mirage Raceway
   accept 1301                         -- Connor Rivers
 
 step Druid training

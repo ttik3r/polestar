@@ -15,8 +15,8 @@ next forever/alliance/40-50/02-badlands
 # QuestieDB 1.0.16 and EG Link) for titles, levels, objectives and places.
 # Order: the way in from Redridge through Blackrock Pass; the western hubs in one pass (Scout Bolain, Southern
 # Watch, Turner's Logging Camp, the Bristle Hills, the Holmsby farm and the river, where Benjy Wheeler's murlocs,
-# Halligan's murloc heads and Curly are one sweep, then Curly's rescue from the camp); Farholde Keep (flight path;
-# Hearthstone stays at Thelsamar for the Badlands guide); Wheeler's Grange; the plains up to Terral's Watch; Farholde Keep again.
+# Halligan's murloc heads and Curly are one sweep, then Curly's rescue from the camp); Farholde Keep (flight path);
+# Hearthstone: stays at Thelsamar for 40-50/02-badlands; Wheeler's Grange; the plains up to Terral's Watch; Farholde Keep again.
 # Freshwater Fiends: Benjy offers it before My Kingdom for a Horse (players' recordings: two characters were offered
 # it before they took My Kingdom for a Horse).
 # Offered only after another quest is handed in (players' recordings): From Seed to Sprout after Unsavory Plant
@@ -81,6 +81,21 @@ step Snargl
   when group 94679
   collect 265357 quest 94679.1 @16.1,73.2  -- Snargl's Snout
 
+step Gelinda Coppergleam
+  tip East from the Bristle Hills on the way back to Southern Watch: Gelinda Coppergleam, a prospector, has camped by the Cinderscale dragonkin's hollow.
+  accept 95792                          -- Clear 'em Out
+  accept 95934                          -- Proof of Profit
+
+step The Cinderscale hollow
+  tip The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the Cubic Draconia. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group.
+  kill 262473 x8 quest 95792.1 @30.0,72.2  -- Cinderscale Whelp
+  kill 262477 x4 quest 95792.2 @29.6,73.1  -- Cinderscale Warrior
+  collect 271611 quest 95934.1          -- Cubic Draconia
+
+step Gelinda Coppergleam
+  turnin 95792
+  turnin 95934
+
 step Southern Watch
   tip Back east along the road to Southern Watch.
   turnin 94678                          -- Cedric Dalton
@@ -122,21 +137,6 @@ step Robbie Holmsby
 step Watcher Fredericks
   tip Watcher Fredericks keeps the west end of Southern Watch.
   turnin 94999
-
-step Gelinda Coppergleam
-  tip South-west past Southern Watch: Gelinda Coppergleam, a prospector, has camped by the Cinderscale dragonkin's hollow.
-  accept 95792                          -- Clear 'em Out
-  accept 95934                          -- Proof of Profit
-
-step The Cinderscale hollow
-  tip The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the Cubic Draconia. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group.
-  kill 262473 x8 quest 95792.1 @30.0,72.2  -- Cinderscale Whelp
-  kill 262477 x4 quest 95792.2 @29.6,73.1  -- Cinderscale Warrior
-  collect 271611 quest 95934.1          -- Cubic Draconia
-
-step Gelinda Coppergleam
-  turnin 95792
-  turnin 95934
 
 step Turner's Logging Camp
   tip North up the road to the lumber camp.

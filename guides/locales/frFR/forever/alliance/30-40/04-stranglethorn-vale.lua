@@ -95,10 +95,6 @@ return {
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words)
 	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
 
-	-- Step 18: Sir S. J. Erlgadin
-	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "gardez-la : les Panthères Ombregueule (37-38) attendent le guide Strangleronce 40-50",
-
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
 	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
@@ -141,8 +137,6 @@ return {
 	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201} : faites simplement le tour du camp des chasseurs",
-	-- {npc:729} Sin'Dall
-	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "",
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "gardez-la : les Raptors flagellants viennent lors de la deuxième boucle (04b), autour de la colline de {npc:729}",
@@ -275,6 +269,7 @@ return {
 	-- ["grind on {npc:1096}"] = "tuez en boucle : {npc:1096}",
 	-- ["grind on {npc:682}"] = "tuez en boucle : {npc:682}",
 	-- ["grind on {npc:937}"] = "tuez en boucle : {npc:937}",
+	-- ["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "gardez-la : les Panthères Ombregueule (37-38) attendent le guide Strangleronce 40-50",
 	-- ["keep it: {npc:729} (37) comes in the 40-50 Stranglethorn guide, at about 41"] = "gardez-la : {npc:729} (37) vient dans le guide Strangleronce 40-50, vers le niveau 41",
 	-- ["{area:108} flight master"] = "Maître de vol de {area:108}",
 	-- ["{area:150} flight master"] = "Maître de vol du {area:150}",

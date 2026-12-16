@@ -160,6 +160,19 @@ local function stepApplies(step)
 	return Guides.Matches(step.only, player) and (step.when == nil or Own.whenHolds(step))
 end
 
+-- Shopping lists omit passed or skipped steps whose permanent completion gates
+-- (`done`, `knows`, `turnedin`, `skill`) now fail (#6513: Expert First Aid book
+-- listed again after learning it).
+Own.SHOPPING_LIVE_GATES = { done = true, knows = true, turnedin = true, skill = true }
+function Own.shoppingStepApplies(step)
+	if Own.gone(step) or not Guides.Matches(step.only, player) then return false end
+	if step.when == nil then return true end
+	for _, p in ipairs(step.when) do
+		if Own.SHOPPING_LIVE_GATES[p.k] and Own.predicateFails(step, p) then return false end
+	end
+	return Own.whenHolds(step)
+end
+
 -- A quest is done when it is handed in (this session or flagged), or when a
 -- later quest of its chain is in the log or done (Own.chainPast): the game
 -- gave that one only to a character past this one, so its accept, its work
@@ -3310,13 +3323,40 @@ end
 -- they cannot take). A step with a quest the character can take keeps its
 -- travel, and a goal that stands alone (a trainer, a flight path, a vendor)
 -- stays. Without the quest database those goals stay.
+-- So is a quest open to the character by its own race and class that is only
+-- offered after one they can never take (#6587: Thunderhorn's Report, every
+-- Horde race's by its mask, follows the Taurens' Wildmane Cleansing): every
+-- quest of its "one of" prerequisites, or one of those it needs all of. A
+-- quest done or in the log is taken, whatever the database says of its chain.
 Own.questCtx = {}
 Own.SERVES = { goto = true, fly = true, use = true, enter = true, hearth = true, die = true, kill = true, collect = true, interact = true, talk = true, level = true, cast = true }
-function Own.cannotTake(q)
+Own.CHAIN_DEPTH = 12 -- prerequisites followed back from a quest; a longer chain (or a loop in the data) is left alone
+function Own.cannotTake(q, depth)
 	local Q = ns.QuestDB
 	local r = Q and Q.IsLoaded() and Q.QuestRecord(q)
 	if not r then return false end
-	return not Q.IsEligible(r, Q.PlayerContext(player, Own.questCtx))
+	if not Q.IsEligible(r, Q.PlayerContext(player, Own.questCtx)) then return true end
+	depth = depth or 0
+	local F, C = Q.F, Compat()
+	if depth >= Own.CHAIN_DEPTH or questDone(q) or C.IsOnQuest(q) then return false end
+	local all = r[F.PRE_ALL]
+	if all then
+		for _, p in Q.Each(all) do
+			if Own.chainBars(p, depth) then return true end
+		end
+	end
+	local any = r[F.PRE]
+	if not any then return false end
+	local n = 0
+	for _, p in Q.Each(any) do
+		n = n + 1
+		if not Own.chainBars(p, depth) then return false end
+	end
+	return n > 0
+end
+-- Whether prerequisite p stands in the way for good: neither done nor in the log, and never theirs to take.
+function Own.chainBars(p, depth)
+	return not questDone(p) and not Compat().IsOnQuest(p) and Own.cannotTake(p, depth + 1)
 end
 function Own.barred(goal)
 	if not (guide and Own.otherStart(guide)) then return false end
@@ -5732,7 +5772,7 @@ function Engine.MaterialRows()
 	local bySec = {}
 	for s, step in ipairs(guide.steps) do
 		local sec, n = Own.sectionOf(s)
-		if sec and stepApplies(step) and not Own.sectionPassed(s) then
+		if sec and Own.shoppingStepApplies(step) and not Own.sectionPassed(s) then
 			for _, goal in ipairs(step.goals) do
 				local item = goal.item
 				if item and (goal.t == "auction" or goal.gather) and Guides.Matches(goal.only, player) then
@@ -6231,6 +6271,41 @@ function Own.handInsOf(s, g, goal)
 	return hit or nil
 end
 
+-- Later non-repeatable `turnin ... direct` goals on the route that ask for
+-- untied collect goal g's single item (QuestDB.Asks): kept separate from
+-- Own.handInsOf because each direct goal is judged by its own goalDone state
+-- (never session-wide questDone, so direct repeatable rounds stay open, #4280)
+-- and closes the collect once that hand-in goal is done (#6515).
+Own.directHandInsFor = setmetatable({}, { __mode = "k" })
+function Own.directHandInDone(s, g, goal)
+	if goal.t ~= "collect" or goal.quest or not goal.item or (goal.count or 1) ~= 1 then return false end
+	local list = Own.directHandInsFor[goal]
+	if list == nil then
+		local Q = ns.QuestDB
+		if not (Q and Q.IsLoaded()) then return false end
+		list = false
+		for t = s, #guide.steps do
+			local goals = guide.steps[t].goals
+			for j = t == s and g + 1 or 1, #goals do
+				local later = goals[j]
+				if later.t == "turnin" and later.direct and not later.repeatable and later.quest and Q.Asks(later.quest, goal.item) then
+					list = list or {}
+					list[#list + 1], list[#list + 2] = t, j
+				end
+			end
+		end
+		Own.directHandInsFor[goal] = list
+	end
+	if not list then return false end
+	for i = 1, #list, 2 do
+		local t, j = list[i], list[i + 1]
+		local step = guide.steps[t]
+		local later = step.goals[j]
+		if stepApplies(step) and goalApplies(later) and goalDone(t, j, later) then return true end
+	end
+	return false
+end
+
 -- The later `turnin` goals of Own.handInsOf's quests for untied collect goal g
 -- of step s, as flat (step, goal) pairs; nil without any (or before the quest
 -- database has answered). Remembered per goal.
@@ -6476,6 +6551,7 @@ function Own.goalDoneLive(s, g, goal)
 		for _, q in ipairs(Own.handInsOf(s, g, goal) or NONE) do
 			if questDone(q) then return true end
 		end
+		if Own.directHandInDone(s, g, goal) then return true end
 		return countState(goal)
 	elseif t == "buy" or t == "auction" then
 		return countState(goal)
@@ -13434,6 +13510,22 @@ ns.RegisterEvent("TAXIMAP_CLOSED", function()
 	if k and Own.knownFlights() ~= k.flights then Own.trainPicks = false end
 end)
 
+-- Keep the route pick cached, but check the trainers within a few steps
+-- of the player against the live position. Several towns can share one map.
+function Own.trainerAtHand(pick, preferred)
+	if ns.Hidden() or Compat().IsOnTaxi() then return nil end
+	local here = ns.PlayerPoint()
+	if not here then return nil end
+	local best, seconds = nil, 3 -- about 21 yards
+	for _, candidate in ipairs(pick.list) do
+		if candidate.map == here.map and pick.tier[candidate] == pick.tier[preferred] then
+			local cost = ns.DirectTravelCost(here, candidate)
+			if cost and cost < seconds then best, seconds = candidate, cost end
+		end
+	end
+	return best
+end
+
 -- The best class trainer for the character from where they stand, or nil;
 -- its npcName in the client's language where Names has it. `onRoute`: the one
 -- that costs the least detour on the guide's route instead, when it has one.
@@ -13442,7 +13534,7 @@ function Engine.NearestClassTrainer(onRoute)
 	if not player then refreshPlayer() end
 	local p = pickFor(classTrainers)
 	local t = p.list[p.i]
-	if onRoute and t then t = Own.trainerOnRouteKept(p.list, p.tier) or t end
+	if onRoute and t then t = Own.trainerAtHand(p, t) or Own.trainerOnRouteKept(p.list, p.tier) or t end
 	if t then
 		t.npcEnglish = t.npcEnglish or t.npcName
 		t.npcName = ns.Names.Npc(t.npc) or t.npcEnglish
@@ -13888,6 +13980,7 @@ end
 ---------------------------------------------------------------------------
 
 Own.endOpen = {} -- guideId -> true: seen unfinished once placed, this session
+Own.endedOpen = {} -- guideId -> true: Own.endReached fired with an earlier unskipped step open
 Own.lastOpen = {} -- guideId -> { [step] = true }: every last step (Own.lastWork) seen open, once placed, this session
 Own.aheadTaken = {} -- guideId -> { [step] = true }: steps accepted ahead via auto-accept (Own.aheadWants)
 
@@ -14208,7 +14301,12 @@ local function evaluateLoaded(active)
 		passedUpTo = passed
 	end
 	-- Its last step reached with steps still open before it: the guide's end (Own.endReached).
-	if not gate and Own.endReached() then computed = nil end
+	if not gate and Own.endReached() then
+		Own.endedOpen[guide.id] = computed ~= nil or nil
+		computed = nil
+	else
+		Own.endedOpen[guide.id] = nil
+	end
 	if computed then
 		sawIncomplete = true
 		Own.startWaits(computed)
@@ -15523,6 +15621,7 @@ Engine.KindAccess = {
 		return player
 	end,
 	stepApplies = function(step) return stepApplies(step) end,
+	shoppingStepApplies = function(step) return Own.shoppingStepApplies(step) end,
 	goalApplies = function(goal) return goalApplies(goal) end,
 	goalDone = function(s, g, goal) return goalDone(s, g, goal) end,
 	skillRank = function(goal) return skillRank(goal) end,
@@ -16235,6 +16334,12 @@ end
 -- Own.endReached; per character): the end window waits for its tab on it.
 function Engine.GuideEnded(id)
 	return id ~= nil and ns.CharState().guideEnds[id] == true
+end
+
+-- Whether the loaded leveling guide ended with earlier unskipped steps still
+-- open (Own.endReached fired while computed was non-nil, #6482).
+function Engine.EndedOpen()
+	return guide ~= nil and Own.endedOpen[guide.id] == true and computed == nil
 end
 
 -- Start the guide that follows `fromId` now (Engine.NextGuide) in fromId's
@@ -23947,7 +24052,7 @@ function Engine.ResetProgress(everything)
 	end
 	state.guideEnds[id] = nil
 	state.guideDone[id], state.guideMarked[id], state.guidePassed[id] = nil, nil, nil
-	Own.endOpen[id], Own.lastOpen[id], Own.aheadTaken[id] = nil, nil, nil
+	Own.endOpen[id], Own.endedOpen[id], Own.lastOpen[id], Own.aheadTaken[id] = nil, nil, nil, nil
 	pin, pinDone, aim, passedUpTo, placing = nil, nil, nil, 0, GetTime() + PLACE_SECONDS
 	for _, p in pairs(Own.sectionPlans) do
 		p.memo = {}
@@ -25382,6 +25487,7 @@ ns.On("GUIDE_RELEASED", function(def, oldSteps)
 			Own.usesFor[goal] = nil
 			Own.handInsFor[goal] = nil
 			Own.handInGoalsFor[goal] = nil
+			Own.directHandInsFor[goal] = nil
 			Own.areaMateOf[goal] = nil
 			Own.areaLead[goal] = nil
 			Own.areaOn[goal] = nil

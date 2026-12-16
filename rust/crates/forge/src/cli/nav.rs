@@ -49,9 +49,8 @@ string literals (--literals base64 keeps base64). Three rules from Shortest Path
 ends from <root>/data/forever travel.json and spawnz.json, the travel chains' nodes in
 <root>/data/crossings.json, and the ends of the grid joins' ways), --ground cities (the default)
 the same in the capitals only (the ground outside them stays whole), --ground all keeps all of it;
-the other two are off until measured on the walking-map judges: --ledges on takes
-our grid's falls of 2 to 14.57 yd (the height a fall starts to hurt) into the cell beside a ledge
-as one-way arcs where his maps lack the walk down; --spawns on carries the heights of the NPC and
+--ledges on adds short one-way descents between dry, walkable surfaces on exposed terrain.
+The release repack enables this option. --spawns on carries the heights of the NPC and
 quest object spawns (<root>/data/forever spawnz.json, quests.json) that stand within a cell of
 another floor (the spawn field: a goal with no height beside one ends on its floor).
 

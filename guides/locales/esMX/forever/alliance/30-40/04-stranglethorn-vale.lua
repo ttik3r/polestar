@@ -94,10 +94,6 @@ return {
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words)
 	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
 
-	-- Step 18: Sir S. J. Erlgadin
-	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "consérvala: las panteras Faucesombría (37-38) quedan para la guía 40-50 de Tuercespina",
-
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
 	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
@@ -140,8 +136,6 @@ return {
 	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}: solo echa un vistazo al campamento de los cazadores",
-	-- {npc:729} Sin'Dall
-	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "Guárdala para otra visita: {npc:729} (37) merodea por la colina de los colazote.",
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "consérvala: los raptores colazote vienen en el segundo circuito (04b), alrededor de la colina de {npc:729}",
@@ -227,6 +221,7 @@ return {
 	-- ["Gluggle, a rare murloc on the coast west of camp, drops the {item:4614}: take it if you meet him"] = "Gluggle, un múrloc raro en la costa al oeste del campamento, suelta {item:4614}: tómalo si te lo encuentras",
 	-- ["Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave. Pick up Green Hills pages as they drop."] = "Los reductores de cabezas están más adentro de la base; los comandos acechan en sigilo a su alrededor y en la cueva. Recoge las páginas de Las verdes colinas cuando caigan.",
 	-- ["Herod's records lie in a hut on the compound's west side; his strongbox sits farther east, by the cave mouth."] = "Los documentos de Herod están en una cabaña en el lado oeste de la base; su caja fuerte está más al este, junto a la boca de la cueva.",
+	-- ["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "Guárdala para otra visita: {npc:729} (37) merodea por la colina de los colazote.",
 	-- ["Level 33.2"] = "Nivel 33.2",
 	-- ["Level 33.6"] = "Nivel 33.6",
 	-- ["Level 34"] = "Nivel 34",
@@ -267,6 +262,7 @@ return {
 	-- ["grind on {npc:1085}"] = "farmea {npc:1085}",
 	-- ["grind on {npc:682}"] = "farmea {npc:682}",
 	-- ["grind on {npc:937}"] = "farmea {npc:937}",
+	-- ["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "consérvala: las panteras Faucesombría (37-38) quedan para la guía 40-50 de Tuercespina",
 	-- ["keep it: {npc:729} (37) comes in the 40-50 Stranglethorn guide, at about 41"] = "consérvala: {npc:729} (37) viene en la guía 40-50 de Tuercespina, hacia el nivel 41",
 	-- ["{area:150} flight master"] = "Maestro de vuelo de {area:150}",
 	-- ["{area:1537} has no druid trainer: take the {area:2257} from {object:171524} to {zone:1453} and train with {npc:5504}."] = "{area:1537} no tiene instructor de druidas: toma el {area:2257} desde {object:171524} hasta {zone:1453} y entrena con {npc:5504}.",

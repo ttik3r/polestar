@@ -400,16 +400,16 @@ pub fn pack_nav(i: &PackIn) -> Result<Pack, String> {
 		let (maps, entrances, edges) = match leffe {
 			Some(dir) => {
 				// Our grid's ledge drops, by cluster (a tile is a cluster: kx = max_row - row, ky = max_col - col).
-				let drops: Option<rustc_hash::FxHashMap<u32, Vec<drops::GridDrop>>> = if i.ledges {
+				let drops: Option<rustc_hash::FxHashMap<u32, drops::Ledges>> = if i.ledges {
 					use rayon::prelude::*;
 					let (max_row, max_col) = ((31 - cg.cx0) as u32, (31 - cg.cy0) as u32);
 					let ny = cg.ny as u32;
 					Some(
 						tiles
 							.par_iter()
-							.map(|&(col, row)| -> Result<(u32, Vec<drops::GridDrop>), String> {
+							.map(|&(col, row)| -> Result<(u32, drops::Ledges), String> {
 								let (t, _) = load(col, row)?;
-								Ok(((max_row - row) * ny + (max_col - col), drops::tile_drops(&t, i.cells)))
+								Ok(((max_row - row) * ny + (max_col - col), drops::ledges(&t, i.cells)))
 							})
 							.collect::<Result<_, String>>()?,
 					)
@@ -464,7 +464,7 @@ pub fn pack_nav(i: &PackIn) -> Result<Pack, String> {
 					o.insert("unreachedEntrances".into(), json!(s.unreached_entrances));
 				}
 				if i.ledges {
-					let grid_drops: usize = drops.as_ref().map_or(0, |d| d.values().map(Vec::len).sum());
+					let grid_drops: usize = drops.as_ref().map_or(0, |d| d.values().map(|d| d.grid.len()).sum());
 					log(&format!("Leffe's maps {c}: our grid's ledge drops {grid_drops}, {} added as arcs (his maps lacked the walk)", s.ledge_drops));
 					lj.as_object_mut().unwrap().insert("ledgeDrops".into(), json!(s.ledge_drops));
 				}

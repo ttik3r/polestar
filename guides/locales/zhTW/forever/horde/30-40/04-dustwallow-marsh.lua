@@ -52,12 +52,14 @@ return {
 	["North from the dig to {npc:4483}'s camp on the western edge of the flats."] = "從挖掘場向北到鹽灘西緣{npc:4483}的營地。",
 
 	-- Step 10: Mirage Raceway
-	-- {area:2240} Mirage Raceway · {npc:4629} Trackmaster Zherin · {npc:4452} Kravel Koalbeard
-	["East to {area:2240} for {npc:4629} and {npc:4452}."] = "",
+	-- {area:2240} Mirage Raceway · {npc:4629} Trackmaster Zherin · {npc:4452} Kravel Koalbeard · {npc:4454} Fizzle Brassbolts
+	["East to {area:2240} for {npc:4629}, {npc:4452} and {npc:4454}."] = "",
 	-- {npc:4454} Fizzle Brassbolts · {npc:4452} Kravel Koalbeard
 	["{npc:4454}, right beside {npc:4452}"] = "",
+	-- {npc:4454} Fizzle Brassbolts · {quest:1106} Martek the Exiled · {zone:1418} Badlands
+	["{npc:4454}: {quest:1106}, in the {zone:1418}"] = "",
 	-- {npc:4452} Kravel Koalbeard · {quest:1115} The Rumormonger · {area:35} Booty Bay
-	["{npc:4452}: {quest:1115}, for Krazek in {area:35} next guide"] = "",
+	["{npc:4452}: {quest:1115}, for Krazek in {area:35}"] = "",
 
 	-- Step 11: Mirage Raceway: Delivery to the Gnomes
 	-- {npc:4452} Kravel Koalbeard
@@ -301,49 +303,55 @@ return {
 	["Back east to {area:597} to hand in the ears and totems before hearthing to Shadowprey."] = "",
 
 	-- Step 55: Thunder Bluff
-	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:4926} Krog · {object:20992} Black Shield · {npc:4943} Mosarn · {area:1639} Elder Rise
-	["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise) and Druid training on {area:1639}."] = "",
+	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:4926} Krog · {object:20992} Black Shield · {npc:4943} Mosarn · {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {area:1639} Elder Rise
+	["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise), {npc:3441} on {area:1641} and Druid training on {area:1639}."] = "",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408}的飛行管理員",
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1205} Deadmire · {zone:1445} Dustwallow Marsh
 	["{npc:3441}, {area:1641}: {quest:1205} in {zone:1445}, killed on 40-50/03"] = "",
 
-	-- Step 56: Crossroads
+	-- Step 56: Melor Stonehoof: Frostmaw
+	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1136} Frostmaw · {area:1683} Growless Cave · {zone:1416} Alterac Mountains
+	["{npc:3441} on {area:1641} also offers {quest:1136}, killed inside {area:1683} in {zone:1416} in the next guide."] = "",
+	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
+	["{npc:3441}: {quest:1136}, in {zone:1416} next guide"] = "",
+
+	-- Step 57: Crossroads
 	["Crossroads"] = "",
 	-- {zone:1456} Thunder Bluff · {npc:3428} Korran
 	["Fly east from {zone:1456} to the Crossroads: {npc:3428} stands beside the flight master."] = "",
 	-- {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
 	["for {npc:4485} in {zone:1454}, next"] = "",
 
-	-- Step 57: Fly to Ratchet for Fray Island
+	-- Step 58: Fly to Ratchet for Fray Island
 	-- {area:392} Ratchet · {area:720} Fray Island
 	["Fly to {area:392} for {area:720}"] = "",
 	-- {area:392} Ratchet · {area:720} Fray Island · {spell:2458} Berserker Stance
 	["Fly to {area:392} for {area:720} and {spell:2458}."] = "",
 
-	-- Step 58: Ratchet
+	-- Step 59: Ratchet
 	-- {area:392} Ratchet · {npc:3446} Mebok Mizzyrix
 	["Fly to {area:392}: {npc:3446} stands below Gazlowe's house towards the docks."] = "",
 
-	-- Step 59: The Affray
+	-- Step 60: The Affray
 	-- {area:392} Ratchet · {area:720} Fray Island · {npc:6236} Klannoc Macleod · {npc:6238} Big Will
 	["Head south along the coast from {area:392} to {area:720}. {npc:6236} stands by the arena: step on the grate to start the fight; the challengers come one at a time, then {npc:6238} (33)."] = "從{area:392}沿海岸向南到{area:720}。{npc:6236}站在競技場旁：踏上鐵柵格開始戰鬥；挑戰者會一個個上來，最後是{npc:6238}（33級）。",
 
-	-- Step 60: Fly to Orgrimmar
+	-- Step 61: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "飛往{area:1637}",
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}."] = "",
 
-	-- Step 61: Belgrom Rockmaul
+	-- Step 62: Belgrom Rockmaul
 	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor
 	["{npc:4485} stands in the {object:172958}."] = "{npc:4485}站在{object:172958}。",
 
-	-- Step 62: Nogg
+	-- Step 63: Nogg
 	-- {npc:3412} Nogg · {object:172958} Valley of Honor · {npc:4485} Belgrom Rockmaul · {quest:2841} Rig Wars · {area:133} Gnomeregan
 	["{npc:3412}'s workshop is in the {object:172958} beside {npc:4485}: hand in {quest:2841} if you ran {area:133}."] = "{npc:3412}的工坊在{npc:4485}旁的{object:172958}裡：如果你跑過{area:133}，就在這裡交{quest:2841}。",
 
-	-- Step 63: Orgrimmar trainers
+	-- Step 64: Orgrimmar trainers
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} trainers"] = "{zone:1454}的訓練師",
 	-- {zone:1458} Undercity

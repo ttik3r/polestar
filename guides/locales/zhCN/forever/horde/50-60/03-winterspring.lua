@@ -21,66 +21,49 @@ return {
 	-- plural, as words: Raging Owlbeasts = {npc:7451} Raging Owlbeast
 	["Ride west along the road from {area:2255}: Raging Owlbeasts roam the hills north of {area:2251}. Pull them one at a time along the western slope clear of denser packs."] = "从{area:2255}沿路向西走，狂怒的枭兽在{area:2251}北边的山丘上游荡。沿西坡一只只引，避开怪群密集的地方。",
 
-	-- Step 3: Nafien
-	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {quest:8461} Deadwood of the North · {npc:15395} Nafien
-	["Ride through {area:1769} to its {zone:1448} mouth: take {quest:8461} from {npc:15395} right outside the tunnel."] = "穿过{area:1769}，从{zone:1448}一侧出隧道，找洞口外的{npc:15395}接取“{quest:8461}”。",
+	-- Step 3: Salfa
+	-- {quest:8465} Speak to Salfa · {zone:1452} Winterspring · {zone:1448} Felwood
+	["Only if you still carry {quest:8465}: hand it in right outside the {zone:1452} mouth of the tunnel before riding down {zone:1448}."] = "",
 
-	-- Step 4: Felpaw Village: Deadwood furbolgs
-	-- {area:1762} Felpaw Village
-	["{area:1762}: Deadwood furbolgs"] = "{area:1762}：死木熊怪",
-	-- {area:1762} Felpaw Village · {quest:8470} Deadwood Ritual Totem
-	-- plural, as words: Deadwood Gardeners = {npc:7154} Deadwood Gardener
-	["Work the Deadwood Gardeners, Warriors and Pathfinders along the western edge of {area:1762} (60.9,8.4 to 61.2,7.8), clear of denser packs. If a {quest:8470} drops, right-click it; don't stay to farm one."] = "沿{area:1762}西缘（从60.9,8.4到61.2,7.8）击杀死木守卫、死木复仇者和死木萨满祭司，避开密集的怪群。南边的死木园丁不算。如果掉落{quest:8470}，就右键点击它，不必特意留下来刷。",
-	-- {quest:8470} Deadwood Ritual Totem
-	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}，死木熊怪偶尔掉落",
-
-	-- Step 6: Kernda
-	-- {npc:11558} Kernda
-	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",
-
-	-- Step 7: Salfa
-	-- {zone:1452} Winterspring · {zone:1448} Felwood
-	["Step out the {zone:1452} mouth of the tunnel to hand Salfa Nafien's message before riding back through the tunnel down {zone:1448}."] = "从{zone:1452}一侧出隧道，把纳菲恩的口信带给萨尔法，再原路穿过隧道，沿{zone:1448}向南走。",
-
-	-- Step 8: Moonglade flight path
+	-- Step 4: Moonglade flight path
 	-- {area:493} Moonglade
 	["{area:493} flight path"] = "",
-	-- {area:1769} Timbermaw Hold · {area:493} Moonglade · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1448} Felwood · {area:1997} Bloodvenom Post
-	["Step back into {area:1769}, take its north-west branch into {area:493} and learn the flight path from {npc:12740} beside {area:656} before riding back through the tunnel down {zone:1448}: the next guide can then fly straight back here from {area:1997}."] = "",
+	-- {area:493} Moonglade · {area:1769} Timbermaw Hold · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1448} Felwood
+	["If you have not learned {area:493}'s flight path yet, dip through {area:1769}'s north-west branch to {npc:12740} beside {area:656} before riding south down {zone:1448}."] = "",
 
-	-- Step 9: Bloodvenom Post
+	-- Step 5: Bloodvenom Post
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1997} Bloodvenom Post
 	["Ride back through {area:1769} and south down the {zone:1448} road to {area:1997}."] = "原路穿过{area:1769}，沿{zone:1448}的道路向南前往{area:1997}。",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
 	["{npc:10306}'s Moontouched Owlbeasts are 57-58, in {zone:1452}: keep it for the {zone:1423} guide's {zone:1452} stop."] = "{npc:10306}要你打的月光枭兽是57-58级，在{zone:1452}。留着任务，按{zone:1423}指南到{zone:1452}时再做。",
 
-	-- Step 10: Emerald Sanctuary: Shatter Scar
+	-- Step 6: Emerald Sanctuary: Shatter Scar
 	-- {area:2479} Emerald Sanctuary
 	["{area:2479}: Shatter Scar"] = "{area:2479}：碎痕谷",
 	-- {area:2479} Emerald Sanctuary · {area:1766} Shatter Scar Vale · {quest:4102} Cleansing Felwood
 	["Ride south to the {area:2479} to hand in {area:1766}, Corrupted Waters, {quest:4102} and Putrescent Organs."] = "向南前往{area:2479}，交还{area:1766}的“验证腐蚀”，以及“收集堕落之水”、“{quest:4102}”和“腐烂样本”。",
 
-	-- Step 11: Emerald Sanctuary: Greta Mosshoof
+	-- Step 7: Emerald Sanctuary: Greta Mosshoof
 	-- {npc:10922} Greta Mosshoof · {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["{npc:10922}: {quest:5158}, for {npc:5901} by {area:392}"] = "找{npc:10922}接取“{quest:5158}”，交给{area:392}附近的{npc:5901}",
 
-	-- Step 12: Emerald Sanctuary: Seeking Spiritual Aid
+	-- Step 8: Emerald Sanctuary: Seeking Spiritual Aid
 	-- {npc:10922} Greta Mosshoof
 	["{npc:10922}: catch-up if 5157 was handed in earlier"] = "如果之前已交还“收集堕落之水”（5157），就在{npc:10922}处补接后续任务",
 
-	-- Step 13: Emerald Sanctuary: Maybess Riverbreeze
+	-- Step 9: Emerald Sanctuary: Maybess Riverbreeze
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}，在翡翠圣地西侧",
 	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
 	["{npc:9529}: take a {item:11511} if you want Corrupted Soul Shards in {area:1770} later"] = "如果之后想在{area:1770}收集被污染的灵魂碎片，就找{npc:9529}领一个{item:11511}",
 
-	-- Step 15: Overlord Ror
+	-- Step 11: Overlord Ror
 	-- {area:1761} Deadwood Village · {npc:9464} Overlord Ror · {npc:9620} Dreka'Sur · {area:1997} Bloodvenom Post
 	["Ride just south of the Sanctuary to the far south end of {area:1761} for {npc:9464}; {npc:9620} takes his tusks at {area:1997} on 50-60/05."] = "从翡翠圣地向南走一小段，到{area:1761}最南端击杀{npc:9464}。按《西瘟疫之地、东瘟疫之地与费伍德森林》指南到达{area:1997}时，再把他的爪子交给{npc:9620}。",
 
-	-- Step 16: Fly to Ratchet
+	-- Step 12: Fly to Ratchet
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "飞往{area:392}",
 	-- {zone:1448} Felwood · {area:431} Splintertree Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer
@@ -88,69 +71,69 @@ return {
 	-- {area:431} Splintertree Post
 	["{area:431} flight master"] = "{area:431}飞行管理员",
 
-	-- Step 17: Liv Rizzlefix
+	-- Step 13: Liv Rizzlefix
 	-- {area:392} Ratchet · {object:149036} Marvon's Chest
 	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "莉芙的工作室在{area:392}码头北端；{object:149036}就在里面。",
 	["Inside"] = "在里面",
 
-	-- Step 18: Islen Waterseer
+	-- Step 14: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "{npc:5901}在{area:392}南边不远的水边扎营。",
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
 	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "净化后的水要送到{zone:1448}的{area:2479}：留到之后。",
 
-	-- Step 19: Fly to Camp Mojache
+	-- Step 15: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Fly to {area:1099}"] = "飞往{area:1099}",
 	-- {area:392} Ratchet
 	["{area:392} flight master"] = "{area:392}的飞行管理员",
 
-	-- Step 21: Evoroot
+	-- Step 17: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth
 	["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "{item:11242}长在{npc:7775}营地以北的一栋破屋里，位于鹰身人盘踞的{area:1114}东边。从墙上的缺口爬进去。\n也可以走正门，那里由{npc:9467}把守。在他身旁使用格雷甘卖的诱饵，就能把他引开。我们的录像里，一半玩家走正门，一半从墙上的缺口进去。",
 
-	-- Step 22: The Videre Elixir
+	-- Step 18: The Videre Elixir
 	-- {npc:7775} Gregan Brewspewer · {area:976} Gadgetzan
 	["Back south to {npc:7775}. Keep the elixir and don't drink it yet: it kills you, and that is how you meet Gaeriyan by {area:976} later."] = "向南回到{npc:7775}那里。留着药剂，先别喝：它会杀死你，而你之后正是这样在{area:976}旁见到盖瑞恩。",
 	-- {item:11243} Videre Elixir · {npc:7775} Gregan Brewspewer
 	["{item:11243}, {npc:7775}'s reward"] = "{item:11243}，{npc:7775}的奖励",
 
-	-- Step 24: Fly to Thunder Bluff
+	-- Step 20: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "飞往{area:1638}",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408}的飞行管理员",
 
-	-- Step 26: Bluff Runner Windstrider
+	-- Step 22: Bluff Runner Windstrider
 	-- {npc:10881} Bluff Runner Windstrider · {npc:14728} Rumstag Proudstrider · {area:1641} Hunter Rise
 	["{npc:10881} and {npc:14728} stand on the central rise, not on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "到中央高地找{npc:10881}和{npc:14728}，别往{area:1641}找。拉姆斯塔格的每项捐献都需要背包里有60块对应的布料（毛料、丝绸或魔纹布）。有够数的就交，缺的跳过。",
 
-	-- Step 27: Ghede
+	-- Step 23: Ghede
 	-- {npc:9076} Ghede · {area:1639} Elder Rise
 	["{npc:9076} stands on {area:1639}."] = "{npc:9076}站在{area:1639}。",
 
-	-- Step 28: Elder Rise
+	-- Step 24: Elder Rise
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {npc:246344} Alodan the Hopeful
 	["{npc:3033} on {area:1639}; {npc:246344}"] = "{area:1639}的{npc:3033}；{npc:246344}",
 	-- {quest:1123} Rabine Saturna · {area:493} Moonglade
 	-- was: ["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123}在{zone:1450}等候：留到之后。"
 	["{quest:1123} waits in {area:493}: keep it for later."] = "",
 
-	-- Step 29: Nara Wildmane
+	-- Step 25: Nara Wildmane
 	-- {npc:5770} Nara Wildmane · {area:1639} Elder Rise
 	["{npc:5770} stands on {area:1639} beside Hamuul."] = "{npc:5770}在{area:1639}，就站在哈缪尔旁边。",
 
-	-- Step 30: Bashana Runetotem
+	-- Step 26: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
 	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. Growing ten takes time, so the quest is optional."] = "用{item:11103}向{npc:9087}换取萨伦迪斯种子包。“{quest:3782}”会给你{item:11020}，每10分钟可用一次，每次消耗1包种子和2份{quest:3761}，随机种出一种草药，有时是{item:11040}。种够10份很费时间，这个任务可以跳过。",
 
-	-- Step 32: Magatha Grimtotem
+	-- Step 28: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {zone:1447} Azshara · {area:1237} Valormok
 	["{npc:4046} stands on {area:1639}: take her payment back to Jediga in {zone:1447} (handed in on 50-60/05's {area:1237} stop)."] = "{npc:4046}站在{area:1639}。把她的报酬带给{zone:1447}的杰迪加，按《西瘟疫之地、东瘟疫之地与费伍德森林》指南到达{area:1237}时再交。",
 	-- {npc:4046} Magatha Grimtotem · {zone:1447} Azshara
 	["Delivery to {npc:4046}, from Jediga in {zone:1447}"] = "交给{npc:4046}，任务来自{zone:1447}的杰迪加",
 
-	-- Step 33: Magatha Grimtotem: Payment
+	-- Step 29: Magatha Grimtotem: Payment
 	-- {npc:4046} Magatha Grimtotem
 	["{npc:4046}: Payment"] = "{npc:4046}：接取“玛加萨的报酬”",
 	-- {quest:3562} Magatha's Payment to Jediga
@@ -198,7 +181,9 @@ return {
 	-- ["Ride north-west along the road into {zone:1448}. Ror stands at the far south end of {area:1761}, just inside the border."] = "沿路向西北进入{zone:1448}。洛尔在{area:1761}最南端，刚过边界就能找到。",
 	-- ["Ride north-west past {area:1763} to the corrupted moonwell of the Jadefire satyrs and fill {npc:9996}'s flasket there."] = "向西北经过{area:1763}，前往碧火萨特的腐化月亮井，把{npc:9996}的小瓶装满。",
 	-- ["Ride south from the tunnel: {npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley."] = "从隧道向南骑行：{npc:9298}在山谷西部{area:2246}热气腾腾的水池间扎营。",
+	-- ["Ride through {area:1769} to its {zone:1448} mouth: take {quest:8461} from {npc:15395} right outside the tunnel."] = "穿过{area:1769}，从{zone:1448}一侧出隧道，找洞口外的{npc:15395}接取“{quest:8461}”。",
 	-- ["Ride west along the road past {area:2251}; Raging Owlbeasts roam the hills north of it."] = "沿道路向西经过{area:2251}；狂暴的枭兽在它北边的山丘上游荡。",
+	-- ["Step out the {zone:1452} mouth of the tunnel to hand Salfa Nafien's message before riding back through the tunnel down {zone:1448}."] = "从{zone:1452}一侧出隧道，把纳菲恩的口信带给萨尔法，再原路穿过隧道，沿{zone:1448}向南走。",
 	-- ["Take the kitten back to the Jadefire moonwell and release it there with {item:12565}; once it has turned into a {npc:10042}, bring it back to {npc:9996} and click on it to hand it over."] = "把小猫带回碧火月亮井，用{item:12565}放出。等它变成{npc:10042}，把它带回{npc:9996}身边，再点击它交任务。",
 	-- ["The Jadefire moonwell"] = "碧火月亮井",
 	-- ["The Matriarchs and Patriarchs that carry Umi's horns are 56-58: leave them for that later stop."] = "携带乌米所需雪人角的冰蓟雪人女王和冰蓟雪人王有56-58级：留到之后那一站再打。",
@@ -213,8 +198,10 @@ return {
 	-- ["Umi's third prank targets goblins in {area:976} and Un'Goro: keep it for later."] = "乌米的第三个恶作剧针对的是{area:976}和安戈洛环形山的地精：留到之后。",
 	-- ["Umi: keep it, the Pristine Yeti Horns come on the {zone:1423} guide's {area:2255} stop at about 56"] = "乌米：先留着任务，约56级按{zone:1423}指南到{area:2255}时再收集完美的雪人角",
 	-- ["Umi: keep it, the Pristine Yeti Horns come on the {zone:1423} guide's {area:2255} stop at about 57"] = "乌米：先留着，完美的雪人角安排在{zone:1423}指南约57级时的{area:2255}一站",
+	-- ["Work the Deadwood Gardeners, Warriors and Pathfinders along the western edge of {area:1762} (60.9,8.4 to 61.2,7.8), clear of denser packs. If a {quest:8470} drops, right-click it; don't stay to farm one."] = "沿{area:1762}西缘（从60.9,8.4到61.2,7.8）击杀死木守卫、死木复仇者和死木萨满祭司，避开密集的怪群。南边的死木园丁不算。如果掉落{quest:8470}，就右键点击它，不必特意留下来刷。",
 	-- ["grind on {npc:7440} at {area:2244}, {zone:1452}"] = "在{zone:1452}的{area:2244}刷{npc:7440}",
 	-- ["grind on {npc:7458}"] = "击杀{npc:7458}刷经验",
+	-- ["{area:1762}: Deadwood furbolgs"] = "{area:1762}：死木熊怪",
 	-- ["{area:1997} flight master"] = "{area:1997}飞行管理员",
 	-- ["{area:2246}: kill these as you meet them"] = "{area:2246}：沿途击杀以下目标",
 	-- ["{area:2255} flight master"] = "{area:2255}的飞行管理员",
@@ -229,6 +216,7 @@ return {
 	-- ["{npc:11118}: the last guide binds here, so this usually ticks at once"] = "{npc:11118}：上一份指南在这里绑定炉石，所以这一步通常会立即完成",
 	-- ["{npc:11556} stands by the {zone:1452} exit of {area:1769}'s tunnel, north of the hot springs."] = "{npc:11556}站在{area:1769}隧道的{zone:1452}出口旁，在温泉北边。",
 	-- ["{npc:11556} stands right at the {zone:1452} exit of {area:1769}'s tunnel, where you come out."] = "{npc:11556}就站在{area:1769}隧道的{zone:1452}出口处，也就是你出来的地方。",
+	-- ["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",
 	-- ["{npc:11754} walks around {area:2255}: look inside the circle on the map"] = "{npc:11754}在{area:2255}巡逻，请在地图标示的圆圈内寻找",
 	-- ["{npc:4046} stands on {area:1639}."] = "{npc:4046}就在{area:1639}。",
 	-- ["{npc:4046}'s payment goes back to Jediga in {zone:1447}, which the route doesn't pass again: leave it."] = "{npc:4046}的报酬要送回去给{zone:1447}的杰迪加。后续路线不会再经过那里，跳过。",
@@ -245,6 +233,7 @@ return {
 	-- ["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide."] = "{quest:3909}来自{zone:1444}的{npc:7775}，在本指南稍后。",
 	-- ["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide. {npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the last guide's {zone:1452} loop."] = "{quest:3909}稍后会在本指南中拿到，找{npc:7775}，他在{zone:1444}。{npc:9298}的后续任务《奇怪的源头》在{area:2256}入口，那里有59-60级精英。留到最后一份指南跑{zone:1452}环线时再做。",
 	-- ["{quest:5084} is turned in at the {object:176091} in {zone:1448}, on a later trip."] = "{quest:5084}要在{zone:1448}的{object:176091}交还，留到之后那一趟。",
+	-- ["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}，死木熊怪偶尔掉落",
 	-- ["{quest:8471}, a rare drop from the Winterfall furbolgs"] = "{quest:8471}，冬泉熊怪的稀有掉落",
 	-- ["{quest:980}, from Krakle in Un'Goro"] = "{quest:980}，来自安戈洛环形山的克拉兰克",
 	-- ["{zone:1448}'s southern hand-ins are next: ride back east to {area:2255}'s flight master, fly to {area:431} (by way of {area:1237}) and ride north into {zone:1448}, so the forest is ridden once, south to north."] = "接下来去{zone:1448}南部交任务。向东返回{area:2255}找飞行管理员，飞往{area:431}（途经{area:1237}），再向北进入{zone:1448}。这样只需从南到北穿过森林一次。",

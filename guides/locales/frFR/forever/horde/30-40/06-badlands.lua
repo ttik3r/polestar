@@ -47,11 +47,17 @@ return {
 	-- {item:3823} Lesser Invisibility Potion
 	["{item:3823}, in your bags"] = "",
 
-	-- Step 8: Kargath
-	-- {area:340} Kargath · {quest:1418} Neeka Bloodscar
-	["{area:340} is the Horde fortress built into the cliffs at the zone's western edge. {quest:1418} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "{area:340} est la forteresse de la Horde bâtie dans les falaises à la limite ouest de la zone. {quest:1418} se tient au niveau supérieur de {area:340}, bien au-dessus du maître de vol : montez par les rampes, la flèche ne distingue pas les niveaux.",
+	-- Step 8: Neeka Bloodscar: message from Stonard
+	-- {quest:1418} Neeka Bloodscar · {area:75} Stonard
+	["{quest:1418}: message from {area:75}"] = "",
+	-- {area:75} Stonard · {quest:1418} Neeka Bloodscar · {area:340} Kargath
+	["If you carry Helgrum's message from {area:75}, hand it in to {quest:1418} on {area:340}'s upper level."] = "",
 	-- {quest:1418} Neeka Bloodscar · {area:75} Stonard
 	["{quest:1418}: from Helgrum in {area:75}"] = "",
+
+	-- Step 9: Kargath
+	-- {area:340} Kargath · {quest:1418} Neeka Bloodscar
+	["{area:340} is the Horde fortress built into the cliffs at the zone's western edge. {quest:1418} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "{area:340} est la forteresse de la Horde bâtie dans les falaises à la limite ouest de la zone. {quest:1418} se tient au niveau supérieur de {area:340}, bien au-dessus du maître de vol : montez par les rampes, la flèche ne distingue pas les niveaux.",
 	-- {area:75} Stonard
 	["for Helgrum in {area:75}, around level 42"] = "pour Helgrum l'Agile à {area:75}, vers le niveau 42",
 	-- {npc:6868} Jarkal Mossmeld
@@ -59,40 +65,40 @@ return {
 	-- {npc:269647} Mus'hale · {area:345} Agmond's End
 	["{npc:269647}: Dustbelcher ogres east of {area:345}"] = "",
 
-	-- Step 9: Lesser Rock Elementals
+	-- Step 10: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["Lesser Rock Elementals"] = "Elémentaires de roche inférieurs ({npc:2735})",
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {npc:6868} Jarkal Mossmeld
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Rock Elemental Shards = {item:7848} Rock Elemental Shard
 	["The small elementals (37-38) drift across the western flats between {area:340} and {npc:2921}'s camp (15.1,37.6 to 17.5,38.8), clear of the bigger Rock Elementals further east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "",
 
-	-- Step 11: Badlands: kill these as you meet them
+	-- Step 12: Badlands: kill these as you meet them
 	-- {zone:1418} Badlands
 	["{zone:1418}: kill these as you meet them"] = "{zone:1418} : tuez-les au passage",
 	-- {area:1878} The Dustbowl · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Starving Buzzards = {npc:2829} Starving Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
 	["Crag Coyotes (35-36) and Starving Buzzards (35-39) roam the central plains south-east of the {area:1878} and the eastern hills north-east of the {area:1877}. Coyotes drop both jawbones and fangs; Buzzards drop gizzards and wings. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "",
 
-	-- Step 12: Supplies and Studies
+	-- Step 13: Supplies and Studies
 	-- {area:1877} Valley of Fangs · {item:278515} Mus'hale's Stolen Supplies
 	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
 	["South-east of the {area:1877}, Dustbelcher Ogres (38-39) camp in the canyon: kill them for {item:278515} and take rubbings from the stone etchings nearby."] = "",
 
-	-- Step 13: Valley of Fangs: Barbecued Buzzard Wings
+	-- Step 14: Valley of Fangs: Barbecued Buzzard Wings
 	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:340} Kargath
 	-- plural, as words: Buzzard Wings = {item:3404} Buzzard Wing
 	["Stop at {npc:2817} in the {area:1877} to hand in his Buzzard Wings before turning in at {area:340}."] = "",
 
-	-- Step 14: Kargath: coyotes and ogres
+	-- Step 15: Kargath: coyotes and ogres
 	-- {area:340} Kargath
 	["{area:340}: coyotes and ogres"] = "",
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar · {npc:6868} Jarkal Mossmeld · {npc:269647} Mus'hale
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
-	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} so you reach level 38+ before tackling the Rock Elementals and Stonevault troggs."] = "",
+	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} before tackling the Rock Elementals and Stonevault troggs."] = "",
 	-- {npc:5394} Neeka Bloodscar
 	["{npc:5394}, upstairs"] = "",
 
-	-- Step 15: Rock Elementals
+	-- Step 16: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
 	["Rock Elementals"] = "Elémentaires de roche",
 	-- {area:345} Agmond's End
@@ -100,33 +106,33 @@ return {
 	-- was: ["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Every rock elemental can drop {npc:6868}'s Rock Elemental Shards. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "Au sud-est, de l'autre côté du bassin, les grands Elémentaires de roche (39) se tiennent sur les pentes à l'ouest de {area:345} ; chacun lâche une dalle. Chaque élémentaire de roche peut laisser tomber les Éclats d'élémentaire de roche de {npc:6868}. Attention : des Mirages malveillants (42, élites) errent aussi sur ces pentes."
 	["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "",
 
-	-- Step 16: Agmond's End
+	-- Step 17: Agmond's End
 	-- {area:345} Agmond's End · {area:1517} Uldaman
 	["Theldurin sits among the dwarven ruins at {area:345}, just east of the elementals. His tablet lies just inside {area:1517}'s cave mouth, beside level 38 elites: a quest for a group."] = "Theldurin est assis parmi les ruines naines de {area:345}, juste à l'est des élémentaires. Sa tablette se trouve juste à l'entrée de la grotte d'{area:1517}, à côté d'élites de niveau 38 : une quête de groupe.",
 
-	-- Step 17: Stonevault troggs
+	-- Step 18: Stonevault troggs
 	["Stonevault troggs"] = "Troggs Stonevault",
 	-- {area:345} Agmond's End
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
 	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare)."] = "",
 
-	-- Step 18: Valley of Fangs
+	-- Step 19: Valley of Fangs
 	-- {area:1877} Valley of Fangs · {npc:4618} Martek the Exiled
 	["Back north to the {area:1877} for {npc:4618}."] = "",
 	-- {area:2240} Mirage Raceway · {area:484} Freewind Post · {zone:1446} Tanaris
 	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "pour Fizzle à {area:2240}, sur le chemin de {area:484} à {zone:1446}, vers le niveau 43",
 
-	-- Step 19: Ancient Chest
+	-- Step 20: Ancient Chest
 	-- {area:1517} Uldaman · {zone:1418} Badlands · {npc:2932} Magregan Deepshadow
 	-- plural, as words: Obsidian Golems = {npc:4872} Obsidian Golem · Shadowforge Diggers = {npc:4846} Shadowforge Digger
 	["Keep north on the road to {area:1517}'s entrance, in the north of the {zone:1418}: the chest lies just inside the cave mouth. {npc:2932} and the Obsidian Golems (38) stand beside it and Shadowforge Diggers (35-36) work the tunnel, all elite: keep your group together."] = "Continuez vers le nord par la route jusqu'à l'entrée d'{area:1517}, dans le nord des {zone:1418} : le coffre se trouve juste à l'entrée de la grotte. {npc:2932} et les Golems d'obsidienne (38) se tiennent à côté, et des Terrassiers Ombreforge (35-36) creusent le tunnel, tous élites : restez groupés.",
 	["Below ground"] = "Sous terre",
 
-	-- Step 20: Agmond's End
+	-- Step 21: Agmond's End
 	-- {area:1877} Valley of Fangs
 	["Head back south down the road, past the {area:1877}."] = "Redescendez la route vers le sud, en passant {area:1877}.",
 
-	-- Step 21: The Dustbowl
+	-- Step 22: The Dustbowl
 	-- {npc:2921} Lotwil Veriatus · {quest:711} Study of the Elements: Rock · {area:340} Kargath · {object:3202} Grom'gol (no name in this language: may be words)
 	["North-west across the basin to {npc:2921}'s camp for {quest:711}, then head west back to {area:340}: the next guide flies from {area:340} to {object:3202}."] = "",
 	-- {npc:2921} Lotwil Veriatus · {area:340} Kargath · {object:3202} Grom'gol (no name in this language: may be words)

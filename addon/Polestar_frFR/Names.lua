@@ -8790,7 +8790,7 @@ R("npc", 9691, 11787, [[
 11786	Déchireur Oeil-d'ambre
 11787	Fouisseur des rochers
 ]])
-R("npc", 11788, 14393, [[
+R("npc", 11788, 14392, [[
 
 11788	Ver des rochers
 11789	Fouisseur des profondeurs
@@ -8918,6 +8918,7 @@ R("npc", 11788, 14393, [[
 12254	Marque de détonation (NESH)
 12255	Marque de détonation (NE)
 12256	Marque de détonation (SE)
+12257	Yéti mécanique
 12258	Tranchefouet
 12261	Mossflayer infecté
 12262	Protecteur de la ziggourat
@@ -9291,10 +9292,10 @@ R("npc", 11788, 14393, [[
 14388	Drake noir insoumis
 14390	Montagnard du corps expéditionnaire
 14392	Seigneur Runthak
-14393	Prêtre du corps expéditionnaire
 ]])
-R("npc", 14395, 15776, [[
+R("npc", 14393, 15771, [[
 
+14393	Prêtre du corps expéditionnaire
 14395	Griniblix le Spectateur
 14398	Fléchetteuse Eldreth
 14399	Torrent arcanique
@@ -9794,10 +9795,10 @@ R("npc", 14395, 15776, [[
 15769	Cristal de résonance
 15770	Cristal de résonance supérieur
 15771	Cristal de résonance majeur
-15776	Chef de guerre Rend Blackhand de Noël
 ]])
-R("npc", 15797, 254344, [[
+R("npc", 15776, 254296, [[
 
+15776	Chef de guerre Rend Blackhand de Noël
 15797	Chercheuse du colosse Sophia
 15798	Chercheur du colosse Nestor
 15799	Chercheur du colosse Eazel
@@ -10297,10 +10298,10 @@ R("npc", 15797, 254344, [[
 254287	Garde-paix d'élite
 254294	Mage de l'Ordre suprême
 254296	Chaman sculpte-vent
-254344	Endaria Oeil-de-Brume
 ]])
-R("npc", 254345, 274914, [[
+R("npc", 254344, 274912, [[
 
+254344	Endaria Oeil-de-Brume
 254345	Syriel Noctepluie
 254358	Veena Vérinuage
 254360	Belandiel Longvol
@@ -10800,10 +10801,10 @@ R("npc", 254345, 274914, [[
 274907	Belarysa Voile-de-Lune
 274909	Eviatar Fratrenoble
 274912	Marniel Braiséclat
-274914	Aendaril Tiruisseau
 ]])
-R("npc", 274916, 276891, [[
+R("npc", 274914, 276891, [[
 
+274914	Aendaril Tiruisseau
 274916	Nécrogarde vigilant
 274917	Boborus Courtjus
 274930	Lyvia Chante-l'Orage

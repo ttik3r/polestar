@@ -120,7 +120,6 @@ return {
 	["Ghoul Ribs"] = "食尸鬼的肋骨",
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:948} Rotted One · {spell:3428} Summon Flesh Eating Worms · {npc:503} Lord Malathrom · {npc:771} Commander Felstrom · {npc:1200} Morbent Fel
 	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader
-	-- was: ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "{area:492}北半部的食尸鬼都有可能掉落肋骨。食腐者和噬骨者（24至27级）比较好打，瘟疫食尸鬼和食脑者（27至29级）也会掉。精英{npc:522}在坟墓间巡逻，避开他。\n小心，{npc:948}临死时会施放{spell:3428}，招来额外的怪。\n小心，稀有怪{npc:503}（31级）和{npc:771}（32级）在墓地北部和西部出没，{npc:1200}（32级精英）待在墓地西缘的房子里。避开它们。"
 	["Every ghoul of the {area:492}'s north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. {npc:522}, an elite, wanders the southern graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "{area:492}东北边缘的食尸鬼都可能掉落肋骨。食腐者和噬骨者（24至27级）比较好打，瘟疫食尸鬼（27至28级）也在这一带游荡。精英{npc:522}在南边的坟墓间巡逻，避开他。\n小心，{npc:948}临死时会施放{spell:3428}，招来额外的怪。\n小心，稀有怪{npc:503}（31级）和{npc:771}（32级）在墓地北部和西部出没，{npc:1200}（32级精英）守在墓地西缘的房子里。别招惹它们。",
 	-- {npc:604} Plague Spreader · {quest:58} The Night Watch
 	["{npc:604}, for {quest:58}"] = "{npc:604}，{quest:58}的目标。",
@@ -154,9 +153,77 @@ return {
 	-- {item:7908} Klaven Mortwake's Journal
 	["{item:7908}, in the chest"] = "{item:7908}，在箱子里",
 
-	-- Step 29: Master Mathias Shaw
-	-- {area:1519} Stormwind · {object:2100} Old Town
-	["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "向北穿过艾尔文森林前往{area:1519}。马迪亚斯·肖尔在{object:2100}的军情七处。",
+	-- Step 29: Elwynn Forest
+	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
+	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "从 {area:94} 向北穿过艾尔文森林：去 {zone:1453} 的路上会经过 {area:87}。",
+
+	-- Step 30: Class trainer
+	["Class trainer"] = "职业训练师",
+	["Your new spells"] = "你的新法术",
+
+	-- Step 31: Innkeeper Farley
+	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
+	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}：{npc:295}在{area:87}的狮王之傲旅店。装信的箱子在楼上。",
+	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
+	["{item:910}, from the {object:1560} upstairs"] = "{item:910}，从楼上的{object:1560}里拿。",
+
+	-- Step 32: Brother Paxton: Rethban Ore
+	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "先往北去一趟{area:24}，把{quest:347}交给{npc:951}，再进{zone:1453}。",
+	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
+	["{npc:951}, inside {area:24}"] = "{npc:951}，在{area:24}内",
+	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "接取{quest:346}，到{zone:1453}的{object:2098}交还",
+
+	-- Step 33: Brother Paxton: Return to Kristoff
+	-- {quest:346} Return to Kristoff
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "如果开始本指南前已交还任务347，在这里补接{quest:346}",
+
+	-- Step 34: Caretaker Folsom
+	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
+	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "继续进{zone:1453}，跟着箭头把信交给{npc:297}。下一条线索就在他旁边的{object:1561}里。",
+	-- {object:1561} Sealed Crate
+	["{object:1561}, beside him"] = "{object:1561}就在他旁边。",
+
+	-- Step 36: Bishop Farthing
+	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
+	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "继续进{zone:1453}。{npc:1212}在光明大教堂，去找狮鹫管理员时顺路经过。把他的后续任务交给{area:150}的{npc:1217}，狮鹫就在那儿降落。",
+	-- {npc:1212} Bishop Farthing
+	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}在光明大教堂内。",
+	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
+	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "交给{area:150}的{npc:1217}（见{zone:1437}指南）。",
+
+	-- Step 37: Gazin Tenorm
+	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
+	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "继续前往 {zone:1453}：{npc:6173} 和 {npc:6171} 在圣光大教堂，去狮鹫管理员处时顺路经过。",
+	["Cathedral of Light"] = "光明大教堂",
+
+	-- Step 38: Gazin Tenorm
+	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
+	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846}已经交给{npc:6173}：在光明大教堂里从他那里接取{quest:1787}的最后一部分。",
+
+	-- Step 39: Duthorian Rall
+	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
+	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}站在光明大教堂里，在{npc:6173}旁边。",
+	-- {npc:6171} Duthorian Rall
+	["{npc:6171}: Redemption"] = "{npc:6171}：救赎",
+
+	-- Step 40: Stormwind
+	-- {zone:1453} Stormwind · {object:28027} Dwarven District
+	["{zone:1453}'s {object:28027}"] = "{zone:1453}的{object:28027}",
+
+	-- Step 41: Tram to Ironforge
+	-- {zone:1455} Ironforge
+	["Tram to {zone:1455}"] = "乘地铁前往{zone:1455}",
+
+	-- Step 42: Shaman training
+	["Shaman training"] = "萨满祭司训练",
+	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
+	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453}没有萨满祭司训练师：从{object:28027}乘{area:2257}前往{zone:1455}，在{npc:258098}处学习，然后乘地铁返回。",
+
+	-- Step 43: Master Mathias Shaw
+	-- {object:2100} Old Town
+	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "",
 	-- {npc:332} Master Mathias Shaw · {item:18160} Recipe: Thistle Tea
 	["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}：毒药，以及{item:18160}",
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil
@@ -167,74 +234,6 @@ return {
 	["{item:3372}: {npc:1313}, Alchemy Supplies"] = "{item:3372}：{npc:1313}，炼金用品",
 	-- {item:4371} Bronze Tube · {object:2096} Trade District · {npc:5519} Billibub Cogspinner
 	["{item:4371}: the Auction House, {object:2096}; {npc:5519} keeps one and is nearly always sold out"] = "{item:4371}：拍卖行，{object:2096}；{npc:5519}备着一根，但几乎总是售罄",
-
-	-- Step 30: Elwynn Forest
-	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
-	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "从 {area:94} 向北穿过艾尔文森林：去 {zone:1453} 的路上会经过 {area:87}。",
-
-	-- Step 31: Class trainer
-	["Class trainer"] = "职业训练师",
-	["Your new spells"] = "你的新法术",
-
-	-- Step 32: Innkeeper Farley
-	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
-	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}：{npc:295}在{area:87}的狮王之傲旅店。装信的箱子在楼上。",
-	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
-	["{item:910}, from the {object:1560} upstairs"] = "{item:910}，从楼上的{object:1560}里拿。",
-
-	-- Step 33: Caretaker Folsom
-	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
-	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "继续进{zone:1453}，跟着箭头把信交给{npc:297}。下一条线索就在他旁边的{object:1561}里。",
-	-- {object:1561} Sealed Crate
-	["{object:1561}, beside him"] = "{object:1561}就在他旁边。",
-
-	-- Step 34: Brother Paxton: Rethban Ore
-	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
-	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "先往北去一趟{area:24}，把{quest:347}交给{npc:951}，再进{zone:1453}。",
-	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:951}, inside {area:24}"] = "{npc:951}，在{area:24}内",
-	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
-	["{quest:346}, in {zone:1453}'s {object:2098}"] = "接取{quest:346}，到{zone:1453}的{object:2098}交还",
-
-	-- Step 35: Brother Paxton: Return to Kristoff
-	-- {quest:346} Return to Kristoff
-	["{quest:346}: catch-up if 347 was handed in before this guide"] = "如果开始本指南前已交还任务347，在这里补接{quest:346}",
-
-	-- Step 37: Bishop Farthing
-	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
-	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "继续进{zone:1453}。{npc:1212}在光明大教堂，去找狮鹫管理员时顺路经过。把他的后续任务交给{area:150}的{npc:1217}，狮鹫就在那儿降落。",
-	-- {npc:1212} Bishop Farthing
-	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}在光明大教堂内。",
-	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "交给{area:150}的{npc:1217}（见{zone:1437}指南）。",
-
-	-- Step 38: Gazin Tenorm
-	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
-	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "继续前往 {zone:1453}：{npc:6173} 和 {npc:6171} 在圣光大教堂，去狮鹫管理员处时顺路经过。",
-	["Cathedral of Light"] = "光明大教堂",
-
-	-- Step 39: Gazin Tenorm
-	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
-	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846}已经交给{npc:6173}：在光明大教堂里从他那里接取{quest:1787}的最后一部分。",
-
-	-- Step 40: Duthorian Rall
-	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
-	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}站在光明大教堂里，在{npc:6173}旁边。",
-	-- {npc:6171} Duthorian Rall
-	["{npc:6171}: Redemption"] = "{npc:6171}：救赎",
-
-	-- Step 41: Stormwind
-	-- {zone:1453} Stormwind · {object:28027} Dwarven District
-	["{zone:1453}'s {object:28027}"] = "{zone:1453}的{object:28027}",
-
-	-- Step 42: Tram to Ironforge
-	-- {zone:1455} Ironforge
-	["Tram to {zone:1455}"] = "乘地铁前往{zone:1455}",
-
-	-- Step 43: Shaman training
-	["Shaman training"] = "萨满祭司训练",
-	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
-	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453}没有萨满祭司训练师：从{object:28027}乘{area:2257}前往{zone:1455}，在{npc:258098}处学习，然后乘地铁返回。",
 
 	-- Step 44: Rogue training
 	["Rogue training"] = "学习潜行者技能",
@@ -254,6 +253,7 @@ return {
 	-- ["For {npc:302}, on the hill south-east of town"] = "交给{npc:302}，在镇子东南方的山上",
 	-- ["From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders these graves too, and {npc:771} (32, rare) haunts the west part: keep away from both."] = "28级起再来。骷髅袭击者、骷髅医师和骷髅看守在{area:492}西部，就在{npc:311}营地东边。\n小心，骷髅看守是28至29级，这里的骷髅站得很密，一次只拉一只。\n小心，精英{npc:522}（35级）也在这片坟墓间巡逻，稀有怪{npc:771}（32级）在西部出没。这两个都要避开。",
 	-- ["Head back east to {area:42}."] = "向东返回{area:42}。",
+	-- ["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "向北穿过艾尔文森林前往{area:1519}。马迪亚斯·肖尔在{object:2100}的军情七处。",
 	-- ["Head north through Elwynn to {zone:1453}; Mathias Shaw is at SI:7 in {object:2100}."] = "向北穿过艾尔文森林前往{zone:1453}；马迪亚斯·肖尔位于{object:2100}的军情七处。",
 	-- ["Head south through the cemetery towards {area:94}. Skeletal Fiends and Skeletal Horrors walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "穿过墓地向南前往{area:94}。骸骨魔和恐怖骸骨在墓地南半部游荡。精英{npc:522}在墓地间徘徊：离他远点。",
 	-- ["Level 22 and 24 spells"] = "22级和24级法术",

@@ -166,7 +166,6 @@ return {
 
 	-- Step 24: The New Frontier, Darnassus
 	-- {quest:1123} Rabine Saturna · {npc:10878} Herald Moonstalker · {npc:3516} Arch Druid Fandral Staghelm · {npc:4217} Mathrengyl Bearwalker · {area:2361} Nighthaven · {zone:1450} Moonglade
-	-- was: ["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "可选：{quest:6762}任务链包含7个55至57级任务，总计奖励525塞纳里奥声望，60级仍可全额获取。{npc:10878}让你找{npc:3516}，后者让你找{npc:4217}，再由其引导你前往{zone:1450}的{area:2361}做{quest:6762}。"
 	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "可选：{quest:1123}的系列任务共7个，等级为55-57级，合计奖励525点塞纳里奥议会声望，60级仍给全额。{npc:10878}让你去找{npc:3516}，后者会让你去见{npc:4217}，再由他派你前往{zone:1450}的{area:2361}找{quest:1123}。",
 
 	-- Step 29: Rabine Saturna

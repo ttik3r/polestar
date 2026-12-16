@@ -153,10 +153,77 @@ return {
 	-- {item:7908} Klaven Mortwake's Journal
 	["{item:7908}, in the chest"] = "{item:7908}，在箱子裡",
 
-	-- Step 29: Master Mathias Shaw
-	-- {area:1519} Stormwind · {object:2100} Old Town
-	-- was: ["Head north through Elwynn to {zone:1453}; Mathias Shaw is at SI:7 in {object:2100}."] = "向北穿過艾爾文森林前往{zone:1453}；馬迪亞斯·肖爾在{object:2100}的軍情七處。"
-	["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "",
+	-- Step 29: Elwynn Forest
+	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
+	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "從{area:94}向北穿過艾爾文森林：{area:87}在去{zone:1453}的路上。",
+
+	-- Step 30: Class trainer
+	["Class trainer"] = "職業訓練師",
+	["Your new spells"] = "你的新法術",
+
+	-- Step 31: Innkeeper Farley
+	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
+	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "",
+	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
+	["{item:910}, from the {object:1560} upstairs"] = "",
+
+	-- Step 32: Brother Paxton: Rethban Ore
+	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
+	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
+	["{npc:951}, inside {area:24}"] = "",
+	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
+
+	-- Step 33: Brother Paxton: Return to Kristoff
+	-- {quest:346} Return to Kristoff
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
+
+	-- Step 34: Caretaker Folsom
+	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
+	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "",
+	-- {object:1561} Sealed Crate
+	["{object:1561}, beside him"] = "",
+
+	-- Step 36: Bishop Farthing
+	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
+	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "",
+	-- {npc:1212} Bishop Farthing
+	["{npc:1212}, in the Cathedral of Light"] = "",
+	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
+	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "",
+
+	-- Step 37: Gazin Tenorm
+	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
+	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "繼續進入{zone:1453}：{npc:6173}和{npc:6171}在光明大教堂，去獅鷲管理員的路上順路。",
+	["Cathedral of Light"] = "光明大教堂",
+
+	-- Step 38: Gazin Tenorm
+	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
+	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846}已經交給{npc:6173}：在光明大教堂裡向他接取{quest:1787}的最後一部分。",
+
+	-- Step 39: Duthorian Rall
+	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
+	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}站在光明大教堂裡，在{npc:6173}旁邊。",
+	-- {npc:6171} Duthorian Rall
+	["{npc:6171}: Redemption"] = "{npc:6171}：救贖",
+
+	-- Step 40: Stormwind
+	-- {zone:1453} Stormwind · {object:28027} Dwarven District
+	["{zone:1453}'s {object:28027}"] = "{zone:1453}的{object:28027}",
+
+	-- Step 41: Tram to Ironforge
+	-- {zone:1455} Ironforge
+	["Tram to {zone:1455}"] = "乘地鐵前往{zone:1455}",
+
+	-- Step 42: Shaman training
+	["Shaman training"] = "薩滿訓練",
+	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
+	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453}沒有薩滿訓練師：從{object:28027}搭乘{area:2257}前往{zone:1455}，向{npc:258098}學習，然後搭地鐵回來。",
+
+	-- Step 43: Master Mathias Shaw
+	-- {object:2100} Old Town
+	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "",
 	-- {npc:332} Master Mathias Shaw · {item:18160} Recipe: Thistle Tea
 	["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}：毒藥，以及{item:18160}",
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil
@@ -167,74 +234,6 @@ return {
 	["{item:3372}: {npc:1313}, Alchemy Supplies"] = "{item:3372}：鍊金術供應商{npc:1313}",
 	-- {item:4371} Bronze Tube · {object:2096} Trade District · {npc:5519} Billibub Cogspinner
 	["{item:4371}: the Auction House, {object:2096}; {npc:5519} keeps one and is nearly always sold out"] = "{item:4371}：{object:2096}的拍賣行；{npc:5519}只備一個，幾乎總是賣光",
-
-	-- Step 30: Elwynn Forest
-	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
-	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "從{area:94}向北穿過艾爾文森林：{area:87}在去{zone:1453}的路上。",
-
-	-- Step 31: Class trainer
-	["Class trainer"] = "職業訓練師",
-	["Your new spells"] = "你的新法術",
-
-	-- Step 32: Innkeeper Farley
-	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
-	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "",
-	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
-	["{item:910}, from the {object:1560} upstairs"] = "",
-
-	-- Step 33: Caretaker Folsom
-	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
-	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "",
-	-- {object:1561} Sealed Crate
-	["{object:1561}, beside him"] = "",
-
-	-- Step 34: Brother Paxton: Rethban Ore
-	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
-	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
-	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:951}, inside {area:24}"] = "",
-	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
-	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
-
-	-- Step 35: Brother Paxton: Return to Kristoff
-	-- {quest:346} Return to Kristoff
-	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
-
-	-- Step 37: Bishop Farthing
-	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
-	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "",
-	-- {npc:1212} Bishop Farthing
-	["{npc:1212}, in the Cathedral of Light"] = "",
-	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "",
-
-	-- Step 38: Gazin Tenorm
-	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
-	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "繼續進入{zone:1453}：{npc:6173}和{npc:6171}在光明大教堂，去獅鷲管理員的路上順路。",
-	["Cathedral of Light"] = "光明大教堂",
-
-	-- Step 39: Gazin Tenorm
-	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
-	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846}已經交給{npc:6173}：在光明大教堂裡向他接取{quest:1787}的最後一部分。",
-
-	-- Step 40: Duthorian Rall
-	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
-	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}站在光明大教堂裡，在{npc:6173}旁邊。",
-	-- {npc:6171} Duthorian Rall
-	["{npc:6171}: Redemption"] = "{npc:6171}：救贖",
-
-	-- Step 41: Stormwind
-	-- {zone:1453} Stormwind · {object:28027} Dwarven District
-	["{zone:1453}'s {object:28027}"] = "{zone:1453}的{object:28027}",
-
-	-- Step 42: Tram to Ironforge
-	-- {zone:1455} Ironforge
-	["Tram to {zone:1455}"] = "乘地鐵前往{zone:1455}",
-
-	-- Step 43: Shaman training
-	["Shaman training"] = "薩滿訓練",
-	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
-	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453}沒有薩滿訓練師：從{object:28027}搭乘{area:2257}前往{zone:1455}，向{npc:258098}學習，然後搭地鐵回來。",
 
 	-- Step 44: Rogue training
 	["Rogue training"] = "盜賊訓練",

@@ -1574,3 +1574,14 @@ test('Return to Rageroar (86797) requires both Master Feardred (86777) and Thinn
 	assert.deepEqual(corrections.quests[86797].set.preAll, [86777, 86792]);
 	assert.deepEqual(corrections.quests[86797].set.preAny, []);
 });
+
+// #6560: Challenge of the Desert Wolf (95753) is a Shaman-only class quest (classes mask 64 in forever-db);
+// it must not be forced into the general Alliance Tanaris leveling route.
+test('Challenge of the Desert Wolf (95753) is skipped rather than included in route-fixes (#6560)', () => {
+	const rf = require('../data/route-fixes.json');
+	assert.ok(!rf.overrides.include.some((e) => e.q === 95753), '95753 removed from overrides.include');
+	const skipped = rf.overrides.skip.find((e) => e.q === 95753);
+	assert.ok(skipped, '95753 added to overrides.skip');
+	assert.equal(skipped.faction, 'Alliance');
+	assert.equal(skipped.issue, '#6560');
+});

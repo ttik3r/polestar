@@ -94,10 +94,6 @@ return {
 	-- {object:661516} Thoroughly Scavenged Supplies (no name in this language: may be words)
 	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
 
-	-- Step 18: Sir S. J. Erlgadin
-	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "先留著：深喉獵豹（37-38）留到40-50荊棘谷指南",
-
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
 	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
@@ -140,8 +136,6 @@ return {
 	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}：只需在獵人營地四處看看",
-	-- {npc:729} Sin'Dall
-	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "",
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "先留著：鞭尾迅猛龍在第二趟路線（04b），{npc:729}的山丘周圍",
@@ -257,6 +251,7 @@ return {
 	-- ["You know the {area:467} flight: it lands closer to {zone:1443} than {area:415} does. From the peak, follow the road south through the mountains to the {area:465}."] = "你已有{area:467}的飛行路線：它比{area:415}更靠近{zone:1443}。從山峰沿道路向南穿過山區前往{area:465}。",
 	-- ["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "學習34級技能：職業訓練師分佈在{object:2096}、{object:2100}、大教堂和{object:2101}周圍；德魯伊訓練師{npc:5504}在{object:2101}西北邊。薩滿祭司在{zone:1455}訓練，在30-40級後段。",
 	-- ["grind on {npc:937}"] = "刷{npc:937}",
+	-- ["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "先留著：深喉獵豹（37-38）留到40-50荊棘谷指南",
 	-- ["keep it: {npc:729} (37) comes in the 40-50 Stranglethorn guide, at about 41"] = "先留著：{npc:729}（37）在40-50荊棘谷指南中，大約41級時處理",
 	-- ["{area:150} flight master"] = "{area:150}飛行管理員",
 	-- ["{area:1537} has no druid trainer: take the {area:2257} from {object:171524} to {zone:1453} and train with {npc:5504}."] = "{area:1537}沒有德魯伊訓練師：從{object:171524}搭乘{area:2257}前往{zone:1453}，向{npc:5504}學習。",

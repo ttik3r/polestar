@@ -292,24 +292,6 @@ step Agent Kearnen
   collect 7923 quest 2359.2                   -- Defias Tower Key: Malformed Defias Drone
   collect 7908 quest 2359.1                   -- Klaven Mortwake's Journal, in the chest
 
-step Master Mathias Shaw
-  only Rogue
-  zone Stormwind City
-  tip Head north through Elwynn to Stormwind; Mathias Shaw is at SI:7 in Old Town.
-  enter "Stormwind City" @69.5,85.5
-  turnin 2359 reward 18160                    -- Master Mathias Shaw: Poisons, and Recipe: Thistle Tea
-  accept 2607 optional                        -- The Touch of Zanzil: Doc Mixilpixil, in the cellar of the Barracks
-  turnin 2607 optional
-  accept 2608 optional
-  complete 2608 optional                      -- /lay down beside Doc Mixilpixil
-  turnin 2608 optional
-  accept 2609 optional
-  buy 3421 x1 npc 1302 optional               -- Simple Wildflowers: Bernard Gump
-  buy 3372 x1 npc 1313 optional               -- Leaded Vial: Maria Lumere, Alchemy Supplies
-  collect 4371 x1 @61.2,71.3 map 1453 live optional -- Bronze Tube: the Auction House, Trade District; Billibub Cogspinner keeps one and is nearly always sold out
-  collect 8431 quest 2609.4 optional @50.6,60.1 live -- Spool of Light Chartreuse Silk Thread
-  turnin 2609 optional                        -- Doc Mixilpixil: Eau de Mixilpixil
-
 step Elwynn Forest
   only !Rogue
   zone Elwynn Forest
@@ -328,14 +310,6 @@ step Innkeeper Farley
   accept 70
   collect 910 quest 70                    -- An Undelivered Letter, from the Storage Chest upstairs
 
-step Caretaker Folsom
-  zone Stormwind City
-  when onquest 70
-  tip On into Stormwind: Caretaker Folsom (the arrow shows him) takes the letter; the Sealed Crate beside him holds the next clue.
-  turnin 70                               -- Caretaker Folsom
-  accept 72
-  turnin 72                               -- Sealed Crate, beside him
-
 step Brother Paxton: Rethban Ore
   when complete 347
   zone Elwynn Forest
@@ -348,6 +322,14 @@ step Brother Paxton: Return to Kristoff
   when available 346
   zone Elwynn Forest
   accept 346                              -- Return to Kristoff: catch-up if 347 was handed in before this guide
+
+step Caretaker Folsom
+  zone Stormwind City
+  when onquest 70
+  tip On into Stormwind: Caretaker Folsom (the arrow shows him) takes the letter; the Sealed Crate beside him holds the next clue.
+  turnin 70                               -- Caretaker Folsom
+  accept 72
+  turnin 72                               -- Sealed Crate, beside him
 
 step Brother Kristoff: Return to Kristoff
   when onquest 346
@@ -402,6 +384,24 @@ step Shaman training
   zone Ironforge
   tip Stormwind has no shaman trainer: take the Deeprun Tram from the Dwarven District to Ironforge, train with Eldrun Stormbreaker, then ride the tram back.
   train class
+
+step Master Mathias Shaw
+  only Rogue
+  zone Stormwind City
+  tip Mathias Shaw is at SI:7 in Old Town, right beside your Rogue trainer.
+  enter "Stormwind City" @69.5,85.5
+  turnin 2359 reward 18160                    -- Master Mathias Shaw: Poisons, and Recipe: Thistle Tea
+  accept 2607 optional                        -- The Touch of Zanzil: Doc Mixilpixil, in the cellar of the Barracks
+  turnin 2607 optional
+  accept 2608 optional
+  complete 2608 optional                      -- /lay down beside Doc Mixilpixil
+  turnin 2608 optional
+  accept 2609 optional
+  buy 3421 x1 npc 1302 optional               -- Simple Wildflowers: Bernard Gump
+  buy 3372 x1 npc 1313 optional               -- Leaded Vial: Maria Lumere, Alchemy Supplies
+  collect 4371 x1 @61.2,71.3 map 1453 live optional -- Bronze Tube: the Auction House, Trade District; Billibub Cogspinner keeps one and is nearly always sold out
+  collect 8431 quest 2609.4 optional @50.6,60.1 live -- Spool of Light Chartreuse Silk Thread
+  turnin 2609 optional                        -- Doc Mixilpixil: Eau de Mixilpixil
 
 step Rogue training
   only Rogue

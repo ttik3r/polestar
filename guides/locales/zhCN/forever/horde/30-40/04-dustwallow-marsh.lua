@@ -52,12 +52,15 @@ return {
 	["North from the dig to {npc:4483}'s camp on the western edge of the flats."] = "从挖掘场向北，前往盐碱地西缘{npc:4483}的营地。",
 
 	-- Step 10: Mirage Raceway
-	-- {area:2240} Mirage Raceway · {npc:4629} Trackmaster Zherin · {npc:4452} Kravel Koalbeard
-	["East to {area:2240} for {npc:4629} and {npc:4452}."] = "向东前往{area:2240}找{npc:4629}和{npc:4452}。",
+	-- {area:2240} Mirage Raceway · {npc:4629} Trackmaster Zherin · {npc:4452} Kravel Koalbeard · {npc:4454} Fizzle Brassbolts
+	["East to {area:2240} for {npc:4629}, {npc:4452} and {npc:4454}."] = "",
 	-- {npc:4454} Fizzle Brassbolts · {npc:4452} Kravel Koalbeard
 	["{npc:4454}, right beside {npc:4452}"] = "{npc:4454}，就在{npc:4452}身旁",
+	-- {npc:4454} Fizzle Brassbolts · {quest:1106} Martek the Exiled · {zone:1418} Badlands
+	["{npc:4454}: {quest:1106}, in the {zone:1418}"] = "",
 	-- {npc:4452} Kravel Koalbeard · {quest:1115} The Rumormonger · {area:35} Booty Bay
-	["{npc:4452}: {quest:1115}, for Krazek in {area:35} next guide"] = "向{npc:4452}接取“{quest:1115}”，下一篇到{area:35}交给克拉兹克",
+	-- was: ["{npc:4452}: {quest:1115}, for Krazek in {area:35} next guide"] = "向{npc:4452}接取“{quest:1115}”，下一篇到{area:35}交给克拉兹克"
+	["{npc:4452}: {quest:1115}, for Krazek in {area:35}"] = "",
 
 	-- Step 11: Mirage Raceway: Delivery to the Gnomes
 	-- {npc:4452} Kravel Koalbeard
@@ -176,12 +179,10 @@ return {
 
 	-- Step 31: Aka'rai
 	-- {npc:268705} Aka'rai · {area:2408} Shadowprey Village · {area:603} Sargeron
-	-- was: ["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603}, past {area:599} later on this visit."] = "从{area:2408}向东出村时，{npc:268705}就站在路旁。她让你对付的怨怒萨特在{area:603}，本次行程经过{area:599}后再去。"
 	["{npc:268705} stands by the path out of {area:2408}, on your way east: her Hatefury satyrs are at {area:603} on the northern loop."] = "从{area:2408}向东出村时，{npc:268705}就站在小路旁。她要你对付的怨怒萨特在{area:603}，绕行北部时再去。",
 
 	-- Step 32: Melizza Brimbuzzle
 	-- {area:607} Valley of Spears · {npc:12277} Melizza Brimbuzzle
-	-- was: ["{npc:12277} is held in the Maraudine camp at the valley's western end; free her and escort her out east of the valley.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277}被关在山谷西端的玛洛迪营地里；救出她，护送她向东离开山谷。\n小心：护送途中会有六个半人马来袭，而且无法提前清理：它们只在护送时出现，并且会一起上。玩家记录中，接过此任务的30人里有14人至少失败过一次。带个朋友，如果你是单人就跳过。开始前清掉路上的普通半人马会有帮助。"
 	["North-east into the {area:607}. {npc:12277} is held in the Maraudine camp at the valley's western end; free her and escort her out east of the valley.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "向东北进入{area:607}。{npc:12277}被关在山谷西端的玛洛迪营地里，救出她并护送她向东出谷。\n小心！护送途中会有6个半人马来袭。它们只在护送时出现，一引就会一起冲上来，没法提前清掉。玩家记录显示，接过这个任务的30人中有14人至少失败过一次。建议找人同行，单人就跳过。出发前先清掉沿途的普通半人马，护送会轻松些。",
 
 	-- Step 33: Hornizz Brimbuzzle
@@ -229,7 +230,6 @@ return {
 
 	-- Step 40: Sargeron
 	-- {area:2407} Kormek's Hut · {area:603} Sargeron
-	-- was: ["East from the fortress to {area:603}, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind."] = "从要塞向东，到东北边的{area:603}废墟。那里的怨怒萨特（32-33级）现在比你低不少，每种打两只。"
 	["North-east from {area:2407} to {area:603}, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind."] = "从{area:2407}向东北前往{area:603}。这片东北部的废墟里有怨怒萨特（32-33级，已远低于你的等级），每种杀2只。",
 
 	-- Step 41: Khan Dez'hepah
@@ -303,55 +303,61 @@ return {
 	["Back east to {area:597} to hand in the ears and totems before hearthing to Shadowprey."] = "向东返回{area:597}，交完耳朵和图腾，再用炉石回葬影村。",
 
 	-- Step 55: Thunder Bluff
-	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:4926} Krog · {object:20992} Black Shield · {npc:4943} Mosarn · {area:1639} Elder Rise
-	["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise) and Druid training on {area:1639}."] = "用抵达时绑定的炉石回到{area:2408}，再飞往{area:1638}。到下层高地找{npc:4943}交“{object:20992}”，这是{npc:4926}给的任务。德鲁伊还要去{area:1639}学技能。",
+	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:4926} Krog · {object:20992} Black Shield · {npc:4943} Mosarn · {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {area:1639} Elder Rise
+	-- was: ["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise) and Druid training on {area:1639}."] = "用抵达时绑定的炉石回到{area:2408}，再飞往{area:1638}。到下层高地找{npc:4943}交“{object:20992}”，这是{npc:4926}给的任务。德鲁伊还要去{area:1639}学技能。"
+	["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise), {npc:3441} on {area:1641} and Druid training on {area:1639}."] = "",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408}的飞行管理员",
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1205} Deadmire · {zone:1445} Dustwallow Marsh
 	["{npc:3441}, {area:1641}: {quest:1205} in {zone:1445}, killed on 40-50/03"] = "在{area:1641}找{npc:3441}接“{quest:1205}”，目标在{zone:1445}，等走到45-46级《尘泥沼泽》这一篇时再击杀",
 
-	-- Step 56: Crossroads
+	-- Step 56: Melor Stonehoof: Frostmaw
+	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1136} Frostmaw · {area:1683} Growless Cave · {zone:1416} Alterac Mountains
+	["{npc:3441} on {area:1641} also offers {quest:1136}, killed inside {area:1683} in {zone:1416} in the next guide."] = "",
+	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
+	["{npc:3441}: {quest:1136}, in {zone:1416} next guide"] = "",
+
+	-- Step 57: Crossroads
 	["Crossroads"] = "十字路口",
 	-- {zone:1456} Thunder Bluff · {npc:3428} Korran
 	["Fly east from {zone:1456} to the Crossroads: {npc:3428} stands beside the flight master."] = "从{zone:1456}向东飞往十字路口，{npc:3428}就在飞行管理员旁边。",
 	-- {npc:4485} Belgrom Rockmaul · {zone:1454} Orgrimmar
 	["for {npc:4485} in {zone:1454}, next"] = "接下来交给{zone:1454}的{npc:4485}",
 
-	-- Step 57: Fly to Ratchet for Fray Island
+	-- Step 58: Fly to Ratchet for Fray Island
 	-- {area:392} Ratchet · {area:720} Fray Island
 	["Fly to {area:392} for {area:720}"] = "飞往{area:392}，再去{area:720}",
 	-- {area:392} Ratchet · {area:720} Fray Island · {spell:2458} Berserker Stance
 	["Fly to {area:392} for {area:720} and {spell:2458}."] = "飞往{area:392}，再去{area:720}学习{spell:2458}。",
 
-	-- Step 58: Ratchet
+	-- Step 59: Ratchet
 	-- {area:392} Ratchet · {npc:3446} Mebok Mizzyrix
 	["Fly to {area:392}: {npc:3446} stands below Gazlowe's house towards the docks."] = "飞往{area:392}。{npc:3446}就在加兹鲁维的房子下方，靠码头那一侧。",
 
-	-- Step 59: The Affray
+	-- Step 60: The Affray
 	-- {area:392} Ratchet · {area:720} Fray Island · {npc:6236} Klannoc Macleod · {npc:6238} Big Will
 	["Head south along the coast from {area:392} to {area:720}. {npc:6236} stands by the arena: step on the grate to start the fight; the challengers come one at a time, then {npc:6238} (33)."] = "从{area:392}沿海岸向南前往{area:720}。{npc:6236}站在竞技场旁：踩上格栅开始战斗；挑战者会逐个上场，最后是{npc:6238}（33级）。",
 
-	-- Step 60: Fly to Orgrimmar
+	-- Step 61: Fly to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "飞往{area:1637}",
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}."] = "飞往{area:1637}。",
 
-	-- Step 61: Belgrom Rockmaul
+	-- Step 62: Belgrom Rockmaul
 	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor
 	["{npc:4485} stands in the {object:172958}."] = "{npc:4485}站在{object:172958}。",
 
-	-- Step 62: Nogg
+	-- Step 63: Nogg
 	-- {npc:3412} Nogg · {object:172958} Valley of Honor · {npc:4485} Belgrom Rockmaul · {quest:2841} Rig Wars · {area:133} Gnomeregan
 	["{npc:3412}'s workshop is in the {object:172958} beside {npc:4485}: hand in {quest:2841} if you ran {area:133}."] = "{npc:3412}的工坊在{object:172958}，就在{npc:4485}旁边：如果打过{area:133}，就在这里交还{quest:2841}。",
 
-	-- Step 63: Orgrimmar trainers
+	-- Step 64: Orgrimmar trainers
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} trainers"] = "{zone:1454}训练师",
 	-- {zone:1458} Undercity
 	["Train while you are in the city; everyone else trains in the {zone:1458}, next."] = "趁在城里先训练；其他人接下来去{zone:1458}训练。",
 	-- {object:3202} Grom'gol
-	-- was: ["The next guide takes the {zone:1458} zeppelin from the tower outside the main gate."] = "下一份指南会在正门外的飞艇塔乘坐前往{zone:1458}的飞艇。"
 	["The next guide takes the {object:3202} zeppelin from the tower outside the main gate."] = "下一篇指南从正门外的飞艇塔出发，搭乘前往{object:3202}的飞艇。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
@@ -363,6 +369,7 @@ return {
 	-- ["Drywallow Crocolisks"] = "尘泥鳄鱼",
 	-- ["East along the road to {area:597}; {npc:5412} stands beside {npc:5395}."] = "沿道路向东前往{area:597}；{npc:5412}站在{npc:5395}旁。",
 	-- ["East from the fortress to {area:603}, the Hatefury satyrs' ruins in the north-east (32-33, well under you now): two of each kind."] = "从要塞向东，到东北边的{area:603}废墟。那里的怨怒萨特（32-33级）现在比你低不少，每种打两只。",
+	-- ["East to {area:2240} for {npc:4629} and {npc:4452}."] = "向东前往{area:2240}找{npc:4629}和{npc:4452}。",
 	-- ["Fly from {area:2408} to {area:1638} and train with {npc:3033} on {area:1639}; fly on to {zone:1454} from there."] = "从{area:2408}飞往{area:1638}，到{area:1639}找{npc:3033}训练；再从那里飞往{zone:1454}。",
 	-- ["Fly to {area:2408} from the flight master you are next to: {area:392}'s, or Brackenwall's if you had no errand in {area:392}."] = "从你身边的飞行管理员飞往{area:2408}：{area:392}的，或者如果你在{area:392}没有事要办，就用蕨墙村的。",
 	-- ["Fly to {area:392}"] = "飞往{area:392}",
@@ -377,6 +384,7 @@ return {
 	-- ["Head south-east to the bone fields of the {area:2657}, where Undead Ravagers roam, at {zone:1443}'s southern edge. Use the {item:15848} at the arrow to draw the Magrami Spectres: they drop the ghost-o-plasm.\nCareful: Magram Necrokhans and Corpsefeeders (45, elite) walk the bone fields just west of the arrow, well above you: use the crate at the arrow, on the valley's eastern side, and pull the spectres away from them."] = "向东南前往{area:2657}的白骨荒地，那里有亡灵劫掠者游荡，位于{zone:1443}的南缘。在箭头处使用{item:15848}引来玛格拉姆鬼魂：它们会掉落幽灵电浆。\n小心：玛格拉姆死灵可汗和玛格拉姆食尸者（45级，精英）在箭头正西边的白骨荒地上走动，等级远高于你：在山谷东侧的箭头处使用箱子，并把鬼魂从它们身边引开。",
 	-- ["Head west back across the marsh. The Darkfang Lurkers (36-37) and Venomspitters (37-38) on the ridges north of Brackenwall drop the venom sacs. Theramore Infiltrators (35-36) sneak through the same woods: they are stealthed, so look closely.\nThe Darkmist spiders swarm the cavern mouth north-west of Brackenwall; every kind drops eyes. Work its outer edge, where the Spiders and Recluses (35-37) stand: the Lurkers and Silkspinners (37-39) deeper in are two or three over you.\nCareful: Darkfang Lurkers (level 36-37) use Sneak to stealth while out of combat and cast Poison once fighting.\nCareful: Stealthed spiders in the same area will attack you on sight.\nCareful: Darkmist Lurkers move about stealthed and use poison once in combat. The spiders stand close together, so adds are common; pulling single targets from the outer edge cuts down on them."] = "向西返回，穿过沼泽。蕨墙村北面山脊上的暗牙潜伏者（36-37级）和暗牙毒蜘蛛（37-38级）会掉落毒囊。塞拉摩间谍（35-36级）潜行穿行于同一片树林中：它们处于潜行状态，要仔细寻找。\n暗雾蜘蛛聚集在蕨墙村西北面的洞口；所有种类都会掉落眼睛。在外围打蜘蛛和隐士蛛（35-37级）：更深处的潜伏者和织丝蛛（37-39级）比你高两三级。\n小心：暗牙潜伏者（36-37级）会在脱战时使用潜行，战斗时施放毒药。\n小心：同一区域内潜行的蜘蛛看到你就会攻击。\n小心：暗雾潜伏者会潜行移动，进入战斗后使用毒药。蜘蛛站得很密，经常会引到额外怪物；从外围逐个引怪能减少这种情况。",
 	-- ["Head west back across the marsh. The Darkfang Venomspitters on the ridges north of Brackenwall drop the venom sacs. Theramore Infiltrators (35-36) sneak through the same woods: they are stealthed, so look closely.\nThe Darkmist spiders swarm the cavern mouth north-west of Brackenwall; every kind drops eyes.\nCareful: Darkfang Lurkers (level 36-37) use Sneak to stealth while out of combat and cast Poison once fighting.\nCareful: Stealthed spiders in the same area will attack you on sight.\nCareful: Darkmist Lurkers move about stealthed and use poison once in combat. The spiders stand close together, so adds are common; pulling single targets from the outer edge cuts down on them."] = "向西返回，穿过沼泽。蕨墙村北面山脊上的暗牙毒蜘蛛会掉落毒囊。塞拉摩间谍（35-36级）潜行穿行于同一片树林中：它们处于潜行状态，要仔细寻找。\n暗雾蜘蛛聚集在蕨墙村西北面的洞口；所有种类都会掉落眼睛。\n小心：暗牙潜伏者（36-37级）会在脱战时使用潜行，战斗时施放毒药。\n小心：同一区域内潜行的蜘蛛看到你就会攻击。\n小心：暗雾潜伏者会潜行移动，进入战斗后使用毒药。蜘蛛站得很密，经常会引到额外怪物；从外围逐个引怪能减少这种情况。",
+	-- ["Hearth back to {area:2408} (bound on your arrival here) and fly to {area:1638} for {npc:4926}'s {object:20992} turn-in ({npc:4943} stands on the lower rise) and Druid training on {area:1639}."] = "用抵达时绑定的炉石回到{area:2408}，再飞往{area:1638}。到下层高地找{npc:4943}交“{object:20992}”，这是{npc:4926}给的任务。德鲁伊还要去{area:1639}学技能。",
 	-- ["Hearth to Shadowprey"] = "用炉石回到葬影村",
 	-- ["Hearth to Shadowprey: your hearthstone is still bound there."] = "用炉石回葬影村：你的炉石仍绑定在那里。",
 	-- ["Hearth to {area:392}"] = "用炉石回到{area:392}",
@@ -447,6 +455,7 @@ return {
 	-- ["{npc:3412}, in the {object:172958} beside {npc:4485}: {quest:2841}, if you ran {area:133}"] = "{npc:3412}，在{object:172958}的{npc:4485}旁：如果刷过{area:133}，可交{quest:2841}",
 	-- ["{npc:3428} stands beside the Crossroads flight master."] = "{npc:3428}站在十字路口飞行管理员旁。",
 	-- ["{npc:3446} stands below Gazlowe's house by the flight master, towards the docks."] = "{npc:3446}站在飞行管理员旁加兹鲁维的房子下方、靠码头的一侧。",
+	-- ["{npc:4452}: {quest:1115}, for Krazek in {area:35} next guide"] = "向{npc:4452}接取“{quest:1115}”，下一篇到{area:35}交给克拉兹克",
 	-- ["{npc:4983} waits in the {area:2302} east of the village. Follow him to Reethe and keep him alive through the fight that breaks out."] = "{npc:4983}在村庄东边的{area:2302}等候。跟着他去找雷瑟，并在随后爆发的战斗中保护他活下来。",
 	-- ["{npc:5395} and {npc:5412} stand in the post just west of {npc:11596}'s camp."] = "{npc:5395}和{npc:5412}站在{npc:11596}营地正西的哨站里。",
 	-- ["{npc:5395}: his {quest:1366}, from the same Maraudine"] = "{npc:5395}：他的{quest:1366}，来自同一批玛洛迪半人马",

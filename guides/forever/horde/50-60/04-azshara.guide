@@ -49,7 +49,6 @@ step Jes'rimon
 
 step Orgrimmar
   zone Orgrimmar
-  accept 8276                         -- Cenarion Emissary Blackhoof, Valley of Strength: keep it for Silithus
   train class only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
 
 step Zilzibin Drumlore
@@ -100,9 +99,28 @@ step Fly to Valormok
 step Jediga: Payments
   when onquest 3562,3563
   zone Azshara
-  tip Hand Magatha's and Jes'rimon's payments back to Jediga in Valormok, then ride west into Felwood.
+  tip Hand Magatha's and Jes'rimon's payments back to Jediga in Valormok, then finish Magus Rimtori east at Thalassian Base Camp before riding west into Felwood.
   turnin 3562                         -- Jediga: Magatha's Payment
   turnin 3563                         -- Jediga: Jes'rimon's Payment
+
+step Magus Rimtori
+  when onquest 91500
+  zone Azshara
+  tip Ride east to Thalassian Base Camp now that you are 54+. The Seals of the Sin'dorei at one of the camp's tall crystals on the eastern side draw Magus Rimtori (55), well clear of the Blackmaw Thrall to the west. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead.
+  use 249390 quest 91500.1 @60.2,31.4 map 1447
+  collect 10597 quest 91500.1         -- Magus Rimtori (55) comes to the explosion and drops her head
+
+step Ag'tor Bloodfist
+  when onquest 91500
+  zone Azshara
+  tip Ride west back to Valormok to turn in Rimtori's head, then ride west into Felwood.
+  turnin 91500                        -- Ag'tor Bloodfist
+
+step Ag'tor Bloodfist: Revenge Exacted
+  when turnedin 91500
+  when available 91531
+  zone Azshara
+  accept 91531                        -- Ag'tor: Revenge Exacted, for Belgrom in Orgrimmar
 
 step The Emerald Sanctuary
   when onquest 5159
@@ -187,14 +205,8 @@ step Winterspring
 step Donova Snowden
   zone Winterspring
   when complete 3909
-  tip From the tunnel's Winterspring exit, ride south to Frostfire Hot Springs.
+  tip From the tunnel's Winterspring exit, ride south to Frostfire Hot Springs. Leave Meet at the Grave for your return to Donova right before Silithus.
   turnin 3909
-
-step Donova Snowden
-  zone Winterspring
-  when turnedin 3909
-  when available 3912
-  accept 3912
 
 step Frostfire Hot Springs: kill these as you meet them
   when onquest 5082
@@ -232,7 +244,7 @@ step Gorn One Eye
   when onquest 86798
   when rep "Timbermaw Hold" Neutral
   zone Felwood
-  tip Inside Timbermaw Hold, hand Rageroar's letter to Gorn One Eye and take Chieftain Bloodmaw (killed right after Den Watchers).
+  tip Inside Timbermaw Hold, hand Rageroar's letter to Gorn One Eye and take Chieftain Bloodmaw, right outside the Felwood tunnel mouth.
   turnin 86798                        -- Gorn One Eye
   accept 87346                        -- Gorn One Eye: Chieftain Bloodmaw
 
@@ -242,6 +254,20 @@ step Gorn One Eye: Chieftain Bloodmaw
   when rep "Timbermaw Hold" Neutral
   zone Felwood
   accept 87346                        -- Gorn One Eye: catch-up if 86798 was handed in earlier
+
+step Chieftain Bloodmaw
+  when onquest 87346
+  when rep "Timbermaw Hold" Neutral
+  zone Felwood
+  tip Chieftain Bloodmaw (55-56) stands just north of Felpaw Village right outside the Felwood tunnel mouth.
+  collect 236631 quest 87346.1 @62.75,7.74 map 1448
+
+step Timbermaw Hold
+  when onquest 87346
+  when rep "Timbermaw Hold" Neutral
+  zone Felwood
+  tip Step back into Timbermaw Hold to hand Gorn One Eye Bloodmaw's head before crossing east to Donova Snowden.
+  turnin 87346                        -- Gorn One Eye, inside Timbermaw Hold
 
 step Donova Snowden: Mystery Goo
   when onquest 5085
@@ -264,47 +290,6 @@ step Donova Snowden: Winterfall
   when onquest 5082
   zone Winterspring
   turnin 5082
-
-step Chieftain Bloodmaw
-  when onquest 87346
-  when rep "Timbermaw Hold" Neutral
-  zone Felwood
-  tip Chieftain Bloodmaw (55-56) stands just north of Felpaw Village outside the tunnel.
-  collect 236631 quest 87346.1 @62.75,7.74 map 1448
-
-step Timbermaw Hold
-  when onquest 87346
-  when rep "Timbermaw Hold" Neutral
-  zone Felwood
-  tip Step back into Timbermaw Hold to hand Gorn One Eye Bloodmaw's head before riding east to Everlook.
-  turnin 87346                        -- Gorn One Eye, inside Timbermaw Hold
-
-step Fly to Valormok for Magus Rimtori
-  when onquest 91500
-  zone Winterspring
-  tip Ride east to Everlook and fly south to Valormok to finish Magus Rimtori at 54+.
-  goto 60.5,36.3 "Everlook flight master"
-  fly "Valormok"
-  zone Azshara
-
-step Magus Rimtori
-  when onquest 91500
-  zone Azshara
-  tip Ride east to Thalassian Base Camp now that you are 54+. The Seals of the Sin'dorei at one of the camp's tall crystals on the eastern side draw Magus Rimtori (55), well clear of the Blackmaw Thrall to the west. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead.
-  use 249390 quest 91500.1 @60.2,31.4 map 1447
-  collect 10597 quest 91500.1         -- Magus Rimtori (55) comes to the explosion and drops her head
-
-step Ag'tor Bloodfist
-  when onquest 91500
-  zone Azshara
-  tip Ride west back to Valormok to turn in Rimtori's head, then hearth back to Orgrimmar for Belgrom Rockmaul and the Grom'gol zeppelin.
-  turnin 91500                        -- Ag'tor Bloodfist
-
-step Ag'tor Bloodfist: Revenge Exacted
-  when turnedin 91500
-  when available 91531
-  zone Azshara
-  accept 91531                        -- Ag'tor: Revenge Exacted, for Belgrom in Orgrimmar
 
 step Return to Orgrimmar
   when !zone "Orgrimmar"
@@ -358,7 +343,7 @@ step Kargath
 
 step Kargath's poster
   when dungeon "Blackrock Depths"
-  when level>=54
+  when level>=54.7
   zone Badlands
   tip For your Blackrock Depths run, next, on the way through Blackrock Mountain: the WANTED poster in Kargath wants the Anvilrage dwarves inside thinned out.
   accept 4081 object 164867           -- WANTED
@@ -731,8 +716,9 @@ step Genavie Callow
   turnin 1164
 
 step Oran Snakewrithe
+  when complete 2782
   zone Undercity
-  tip Oran stands in the Magic Quarter.
+  tip Only if you still carry Rin'ji's Secret from the Hinterlands: Oran stands in the Magic Quarter.
   turnin 2782
   turnin 8273 direct
 

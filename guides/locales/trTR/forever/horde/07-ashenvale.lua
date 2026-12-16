@@ -168,8 +168,8 @@ return {
 	["{area:2897} flight master"] = "{area:2897} uçuş ustası",
 
 	-- Step 43: Skywatcher Plateau
-	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
-	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "Earthen Ring kampı ve üç görevi, {zone:1456}'ın kuzeyindeki {area:17045} platosunun üstündedir. Uçuş noktasını biliyorsan {zone:1456}'a uç ve bir asansörle aşağı in, bilmiyorsan {area:378} kampına uç ve {zone:1412} üzerinden kuzeye yürü; ok seni platonun kuzey ucuna dolaştırıp yukarı çıkarır.",
+	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
+	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
 	["North of Thunder Bluff"] = "Thunder Bluff'ın kuzeyi",
 
 	-- Step 45: The Earthen Ring
@@ -207,19 +207,20 @@ return {
 	-- Step 51: Class trainer
 	["Class trainer"] = "Sınıf eğitmeni",
 
-	-- Step 52: Apothecary Zamah
-	-- {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {npc:2995} Tal
-	["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419}, {area:1640} altındaki mağaralar olan {area:2197} içinde, {npc:2995}'ın batısında durur.",
-
-	-- Step 53: Thunder Bluff
+	-- Step 52: Thunder Bluff
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456}'s central rise"] = "{zone:1456}'ın ortadaki yükseltisi",
 
-	-- Step 54: Thunder Bluff
+	-- Step 53: Thunder Bluff
 	-- {area:1638} Thunder Bluff · {npc:2995} Tal
 	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "Asansörle {area:1638}'a çık: wind rider ustası {npc:2995} ortadaki yükseltide durur. Uçuş noktasını henüz bilmiyorsan al.",
-	-- {npc:3057} Cairne Bloodhoof · {area:1638} Thunder Bluff · {quest:93739} Exploring the Horde
-	["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "{area:1638}'taki {npc:3057} ile konuş: {quest:93739}",
+
+	-- Step 54: Cairne Bloodhoof
+	-- {npc:3057} Cairne Bloodhoof
+	["{npc:3057} stands in his tent on the central rise."] = "",
+	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
+	-- was: ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "{area:1638}'taki {npc:3057} ile konuş: {quest:93739}"
+	["Speak with {npc:3057}, in {zone:1456}: {quest:93739}"] = "",
 	-- {npc:3057} Cairne Bloodhoof
 	["Talk to {npc:3057}"] = "{npc:3057} ile konuş",
 
@@ -424,52 +425,39 @@ return {
 	-- {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "{npc:2986}'ın {quest:1150} görevini elinde tut: Grenka, yaklaşık 30. seviyedeki bir sonraki Freewind ziyaretinde gelir.",
 
-	-- Step 93: Fly to Thunder Bluff
+	-- Step 93: Fly to Camp Taurajo
+	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
+	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "{area:484} uçuş ustası",
 
-	-- Step 94: Melor Stonehoof
-	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441} on {area:1641} takes {quest:1131}'s rib and offers {quest:1136} (killed in {zone:1416} on 30-40/05)."] = "",
-	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441}: {quest:1136}, in {zone:1416}"] = "",
-
-	-- Step 95: Magatha Grimtotem
-	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle
-	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "{npc:4046}, köprülerin karşısında doğudaki {area:1639} üzerinde durur. Sonraki görevi Arikara, seni {area:2097} zirvesine ve Whitereach'e geri gönderir: alma, rota oraya geri dönmez.",
-
-	-- Step 96: Fly to Splintertree Post
-	-- {area:431} Splintertree Post
-	["Fly to {area:431}"] = "{area:431}'a uç",
-	-- {area:431} Splintertree Post · {quest:6383} The Ashenvale Hunt · {quest:2} Sharptalon's Claw · {quest:247} The Hunt Completed · {area:378} Camp Taurajo
-	["Now at level 30, fly to {area:431} to finish {quest:6383} ({quest:2} and {quest:247}, 5,500 XP together) before heading to {area:378}."] = "",
-
-	-- Step 97: Sharptalon
-	-- {npc:12676} Sharptalon · {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "",
-
-	-- Step 98: Fly to Splintertree Post: Sharptalon's Claw
-	-- {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["Fly to {area:431}: {quest:2}"] = "",
-	-- {quest:2} Sharptalon's Claw · {area:431} Splintertree Post · {npc:12696} Senani Thunderheart
-	["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "",
-
-	-- Step 99: Splintertree Post
-	-- {npc:12696} Senani Thunderheart
-	["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "",
-
-	-- Step 100: Fly to Camp Taurajo
-	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample
-	["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "",
-
-	-- Step 101: Tatternack Steelforge
+	-- Step 94: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
-	["{npc:3433} takes the ore sample beside the flight master. The next guide flies on from here."] = "{npc:3433}, uçuş ustasının yanında cevher örneğini alır. Sonraki rehber buradan uçar.",
+	["{npc:3433} takes the ore sample beside the flight master."] = "",
+
+	-- Step 95: Fly to Thunder Bluff
+	-- {area:378} Camp Taurajo
+	["{area:378} flight master"] = "{area:378} uçuş ustası",
+
+	-- Step 96: Melor Stonehoof
+	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
+	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
+
+	-- Step 97: Magatha Grimtotem
+	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
+	-- was: ["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "{npc:4046}, köprülerin karşısında doğudaki {area:1639} üzerinde durur. Sonraki görevi Arikara, seni {area:2097} zirvesine ve Whitereach'e geri gönderir: alma, rota oraya geri dönmez."
+	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:2237}: the {item:12732} grows on the ground among the Grimtotem camps below {area:2097}. Start with the three plants close together at the camps' north-western edge, where the arrow points, and stay on that side; the agave comes back while you work.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "Doğuya dönüp {area:2237} karakolunu geç: {item:12732}, {area:2097} zirvesinin altındaki Grimtotem kamplarının arasında yerde yetişir. Okun gösterdiği yerde, kampların kuzeybatı kenarında birbirine yakın üç bitkiyle başla ve o tarafta kal; sen çalışırken agave yeniden çıkar.\nDikkat: Ravaging elementaller (38-40) ve {npc:216463} (38, elit), yaklaşık 36,35'ten itibaren kampların güneyini ve doğusunu tutar: agave peşinde onları geçme.",
 	-- ["East along the road from Seereth's camp to the Crossroads' wind rider master, and fly to {area:2897}. If your hearthstone is ready, hearth to {area:378} and fly from there instead."] = "Seereth'in kampından yol boyunca doğuya, Crossroads'un wind rider ustasına git ve {area:2897} karakoluna uç. Hearthstone hazırsa onun yerine {area:378} kampına dön ve oradan uç.",
+	-- ["Fly to {area:431}"] = "{area:431}'a uç",
 	-- ["North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "Splintertree'nin kuzeybatısında Felmusk satyr'ları ormanda kamp kurmuş. Her satyr boynuz düşürebilir. Dikkat: Felmusk Rogue ve Shadowstalker'lar gizlilik içinde dolaşır ve savaşa uyarı vermeden katılır.",
+	-- ["Speak with {npc:3057}, in {area:1638}: {quest:93739}"] = "{area:1638}'taki {npc:3057} ile konuş: {quest:93739}",
+	-- ["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Fly to {zone:1456} if you know its flight path and take a lift down, else fly to {area:378} and walk north through {zone:1412}; the arrow then leads round to the plateau's north end and up onto it."] = "Earthen Ring kampı ve üç görevi, {zone:1456}'ın kuzeyindeki {area:17045} platosunun üstündedir. Uçuş noktasını biliyorsan {zone:1456}'a uç ve bir asansörle aşağı in, bilmiyorsan {area:378} kampına uç ve {zone:1412} üzerinden kuzeye yürü; ok seni platonun kuzey ucuna dolaştırıp yukarı çıkarır.",
 	-- ["The night elf {quest:6503} (23-24) stalk the woods south and south-east of the lumber camp; they stealth, so watch for them."] = "Gece elfi {quest:6503} (23-24) kereste kampının güneyindeki ve güneydoğusundaki ormanda sinsice dolaşır; gizlilik kullanırlar, gözünü dört aç.",
+	-- ["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419}, {area:1640} altındaki mağaralar olan {area:2197} içinde, {npc:2995}'ın batısında durur.",
+	-- ["{npc:3433} takes the ore sample beside the flight master. The next guide flies on from here."] = "{npc:3433}, uçuş ustasının yanında cevher örneğini alır. Sonraki rehber buradan uçar.",
 	-- ["{npc:3441} on {area:1641} takes {quest:1131}'s rib."] = "{area:1641} üzerindeki {npc:3441}, {quest:1131} adlı sırtlanın kaburgasını alır.",
+	-- ["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "{npc:4046}, köprülerin karşısında doğudaki {area:1639} üzerinde durur. Sonraki görevi Arikara, seni {area:2097} zirvesine ve Whitereach'e geri gönderir: alma, rota oraya geri dönmez.",
 }

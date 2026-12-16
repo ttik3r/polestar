@@ -45,78 +45,46 @@ step Grom'gol Base Camp
   sethome "Grom'gol Base Camp" npc 5814 -- Innkeeper Thulbek, by the flight master: hearth back here after the trainer trip at 40
   turnin 1240                           -- Kin'weelay
   accept 1261                           -- the Bubbling Cauldron beside Kin'weelay: Marg Speaks, for Nazeer Bloodpike in Brackenwall Village on the Dustwallow guide, where the crabs drop the pendant
-  accept 2932                           -- Nimboya: Grim Message, for the Hinterlands, around level 48
+  accept 568                            -- Commander Aggro'gosh: Lashtail Raptors
   accept 570                            -- Far Seer Mok'thardin: Mok'thardin's Enchantment (deferred from 30-40/03 to run on-level)
-  accept 582                            -- Nimboya: Headhunting (deferred from 30-40/03 to run on-level)
   accept 596                            -- Kin'weelay: Bloody Bone Necklaces (deferred from 30-40/03 to run on-level)
   accept 97453                          -- Nerrist: Weed Whacked (deferred from 30-40/03 to run on-level)
 
 step Kin'weelay: The Gurubashi Legends of Old
   when !turnedin 95748
   zone Stranglethorn Vale
-  accept 95748 npc 2519                 -- Kin'weelay: catch-up if not completed in 30-40/05
-
-step Kin'weelay: Locating the Lost City
-  when turnedin 95748
-  when !turnedin 95770
-  zone Stranglethorn Vale
-  accept 95770 npc 2519                 -- Kin'weelay: the cavern entrance under the Vile Reef, west of Grom'gol
-
-step The Vile Reef
-  zone Stranglethorn Vale
-  when onquest 95770
-  when !complete 95770
-  tip Locating the Lost City: west of Grom'gol, swim out over the Vile Reef and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now.
-  complete 95770 @21.8,27.6 map 1434   -- the Drowned City's entrance, underwater
-
-step Northern Stranglethorn: Bloodscalps, Weeds and Shadowmaw
-  when onquest 582,596,97453,570
-  zone Stranglethorn Vale
-  tip Clear the deferred 36-38 northern Stranglethorn quests on-level before heading south: Bloodscalp Headhunters along the southern edge of Zul'Kunda, Carnivorous Weeds west of Mosh'Ogg, and Shadowmaw Panthers and Tigresses south-east of Grom'gol.
-  collect 3915 quest 596 @20.1,13.5 map 1434
-  collect 1532 quest 582 @20.1,13.5 map 1434
-  kill 269175 quest 97453 @35.7,27.3 map 1434
-  collect 3838 quest 570.1 @40.3,31.7 map 1434
-  collect 3839 quest 570.2 @40.3,31.7 map 1434
-
-step Zul'Kunda: Fall of Gurubashi
-  when onquest 95748
-  zone Stranglethorn Vale
-  collect 2007 quest 95748.1 @23.0,12.0 map 1434 -- from the Fall of Gurubashi, in the ruins
-
-step Shadowmaw Panthers
-  when onquest 192
-  zone Stranglethorn Vale
-  tip Panther Mastery is still open: finish the Shadowmaw Panthers (37-38) in the same hills north-east of Grom'gol. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone.
-  kill 684 quest 192 @41.3,34.8 map 1434
+  accept 95748 npc 2519                 -- Kin'weelay: The Gurubashi Legends of Old, in Zul'Kunda
 
 step Lashtail Raptors
-  when onquest 195
-  tip Raptor Mastery is still open: the Lashtail Raptors (35-36) hunt the jungle between Grom'gol and Nesingwary's camp, on your way north.
-  kill 686 quest 195 @32.4,23.2 map 1434
+  when onquest 568,195
+  zone Stranglethorn Vale
+  tip Just north of Grom'gol: Lashtail Raptors (35-36) hunt the jungle clearings and count for both Commander Aggro'gosh and Hemet Nesingwary.
+  kill 686 quest 568 @32.0,20.7 map 1434
+  kill 686 quest 195 @32.0,20.7 map 1434
 
 step Nesingwary's camp: Raptor Mastery
   when onquest 195
   zone Stranglethorn Vale
-  turnin 195                          -- Hemet Nesingwary (catch-up if not handed in on 30-40/05)
-
-step Nesingwary's camp
   tip Head north up the road; the hunters camp on the hill above the river.
+  turnin 195                            -- Hemet Nesingwary
+
+step Nesingwary's camp
+  tip Take Hemet's next raptor hunt for the Jungle Stalkers south of Grom'gol later on this loop.
   accept 196                            -- Hemet Nesingwary
-  turnin 192                          -- Sir S. J. Erlgadin
 
-step Sin'Dall
-  when onquest 188
-  tip Sin'Dall, the tiger Ajeck sent you after on your last visit, prowls the hilltop just south-west of the camp.
-  collect 3879 quest 188 @31.8,16.4
+step Sir S. J. Erlgadin
+  when turnedin 191
+  when !onquest 192
+  when !turnedin 192
+  zone Stranglethorn Vale
+  accept 192                            -- Sir S. J. Erlgadin: Shadowmaw Panthers (37-38) east of Grom'gol
 
-step Nesingwary's camp
-  when onquest 188
-  turnin 188                          -- Ajeck Rouack
-
-step Nesingwary's camp
-  when group 193
-  accept 193
+step Ajeck Rouack
+  when turnedin 187
+  when !onquest 188
+  when !turnedin 188
+  zone Stranglethorn Vale
+  accept 188                            -- Ajeck Rouack: Sin'Dall (37) on the hilltop just south-west of camp
 
 step Nesingwary's camp
   when !turnedin 583
@@ -172,16 +140,48 @@ step The Green Hills of Stranglethorn
   when has 2759
   turnin 338                          -- Barnil Stonepot: the four chapters
 
-step Grom'gol Base Camp: northern hand-ins
-  when onquest 570,582,596,97453
+step Wendel Mathers
   zone Stranglethorn Vale
-  turnin 582                            -- Nimboya
-  accept 584                            -- Nimboya: Bloodscalp Clan Heads (Gan'zulah 41 waits for 40-50/02's Grom'gol landing at 42.5+)
-  turnin 596                            -- Kin'weelay
-  accept 598                            -- Kin'weelay: Split Bone Necklace, the northern Skullsplitter ruins later in this guide
-  turnin 97453                          -- Nerrist
-  turnin 570                            -- Far Seer Mok'thardin
-  accept 572                            -- Far Seer Mok'thardin: Jungle Stalkers next
+  tip Head east from Nesingwary's camp into the north-east Kurzen Compound: Wendel Mathers sits in a cage at 44.2,8.0.
+  accept 97047                        -- Wendel Mathers, caged in Kurzen Compound
+
+step Kurzen Compound: Compound Cage Key
+  when onquest 97047
+  zone Stranglethorn Vale
+  tip Work the Kurzen Subchiefs and Elites (35-38) along the outer eastern edge of the compound (48.5,4.0 to 48.5,6.5) for Wendel's Compound Cage Key, pulling one at a time.
+  loop
+  goto 48.5,4.0 map 1434 r 30
+  goto 48.5,6.5 map 1434 r 30
+  collect 216616 quest 97047.1 npc 978 -- Compound Cage Key, from Kurzen Subchiefs and Elites
+
+step Kurzen Compound: Fighter's Uniform
+  when onquest 97047
+  zone Stranglethorn Vale
+  tip Loot Wendel's Kurzen Fighter's Uniform from the Supply Crate at 49.5,7.8, then bring both back to his cage.
+  collect 216617 quest 97047.2 @49.52,7.79 map 1434 -- Kurzen Fighter's Uniform, from Kurzen Supply Crate
+  turnin 97047                        -- Wendel Mathers
+  accept 97048                        -- Wendel Mathers: Returning to Port, for Captain Aransas in Booty Bay
+
+step Sin'Dall
+  when onquest 188
+  tip West past Nesingwary's camp: Sin'Dall prowls the hilltop just south-west of the camp.
+  collect 3879 quest 188 @31.8,16.4
+
+step Nesingwary's camp
+  when onquest 188
+  turnin 188                          -- Ajeck Rouack
+
+step Zul'Kunda: Fall of Gurubashi
+  when onquest 95748
+  zone Stranglethorn Vale
+  tip Head west to the southern edge of Zul'Kunda (22.9,12.1) for the Fall of Gurubashi tablet, clear of the deeper temple.
+  collect 2007 quest 95748.1 @22.89,12.06 map 1434 -- from the Fall of Gurubashi, in the ruins
+
+step Grom'gol: Lashtail Raptors
+  zone Stranglethorn Vale
+  tip Back south to Grom'gol for the Lashtail and Gurubashi tablet hand-ins, then head out for the reef, Mosh'Ogg and Shadowmaw Panthers.
+  turnin 568                          -- Commander Aggro'gosh
+  accept 569                          -- Commander Aggro'gosh: Mosh'Ogg camp east of Grom'gol
 
 step Kin'weelay: The Gurubashi Legends of Old
   when complete 95748
@@ -189,14 +189,113 @@ step Kin'weelay: The Gurubashi Legends of Old
   turnin 95748 npc 2519                 -- Kin'weelay
 
 step Kin'weelay: Locating the Lost City
+  when turnedin 95748
+  when !turnedin 95770
+  zone Stranglethorn Vale
+  accept 95770 npc 2519                 -- Kin'weelay: the cavern entrance under the Vile Reef, west of Grom'gol
+
+step Commander Aggro'gosh: Enemies in the Water
+  when turnedin 95748
+  when !turnedin 95773
+  zone Stranglethorn Vale
+  accept 95773                        -- Commander Aggro'gosh: Enemies in the Water, Brinescale naga just off the coast
+
+step The Vile Reef
+  zone Stranglethorn Vale
+  when onquest 95770
+  when !complete 95770
+  tip Locating the Lost City: west of Grom'gol, swim out over the Vile Reef and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now.
+  complete 95770 @21.8,27.6 map 1434   -- the Drowned City's entrance, underwater
+
+step Enemies in the Water
+  when onquest 95773
+  zone Stranglethorn Vale
+  tip Just north of the Vile Reef off the Grom'gol shore: Brinescale Skirmishers (36-38) patrol the outer water around the reef and drop Brinescale Tridents. Stay on the outer northern/western edge, clear of the elite Saltscale murlocs further south-east.
+  loop
+  goto 23.4,20.2 map 1434 r 30
+  goto 22.0,21.6 map 1434 r 30
+  collect 270305 quest 95773.1 npc 262397 -- Brinescale Trident
+
+step Snapjaw Crocolisks
+  when onquest 577
+  zone Stranglethorn Vale
+  tip East of Grom'gol, Snapjaw Crocolisks (35-36) line the river below the Mosh'Ogg hills; keep their skins for Drizzlik.
+  collect 4104 quest 577 @39.9,28.4
+
+step Mosh'Ogg camp, Weeds and Tigresses
+  when onquest 569,97453,570
+  zone Stranglethorn Vale
+  tip Clear the eastern Grom'gol hills in one loop: Carnivorous Weeds west of Mosh'Ogg, Mosh'Ogg Brutes and Witch Doctors along the outer eastern and southern edges (38.2,30.1 to 36.7,31.9), and Shadowmaw Panthers and Tigresses south-east of Grom'gol.
+  loop
+  goto 38.2,30.1 map 1434 r 30
+  goto 36.7,31.9 map 1434 r 30
+  kill 269175 quest 97453 @35.7,27.3 map 1434
+  kill 1142 quest 569.1
+  kill 1144 quest 569.2
+  collect 3838 quest 570.1 @40.3,31.7 map 1434
+  collect 3839 quest 570.2 @40.3,31.7 map 1434
+
+step Shadowmaw Panthers
+  when onquest 192
+  zone Stranglethorn Vale
+  tip Finish the Shadowmaw Panthers (37-38) in the same hills south-east of Grom'gol. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone.
+  kill 684 quest 192 @41.3,34.8 map 1434
+
+step Grom'gol: Mosh'Ogg and Mok'thardin
+  zone Stranglethorn Vale
+  tip Back to Grom'gol to turn in Mosh'Ogg, Weed Whacked and Mok'thardin, then grab Headhunting for Zul'Kunda.
+  turnin 569                          -- Commander Aggro'gosh
+  turnin 97453                        -- Nerrist
+  turnin 570                          -- Far Seer Mok'thardin
+  accept 572                          -- Far Seer Mok'thardin: Jungle Stalkers after Booty Bay
+  accept 582                          -- Nimboya: Headhunting
+
+step Grom'gol: Enemies in the Water
+  when complete 95773
+  zone Stranglethorn Vale
+  turnin 95773                        -- Commander Aggro'gosh
+
+step Kin'weelay: Locating the Lost City
   when complete 95770
   zone Stranglethorn Vale
   turnin 95770 npc 2519                 -- Kin'weelay
+
+step Zul'Kunda: Bloodscalp Headhunters
+  when onquest 582,596
+  zone Stranglethorn Vale
+  tip North-west to the southern edge of Zul'Kunda for Bloodscalp Headhunters and Bloody Bone Necklaces.
+  collect 3915 quest 596 @20.1,13.5 map 1434
+  collect 1532 quest 582 @20.1,13.5 map 1434
+
+step Nesingwary's camp: Panther Mastery
+  when complete 192
+  zone Stranglethorn Vale
+  tip Quick stop east at Nesingwary's camp to hand in Shadowmaw Panthers to Sir S. J. Erlgadin.
+  turnin 192                          -- Sir S. J. Erlgadin
+
+step Nesingwary's camp: Bhag'thera
+  when group 193
+  zone Stranglethorn Vale
+  accept 193                          -- Sir S. J. Erlgadin: Bhag'thera (group)
+
+step Grom'gol Base Camp: Headhunting
+  when onquest 582,596
+  zone Stranglethorn Vale
+  turnin 582                            -- Nimboya
+  accept 584                            -- Nimboya: Bloodscalp Clan Heads (Gan'zulah 41 waits for 40-50/02's Grom'gol landing at 42.5+)
+  turnin 596                            -- Kin'weelay
+  accept 598                            -- Kin'weelay: Split Bone Necklace, the northern Skullsplitter ruins later in this guide
 
 step Fly to Booty Bay
   zone Stranglethorn Vale
   goto 32.5,29.3 "Grom'gol flight master"
   fly "Booty Bay"
+
+step Captain Aransas
+  when onquest 97048
+  zone Stranglethorn Vale
+  tip Captain Aransas stands on the Booty Bay docks.
+  turnin 97048                        -- Captain Aransas, Booty Bay docks
 
 step Drizzlik
   zone Stranglethorn Vale
@@ -220,8 +319,23 @@ step Kebok
   tip Kebok, upstairs, has his next errand now: the Skullsplitter tusks come from the trolls of Zul'Mamwe, later on this loop.
   accept 209                            -- Kebok, upstairs
 
+step Krazek: Dream Dust in the Swamp
+  when onquest 1115
+  zone Stranglethorn Vale
+  tip Krazek, upstairs in the inn, takes Kravel's rumor and wants Dream Dust from the whelps on your way into the Swamp of Sorrows.
+  turnin 1115                         -- Krazek, upstairs in the inn: The Rumormonger
+  accept 1116                         -- Krazek: Dream Dust in the Swamp, from whelps in western Swamp of Sorrows
+
+step Krazek: Dream Dust in the Swamp
+  when turnedin 1115
+  when available 1116
+  when !turnedin 1116
+  zone Stranglethorn Vale
+  accept 1116                         -- Krazek: catch-up if 1115 was handed in before this guide
+
 step Krazek: Rumors for Kravel
   when turnedin 1116
+  when !turnedin 1117
   zone Stranglethorn Vale
   tip Krazek, upstairs in the inn, sends word back to Kravel Koalbeard at the Mirage Raceway (handed in on the Feralas & Tanaris guide's raceway stop).
   accept 1117                           -- Krazek
@@ -398,10 +512,9 @@ step Booty Bay
   accept 587                            -- Deeg, on the top floor: keep it for the Wild Shore after the Riverglades
   vendor nearest
 
-step Whiskey Slim and Fin Fizracket
+step "Sea Wolf" MacKinley
   when level>=40
-  tip Whiskey Slim, in the inn, and "Sea Wolf" MacKinley, on the top floor, offer these quests from level 40: pick them up now. Under 40, the Feralas & Tanaris guide's Booty Bay stop offers them again.
-  accept 580                            -- Whiskey Slim, in the inn: his bottles wash up on the Hinterlands coast, around level 48
+  tip "Sea Wolf" MacKinley, on the top floor, offers Stoley's Debt from level 40: pick it up now (Whiskey Slim's Lost Grog waits for your next Booty Bay stop on 40-50/02).
   accept 2872                           -- MacKinley, on the top floor: Stoley's Debt, for Stoley in Tanaris
 
 step Fin Fizracket
@@ -631,16 +744,30 @@ step Deathstalker Zraedus
   accept 1372
   turnin 1372
 
+# ---------------------------------------------------------------- Swamp of Sorrows
+
+step Western swamp: Dream Dust in the Swamp
+  when onquest 1116
+  zone Swamp of Sorrows
+  tip Follow the road east from Duskwood through Deadwind Pass into the Swamp of Sorrows, and dip south of the road (12.9,66.8 to 11.4,57.3) to kill Adolescent and Dreaming Whelps (34-36) for ten Specks of Dream Dust.
+  loop
+  goto 12.9,66.8 map 1435 r 30
+  goto 11.4,57.3 map 1435 r 30
+  collect 5803 x10 quest 1116.1 npc 740 -- Speck of Dream Dust, from Adolescent and Dreaming Whelps
+
 step Swamp of Sorrows
   zone Swamp of Sorrows
   goto 26.0,31.4 "Magtoor"
 
-# ---------------------------------------------------------------- Swamp of Sorrows
-
 step Into the Swamp of Sorrows
+  zone Swamp of Sorrows
+  tip Head north-east to the Harborage, the draenei camp just off the road where it comes in from Deadwind Pass: Karana, Pelluk and Magtoor stand here.
+  accept 93429                          -- Karana: Blood of My Blood, Lost Ones to the east
+  accept 93430                          -- Pelluk: Taking the Bait Back, Lost One Fishermen to the east
+
+step Magtoor
   when !turnedin 1389
   zone Swamp of Sorrows
-  tip Follow the road east from Duskwood through Deadwind Pass into the swamp. Magtoor waits at the Harborage, the draenei camp just off the road where it comes in from Deadwind Pass.
   accept 1389                           -- Magtoor
 
 step Stonard
@@ -663,9 +790,15 @@ step Noboru the Cudgel
   collect 6196 "Noboru's Cudgel"
   accept 1392
 
-step Draenethyst crystals
-  when onquest 1389
-  tip Head north-east to the Fallow Sanctuary. The crystals stand along the way up to Galen Goodward's cage.
+step Northern swamp: Lost Ones and Draenethyst Crystals
+  when onquest 93429,93430,1389
+  zone Swamp of Sorrows
+  tip Head north-east into the Fallow Sanctuary and the northern marsh around 55.8,29.1: kill Lost One Fishermen (35-36) for Pelluk's Lucky Lure, Lost One Hunters and Muckdwellers (36-37) for Karana, and gather six Draenethyst Crystals along the way up to Galen Goodward's cage.
+  loop
+  goto 55.8,29.1 map 1435 r 30
+  goto 56.6,30.7 map 1435 r 30
+  collect 258530 quest 93430.1 npc 757 -- Lucky Lure, from Lost One Fishermen
+  kill 759 quest 93429.1               -- Lost One Hunters, Muckdwellers, Seers or Riftseekers
   collect 6071 x6 quest 1389.1          -- Draenethyst Crystals
 
 step Galen's Escape
@@ -682,6 +815,16 @@ step Galen's Strongbox
 step The Harborage
   tip Head west along the road to the draenei camp at the Harborage, near the way in from Deadwind Pass.
   turnin 1392                           -- Magtoor
+
+step The Harborage: Blood of My Blood
+  when complete 93429
+  zone Swamp of Sorrows
+  turnin 93429                          -- Karana
+
+step The Harborage: Taking the Bait Back
+  when complete 93430
+  zone Swamp of Sorrows
+  turnin 93430                          -- Pelluk
 
 step The Harborage: Draenethyst Crystals
   when complete 1389

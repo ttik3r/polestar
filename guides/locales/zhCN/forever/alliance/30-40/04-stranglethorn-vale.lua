@@ -57,14 +57,12 @@ return {
 	-- Step 9: Rebel Camp
 	-- {zone:1431} Duskwood · {area:99} Rebel Camp · {area:101} Kurzen's Compound · {npc:738} Private Thorsen · {quest:215} Jungle Secrets · {quest:200} Bookie Herod
 	-- plural, as words: Kurzen's Agents = {npc:775} Kurzen's Agent
-	-- was: ["Take the road north; the camp sits in the hills to the west.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "沿道路向北；营地在西边的山丘中。\n{npc:738}只有在营地外时才会提供{quest:215}：他大约每半小时沿小路走到大路上，两名库尔森的密探会在那里伏击他。帮他杀掉他们，并在他走回去之前立刻接下任务。他不在？那就算了：指南也会跳过由此引出的{quest:200}。"
 	["Take the road south from {zone:1431}; the {area:99} sits in the hills just west of the road. Take the quests here first, then work Nesingwary's early hunts just south before clearing {area:101}.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "从{zone:1431}沿路南下，{area:99}就在路西边的山丘上。先在这里接任务，再到南边做奈辛瓦里的前几个狩猎任务，之后再去清理{area:101}。\n{npc:738}只有离开营地时才会给你{quest:215}。他大约每半小时会沿小路走到大路上，遭到两名库尔森的密探伏击。帮他击杀密探，趁他还没往回走立刻接任务。如果没见到他，就跳过这一步，指南也会跳过后续的{quest:200}。",
 	-- {npc:738} Private Thorsen
 	["{npc:738}, at the foot of the path"] = "{npc:738}，在小路下端",
 	-- {npc:469} Lieutenant Doren
 	["{npc:469}, in the hut"] = "{npc:469}，在小屋里",
 	-- {npc:469} Lieutenant Doren · {quest:200} Bookie Herod · {area:101} Kurzen's Compound
-	-- was: ["{npc:469}: {quest:200}'s records lie at the edge of {area:101}, next"] = "{npc:469}：{quest:200}的记录在{area:101}边缘，下一步就去"
 	["{npc:469}: {quest:200}'s records lie at the edge of {area:101}"] = "向{npc:469}接任务，{quest:200}的档案就在{area:101}边缘",
 	-- {npc:770} Corporal Kaleb · {npc:773} Krazek · {area:35} Booty Bay
 	["{npc:770}: for {npc:773} in {area:35}, on the way south"] = "向{npc:770}接任务，南下途中交给{area:35}的{npc:773}",
@@ -89,14 +87,9 @@ return {
 	["Panthers and looted crate"] = "黑豹和被洗劫的箱子",
 	["Panthers run in the clearings west of the camp toward the coast; the looted crate lies at the edge of the trees there."] = "从营地往西朝海岸走，沿途的空地上有黑豹。被洗劫的箱子就在那里的树林边。",
 	-- {item:4614} Pendant of Myzrael
-	-- was: ["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: four levels over you, leave him unless you are grouped"] = "戈鲁格尔（37级，稀有）在营地西边海岸，掉落{item:4614}：比你高四级，除非组队否则别惹他"
 	["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: leave him unless you are grouped"] = "营地西边海岸上的戈鲁格尔（37级稀有）会掉落{item:4614}，没组队就别招惹他",
 	-- {object:661516} Thoroughly Scavenged Supplies
 	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "在奈辛瓦里营地西边被洗劫的箱子（{object:661516}）处接任务，留到第二轮荆棘谷路线再做",
-
-	-- Step 18: Sir S. J. Erlgadin
-	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "保留任务：深喉猎豹（37-38级）留到40-50级荆棘谷指南",
 
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
@@ -114,7 +107,6 @@ return {
 	-- {npc:773} Krazek · {npc:738} Private Thorsen · {area:99} Rebel Camp
 	["{npc:773}: for {npc:738} at the {area:99}, at the end of this loop"] = "向{npc:773}接任务，本轮结束时交给{area:99}的{npc:738}",
 	-- {npc:773} Krazek
-	-- was: ["{npc:773}: Nesingwary's camp, on the way"] = "{npc:773}：奈辛瓦里远征队营地，顺路"
 	["{npc:773}: Nesingwary's camp, on the way back north"] = "向{npc:773}接任务，折返向北时顺路去奈辛瓦里营地调查",
 	-- {npc:737} Kebok
 	["{npc:737}, in the tavern: for the second Stranglethorn loop"] = "在酒馆里找{npc:737}接任务，留到第二轮荆棘谷路线再做",
@@ -141,8 +133,6 @@ return {
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}：在猎人营地四处看看即可",
 	-- {npc:729} Sin'Dall
-	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "这个任务留到下次再做。{npc:729}（37级）在鞭尾迅猛龙出没的山丘上游荡。",
-	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "保留任务：鞭尾迅猛龙在第二轮路线（04b）中处理，位于{npc:729}所在的山丘周围",
 
@@ -151,11 +141,9 @@ return {
 	["{area:101}: kill these as you meet them"] = "{area:101}：沿途击杀以下目标",
 	-- {area:101} Kurzen's Compound · {quest:200} Bookie Herod
 	-- plural, as words: Kurzen Elites = {npc:939} Kurzen Elite
-	-- was: ["The Kurzen rebels hold the camp east of the {area:99}; work its outer edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "库尔森叛军占据{area:99}东边的营地；在外围击杀库尔森丛林战士和库尔森药草师，并拾取帐篷旁的补给箱。{quest:200}所需的记录在营地西侧的小屋内。小心：库尔森精英和库尔森巫医（36级）占据营地东半部、洞穴旁边：待在营地西侧。"
 	["North-east to {area:101}: work its outer west edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "向东北前往{area:101}，在营地西侧外围击杀库尔森丛林战士和库尔森药草师，搜查帐篷旁的补给箱。{quest:200}的档案在营地西侧的一间小屋里。注意：营地东半部靠近洞穴的地方有库尔森精英和库尔森巫医（36级），只在西侧活动。",
 	-- {object:287} Bookie Herod's Records
 	["{object:287}, in the hut"] = "{object:287}，在小屋里",
-	-- was: ["The strongbox is deeper in, by the cave: on the northern loop (04b)"] = "保险箱在更深处的洞穴旁，北部环线（04b）会去取"
 	["The strongbox is deeper in, by the cave: on the second loop (04b)"] = "保险箱在营地深处的洞穴旁，第二次来时再取",
 	-- {item:2633} Jungle Remedy
 	["{item:2633}, from Kurzen Medicine Men on the west edge"] = "在西侧边缘击杀库尔森药草师，拾取{item:2633}",
@@ -187,7 +175,6 @@ return {
 	-- {npc:737} Kebok
 	["{npc:737}'s Bloodscalp ears wait for the second Stranglethorn loop: keep the quest."] = "{npc:737}的血顶耳朵留到第二轮荆棘谷路线：保留任务。",
 	-- {npc:2496} Baron Revilgaz
-	-- was: ["{npc:2496}: the water elementals rise around the haunted island, on the northern loop"] = "{npc:2496}：水元素出没于闹鬼岛屿周围，北部路线会去"
 	["{npc:2496}: the water elementals rise around the haunted island, on the second loop"] = "向{npc:2496}接任务，第二轮再去闹鬼的小岛周围打水元素",
 
 	-- Step 27: Fly to Stormwind
@@ -227,6 +214,7 @@ return {
 	-- ["Gluggle, a rare murloc on the coast west of camp, drops the {item:4614}: take it if you meet him"] = "戈鲁格尔是营地西边海岸的一只稀有鱼人，掉落{item:4614}：遇到就拿",
 	-- ["Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave. Pick up Green Hills pages as they drop."] = "库尔森精神医师在营地深处；库尔森特种兵潜行在营地周围和洞穴中。掉落的荆棘谷的青山书页顺手拾取。",
 	-- ["Herod's records lie in a hut on the compound's west side; his strongbox sits farther east, by the cave mouth."] = "赫罗德的档案在营地西侧的一间小屋里；他的保险箱在更东边的洞口旁。",
+	-- ["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "这个任务留到下次再做。{npc:729}（37级）在鞭尾迅猛龙出没的山丘上游荡。",
 	-- ["Level 33.2"] = "33.2级",
 	-- ["Level 33.6"] = "33.6级",
 	-- ["Level 34"] = "34级",
@@ -267,6 +255,7 @@ return {
 	-- ["grind on {npc:1085}"] = "刷{npc:1085}升级",
 	-- ["grind on {npc:682}"] = "击杀{npc:682}刷经验",
 	-- ["grind on {npc:937}"] = "击杀{npc:937}刷经验",
+	-- ["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "保留任务：深喉猎豹（37-38级）留到40-50级荆棘谷指南",
 	-- ["keep it: {npc:729} (37) comes in the 40-50 Stranglethorn guide, at about 41"] = "保留任务：{npc:729}（37级）在40-50级荆棘谷指南中处理，约41级时",
 	-- ["{area:150} flight master"] = "{area:150}的飞行管理员",
 	-- ["{area:1537} has no druid trainer: take the {area:2257} from {object:171524} to {zone:1453} and train with {npc:5504}."] = "{area:1537}没有德鲁伊训练师：从{object:171524}乘{area:2257}前往{zone:1453}，找{npc:5504}训练。",

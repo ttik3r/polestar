@@ -9719,7 +9719,7 @@ R("npc", 10477, 11882, [[
 11881	Geoseñor Crepuscular
 11882	Clamapiedras Crepuscular
 ]])
-R("npc", 11883, 14282, [[
+R("npc", 11883, 14281, [[
 
 11883	Maestro Crepuscular
 11885	Can de añublo
@@ -9833,6 +9833,7 @@ R("npc", 11883, 14282, [[
 12254	Marca de detonación ()
 12255	Marca de detonación (CLS)
 12256	Marca de detonación (SE)
+12257	Yeti mecánico
 12258	Latisable
 12261	Arrancamusgo infectado
 12262	Protector Ziggurat
@@ -10220,10 +10221,10 @@ R("npc", 11883, 14282, [[
 14279	Trepazoso
 14280	Gran Samras
 14281	Jimmy el Sangrador
-14282	Canisangre Lobo Gélido
 ]])
-R("npc", 14283, 15587, [[
+R("npc", 14282, 15586, [[
 
+14282	Canisangre Lobo Gélido
 14283	Lechuza de Pico Tormenta
 14284	Guardia de batalla de Pico Tormenta
 14285	Guardia de batalla Lobo Gélido
@@ -10723,10 +10724,10 @@ R("npc", 14283, 15587, [[
 15584	Ancestro Visioceleste
 15585	Ancestro Caminalba
 15586	Ancestro Visionírico
-15587	Ancestro Caminaniebla
 ]])
-R("npc", 15588, 251977, [[
+R("npc", 15587, 251972, [[
 
+15587	Ancestro Caminaniebla
 15588	Ancestro Altomonte
 15589	Ojo de C'Thun
 15591	Esbirro de Weavil
@@ -11226,10 +11227,10 @@ R("npc", 15588, 251977, [[
 251966	Comandante Cyclas
 251968	Ayessa Cantoalba
 251972	Charles Valor
-251977	Angelique Mayordomo
 ]])
-R("npc", 251978, 274845, [[
+R("npc", 251977, 274844, [[
 
+251977	Angelique Mayordomo
 251978	Vanessa Comercios
 251979	Jepetto Jugarreta
 251981	Sheddle Lustre Brillo
@@ -11729,10 +11730,10 @@ R("npc", 251978, 274845, [[
 274781	Guardia regio férreo
 274834	Siempreterno
 274844	Culli Brisaprimavera
-274845	Pallwick Ligahuesos
 ]])
-R("npc", 274853, 276793, [[
+R("npc", 274845, 276793, [[
 
+274845	Pallwick Ligahuesos
 274853	Ishtar%2C fabricante de barricas
 274861	Relogrim Desgarraentrañas
 274864	Kihea Tótem de Ira

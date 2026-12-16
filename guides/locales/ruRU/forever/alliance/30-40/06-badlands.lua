@@ -36,8 +36,8 @@ return {
 	-- {npc:269577} Dorgaron · {area:346} Hammertoe's Digsite · {area:345} Agmond's End
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
 	["{npc:269577} of the Explorers' League camps at the foot of the pass. His artifacts drop from the Shadowforge diggers at {area:346} and the Stonevault Bonesnappers at {area:345}, and the helmet lies in the Shadowforge camp."] = "{npc:269577} из Лиги исследователей стоит лагерем у подножия перевала. Его артефакты падают с землекопов Тенегорна (место {area:346}) и костегрызов из племени Каменного Свода (место {area:345}), а каска лежит в лагере Тенегорна.",
-	-- {npc:269577} Dorgaron · {item:278404} Pristine Mattock · {zone:1418} Badlands
-	["{npc:269577}: keep it, the {item:278404} waits for the 40-50 {zone:1418} visit"] = "{npc:269577}: сохраните, {item:278404} понадобится при посещении зоны {zone:1418} на 40-50",
+	-- {npc:269577} Dorgaron · {quest:97617} Safety Checks · {zone:1418} Badlands
+	["{npc:269577}: {quest:97617}, handed back on the ride north out of the {zone:1418}"] = "",
 
 	-- Step 8: Hammertoe's Digsite
 	-- {zone:1432} Loch Modan · {zone:1418} Badlands · {npc:2910} Prospector Ryedol · {npc:2860} Sigrun Ironhew
@@ -66,14 +66,14 @@ return {
 	-- Step 12: Valley of Fangs
 	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618} и {npc:2817} стоят лагерем вместе ({area:1877}), в центре зоны {zone:1418}.",
-	-- {area:345} Agmond's End · {zone:1418} Badlands
-	["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "",
+	-- {quest:1106} Martek the Exiled · {area:345} Agmond's End
+	-- plural, as words: Indurium Flakes = {item:5797} Indurium Flake
+	["{quest:1106}: Indurium Flakes at {area:345} next"] = "",
 
 	-- Step 13: Agmond's End
-	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {zone:1418} Badlands
-	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "",
-	-- {quest:739} Murdaloc · {zone:1418} Badlands
-	["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "",
+	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {npc:269577} Dorgaron · {item:278404} Pristine Mattock
+	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper · Indurium Flakes = {item:5797} Indurium Flake · Unstudied Artifacts = {item:278402} Unstudied Artifact
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739}. Work the northern excavation entrance first for {quest:739} (42), Stonevault Bonesnappers (39-41), Indurium Flakes, {npc:269577}'s remaining Unstudied Artifacts, and the {item:278404} in the middle of the camp.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "",
 
 	-- Step 14: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
@@ -112,8 +112,10 @@ return {
 	["{item:4631}; below ground"] = "{item:4631}; под землей",
 
 	-- Step 20: Valley of Fangs
-	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
+	-- {npc:2817} Rigglefuzz · {npc:4618} Martek the Exiled · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
+	["{npc:2817} and {npc:4618} camp together in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
+	-- {quest:1137} News for Fizzle · {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
+	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1441}, keep it"] = "",
 
 	-- Step 21: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -132,11 +134,26 @@ return {
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Giant Buzzards = {npc:2831} Giant Buzzard · Elder Crag Coyotes = {npc:2729} Elder Crag Coyote
 	["The Rock Elementals roam south-east of {npc:2921}; Giant Buzzards and Elder Crag Coyotes share the plain to their west. Careful: a {npc:269756}, a level 42 elite, drifts about the {area:1878}: give it a wide berth."] = "Каменные элементали бродят к юго-востоку от NPC {npc:2921}; на равнине к западу от них – гигантские канюки и старые скальные койоты. Осторожно: {npc:269756}, элита 42-го уровня, бродит по месту {area:1878}: обходите его стороной.",
 
-	-- Step 25: To Stoutlager Inn
+	-- Step 25: Dorgaron
+	-- {zone:1432} Loch Modan · {npc:269577} Dorgaron · {quest:97617} Safety Checks
+	["Ride north to the foot of the pass into {zone:1432}: {npc:269577} takes {quest:97617}."] = "",
+
+	-- Step 26: Into Loch Modan
+	-- {zone:1432} Loch Modan
+	["Into {zone:1432}"] = "В зону {zone:1432}",
+
+	-- Step 27: Prospector Ironband
+	-- {zone:1432} Loch Modan · {quest:739} Murdaloc · {quest:704} Agmond's Fate · {zone:1418} Badlands
+	["Through the pass into {zone:1432} and east along the south shore to Ironband's dig site: hand in {quest:739} and take {quest:704} for your next {zone:1418} visit."] = "",
+	-- {npc:1344} Prospector Ironband · {area:1517} Uldaman · {zone:1418} Badlands
+	-- plural, as words: Carved Stone Urns = {item:4610} Carved Stone Urn
+	["{npc:1344}: the Carved Stone Urns lie in the {area:1517} dig, on the next {zone:1418} visit (40-50/02)"] = "",
+
+	-- Step 28: To Stoutlager Inn
 	-- {area:2101} Stoutlager Inn
 	["To {area:2101}"] = "В таверну: {area:2101}",
 
-	-- Step 26: Thelsamar
+	-- Step 29: Thelsamar
 	-- {npc:1470} Ghak Healtouch
 	-- was: ["{npc:1470}, in the inn"] = "{npc:1470}, в таверне"
 	["{npc:1470}, in the inn; below ground"] = "",
@@ -197,6 +214,7 @@ return {
 	-- ["{npc:12369}, a centaur chieftain, camps on the north-west coast, north of {npc:11863}'s tower."] = "{npc:12369}, вождь кентавров, стоит лагерем на северо-западном побережье, к северу от башни {npc:11863}.",
 	-- ["{npc:1470}, in the inn"] = "{npc:1470}, в таверне",
 	-- ["{npc:217590}: catch it, for My Little Friends"] = "{npc:217590}: поймайте для задания «Мои маленькие друзья»",
+	-- ["{npc:269577}: keep it, the {item:278404} waits for the 40-50 {zone:1418} visit"] = "{npc:269577}: сохраните, {item:278404} понадобится при посещении зоны {zone:1418} на 40-50",
 	-- ["{npc:2920}, beside {npc:2921}"] = "{npc:2920}, рядом с {npc:2921}",
 	-- ["{npc:2921}'s next test needs crafted gear: skip it."] = "Для следующего испытания {npc:2921} нужно изготовленное снаряжение: пропустите его.",
 	-- ["{npc:4618} and {npc:2817} camp in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:4618} и {npc:2817} стоят лагерем здесь: {area:1877}, на дороге между местами {area:1517} и {area:345}.",

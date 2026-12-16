@@ -1267,6 +1267,47 @@ fn nearby_rank_keeps_a_city_npc_on_the_city_map_not_its_zone_copy_a_yard_nearer(
 	assert_eq!(out[0], json!({ "map": 1454, "sameMap": true, "notCopy": true }));
 }
 
+// #6503: a player in Stormwind with their Hearthstone bound to Ironforge asking Nearby services for
+// a bank was sent to Barnum Stonemantle in Ironforge (31 s via Hearthstone vs ~45 s walking across
+// Stormwind). Hearthstone routes only beat the nearest non-hearth service when that service is at
+// least HEARTH_MIN_TRIP (180 s) away and hearthing saves at least HEARTH_MARGIN (120 s).
+#[test]
+fn nearby_find_does_not_spend_hearthstone_when_a_local_service_is_near_6503() {
+	let out = run(&[
+		CODEX,
+		r#"
+		npcs[20] = { id = 20, name = "Olivia Burnside", faction = "A", spawns = { { map = 9000, x = 52, y = 50 } } }
+		npcs[21] = { id = 21, name = "Barnum Stonemantle", faction = "A", spawns = { { map = 9000, x = 90, y = 50 } } }
+		roles.banker = { 20, 21 }
+		N.HEARTH_MIN_TRIP, N.HEARTH_MARGIN = 180, 120
+		local localWalk, hearthTrip = 45, 31
+		N.EstimateTravel = function(_, to, _, noHearth)
+			if to.id == 20 then return localWalk end
+			if to.id == 21 then return noHearth and 270 or hearthTrip end
+		end
+		local p1, s1 = Near.Find("bank")
+		localWalk, hearthTrip = 190, 100 -- >= 180 s, but saves only 90 s (< 120 s margin)
+		local p2, s2 = Near.Find("bank")
+		localWalk, hearthTrip = 240, 31 -- >= 180 s and saves 209 s (>= 120 s margin)
+		local p3, s3 = Near.Find("bank")
+		emit({
+			inCity = { p1.name, s1 },
+			smallSaving = { p2.name, s2 },
+			worthHearth = { p3.name, s3 },
+		})
+	"#,
+	]
+	.concat());
+	assert_eq!(
+		out[0],
+		json!({
+			"inCity": ["Olivia Burnside", 45],
+			"smallSaving": ["Olivia Burnside", 190],
+			"worthHearth": ["Barnum Stonemantle", 31],
+		})
+	);
+}
+
 #[test]
 fn nearby_no_codex_combat_and_nothing_known_each_say_their_own_line_c14() {
 	let out = run(&[

@@ -196,12 +196,14 @@ local function look()
 	stub.advance(1)
 	local p = rawget(B, "psPill")
 	local jf = Polestar.UI.JourneyPanel.frame
+	local jp, hp = rawget(jf, "psPill"), rawget(GF.here, "psPill")
 	local onLine = B.Jump:IsShown() and select(1, B.Jump:GetPoint(1)) == "RIGHT"
 	return { text = B.Text:GetText(), wrap = B.Text.wordWrap, act = onLine and B.Jump.Label:GetText() or false,
 		jump = B.Jump:IsShown(), close = B.Close:IsShown(), h = px(B:GetHeight()), pill = p and p.rim.top:IsShown() or false,
 		fill = B.Fill:IsShown(), y = select(5, B:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
 		journey = jf:IsShown(), journeyY = jf:IsShown() and select(5, jf:GetPoint(1)) or false, rule = jf.Head.Rule:IsShown(),
-		hereY = GF.here:IsShown() and select(5, GF.here:GetPoint(1)) or false }
+		hereY = GF.here:IsShown() and select(5, GF.here:GetPoint(1)) or false,
+		jpill = jp and jp.rim.top:IsShown() or false, jlit = jp and jp.lit or false, hpill = hp and hp.rim.top:IsShown() or false }
 end
 Polestar.Fire("TAB_CLOSED", "test/gone")
 local res = { full = look() }
@@ -209,6 +211,13 @@ Polestar.Set("ui.minimal", true)
 res.slim = look()
 Polestar.Set("ui.minimalPill", true)
 res.pill = look()
+-- Journey and While you're here on a bar (ui.minimalPanels, #6661): both on the goal's ground, unlit; none in the
+-- Transparent style.
+Polestar.Set("ui.minimalPanels", true)
+res.panels = look()
+Polestar.Set("ui.style", "transparent")
+res.clear = look()
+Polestar.Set("ui.style", "standard")
 Polestar.Set("ui.growUp", true)
 res.up = look()
 Polestar.Set("ui.growUp", false)
@@ -219,7 +228,7 @@ Polestar.Set("ui.minimalPill", false)
 Polestar.Set("ui.minimal", false)
 res.back = look()
 emit(res)`) }).emitted.at(-1);
-	const { full, slim, pill, up, off, back } = out;
+	const { full, slim, pill, panels, clear, up, off, back } = out;
 	assert.deepEqual([full.act, full.jump, full.wrap], [false, true, true], 'the full window: its Reopen link under the text');
 	assert.deepEqual([slim.act, slim.jump, slim.close, slim.wrap], ['Reopen', true, true, false], 'super compact: one line, the Reopen link at its end, the × kept');
 	assert.equal(slim.text, full.text, 'the same words');
@@ -231,6 +240,11 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([slim.journey, slim.rule, pill.journey], [true, false, true], 'the journey under the goal, plain, no rule');
 	assert.equal(off.journey, false, 'Show the journey off: none');
 	assert.deepEqual([back.act, back.jump, back.wrap, back.h, back.journey, back.rule], [false, true, true, full.h, true, true], 'back in the full window: as it was');
+	assert.deepEqual([slim.jpill, slim.hpill, pill.jpill, pill.hpill], [false, false, false, false], 'off by default: the journey and While you are here are plain text');
+	assert.deepEqual([panels.jpill, panels.jlit, panels.hpill], [true, false, true], 'Journey and While you are here on a bar: both on the ground, unlit');
+	assert.equal(panels.journeyY, pill.journeyY, 'the journey keeps its place');
+	assert.deepEqual([clear.jpill, clear.hpill], [false, false], 'the Transparent style draws no ground');
+	assert.deepEqual([back.jpill, back.hpill], [false, false], 'out of super compact the setting does nothing');
 });
 
 // Settings > Super compact > Order (ui.minimalOrder): the parts around the goal in the player's order, all of them
@@ -560,6 +574,68 @@ emit(out)` }).emitted;
 	assert.match(out.next[0], /The mouth/, 'the next waypoint once the first is reached');
 	assert.equal(out.taken.length, 1, `a skin taking the current goal leaves the next one (${out.taken.join(' | ')})`);
 	assert.doesNotMatch(out.taken[0], /The mouth/);
+});
+
+// One quest, two kinds to kill (#6660): super compact shows the one in front of you; with All objectives
+// (ui.minimalGoals) every open one on its own bar, the current one lit; a finished one leaves.
+test('super compact with All objectives lists every open goal of the step, each on its bar', () => {
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
+w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.setLevel(5)
+w.setZone("Elwynn Forest", "")
+w.moveTo(1429, 47.6, 70.0)
+w.onQuest(900, { { required = 20, fulfilled = 4 }, { required = 20, fulfilled = 15 } }, "Two Kinds")
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/both", pack = "test", title = "Both", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Two kinds", goals = {
+		{ t = "kill", target = "Young Wolf", npc = 299, count = 20, quest = 900, oi = 1, map = 1429, x = 60, y = 60 },
+		{ t = "kill", target = "Kobold Vermin", npc = 6, count = 20, quest = 900, oi = 2, map = 1429, x = 47.6, y = 35.1 },
+	} },
+	{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 60, y = 60 } } },
+} })
+Polestar.CharState().welcomeSeen = 1
+stub.login()
+Polestar.Engine.SetGuide("test/both")
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.6)
+Polestar.Set("ui.shown", true)
+local GF = Polestar.UI.GuideFrame
+local function rows()
+	GF.Render(); GF.Layout(); stub.advance(1)
+	local t, lit, pills = {}, 0, 0
+	for _, r in ipairs(GF.rows) do
+		if r:IsShown() and r.psGoal then
+			t[#t + 1] = r.Text:GetText()
+			local p = rawget(r, "psPill")
+			if p and p.rim.top:IsShown() then pills = pills + 1 end
+			if p and p.lit then lit = lit + 1 end
+		end
+	end
+	return { texts = t, lit = lit, pills = pills }
+end
+local out = { full = rows() }
+Polestar.Set("ui.minimal", true)
+out.mini = rows()
+Polestar.Set("ui.minimalGoals", true)
+out.all = rows()
+Polestar.Set("ui.minimal", false)
+out.back = rows()
+Polestar.Set("ui.minimal", true)
+w.progress(900, 2, 20)
+stub.advance(1)
+out.oneLeft = rows()
+emit(out)` }).emitted;
+	const names = (r) => r.texts.join(' | ');
+	assert.equal(out.full.texts.length, 2, `the full window lists both (${names(out.full)})`);
+	assert.equal(out.mini.texts.length, 1, `super compact, off by default: one goal (${names(out.mini)})`);
+	assert.equal(out.all.texts.length, 2, `All objectives: both kinds (${names(out.all)})`);
+	assert.match(names(out.all), /Young Wolf/);
+	assert.match(names(out.all), /Kobold Vermin/);
+	assert.deepEqual([out.all.pills, out.all.lit], [2, 1], 'each on its own ground, only the current one lit');
+	assert.equal(out.oneLeft.texts.length, 1, `a finished kind leaves (${names(out.oneLeft)})`);
+	assert.match(names(out.oneLeft), /Young Wolf/);
+	assert.equal(out.back.texts.length, out.full.texts.length, 'out of super compact the setting does nothing');
 });
 
 // Atlas dresses While you're here as a card of its own; in super compact it leaves it to Polestar: the count on

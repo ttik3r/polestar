@@ -78,11 +78,16 @@ step Lucien Tosselwrench: Liquid Stone
   collect 3823 quest 715.2 optional @25.8,44.3 -- Lesser Invisibility Potion, in your bags
   turnin 715 optional
 
+step Neeka Bloodscar: message from Stonard
+  when onquest 1418
+  zone Badlands
+  tip If you carry Helgrum's message from Stonard, hand it in to Neeka Bloodscar on Kargath's upper level.
+  turnin 1418                         -- Neeka Bloodscar: from Helgrum in Stonard
+
 step Kargath
   zone Badlands
   tip Kargath is the Horde fortress built into the cliffs at the zone's western edge. Neeka Bloodscar stands on Kargath's upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart.
   getfp "Kargath"
-  turnin 1418                         -- Neeka Bloodscar: from Helgrum in Stonard
   accept 1419                         -- Neeka Bloodscar
   accept 1420                         -- for Helgrum in Stonard, around level 42
   accept 2258                         -- Jarkal Mossmeld, inside
@@ -124,7 +129,7 @@ step Valley of Fangs: Barbecued Buzzard Wings
 
 step Kargath: coyotes and ogres
   zone Badlands
-  tip Head west back to Kargath for Neeka Bloodscar (upstairs on Kargath's upper level), Jarkal Mossmeld and Mus'hale so you reach level 38+ before tackling the Rock Elementals and Stonevault troggs.
+  tip Head west back to Kargath for Neeka Bloodscar (upstairs on Kargath's upper level), Jarkal Mossmeld and Mus'hale before tackling the Rock Elementals and Stonevault troggs.
   turnin 1419                         -- Neeka Bloodscar, upstairs
   turnin 2258                         -- Jarkal Mossmeld, inside
   turnin 97663                        -- Mus'hale

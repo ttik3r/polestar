@@ -154,9 +154,77 @@ return {
 	-- {item:7908} Klaven Mortwake's Journal
 	["{item:7908}, in the chest"] = "{item:7908}, en el cofre",
 
-	-- Step 29: Master Mathias Shaw
-	-- {area:1519} Stormwind · {object:2100} Old Town
-	["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "Dirígete al norte por Elwynn hasta {area:1519}; Mathias Shaw está en el IV:7, en {object:2100}.",
+	-- Step 29: Elwynn Forest
+	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
+	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "Al norte desde {area:94} por Elwynn: {area:87} está en el camino a {zone:1453}.",
+
+	-- Step 30: Class trainer
+	["Class trainer"] = "Instructor de clase",
+	["Your new spells"] = "Tus nuevos hechizos",
+
+	-- Step 31: Innkeeper Farley
+	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
+	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}: {npc:295} está en la Posada Orgullo de León de {area:87}; el cofre con la carta está en el piso de arriba.",
+	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
+	["{item:910}, from the {object:1560} upstairs"] = "{item:910}, del {object:1560} del piso de arriba",
+
+	-- Step 32: Brother Paxton: Rethban Ore
+	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
+	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
+	["{npc:951}, inside {area:24}"] = "",
+	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
+
+	-- Step 33: Brother Paxton: Return to Kristoff
+	-- {quest:346} Return to Kristoff
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
+
+	-- Step 34: Caretaker Folsom
+	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
+	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "Sigue hasta {zone:1453}: {npc:297} (la flecha lo marca) recibe la carta; la {object:1561} a su lado guarda la siguiente pista.",
+	-- {object:1561} Sealed Crate
+	["{object:1561}, beside him"] = "{object:1561}, a su lado",
+
+	-- Step 36: Bishop Farthing
+	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
+	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Sigue hasta {zone:1453}: {npc:1212} está en la Catedral de la Luz, de camino al maestro de grifos. Su siguiente misión es para {npc:1217} en {area:150}, donde aterriza el vuelo.",
+	-- {npc:1212} Bishop Farthing
+	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}, en la Catedral de la Luz",
+	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
+	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "Para {npc:1217} en {area:150} (la guía de {zone:1437})",
+
+	-- Step 37: Gazin Tenorm
+	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
+	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Sigue hasta {zone:1453}: {npc:6173} y {npc:6171} están en la Catedral de la Luz, de camino al maestro de grifos.",
+	["Cathedral of Light"] = "Cathedral of Light",
+
+	-- Step 38: Gazin Tenorm
+	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
+	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846} ya está con {npc:6173}: acepta de él la última parte de {quest:1787}, en la Catedral de la Luz.",
+
+	-- Step 39: Duthorian Rall
+	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
+	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171} está en la Catedral de la Luz, junto a {npc:6173}.",
+	-- {npc:6171} Duthorian Rall
+	["{npc:6171}: Redemption"] = "{npc:6171}: Redención",
+
+	-- Step 40: Stormwind
+	-- {zone:1453} Stormwind · {object:28027} Dwarven District
+	["{zone:1453}'s {object:28027}"] = "{object:28027} de {zone:1453}",
+
+	-- Step 41: Tram to Ironforge
+	-- {zone:1455} Ironforge
+	["Tram to {zone:1455}"] = "Tranvía a {zone:1455}",
+
+	-- Step 42: Shaman training
+	["Shaman training"] = "Entrenamiento de chamán",
+	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
+	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453} no tiene instructor de chamanes: toma {area:2257} desde {object:28027} hasta {zone:1455}, entrena con {npc:258098} y luego regresa en el tranvía.",
+
+	-- Step 43: Master Mathias Shaw
+	-- {object:2100} Old Town
+	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "",
 	-- {npc:332} Master Mathias Shaw · {item:18160} Recipe: Thistle Tea
 	["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}: Venenos y {item:18160}",
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil
@@ -167,74 +235,6 @@ return {
 	["{item:3372}: {npc:1313}, Alchemy Supplies"] = "{item:3372}: {npc:1313}, suministros de alquimia",
 	-- {item:4371} Bronze Tube · {object:2096} Trade District · {npc:5519} Billibub Cogspinner
 	["{item:4371}: the Auction House, {object:2096}; {npc:5519} keeps one and is nearly always sold out"] = "{item:4371}: la casa de subastas, {object:2096}; {npc:5519} tiene uno y casi siempre está agotado",
-
-	-- Step 30: Elwynn Forest
-	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
-	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "Al norte desde {area:94} por Elwynn: {area:87} está en el camino a {zone:1453}.",
-
-	-- Step 31: Class trainer
-	["Class trainer"] = "Instructor de clase",
-	["Your new spells"] = "Tus nuevos hechizos",
-
-	-- Step 32: Innkeeper Farley
-	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
-	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}: {npc:295} está en la Posada Orgullo de León de {area:87}; el cofre con la carta está en el piso de arriba.",
-	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
-	["{item:910}, from the {object:1560} upstairs"] = "{item:910}, del {object:1560} del piso de arriba",
-
-	-- Step 33: Caretaker Folsom
-	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
-	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "Sigue hasta {zone:1453}: {npc:297} (la flecha lo marca) recibe la carta; la {object:1561} a su lado guarda la siguiente pista.",
-	-- {object:1561} Sealed Crate
-	["{object:1561}, beside him"] = "{object:1561}, a su lado",
-
-	-- Step 34: Brother Paxton: Rethban Ore
-	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
-	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
-	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:951}, inside {area:24}"] = "",
-	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
-	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
-
-	-- Step 35: Brother Paxton: Return to Kristoff
-	-- {quest:346} Return to Kristoff
-	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
-
-	-- Step 37: Bishop Farthing
-	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
-	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Sigue hasta {zone:1453}: {npc:1212} está en la Catedral de la Luz, de camino al maestro de grifos. Su siguiente misión es para {npc:1217} en {area:150}, donde aterriza el vuelo.",
-	-- {npc:1212} Bishop Farthing
-	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}, en la Catedral de la Luz",
-	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "Para {npc:1217} en {area:150} (la guía de {zone:1437})",
-
-	-- Step 38: Gazin Tenorm
-	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
-	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Sigue hasta {zone:1453}: {npc:6173} y {npc:6171} están en la Catedral de la Luz, de camino al maestro de grifos.",
-	["Cathedral of Light"] = "Cathedral of Light",
-
-	-- Step 39: Gazin Tenorm
-	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
-	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846} ya está con {npc:6173}: acepta de él la última parte de {quest:1787}, en la Catedral de la Luz.",
-
-	-- Step 40: Duthorian Rall
-	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
-	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171} está en la Catedral de la Luz, junto a {npc:6173}.",
-	-- {npc:6171} Duthorian Rall
-	["{npc:6171}: Redemption"] = "{npc:6171}: Redención",
-
-	-- Step 41: Stormwind
-	-- {zone:1453} Stormwind · {object:28027} Dwarven District
-	["{zone:1453}'s {object:28027}"] = "{object:28027} de {zone:1453}",
-
-	-- Step 42: Tram to Ironforge
-	-- {zone:1455} Ironforge
-	["Tram to {zone:1455}"] = "Tranvía a {zone:1455}",
-
-	-- Step 43: Shaman training
-	["Shaman training"] = "Entrenamiento de chamán",
-	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
-	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453} no tiene instructor de chamanes: toma {area:2257} desde {object:28027} hasta {zone:1455}, entrena con {npc:258098} y luego regresa en el tranvía.",
 
 	-- Step 44: Rogue training
 	["Rogue training"] = "Entrenamiento de pícaro",
@@ -251,6 +251,7 @@ return {
 	-- ["Follow the road north-west past the cemetery to {npc:311}'s camp on the far west edge of the forest. {npc:893} stands beside {npc:311}."] = "Sigue el camino al noroeste pasando el cementerio hasta el campamento de {npc:311}, en el extremo oeste del bosque. {npc:893} está junto a {npc:311}.",
 	-- ["Follow the road south from {area:1002} into {zone:1431}; {area:42} lies on the east side of the forest."] = "Sigue el camino al sur desde {area:1002} hacia {zone:1431}; {area:42} está en el lado este del bosque.",
 	-- ["From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders these graves too, and {npc:771} (32, rare) haunts the west part: keep away from both."] = "Desde el nivel 28: los asaltantes, sanadores y guardas esqueléticos están en la parte oeste de {area:492}, justo al este del campamento de {npc:311}.\nCuidado: los guardas son de nivel 28-29 y los esqueletos están muy juntos: atráelos de uno en uno.\nCuidado: {npc:522}, un élite (35), también deambula por estas tumbas, y {npc:771} (32, raro) ronda la parte oeste: mantente lejos de los dos.",
+	-- ["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "Dirígete al norte por Elwynn hasta {area:1519}; Mathias Shaw está en el IV:7, en {object:2100}.",
 	-- ["Head north through Elwynn to {zone:1453}; Mathias Shaw is at SI:7 in {object:2100}."] = "Ve al norte por Elwynn hasta {zone:1453}; Mathias Shaw está en el IV:7, en {object:2100}.",
 	-- ["Head south through the cemetery towards {area:94}. Skeletal Fiends and Skeletal Horrors walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "Ve al sur por el cementerio hacia {area:94}. Los mefistos esqueléticos y horrores esqueléticos recorren su mitad sur. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.",
 	-- ["Level 22 and 24 spells"] = "Hechizos de nivel 22 y 24",

@@ -44,13 +44,12 @@ step Fly to Gadgetzan
 
 step Gadgetzan
   zone Tanaris
-  tip The flight lands beside Tran'rek. Take the town's quests before riding west to Sandsorrow Watch.
-  accept 3362                           -- Tran'rek, beside the wind rider master
-  accept 5863                           -- Andi Lynn: the Dunemaul Compound (Gor'marok 49) waits for 40-50/06 on the way to Un'Goro
+  tip The flight lands beside Tran'rek. Take the town's quests before riding west to Sandsorrow Watch (Thistleshrub Valley and The Dunemaul Compound wait for your 50+ return to Gadgetzan right before Un'Goro).
   accept 97534 "Gritty Business"                          -- Quinn: Gritty Business, Desert Debris lies along the western loop
   sethome "Gadgetzan" npc 7733          -- Innkeeper Fizzgrimble
   accept 95144                          -- Innkeeper Fizzgrimble: Overseas Delivery, for Friz Frazzlespark at Powderfuse Port on the next guide
   accept 2605                           -- Marin Noggenfogger
+  accept 992                            -- Senior Surveyor Fizzledowser
 
 step Chief Engineer Bilgewhizzle
   when onquest 243
@@ -62,13 +61,6 @@ step Chief Engineer Bilgewhizzle
   when available 379
   zone Tanaris
   accept 379
-
-step Senior Surveyor Fizzledowser
-  when !onquest 992
-  when !turnedin 992
-  zone Tanaris
-  tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
-  accept 992                            -- Senior Surveyor Fizzledowser
 
 step Gadgetzan
   when dungeon "Zul'Farrak"
@@ -122,34 +114,36 @@ step Senior Surveyor Fizzledowser
   turnin 992                            -- Senior Surveyor Fizzledowser
   accept 82
 
-step Caliph Scorpidsting
-  when onquest 2781
+step Steamwheedle Port
   zone Tanaris
-  tip Ride south-east to the eastern Wastewander camp at Waterspring Field for Caliph Scorpidsting (46), carried from your earlier Tanaris visit.
-  tip Careful: Two stealthed Wastewander Rogues travel with him wherever he goes. Pull him out toward the towers away from the shadow mages.
-  collect 8723 quest 2781.1 @61.8,38.2 map 1446
-
-step Andre Firebeard
-  when onquest 2875
-  zone Tanaris
-  tip Continue south-east to the docks of Lost Rigger Cove for Andre Firebeard (45), carried from your earlier Tanaris visit.
-  tip Careful: Two or three pirates stand with Andre (45): pull his guards away from him first.
-  collect 9246 quest 2875.1 @73.4,47.1 map 1446
-
-step Steamwheedle Port: Andre Firebeard
-  when complete 2875
-  zone Tanaris
-  tip Ride north to Steamwheedle Port to hand in Andre Firebeard before returning to Gadgetzan.
-  turnin 2875                           -- Security Chief Bilgewhizzle, inside
+  tip Ride east to Steamwheedle Port to pick up the wanted posters and Dunemaul Dues before sweeping Lost Rigger Cove and Waterspring Field in one loop back to Gadgetzan.
+  accept 2781 object 142122             -- WANTED: Caliph Scorpidsting (46)
+  accept 2875 object 142122             -- WANTED: Andre Firebeard (45)
+  accept 97530                          -- Security Chief Bilgewhizzle, inside: Dunemaul Dues
 
 step Yeh'kinya
   when complete 3520
   zone Tanaris
   turnin 3520                           -- Yeh'kinya, Steamwheedle Port
 
+step Andre Firebeard
+  when onquest 2875
+  zone Tanaris
+  tip Ride south to the docks of Lost Rigger Cove for Andre Firebeard (45). Keep his head for Security Chief Bilgewhizzle when Tooga's escort walks you right back into Steamwheedle Port.
+  tip Careful: Two or three pirates stand with Andre (45): pull his guards away from him first.
+  collect 9246 quest 2875.1 @73.4,47.1 map 1446
+
+step Caliph Scorpidsting
+  when onquest 2781
+  zone Tanaris
+  tip Ride north-west to the eastern Wastewander camp at Waterspring Field for Caliph Scorpidsting (46).
+  tip Careful: Two stealthed Wastewander Rogues travel with him wherever he goes. Pull him out toward the towers away from the shadow mages.
+  collect 8723 quest 2781.1 @61.8,38.2 map 1446
+
 step Chief Engineer Bilgewhizzle: Caliph Scorpidsting
   when onquest 2781
   zone Tanaris
+  tip Ride west back into Gadgetzan to hand in Caliph Scorpidsting before heading south-west to the Noxious Lair.
   turnin 2781                           -- Chief Engineer Bilgewhizzle
 
 step The Noxious Lair
@@ -287,6 +281,7 @@ step Steamwheedle Port
   turnin 1560                           -- Torta, Steamwheedle Port
   accept 97540 "Oasis"                          -- Tooga, beside her: Oasis
   turnin 97540 "Oasis"
+  turnin 2875                           -- Security Chief Bilgewhizzle, inside: Andre Firebeard
   turnin 97530 "Dunemaul Dues"                          -- Security Chief Bilgewhizzle, inside
 
 step Slake That Thirst

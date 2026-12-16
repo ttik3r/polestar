@@ -59,9 +59,9 @@ const BARRENS: &str = "forever/horde/02-the-barrens";
 // the Crossroads (its `when !turnedin 1145`). The engine's own silent wait and come-back stays pinned by Gan'rul below.
 #[test]
 fn hillsbrad_at_28_7_passes_korran_s_level_29_step_silently_and_29_does_not_fly_back() {
-	// Level 28, 70% in: The Swarm Grows (1145) asks 29. He comes from the Thousand Needles guide (its last hand-in,
-	// 1153): without it the guide opens at Tarren Mill (#3859) and the Crossroads stop is not his.
-	let out = at_step("Orc", "WARRIOR", 28, 53000, 75700, HILLSBRAD, "Korran", "1153");
+	// Level 28, 70% in: The Swarm Grows (1145) asks 29. He comes from the Ashenvale & Thousand Needles guide (its
+	// Thunder Bluff hand-in, 5062): without it the guide opens at Tarren Mill (#3859) and the Crossroads stop is not his.
+	let out = at_step("Orc", "WARRIOR", 28, 53000, 75700, HILLSBRAD, "Korran", "1153, 5062");
 	let (low, ding) = (&out[0], &out[1]);
 	assert_eq!(low["accept"], "na", "no task, no level text: {low}");
 	assert_eq!(low["line"], false);

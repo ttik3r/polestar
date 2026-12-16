@@ -239,7 +239,6 @@ step Stonetalon Peak
   tip North along the road to Stonetalon Peak: Keeper Albagorm stands by the flight master, Innkeeper Faralia in the inn just west of them.
   getfp "Stonetalon Peak"
   turnin 1056                             -- Keeper Albagorm
-  accept 1057                             -- Reclaiming the Charred Vale: cleared on the Desolace guide's pass through the vale
   turnin 86574                            -- Innkeeper Faralia, in the inn
 
 step Fly to Astranaar
@@ -372,6 +371,14 @@ step Thelgen Rock
   tip Cave Stalkers and Leech Stalkers fill Thelgen Rock, the cave south-east of the excavation site. Careful: Highland Lurkers and Horrors, level 28 elites, walk the same cave among them: pull the stalkers one at a time and keep clear of the elites.
   collect 280319 quest 98282              -- Unruptured Stalker Gland
 
+step The Algaz Gauntlet
+  when onquest 455
+  zone Wetlands
+  tip South from Thelgen Rock to the Dun Algaz pass for Dragonmaw Scouts and Grunts (19-21), then head north-east to the Mosshide gnolls. Valstag Ironjaw takes the hand-in back in Menethil Keep.
+  kill 2103 quest 455.1 @47.8,75.8 map 1437 -- Dragonmaw Scout
+  kill 2102 quest 455.2 @47.5,75.5 map 1437 -- Dragonmaw Grunt
+  complete 455 @53.7,70.3 map 1437        -- Traverse Dun Algaz
+
 step The Mosshide gnolls
   tip Mosshide Gnolls and Mongrels hold the hills south-east of the Green Belt.
   kill 1007 quest 276                     -- Mosshide Gnoll
@@ -400,6 +407,12 @@ step Menethil
   turnin 484                              -- James Halloran
   turnin 279                              -- Karl Boran, on the pier
   vendor nearest
+
+step Valstag Ironjaw
+  when complete 455
+  zone Wetlands
+  tip Valstag Ironjaw stands inside Menethil Keep, right beside your Spoils of War hand-in.
+  turnin 455                              -- Valstag Ironjaw
 
 # ---------------------------------------------------------------- Ironforge
 

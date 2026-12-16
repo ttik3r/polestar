@@ -71,7 +71,8 @@ test('H1 07-ashenvale: Ordanus (1088) is group-gated, Incendia Agave (5062) loop
 	assert.match(text, /accept 857/);
 	assert.match(text, /collect 5038 quest 857 @49\.1,84\.2 map 1413/);
 	assert.match(text, /turnin 857/);
-	assert.match(text, /step Fly to Splintertree Post[\s\S]*?when turnedin 6383[\s\S]*?when !turnedin 2[\s\S]*?turnin 247 direct/);
+	assert.match(text, /step Sharptalon[\s\S]*?when turnedin 6383[\s\S]*?when !turnedin 2[\s\S]*?turnin 247 direct/);
+	assert.doesNotMatch(text, /step Fly to Splintertree Post/);
 	assert.match(text, /accept 6504 optional/);
 	assert.doesNotMatch(text, /\b(3513|1152|1159)\b/);
 });

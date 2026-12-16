@@ -180,6 +180,7 @@ local function build()
 	F.Hot = W.Tex(head, "OVERLAY", "emblem-hot")
 	F.Hot:SetAllPoints(F.Emblem)
 	F.Hot:SetVertexColor(1, 0.93, 0.76)
+	if W.SeasonalHat then F.Emblem.Hat = W.SeasonalHat(head, F.Emblem, EMBLEM) end
 	F.Glow = W.Tex(head, "BORDER", "glow")
 	F.Glow:SetSize(EMBLEM * 3, EMBLEM * 3)
 	F.Glow:SetPoint("CENTER", F.Emblem, "CENTER", 0, 0)

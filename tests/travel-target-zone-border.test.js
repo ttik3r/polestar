@@ -73,3 +73,61 @@ test('a target well inside a connected neighbour\'s zone still moves to it (and 
 	assert.equal(out.nilNbrZone, 1424);
 	assert.equal(out.unconnectedZone, 1425);
 });
+
+test('a one-way drop into the target zone never moves the target up into the drop zone (#5852)', () => {
+	// Mulgore (1412) <- Shen'dralas (2652) is a one-way drop (shendralas--mulgore-drop): a Mulgore cave
+	// (Palemane Rock) whose 2D chunk reads 2652 must stay in 1412 instead of routing through Desolace.
+	const [out] = runAddon({ script: plannerLua() + `
+		ns.Nav.danger.ZoneAt = function() return 2652 end
+		local zone = ns.Nav.travel.ZoneOf(1412, 1, -2425, 345, true, 67)
+		local legs = ns.Nav.PlanRoute({
+			c = 1, wx = -2385, wy = 240, map = 1412,
+			target = { c = 1, wx = -2425, wy = 345, map = 1412, z = 67, label = "The Longwalkers" },
+			faction = 2, known = {},
+		})
+		local kinds = {}
+		for _, leg in ipairs(legs or {}) do kinds[#kinds + 1] = leg.kind end
+		emit({ zone = zone, kinds = kinds })` }).emitted;
+	assert.equal(out.zone, 1412);
+	assert.deepEqual(out.kinds, ['walk']);
+});
+
+test('a cave floor beneath a connected neighbour ridge stays on its own map (Uldaman 1418/1432, Yeti Cave 1424/1416)', () => {
+	const [out] = runAddon({ script: plannerLua() + `
+		ns.Nav.danger.ZoneAt = function() return 1432 end
+		ns.Nav.Path = {
+			SurfacesLoaded = function(c, wx, wy, buf)
+				if c == 0 and wx == -6150 and wy == -3150 then
+					buf[1], buf[2], buf[3] = 424, 220, 227
+					return 3
+				end
+				if c == 0 and wx == -6100 and wy == -3100 then
+					buf[1] = 244
+					return 1
+				end
+				return nil
+			end,
+		}
+		-- Cave with explicit height z = 220 under ridge z = 424 -> stays in Badlands (1418).
+		local caveZ = ns.Nav.travel.ZoneOf(1418, 0, -6150, -3150, true, 220)
+		-- Cave without height (z = nil) with 204 yd vertical spread under ridge -> stays in Badlands (1418).
+		local caveNoZ = ns.Nav.travel.ZoneOf(1418, 0, -6150, -3150, true, nil)
+		-- Single outdoor surface well inside connected neighbour -> still moves to 1432.
+		local outdoor = ns.Nav.travel.ZoneOf(1418, 0, -6100, -3100, true, 244)
+		-- Lift-city ground (Mulgore 1412 below Thunder Bluff 1456, middle = 102) without z:
+		-- ground surfaces (54, 53) stay in Mulgore; bluff surface (134) still moves to Thunder Bluff.
+		ns.Nav.danger.ZoneAt = function() return 1456 end
+		ns.Nav.Path.SurfacesLoaded = function(c, wx, wy, buf)
+			if c == 1 and wx == -960 and wy == -100 then buf[1], buf[2] = 54, 53; return 2 end
+			if c == 1 and wx == -1180 and wy == 60 then buf[1] = 134; return 1 end
+			return nil
+		end
+		local tbGround = ns.Nav.travel.ZoneOf(1412, 1, -960, -100, true, nil)
+		local tbBluff = ns.Nav.travel.ZoneOf(1412, 1, -1180, 60, true, nil)
+		emit({ caveZ = caveZ, caveNoZ = caveNoZ, outdoor = outdoor, tbGround = tbGround, tbBluff = tbBluff })` }).emitted;
+	assert.equal(out.caveZ, 1418);
+	assert.equal(out.caveNoZ, 1418);
+	assert.equal(out.outdoor, 1432);
+	assert.equal(out.tbGround, 1412);
+	assert.equal(out.tbBluff, 1456);
+});

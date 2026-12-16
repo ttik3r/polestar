@@ -177,8 +177,6 @@ return {
 	["From Theramore follow the road north-west through the marsh into the {zone:1413} and up the coast to {area:392}: Stranglethorn starts at {area:35}, across the sea. {area:392}'s gryphon master stands above the dock; {npc:3391} is upstairs in the house above it; {quest:1111} waits on the dock by the boat."] = "Von Theramore aus folge der Straße nach Nordwesten durch das Sumpfland in die {zone:1413} und die Küste entlang nach {area:392}: Das Schlingendorntal beginnt bei {area:35}, jenseits des Meeres. Der Greifenmeister von {area:392} steht oberhalb des Stegs; {npc:3391} ist oben im Haus darüber; {quest:1111} wartet am Steg beim Boot.",
 	-- {npc:3391} Gazlowe · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["{npc:3391}: for {npc:4631}, on {area:35}'s dock where the boat lands"] = "{npc:3391}: für {npc:4631}, an {area:35}s Steg, wo das Boot anlegt",
-	-- {quest:1111} Wharfmaster Dizzywig · {quest:1112} Parts for Kravel · {area:2240} Mirage Raceway
-	["{quest:1111}: {quest:1112}, for {area:2240} at the start of 40-50/01 (keep it)"] = "",
 
 	-- Step 31: Fly to Talrendis Point
 	-- {area:3137} Talrendis Point

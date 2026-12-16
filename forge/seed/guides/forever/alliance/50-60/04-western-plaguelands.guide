@@ -14,10 +14,11 @@ pitch Both Plaguelands in one Eastern Kingdoms sweep, then Winterspring and Felw
 # finishes 03-winterspring before the hearth to Ironforge), then runs the Plaguelands in one Eastern Kingdoms sweep at
 # 56-57.8: Southshore -> Haggerdin -> Chillwind Camp (Clear the Way 5090/5092/5215/5216 and the cauldrons), Felstone
 # Field, Darrowshire, the Writhing Haunt, Dalson's Tears, Andorhal and Chromie, Light's Hope Chapel (Zaeldarr 6021,
-# Defenders of Darrowshire 5211, Villains 5181), the Plaguewood, Tirion's solo chain (5742, 5781, 5845, 5846 to Artist
-# Renfray at Caer Darrow), Chillwind Camp (including A Plague Upon Thee 5904/6389), Northridge (Kirsta's Radley, Durgen
-# and the Hearthglen overlook), Gahrron's Withering (at 57+), and Stormwind once at the end on the way to the boat for
-# Theramore and Mount Hyjal (no mid-Plaguelands Stormwind ping-pong).
+# Defenders of Darrowshire 5211, Villains 5181), the Plaguewood, Chillwind 5903 -> 5904, Tirion's solo chain (5742,
+# 5781, 5845, 5846 to Artist Renfray at Caer Darrow), Northridge ONCE (Termite Barrel 5904 -> 6389 alongside Kirsta's
+# Radley, Durgen and the Hearthglen overlook), Gahrron's Withering (at 57+), Chillwind (6389, 5226), Stormwind once on
+# the way to the boat for Theramore, and pre-Hyjal Kalimdor (Un'Goro, Winterspring, Felwood, Darnassus -> Everlook
+# hearth; 5163 and 4441/4442 stay left out to avoid multi-flight bounces).
 # Fix pass 2026-11-20: Rabine Saturna (6762, from Mathrengyl) takes her letter on Mount Hyjal's Moonglade errand, so
 # the guide no longer flies Rut'theran -> Moonglade -> Auberdine for her.
 # Left out: Felstone Field Cauldron (5218), Dalson's Tears Cauldron (5221), Writhing Haunt Cauldron (5224).
@@ -443,7 +444,7 @@ step Aurora Skycaller
 
 step Plaguewood: Termites and Carrion Worms
   zone Eastern Plaguelands
-  tip Ride west into the Plaguewood for Dumah's termite mounds and any last Carrion Worm meat; save the level 57-58 Frenzied Plaguehounds until right after your Termite Barrel hand-ins at 56+.
+  tip Ride west into the Plaguewood for Dumah's termite mounds and any last Carrion Worm meat; save the level 57-58 Frenzied Plaguehounds until after Chillwind Camp once you reach 56.
   use 15042 quest 5903.1 @42.2,23.9 map 1423 live
   collect 15043 quest 5903.1          -- Plagueland Termites
   collect 13853 quest 5544.1          -- Slab of Carrion Worm Meat
@@ -457,26 +458,22 @@ step Egan
 
 step Tirion Fordring: Bats and Carrion Worms
   zone Eastern Plaguelands
-  tip Cross south-west from Terrordale past the Terrorweb Tunnel — watch for the level 60 elite Nerubian Overseer patrolling the Terrorweb Tunnel mouth — to Tirion's hut to turn in Blood Tinged Skies and Carrion Grubbage before clearing Dumah's Termite Barrel at Chillwind and Northridge.
+  tip Cross south-west from Terrordale past the Terrorweb Tunnel — watch for the level 60 elite Nerubian Overseer patrolling the Terrorweb Tunnel mouth — to Tirion's hut to turn in Blood Tinged Skies and Carrion Grubbage before clearing Dumah's termites at Chillwind.
   turnin 5543
   turnin 5544
 
 step Chillwind Camp: Termite Barrel
   zone Western Plaguelands
-  tip Cross back into Western Plaguelands to Chillwind Camp to pick up Dumah's Termite Barrel for Northridge Lumber Mill.
+  tip Cross back into Western Plaguelands to Chillwind Camp to hand in Plagueland Termites and pick up Dumah's Termite Barrel — you will place it at Northridge Lumber Mill on the same visit as Radley and Durgen after Tirion's chain.
   turnin 5903                         -- Nathaniel Dumah
-  accept 5904                         -- A Plague Upon Thee: place the termite barrel at Northridge Lumber Mill
+  accept 5904                         -- A Plague Upon Thee: placed at Northridge Lumber Mill alongside Radley and Durgen
 
-step Northridge Lumber Mill: Termite Barrel
-  zone Western Plaguelands
-  tip Ride north to the center of Northridge Lumber Mill and set Dumah's termite barrel down.
-  turnin 5904                         -- Termite Barrel
-  accept 6389
-
-step Chillwind Camp: A Plague Upon Thee
-  zone Western Plaguelands
-  tip Hand Dumah's last turn-in back at Chillwind Camp (pushing you past 56 before the Frenzied Plaguehounds, Mercutio and Cavalier Durgen).
-  turnin 6389                         -- Nathaniel Dumah
+step Level 56
+  when level<56
+  zone Eastern Plaguelands
+  tip Frenzied Plaguehounds (57-58), Mercutio Filthgorger (57) and Cavalier Durgen (57) come next. Still short of 56? Clear Cannibal Ghouls (54) on the western ridge near Tirion's hut until level 56.
+  goto 11.1,25.4 map 1423 "Cannibal Ghouls"
+  level 56 grind 8530                 -- grind on Cannibal Ghoul (54)
 
 step Plaguewood: Frenzied Plaguehounds
   zone Eastern Plaguelands
@@ -526,9 +523,16 @@ step Tirion Fordring
 
 # ---------------------------------------------------------------- Northridge, Augustus, Caer Darrow and Chillwind Camp
 
+step Northridge Lumber Mill: Termite Barrel
+  when onquest 5904
+  zone Western Plaguelands
+  tip Cross back into the Western Plaguelands and ride north-west to Northridge Lumber Mill: set Dumah's termite barrel down in the center of the camp on the way to Radley and Durgen.
+  turnin 5904                         -- Termite Barrel
+  accept 6389
+
 step Radley and Durgen
   zone Western Plaguelands
-  tip Cross back into the Western Plaguelands and ride north-west to Northridge Lumber Mill (now at 56+): Huntsman Radley (56) walks the camp east of Kirsta Deepshadow and Cavalier Durgen (57) guards the tower at Hearthglen's southern approach.
+  tip Huntsman Radley (56) walks the camp east of Kirsta Deepshadow and Cavalier Durgen (57) guards the tower at Hearthglen's southern approach.
   tip Careful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight.
   kill 11613 quest 6023.1             -- Huntsman Radley
   kill 11611 quest 6023.2             -- Cavalier Durgen
@@ -587,6 +591,11 @@ step Western Plaguelands
   zone Western Plaguelands
   tip Ride west from Caer Darrow to Chillwind Camp.
   goto 43.4,84.8 "Chillwind Camp"
+
+step Chillwind Camp: A Plague Upon Thee
+  when onquest 6389
+  zone Western Plaguelands
+  turnin 6389                         -- Nathaniel Dumah
 
 step Chillwind Camp: Gahrron's Withering hand-in
   when onquest 5226
@@ -831,17 +840,8 @@ step Felnok Steelspring: Chillwind Horns hand-in
 step Umi Rumplesnicker
   when complete 977
   zone Winterspring
-  tip Hand the Pristine Yeti Horns to Umi Rumplesnicker and take her final errand; Legacki stands just south-east of Umi inside Everlook.
+  tip Hand the Pristine Yeti Horns to Umi Rumplesnicker (skip her final Mechanical Yeti delivery across Tanaris and Un'Goro).
   turnin 977                          -- Umi Rumplesnicker
-  accept 5163                         -- Are We There, Yeti?: Legacki here, Sprinkle in Gadgetzan, Quixxil in Marshal's Refuge on 06-silithus
-  use 12928 quest 5163.1 @61.5,38.6 map 1452 -- Legacki, in Everlook
-
-step Umi Rumplesnicker: Are We There, Yeti?
-  when turnedin 977
-  when available 5163
-  zone Winterspring
-  accept 5163                         -- Umi Rumplesnicker: catch-up if 977 was handed in before this guide
-  use 12928 quest 5163.1 @61.5,38.6 map 1452 -- Legacki, in Everlook
 
 step Starfall Village: Enraged Wildkin
   when complete 4864
@@ -980,10 +980,11 @@ step Remains of Trey Lightforge
 step Shadow Hold: A Final Blow
   when onquest 5242
   zone Felwood
-  tip Continue into Shadow Hold's deepest chamber for Moora (52), Salia (54) and Shadow Lord Fel'dan (57). Clear nearby cultists first.
+  tip Continue into Shadow Hold's deepest chamber for Moora (52), Salia (54) and Shadow Lord Fel'dan (57). Clear nearby cultists first; if you carry a Cenarion Beacon from Arathandris Silversky, they can also drop optional Corrupted Soul Shards.
   kill 9861 quest 5242.1              -- Moora, below ground
   kill 9860 quest 5242.2              -- Salia, below ground
   collect 13207 quest 5242.3          -- Shadow Lord Fel'dan; below ground
+  collect 11515 x6 optional           -- Corrupted Soul Shard, if you carry a Cenarion Beacon
 
 step The Emerald Sanctuary: Greta Mosshoof
   when onquest 5242
@@ -995,6 +996,13 @@ step The Emerald Sanctuary: Jessir Moonbow
   when onquest 5385
   zone Felwood
   turnin 5385                         -- Jessir Moonbow
+
+step Arathandris Silversky
+  when turnedin 4101
+  when has 11515 x6
+  zone Felwood
+  tip Arathandris takes the six Corrupted Soul Shards from Shadow Hold on the spot.
+  turnin 5882 direct
 
 step Jadefire Run
   when onquest 4906
@@ -1011,21 +1019,21 @@ step Jadefire Run
 step The Emerald Sanctuary: Further Corruption
   when onquest 4906,939
   zone Felwood
-  tip Back to Eridan Bluewind at the Emerald Sanctuary. Take Felbound Ancients — you are flying straight to Darnassus's Temple of the Moon next.
+  tip Back to Eridan Bluewind at the Emerald Sanctuary.
   turnin 4906                         -- Eridan Bluewind, inside
   turnin 939                          -- Eridan Bluewind, inside
-  accept 4441                         -- Felbound Ancients: fill the vial at the Temple of the Moon in Darnassus
+  note Eridan's next task, {quest:4441}, bounces to Darnassus and back to Felwood, and {quest:4261} escorts Arei across Felwood to Kayneth Stillwind in Ashenvale: skip them.
 
 step Fly to Rut'theran Village
-  when onquest 978,4441,4508,4986
+  when onquest 978,4508,4986
   zone Felwood
-  tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village for your Darnassus turn-ins (and Erelas Ambersky / Daryn Lightwind if you carry Moontouched Feathers or a completed Super Snapper FX), before flying back to Astranaar for Felbound Ancients (if you carry it) and returning to Everlook for Mount Hyjal.
+  tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village for your Darnassus turn-ins (and Erelas Ambersky / Daryn Lightwind if you carry Moontouched Feathers or a completed Super Snapper FX) before hearthing to Everlook for Mount Hyjal.
   fly "Rut'theran Village"
   zone Teldrassil
 
 step Fly to Rut'theran Village: The Super Snapper FX
   when complete 2944
-  when !onquest 978,4441,4508,4986
+  when !onquest 978,4508,4986
   zone Felwood
   tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village to hand your Gammerita snapshot to Daryn Lightwind before returning to Everlook for Mount Hyjal.
   fly "Rut'theran Village"
@@ -1048,19 +1056,18 @@ step Erelas Ambersky: Find Ranshalla (late catch-up)
 step Daryn Lightwind: The Super Snapper FX
   when complete 2944
   zone Teldrassil
-  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita on the Burning Steppes catch-up, hand it in here (his follow-up, Return to Troyas, goes back to Feathermoon Stronghold in Feralas: skip it).
+  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita in the Hinterlands, hand it in here (his follow-up, Return to Troyas, goes back to Feathermoon Stronghold in Feralas: skip it).
   turnin 2944                         -- Daryn Lightwind, upstairs
 
 step Portal to Darnassus
-  when onquest 4441,4508,4986
+  when onquest 4508,4986
   zone Teldrassil
   goto 55.9,89.3 "Portal to Darnassus"
 
 step Gracina Spiritmight: Calm Before the Storm
-  when onquest 4441,4508
+  when onquest 4508
   zone Darnassus
-  tip Gracina Spiritmight stands in the Temple of the Moon; dip Eridan's vial in the moonwell beside her, then take Idriana's hand-in at the Darnassus bank just north of the temple.
-  collect 5646 quest 4441             -- Vial of Blessed Water, Temple of the Moon moonwell
+  tip Gracina Spiritmight stands in the Temple of the Moon, then take Idriana's hand-in at the Darnassus bank just north of the temple.
   turnin 4508                         -- Gracina Spiritmight
   accept 4510                         -- Calm Before the Storm
   turnin 4510                         -- Idriana, Darnassus bank
@@ -1075,22 +1082,6 @@ step Mathrengyl Bearwalker
   when onquest 4986
   zone Darnassus
   turnin 4986                         -- Mathrengyl Bearwalker, upstairs
-
-step Fly to Astranaar: Felbound Ancients
-  when complete 4441
-  zone Teldrassil
-  tip Step back through the portal to Rut'theran Village, fly to Astranaar and ride north to the Emerald Sanctuary to hand in Felbound Ancients and Purified! before hearthing to Everlook.
-  goto 58.4,93.9 "Rut'theran Village flight master"
-  fly "Astranaar"
-  zone Ashenvale
-
-step Eridan Bluewind: Purified!
-  when complete 4441
-  zone Felwood
-  turnin 4441                         -- Eridan Bluewind, inside
-  accept 4442                         -- Purified!
-  turnin 4442                         -- Eridan Bluewind, inside
-  note Eridan's next task, {quest:4261}, escorts Arei across Felwood and turns in to Kayneth Stillwind in Ashenvale: skip it.
 
 step Return to Everlook
   when !zone "Winterspring"

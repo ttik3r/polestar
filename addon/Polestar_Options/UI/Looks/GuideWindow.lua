@@ -354,7 +354,7 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalGoals"] = window, ["ui.minimalPanels"] = window, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
@@ -564,6 +564,12 @@ local SPECS = {
 		{ kind = "toggle", key = "ui.minimalDetailTip", label = L["Hide details"], new = "0.4.5",
 			help = L["In super compact the dim line under the goal (the quest it starts or is for, where its item drops, its drop chance, the guide's note) moves into the goal's tooltip, so the bar holds the goal alone. Warnings stay on the bar."],
 			search = "details, detail line, second line, sub line, subline, note, hover, tooltip, hide, clean, super compact" },
+		{ kind = "toggle", key = "ui.minimalGoals", label = L["All objectives"], new = "0.4.5",
+			help = L["In super compact every objective you can work on now shows, each on its own bar, for example both mobs of a quest that needs two kinds killed. Off, only the one in front of you."],
+			search = "all objectives, every goal, all goals, multiple, several, both, kill, objectives, super compact" },
+		{ kind = "toggle", key = "ui.minimalPanels", label = L["Journey and While you're here on a bar"], new = "0.4.5",
+			help = L["In super compact the Journey and While you're here get the goal's background in your theme, so they read over the world. Off, they are plain text. The Transparent style draws no background."],
+			search = "journey, while you're here, background, backdrop, readable, theme, transparent, pill, bar, super compact" },
 		{ kind = "order", key = "ui.minimalOrder", label = L["Order"], new = "0.4.5", wide = true,
 			help = L["What the super compact window shows over and under the goal, top to bottom. The goal stays put: drag a line or use its arrows to move it over or under the goal; its eye hides it or shows it again. A notice the guide waits on still shows. Growing upward puts everything over the goal, the lines under it mirrored."],
 			items = {

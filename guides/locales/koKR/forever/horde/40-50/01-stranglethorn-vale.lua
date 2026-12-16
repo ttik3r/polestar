@@ -15,147 +15,251 @@ return {
 	["{npc:5814}, by the flight master: hearth back here after the trainer trip at 40"] = "",
 	-- {object:2076} Bubbling Cauldron · {npc:2519} Kin'weelay · {quest:1261} Marg Speaks · {npc:4791} Nazeer Bloodpike · {area:496} Brackenwall Village
 	["the {object:2076} beside {npc:2519}: {quest:1261}, for {npc:4791} in {area:496} on the Dustwallow guide, where the crabs drop the pendant"] = "",
-	-- {npc:2497} Nimboya · {quest:2932} Grim Message · {zone:1425} Hinterlands
-	["{npc:2497}: {quest:2932}, for the {zone:1425}, around level 48"] = "",
+	-- {npc:2464} Commander Aggro'gosh
+	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
+	["{npc:2464}: Lashtail Raptors"] = "",
 	-- {npc:2465} Far Seer Mok'thardin · {quest:570} Mok'thardin's Enchantment
 	["{npc:2465}: {quest:570} (deferred from 30-40/03 to run on-level)"] = "",
-	-- {npc:2497} Nimboya · {quest:582} Headhunting
-	["{npc:2497}: {quest:582} (deferred from 30-40/03 to run on-level)"] = "",
 	-- {npc:2519} Kin'weelay · {quest:596} Bloody Bone Necklaces
 	["{npc:2519}: {quest:596} (deferred from 30-40/03 to run on-level)"] = "",
 	-- {npc:1148} Nerrist · {quest:97453} Weed Whacked
 	["{npc:1148}: {quest:97453} (deferred from 30-40/03 to run on-level)"] = "",
 
 	-- Step 3: Kin'weelay: The Gurubashi Legends of Old
-	-- {npc:2519} Kin'weelay
-	["{npc:2519}: catch-up if not completed in 30-40/05"] = "",
+	-- {npc:2519} Kin'weelay · {quest:95748} The Gurubashi Legends of Old
+	["{npc:2519}: {quest:95748}, in Zul'Kunda"] = "",
 
-	-- Step 4: Kin'weelay: Locating the Lost City
+	-- Step 4: Lashtail Raptors
+	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
+	["Lashtail Raptors"] = "",
+	-- {object:3202} Grom'gol · {npc:2464} Commander Aggro'gosh · {npc:715} Hemet Nesingwary
+	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
+	["Just north of {object:3202}: Lashtail Raptors (35-36) hunt the jungle clearings and count for both {npc:2464} and {npc:715}."] = "",
+
+	-- Step 5: Nesingwary's camp: Raptor Mastery
+	-- {quest:195} Raptor Mastery
+	["Nesingwary's camp: {quest:195}"] = "",
+	["Head north up the road; the hunters camp on the hill above the river."] = "길을 따라 북쪽으로 가세요. 사냥꾼들은 강 위쪽 언덕에 야영하고 있습니다.",
+
+	-- Step 6: Nesingwary's camp
+	["Nesingwary's camp"] = "네싱워리의 야영지",
+	-- {object:3202} Grom'gol
+	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
+	["Take Hemet's next raptor hunt for the Jungle Stalkers south of {object:3202} later on this loop."] = "",
+
+	-- Step 7: Sir S. J. Erlgadin
+	-- {npc:718} Sir S. J. Erlgadin · {object:3202} Grom'gol
+	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
+	["{npc:718}: Shadowmaw Panthers (37-38) east of {object:3202}"] = "",
+
+	-- Step 8: Ajeck Rouack
+	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
+	["{npc:717}: {npc:729} (37) on the hilltop just south-west of camp"] = "",
+
+	-- Step 9: Nesingwary's camp
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "경로의 이전 방문 때 이것을 놓쳤습니다. 지금 이것부터 합니다. 금방 끝나며 뒤에 이어지는 퀘스트를 열어 줍니다.",
+
+	-- Step 10: The Green Hills of Stranglethorn
+	-- {npc:716} Barnil Stonepot · {quest:338} The Green Hills of Stranglethorn
+	["{npc:716} collects the pages of {quest:338}: the trolls of the vale drop them now and then. Take his quest; each chapter he takes once you have all its pages."] = "{npc:716}은(는) {quest:338}의 책장을 모읍니다. 골짜기의 트롤이 가끔 떨어뜨립니다. 그의 퀘스트를 받으십시오. 각 장은 모든 책장을 모으면 그가 받습니다.",
+
+	-- Step 11: Chapter I
+	-- {npc:716} Barnil Stonepot
+	["{npc:716}: every page of chapter I is in your bags"] = "{npc:716}: 1장의 모든 책장이 가방에 있음",
+
+	-- Step 12: Chapter II
+	-- {npc:716} Barnil Stonepot
+	["{npc:716}: every page of chapter II is in your bags"] = "{npc:716}: 2장의 모든 책장이 가방에 있음",
+
+	-- Step 13: Chapter III
+	-- {npc:716} Barnil Stonepot
+	["{npc:716}: every page of chapter III is in your bags"] = "{npc:716}: 3장의 모든 책장이 가방에 있음",
+
+	-- Step 14: Chapter IV
+	-- {npc:716} Barnil Stonepot
+	["{npc:716}: every page of chapter IV is in your bags"] = "{npc:716}: 4장의 모든 책장이 가방에 있음",
+
+	-- Step 15: The Green Hills of Stranglethorn
+	-- {npc:716} Barnil Stonepot
+	["{npc:716}: the four chapters"] = "{npc:716}: 네 개의 장",
+
+	-- Step 16: Wendel Mathers
+	-- {npc:218230} Wendel Mathers
+	["Head east from Nesingwary's camp into the north-east Kurzen Compound: {npc:218230} sits in a cage at 44.2,8.0."] = "",
+	-- {npc:218230} Wendel Mathers
+	["{npc:218230}, caged in Kurzen Compound"] = "",
+
+	-- Step 17: Kurzen Compound: Compound Cage Key
+	-- {item:216616} Compound Cage Key
+	["Kurzen Compound: {item:216616}"] = "",
+	-- {npc:218230} Wendel Mathers · {item:216616} Compound Cage Key
+	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
+	["Work the Kurzen Subchiefs and Elites (35-38) along the outer eastern edge of the compound (48.5,4.0 to 48.5,6.5) for {npc:218230}'s {item:216616}, pulling one at a time."] = "",
+	-- {item:216616} Compound Cage Key
+	-- plural, as words: Kurzen Subchiefs = {npc:978} Kurzen Subchief
+	["{item:216616}, from Kurzen Subchiefs and Elites"] = "",
+
+	-- Step 18: Kurzen Compound: Fighter's Uniform
+	["Kurzen Compound: Fighter's Uniform"] = "",
+	-- {npc:218230} Wendel Mathers · {item:216617} Kurzen Fighter's Uniform · {item:4629} Supply Crate
+	["Loot {npc:218230}'s {item:216617} from the {item:4629} at 49.5,7.8, then bring both back to his cage."] = "",
+	-- {item:216617} Kurzen Fighter's Uniform · {object:424002} Kurzen Supply Crate (no name in this language: may be words)
+	["{item:216617}, from {object:424002}"] = "",
+	-- {npc:218230} Wendel Mathers · {quest:97048} Returning to Port · {npc:218229} Captain Aransas · {area:35} Booty Bay
+	["{npc:218230}: {quest:97048}, for {npc:218229} in {area:35}"] = "",
+
+	-- Step 19: Sin'Dall
+	-- {npc:729} Sin'Dall
+	["West past Nesingwary's camp: {npc:729} prowls the hilltop just south-west of the camp."] = "",
+
+	-- Step 21: Zul'Kunda: Fall of Gurubashi
+	-- {object:52} Fall of Gurubashi
+	["Zul'Kunda: {object:52}"] = "",
+	-- {object:52} Fall of Gurubashi
+	["Head west to the southern edge of Zul'Kunda (22.9,12.1) for the {object:52} tablet, clear of the deeper temple."] = "",
+	-- {object:52} Fall of Gurubashi
+	["from the {object:52}, in the ruins"] = "",
+
+	-- Step 22: Grom'gol: Lashtail Raptors
+	-- {object:3202} Grom'gol
+	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
+	["{object:3202}: Lashtail Raptors"] = "",
+	-- {object:3202} Grom'gol
+	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
+	["Back south to {object:3202} for the Lashtail and Gurubashi tablet hand-ins, then head out for the reef, Mosh'Ogg and Shadowmaw Panthers."] = "",
+	-- {npc:2464} Commander Aggro'gosh · {object:3202} Grom'gol
+	["{npc:2464}: Mosh'Ogg camp east of {object:3202}"] = "",
+
+	-- Step 24: Kin'weelay: Locating the Lost City
 	-- {npc:2519} Kin'weelay · {area:104} Vile Reef · {object:3202} Grom'gol
 	-- was: ["{npc:2519}: the cavern entrance under the {area:104}, west of the camp"] = "{npc:2519}: 야영지 서쪽, {area:104} 아래의 동굴 입구"
 	["{npc:2519}: the cavern entrance under the {area:104}, west of {object:3202}"] = "",
 
-	-- Step 5: The Vile Reef
+	-- Step 25: Commander Aggro'gosh: Enemies in the Water
+	-- {npc:2464} Commander Aggro'gosh · {quest:95773} Enemies in the Water
+	["{npc:2464}: {quest:95773}, Brinescale naga just off the coast"] = "",
+
+	-- Step 26: The Vile Reef
 	-- {quest:95770} Locating the Lost City · {object:3202} Grom'gol · {area:104} Vile Reef
 	-- was: ["{quest:95770}: west of {object:3202}, swim out over the {area:104} and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now: the jungle stalkers are south along the coast."] = "{quest:95770}: {object:3202} 서쪽으로 {area:104} 위를 헤엄쳐 나가 암초 속 동굴 입구로 잠수하세요. 입구를 찾으면 퀘스트가 완료됩니다. 동굴은 일단 그냥 두세요. 줄무늬정글랩터는 해안을 따라 남쪽에 있습니다."
 	["{quest:95770}: west of {object:3202}, swim out over the {area:104} and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now."] = "",
 	-- {area:16550} Drowned City
 	["the {area:16550}'s entrance, underwater"] = "물속에 있는 {area:16550}의 입구",
 
-	-- Step 6: Northern Stranglethorn: Bloodscalps, Weeds and Shadowmaw
-	["Northern Stranglethorn: Bloodscalps, Weeds and Shadowmaw"] = "",
+	-- Step 27: Enemies in the Water
+	-- {area:104} Vile Reef · {object:3202} Grom'gol
+	-- plural, as words: Brinescale Skirmishers = {npc:262397} Brinescale Skirmisher · Brinescale Tridents = {item:270305} Brinescale Trident
+	["Just north of the {area:104} off the {object:3202} shore: Brinescale Skirmishers (36-38) patrol the outer water around the reef and drop Brinescale Tridents. Stay on the outer northern/western edge, clear of the elite Saltscale murlocs further south-east."] = "",
+
+	-- Step 28: Snapjaw Crocolisks
+	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
+	["Snapjaw Crocolisks"] = "{npc:1152}",
+	-- {npc:2495} Drizzlik
+	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
+	["East of Grom'gol, Snapjaw Crocolisks (35-36) line the river below the Mosh'Ogg hills; keep their skins for {npc:2495}."] = "",
+
+	-- Step 29: Mosh'Ogg camp, Weeds and Tigresses
+	["Mosh'Ogg camp, Weeds and Tigresses"] = "",
 	-- {object:3202} Grom'gol
-	-- plural, as words: Bloodscalp Headhunters = {npc:671} Bloodscalp Headhunter · Carnivorous Weeds = {npc:269175} Carnivorous Weed · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Clear the deferred 36-38 northern Stranglethorn quests on-level before heading south: Bloodscalp Headhunters along the southern edge of Zul'Kunda, Carnivorous Weeds west of Mosh'Ogg, and Shadowmaw Panthers and Tigresses south-east of {object:3202}."] = "",
+	-- plural, as words: Carnivorous Weeds = {npc:269175} Carnivorous Weed · Mosh'Ogg Brutes = {npc:1142} Mosh'Ogg Brute · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
+	["Clear the eastern {object:3202} hills in one loop: Carnivorous Weeds west of Mosh'Ogg, Mosh'Ogg Brutes and Witch Doctors along the outer eastern and southern edges (38.2,30.1 to 36.7,31.9), and Shadowmaw Panthers and Tigresses south-east of {object:3202}."] = "",
 
-	-- Step 7: Zul'Kunda: Fall of Gurubashi
-	-- {object:52} Fall of Gurubashi
-	["Zul'Kunda: {object:52}"] = "",
-	-- {object:52} Fall of Gurubashi
-	["from the {object:52}, in the ruins"] = "",
-
-	-- Step 8: Shadowmaw Panthers
+	-- Step 30: Shadowmaw Panthers
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Shadowmaw Panthers"] = "",
-	-- {quest:192} Panther Mastery · {object:3202} Grom'gol
+	-- {object:3202} Grom'gol
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther · Elder Shadowmaw Panthers = {npc:1713} Elder Shadowmaw Panther
-	["{quest:192} is still open: finish the Shadowmaw Panthers (37-38) in the same hills north-east of {object:3202}. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone."] = "",
+	["Finish the Shadowmaw Panthers (37-38) in the same hills south-east of {object:3202}. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone."] = "",
 
-	-- Step 9: Lashtail Raptors
-	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["Lashtail Raptors"] = "",
-	-- {quest:195} Raptor Mastery · {object:3202} Grom'gol
-	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["{quest:195} is still open: the Lashtail Raptors (35-36) hunt the jungle between {object:3202} and Nesingwary's camp, on your way north."] = "",
+	-- Step 31: Grom'gol: Mosh'Ogg and Mok'thardin
+	-- {object:3202} Grom'gol
+	["{object:3202}: Mosh'Ogg and Mok'thardin"] = "",
+	-- {object:3202} Grom'gol · {quest:97453} Weed Whacked · {quest:582} Headhunting
+	["Back to {object:3202} to turn in Mosh'Ogg, {quest:97453} and Mok'thardin, then grab {quest:582} for Zul'Kunda."] = "",
+	-- {npc:2465} Far Seer Mok'thardin · {area:35} Booty Bay
+	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
+	["{npc:2465}: Jungle Stalkers after {area:35}"] = "",
 
-	-- Step 10: Nesingwary's camp: Raptor Mastery
-	-- {quest:195} Raptor Mastery
-	["Nesingwary's camp: {quest:195}"] = "",
-	-- {npc:715} Hemet Nesingwary
-	["{npc:715} (catch-up if not handed in on 30-40/05)"] = "",
+	-- Step 34: Zul'Kunda: Bloodscalp Headhunters
+	-- plural, as words: Bloodscalp Headhunters = {npc:671} Bloodscalp Headhunter
+	["Zul'Kunda: Bloodscalp Headhunters"] = "",
+	-- {quest:596} Bloody Bone Necklaces
+	-- plural, as words: Bloodscalp Headhunters = {npc:671} Bloodscalp Headhunter
+	["North-west to the southern edge of Zul'Kunda for Bloodscalp Headhunters and {quest:596}."] = "",
 
-	-- Step 11: Nesingwary's camp
-	["Nesingwary's camp"] = "네싱워리의 야영지",
-	["Head north up the road; the hunters camp on the hill above the river."] = "길을 따라 북쪽으로 가세요. 사냥꾼들은 강 위쪽 언덕에 야영하고 있습니다.",
+	-- Step 35: Nesingwary's camp: Panther Mastery
+	-- {quest:192} Panther Mastery
+	["Nesingwary's camp: {quest:192}"] = "",
+	-- {npc:718} Sir S. J. Erlgadin
+	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
+	["Quick stop east at Nesingwary's camp to hand in Shadowmaw Panthers to {npc:718}."] = "",
 
-	-- Step 12: Sin'Dall
-	-- {npc:729} Sin'Dall · {npc:717} Ajeck Rouack
-	["{npc:729}, the tiger {npc:717} sent you after on your last visit, prowls the hilltop just south-west of the camp."] = "지난번 방문 때 {npc:717}이(가) 쫓으라고 보낸 호랑이 {npc:729}은(는) 야영지 바로 남서쪽 언덕 꼭대기를 배회합니다.",
+	-- Step 36: Nesingwary's camp: Bhag'thera
+	-- {npc:728} Bhag'thera
+	["Nesingwary's camp: {npc:728}"] = "",
+	-- {npc:718} Sir S. J. Erlgadin · {npc:728} Bhag'thera
+	["{npc:718}: {npc:728} (group)"] = "",
 
-	-- Step 15: Nesingwary's camp
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "경로의 이전 방문 때 이것을 놓쳤습니다. 지금 이것부터 합니다. 금방 끝나며 뒤에 이어지는 퀘스트를 열어 줍니다.",
-
-	-- Step 16: The Green Hills of Stranglethorn
-	-- {npc:716} Barnil Stonepot · {quest:338} The Green Hills of Stranglethorn
-	["{npc:716} collects the pages of {quest:338}: the trolls of the vale drop them now and then. Take his quest; each chapter he takes once you have all its pages."] = "{npc:716}은(는) {quest:338}의 책장을 모읍니다. 골짜기의 트롤이 가끔 떨어뜨립니다. 그의 퀘스트를 받으십시오. 각 장은 모든 책장을 모으면 그가 받습니다.",
-
-	-- Step 17: Chapter I
-	-- {npc:716} Barnil Stonepot
-	["{npc:716}: every page of chapter I is in your bags"] = "{npc:716}: 1장의 모든 책장이 가방에 있음",
-
-	-- Step 18: Chapter II
-	-- {npc:716} Barnil Stonepot
-	["{npc:716}: every page of chapter II is in your bags"] = "{npc:716}: 2장의 모든 책장이 가방에 있음",
-
-	-- Step 19: Chapter III
-	-- {npc:716} Barnil Stonepot
-	["{npc:716}: every page of chapter III is in your bags"] = "{npc:716}: 3장의 모든 책장이 가방에 있음",
-
-	-- Step 20: Chapter IV
-	-- {npc:716} Barnil Stonepot
-	["{npc:716}: every page of chapter IV is in your bags"] = "{npc:716}: 4장의 모든 책장이 가방에 있음",
-
-	-- Step 21: The Green Hills of Stranglethorn
-	-- {npc:716} Barnil Stonepot
-	["{npc:716}: the four chapters"] = "{npc:716}: 네 개의 장",
-
-	-- Step 22: Grom'gol Base Camp: northern hand-ins
-	-- {area:117} Grom'gol Base Camp
-	["{area:117}: northern hand-ins"] = "",
+	-- Step 37: Grom'gol Base Camp: Headhunting
 	-- {npc:2497} Nimboya · {quest:584} Bloodscalp Clan Heads · {npc:1061} Gan'zulah · {object:3202} Grom'gol
 	["{npc:2497}: {quest:584} ({npc:1061} 41 waits for 40-50/02's {object:3202} landing at 42.5+)"] = "",
 	-- {npc:2519} Kin'weelay · {quest:598} Split Bone Necklace
 	["{npc:2519}: {quest:598}, the northern Skullsplitter ruins later in this guide"] = "",
-	-- {npc:2465} Far Seer Mok'thardin
-	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
-	["{npc:2465}: Jungle Stalkers next"] = "",
 
-	-- Step 25: Fly to Booty Bay
+	-- Step 38: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "{area:35}(으)로 날아가기",
 	-- {object:3202} Grom'gol
 	["{object:3202} flight master"] = "",
 
-	-- Step 26: Drizzlik
+	-- Step 39: Captain Aransas
+	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
+	["{npc:218229} stands on the {area:35} docks."] = "",
+	-- {npc:218229} Captain Aransas · {area:35} Booty Bay
+	["{npc:218229}, {area:35} docks"] = "",
+
+	-- Step 40: Drizzlik
 	-- {npc:2495} Drizzlik
 	["{npc:2495}'s shop is in the building east of the inn."] = "{npc:2495}의 상점은 여관 동쪽 건물에 있습니다.",
 	-- {npc:2495} Drizzlik
 	["{npc:2495}: the Snapjaw skins gathered earlier; inside"] = "",
 
-	-- Step 27: Booty Bay
+	-- Step 41: Booty Bay
 	-- {area:35} Booty Bay
 	["Gringer, the flight master, waits on {area:35}'s upper deck. The quest givers stand on the boardwalks around the harbour and in the inn."] = "비행 조련사 그링거는 {area:35}의 위쪽 갑판에서 기다립니다. 퀘스트 제공자는 항구 주변 판자길과 여관에 있습니다.",
 	-- {npc:2495} Drizzlik · {npc:2635} Elder Saltwater Crocolisk · {object:3202} Grom'gol
 	["{npc:2495}: the {npc:2635} suns on the coast north of {object:3202} (optional)"] = "",
 
-	-- Step 28: Kebok
+	-- Step 42: Kebok
 	-- {npc:737} Kebok
 	["{npc:737} stands upstairs, beside the flight master."] = "{npc:737}은(는) 위층, 비행 조련사 옆에 서 있습니다.",
 	-- {npc:737} Kebok
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
 	["{npc:737}: the Tumbled Crystals from the earlier Stranglethorn guide"] = "{npc:737}: 이전 가시덤불 골짜기 가이드의 굴러다니는 수정({item:4106})",
 
-	-- Step 29: Kebok
+	-- Step 43: Kebok
 	-- {npc:737} Kebok
 	["{npc:737}, upstairs, has his next errand now: the Skullsplitter tusks come from the trolls of Zul'Mamwe, later on this loop."] = "위층의 {npc:737}이(가) 이제 다음 심부름을 줍니다. 백골가루부족 엄니는 이 경로 후반에 줄맘웨의 트롤에게서 얻습니다.",
 	-- {npc:737} Kebok
 	["{npc:737}, upstairs"] = "{npc:737}, 위층",
 
-	-- Step 30: Krazek: Rumors for Kravel
+	-- Step 44: Krazek: Dream Dust in the Swamp
+	-- {npc:773} Krazek · {item:11176} Dream Dust · {zone:1435} Swamp of Sorrows
+	["{npc:773}, upstairs in the inn, takes Kravel's rumor and wants {item:11176} from the whelps on your way into the {zone:1435}."] = "",
+	-- {npc:773} Krazek · {quest:1115} The Rumormonger
+	["{npc:773}, upstairs in the inn: {quest:1115}"] = "",
+	-- {npc:773} Krazek · {quest:1116} Dream Dust in the Swamp · {zone:1435} Swamp of Sorrows
+	["{npc:773}: {quest:1116}, from whelps in western {zone:1435}"] = "",
+
+	-- Step 45: Krazek: Dream Dust in the Swamp
+	-- {npc:773} Krazek
+	["{npc:773}: catch-up if 1115 was handed in before this guide"] = "",
+
+	-- Step 46: Krazek: Rumors for Kravel
 	-- {npc:773} Krazek · {npc:4452} Kravel Koalbeard · {area:2240} Mirage Raceway · {zone:1444} Feralas · {zone:1446} Tanaris
 	["{npc:773}, upstairs in the inn, sends word back to {npc:4452} at the {area:2240} (handed in on the {zone:1444} & {zone:1446} guide's raceway stop)."] = "",
 
-	-- Step 31: Booty Bay
+	-- Step 47: Booty Bay
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks: Gazlowe's letter, if you carry it"] = "{npc:4631}, 부두: 가즐로가 보낸 편지를 가지고 있다면",
 	-- {npc:4631} Wharfmaster Lozgil · {quest:97332} Twice Misplaced Trust · {npc:259961} Wharfmaster Whizzbuzz · {area:16727} Powderfuse Port · {zone:2548} Riverglades
@@ -167,11 +271,11 @@ return {
 	["{npc:2496}: Cozzle's footlocker is in his house by {area:37}, on your way north to Nesingwary"] = "",
 	["Inside"] = "내부",
 
-	-- Step 32: Bloodsail Correspondence
+	-- Step 48: Bloodsail Correspondence
 	-- {area:35} Booty Bay
 	["Leave town by the tunnel; the note lies in the pirates' cove just north of {area:35}."] = "터널로 마을을 나가세요. 쪽지는 {area:35} 바로 북쪽의 해적 만에 있습니다.",
 
-	-- Step 34: Jungle Stalkers
+	-- Step 50: Jungle Stalkers
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	["Jungle Stalkers"] = "줄무늬정글랩터",
 	-- {area:35} Booty Bay · {object:3202} Grom'gol · {npc:715} Hemet Nesingwary · {npc:730} Tethis · {quest:196} Raptor Mastery
@@ -180,12 +284,12 @@ return {
 	-- was: ["The naga explorers on the coast south of here (43-44) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 45."] = "이 남쪽 해안의 나가 탐험가(43-44)는 블로즈와 모크타르딘의 퀘스트용입니다. 두 퀘스트 모두 45레벨쯤 가시덤불 방문 때까지 가지고 있으세요."
 	["The naga explorers on the coast south of here (42-43) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 43."] = "",
 
-	-- Step 36: Venture Co. mine
+	-- Step 52: Venture Co. mine
 	["Venture Co. mine"] = "투자개발회사 광산",
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["East of the road, the goblins of the Venture Co. dig at the mine; work the Strip Miners (40-41) on the western slope and leave the level 42 Foremen and Surveyors further inside.\nCareful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp."] = "",
 
-	-- Step 37: Foreman Cozzle's house
+	-- Step 53: Foreman Cozzle's house
 	-- {npc:4723} Foreman Cozzle
 	["{npc:4723}'s house"] = "",
 	-- {npc:4723} Foreman Cozzle · {area:37} Lake Nazferiti
@@ -194,7 +298,7 @@ return {
 	-- {object:20691} Cozzle's Footlocker
 	["{object:20691}, inside the house"] = "",
 
-	-- Step 38: Mistvale gorillas
+	-- Step 54: Mistvale gorillas
 	["Mistvale gorillas"] = "안개계곡고릴라",
 	-- {area:1737} Mistvale Valley · {quest:348} Stranglethorn Fever · {zone:2548} Riverglades
 	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
@@ -202,7 +306,7 @@ return {
 	-- {quest:348} Stranglethorn Fever
 	["Keep fangs from these same elders for Unbagwa ({quest:348}, with a group)."] = "같은 장로들에게서 운바그와를 위해 송곳니를 모으십시오({quest:348}, 파티와 함께).",
 
-	-- Step 39: Booty Bay
+	-- Step 55: Booty Bay
 	-- {area:35} Booty Bay
 	["Head south to {area:35}. Shaky Phillipe waits on the docks."] = "남쪽의 {area:35}(으)로 가세요. 겁쟁이 필립이 부두에서 기다립니다.",
 	-- {npc:2496} Baron Revilgaz
@@ -221,50 +325,47 @@ return {
 	-- {npc:2488} Deeg · {area:43} Wild Shore · {zone:2548} Riverglades
 	["{npc:2488}, on the top floor: keep it for the {area:43} after the {zone:2548}"] = "",
 
-	-- Step 40: Whiskey Slim and Fin Fizracket
-	-- {npc:2491} Whiskey Slim · {npc:2486} Fin Fizracket
-	["{npc:2491} and {npc:2486}"] = "",
-	-- {npc:2491} Whiskey Slim · {zone:1444} Feralas · {zone:1446} Tanaris · {area:35} Booty Bay
-	["{npc:2491}, in the inn, and \"Sea Wolf\" MacKinley, on the top floor, offer these quests from level 40: pick them up now. Under 40, the {zone:1444} & {zone:1446} guide's {area:35} stop offers them again."] = "여관의 {npc:2491}와(과) 꼭대기 층의 '바다늑대' 맥킨리가 40레벨부터 이 퀘스트를 줍니다: 지금 받으십시오. 40 미만이면 {zone:1444} & {zone:1446} 가이드의 {area:35} 정거장에서 다시 줍니다.",
-	-- {npc:2491} Whiskey Slim · {zone:1425} Hinterlands
-	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast, around level 48"] = "",
+	-- Step 56: "Sea Wolf" MacKinley
+	["\"Sea Wolf\" MacKinley"] = "",
+	-- {quest:2872} Stoley's Debt · {npc:2491} Whiskey Slim · {area:35} Booty Bay
+	["\"Sea Wolf\" MacKinley, on the top floor, offers {quest:2872} from level 40: pick it up now ({npc:2491}'s Lost Grog waits for your next {area:35} stop on 40-50/02)."] = "",
 	-- {quest:2872} Stoley's Debt · {zone:1446} Tanaris
 	["MacKinley, on the top floor: {quest:2872}, for Stoley in {zone:1446}"] = "",
 
-	-- Step 41: Fin Fizracket
+	-- Step 57: Fin Fizracket
 	-- {quest:348} Stranglethorn Fever · {npc:1449} Witch Doctor Unbagwa · {npc:1514} Mokk the Savage
 	["Group quest: {quest:348} ends at {npc:1449} in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then {npc:1514} (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along."] = "파티 퀘스트: {quest:348}은(는) 안개계곡 골짜기의 {npc:1449}에게서 끝납니다. 고릴라 송곳니 열 개를 주면 고릴라(41-42) 세 무리를 차례로 부른 뒤 {npc:1514}(44)을(를) 부릅니다. 플레이어 기록에서 시작한 27명 중 12명이 그곳에서 죽었습니다. 친구 한둘과 함께라면 받으십시오.",
 	-- {npc:2486} Fin Fizracket · {zone:1444} Feralas · {object:3202} Grom'gol
 	["{npc:2486}, beside the inn: Unbagwa's part on the {zone:1444} guide's {object:3202} stop"] = "{npc:2486}, 여관 옆: 운바그와 부분은 {zone:1444} 가이드의 {object:3202} 정거장에서",
 
-	-- Step 42: The Bloodsail ships
+	-- Step 58: The Bloodsail ships
 	["The Bloodsail ships"] = "붉은해적단 배",
 	-- {quest:624} Cortello's Riddle · {area:43} Wild Shore · {zone:1435} Swamp of Sorrows · {zone:1445} Dustwallow Marsh · {zone:1425} Hinterlands
 	["The scroll, {quest:624}, lies on the decks of the three ships off the {area:43}, crewed by pirates of 42-45 who come in pairs, with captains of 45-48: take it with a group. Its chain runs on through the {zone:1435}, {zone:1445} and the {zone:1425}."] = "두루마리 {quest:624}은(는) {area:43} 앞바다 배 세 척의 갑판에 있습니다. 42-45 해적이 둘씩 다니고 선장은 45-48이니 파티와 함께 가세요. 이어지는 퀘스트는 {zone:1435}, {zone:1445}, {zone:1425}(으)로 이어집니다.",
 	-- {zone:1435} Swamp of Sorrows
 	["for a later stop in the {zone:1435}"] = "나중에 {zone:1435}에 들를 때",
 
-	-- Step 43: Fly to Grom'gol
+	-- Step 59: Fly to Grom'gol
 	-- {object:3202} Grom'gol
 	["Fly back to {object:3202}: Zul'Mamwe's Skullsplitters are just east of it."] = "{object:3202}(으)로 다시 비행하세요. 줄맘웨의 해골망치부족은 바로 동쪽에 있습니다.",
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "{area:35} 비행 조련사",
 
-	-- Step 45: Zul'Mamwe
+	-- Step 61: Zul'Mamwe
 	["Zul'Mamwe"] = "줄맘웨",
 	["The warriors in the northern ruins (39-40) drop both tusks and necklaces. Pull from the edge; leave the chief and his two guards to the south alone."] = "",
 
-	-- Step 46: Kin'weelay
+	-- Step 62: Kin'weelay
 	-- {object:3202} Grom'gol
 	["Head west to {object:3202}."] = "서쪽의 {object:3202}(으)로 가세요.",
 
-	-- Step 47: Grom'gol Base Camp
+	-- Step 63: Grom'gol Base Camp
 	-- {npc:2464} Commander Aggro'gosh · {npc:256418} Krom'rosh · {area:16743} Rog'mar · {zone:2548} Riverglades
 	["{npc:2464}: for {npc:256418} in {area:16743}, the {zone:2548}' Horde fort, in the next guide"] = "{npc:2464}: 다음 가이드에서 {zone:2548}의 호드 요새 {area:16743}의 {npc:256418}에게",
 	-- {quest:584} Bloodscalp Clan Heads · {quest:570} Mok'thardin's Enchantment · {quest:621} Zanzil's Secret · {npc:737} Kebok · {area:35} Booty Bay · {zone:2548} Riverglades
 	["Keep {quest:584} (584), {quest:570}, {quest:621} and {npc:737}'s tusks: Zul'Kunda's chiefs (41), Zanzil's camps, the naga coast and {area:35} come on your Stranglethorn stop after the {zone:2548}."] = "",
 
-	-- Step 48: Riding at 40
+	-- Step 64: Riding at 40
 	["Riding at 40"] = "40레벨 탈것 타기",
 	-- {zone:2548} Riverglades · {quest:97194} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {npc:4752} Kildar · {object:172958} Valley of Honor · {npc:3362} Ogunaro Wolfrunner · {zone:1444} Feralas
 	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97194}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}: {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel (more wolves 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "",
@@ -273,19 +374,19 @@ return {
 	-- {npc:4752} Kildar
 	["{npc:4752}, riding trainer"] = "{npc:4752}, 탈것 상급자",
 
-	-- Step 49: Learning to Ride to Ogunaro Wolfrunner
+	-- Step 65: Learning to Ride to Ogunaro Wolfrunner
 	-- {quest:97194} Learning to Ride · {npc:3362} Ogunaro Wolfrunner
 	["{quest:97194} to {npc:3362}"] = "",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:97194} Learning to Ride
 	["{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest."] = "",
 
-	-- Step 50: Your free wolf
+	-- Step 66: Your free wolf
 	["Your free wolf"] = "",
 	-- {npc:3362} Ogunaro Wolfrunner · {quest:96994} Your First Riding Wolf
 	["{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your wolf"] = "",
 
-	-- Step 51: Riding at 40
+	-- Step 67: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97200} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1411} Durotar · {area:367} Sen'jin Village · {npc:7953} Xar'Ti · {npc:7952} Zjolnir · {zone:1444} Feralas
 	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97200}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454} and go south down the {zone:1411} road to {area:367}: {npc:7953} teaches Trolls there, with {npc:7952}'s raptors (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin from {zone:1454} if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "",
 	-- {quest:97200} Learning to Ride
@@ -293,19 +394,19 @@ return {
 	-- {npc:7953} Xar'Ti
 	["{npc:7953}, riding trainer"] = "{npc:7953}, 탈것 상급자",
 
-	-- Step 52: Learning to Ride to Zjolnir
+	-- Step 68: Learning to Ride to Zjolnir
 	-- {quest:97200} Learning to Ride · {npc:7952} Zjolnir
 	["{quest:97200} to {npc:7952}"] = "",
 	-- {npc:7952} Zjolnir · {quest:97200} Learning to Ride
 	["{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest."] = "",
 
-	-- Step 53: Your free raptor
+	-- Step 69: Your free raptor
 	["Your free raptor"] = "",
 	-- {npc:7952} Zjolnir · {quest:96989} Your First Riding Raptor
 	["{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your raptor"] = "",
 
-	-- Step 54: Riding at 40
+	-- Step 70: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97204} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {area:222} Bloodhoof Village · {npc:3690} Kar Stormsinger · {npc:3685} Harb Clawhoof · {zone:1444} Feralas
 	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97204}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to {zone:1454}, fly to {zone:1456} and ride down to {area:222}: {npc:3690} teaches Tauren there, with {npc:3685}'s kodos (more colours 20 gold each). Then hearth back to {object:3202}, or fly back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1456} again at about 45."] = "",
 	-- {quest:97204} Learning to Ride
@@ -313,25 +414,25 @@ return {
 	-- {npc:3690} Kar Stormsinger
 	["{npc:3690}, riding trainer"] = "{npc:3690}, 탈것 상급자",
 
-	-- Step 55: Learning to Ride to Harb Clawhoof
+	-- Step 71: Learning to Ride to Harb Clawhoof
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
 	["{quest:97204} to {npc:3685}"] = "",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
 	["{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest."] = "",
 
-	-- Step 56: Your free kodo
+	-- Step 72: Your free kodo
 	["Your free kodo"] = "",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo
 	["{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your kodo"] = "",
 
-	-- Step 57: Riding at 40
+	-- Step 73: Riding at 40
 	-- {zone:2548} Riverglades · {npc:265756} Genn Fairweather · {quest:97018} Learning to Ride · {object:3202} Grom'gol · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {area:17684} Fairweather Stables · {area:16638} Valanaar · {zone:1444} Feralas
 	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first Galestrider is free: take {npc:265756}'s quest, {quest:97018}, as you train, then his mount quest. Take the zeppelin from {object:3202}'s tower to {zone:1454} and fly to {zone:1456}: the skyboat to {zone:2521} leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes, and {npc:265756} teaches Skyborne at the {area:17684} in {area:16638}. Then hearth back to {object:3202}, or go back to {zone:1454} for the {object:3202} zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} guide passes {zone:1454} again at about 45."] = "",
 	-- {npc:265756} Genn Fairweather · {area:17684} Fairweather Stables · {area:16638} Valanaar
 	["{npc:265756}, riding trainer, at the {area:17684} in {area:16638}"] = "{npc:265756}, 탈것 상급자, {area:16638}의 {area:17684}",
 
-	-- Step 58: Riding at 40
+	-- Step 74: Riding at 40
 	-- {zone:2548} Riverglades · {quest:97203} Learning to Ride · {object:3202} Grom'gol · {zone:1458} Undercity · {npc:4773} Velma Warnam · {area:159} Brill · {npc:4731} Zachariah Post · {zone:1444} Feralas · {zone:1446} Tanaris
 	["Riding needs level 40 and costs 100 gold, and the {zone:2548} after Stranglethorn are a long walk without it. Your first mount is free: take the trainer's quest, {quest:97203}, as you train, then the mount quest at the stables beside the trainer. Take the zeppelin from {object:3202}'s tower to the {zone:1458}'s towers: {npc:4773} teaches the Forsaken in {area:159}, a short ride north, with {npc:4731}'s skeletal horses (more colours 20 gold each). Then hearth back to {object:3202}, or take the zeppelin if your hearthstone is cooling down. Short of gold? Skip this step: the {zone:1444} & {zone:1446} guide passes the {zone:1458} again at about 45."] = "",
 	-- {quest:97203} Learning to Ride
@@ -339,47 +440,62 @@ return {
 	-- {npc:4773} Velma Warnam
 	["{npc:4773}, riding trainer"] = "{npc:4773}, 탈것 상급자",
 
-	-- Step 59: Learning to Ride to Zachariah Post
+	-- Step 75: Learning to Ride to Zachariah Post
 	-- {quest:97203} Learning to Ride · {npc:4731} Zachariah Post
 	["{quest:97203} to {npc:4731}"] = "",
 	-- {npc:4731} Zachariah Post · {quest:97203} Learning to Ride
 	["{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest."] = "",
 
-	-- Step 60: Your free skeletal horse
+	-- Step 76: Your free skeletal horse
 	["Your free skeletal horse"] = "",
 	-- {npc:4731} Zachariah Post · {quest:96997} A Steed in Death as They Were in Life
 	["{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character."] = "",
 	["pick your skeletal horse"] = "",
 
-	-- Step 61: Your mount at 40
+	-- Step 77: Your mount at 40
 	["Your mount at 40"] = "40레벨 탈것",
 	-- {zone:1454} Orgrimmar · {object:172960} Cleft of Shadow · {npc:6251} Strahad Farsan · {area:392} Ratchet · {zone:1444} Feralas
 	["Warlocks don't buy riding: your mount is the Felsteed, from your class quest. Zevrost in {zone:1454}'s {object:172960} starts it and {npc:6251} in {area:392} teaches it, both on the {zone:1444} guide's {zone:1454} stop at about 45."] = "흑마법사는 탈것 타기를 사지 않습니다. 탈것은 직업 퀘스트로 얻는 지옥마입니다. {zone:1454} {object:172960}의 제브로스트에게서 시작하고 {area:392}의 {npc:6251}에게서 배우며, 둘 다 45레벨쯤 {zone:1444} 가이드의 {zone:1454} 방문 때 합니다.",
 	-- {zone:1454} Orgrimmar · {npc:6251} Strahad Farsan · {area:392} Ratchet · {zone:1444} Feralas
 	["Felsteed: Zevrost in {zone:1454}, then {npc:6251} in {area:392}, on the {zone:1444} guide's {zone:1454} stop."] = "지옥마: {zone:1444} 가이드의 {zone:1454} 방문 때 {zone:1454}의 제브로스트, 그다음 {area:392}의 {npc:6251}.",
 
-	-- Step 63: Nesingwary's Expedition
+	-- Step 79: Nesingwary's Expedition
 	["Head north up the road to the hunters' camp."] = "길을 따라 북쪽의 사냥꾼 야영지로 가세요.",
 
-	-- Step 65: Raptor Mastery
+	-- Step 81: Raptor Mastery
 	-- {npc:730} Tethis
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:730} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone."] = "정예 몹입니다. 파티를 권장하니 함께할 사람을 찾으세요. {npc:730}은(는) 43레벨 정예입니다. 대부분의 직업은 45레벨에 혼자 잡지만 도움이 필요할 수 있습니다. 혼자라면 건너뛰세요.",
 
-	-- Step 66: Panther Mastery
+	-- Step 82: Panther Mastery
 	-- {npc:728} Bhag'thera
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:728} is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone."] = "정예 몹입니다. 파티를 권장하니 함께할 사람을 찾으세요. {npc:728}은(는) 40레벨 정예입니다. 대부분의 직업은 42레벨에 혼자 잡지만 도움이 필요할 수 있습니다. 혼자라면 건너뛰세요.",
 
-	-- Step 70: Big Game Hunter
+	-- Step 86: Big Game Hunter
 	-- {npc:731} King Bangalash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:731} is a level 43 elite: most classes solo it at level 45, but you may need help. Skip it if you are alone.\nCareful: Tigers and stealthed shadowmaw panthers roam close to him. Clear them before you pull him. When he is pulled, {npc:731} calls for help from creatures within 20 yd."] = "정예 몹입니다. 파티를 권장하니 함께할 사람을 찾으세요. {npc:731}은(는) 43레벨 정예입니다. 대부분의 직업은 45레벨에 혼자 잡지만 도움이 필요할 수 있습니다. 혼자라면 건너뛰세요.\n주의: 호랑이와 은신한 그림자아귀 표범이 그 근처를 돌아다닙니다. 끌기 전에 정리하세요. {npc:731}은(는) 전투가 시작되면 20미터 안의 생물을 불러 도움을 청합니다.",
 
-	-- Step 75: Into the Swamp of Sorrows
+	-- Step 90: Western swamp: Dream Dust in the Swamp
+	-- {quest:1116} Dream Dust in the Swamp
+	["Western swamp: {quest:1116}"] = "",
+	-- {zone:1431} Duskwood · {zone:1430} Deadwind Pass · {zone:1435} Swamp of Sorrows
+	-- plural, as words: Dreaming Whelps = {npc:741} Dreaming Whelp
+	["Follow the road east from {zone:1431} through {zone:1430} into the {zone:1435}, and dip south of the road (12.9,66.8 to 11.4,57.3) to kill Adolescent and Dreaming Whelps (34-36) for ten Specks of Dream Dust."] = "",
+	-- {item:5803} Speck of Dream Dust
+	-- plural, as words: Dreaming Whelps = {npc:741} Dreaming Whelp
+	["{item:5803}, from Adolescent and Dreaming Whelps"] = "",
+
+	-- Step 92: Into the Swamp of Sorrows
 	-- {zone:1435} Swamp of Sorrows
 	["Into the {zone:1435}"] = "{zone:1435}(으)로",
-	-- {zone:1431} Duskwood · {zone:1430} Deadwind Pass · {npc:1776} Magtoor · {area:657} Harborage
-	["Follow the road east from {zone:1431} through {zone:1430} into the swamp. {npc:1776} waits at the {area:657}, the draenei camp just off the road where it comes in from {zone:1430}."] = "길을 따라 {zone:1431}에서 동쪽으로 {zone:1430}을(를) 지나 늪으로 가세요. {npc:1776}은(는) {zone:1430}에서 들어오는 길 바로 옆의 드레나이 야영지인 {area:657}에서 기다립니다.",
+	-- {area:657} Harborage · {zone:1430} Deadwind Pass · {npc:254775} Karana · {npc:254770} Pelluk · {npc:1776} Magtoor
+	["Head north-east to the {area:657}, the draenei camp just off the road where it comes in from {zone:1430}: {npc:254775}, {npc:254770} and {npc:1776} stand here."] = "",
+	-- {npc:254775} Karana · {quest:93429} Blood of My Blood
+	-- plural, as words: Lost Ones = {npc:254797} Lost One
+	["{npc:254775}: {quest:93429}, Lost Ones to the east"] = "",
+	-- {npc:254770} Pelluk · {quest:93430} Taking the Bait Back
+	["{npc:254770}: {quest:93430}, Lost One Fishermen to the east"] = "",
 
-	-- Step 76: Stonard
+	-- Step 94: Stonard
 	-- {area:75} Stonard
 	["Head east to {area:75}, in the reeds south of the road."] = "동쪽으로 길 남쪽 갈대밭의 {area:75}(으)로 가세요.",
 	-- {npc:5591} Dar
@@ -389,37 +505,44 @@ return {
 	-- {npc:1443} Fel'zerul
 	["{npc:1443}, on the top floor"] = "",
 
-	-- Step 77: Sawtooth crocolisks
+	-- Step 95: Sawtooth crocolisks
 	["Sawtooth crocolisks"] = "톱니악어",
 	-- {npc:5391} Galen Goodward · {area:75} Stonard
 	["The crocolisks wallow in the pools around {npc:5391}'s camp and south towards {area:75}; about one in four drops a flank."] = "악어는 {npc:5391}의 야영지 주변 웅덩이와 남쪽 {area:75} 쪽에서 뒹굴고 있습니다. 네 마리 중 한 마리 정도가 옆구리살을 떨어뜨립니다.",
 
-	-- Step 78: Noboru the Cudgel
+	-- Step 96: Noboru the Cudgel
 	-- {area:76} Fallow Sanctuary
 	["Noboru wanders the clearing south-west of the {area:76}; his cudgel starts a quest."] = "노보루는 {area:76} 남서쪽 빈터를 돌아다닙니다. 그의 곤봉이 퀘스트를 시작합니다.",
 
-	-- Step 79: Draenethyst crystals
-	["Draenethyst crystals"] = "드레니시스트 수정",
-	-- {area:76} Fallow Sanctuary · {npc:5391} Galen Goodward
-	["Head north-east to the {area:76}. The crystals stand along the way up to {npc:5391}'s cage."] = "북동쪽의 {area:76}(으)로 가세요. 수정은 {npc:5391}의 우리로 올라가는 길을 따라 있습니다.",
+	-- Step 97: Northern swamp: Lost Ones and Draenethyst Crystals
+	-- {quest:1389} Draenethyst Crystals
+	-- plural, as words: Lost Ones = {npc:254797} Lost One
+	["Northern swamp: Lost Ones and {quest:1389}"] = "",
+	-- {area:76} Fallow Sanctuary · {npc:254770} Pelluk · {item:258530} Lucky Lure · {npc:254775} Karana · {quest:1389} Draenethyst Crystals · {npc:5391} Galen Goodward
+	-- plural, as words: Lost One Hunters = {npc:759} Lost One Hunter
+	["Head north-east into the {area:76} and the northern marsh around 55.8,29.1: kill Lost One Fishermen (35-36) for {npc:254770}'s {item:258530}, Lost One Hunters and Muckdwellers (36-37) for {npc:254775}, and gather six {quest:1389} along the way up to {npc:5391}'s cage."] = "",
+	-- {item:258530} Lucky Lure
+	["{item:258530}, from Lost One Fishermen"] = "",
+	-- plural, as words: Lost One Hunters = {npc:759} Lost One Hunter
+	["Lost One Hunters, Muckdwellers, Seers or Riftseekers"] = "",
 
-	-- Step 80: Galen's Escape
+	-- Step 98: Galen's Escape
 	-- {npc:5391} Galen Goodward · {area:76} Fallow Sanctuary
 	["{npc:5391} is held in the {area:76} in the swamp's north-east. Free him and follow him out, fighting off the swamp creatures that chase him."] = "{npc:5391}은(는) 늪 북동쪽 {area:76}에 붙잡혀 있습니다. 풀어 주고 따라가며 그를 쫓는 늪 생물을 물리치세요.",
 
-	-- Step 81: Galen's Strongbox
+	-- Step 99: Galen's Strongbox
 	-- {area:75} Stonard
 	["His strongbox waits at his old camp north of {area:75}, on the way back west."] = "그의 금고는 서쪽으로 돌아가는 길, {area:75} 북쪽의 옛 야영지에 있습니다.",
 
-	-- Step 82: Harborage
+	-- Step 100: Harborage
 	-- {area:657} Harborage · {zone:1430} Deadwind Pass
 	["Head west along the road to the draenei camp at the {area:657}, near the way in from {zone:1430}."] = "",
 
-	-- Step 84: Pool of Tears
+	-- Step 104: Pool of Tears
 	-- {area:75} Stonard · {quest:1424} Pool of Tears
 	["Back east along the road, past {area:75}: the Atal'ai artifacts lie in the water and on the banks of the {quest:1424}. Only Sawfin Frenzies (38-40) swim there."] = "",
 
-	-- Step 85: Misty Reed Post
+	-- Step 105: Misty Reed Post
 	-- {npc:5592} Tok'Kar
 	-- plural, as words: Sawtooth Snappers = {npc:1087} Sawtooth Snapper
 	["Follow the road south-east to the small Horde post on the shore: {npc:5592} takes the crocolisk flanks. The Sawtooth Snappers (41-42) and Katar's murlocs wait for your next swamp visit."] = "",
@@ -427,21 +550,24 @@ return {
 	-- plural, as words: Sawtooth Snappers = {npc:1087} Sawtooth Snapper
 	["{npc:5592}: the Sawtooth Snappers (41-42) wait for your next swamp visit"] = "",
 
-	-- Step 86: Stonard
+	-- Step 106: Stonard
 	-- {area:75} Stonard · {npc:1443} Fel'zerul · {quest:698} Lack of Surplus · {quest:1430} Fresh Meat
 	["Back north-west along the road to {area:75}: {npc:1443}, on the top floor, takes the artifacts. {quest:698}' snappers, {quest:1430}'s crawlers and Katar's murlocs wait for your next swamp visit."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Below ground"] = "지하",
 	-- ["Boat to {area:35}"] = "{area:35}행 배",
+	-- ["Draenethyst crystals"] = "드레니시스트 수정",
 	-- ["Fly to the {area:1497}"] = "{area:1497}(으)로 비행",
 	-- ["Fly to {area:392}"] = "{area:392}(으)로 날아가기",
 	-- ["Follow the coast south. The naga explorers wade along the shore and carry the reed bundles; the {object:759} bubbles in the hills just east of them."] = "해안을 따라 남쪽으로 가세요. 나가 탐험가가 물가를 걸어 다니며 갈대 묶음을 지니고 있습니다. {object:759}은(는) 그 바로 동쪽 언덕에서 솟아납니다.",
+	-- ["Follow the road east from {zone:1431} through {zone:1430} into the swamp. {npc:1776} waits at the {area:657}, the draenei camp just off the road where it comes in from {zone:1430}."] = "길을 따라 {zone:1431}에서 동쪽으로 {zone:1430}을(를) 지나 늪으로 가세요. {npc:1776}은(는) {zone:1430}에서 들어오는 길 바로 옆의 드레나이 야영지인 {area:657}에서 기다립니다.",
 	-- ["From {area:2408} fly to {area:392}."] = "{area:2408}에서 {area:392}(으)로 날아가세요.",
 	-- ["From {object:3202} head east to the Skullsplitter ruins east of the Venture Co. mine; pull the headhunters and berserkers one at a time. One pile of trophy skulls stands on the ruins' north side. Every Skullsplitter can drop a tusk or a necklace: the necklaces are the slow part, so keep killing in the warriors' camp north of the ruins until you have them all. Careful: {npc:1059} (45) walks the south-western ruins with two guards; Speaking with {npc:1061}'s last piece, his Broken Armor, waits for your Stranglethorn stop at about 45."] = "{object:3202}에서 동쪽으로 투자개발회사 광산 동쪽의 해골망치 폐허로 가세요. 머리사냥꾼과 광전사는 하나씩 끄세요. 전리품 해골 더미 하나는 폐허 북쪽에 있습니다. 모든 해골망치부족이 엄니나 목걸이를 떨어뜨립니다. 목걸이가 느리게 모이니 다 모을 때까지 폐허 북쪽 전사 야영지에서 계속 처치하세요. 주의: {npc:1059}(45)이(가) 호위병 둘과 함께 남서쪽 폐허를 돌아다닙니다. {npc:1061}의 마지막 조각인 부서진 갑옷은 45레벨쯤 가시덤불 방문 때 처리합니다.",
 	-- ["Further north, the goblins of the Venture Co. dig at the mine east of the road; miners, foremen, surveyors and tinkerers all drop the crystals.\nCareful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp."] = "더 북쪽, 길 동쪽 광산에서 투자개발회사 고블린이 채굴하고 있습니다. 광부, 현장감독, 감시관, 땜장이 모두 수정을 떨어뜨립니다.\n주의: 은신한 그림자아귀 표범과 가시덤불 암호랑이가 야영지 주변을 돌아다닙니다.",
 	-- ["Hand Unbagwa the fangs and stay by him: he calls three waves of gorillas, then {npc:1514}. Fight them one at a time."] = "운바그와에게 송곳니를 건네고 곁에 있으세요. 그가 고릴라 세 무리를 부른 뒤 {npc:1514}을(를) 부릅니다. 한 번에 하나씩 싸우세요.",
 	-- ["Head north to the Skullsplitter ruins east of the Venture Co. mine; pull the headhunters and berserkers one at a time. {npc:1059} guards the south-western ruins, and one pile of trophy skulls stands on the ruins' north side. Every Skullsplitter can drop a tusk or a necklace: the necklaces are the slow part, so keep killing in the warriors' camp north of the ruins until you have them all."] = "북쪽으로 투자개발회사 광산 동쪽의 백골가루부족 폐허로 가세요. 인간사냥꾼과 광전사를 한 번에 하나씩 끌어오세요. {npc:1059}은(는) 남서쪽 폐허를 지키고, 전리품 해골 더미 하나는 폐허 북쪽에 있습니다. 백골가루부족은 누구나 엄니나 목걸이를 떨어뜨릴 수 있습니다. 목걸이가 오래 걸리니, 모두 모을 때까지 폐허 북쪽 전사 야영지에서 계속 처치하세요.",
+	-- ["Head north-east to the {area:76}. The crystals stand along the way up to {npc:5391}'s cage."] = "북동쪽의 {area:76}(으)로 가세요. 수정은 {npc:5391}의 우리로 올라가는 길을 따라 있습니다.",
 	-- ["Head west along the road to the draenei camp at the {area:657}, near the way in from {zone:1430}. {quest:698} goes to {npc:5592} at {area:1978} on the next swamp visit: keep the flanks."] = "길을 따라 서쪽으로 {zone:1430}에서 들어오는 길 근처, {area:657}의 드레나이 야영지로 가세요. {quest:698}은(는) 다음 늪 방문 때 {area:1978}의 {npc:5592}에게 가져갑니다. 옆구리살은 보관하세요.",
 	-- ["Hearth to {area:35}"] = "귀환석으로 {area:35}에 가기",
 	-- ["Hearth to {object:3202}"] = "귀환석으로 {object:3202}에 가기",
@@ -503,12 +629,14 @@ return {
 	-- ["{npc:2486}: {quest:348} (offered from 40), Unbagwa's part on the {zone:1444} guide's {object:3202} stop"] = "{npc:2486}: {quest:348}(40레벨부터 수락 가능), 운바과 부분은 {zone:1444} 가이드의 {object:3202} 방문 때",
 	-- ["{npc:2487}: keep it for the {area:43} at about 45"] = "{npc:2487}: 45레벨쯤 {area:43}을(를) 위해 가지고 있으세요",
 	-- ["{npc:2488}, on the top floor: keep it for the {area:43} at about 45"] = "{npc:2488}, 꼭대기 층: 45레벨쯤 {area:43}을(를) 위해 가지고 있으세요",
+	-- ["{npc:2491}, in the inn, and \"Sea Wolf\" MacKinley, on the top floor, offer these quests from level 40: pick them up now. Under 40, the {zone:1444} & {zone:1446} guide's {area:35} stop offers them again."] = "여관의 {npc:2491}와(과) 꼭대기 층의 '바다늑대' 맥킨리가 40레벨부터 이 퀘스트를 줍니다: 지금 받으십시오. 40 미만이면 {zone:1444} & {zone:1446} 가이드의 {area:35} 정거장에서 다시 줍니다.",
 	-- ["{npc:2493}: keep it for the {area:43} at about 45"] = "{npc:2493}: 45레벨쯤 {area:43}을(를) 위해 가지고 있으세요",
 	-- ["{npc:2495}, inside: the {item:4105}"] = "{npc:2495}, 안쪽: {item:4105}",
 	-- ["{npc:2495}: the {npc:2635} suns on the coast between Zul'Kunda and {object:3202}, later on this loop"] = "{npc:2495}: {npc:2635}은(는) 줄쿤다와 {object:3202} 사이 해안에서 햇볕을 쬐고 있습니다. 이 경로 후반에 들릅니다",
 	-- ["{npc:2496}, on the balcony beside MacKinley, has one more errand: the fuel regulator blueprints from Cozzle's footlocker go to Pozzik at the {area:2240}, on the way to {zone:1446} around level 43."] = "맥킨리 옆 발코니의 {npc:2496}에게 심부름이 하나 더 있습니다. 코즐의 사물함에서 얻는 연료 조절기 설계도를 약 43레벨에 {zone:1446}(으)로 가는 길, {area:2240}의 포직에게 가져갑니다.",
 	-- ["{npc:2497}: for the {zone:1425}, around level 48"] = "{npc:2497}: 48레벨쯤 {zone:1425}",
 	-- ["{npc:2519}: the cavern entrance under the {area:104}, west of the camp"] = "{npc:2519}: 야영지 서쪽, {area:104} 아래의 동굴 입구",
+	-- ["{npc:729}, the tiger {npc:717} sent you after on your last visit, prowls the hilltop just south-west of the camp."] = "지난번 방문 때 {npc:717}이(가) 쫓으라고 보낸 호랑이 {npc:729}은(는) 야영지 바로 남서쪽 언덕 꼭대기를 배회합니다.",
 	-- ["{npc:773}, upstairs: for {quest:2864} in {area:976}"] = "{npc:773}, 위층: {area:976}의 {quest:2864}에게",
 	-- ["{quest:95770}: west of {object:3202}, swim out over the {area:104} and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now: the jungle stalkers are south along the coast."] = "{quest:95770}: {object:3202} 서쪽으로 {area:104} 위를 헤엄쳐 나가 암초 속 동굴 입구로 잠수하세요. 입구를 찾으면 퀘스트가 완료됩니다. 동굴은 일단 그냥 두세요. 줄무늬정글랩터는 해안을 따라 남쪽에 있습니다.",
 	-- ["{zone:1434} and the {zone:1435} at 40-43: {object:3202}, {area:35}'s pirates, Nesingwary's hunts and {area:75}."] = "40-43레벨 {zone:1434}와(과) {zone:1435}: {object:3202}, {area:35}의 해적, 네싱워리의 사냥, {area:75}.",

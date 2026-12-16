@@ -70,3 +70,45 @@ test('ten hides: the step goes to the camp of eight that drop it at 26%, not the
 test('one hide: the best chance still wins', () => {
 	assert.deepEqual(spot(1), { x: 70, y: 70 });
 });
+
+test('travel cost keeps local spiders ahead of distant higher-chance droppers (#6446)', () => {
+	const fs = require('node:fs');
+	const path = require('node:path');
+	const codex = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/codex/lookup.json'), 'utf8'));
+	const LEG = 8899;
+	const QUEST_CAKES = 9998;
+	const localSpawns = Array.from({ length: 8 }, (_, i) => ({ map: 9001, x: 46 + i * 0.5, y: 52, f: 'e' }));
+	const farSpawns = Array.from({ length: 8 }, (_, i) => ({ map: 9002, x: 80 + i * 0.5, y: 50, f: 'e' }));
+	codex.npcs[5901] = { id: 5901, name: 'Local Spider', level: 20, levelMax: null, faction: null, rare: false, elite: false, boss: false, instance: null, roles: [], spawns: localSpawns };
+	codex.npcs[5902] = { id: 5902, name: 'Far Spider', level: 20, levelMax: null, faction: null, rare: false, elite: false, boss: false, instance: null, roles: [], spawns: farSpawns };
+	codex.items[LEG] = { id: LEG, name: 'Spider Leg', quality: 1, kind: 'item', spell: null, reqLevel: null, sources: [
+		{ type: 'drop', npc: 5902, chance: 40, from: ['questie'] },
+		{ type: 'drop', npc: 5901, chance: 36, from: ['questie'] },
+	] };
+	codex.items[8898] = { id: 8898, name: 'Spider Starter', quality: 1, kind: 'item', spell: null, reqLevel: null, sources: [] };
+	codex.quests[QUEST_CAKES] = { id: QUEST_CAKES, title: 'Spider Cakes', level: 20, minLevel: 15, faction: 'A', races: null, classes: null,
+		start: { npc: [], object: [], item: [8898] }, end: { npc: [5008], object: [] }, pre: [], preAny: [], zone: 9001, rewards: [], choices: [],
+		objectives: [{ type: 'item', id: LEG, count: 6, text: 'Spider Leg' }] };
+	const pack = writeCodexPack(codex);
+	const maps = Object.entries(codex.frames).map(([id, frame]) => `w.addMap(${id}, ${luaValue({ name: codex.zones[id].name, ...frame })})`).join('\n');
+	try {
+		const out = runAddon({
+			stubs: ['stub_world.lua'],
+			before: `${pack.stubLua}\nlocal w = stub.world\n${maps}\nw.level = 20\nw.race, w.raceName, w.faction = "Human", "Human", "Alliance"\nw.class, w.className = "PRIEST", "Priest"\nw.moveTo(9001, 50, 50)`,
+			addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.xml'] }],
+			login: true,
+			script: `assert(Polestar.Codex.Load())
+w.accept(${QUEST_CAKES}, { 6 }, "Spider Cakes")
+local nearStep = Polestar.Lookup.QuestStep(Polestar.Codex.Quest(${QUEST_CAKES}), { map = 9001, x = 50, y = 50 }, { direct = true })
+local farStep = Polestar.Lookup.QuestStep(Polestar.Codex.Quest(${QUEST_CAKES}), { map = 9002, x = 80, y = 50 }, { direct = true })
+local res = {}
+for _, g in ipairs(nearStep.goals) do if g.t == "collect" and g.item == ${LEG} then res.near = { map = g.map, from = g.from, fromId = g.fromId } end end
+for _, g in ipairs(farStep.goals) do if g.t == "collect" and g.item == ${LEG} then res.far = { map = g.map, from = g.from, fromId = g.fromId } end end
+emit(res)`,
+		}).emitted[0];
+		assert.deepEqual(out.near, { map: 9001, from: 'Local Spider', fromId: 5901 });
+		assert.deepEqual(out.far, { map: 9002, from: 'Far Spider', fromId: 5902 });
+	} finally {
+		pack.cleanup();
+	}
+});

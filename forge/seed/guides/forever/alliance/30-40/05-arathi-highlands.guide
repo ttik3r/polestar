@@ -169,6 +169,12 @@ step Tram to Ironforge
   zone Stormwind City
   goto 64.5,7.5 "Tram to Ironforge"
 
+step Grand Mason Marblesten
+  when turnedin 686
+  zone Ironforge
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance: his Alterac Granite lies on the road north out of Southshore.
+  accept 689                          -- Grand Mason Marblesten: Alterac Granite, on the road north out of Southshore
+
 step Fly to Southshore
   zone Ironforge
   goto 55.9,47.9 "Ironforge flight master"
@@ -177,8 +183,13 @@ step Fly to Southshore
 
 step Southshore
   zone Hillsbrad Foothills
+  tip Off the flight, sweep Southshore: Darren Malvew east of the inn, Phin Odelic outside the inn, Marshal Redpath at the inn, then Magistrate Henry Maleb and Emissary Jacques at the town hall on the west side.
+  # An Alarming Request requires level 30 (Forever's quest data, quest 92432, checked 2026-10-14).
+  accept 564                          -- Darren Malvew: mountain lions north of town
+  accept 659                          -- Phin Odelic: his trail leads to Quae in Arathi
   accept 500                          -- Marshal Redpath
-  accept 505                          -- Magistrate Henry Maleb, inside, if the Hillsbrad Foothills guide didn't take it: the Syndicate camp is on the way to Arathi
+  accept 505                          -- Magistrate Henry Maleb, inside: the Syndicate camp is on the way to Arathi
+  accept 92432 "An Alarming Request" npc 247264 lvl 30 -- Emissary Jacques, beside the town hall
 
 step Shadowy Assassin
   tip A Shadowy Assassin (37-38) lurks stealthed on the edge of Southshore, and few players find him. Careful: he is a level or two over you; fight him only at full health, or leave him. His contract goes to Magistrate Henry Maleb. Don't wait for him: the rest of this step doesn't need him.

@@ -40,7 +40,6 @@ return {
 
 	-- Step 8: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher · {area:272} Tarren Mill · {zone:1416} Alterac Mountains · {area:271} Southshore
-	-- was: ["{npc:6176} camps by ruins on the east bank of the river that runs past {area:272}, a short walk north-east of the town, just over the border in {zone:1416}; his cauldron stands beside him. Horde: fly to {area:272}. Alliance: fly to {area:271} and go north along the river; {area:272}'s guards are level 42 elites, so keep away from the town. Accepting {quest:1712} gives you {item:6929}, the list of what he needs: 8 {item:3357}, 30 Bloodscalp Tusks and the {quest:1714} from his cauldron. Click the cauldron for that quest."] = "{npc:6176}在流经{area:272}的河流东岸废墟旁扎营，从镇子往东北走不远、刚过边界进入{zone:1416}即可找到；他的大锅就在旁边。部落飞往{area:272}。联盟飞往{area:271}，再沿河向北；{area:272}的守卫是42级精英，远离镇子。接受{quest:1712}可获得{item:6929}，上面列出他需要的材料：8个{item:3357}、30个血顶巨魔的獠牙，以及从大锅取得的{quest:1714}。点击大锅接受该任务。"
 	["{npc:6176} camps by ruins on the east bank of the river that runs past {area:272}, a short walk north-east of the town, just over the border in {zone:1416}; his cauldron stands beside him. Horde: fly to {area:272}. Alliance: fly to {area:271} and go north along the river; {area:272}'s guards are level 42 elites, so keep away from the town."] = "流经{area:272}的河东岸有一片废墟，{npc:6176}就在废墟旁扎营，大锅就在他身边。从镇子向东北走不远，刚过边界进入{zone:1416}就能找到他。部落飞往{area:272}。联盟飞往{area:271}，再沿河北上。{area:272}的卫兵是42级精英，务必远离小镇。",
 
 	-- Step 9: Cyclonian

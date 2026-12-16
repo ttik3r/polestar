@@ -157,6 +157,7 @@ return {
 
 	-- Step 38: Buy Recipe: Big Bear Steak · Ulthaan
 	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan
+	-- was: ["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "{item:3734} satın al · {npc:3960} veya {npc:12246}"
 	["Buy {item:3734} · {npc:3960}"] = "",
 
 	-- Step 39: Use Recipe: Big Bear Steak
@@ -289,6 +290,7 @@ return {
 
 	-- Step 73: Buy Recipe: Hot Lion Chops · Zargh
 	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh
+	-- was: ["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "{item:3735} satın al · {npc:3489} veya {npc:12245}"
 	["Buy {item:3735} · {npc:3489}"] = "",
 
 	-- Step 74: Use Recipe: Hot Lion Chops
@@ -332,6 +334,7 @@ return {
 
 	-- Step 85: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth
+	-- was: ["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "{item:12228} satın al · {npc:2810}, {npc:4897}, {npc:734} veya {npc:12245}"
 	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "",
 
 	-- Step 86: Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist

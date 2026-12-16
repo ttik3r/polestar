@@ -49,45 +49,45 @@ return {
 	-- {area:16737} Bristle Hills · {npc:255906} Snargl
 	["West into the {area:16737}: the Redridge gnolls camp on the slopes all the way from the hills west of the lumber camp to the pass you came in by. The stolen saw blades lie only in the western camps, near the pass.\nCareful: {npc:255906}, an elite gnoll (level 40), roams the south-western camps: pull the gnolls away from him."] = "Vers l'ouest dans {area:16737} : les gnolls des Carmines campent sur les pentes, des collines à l'ouest du camp de bûcherons jusqu'au col par lequel vous êtes arrivé. Les lames de scie volées se trouvent seulement dans les camps de l'ouest, près du col.\nAttention : {npc:255906}, un gnoll élite (niveau 40), erre dans les camps sud-ouest : éloignez les gnolls de lui avant de les attaquer.",
 
-	-- Step 9: Southern Watch
+	-- Step 9: Gelinda Coppergleam
+	-- {area:16737} Bristle Hills · {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
+	["East from the {area:16737} on the way back to {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "",
+
+	-- Step 10: The Cinderscale hollow
+	["The Cinderscale hollow"] = "Le creux Écaille-de-cendre",
+	-- {item:271611} Cubic Draconia
+	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "Les dragonnets nichent dans tout le creux ; les guerriers (niveau 41-42) en gardent le fond, près de la {item:271611}. Scaldaron, un drake élite rare, peut aussi s'y trouver : laissez-le tranquille sauf si vous êtes en groupe.",
+
+	-- Step 12: Southern Watch
 	-- {area:16744} Southern Watch
 	["Back east along the road to {area:16744}."] = "Retournez vers l'est par la route jusqu'à {area:16744}.",
 
-	-- Step 11: Holmsby farm
+	-- Step 14: Holmsby farm
 	["Holmsby farm"] = "La ferme des Holmsby",
 	-- {area:16744} Southern Watch
 	["Back past {area:16744} and south to the Holmsbys' farm by the river."] = "Repassez par {area:16744} et descendez au sud jusqu'à la ferme des Holmsby, au bord de la rivière.",
 
-	-- Step 12: Benjy Wheeler
+	-- Step 15: Benjy Wheeler
 	-- {area:16725} Wheeler's Grange · {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner
 	["North-east across the fields to {area:16725}: {npc:258317} wants the Mudfin murlocs on the river thinned out, the same murlocs whose heads {npc:256438} needs, so one pass along the river does both."] = "Au nord-est à travers les champs jusqu'à {area:16725} : {npc:258317} veut qu'on réduise le nombre de murlocs Aileron-fangeux de la rivière, ceux-là mêmes dont {npc:256438} veut les têtes, donc un seul passage le long de la rivière fait les deux.",
 
-	-- Step 13: Meadowsbrook and the river
+	-- Step 16: Meadowsbrook and the river
 	-- {area:16735} Meadowsbrook
 	["{area:16735} and the river"] = "{area:16735} et la rivière",
 	-- {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner · {npc:258588} Jumbo Crawfish · {npc:258935} Curly · {npc:259049} Robbie Holmsby · {area:16735} Meadowsbrook · {npc:263380} Ghostmaw
 	-- plural, as words: Mudfin Warriors = {npc:258574} Mudfin Warrior
 	["Back south-west along the river: kill the Mudfin Warriors and Oracles on the banks for {npc:258317} (they drop {npc:256438}'s heads) and the {npc:258588} in the shallows for the shells. {npc:258935}, one of {npc:256438}'s lumberjacks, is stuck on the bank just north-west of the murlocs; {npc:259049}'s hat lies on the riverbank among them; the fresh manure is in the fields of {area:16735}, between the river and the farm. {npc:263380}, an elite (level 42), prowls the river: if he comes your way, back off and let him pass."] = "Redescendez la rivière vers le sud-ouest : tuez les Guerriers et Oracles aileron-fangeux sur les berges pour {npc:258317} (ils lâchent les têtes de {npc:256438}) et les {npc:258588} dans les hauts-fonds pour les carapaces. {npc:258935}, un des bûcherons de {npc:256438}, est coincé sur la berge juste au nord-ouest des murlocs ; le chapeau de {npc:259049} se trouve sur la berge parmi eux ; le fumier frais est dans les champs de {area:16735}, entre la rivière et la ferme. {npc:263380}, un élite (niveau 42), rôde le long de la rivière : s'il vient vers vous, reculez et laissez-le passer.",
 
-	-- Step 14: Meadowsbrook: Jumbo Crawfish Shells
+	-- Step 17: Meadowsbrook: Jumbo Crawfish Shells
 	-- {area:16735} Meadowsbrook
 	-- plural, as words: Jumbo Crawfish Shells = {item:266157} Jumbo Crawfish Shell
 	["{area:16735}: Jumbo Crawfish Shells"] = "",
 	-- {npc:263380} Ghostmaw
 	["Work the crawfish along the southern riverbanks along this loop. Careful: {npc:263380} (elite, 42) patrols the river here — watch the water and let him pass before pulling."] = "",
 
-	-- Step 16: Watcher Fredericks
+	-- Step 19: Watcher Fredericks
 	-- {npc:259051} Watcher Fredericks · {area:16744} Southern Watch
 	["{npc:259051} keeps the west end of {area:16744}."] = "{npc:259051} se tient à l'extrémité ouest de {area:16744}.",
-
-	-- Step 17: Gelinda Coppergleam
-	-- {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
-	["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "Au sud-ouest après {area:16744} : {npc:262399}, une prospectrice, a établi son camp près du creux des draconiens Écaille-de-cendre.",
-
-	-- Step 18: The Cinderscale hollow
-	["The Cinderscale hollow"] = "Le creux Écaille-de-cendre",
-	-- {item:271611} Cubic Draconia
-	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "Les dragonnets nichent dans tout le creux ; les guerriers (niveau 41-42) en gardent le fond, près de la {item:271611}. Scaldaron, un drake élite rare, peut aussi s'y trouver : laissez-le tranquille sauf si vous êtes en groupe.",
 
 	-- Step 20: Turner's Logging Camp
 	["North up the road to the lumber camp."] = "Remontez la route vers le nord jusqu'au camp de bûcherons.",
@@ -630,6 +630,7 @@ return {
 	-- ["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north; {quest:95124} (level 45) stands by the middle one, with her loot chest beside her. Keep an eye out for {npc:259758} on the way."] = "Retournez encore une fois aux falaises des pirates. Posez les charges de Whizzbuzz sur les trois navires amarrés sous le camp, du sud au nord ; {quest:95124} (niveau 45) se tient près de celui du milieu, avec son coffre de butin à côté d'elle. Méfiez-vous de {npc:259758} en chemin.",
 	-- ["South-east out of the hills towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "Sortez des collines vers le sud-est en direction du port : les rampants des rivages sur la plage au nord des quais donnent les entrailles le plus vite. {npc:259758} descend aussi sur cette plage.",
 	-- ["South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "Au sud-ouest le long du rivage depuis le port : les murlocs d'eau salée campent sur les plages. En chemin, une peau peinte est tendue à côté du sentier : elle lance {quest:95260} pour {npc:260231} sur les quais.",
+	-- ["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "Au sud-ouest après {area:16744} : {npc:262399}, une prospectrice, a établi son camp près du creux des draconiens Écaille-de-cendre.",
 	-- ["The crawlers and {npc:260235}"] = "Les rampants et {npc:260235}",
 	-- ["The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them."] = "Les camps du culte remplissent la vallée au nord et à l'ouest de Riftan. Libérez les Éclaireurs de Farholde captifs au fil de votre chemin, et tuez un {npc:258652} pour {npc:257591} : sa pierre d'âme le capture. Des Massacreurs du Crépuscule (élites, niveau 45) patrouillent dans les camps : observez leur trajet avant chaque attaque. {npc:256881} et {npc:256891} (élites, 46) tiennent la forteresse au fond de la vallée : attirez les cultistes loin d'eux.",
 	-- ["The cultists fill the streets and fields of {area:16723}. Start at the ritual circles in the middle (fill Claire's catalyst there), then work west through the burnt houses to the edge of town. The charms, pages and finger bones drop from the cultists; keep the {item:266148} the Twilight Raiders drop: five, one for each grave west of Elbrim's farm.\nKeep the {item:4338} they drop: {npc:263613} in {area:16724} asks for twenty when you are back there. Now and then a cultist drops the {quest:94885}: right-click it to start the quest.\nCareful: {npc:256899}, an elite ogre (level 41), walks the western streets of {area:16723}, around 44-47,47-52. Pull the cultists out towards you and let him pass; players died here more than anywhere else in the zone.\n{npc:263380}, the river's elite (level 42), can wander up from the south-western fields: let him pass."] = "Les cultistes emplissent les rues et les champs de {area:16723}. Commencez par les cercles rituels au centre (remplissez-y le catalyseur de Claire), puis avancez vers l'ouest à travers les maisons brûlées jusqu'au bord de la ville. Les charmes, les pages et les os de doigts tombent des cultistes ; gardez {item:266148} que lâchent les pillards du Crépuscule : cinq, une par tombe à l'ouest de la ferme d'Elbrim.\nGardez {item:4338} qu'ils lâchent : {npc:263613} à {area:16724} en demande vingt quand vous y revenez. De temps en temps un cultiste lâche {quest:94885} : faites un clic droit dessus pour commencer la quête.\nAttention : {npc:256899}, un ogre élite (niveau 41), arpente les rues ouest de {area:16723}, vers 44-47,47-52. Attirez les cultistes vers vous et laissez-le passer ; c'est ici que les joueurs sont le plus morts dans la zone.\n{npc:263380}, l'élite de la rivière (niveau 42), peut remonter des champs du sud-ouest : laissez-le passer.",

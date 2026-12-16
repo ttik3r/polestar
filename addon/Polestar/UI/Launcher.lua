@@ -91,6 +91,9 @@ function Launcher.Paint(b)
 	local mark = floor(size * 22 / 32 + 0.5)
 	b.Icon:SetSize(mark, mark)
 	Launcher.PaintIcon(b.Icon, ns.Get("ui.launcherIcon"))
+	if ns.Widgets and ns.Widgets.SeasonalHat then
+		b.Hat = ns.Widgets.SeasonalHat(b, b.Icon, mark, rawget(b, "Hat"))
+	end
 	b:SetAlpha(math.max(0.1, math.min(1, tonumber(ns.Get("ui.launcherAlpha")) or 1)))
 	b.Back:SetShown(ns.Get("ui.launcherBack") and true or false)
 	local T = ns.Theme

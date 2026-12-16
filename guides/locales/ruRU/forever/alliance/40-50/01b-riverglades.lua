@@ -49,45 +49,45 @@ return {
 	-- {area:16737} Bristle Hills · {npc:255906} Snargl
 	["West into the {area:16737}: the Redridge gnolls camp on the slopes all the way from the hills west of the lumber camp to the pass you came in by. The stolen saw blades lie only in the western camps, near the pass.\nCareful: {npc:255906}, an elite gnoll (level 40), roams the south-western camps: pull the gnolls away from him."] = "На запад в местность {area:16737}: гноллы Красногорья стоят лагерями на склонах от холмов к западу от лесопилки до перевала, через который вы пришли. Украденные пильные диски лежат только в западных лагерях, у перевала.\nОсторожно: {npc:255906}, элитный гнолл (40 уровня), бродит по юго-западным лагерям: оттягивайте гноллов подальше от него.",
 
-	-- Step 9: Southern Watch
+	-- Step 9: Gelinda Coppergleam
+	-- {area:16737} Bristle Hills · {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
+	["East from the {area:16737} on the way back to {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "",
+
+	-- Step 10: The Cinderscale hollow
+	["The Cinderscale hollow"] = "Лощина Угольной Чешуи",
+	-- {item:271611} Cubic Draconia
+	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "Дракончики гнездятся по всей лощине; воины (41-42-го уровня) охраняют ее дальнюю часть, у предмета {item:271611}. Здесь может появиться и Скальдарон, редкий элитный дракон: не трогайте его, если у вас нет группы.",
+
+	-- Step 12: Southern Watch
 	-- {area:16744} Southern Watch
 	["Back east along the road to {area:16744}."] = "Обратно на восток по дороге к месту {area:16744}.",
 
-	-- Step 11: Holmsby farm
+	-- Step 14: Holmsby farm
 	["Holmsby farm"] = "Ферма Холмсби",
 	-- {area:16744} Southern Watch
 	["Back past {area:16744} and south to the Holmsbys' farm by the river."] = "Обратно мимо места {area:16744} и на юг к ферме Холмсби у реки.",
 
-	-- Step 12: Benjy Wheeler
+	-- Step 15: Benjy Wheeler
 	-- {area:16725} Wheeler's Grange · {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner
 	["North-east across the fields to {area:16725}: {npc:258317} wants the Mudfin murlocs on the river thinned out, the same murlocs whose heads {npc:256438} needs, so one pass along the river does both."] = "На северо-восток через поля к месту {area:16725}: {npc:258317} просит проредить мурлоков Илистого Плавника на реке – тех же, чьи головы нужны NPC {npc:256438}, так что один проход вдоль реки закроет оба задания.",
 
-	-- Step 13: Meadowsbrook and the river
+	-- Step 16: Meadowsbrook and the river
 	-- {area:16735} Meadowsbrook
 	["{area:16735} and the river"] = "{area:16735} и река",
 	-- {npc:258317} Benjy Wheeler · {npc:256438} Halligan Turner · {npc:258588} Jumbo Crawfish · {npc:258935} Curly · {npc:259049} Robbie Holmsby · {area:16735} Meadowsbrook · {npc:263380} Ghostmaw
 	-- plural, as words: Mudfin Warriors = {npc:258574} Mudfin Warrior
 	["Back south-west along the river: kill the Mudfin Warriors and Oracles on the banks for {npc:258317} (they drop {npc:256438}'s heads) and the {npc:258588} in the shallows for the shells. {npc:258935}, one of {npc:256438}'s lumberjacks, is stuck on the bank just north-west of the murlocs; {npc:259049}'s hat lies on the riverbank among them; the fresh manure is in the fields of {area:16735}, between the river and the farm. {npc:263380}, an elite (level 42), prowls the river: if he comes your way, back off and let him pass."] = "Обратно на юго-запад вдоль реки: убивайте илистых воинов и оракулов на берегах для NPC {npc:258317} (с них падают головы для NPC {npc:256438}) и NPC {npc:258588} на мелководье ради панцирей. {npc:258935}, один из лесорубов NPC {npc:256438}, застрял на берегу к северо-западу от мурлоков; шляпа NPC {npc:259049} лежит на берегу среди них; свежий навоз – на полях ({area:16735}) между рекой и фермой. По реке бродит элита {npc:263380} (42-й уровень): если он идет к вам, отойдите и пропустите его.",
 
-	-- Step 14: Meadowsbrook: Jumbo Crawfish Shells
+	-- Step 17: Meadowsbrook: Jumbo Crawfish Shells
 	-- {area:16735} Meadowsbrook
 	-- plural, as words: Jumbo Crawfish Shells = {item:266157} Jumbo Crawfish Shell
 	["{area:16735}: Jumbo Crawfish Shells"] = "",
 	-- {npc:263380} Ghostmaw
 	["Work the crawfish along the southern riverbanks along this loop. Careful: {npc:263380} (elite, 42) patrols the river here — watch the water and let him pass before pulling."] = "",
 
-	-- Step 16: Watcher Fredericks
+	-- Step 19: Watcher Fredericks
 	-- {npc:259051} Watcher Fredericks · {area:16744} Southern Watch
 	["{npc:259051} keeps the west end of {area:16744}."] = "{npc:259051} стоит в западной части места {area:16744}.",
-
-	-- Step 17: Gelinda Coppergleam
-	-- {area:16744} Southern Watch · {npc:262399} Gelinda Coppergleam
-	["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "На юго-запад мимо места {area:16744}: старательница {npc:262399} разбила лагерь у лощины драконидов Угольной Чешуи.",
-
-	-- Step 18: The Cinderscale hollow
-	["The Cinderscale hollow"] = "Лощина Угольной Чешуи",
-	-- {item:271611} Cubic Draconia
-	["The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the {item:271611}. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group."] = "Дракончики гнездятся по всей лощине; воины (41-42-го уровня) охраняют ее дальнюю часть, у предмета {item:271611}. Здесь может появиться и Скальдарон, редкий элитный дракон: не трогайте его, если у вас нет группы.",
 
 	-- Step 20: Turner's Logging Camp
 	["North up the road to the lumber camp."] = "На север по дороге к лагерю лесорубов.",
@@ -630,6 +630,7 @@ return {
 	-- ["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north; {quest:95124} (level 45) stands by the middle one, with her loot chest beside her. Keep an eye out for {npc:259758} on the way."] = "Снова к утесам пиратов. Заложите заряды Виззбазза на три корабля, стоящих под лагерем, с юга на север; {quest:95124} (45 уровень) стоит у среднего, рядом с ней – ее сундук с добычей. По пути следите за NPC {npc:259758}.",
 	-- ["South-east out of the hills towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "На юго-восток из холмов к порту: береговые ползуны на пляже к северу от причалов – самый быстрый источник внутренностей. {npc:259758} тоже забредает на этот пляж.",
 	-- ["South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "На юго-запад вдоль берега от порта: морские мурлоки стоят лагерями на пляжах. По пути у тропы растянута раскрашенная шкура: она начинает задание «{quest:95260}» для NPC {npc:260231} на причалах.",
+	-- ["South-west past {area:16744}: {npc:262399}, a prospector, has camped by the Cinderscale dragonkin's hollow."] = "На юго-запад мимо места {area:16744}: старательница {npc:262399} разбила лагерь у лощины драконидов Угольной Чешуи.",
 	-- ["The crawlers and {npc:260235}"] = "Ползуны и {npc:260235}",
 	-- ["The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a {npc:258652} for {npc:257591}: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them."] = "Лагеря культа занимают долину к северу и западу от Рифтана. Освобождайте пленных разведчиков Фархольда по пути и убейте NPC {npc:258652} для NPC {npc:257591}: ее камень души заберет его. Сумеречные каратели (элита, уровень 45) патрулируют лагеря: перед каждым пуллом следите за их маршрутом. {npc:256881} и {npc:256891} (элита, 46) держат крепость в верховье долины: выманивайте культистов подальше от них.",
 	-- ["The cultists fill the streets and fields of {area:16723}. Start at the ritual circles in the middle (fill Claire's catalyst there), then work west through the burnt houses to the edge of town. The charms, pages and finger bones drop from the cultists; keep the {item:266148} the Twilight Raiders drop: five, one for each grave west of Elbrim's farm.\nKeep the {item:4338} they drop: {npc:263613} in {area:16724} asks for twenty when you are back there. Now and then a cultist drops the {quest:94885}: right-click it to start the quest.\nCareful: {npc:256899}, an elite ogre (level 41), walks the western streets of {area:16723}, around 44-47,47-52. Pull the cultists out towards you and let him pass; players died here more than anywhere else in the zone.\n{npc:263380}, the river's elite (level 42), can wander up from the south-western fields: let him pass."] = "Сектанты заполняют улицы и поля ({area:16723}). Начните с ритуальных кругов в центре (наполните там катализатор Клэр), затем двигайтесь на запад через сгоревшие дома к краю города. Амулеты, страницы и кости пальцев падают с сектантов; сохраняйте {item:266148} от сумеречных налетчиков: пять, по одному на каждую могилу к западу от фермы Элбрима.\nСохраняйте {item:4338}, которые с них падают: {npc:263613} ({area:16724}) попросит двадцать, когда вы вернетесь туда. Иногда сектант роняет {quest:94885}: щелкните правой кнопкой, чтобы начать задание.\nОсторожно: {npc:256899}, элитный огр (41-й уровень), ходит по западным улицам ({area:16723}) около 44-47,47-52. Выманивайте сектантов к себе и пропускайте его; здесь игроки погибали чаще, чем где-либо еще в зоне.\n{npc:263380}, речная элита (42-й уровень), может забрести с юго-западных полей: пропустите его.",

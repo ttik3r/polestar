@@ -31,10 +31,10 @@ return {
 	["{npc:1343}: {npc:1416}'s package"] = "{npc:1343}: {npc:1416}'un paketi",
 
 	-- Step 6: Mountaineer Rockgar
-	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands
-	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} return."] = "",
-	-- {npc:1342} Mountaineer Rockgar · {zone:1437} Wetlands · {area:836} Dun Algaz
-	["{npc:1342}: worked on the {zone:1437} guide's {area:836} pass"] = "",
+	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands · {zone:1440} Ashenvale
+	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "",
+	-- {npc:1342} Mountaineer Rockgar · {zone:1440} Ashenvale
+	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "",
 
 	-- Step 7: Silver Stream Mine
 	["East along the hills to the mine: the Miners' League crates sit in its tunnels among the Tunnel Rat kobolds."] = "Tepeler boyunca doğuya, madene git: Miners' League sandıkları, tünellerinde Tunnel Rat kobold'larının arasında durur.",
@@ -53,10 +53,6 @@ return {
 	["The {object:257}"] = "{object:257}",
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "Baraj boyunca doğuya yürü, doğu rampasından in, sonra kara tarafında barajın dibi boyunca batıya geri dön: fıçıyı iki Dark Iron Sapper korur. Onları öldür, sonra fıçıyı aç: bu görevi bitirir ve sıradakini başlatır.",
-
-	-- Step 11: Stonewrought Dam
-	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
-	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
 
 	-- Step 12: The loch
 	["The loch"] = "Göl",
@@ -412,8 +408,8 @@ return {
 	["{npc:381}, on the docks: the murlocs are for your next Redridge visit"] = "{npc:381}, rıhtımda: murloc'lar bir sonraki Redridge ziyaretin için",
 
 	-- Step 72: Fly to Stormwind
-	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
-	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "{zone:1439}'un güney turları için {area:442}'e dön: önce grifonla {zone:1453}'e, sonra limandan gemiyle. Hearthstone ilk {zone:1439} ziyaretinden beri {area:442}'de bağlı; {zone:1439}'a vardığında bu adımlar kendiliğinden geçilir.",
+	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind · {quest:92748} Explosive Consultation · {quest:97914} Expanding Horizons · {quest:3765} The Corruption Abroad
+	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "{area:69} uçuş ustası",
 
@@ -457,6 +453,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Kuzeye, {npc:234}'a dön. {area:1581} zindanı için seni sonra {npc:639}'in peşine gönderir; kulenin tepesinde yanındaki {npc:820} de {quest:214} ister. Henüz grubun yoksa şimdi grup ara.",
+	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "{zone:1439}'un güney turları için {area:442}'e dön: önce grifonla {zone:1453}'e, sonra limandan gemiyle. Hearthstone ilk {zone:1439} ziyaretinden beri {area:442}'de bağlı; {zone:1439}'a vardığında bu adımlar kendiliğinden geçilir.",
 	-- ["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Thelsamar'ın güneyinde Ylva bir trogg mağarasının ağzında ölü yatıyor. Sancağını al, yanına dik ve yeri tut: trogg'lar iki taraftan dalgalar hâlinde gelir, sonra {npc:269185}.\nDikkat: Stonevault Cave Hunter'lar (36, elit) Ylva'nın hemen güneyinde, {zone:1418} yönündeki geçidi tutar: sancağın yanında kal ve trogg'ları güneye kovalama.",
 	-- ["{item:253247}: raise it beside Ylva, then hold the spot until {npc:269185} comes"] = "{item:253247}: Ylva'nın yanına dik, sonra {npc:269185} gelene kadar yeri tut",
 }

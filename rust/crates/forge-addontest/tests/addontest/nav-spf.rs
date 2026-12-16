@@ -1702,7 +1702,15 @@ fn issue_3734_a_walk_up_a_ramp_from_a_lifts_top_landing_rides_nothing_from_the_b
 		job.callback(pts, 100, job)
 		local legs, ci = N.GetRoute()
 		local out = {{}}
-		for i = ci or 1, legs and #legs or 0 do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label end
+		for i = ci or 1, legs and #legs or 0 do
+			local leg = legs[i]
+			out[#out + 1] = leg.kind .. "|" .. leg.label
+			if leg.kind == "lift" then
+				local entry = legs[i-1].entry
+				assert(entry.liftEnd == leg.side and entry.wy == leg.from.wy, "walk ends at the other landing")
+				assert(leg.to.wy == PolestarNavChokepoints[0][entry.pair].wy, "ride ends on the wrong side")
+			end
+		end
 		emit(out)"#
 		)
 	};
@@ -1710,6 +1718,16 @@ fn issue_3734_a_walk_up_a_ramp_from_a_lifts_top_landing_rides_nothing_from_the_b
 	assert_eq!(top, json!(["walk|Target"]), "off the lift at the top: on to the target");
 	let bottom = run(&script("0, 6", "{ 0, 6, 247.6 }, { 0, 5, 247.6 }, { 0, 0, 348.3 }, { 0, -40, 366 }, { 0, -60, 370 }, { 0, -600, 409 }"));
 	assert_eq!(bottom, json!(["walk|Walk to Vator, Bottom", "lift|Ride the elevator up", "walk|Target"]), "at the bottom: the ride up");
+	// A projected stop in the middle of a walk used to add a ride even when
+	// the walking line went past the shaft on just one of its two levels.
+	let under = run(&script("0, 100", "{ 0, 100, 242 }, { 0, 20, 248 }, { 0, -20, 247 }, { 0, -60, 246 }, { 0, -600, 240 }"));
+	assert_eq!(under, json!(["walk|Target"]), "walk past the bottom without coming down from the top");
+	let missing = run(&script("0, 100", "{ 0, 100, 242 }, { 0, 20, 248 }, { 0, -20, 247 }, { 0, -60 }, { 0, -600, 240 }"));
+	assert_eq!(missing, json!(["walk|Target"]), "an unknown point after the shaft cannot imply a ride");
+	let above = run(&script("0, 100", "{ 0, 100, 348 }, { 0, 20, 348 }, { 0, -20, 351 }, { 0, -60, 370 }, { 0, -600, 375 }"));
+	assert_eq!(above, json!(["walk|Target"]), "keep climbing the ramp past the top");
+	let down = run(&script("0, 100", "{ 0, 100, 352 }, { 0, 20, 348 }, { 0, 6, 248 }, { 0, -60, 246 }, { 0, -600, 240 }"));
+	assert_eq!(down, json!(["walk|Walk to Vator, Top", "lift|Ride the elevator down", "walk|Target"]), "a real descent");
 }
 
 // A cave or building mouth whose name starts with "The" read "Walk to the The Screeching Canyon cave mouth".
@@ -1848,6 +1866,65 @@ fn k3_k6_walk_steps_carry_no_wait_and_their_times_sum_exactly_to_the_walk_a_lift
 	assert_eq!(out["asked"], json!(["lift", 7, "bottom"]));
 	assert_eq!(out["total"], round(600.0 / 7.0) + 60);
 	assert_eq!(out["caption"], "Ride the elevator up\nLeaves in about 0:40");
+}
+
+#[test]
+fn a_delayed_walk_still_ends_at_the_boarding_point_even_when_it_is_the_first_vertex() {
+	let out = run(r#"
+		nav.useTravelWorld()
+		local results = {}
+		for _, typed in ipairs({true, false}) do
+			for _, y in ipairs({6, 40}) do
+				N.ClearTarget()
+				local deck = { wx=0, wy=6, z=247.6, r=6, kind="lift", name="Vator", liftEnd="bottom", lift="Vator", pair=2 }
+				local top = { wx=0, wy=0, z=348.3, r=6, kind="lift", name="Vator", liftEnd="top", lift="Vator", pair=1 }
+				PolestarNavChokepoints = { [0]={deck, top} }
+				nav.place(0, y)
+				target(0, -600)
+				N.Sample()
+				local job, pts = fake.last(), {}
+				local function add(w, h) pts[#pts+1] = {map=job.map, x=0, y=w, z=h} end
+				if y == 40 then add(40, 247.6) end
+				add(6, 247.6)
+				add(0, 348.3)
+				if typed then pts[#pts].boarding, pts[#pts].rideFrom = deck, pts[#pts-1] end
+				add(-60, 348)
+				add(-600, 350)
+				nav.place(9, 6)
+				job.yards, job.hubs, job.avoided = 620, {}, {}
+				job.callback(pts, 100, job)
+				results[#results+1] = aim()
+			end
+		end
+		emit(results)"#);
+	assert_eq!(out, json!([["travel", 9, 0, 6], ["travel", 9, 0, 6], ["travel", 9, 0, 6], ["travel", 9, 0, 6]]));
+}
+
+#[test]
+fn a_lift_approach_reaches_the_last_vertex_when_the_deck_projects_just_short_of_it() {
+	let out = run(r#"
+		nav.useTravelWorld()
+		local deck = { wx=0, wy=7, z=247.6, r=6, kind="lift", name="Vator", liftEnd="bottom", lift="Vator", pair=2 }
+		local top = { wx=0, wy=0, z=348.3, r=6, kind="lift", name="Vator", liftEnd="top", lift="Vator", pair=1 }
+		PolestarNavChokepoints = { [0]={deck, top} }
+		nav.place(0, 60)
+		target(0, -600)
+		N.Sample()
+		local job, pts = fake.last(), {}
+		local function add(w, h) pts[#pts+1] = {map=job.map, x=0, y=w, z=h} end
+		add(60, 242)
+		add(40, 242)
+		add(6, 247.6)
+		add(0, 348.3)
+		add(-60, 348)
+		add(-600, 350)
+		nav.place(0, 40)
+		job.yards, job.hubs, job.avoided = 660, {}, {}
+		job.callback(pts, 100, job)
+		local down, ahead = N.GetRoute(), aim()
+		local leg = down[1]
+		emit({leg.stop, leg.to.wy, ahead[1], ahead[4]})"#);
+	assert_eq!(out, json!([3, 7, "travel", 6]));
 }
 
 #[test]
@@ -2917,6 +2994,9 @@ fn review_2_a_measure_that_sends_the_route_through_another_crossing_replaces_it_
 		N.Sample()
 		r.before = crossing()
 		fake.settle(fake.of(true)[1], function(x, y)
+			-- The ridge also blocks the straight line from the player. A short
+			-- measured walk here would bypass both gates altogether (#6004).
+			if math.abs(x) < 1 and math.abs(y - 500) < 1 then return false end
 			if math.abs(x - 600) < 1 and math.abs(y + 20) < 1 then return 2400 end
 			return math.floor(math.sqrt((x - 100) ^ 2 + (y + 500) ^ 2) * 1.1)
 		end)

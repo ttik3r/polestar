@@ -55,28 +55,9 @@ step Theramore
   accept 98233                        -- Guard Jameson: Sword in the Slime, from the oozes on the way back east
   buy 3713 x3 npc 4897                -- Soothing Spices, for "Swamp Eye" Jarl
 
-step Mirage Raceway: Parts for Kravel
-  when onquest 1112
-  zone Tanaris
-  tip Fly south to Gadgetzan and head just north into the Shimmering Flats to deliver Dizzywig's parts to Kravel Koalbeard, then hearth back to Theramore Isle.
-  fly "Gadgetzan"
-  zone Thousand Needles
-  turnin 1112                         -- Kravel Koalbeard
-  accept 1114
-  turnin 1114                         -- Fizzle Brassbolts, beside him
-  accept 1115                         -- Kravel Koalbeard: for Krazek in Booty Bay, later in this guide
-
-step Mirage Raceway: Delivery to the Gnomes
-  when turnedin 1112
-  when available 1114
-  zone Thousand Needles
-  accept 1114                         -- Kravel Koalbeard: catch-up if 1112 was handed in before this guide
-  turnin 1114                         -- Fizzle Brassbolts, beside him
-  accept 1115                         -- Kravel Koalbeard: for Krazek in Booty Bay, later in this guide
-
 step Sentry Point
   zone Dustwallow Marsh
-  tip Hearth back to Theramore Isle if you flew to Gadgetzan, then follow the road north-west out of Theramore to the watchtower at Sentry Point. Mudrock Burrowers roam the marsh around it.
+  tip Follow the road north-west out of Theramore to the watchtower at Sentry Point. Mudrock Burrowers roam the marsh around it.
   tip If The Missing Diplomat isn't done yet: Archmage Tervosh waits at the foot of the tower once you have looked around. Hand the quest in to him there, not in Theramore, and take his next errand on the spot.
   complete 1265 @59.9,40.9
   turnin 1265 @59.7,41.2              -- Archmage Tervosh, at the tower
@@ -312,12 +293,6 @@ step Fly to Booty Bay
   goto 77.6,44.4 "Darkshire flight master"
   fly "Booty Bay"
   zone Stranglethorn Vale
-
-step Krazek: The Rumormonger
-  when onquest 1115
-  zone Stranglethorn Vale
-  turnin 1115                         -- Krazek, upstairs: The Rumormonger, from Mirage Raceway
-  accept 1116                         -- Krazek: Dream Dust in the Swamp, from the whelps in Swamp of Sorrows later in this guide
 
 step Booty Bay
   zone Stranglethorn Vale
@@ -666,12 +641,6 @@ step Darkshire
   turnin 1477                         -- Watchmaster Sorigal, by the flight master
   accept 1395                         -- Watchmaster Sorigal: Supplies for Nethergarde, handed in at Quartermaster Lungertz after the swamp (1-hour crate)
 
-step Dreaming Whelps
-  when onquest 1116
-  zone Swamp of Sorrows
-  tip Adolescent Whelps (34-35) and Dreaming Whelps (35-36) flutter in the western swamp just south-west of Watcher Biggs: gather ten Specks of Dream Dust for Krazek.
-  collect 5803 quest 1116 @12.8,60.0 map 1435 -- Speck of Dream Dust
-
 step Swamp of Sorrows
   zone Swamp of Sorrows
   goto 5.5,31.4 "Misty Valley"
@@ -779,18 +748,10 @@ step Faldir's Cove
   turnin 668                          -- Shakes O'Breen
   accept 669                          -- For Fleet Master Seahorn in Booty Bay, next via Hearthstone
 
-step Booty Bay: Dream Dust in the Swamp
-  when onquest 1116
-  zone Stranglethorn Vale
-  tip Hearth back to Booty Bay (your Hearthstone is still bound here) to hand in Krazek's Dream Dust.
-  turnin 1116                         -- Krazek, upstairs
-  note Krazek's next errand returns to Mirage Raceway: leave it.
-
 step Booty Bay: Sunken Treasure
   zone Stranglethorn Vale
-  tip Hearth back to Booty Bay (your Hearthstone is still bound here) if you have not already, hand in Seahorn's Sunken Treasure upstairs, then fly to Stormwind.
+  tip Hearth back to Booty Bay (your Hearthstone is still bound here), hand in Seahorn's Sunken Treasure upstairs (leave his follow-up back to Faldir's Cove), then fly to Stormwind.
   turnin 669                          -- Fleet Master Seahorn, top floor
-  accept 670                          -- Fleet Master Seahorn: back to Shakes O'Breen in Faldir's Cove (40-50/02-badlands, keep it)
   goto 27.5,77.7 "Booty Bay flight master"
   fly "Stormwind"
   zone Stormwind City

@@ -163,10 +163,6 @@ step Fly to Orgrimmar
   fly "Orgrimmar"
   zone Orgrimmar
 
-step Druid trainer
-  only Druid
-  train class only Druid -- Sheal Runetotem in Mulgore; Orgrimmar has no druid trainer
-
 # ---------------------------------------------------------------- Orgrimmar at 22
 step Orgrimmar
   only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock

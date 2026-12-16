@@ -115,7 +115,6 @@ return {
 
 	-- Step 27: Greater Friend of the Library
 	-- {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
-	-- was: ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "达到 20 级且已交还 20 本不同书籍后，{npc:211033} 会提供 {quest:79536}：奖励 {item:281634} 或 {item:281635}。"
 	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "达到20级并交过20本不同的书后，可向图书管理员接取“{quest:79536}”，奖励为{item:281634}或{item:281635}，二选一。",
 
 	-- Step 28: The Hinterlands
@@ -146,7 +145,6 @@ return {
 	-- {quest:79536} Greater Friend of the Library
 	["The second {quest:79536}"] = "第二次{quest:79536}",
 	-- {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
-	-- was: ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "达到35级并交还25本不同的书后，{npc:211033}会提供第二次{quest:79536}：{item:277254}、{item:277258}或{item:277260}（40级可装备）。"
 	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "达到35级并交过25本不同的书后，可向图书管理员接取第二个“{quest:79536}”。奖励可从{item:277254}、{item:277258}和{item:277260}中任选一件，40级才能装备。",
 
 	-- Step 37: Level 60 books: Western Plaguelands

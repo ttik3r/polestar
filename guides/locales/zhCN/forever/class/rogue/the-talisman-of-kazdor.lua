@@ -12,11 +12,11 @@ return {
 
 	-- Step 1: Prerequisite: The Eye of Bhossca
 	-- {quest:78699} The Eye of Bhossca
-	["Prerequisite: {quest:78699}"] = "",
+	["Prerequisite: {quest:78699}"] = "前置任务：{quest:78699}",
 	-- {npc:6707} Fahrad · {quest:78699} The Eye of Bhossca · {object:410369} Dead Drop · {area:204} Pyrewood Village
-	["{npc:6707}'s job only unlocks after you finish {quest:78699} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78699}\" class guide first."] = "",
+	["{npc:6707}'s job only unlocks after you finish {quest:78699} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78699}\" class guide first."] = "完成“{quest:78699}”并到{area:204}附近的{object:410369}交付报酬后，才能接取{npc:6707}的任务。请先打开“{quest:78699}”职业指南。",
 	-- {quest:78699} The Eye of Bhossca
-	["Finish {quest:78699} first"] = "",
+	["Finish {quest:78699} first"] = "先完成“{quest:78699}”",
 
 	-- Step 2: Fahrad at Ravenholdt Manor
 	-- {npc:6707} Fahrad · {area:3486} Ravenholdt Manor

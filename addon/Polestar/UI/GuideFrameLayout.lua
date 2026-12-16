@@ -500,8 +500,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			empty.Secondary:SetPoint("TOP", empty, "TOP", 0, y)
 			y = y - empty.Secondary:GetHeight()
 		end
-		-- The quiet links, 20px each (more when one wraps): the skips, the
-		-- quests no guide of the route uses, the guide menu.
+		-- The quiet links, 20px each (more when one wraps): the resume link,
+		-- the skips, the quests no guide of the route uses, the guide menu.
+		local resume = pn and pn.resume and pn.resume()
+		if resume and resume:IsShown() then y = y - placeLink(resume, y, cw) end
 		local skips = pn and pn.skips()
 		if skips and skips:IsShown() then y = y - placeLink(skips, y, cw) end
 		if empty.Stray:IsShown() then y = y - placeLink(empty.Stray, y, cw) end
@@ -601,7 +603,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			journeyPart(s.frame)
 			if ns.Get("nav.journeySteps") and GF.Shows("journey", not compact() or GF.Minimal()) then
 				s.frame:Show()
-				return place("journey", s.frame, y, s.Layout(width), width)
+				y = place("journey", s.frame, y, s.Layout(width), width)
+				GF.Pill(s.frame, GF.PanelPill(), false)
+				return y
 			end
 			s.frame:Hide()
 			return y
@@ -609,7 +613,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local jf = JP and JP.frame
 		if not jf then return y end
 		journeyPart(jf)
-		-- Super compact: plain lines as While you're here's, its rule gone (a repaint brings it back after).
+		-- Super compact: plain lines as While you're here's, its rule gone (a repaint brings it back after); on the
+		-- goal's ground with ui.minimalPanels (GF.PanelPill).
 		local mini = GF.Minimal()
 		if mini then
 			jf.Head.Rule:Hide()
@@ -620,7 +625,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		if jf.psHas and GF.Shows("journey", not compact() or mini) then
 			jf:Show()
-			return place("journey", jf, y, JP.Layout(width), width)
+			y = place("journey", jf, y, JP.Layout(width), width)
+			GF.Pill(jf, GF.PanelPill(), false)
+			return y
 		end
 		jf:Hide()
 		return y

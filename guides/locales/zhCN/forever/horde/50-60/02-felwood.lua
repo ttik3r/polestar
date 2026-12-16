@@ -324,14 +324,37 @@ return {
 	["{npc:11557}: keep 30 {quest:6031} for him; below ground"] = "{npc:11557}在地下，给他留30块{quest:6031}",
 
 	-- Step 56: Nafien
-	-- {npc:15395} Nafien · {area:1769} Timbermaw Hold
-	["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east. Leave Deadwood of the North until the next guide."] = "沿路走到最东北端，{npc:15395}就在{area:1769}的隧道口外。“北方的死木熊怪”留到下一篇指南再做。",
+	-- {npc:15395} Nafien · {area:1769} Timbermaw Hold · {quest:8461} Deadwood of the North · {area:1762} Felpaw Village
+	["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east. Take {quest:8461} while you stand right beside {area:1762}."] = "",
 
-	-- Step 57: Into Winterspring
+	-- Step 57: Felpaw Village: Deadwood furbolgs
+	-- {area:1762} Felpaw Village
+	["{area:1762}: Deadwood furbolgs"] = "{area:1762}：死木熊怪",
+	-- {area:1762} Felpaw Village · {quest:8470} Deadwood Ritual Totem
+	-- plural, as words: Deadwood Gardeners = {npc:7154} Deadwood Gardener
+	["Work the Deadwood Gardeners, Warriors and Pathfinders along the western edge of {area:1762} (60.9,8.4 to 61.2,7.8), clear of denser packs. If a {quest:8470} drops, right-click it; don't stay to farm one."] = "沿{area:1762}西缘（从60.9,8.4到61.2,7.8）击杀死木守卫、死木复仇者和死木萨满祭司，避开密集的怪群。南边的死木园丁不算。如果掉落{quest:8470}，就右键点击它，不必特意留下来刷。",
+	-- {quest:8470} Deadwood Ritual Totem
+	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}，死木熊怪偶尔掉落",
+
+	-- Step 59: Kernda
+	-- {npc:11558} Kernda
+	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",
+
+	-- Step 60: Moonglade flight path
+	-- {area:493} Moonglade
+	["{area:493} flight path"] = "",
+	-- {area:1769} Timbermaw Hold · {area:493} Moonglade · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1452} Winterspring
+	["Inside {area:1769}, dip through its north-west branch into {area:493} and learn the flight path from {npc:12740} beside {area:656} before heading out the {zone:1452} exit."] = "",
+
+	-- Step 61: Into Winterspring
 	-- {zone:1452} Winterspring
 	["Into {zone:1452}"] = "进入{zone:1452}",
 
-	-- Step 58: Donova Snowden
+	-- Step 62: Salfa
+	-- {npc:11556} Salfa · {zone:1452} Winterspring
+	["{npc:11556} stands right outside the {zone:1452} mouth of the Timbermaw tunnel."] = "",
+
+	-- Step 63: Donova Snowden
 	-- {npc:9298} Donova Snowden · {area:2246} Frostfire Hot Springs · {quest:5082} Threat of the Winterfall
 	["Ride south from the tunnel: {npc:9298} camps among the steaming pools of {area:2246}, in the west of the valley. Take {quest:5082} now and leave the Frostfire camps until 50-60/05 at 56+."] = "从隧道口向南走，{npc:9298}在山谷西边的{area:2246}扎营，就在热气腾腾的水池之间。现在接取“{quest:5082}”。冰火温泉的营地留到56级以上，按《西瘟疫之地、东瘟疫之地与费伍德森林》指南再去清理。",
 	-- {quest:3909} The Videre Elixir · {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
@@ -341,27 +364,27 @@ return {
 	-- {npc:9298} Donova Snowden · {area:2256} Darkwhisper Gorge · {zone:1423} Eastern Plaguelands · {area:2255} Everlook
 	["{npc:9298}'s next errand, Strange Sources, is at the mouth of {area:2256} among level 59-60 elites: it waits for the {zone:1423} guide's {area:2255} stop."] = "{npc:9298}的后续任务“奇怪的源头”要去{area:2256}入口，那里有一群59-60级精英。等按{zone:1423}指南到达{area:2255}时再做。",
 
-	-- Step 59: Ragged Owlbeasts
+	-- Step 64: Ragged Owlbeasts
 	-- plural, as words: Ragged Owlbeasts = {npc:7450} Ragged Owlbeast
 	["Ragged Owlbeasts"] = "蓬毛枭兽",
 	-- {npc:9298} Donova Snowden · {area:2251} Lake Kel'Theril · {npc:10306} Trull Failbane · {quest:4521} Wild Guardians
 	-- plural, as words: Ragged Owlbeasts = {npc:7450} Ragged Owlbeast · Raging Owlbeasts = {npc:7451} Raging Owlbeast
 	["On the ride east from {npc:9298} toward {area:2251}, kill the Ragged Owlbeasts (52-54) for {npc:10306}'s {quest:4521}; leave the Raging Owlbeasts north of the lake for the next guide."] = "从{npc:9298}处向东前往{area:2251}，沿途击杀蓬毛枭兽（52-54级），完成{npc:10306}给的“{quest:4521}”。湖以北的狂怒的枭兽留到下一篇指南再打。",
 
-	-- Step 60: Everlook
+	-- Step 65: Everlook
 	-- {area:2251} Lake Kel'Theril · {area:2255} Everlook
 	["Ride east along the road past {area:2251} to {area:2255} for its flight path and yeti furs."] = "沿路向东经过{area:2251}，前往{area:2255}开通飞行点，再收集雪人毛皮。",
 	["Gregor's quests lead to other zones: keep them."] = "格雷戈的任务会把你带到其他地区：留着它们。",
 	-- {npc:10431} Gregor Greystone
 	["{npc:10431}, inside"] = "{npc:10431}：在屋内",
 
-	-- Step 61: Ice Thistle yetis
+	-- Step 66: Ice Thistle yetis
 	["Ice Thistle yetis"] = "冰蓟雪人",
 	-- {area:2251} Lake Kel'Theril
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
 	["Ride west toward {area:2251}: the Rogue Ice Thistles (53-55) in the hills west of the lake drop fur cleanly, avoiding the level 56-58 Matriarchs and Patriarchs east of town."] = "向西前往{area:2251}，在湖西的山丘上击杀游荡的冰蓟雪人（53-55级）收集毛皮，避开镇东的冰蓟雪人女王和冰蓟雪人王（56-58级）。",
 
-	-- Step 62: Everlook
+	-- Step 67: Everlook
 	-- {zone:1423} Eastern Plaguelands · {area:2255} Everlook
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
 	["Umi: keep it, the Pristine Yeti Horns come on the {zone:1423} guide's {area:2255} stop"] = "乌米的任务先留着，按{zone:1423}指南到达{area:2255}时再收集完美的雪人角",
@@ -472,6 +495,7 @@ return {
 	-- ["The diary lies in the farmhouse, the cabinet stands inside and the outhouse is behind it. A {npc:10816} carries the outhouse key; {npc:10836} comes out when you open the outhouse and carries the cabinet key."] = "日记在农舍里，柜子在屋里，厕所在屋后。一个{npc:10816}带着厕所钥匙；打开厕所时{npc:10836}会出来，他带着柜子钥匙。",
 	-- ["The middle of {zone:1454}"] = "{zone:1454}中央",
 	-- ["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east."] = "道路的尽头是{npc:15395}，就在遥远东北的{area:1769}隧道外。",
+	-- ["The road ends at {npc:15395}, outside the {area:1769} tunnel in the far north-east. Leave Deadwood of the North until the next guide."] = "沿路走到最东北端，{npc:15395}就在{area:1769}的隧道口外。“北方的死木熊怪”留到下一篇指南再做。",
 	-- ["The succubus {npc:9518} waits in the middle of {area:1763}, beside the {npc:11020}."] = "魅魔{npc:9518}在{area:1763}中央，位于{npc:11020}旁边。",
 	-- ["The wolves roam the fields between Andorhal, {area:200} and the {area:202}. Finish them on the ride back east."] = "狼在安多哈尔、{area:200}和{area:202}之间的田野里游荡。向东骑回去的路上把它们杀完。",
 	-- ["The wolves roam the fields between Andorhal, {area:200} and the {area:202}. Finish them on the ride back east. Careful: the biggest are 54: pull them one at a time."] = "狼在安多哈尔、{area:200}和{area:202}之间的田野里游荡。向东骑回去的路上把它们杀完。小心：最大的有54级，一次只拉一只。",

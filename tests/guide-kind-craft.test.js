@@ -1478,3 +1478,37 @@ emit({
 	);
 	assert.equal(out.hides170, 5, 'at 170, halfway through Guardian Gloves drops need to 5');
 });
+
+test('a profession shopping list omits learned or read books even when their buy step was latched or skipped (#6513)', () => {
+	const FIRST_AID = `{ id = "test/first-aid", pack = "test", title = "First Aid 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		sections = { { skill = "First Aid", skillLine = 129, from = 150, to = 225 } },
+		steps = {
+			{ title = "Buy Expert First Aid - Under Wraps", section = 1, when = { { k = "done", label = "read-expert-first-aid", neg = true } },
+				goals = { { t = "buy", item = 16084, itemName = "Expert First Aid - Under Wraps", count = 1, npc = 2805 } } },
+			{ title = "Read Expert First Aid - Under Wraps", section = 1, label = "read-expert-first-aid",
+				goals = { { t = "train", skill = "First Aid", skillLine = 129, rank = 3, rankMax = 225 } } },
+			{ title = "Buy Manual: Heavy Silk Bandage", section = 1, when = { { k = "knows", spell = 7929, neg = true } },
+				goals = { { t = "buy", item = 16112, itemName = "Manual: Heavy Silk Bandage", count = 1, npc = 2805 } } },
+			{ title = "Heavy Silk Bandages", section = 1,
+				goals = { { t = "craft", spell = 7929, spellName = "Heavy Silk Bandage", item = 6451, itemName = "Heavy Silk Bandage", skillLine = 129, untilSkill = 225 } } },
+		} }`;
+	const probe = (savedField) => run(`
+local rank, cap = 125, 150
+C.GetSkillRank = function(line) if line == 129 or line == "First Aid" then return rank, cap end return nil end
+C.GetSkillLineName = function(line) return line == 129 and "First Aid" or nil end
+C.IsSpellKnown = function() return false end
+C.IsPlayerSpell = function() return false end
+w.items = {}
+`, `
+local st = Polestar.CharState()
+st.${savedField}["test/first-aid"] = { [1] = true }
+rank, cap = 164, 225
+stub.fire("SKILL_LINES_CHANGED"); stub.advance(0.5)
+local shop = E.KindModel("shopping", E.GetStepView(4), "profession")
+local items = {}
+for _, r in ipairs(shop and shop.rows or {}) do items[#items + 1] = r.item end
+table.sort(items)
+emit({ items = items })`, FIRST_AID, 'test/first-aid');
+	assert.deepEqual(probe('when').items, [16112], 'latched when step omits item 16084 once read-expert-first-aid is done');
+	assert.deepEqual(probe('skipped').items, [16112], 'skipped step also omits item 16084 once read-expert-first-aid is done');
+});

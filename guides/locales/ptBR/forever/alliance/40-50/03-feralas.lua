@@ -28,14 +28,14 @@ return {
 	["Boat to {area:1116}"] = "Barco para {area:1116}",
 
 	-- Step 4: Feathermoon Stronghold
-	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7880} Ginro Hearthkindle
-	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116} fica em {area:1120}, ao largo de {area:1108}: o barco do cais da costa faz a travessia. {npc:7880} fica no andar de cima do prédio dele: suba por dentro, a seta não diferencia os andares.",
+	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7852} Pratt McGrubben · {npc:7941} Mardrack Greenwell · {npc:3936} Shandris Feathermoon · {npc:7877} Latronicus Moonspear · {npc:7880} Ginro Hearthkindle · {npc:7764} Troyas Moonbreeze · {npc:7900} Angelas Moonbreeze
+	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "",
 	-- {npc:7941} Mardrack Greenwell
 	["{npc:7941}, by the vendor stall"] = "",
-	-- {npc:3936} Shandris Feathermoon
-	["{npc:3936}, beside him"] = "{npc:3936}, ao lado dele",
-	-- {npc:7877} Latronicus Moonspear
-	["{npc:7877}, at the top of the stronghold"] = "{npc:7877}, no alto do bastião",
+	-- {npc:7877} Latronicus Moonspear · {npc:3936} Shandris Feathermoon
+	["{npc:7877}, beside {npc:3936}"] = "",
+	-- {npc:7880} Ginro Hearthkindle
+	["{npc:7880}, upstairs"] = "",
 	-- {npc:7764} Troyas Moonbreeze · {area:702} Rut'theran Village
 	["{npc:7764}: his answer waits in {area:702}, later"] = "{npc:7764}: a resposta dele espera em {area:702}, mais tarde",
 
@@ -83,8 +83,6 @@ return {
 	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "",
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}, no andar de cima",
-	-- {npc:7852} Pratt McGrubben · {npc:5296} Rage Scar Yeti
-	["{npc:7852}: {npc:5296} hides wait for the end of this guide, at 46+"] = "",
 
 	-- Step 16: Fly to Thalanaar
 	-- {area:489} Thalanaar
@@ -222,18 +220,6 @@ return {
 	-- {area:1120} Sardor Isle · {npc:7877} Latronicus Moonspear · {npc:7878} Vestia Moonspear
 	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "",
 
-	-- Step 47: Boat to Forgotten Coast
-	-- {area:1108} Forgotten Coast · {area:1115} Rage Scar Hold · {npc:7852} Pratt McGrubben
-	["Take the boat back to the {area:1108} and ride north-east to the outer western ridge of {area:1115} for {npc:7852}'s hides."] = "",
-
-	-- Step 48: Rage Scar Hold
-	-- plural, as words: Rage Scar Yetis = {npc:5296} Rage Scar Yeti · Elder Rage Scars = {npc:5297} Elder Rage Scar
-	["Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell."] = "",
-
-	-- Step 50: Pratt McGrubben
-	-- {npc:7852} Pratt McGrubben · {area:1120} Sardor Isle
-	["{npc:7852} stands right beside the flight master on {area:1120}."] = "",
-
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Boat to the {area:1108} and ride east across {zone:1444} to the Grimtotem camp north of the road. {npc:7956} waits outside it; free the Sprite Darters from the pen in the middle and keep {npc:7956} and at least six of them alive."] = "Barco para {area:1108} e cavalgue para leste por {zone:1444} até o acampamento Temível Totem ao norte da estrada. {npc:7956} espera do lado de fora; liberte os Dardejantes do cercado no meio e mantenha {npc:7956} e pelo menos seis deles vivos.",
 	-- ["Boat to the {area:1108} and ride east into {area:1105}. {npc:14637}'s quests on the coast need level 45."] = "Barco para {area:1108} e cavalgue para leste até {area:1105}. As missões de {npc:14637} na costa exigem nível 45.",
@@ -267,11 +253,14 @@ return {
 	-- ["grind on {npc:5296}"] = "mate {npc:5296} até subir",
 	-- ["if you carry {quest:1100} from {zone:1441}"] = "se você trouxer {quest:1100} de {zone:1441}",
 	-- ["{area:1108}: kill these as you meet them"] = "{area:1108}: vá matando estes pelo caminho",
+	-- ["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116} fica em {area:1120}, ao largo de {area:1108}: o barco do cais da costa faz a travessia. {npc:7880} fica no andar de cima do prédio dele: suba por dentro, a seta não diferencia os andares.",
 	-- ["{area:1136}: kill these as you meet them"] = "{area:1136}: vá matando estes pelo caminho",
 	-- ["{area:978} instead of grinding"] = "{area:978} em vez de farmar",
 	-- ["{npc:14637}'s refills are level 55: skip them."] = "As recargas de {npc:14637} são de nível 55: pule-as.",
 	-- ["{npc:3936} then asks you to carry news to {zone:1457}: skip it, {area:976} sends you there instead."] = "{npc:3936} então pede que você leve notícias a {zone:1457}: pule, {area:976} manda você lá em vez disso.",
+	-- ["{npc:3936}, beside him"] = "{npc:3936}, ao lado dele",
 	-- ["{npc:7774} wanders the hills north of {npc:7765}, among the Northspring harpies; her bell is in the chest beside her."] = "{npc:7774} vaga pelas colinas ao norte de {npc:7765}, entre as harpias da Nascente Norte; o sino dela está no baú ao lado.",
 	-- ["{npc:7774}'s escort"] = "A escolta de {npc:7774}",
 	-- ["{npc:7852}'s next order, Improved Quality, wants Rage Scar hides from yetis of 46-49: skip it."] = "A próxima encomenda de {npc:7852}, Qualidade Superior, pede couros de yetis Cortifúria de nível 46-49: pule-a.",
+	-- ["{npc:7877}, at the top of the stronghold"] = "{npc:7877}, no alto do bastião",
 }

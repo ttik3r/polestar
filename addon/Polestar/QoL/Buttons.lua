@@ -6,7 +6,7 @@
 -- keeps doing what it did. Icon, count, cooldown and range tint are plain
 -- textures and update at any time.
 --
---   Quest item: the active tab's current `use` goal item; else the quest log
+--   Quest item: the active tab's current `use` goal or quest starter; else the quest log
 --     item of a quest in the current step; else a usable quest item in the
 --     bags that one of the step's open quests handed over when taken
 --     (Polestar.QuestDB; none without it), never one left from another quest.
@@ -1552,13 +1552,18 @@ function Buttons.ChooseQuestItem(view, raw)
 	if not view then view, raw = QoL.CurrentStep() end
 	if not view then return nil end
 	local goals = view.goals or {}
+	local starter
 	for g = 1, #goals do
 		local gv = goals[g]
-		if gv.t == "use" and QoL.Open(gv) then
+		if QoL.Open(gv) and (gv.t == "use" or gv.t == "accept") then
 			local item = gv.item or (raw and raw[g] and raw[g].item)
-			if item and Client.ItemCount(item) > 0 then return item end
+			if item and Client.ItemCount(item) > 0 then
+				if gv.t == "use" then return item end
+				starter = starter or item
+			end
 		end
 	end
+	if starter then return starter end
 	openCount = 0
 	for g = 1, #goals do
 		local gv = goals[g]

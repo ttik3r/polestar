@@ -396,10 +396,12 @@ local function route(q)
 		return got
 	end
 	errors = {}
-	Path.ClearCaches()
-	collectgarbage("collect")
+	if WARM ~= "warm" and not q.keep then
+		Path.ClearCaches()
+		collectgarbage("collect")
+	end
 	local cold = once()
-	local warm = once()
+	local warm = (WARM == "warm" or q.keep) and nil or once()
 	local out = {}
 	if not cold then
 		local reason = #errors > 0 and "error: " .. table.concat(errors, "; ") or "no answer"

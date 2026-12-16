@@ -154,9 +154,77 @@ return {
 	-- {item:7908} Klaven Mortwake's Journal
 	["{item:7908}, in the chest"] = "{item:7908}, sandıkta",
 
-	-- Step 29: Master Mathias Shaw
-	-- {area:1519} Stormwind · {object:2100} Old Town
-	["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "Elwynn'den geçerek kuzeye, {area:1519}'e git; Mathias Shaw, {object:2100}'daki SI:7'de.",
+	-- Step 29: Elwynn Forest
+	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
+	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "{area:94}'den Elwynn üzerinden kuzeye: {area:87}, {zone:1453} yolunun üzerinde.",
+
+	-- Step 30: Class trainer
+	["Class trainer"] = "Sınıf eğitmeni",
+	["Your new spells"] = "Yeni büyülerin",
+
+	-- Step 31: Innkeeper Farley
+	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
+	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}: {npc:295}, {area:87}'daki Lion's Pride Inn'de; mektubun olduğu sandık üst katta.",
+	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
+	["{item:910}, from the {object:1560} upstairs"] = "{item:910}, üst kattaki {object:1560}'ten",
+
+	-- Step 32: Brother Paxton: Rethban Ore
+	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
+	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
+	["{npc:951}, inside {area:24}"] = "",
+	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
+
+	-- Step 33: Brother Paxton: Return to Kristoff
+	-- {quest:346} Return to Kristoff
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
+
+	-- Step 34: Caretaker Folsom
+	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
+	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "Devam et, {zone:1453}'e gir: mektubu {npc:297} (ok onu gösteriyor) alır; yanındaki {object:1561} bir sonraki ipucunu içeriyor.",
+	-- {object:1561} Sealed Crate
+	["{object:1561}, beside him"] = "{object:1561}, yanında",
+
+	-- Step 36: Bishop Farthing
+	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
+	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Devam et, {zone:1453}'e gir: {npc:1212}, grifon ustasına giden yolda, Cathedral of Light'ta duruyor. Bir sonraki görevi, uçuşun indiği {area:150}'daki {npc:1217} için.",
+	-- {npc:1212} Bishop Farthing
+	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}, Cathedral of Light'ta",
+	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
+	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "{area:150}'daki {npc:1217} için ({zone:1437} rehberi)",
+
+	-- Step 37: Gazin Tenorm
+	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
+	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Devam et, {zone:1453}'e gir: {npc:6173} ve {npc:6171}, grifon ustasına giden yolda, Cathedral of Light'ta.",
+	["Cathedral of Light"] = "Cathedral of Light",
+
+	-- Step 38: Gazin Tenorm
+	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
+	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846} zaten {npc:6173}'da: Cathedral of Light'ta ondan {quest:1787} görevinin son kısmını al.",
+
+	-- Step 39: Duthorian Rall
+	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
+	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}, Cathedral of Light'ta, {npc:6173}'un yanında duruyor.",
+	-- {npc:6171} Duthorian Rall
+	["{npc:6171}: Redemption"] = "{npc:6171}: Redemption",
+
+	-- Step 40: Stormwind
+	-- {zone:1453} Stormwind · {object:28027} Dwarven District
+	["{zone:1453}'s {object:28027}"] = "{zone:1453}'deki {object:28027}",
+
+	-- Step 41: Tram to Ironforge
+	-- {zone:1455} Ironforge
+	["Tram to {zone:1455}"] = "{zone:1455}'a giden tram",
+
+	-- Step 42: Shaman training
+	["Shaman training"] = "Shaman eğitimi",
+	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
+	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453}'de Shaman eğitmeni yok: {object:28027}'ten {area:2257} ile {zone:1455}'a git, {npc:258098} ile eğitim al, sonra tram'la geri dön.",
+
+	-- Step 43: Master Mathias Shaw
+	-- {object:2100} Old Town
+	["Mathias Shaw is at SI:7 in {object:2100}, right beside your Rogue trainer."] = "",
 	-- {npc:332} Master Mathias Shaw · {item:18160} Recipe: Thistle Tea
 	["{npc:332}: Poisons, and {item:18160}"] = "{npc:332}: Poisons ve {item:18160}",
 	-- {quest:2607} The Touch of Zanzil · {npc:7207} Doc Mixilpixil
@@ -168,74 +236,6 @@ return {
 	-- {item:4371} Bronze Tube · {object:2096} Trade District · {npc:5519} Billibub Cogspinner
 	["{item:4371}: the Auction House, {object:2096}; {npc:5519} keeps one and is nearly always sold out"] = "{item:4371}: Auction House, {object:2096}; {npc:5519} de bir tane bulundurur ama neredeyse her zaman tükenmiştir",
 
-	-- Step 30: Elwynn Forest
-	-- {area:94} Raven Hill · {area:87} Goldshire · {zone:1453} Stormwind
-	["North from {area:94} through Elwynn: {area:87} is on the road to {zone:1453}."] = "{area:94}'den Elwynn üzerinden kuzeye: {area:87}, {zone:1453} yolunun üzerinde.",
-
-	-- Step 31: Class trainer
-	["Class trainer"] = "Sınıf eğitmeni",
-	["Your new spells"] = "Yeni büyülerin",
-
-	-- Step 32: Innkeeper Farley
-	-- {quest:69} The Legend of Stalvan · {npc:295} Innkeeper Farley · {area:87} Goldshire
-	["{quest:69}: {npc:295} is in {area:87}'s Lion's Pride Inn; the chest with the letter is upstairs."] = "{quest:69}: {npc:295}, {area:87}'daki Lion's Pride Inn'de; mektubun olduğu sandık üst katta.",
-	-- {item:910} An Undelivered Letter · {object:1560} Storage Chest
-	["{item:910}, from the {object:1560} upstairs"] = "{item:910}, üst kattaki {object:1560}'ten",
-
-	-- Step 33: Caretaker Folsom
-	-- {zone:1453} Stormwind · {npc:297} Caretaker Folsom · {object:1561} Sealed Crate
-	["On into {zone:1453}: {npc:297} (the arrow shows him) takes the letter; the {object:1561} beside him holds the next clue."] = "Devam et, {zone:1453}'e gir: mektubu {npc:297} (ok onu gösteriyor) alır; yanındaki {object:1561} bir sonraki ipucunu içeriyor.",
-	-- {object:1561} Sealed Crate
-	["{object:1561}, beside him"] = "{object:1561}, yanında",
-
-	-- Step 34: Brother Paxton: Rethban Ore
-	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
-	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
-	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:951}, inside {area:24}"] = "",
-	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
-	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
-
-	-- Step 35: Brother Paxton: Return to Kristoff
-	-- {quest:346} Return to Kristoff
-	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
-
-	-- Step 37: Bishop Farthing
-	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
-	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Devam et, {zone:1453}'e gir: {npc:1212}, grifon ustasına giden yolda, Cathedral of Light'ta duruyor. Bir sonraki görevi, uçuşun indiği {area:150}'daki {npc:1217} için.",
-	-- {npc:1212} Bishop Farthing
-	["{npc:1212}, in the Cathedral of Light"] = "{npc:1212}, Cathedral of Light'ta",
-	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
-	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "{area:150}'daki {npc:1217} için ({zone:1437} rehberi)",
-
-	-- Step 38: Gazin Tenorm
-	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
-	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Devam et, {zone:1453}'e gir: {npc:6173} ve {npc:6171}, grifon ustasına giden yolda, Cathedral of Light'ta.",
-	["Cathedral of Light"] = "Cathedral of Light",
-
-	-- Step 39: Gazin Tenorm
-	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
-	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846} zaten {npc:6173}'da: Cathedral of Light'ta ondan {quest:1787} görevinin son kısmını al.",
-
-	-- Step 40: Duthorian Rall
-	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
-	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171}, Cathedral of Light'ta, {npc:6173}'un yanında duruyor.",
-	-- {npc:6171} Duthorian Rall
-	["{npc:6171}: Redemption"] = "{npc:6171}: Redemption",
-
-	-- Step 41: Stormwind
-	-- {zone:1453} Stormwind · {object:28027} Dwarven District
-	["{zone:1453}'s {object:28027}"] = "{zone:1453}'deki {object:28027}",
-
-	-- Step 42: Tram to Ironforge
-	-- {zone:1455} Ironforge
-	["Tram to {zone:1455}"] = "{zone:1455}'a giden tram",
-
-	-- Step 43: Shaman training
-	["Shaman training"] = "Shaman eğitimi",
-	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
-	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453}'de Shaman eğitmeni yok: {object:28027}'ten {area:2257} ile {zone:1455}'a git, {npc:258098} ile eğitim al, sonra tram'la geri dön.",
-
 	-- Step 44: Rogue training
 	["Rogue training"] = "Rogue eğitimi",
 	-- {zone:1453} Stormwind
@@ -244,6 +244,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "{area:492}'nin kuzey yarısındaki her ghoul kaburga düşürebilir: Flesh Eaters ve Bone Chewers (24-27) daha kolay ölür; Plague Spreaders ve Brain Eaters (27-29) da düşürür. Elit {npc:522} mezarların arasında geziniyor: ondan uzak dur.\nDikkat: {npc:948} ölürken {spell:3428} büyüsünü yapar, bu da ek yaratıklar getirir.\nDikkat: İkisi de nadir yaratık olan {npc:503} (31) ve {npc:771} (32) mezarlığın kuzeyinde ve batısında dolaşır, {npc:1200} (32, elit) de batı ucundaki evde durur: onlara bulaşma.",
 	-- ["From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders these graves too, and {npc:771} (32, rare) haunts the west part: keep away from both."] = "28. seviyeden itibaren: Skeletal Raiders, Healers ve Warders, {area:492}'nin batı kısmında, {npc:311}'in kampının hemen doğusunda durur.\nDikkat: Warders 28-29 seviyesinde ve iskeletler birbirine yakın duruyor: tek tek çek.\nDikkat: Elit {npc:522} (35) bu mezarlarda da geziniyor, {npc:771} (32, nadir) de batı kısmında dolaşıyor: ikisinden de uzak dur.",
+	-- ["Head north through Elwynn to {area:1519}; Mathias Shaw is at SI:7 in {object:2100}."] = "Elwynn'den geçerek kuzeye, {area:1519}'e git; Mathias Shaw, {object:2100}'daki SI:7'de.",
 	-- ["On the way west to {npc:311}: Skeletal Fiends and Skeletal Horrors walk the cemetery's southern half, north of {area:94}. {npc:522}, an elite, wanders the graves: keep away from him."] = "Batıya, {npc:311}'e giderken: Skeletal Fiends ve Skeletal Horrors, {area:94}'in kuzeyinde, mezarlığın güney yarısında dolaşır. Elit {npc:522} mezarların arasında geziniyor: ondan uzak dur.",
 	-- ["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside."] = "{npc:511} (26), {area:42}'ın güneyinde, {area:121} yanındaki küçük mahzende saklanıyor; ayna içeride.",
 }

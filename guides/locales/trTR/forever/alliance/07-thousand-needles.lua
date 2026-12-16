@@ -28,7 +28,8 @@ return {
 	["{quest:377}, from your {area:717} run: {npc:270} is in the town hall, beside Commander Althea."] = "{area:717} turundan kalan {quest:377} görevi: {npc:270} belediye binasında, Commander Althea'nın yanında.",
 
 	-- Step 7: Calor
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Rotanın buraya önceki ziyaretinde bunu kaçırdın: şimdi ilk sırada. Kısa sürer ve sonraki görevleri açar.",
+	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}, belediye binasının yanında",
 
@@ -142,5 +143,6 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "Hearthstone ile {area:42}'a dön (bu rehberin başında oraya bağlamıştın): {npc:311}'in kampı {zone:1431}'un en batısında.",
 	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "Plague Spreaders, {area:492}'nin kuzey yarısında dolaşır. Elit {npc:522} mezarların arasında geziniyor: ondan uzak dur.\nSkeletal Raiders, Healers ve Warders mezarlığın batı kısmını, {npc:311}'in kampının hemen doğusunu tutuyor.\nDikkat: Katakomblardaki iskeletler birbirine çok yakın duruyor, bu yüzden kolayca fazladan yaratık çekebilirsin.",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Rotanın buraya önceki ziyaretinde bunu kaçırdın: şimdi ilk sırada. Kısa sürer ve sonraki görevleri açar.",
 	-- ["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}, Scarlet Raven Tavern",
 }

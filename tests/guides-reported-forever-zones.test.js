@@ -493,13 +493,15 @@ test('forever/horde/skyborne/01-zephras-isle.guide: flow review: the village han
 // Negolash steps stay group-only.
 test('forever/alliance/40-50/05-the-hinterlands.guide: final review: Loch Modan once each way, the Sash and Negolash only for the group', { skip }, () => {
 	const bad = goals('forever/alliance/40-50/02-badlands.guide');
+	const bad30 = goals('forever/alliance/30-40/06-badlands.guide');
 	assert.ok(!goals('forever/alliance/40-50/01-stranglethorn-vale.guide').some(({ goal }) => goal.quest === 17), 'no Thelsamar trip on the Stranglethorn guide');
 	assert.equal(bad[at(bad, 'accept 17', is('accept', 17))].step.title, 'Thelsamar', 'Ghak on the Badlands guide\'s opening Thelsamar step, where the flight lands');
 	assert.ok(at(bad, 'accept 17', is('accept', 17)) < at(bad, 'accept 732', is('accept', 732)), 'before the Badlands');
 	assert.match(fs.readFileSync(path.join(__dirname, '..', 'guides', 'forever', 'alliance', '40-50', '01b-riverglades.guide'), 'utf8'), /\n\s+fly "Thelsamar"\n(?![\s\S]*\nstep )/, 'the Riverglades guide ends on the flight to Thelsamar');
+	assert.ok(at(bad30, 'turnin 739', is('turnin', 739)) < at(bad30, 'accept 704', is('accept', 704)), 'Murdaloc finishes at Ironband on 30-40/06-badlands and opens Agmond\'s Fate');
+	assert.ok(!bad.some(({ goal }) => goal.quest === 739), 'no second Loch Modan <-> Badlands bounce for 739 in 40-50/02-badlands');
 	const sb = (what, pred) => bad[at(bad, what, pred)].s;
-	assert.ok(sb('turnin 706', is('turnin', 706)) < sb('turnin 739', is('turnin', 739)), 'the Badlands first, then Ironband');
-	assert.ok(sb('turnin 739', is('turnin', 739)) < sb('urns', (g) => g.t === 'collect' && g.quest === 704), 'Ironband, then the dig');
+	assert.ok(sb('turnin 706', is('turnin', 706)) < sb('urns', (g) => g.t === 'collect' && g.quest === 704), 'the Badlands first, then the Uldaman dig');
 	assert.equal(sb('urns', (g) => g.t === 'collect' && g.quest === 704), sb('mushrooms', (g) => g.t === 'collect' && g.quest === 17), 'urns and mushrooms in one step');
 	assert.ok(sb('turnin 704', is('turnin', 704)) < sb('turnin 17', is('turnin', 17)), 'Ironband on the way back, then Ghak');
 	assert.ok(sb('turnin 17', is('turnin', 17)) < sb('fly Menethil Harbor', (g) => g.t === 'fly' && /Menethil Harbor/.test(g.location || '')), 'before the flight out');
@@ -1032,8 +1034,8 @@ for (const [guide, item, quest, oi, verb] of [
 	['forever/horde/07-ashenvale.guide', 12942, 5151, 1, 'use'], // Hypercapacitor Gizmo: the panther cage key
 	['forever/alliance/50-60/03-winterspring.guide', 12891, 5245, 1, 'use'], // Troubled Spirits of Kel'Theril: Jaron's Pick at each fragment
 	// Portals of the Legion (5581) is skipped in Horde 30-40/04 in v2 (Demon Spirit 37, over-level).
+	// The Flying Machine Airport (1086) left Horde 04-the-barrens when grey chain 1063->1065 was dropped.
 	['forever/horde/50-60/06-silithus.guide', 11570, 4292, 1, 'use'], // The Bait for Lar'korwi: the pheromone mixture on the meat
-	['forever/horde/04-the-barrens.guide', 5638, 1086, 1, 'use'], // The Flying Machine Airport: the Toxic Fogger
 	['forever/horde/50-60/04-azshara.guide', 12807, 5096, 1, 'use'], // Scarlet Diversions: the banner by the tent
 	['forever/alliance/03-darkshore.guide', 15844, 6122, 1, 'use'], // The Principal Source: the sampler at the falls
 	['forever/alliance/50-60/03-winterspring.guide', 12906, 5165, 4, 'use'], // Dousing the Flames of Protection: the water at each brazier

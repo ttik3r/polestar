@@ -389,3 +389,81 @@ fn a_side_trip_s_end_says_nothing_of_the_log_and_is_judged_against_the_leveling_
 	assert_eq!(out["tabs"], 1, "{out}");
 	assert_eq!(out["alone"], json!({ "kept": false, "next": false, "stray": true }), "the leveling route's quests stay, the stray one is listed; {out}");
 }
+
+// #6482: finishing the final step early leaves earlier unskipped steps behind an ended guide;
+// the Guide complete page offers a one-click resume link that calls Engine.ResetProgress and
+// picks back up at the first unfinished step, while a normal end keeps that link hidden.
+#[test]
+fn ending_the_final_step_early_offers_a_resume_link_to_earlier_unfinished_steps_6482() {
+	let out = run(r#"
+		local GF = UI.GuideFrame
+		Polestar.RegisterGuide({ id = "test/early", pack = "test", title = "Early", faction = "Alliance", minLevel = 1, maxLevel = 15, steps = {
+			{ title = "First", goals = { { t = "accept", quest = 71, title = "First Errand", npc = 240, npcName = "Someone", map = 1429, x = 42, y = 35 } } },
+			{ title = "Last", goals = { { t = "accept", quest = 72, title = "Final Errand", npc = 240, npcName = "Someone", map = 1429, x = 42, y = 35 } } },
+		} })
+		E.SetGuide("test/early"); flush(); flush()
+		E.LookAt(2); flush()
+		w.accept(72, {}); flush(); flush()
+		GF.Layout(); flush()
+		local pn, empty = GF.PlayNext, GF.parts.empty
+		local r = {
+			early = {
+				empty = empty:IsShown(),
+				ended = E.GuideEnded("test/early"),
+				endedOpen = E.EndedOpen(),
+				resumeShown = pn.resume():IsShown(),
+				resumeText = plain(pn.resume().Label:GetText()),
+			},
+		}
+		pn.resume():Click(); flush(); flush()
+		GF.Layout(); flush()
+		r.resumed = {
+			empty = empty:IsShown(),
+			ended = E.GuideEnded("test/early"),
+			endedOpen = E.EndedOpen(),
+			live = E.GetLiveStep() or false,
+			resumeShown = pn.resume():IsVisible(),
+		}
+		w.accept(71, {}); flush(); flush()
+		GF.Layout(); flush()
+		r.normal = {
+			empty = empty:IsShown(),
+			endedOpen = E.EndedOpen(),
+			resumeShown = pn.resume():IsShown(),
+			otherShown = pn.other():IsShown(),
+		}
+		emit(r)
+	"#);
+	assert_eq!(
+		out["early"],
+		json!({
+			"empty": true,
+			"ended": true,
+			"endedOpen": true,
+			"resumeShown": true,
+			"resumeText": "Resume earlier steps",
+		}),
+		"{out}"
+	);
+	assert_eq!(
+		out["resumed"],
+		json!({
+			"empty": false,
+			"ended": false,
+			"endedOpen": false,
+			"live": 1,
+			"resumeShown": false,
+		}),
+		"{out}"
+	);
+	assert_eq!(
+		out["normal"],
+		json!({
+			"empty": true,
+			"endedOpen": false,
+			"resumeShown": false,
+			"otherShown": true,
+		}),
+		"{out}"
+	);
+}

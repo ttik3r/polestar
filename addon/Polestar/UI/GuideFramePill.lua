@@ -1,6 +1,7 @@
 -- Super compact's goal bar (UI/GuideFrame.lua): the window drawn bare and each goal of the step on a ground of its
 -- own over the world, edged in the live goal's accent fading to grey across it; the parts around it plain text.
--- The Pill bar switch (ui.minimalPill) rounds that ground into a pill; off, its corners are square.
+-- The Pill bar switch (ui.minimalPill) rounds that ground into a pill; off, its corners are square. With
+-- ui.minimalPanels the Journey and While you're here stand on the same ground, unlit (#6661).
 
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
@@ -13,6 +14,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.PillOn() return GF.Minimal() end
 	-- The goal's ground rounded (ui.minimalPill), else square.
 	function GF.PillRound() return GF.PillOn() and ns.Get("ui.minimalPill") and true or false end
+	-- The Journey and While you're here on a ground of their own (ui.minimalPanels), else plain text on the world.
+	function GF.PanelPill() return GF.PillOn() and ns.Get("ui.minimalPanels") and true or false end
 	-- The window draws no ground of its own while the pills stand on the world: a step's goals. The other states
 	-- (no guide, the guide's end, the step list) keep the window's ground.
 	function GF.PillBare()

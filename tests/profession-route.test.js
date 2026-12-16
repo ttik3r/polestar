@@ -873,3 +873,45 @@ test('Patterned Bronze Bracers sections ensure Coarse Grinding Stone is availabl
 	assert.ok(text.includes('craft 3326 x10'), '95-100 Patterned Bronze Bracers crafts Coarse Grinding Stone when short');
 	assert.ok(text.includes('when !has 3478 x20'), '115-125 Patterned Bronze Bracers catches up Coarse Grinding Stone (x20)');
 });
+
+test('multi-seller recipe check ignores temporary Desolace caravan vendors (#5213)', () => {
+	const { checkRoute } = require('../tools/lib/professions/route');
+	const npc = (name, faction) => ({ name, faction, spawns: { 1453: [[50, 50]] } });
+	const data = {
+		npcs: {
+			10: npc('Trainer A', 'A'),
+			11: npc('Trainer H', 'H'),
+			20: npc('Seller A1', 'A'),
+			21: npc('Seller A2', 'A'),
+			22: npc('Seller H1', 'H'),
+			23: npc('Seller H2', 'H'),
+			12245: npc('Vendor-Tron 1000', 'AH'),
+		},
+		items: {
+			4001: { name: 'Recipe: Roast Raptor', vendors: [20, 21, 22, 23, 12245] },
+			3001: { name: 'Raptor Flesh' },
+		},
+		quests: {},
+		professions: {
+			185: {
+				name: 'Cooking',
+				trainers: { Alliance: [10], Horde: [11] },
+				ranks: [{ name: 'Apprentice', trainers: { Alliance: [10], Horde: [11] } }],
+				materials: {},
+				recipes: [{ spell: 1001, name: 'Roast Raptor', item: 2001, reagents: [{ item: 3001, count: 1 }], learnedAt: 1, recipeItem: 4001, source: 'item' }],
+			},
+		},
+	};
+	const route = {
+		profession: 'Cooking',
+		tools: [],
+		materials: { 3001: ['auction'] },
+		recipes: { 4001: { Alliance: [20, 21], Horde: [22, 23] } },
+		sections: [{ rank: 'Apprentice', from: 1, to: 10, level: 1, teachers: { Alliance: [10], Horde: [11] }, route: [{ from: 1, to: 10, recipe: 1001, count: 9, mats: { 3001: 9 } }] }],
+	};
+	assert.doesNotThrow(() => checkRoute(route, data.professions[185], data));
+	// A non-caravan permanent seller missing from a multi-seller list is still caught.
+	data.npcs[24] = npc('Seller A3', 'A');
+	data.items[4001].vendors.push(24);
+	assert.throws(() => checkRoute(route, data.professions[185], data), /Seller A3 sells it to the Alliance too/);
+});

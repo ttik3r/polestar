@@ -45,6 +45,7 @@ zqrvvl=B93831,A91697,Q256650,Q256627,B91697,A93826,A93825,A93827
 1hpq0ue=B90487,B91754,B91755,A91770,F91770,B91770,A95766
 1jtnamc=Q251320,B90750,A95218,B95218,A94832,B94832,A96077
 1o24udo=Q265895,Q265862,B96622
+1qcbel9=GEverlook,GEverlook,J11118,E1452,E1452,E1452,E1452,E1452,E1452,E1452,E1452,E1452,E1452,RMount Hyjal
 1qqha4d=C97009,B97009
 1skr90u=B93584,B92533,B93407,B92017
 1smj06u=F92169,D93584,D93584,C92533,C92533,C93407,C92017,C92017
@@ -71,6 +72,7 @@ sr6y7q=B83,B91732
 xf1w23=K352,P1313,B1097,A353,A97894,B399
 16utycw=D12,D12,D9,C92909,C92909,C38,C255155,A92910,C92742,C22,C38
 193usip=K352,P1313,B1097,A353,A97894,B399,B1861
+1a7xr16=A96403,A96394
 1b4y97a=A1641,B1641,A1642,B1642,A1643,B1643,A1644,C1644,B1644,A1780,B1780,A1781,B1781,A1786
 1b62coj=A91725,A91723
 1c98hzt=B109,A12,A102,B6285,K523,A153,A92742,A92744
@@ -87,6 +89,8 @@ xf1w23=K352,P1313,B1097,A353,A97894,B399
 1vds9h3=D14,D14,D14,C92747
 1ytctmr=C91732,D91723
 @forever/alliance/03-darkshore
+4ffpj=C1001
+1a903e=B1001,A1002
 1ml4c2=B950,A951
 1zg3zx=B994,A990
 20zw42=C951,D98013,D98013
@@ -95,9 +99,11 @@ xf1w23=K352,P1313,B1097,A353,A97894,B399
 a2gks6=B98394,A98396,B98341,A98404,C98396,C98396,C98396,C98404,C98404,C98404,B98396,A98731,B98404,A98738
 bfziqx=E1439
 d7ekyx=C6123,C6123
+fjitt3=B954,A955,C955,B955,A956,C956,B956,A957,A4723
 h8ahsr=B948,A944
 kx6yya=GRut'theran Village
 lvjdmm=K10897
+nb2f5o=B1002,A1003
 nzapog=M4762,C4762,C6122,A4727,A4725,C1138
 pexsnk=E1439,L18
 pexso9=E1439,L20
@@ -114,7 +120,9 @@ yrg8t3=C982,C982
 10hg7kc=B729,A731,F731
 134j6in=B952
 13gq2qi=F2118,B2118,A2138
+13nrjir=B984,A4761,A985,A965,B2138,A2139,B4811,A4812,B98025,B4761,A4762,B958,B963,B4722,B4723,M4812,C4812,N
 1575kdv=B4731,B4733,B4732,A87760,B4740,A98461,B731,B6123,A6124,B98042,B986,A993,N
+15ybws1=C4681,B4681
 18g7ilw=O4811,F4811
 1937ddv=B985,A986,B4728,B4730,B4727,B4725,B4813,B6122,A6123,B4762,A4763,M12346,C12347,N
 1diw7w5=C986,A98042,A945,F945,A968,F944,B944,A949,B949,A950,C98042
@@ -126,7 +134,6 @@ yrg8t3=C982,C982
 1l0l841=A963,A954,A97914,N,A958,B97894,A982,A984,A965,A2118,A4811,A947,A98025,A983,K3841,A3524,A1138
 1mp9lb2=O957
 1mpc4o8=A4728,A4730
-1olqq22=B94914
 1q6600s=B26,B6121,A6122,A29,C15877,M15877,F29,B29,A272,GAuberdine
 1q77op3=D98013,D98013
 1sn5pd3=B98731,B98738,L20,A98397,GRut'theran Village
@@ -137,6 +144,7 @@ e8463o=B993,A994,F994,D6124
 j615mg=B97926,A6123,A729,N,A4740,A986,A990
 k37vqb=C272,B272,A5061
 q3jobx=A2098,C2098,C2098,C2098,B2098,C15883
+sjoxet=B97926,A6123,A729,N,A4740,B3765,A986,A990,J6737
 134j6md=B994
 168sz43=B993,D6124
 1czpdcj=B97926,A6123,A729,N,A4740,B3765,A986,A990
@@ -146,11 +154,11 @@ q3jobx=A2098,C2098,C2098,C2098,B2098,C15883
 @forever/alliance/03-loch-modan
 16okrr=B35
 62v4k5=A86758,A257
+9elos0=B199,A161
 hb69nr=B142,A155
 xbn668=A104,C104,B104
 12jco9y=A3741,A125,A20,A98387,A118,A120,A127,B65,A132,A129,A92
 12rb9jq=B258,B86758
-134izwi=B199
 1in844h=A86585,D86585
 1lys2e8=D258,C86758,C385,C385
 1ngh7x6=B155,A166,A214
@@ -165,6 +173,7 @@ T0.3.4	Redridge Mountains
 7qwvtc=A126,B150,A91,A180,A34
 8iyygt=I
 8obifi=K2409,A101,A66,J6790,B66,A56,A96139,A164,A165,A163,P3133,A174,B174,A175
+bfziq0=E1429
 bfziqx=E1439
 bfzisl=E1453
 bk5zwz=C127,C150,C92,C92,D98386
@@ -173,6 +182,7 @@ ef5t7g=D226,D226,D245,C101
 fqjh70=I,B97914,A97926,N
 g03r3p=C101,C101
 lzu3rr=K931,B244,A98407,A246,A128
+nk2aa5=B96139,B5,A93,B93,A240,B56,A57,L23,A173
 pjlc5q=K2409,A101,A66,J6790,B66,A56,A96139,A164,A165,A163,A174,B174,A175
 ptzrfh=C125
 ptzrfj=C127
@@ -236,16 +246,16 @@ xnxjnm=B1787,A1788,B1788
 T0.3.4	Ashenvale, Wetlands & Stonetalon Mountains
 T0.3.5	Ashenvale, Wetlands & Stonetalon Mountains
 T0.3.6	Ashenvale, Wetlands & Stonetalon Mountains
-T0.3.7	Ashenvale, Wetlands & Stonetalon Mountains
 T0.3.7.1	Ashenvale, Wetlands & Stonetalon Mountains
 T0.3.7.2	Ashenvale, Wetlands & Stonetalon Mountains
-T0.4.0	Ashenvale, Wetlands & Stonetalon Mountains
+T0.3.7	Ashenvale, Wetlands & Stonetalon Mountains
 T0.4.0.1	Ashenvale, Wetlands & Stonetalon Mountains
-T0.4.1	Ashenvale, Wetlands & Stonetalon Mountains
+T0.4.0	Ashenvale, Wetlands & Stonetalon Mountains
 T0.4.1.1	Ashenvale, Wetlands & Stonetalon Mountains
-T0.4.2	Ashenvale, Wetlands & Stonetalon Mountains
+T0.4.1	Ashenvale, Wetlands & Stonetalon Mountains
 T0.4.2.1	Ashenvale, Wetlands & Stonetalon Mountains
 T0.4.2.2	Ashenvale, Wetlands & Stonetalon Mountains
+T0.4.2	Ashenvale, Wetlands & Stonetalon Mountains
 4ffsd=C1034
 5p5vt=B1025,N,B1034
 12626m=B98191,A98219
@@ -266,6 +276,7 @@ cldphk=B1008
 cldpja=B1024
 gcyg40=A5321,E1439,F5321,H
 gi6h2b=C98283,D275
+gpywnh=K4407,B1056,A1057,B86574
 hi44lx=B1241,A1242,B1242,A1243
 irs0lw=A279,A484,A98197,J1464,N,A463,A98282,A470,B98461,A305
 jgyr6c=B1023,A1024,A1025,N
@@ -294,7 +305,6 @@ zl7ue1=E1440,A78132,B78132,A78133,B78133,A78134,B78134
 16jqlpy=B295,A296
 17j0brt=I,H
 199mbim=A98240,B98197
-19fkuh6=K4407,B1056,B86574
 19o8yx2=A279,A98189,N,A526,J1464,A463,B95737,A98282,A470,A472,A98197,B98189,A98190,A464,B98461,A305,A484
 1b42p2a=B281,A284,B284,A285,B285,A286
 1dqnv85=B463,A98283,A276
@@ -314,20 +324,21 @@ zl7ue1=E1440,A78132,B78132,A78133,B78133,A78134,B78134
 RA637,C98216,B97926,B98216
 T0.3.5	Wetlands, Ashenvale, Ironforge & Stormwind City
 T0.3.6	Wetlands, Ashenvale, Ironforge & Stormwind City
-T0.3.7	Wetlands, Ashenvale, Ironforge & Stormwind City
 T0.3.7.1	Wetlands, Ashenvale, Ironforge & Stormwind City
 T0.3.7.2	Wetlands, Ashenvale, Ironforge & Stormwind City
-T0.4.0	Wetlands, Ashenvale, Ironforge & Stormwind City
+T0.3.7	Wetlands, Ashenvale, Ironforge & Stormwind City
 T0.4.0.1	Wetlands, Ashenvale, Ironforge & Stormwind City
-T0.4.1	Wetlands, Ashenvale, Ironforge & Stormwind City
+T0.4.0	Wetlands, Ashenvale, Ironforge & Stormwind City
 T0.4.1.1	Wetlands, Ashenvale, Ironforge & Stormwind City
-T0.4.2	Wetlands, Ashenvale, Ironforge & Stormwind City
+T0.4.1	Wetlands, Ashenvale, Ironforge & Stormwind City
 T0.4.2.1	Wetlands, Ashenvale, Ironforge & Stormwind City
 T0.4.2.2	Wetlands, Ashenvale, Ironforge & Stormwind City
+T0.4.2	Wetlands, Ashenvale, Ironforge & Stormwind City
 4ffsh=C1038
 1cwk7w=A1016,C12220,C1016,B1016
 1nzau9=A4581
 47yygf=C98216
+bfzisl=E1453
 cldpl6=B1046
 cldqf9=B1140
 cmxcj6=B471,A98072,B286,A98189,B98189,A98190,B289,A290,N
@@ -342,6 +353,7 @@ njv6ch=B98230,A98245,A98300
 r1nt9d=A1274,B293
 skyd2b=B1030,A1045
 ss4ak1=D1045,D1045
+su4m2o=B686,A689
 11vu845=A288,J1464,P1464,B288,A289,A464,A98221,A281,A471,A98208
 12lxzo0=B1022,A1037,B1031
 12nav57=J6738,A1035
@@ -350,9 +362,11 @@ ss4ak1=D1045,D1045
 1371sbn=A288,J1464,P1464,B288,A289,A464,A98221,A98230,A281,A471,A472
 14itza4=C272,B272,A5061,GRut'theran Village
 14og6j0=B1037,A1038
-14y3g6h=A631
 152b8x5=B1046,B98027,B1035
+157ax3o=B1045,A1046,F1046
+17ifeze=D455,D455,F455,B455
 18f1ry1=GAuberdine
+1bruv47=B161,A631
 1eh8gac=B97926,B994,A990
 1g1ybir=J6738,B990,A1035
 1jmrj9a=B464,B98221,A465,B292,A293,B469
@@ -401,6 +415,7 @@ RA98059,C565,C98283,B98059,B98283
 4ffw5=C1078
 b0xgf=B98230,A98300
 18nu6q=B514,A525,A1453,I
+1nww5y=A1132
 1nwx18=A1246
 2au71z=E1439,GAstranaar
 3calch=D505,D505
@@ -414,7 +429,9 @@ bfzirn=E1442
 bfzisl=E1453
 cldr9n=B1245
 dh91rz=E1455,GStormwind
+g0mynx=P2381
 g9wrxd=C98072,C98283,C98245
+gu07in=A690,A1078,A1301
 inx1gz=A98059,B98059
 iw7t5z=C98283,B98283
 n67cy1=E1437,L31
@@ -422,6 +439,7 @@ napuv6=B472,A631,A87491,B87491
 niglk9=A690,A1301
 nswrqc=B98223,A1132
 o3x8e9=C565,H
+su4m2o=B686,A689
 ut3rqn=B269,A270
 yiwf29=A79536,B79536,A690,A1301
 11204r2=B98240,B98230,A98245,A98300
@@ -438,6 +456,7 @@ yiwf29=A79536,B79536,A690,A1301
 1avbtcs=A87318,B87318,B631,A632
 1db00m2=B98072,A290
 1f4uhyw=B98240,B98245
+1is9kub=A659,B98219,A536,J2352,A98071,A98463,A555,A564,K2432,P2381,A505,A92432
 1j282bg=A87491
 1j2y79x=A98230
 1jpsnoz=B293,B269,A270
@@ -448,14 +467,16 @@ yiwf29=A79536,B79536,A690,A1301
 1oltlk9=B98072
 1oltnwj=B98300
 1oltnxg=B98310
-1po1cy4=B472,A631
 1rcp82c=B98313,B514,A707,A525,A1453,I
+1wu9rgq=B472,B161,A631
 1xabrzt=P2381,B510,A512,B505,B511,A514,B555
 1xt43nl=K2432,P2381,A565,A564,A555,A98463,J2352,B647,B98219,A536,A659,A505,A92432
 @forever/alliance/30-40/02-desolace
 4fifs=C1387
 4fj7c=C1459
 1nww6t=A1140
+6m6slv=B1382,A1384
+6oez5w=C1387,C93224,C1384
 ahyfvg=B1465,A1438,A97284,A1387,A93224
 bmgug7=C1738,C65602
 cpibwg=K6706,J11103,B1453,A1458,A1454,A1387,A93224,A1437
@@ -465,10 +486,11 @@ gb5jec=M13892,Q5561,C1459,C1459
 hzjatu=E1443,GAstranaar
 im9ld2=E1443,D5561,C1459
 qmhot6=B1440,B1387,B1459
+rwur77=B1440,B97284,B1387,B93224,B1459,B1455,A1456
+u7zy3s=D1057,D1057,D1057,D1057,B1057
 v1e9he=K6706,J11103,B1453,A1458,A1387,A1437
 v64iit=E1443,D5561,C1459,C1459
 vzhfq5=K6706,J11103,B1453,A1458,A1454,A1437
-xf7b9k=C1387,C93224
 yf5u6h=B1440,B97284,B1387,B1459,B1455,A1456
 ym17ar=C1439,C5741
 1an90ya=B1454,A1455
@@ -503,6 +525,7 @@ p2f1go=C1104,C1110,C1176,C1105,D1175,D1175,D1175
 skyd2b=B1030,A1045
 ss4ak1=D1045,D1045
 sxcdv3=C5475,C1026
+ti659f=B1100,A98155
 tihuzw=B1055,A1029
 whowcn=K4321,B1302,B1264,B1132,H,A1135
 wnapm6=B1110,B1105,B1104,A1106,B1176
@@ -510,6 +533,7 @@ y5xise=B1021,A1031
 12lxzo0=B1022,A1037,B1031
 12nav57=J6738,A1035
 157ax3o=B1045,A1046,F1046
+16bl4r7=K16227,B1178,A1180,B1111,A1112
 19ntnfj=A1284,A1253
 1a9fcbv=B1028,A1055
 1atr1z5=E1440,GAuberdine
@@ -554,7 +578,6 @@ xtyn7a=C577,D192
 xv1fmd=A215,B198,B215,A200,A210,A203,A204
 10pvwxt=B191,A192,A339,A340,A341,A342,B187,A188,B194,A195
 12dnxi2=D191,A635
-134izwa=B191
 134izwh=B198
 134j1ee=B322
 134j37m=B577
@@ -562,6 +585,7 @@ xv1fmd=A215,B198,B215,A200,A210,A203,A204
 14y3c4s=A193
 15su8qj=B1180,A1181,B1040,A1041,K2859,A575,A605,J6807,B98463,A198,A201,A616,A189,N,B616,A578,B1181,H
 15u84iq=K2859,A575,A605,J6807,B98463,A198,A201,A616,A213,A189,N,B616,A578
+16t6ya4=B191,A192
 17ixo8n=B195,B188,F201
 17uigb7=C1738,M65602,M65602,C65602
 19b3fbv=K2859,A575,A605,J6807,B98463,A198,B210,A201,A616,A189,A213,N,B616,A578
@@ -578,6 +602,7 @@ xv1fmd=A215,B198,B215,A200,A210,A203,A204
 1m51f2i=D195
 1m51f2j=D196
 1mfek1u=E1439,GStonetalon Peak
+1nxv1gg=F201,A339,A340,A341,A342,B187,A188,B194,A195
 1ocyigl=E1437,GDarkshire
 1ok2an8=B200,A328
 1spssdn=F201
@@ -595,6 +620,7 @@ ljrmml=B1041,A1042,B1042,A1043
 p441wd=B577,B601,A602,B213,B189,B210,A627,A600,A606,B97331,B97328
 ptzs7w=C205
 ptzs8r=C213
+qg2h4v=B5762,A188,A195
 sc06tj=GDarkshire
 vehfq9=B577,B601,A602,B189,B210,A627,A600,A606,B97331,B97328
 14y3c4r=A192
@@ -611,16 +637,16 @@ RB1392,B565
 T0.3.4	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.3.5	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.3.6	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
-T0.3.7	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.3.7.1	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.3.7.2	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
-T0.4.0	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
+T0.3.7	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.4.0.1	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
-T0.4.1	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
+T0.4.0	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.4.1.1	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
-T0.4.2	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
+T0.4.1	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.4.2.1	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 T0.4.2.2	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
+T0.4.2	Arathi Highlands, Alterac Mountains & Swamp of Sorrows
 kji6v=K2835,A681,B690,A691
 1nwxz8=A1389
 1ywgt3=B647,B505,B510,A512,B511,A514
@@ -658,6 +684,7 @@ zciisl=E1417,F665
 14y3g8b=A651
 168nh20=B665,A666
 19zf5da=B537,P2381,B512,B523,B500,B661,B565,B540,A542,B551,A554,B564
+1gz02us=A500,A505
 1j2ufa5=A93585
 1lmdept=C6196,A1392,C1389
 1owste9=B514,A707,I
@@ -668,9 +695,9 @@ zciisl=E1417,F665
 T0.3.4	Badlands & Desolace
 T0.3.5	Badlands & Desolace
 T0.3.6	Badlands & Desolace
-T0.3.7	Badlands & Desolace
 T0.3.7.1	Badlands & Desolace
 T0.3.7.2	Badlands & Desolace
+T0.3.7	Badlands & Desolace
 4fgjz=C1108
 4fj86=C1466
 fk4z7=GNijel's Point,J11103,B6141,A261,A1466,A93224
@@ -697,9 +724,11 @@ o7ut4u=C5501,D217590,A6134
 ptzwfz=C712
 qq1z16=B1466,B1455,A1467,A1456,B93224,B261,A1052
 wlke93=E1432,GMenethil Harbor
+xcwke2=B738,A739
 zjzqz5=C733,C703,C2500,A739,H,C1108,D739,A709
 zwydhz=GNijel's Point,J11103,B6141,A261,A1466,A1454,A93224
 10atcg8=B711,A712
+134j4pl=B703
 134j4qh=B712
 134j4sh=B738
 16kjsj9=B5741,A6027
@@ -718,6 +747,7 @@ zwydhz=GNijel's Point,J11103,B6141,A261,A1466,A1454,A93224
 1yoi7x0=C5501,A6134
 @forever/alliance/30-40/06b-desolace
 4fj86=C1466
+clds7j=B1384
 wlke93=E1432,GMenethil Harbor
 zwydhz=GNijel's Point,J11103,B6141,A261,A1466,A1454,A93224
 1e65o5v=C1466,C1466
@@ -728,17 +758,19 @@ RB669
 T0.3.4	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.3.5	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.3.6	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
-T0.3.7	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.3.7.1	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.3.7.2	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
-T0.4.0	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
+T0.3.7	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.4.0.1	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
-T0.4.1	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
+T0.4.0	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.4.1.1	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
-T0.4.2	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
+T0.4.1	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.4.2.1	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 T0.4.2.2	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
+T0.4.2	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
+4fgku=C1116
 4figq=C1398
+12rzy2=B669,A670,E1434,GStormwind
 19vshb=H,C1364
 1nwx32=A1266
 26bdj4=B606,A607,B617,A623,B348,B607,A609
@@ -749,6 +781,7 @@ T0.4.2.2	Stranglethorn Vale, Dustwallow Marsh & Swamp of Sorrows
 71277y=B603,A610,J6807,A595
 83cgir=B1219,A1220,B1252,A1259,B1259,A1285,B1285,B1220,A1286,B1222,B1204,A1258
 8fly8l=B627,A622,A2864,A617,B669,A621,H,B603,A610,A2872,J6807,A348,A595
+922zye=B1115,A1116
 9m1pfq=C4056,A624
 bfzip2=E1418
 bfziqo=E1430
@@ -772,6 +805,7 @@ kri605=C705,C611
 kx1n7u=B627,A622,H,B669,A209,A213,H,H
 kxgx7t=E1435,L42
 m1kaor=B606,A607,B587,H,B576,B607,H
+pnkan5=A1114,B1114,A1115
 ptzs8q=C212
 ptzs8r=C213
 ptzvl0=C609
@@ -785,6 +819,7 @@ vzro11=J6740,A1271,B1271,A1477,A1363,B1363,A1364,I,A1448
 ze8j22=B611,H,B209,B621,H,B600,B609,A2864
 108e5ix=E1455,GThelsamar
 10h8u7j=B733,A706
+10xfwxw=B1116,H
 12kx1tl=E1431,GStormwind
 12uy3jz=A1284,A1253,A1252
 1322box=B600,A2864,B97048
@@ -820,12 +855,14 @@ ze8j22=B611,H,B209,B621,H,B600,B609,A2864
 1se6gda=B627,A622,A617,B669,A209,A621,H,B603,A610,J6807,A595
 1tvn7zt=F1265,C1204
 1uic69e=E1434,GDarkshire
+1x3bp9u=GGadgetzan,B1112,A1114,B1114,A1115
 1x4lsbz=A1219,A1218,B1218,A1206
 1xzoh4z=J6272,B1260,A1204,P4897
 1yhazsw=J6740,B212,A1271,B1271,A1477,A1363,B1363,A1364,I,A1448
 @forever/alliance/40-50/01b-riverglades
 RA94885,A95267,A96081
 47wnea=C95267
+47wtbu=C95986
 avb3lc=A94857,D94614,D94614,C94842,C94842,C94923,C94842
 d6bc9a=F95642,D95643,D95643,C94879,D94877,D94877,D94877,C94961,C94881,C266148,A94885
 oavihn=B94885,A94887
@@ -849,28 +886,33 @@ zusnw2=K257087,A95943,A95156,B95148,A94613,A94877,A94881,A94879,A95330,J257595
 T0.3.4	Badlands & The Hinterlands
 T0.3.5	Badlands & The Hinterlands
 T0.3.6	Badlands & The Hinterlands
-T0.3.7	Badlands & The Hinterlands
 T0.3.7.1	Badlands & The Hinterlands
 T0.3.7.2	Badlands & The Hinterlands
-T0.4.0	Badlands & The Hinterlands
+T0.3.7	Badlands & The Hinterlands
 T0.4.0.1	Badlands & The Hinterlands
-T0.4.1	Badlands & The Hinterlands
+T0.4.0	Badlands & The Hinterlands
 T0.4.1.1	Badlands & The Hinterlands
-T0.4.2	Badlands & The Hinterlands
+T0.4.1	Badlands & The Hinterlands
 T0.4.2.1	Badlands & The Hinterlands
 T0.4.2.2	Badlands & The Hinterlands
-T0.4.3	Badlands & The Hinterlands
+T0.4.2	Badlands & The Hinterlands
 T0.4.3.1	Badlands & The Hinterlands
-T0.4.4	Badlands & The Hinterlands
+T0.4.3	Badlands & The Hinterlands
 T0.4.4.1	Badlands & The Hinterlands
 T0.4.4.2	Badlands & The Hinterlands
-T0.4.5	Badlands & The Hinterlands
+T0.4.4	Badlands & The Hinterlands
 T0.4.5.1	Badlands & The Hinterlands
 T0.4.5.2	Badlands & The Hinterlands
+T0.4.5	Badlands & The Hinterlands
+1nww63=A1137
+2fpfil=D739,D739,C1108,C97617,C97617
 3xss5f=D739,D739
 5ozs2l=D739,D739,C97617
+6nq2gt=A667,F667,B667
+aiujby=GSouthshore
 bbohvr=B1287,B1258
 bfzipw=E1425
+cldqbt=B1108
 qseqpj=B705,H
 rgnfwn=K8018,B1449,A1450,B1450,A1451,A2988,A2880,J7744,A2877
 u8ejcp=K8018,B1449,A1450,B1450,A1451,A2988,A2880,J7744
@@ -878,13 +920,14 @@ vmj650=B623,B1287,A1288,B1288
 108e5ix=E1455,GThelsamar
 134j3x8=B625
 137v2a0=O2988,O2988,C2880,O2988
-13bo4qr=B1052,H
 14rg8zt=B1108,A1137,B703,B705,H
+1ar7ycg=B670,A667,F667,B667
+1axux4j=B739,A704
+1b4b5kw=E1432,GRefuge Pointe
 1byezcn=B2880,A2881,B2988,H
 1e8x0lq=B2880,B2988,H
 1flwtqk=B1451,A1452
-1k11ixz=E1432,GSouthshore
-1olrgaa=B95786
+1olsyq5=B97617
 1qelt49=B2880,A2881,B2988,H,A2989
 1ufvatk=K8018,B1449,A1450,B1450,A1451,A2988,A2880
 1w1epsa=B623,B1287,A1288,B1288,B1258
@@ -892,13 +935,16 @@ vmj650=B623,B1287,A1288,B1288
 @forever/alliance/40-50/03-feralas
 RA2767,F2767,B2766
 4fj75=C1452
+4k81l=C7733
 4fznf9=H
 8npifp=B2870,A2871,B2871,B2982,B4127,A4129,B4129,A4130,B4130,A4131,B2821,H
 9gj221=C1452,C1452,C7733
 a538c1=C1452,C7733
+clihtf=B7733
 gayj4b=H,B7733,B7735
 k2ft9f=B4127,A4129,B2821,A7733,B4129,A4130,B4130,A4131,B2982,B2870,A2871,B2871
 l4gell=C7721,C7003,M7003
+xh9ukk=K8019,B95219,A2821,A2866,J7736,A4124,B4124,A4125,A2939,A2982
 yxhglc=A7003,A7721
 1b8jllk=B7003,B7721,H,H
 1dxafuq=C18969,A7735
@@ -906,30 +952,31 @@ yxhglc=A7003,A7721
 1lb2vab=B2870,A2871,B2871,B2982,B4127,A4129,B4129,A4130,B4130,A4131,B2821,A7733
 1ugl5o7=C1452,C7733,L44
 1wlwmwc=B4127,A4129,B2821,A7733,B4129,A4130,B4130,A4131,B2982
+1x72fho=B2982,B4127,A4129,B4129,A4130,B4130,A4131,B2821,A7733
 1xqwhkk=K8019,A2821,A2866,J7736,A4124,B4124,A4125,A2939,A2982
 @forever/alliance/40-50/04-tanaris
 RB2876
 T0.3.4	Tanaris
 T0.3.5	Tanaris
 T0.3.6	Tanaris
-T0.3.7	Tanaris
 T0.3.7.1	Tanaris
 T0.3.7.2	Tanaris
-T0.4.0	Tanaris
+T0.3.7	Tanaris
 T0.4.0.1	Tanaris
-T0.4.1	Tanaris
+T0.4.0	Tanaris
 T0.4.1.1	Tanaris
-T0.4.2	Tanaris
+T0.4.1	Tanaris
 T0.4.2.1	Tanaris
 T0.4.2.2	Tanaris
-T0.4.3	Tanaris
+T0.4.2	Tanaris
 T0.4.3.1	Tanaris
-T0.4.4	Tanaris
+T0.4.3	Tanaris
 T0.4.4.1	Tanaris
 T0.4.4.2	Tanaris
-T0.4.5	Tanaris
+T0.4.4	Tanaris
 T0.4.5.1	Tanaris
 T0.4.5.2	Tanaris
+T0.4.5	Tanaris
 4fj75=C1452
 4fmm5=C1878
 4gcky=C2641
@@ -948,9 +995,11 @@ cldpka=B1037
 clenap=B2781
 clfez6=B3763
 fjs25p=B2781,B10,A110,B110,A113,B113,A162
+ggfr2b=B992,A82
 gk40xq=B5863,B2605,A2606,B3362,B2606,A2641,B82,A10
 hdgb5z=B2769,B1137,A1190,B1191,B1190,A1194,B1194
 js3b7o=B2873,H,B2875,B8366,B8365
+jxmckq=B2864,A3362,A992,K7823,A2605,A1690,A1707,J7733,A5863,A97536,B2941,A2944,A3022
 m7hpyf=B2864,A3362,A992,K7823,A2605,A1690,A1707,J7733,A5863,A3022
 npe9mq=A3161,C3161,B3161
 oskg4z=B2873,A2874,B2875,B8366,B8365
@@ -970,6 +1019,7 @@ yizqdj=E1446,GAuberdine
 1e3u5kp=A2989,A2877
 1epu6zs=E1438,GAuberdine
 1exfpdp=A3161,B3445,A3444,C3161,B3161
+1gfdv9s=B88807,B88857,A88809,A88821,A92345,B89001,A89013
 1h9ptc7=A8365,A2875,A2781,A8366,A97530,B2872,A2873
 1hm4th9=B2769,B1137,A1191,B1191
 1i8ivdl=B1707,A1878,B1690,A1691
@@ -984,15 +1034,16 @@ RA836,A8552,F836,B2767,B485,B836,B8553
 T0.3.4	The Hinterlands, Blasted Lands & Loch Modan
 T0.3.5	The Hinterlands, Blasted Lands & Loch Modan
 T0.3.6	The Hinterlands, Blasted Lands & Loch Modan
-T0.3.7	The Hinterlands, Blasted Lands & Loch Modan
 T0.3.7.1	The Hinterlands, Blasted Lands & Loch Modan
 T0.3.7.2	The Hinterlands, Blasted Lands & Loch Modan
-T0.4.0	The Hinterlands & Blasted Lands
+T0.3.7	The Hinterlands, Blasted Lands & Loch Modan
 T0.4.0.1	The Hinterlands & Blasted Lands
-T0.4.1	The Hinterlands & Blasted Lands
+T0.4.0	The Hinterlands & Blasted Lands
 T0.4.1.1	The Hinterlands & Blasted Lands
+T0.4.1	The Hinterlands & Blasted Lands
 13uc4c=B2874,A609,A604,A617,A621
 16okpz=B17
+1nww49=A1117
 1nwy01=A1395
 1nykqq=A3763
 1nykqr=A3764
@@ -1049,14 +1100,17 @@ sdwma=D7727
 1o1nk8=A7729
 31bkah=O3463,O3463,O3463,O3463
 bfziqq=E1432
+c9scle=A3448,B3368,A3371,A4512
+clfbn1=B3371
 clfbn7=B3377
 clfcfh=B3452
+lpobh4=GNethergarde Keep
 sgz5t1=C4449,B4451,B4449,H
 sl0ky2=K2941,A7722,A7727,A7724,A7723,A7729,A7728
 w00wmo=C3442,C3442,D7723
 y72hk4=D7729,D7729,C3443,C7728,C11818,A4451,C7728
 108e5ix=E1455,GThelsamar
-18096xq=A3448,B3368,A4512
+130nyui=E1455,GThorium Point
 198dqni=F3367,B3367,A3368
 1ba0gcv=D7729,D7729
 1cq2t65=A4449,A3367
@@ -1072,16 +1126,16 @@ y72hk4=D7729,D7729,C3443,C7728,C11818,A4451,C7728
 T0.3.4	Un'Goro Crater
 T0.3.5	Un'Goro Crater
 T0.3.6	Un'Goro Crater
-T0.3.7	Un'Goro Crater
 T0.3.7.1	Un'Goro Crater
 T0.3.7.2	Un'Goro Crater
-T0.4.0	Un'Goro Crater
+T0.3.7	Un'Goro Crater
 T0.4.0.1	Un'Goro Crater
-T0.4.1	Un'Goro Crater
+T0.4.0	Un'Goro Crater
 T0.4.1.1	Un'Goro Crater
-T0.4.2	Un'Goro Crater
+T0.4.1	Un'Goro Crater
 T0.4.2.1	Un'Goro Crater
 T0.4.2.2	Un'Goro Crater
+T0.4.2	Un'Goro Crater
 453gy=A4504,B2941
 4h2ms=C3444
 4h63d=C3881
@@ -1131,6 +1185,7 @@ xxyz1e=B2641,A2661,B2661,A2662,B2662
 1o6bky3=E1447,L50
 1ogzffr=C4141,C4503
 1pg7oc2=C2605,D3362,D3362
+1ptyklk=B1117,B1187,A1188
 1qf20ol=E1449,L49
 1qf20p9=E1449,L50
 1rg7ctd=C4291,A3844,B3844,A3845,C3845,C3845,C3845
@@ -1142,24 +1197,24 @@ xxyz1e=B2641,A2661,B2661,A2662,B2662
 T0.3.4	Burning Steppes & Azshara
 T0.3.5	Azshara, Western Plaguelands & Burning Steppes
 T0.3.6	Azshara, Western Plaguelands & Burning Steppes
-T0.3.7	Azshara, Western Plaguelands & Burning Steppes
 T0.3.7.1	Azshara, Western Plaguelands & Burning Steppes
 T0.3.7.2	Azshara, Western Plaguelands & Burning Steppes
-T0.4.0	Azshara, Western Plaguelands & Burning Steppes
+T0.3.7	Azshara, Western Plaguelands & Burning Steppes
 T0.4.0.1	Azshara, Western Plaguelands & Burning Steppes
-T0.4.1	Azshara, Western Plaguelands & Burning Steppes
+T0.4.0	Azshara, Western Plaguelands & Burning Steppes
 T0.4.1.1	Azshara, Western Plaguelands & Burning Steppes
-T0.4.2	Burning Steppes, Blasted Lands & Azshara
+T0.4.1	Azshara, Western Plaguelands & Burning Steppes
 T0.4.2.1	Burning Steppes, Blasted Lands & Azshara
 T0.4.2.2	Burning Steppes, Blasted Lands & Azshara
-T0.4.3	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
+T0.4.2	Burning Steppes, Blasted Lands & Azshara
 T0.4.3.1	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
-T0.4.4	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
+T0.4.3	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
 T0.4.4.1	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
 T0.4.4.2	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
-T0.4.5	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
+T0.4.4	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
 T0.4.5.1	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
 T0.4.5.2	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
+T0.4.5	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
 4h4d1=C3661
 4imwm=C5534
 4kvme=C8252
@@ -1183,6 +1238,7 @@ T0.4.5.2	Western Plaguelands, Burning Steppes, Blasted Lands & Azshara
 5q8bzw=A3501,C3501,B3501
 6nmami=E1422,GLakeshire
 7yq29r=C3449,L50,C3449,L50
+8ds4cf=E1455,GAerie Peak
 8h8bj6=K12596,A5092
 8lp841=E1455,GMorgan's Vigil
 99s5rk=E1416,A96797
@@ -1220,6 +1276,7 @@ v6lr49=A2521,B2521
 vtktal=N
 yg7ty1=C3449,C3449,C3449
 yjj3fu=B5535,B5536
+yl3yyr=E1425,GNethergarde Keep
 zplpih=B5092,A5215,B5215,A5216
 zvl82q=B162,A4493
 12f4wyc=B88807,B88857,A88809,A92345,B89001
@@ -1254,6 +1311,7 @@ zvl82q=B162,A4493
 1sv1goj=C4283,C3824
 1vqqh8n=O3701,C4726,C4283,M4726,C4296
 1ws2c03=D3823,D3823,D3823,L51
+1xd931b=M2944
 1xg6w95=B96811,A96799,B96799,A96812,B87295
 1xwtrjq=A88807,A89001
 1ydz646=E1457,B92345
@@ -1262,16 +1320,16 @@ zvl82q=B162,A4493
 T0.3.4	Felwood
 T0.3.5	Felwood
 T0.3.6	Felwood
-T0.3.7	Felwood
 T0.3.7.1	Felwood
 T0.3.7.2	Felwood
-T0.4.0	Felwood
+T0.3.7	Felwood
 T0.4.0.1	Felwood
-T0.4.1	Felwood
+T0.4.0	Felwood
 T0.4.1.1	Felwood
-T0.4.2	Felwood, Winterspring & Feralas
+T0.4.1	Felwood
 T0.4.2.1	Felwood, Winterspring & Feralas
 T0.4.2.2	Felwood, Winterspring & Feralas
+T0.4.2	Felwood, Winterspring & Feralas
 3t54p=D5155,D5155,D5155,D5155,C13140,A5202,B5202,A5203,L52
 4hrqj=C4101
 4hv4h=C4512
@@ -1321,28 +1379,32 @@ xrxrif=B8460,A8462,A8466,B8466
 T0.3.4	Winterspring & Eastern Plaguelands
 T0.3.5	Winterspring & Eastern Plaguelands
 T0.3.6	Winterspring & Eastern Plaguelands
-T0.3.7	Winterspring & Eastern Plaguelands
 T0.3.7.1	Winterspring & Eastern Plaguelands
 T0.3.7.2	Winterspring & Eastern Plaguelands
-T0.4.0	Winterspring & Eastern Plaguelands
+T0.3.7	Winterspring & Eastern Plaguelands
 T0.4.0.1	Winterspring & Eastern Plaguelands
-T0.4.1	Winterspring & Eastern Plaguelands
+T0.4.0	Winterspring & Eastern Plaguelands
 T0.4.1.1	Winterspring & Eastern Plaguelands
-T0.4.2	Tanaris, Un'Goro Crater, Felwood & Winterspring
+T0.4.1	Winterspring & Eastern Plaguelands
 T0.4.2.1	Tanaris, Un'Goro Crater, Felwood & Winterspring
 T0.4.2.2	Tanaris, Un'Goro Crater, Felwood & Winterspring
-T0.4.3	Winterspring, Felwood, Tanaris & Un'Goro Crater
+T0.4.2	Tanaris, Un'Goro Crater, Felwood & Winterspring
 T0.4.3.1	Winterspring, Felwood, Tanaris & Un'Goro Crater
-T0.4.4	Winterspring, Felwood, Tanaris & Un'Goro Crater
+T0.4.3	Winterspring, Felwood, Tanaris & Un'Goro Crater
 T0.4.4.1	Winterspring, Felwood, Tanaris & Un'Goro Crater
 T0.4.4.2	Winterspring, Felwood, Tanaris & Un'Goro Crater
-T0.4.5	Winterspring, Felwood, Tanaris & Un'Goro Crater
+T0.4.4	Winterspring, Felwood, Tanaris & Un'Goro Crater
 T0.4.5.1	Winterspring, Felwood, Tanaris & Un'Goro Crater
 T0.4.5.2	Winterspring, Felwood, Tanaris & Un'Goro Crater
+T0.4.5	Winterspring, Felwood, Tanaris & Un'Goro Crater
+T0.5.0.1	Winterspring, Felwood, Un'Goro Crater & Azshara
+T0.5.0.2	Winterspring, Felwood, Un'Goro Crater & Azshara
+T0.5.0	Winterspring, Felwood, Un'Goro Crater & Azshara
 4hst2=C4292
 4htf1=C4301
 4iiu0=C5086
 4iiu1=C5087
+4imwm=C5534
 4jaem=C6021
 sc8xg=D5211
 1nze7c=A4984
@@ -1353,11 +1415,14 @@ sc8xg=D5211
 1o4scs=B4809,B3783,A977
 1xmdu4=E1437,GSouthshore
 2jbx1w=B5601,A5149
+3spd8b=M5165,O5165,M5165,O5165,M5165,O5165,M5165,O5165,C13140,C11515
 4fznf9=H
 5ddxij=B5082,B5083,A5084
 5uzqdw=B5142,A5149
 65e454=K16227,A4502
+6d4arb=B3942,A4084
 76hq1a=O4287,C3881
+7tpyb3=E1413,GAstranaar
 8iyygt=I
 90vl8p=D8464,D8464
 b0mw3h=C4864,C4864
@@ -1374,7 +1439,10 @@ clgslv=B5087
 clgu3s=B5211
 clgu6k=B5242
 clgv4k=B5385
+clgwog=B5534
+clgzbq=B5882
 clj74j=B8471
+dm2opc=B86746,A86752
 dx3ggt=B980,H,B5085,A5086
 fxc735=B5165,B5203,A5204
 g87w5a=B4301,B4292
@@ -1383,7 +1451,6 @@ ivftjd=M5165,O5165,M5165,O5165,M5165,O5165,M5165,O5165,C13140,C11515,A5202,B5202
 kjhnjg=E1452,L55
 kufxr6=B4491,B3882,B3883,B3881,B4285,B4287,B4288,A4321,B4321
 lptmuy=K11138,J11118,A5601,A6028,A6030,B4808,A4809,A6603,A3783,C978
-mlzah3=E1413,GGadgetzan
 mu8cbr=K12617,J16256,B5241,A5211,B6030,B5503,A6021
 muryev=B5149,A5152,A5241
 nbckk1=D8464,D8464,D8464
@@ -1401,6 +1468,8 @@ vj1uzg=D5082,D5082,D5082
 wq57d0=O4285,D4501,D4501
 xg1g4v=C5510,C5509
 y0b6mo=J11118
+yo49w3=D88812,D88812
+10ih0rj=GGadgetzan
 11siioy=B8465,A8464
 11yu5i0=B3908,A3909,B6603,A5082
 124s1aj=D5211,C12840,C12841
@@ -1419,6 +1488,7 @@ y0b6mo=J11118
 19ltwqz=A4492,A4501,B3914,A3941,B3941,A3942,A4285,A4243
 19x4ffg=E1452,GTheramore
 1a75pew=C12771,A5083,D8464,D8464,C6031,C20742,A8471
+1bes2mc=B5159,A5165,A5249
 1bqvivd=A6031,B6031
 1c6faj4=D5242,D5242,C5242
 1dl9tql=K11138,A6028,A6030,B4808,A4809,A6603,A3783
@@ -1432,6 +1502,7 @@ y0b6mo=J11118
 1mqjc2r=C12771,A5083,D5082,D5082,D5082,D8464,C6031,C20742,A8471
 1ms02o4=B4861,A4863,B4863,A4864
 1n8yqvh=C5245,C5245,C5245
+1nars7n=B3601,A5534,D86746,D86746,D86746
 1nfidpf=E1446,GRatchet
 1npqcwr=E1449,F4491
 1ogxt3s=C12771,A5083,D5082,D5082,D5082,D8464
@@ -1454,24 +1525,24 @@ RA211,A5781,C211,C5781,B211
 T0.3.4	Western Plaguelands, Eastern Plaguelands & Feralas
 T0.3.5	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
 T0.3.6	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
-T0.3.7	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
 T0.3.7.1	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
 T0.3.7.2	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
-T0.4.0	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
+T0.3.7	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
 T0.4.0.1	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
-T0.4.1	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
+T0.4.0	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
 T0.4.1.1	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
-T0.4.2	Western & Eastern Plaguelands
+T0.4.1	Western Plaguelands, Eastern Plaguelands, Feralas, Un'Goro Crater & Silithus
 T0.4.2.1	Western & Eastern Plaguelands
 T0.4.2.2	Western & Eastern Plaguelands
-T0.4.3	Western & Eastern Plaguelands
+T0.4.2	Western & Eastern Plaguelands
 T0.4.3.1	Western & Eastern Plaguelands
-T0.4.4	Western & Eastern Plaguelands
+T0.4.3	Western & Eastern Plaguelands
 T0.4.4.1	Western & Eastern Plaguelands
 T0.4.4.2	Western & Eastern Plaguelands
-T0.4.5	Western & Eastern Plaguelands
+T0.4.4	Western & Eastern Plaguelands
 T0.4.5.1	Western & Eastern Plaguelands
 T0.4.5.2	Western & Eastern Plaguelands
+T0.4.5	Western & Eastern Plaguelands
 4fglr=C1126
 4hqzy=C4041
 4hst2=C4292
@@ -1574,11 +1645,16 @@ q5ptjj=B5220,A5222,A5533,B5533,A5537
 qh2jh6=B5217,A5219,B5097,A211
 qrad0r=B4142,C3909
 rl37ng=A6024,C5781
+s103na=E1438,GAstranaar
 s6xqtp=C8278,D8281,C8278,C8278
 s7wqel=A4292,A4289
 syxbtm=B974,A980
+syzs80=A5163,M5163
+w4f76o=B4441,A4442,B4442,H
 wxtb03=B4971,A4972,B5154,A5210
 x948gc=A8277,J15174,A8280
+xgbaps=B4906,B939,A4441
+xni2aq=B5084,A5085,C87346,B87346
 y6yrwp=A5401,B5401
 y9y52a=C4289,C4289,C4289
 yn3vfn=A8275,B3461,B4512,H,A7261,C2592,C4306,C4338,B7807,B7808,B7809,C14047,B7811,C2592,C4306,C4338,B7802,B7803,B7804,C14047,B7805,I
@@ -1610,6 +1686,7 @@ yvcez4=K15177,A8277,A8280
 1biuoxh=B1126,A6844
 1c0u3rw=B6184,A6185
 1c4yg7w=C5403,D4984
+1c6faj4=D5242,D5242,C5242
 1e9ke9x=B4493,A4496,M5163,D5163,B5538,A5801,A4504
 1epu6zs=E1438,GAuberdine
 1g1ieeq=GChillwind Camp,A5092,A5402,A5403
@@ -1637,6 +1714,7 @@ yvcez4=K15177,A8277,A8280
 1nmb4ce=D5543,D5542
 1npqcwr=E1449,F4491
 1nzhs9g=D5092,C5402,D5092
+1obusr1=B977,A5163,M5163
 1ol3i6l=B87492
 1q3yw1p=E1444,GTheramore
 1q87mrf=C4504,C4289,C4289,C4289
@@ -1653,8 +1731,10 @@ yvcez4=K15177,A8277,A8280
 1ugcpz7=E1437,GIronforge
 1v7ii2r=B4291,A4292,A4289
 1v8ttgs=C5219,B5219,A5220
+1vgfu9e=D5204,B5204,A5385
 1w7o8py=C12738,B5059,C12739,B5060
 1whm1wt=C6164,B6164
+1wny35l=C4441,B4508,A4510,B4510
 1x9srgo=K12617,B5241,H,B5210,A5181,B6030,A5281,H
 1y1niu6=B6185,A6186
 1ygmhtq=B3781,B4986,I,I,A3785,B3785,B6761,B3803,A6762
@@ -1663,13 +1743,13 @@ yvcez4=K15177,A8277,A8280
 T0.3.4	Silithus, Felwood, Winterspring & the Plaguelands
 T0.3.5	Silithus, Felwood, Winterspring & the Plaguelands
 T0.3.6	Silithus, Felwood, Winterspring & the Plaguelands
-T0.3.7	Silithus, Felwood, Winterspring & the Plaguelands
 T0.3.7.1	Silithus, Felwood, Winterspring & the Plaguelands
 T0.3.7.2	Silithus, Felwood, Winterspring & the Plaguelands
-T0.4.0	Silithus, Felwood, Winterspring & the Plaguelands
+T0.3.7	Silithus, Felwood, Winterspring & the Plaguelands
 T0.4.0.1	Silithus, Felwood, Winterspring & the Plaguelands
-T0.4.1	Silithus, Felwood, Winterspring & the Plaguelands
+T0.4.0	Silithus, Felwood, Winterspring & the Plaguelands
 T0.4.1.1	Silithus, Felwood, Winterspring & the Plaguelands
+T0.4.1	Silithus, Felwood, Winterspring & the Plaguelands
 4hqwe=C4005
 4iiu0=C5086
 4imvs=C5527
@@ -1717,6 +1797,7 @@ clg2i4=B4261
 clg7ht=B4842
 clg7jp=B4864
 clgslv=B5087
+clgte6=B5163
 clgua7=B5281
 clh02a=B5941
 clhk6j=B6024
@@ -1770,6 +1851,7 @@ y0e9p2=J15174
 yfonxo=C5225,B5225,A5226,C5168
 10pdk4s=C6185,C6185,C6185,F6185
 11as6u8=B5781,A5845
+11fb5xt=GEverlook
 11g2v29=GRatchet,B4502,C3444
 14cl3cl=B4508,A4510,B4510,B4902
 14csuc9=B5801,A5803,B6184,A6185,B5903,A5904,A5225
@@ -1801,12 +1883,14 @@ yfonxo=C5225,B5225,A5226,C5168
 1nlkvqw=M4507,C4507
 1olpu3p=B93406
 1ph2bba=B5022,A5048,B5048,A5050
+1pvwbre=E1452,GGadgetzan
 1q5cij3=B5527,B6845
 1qeelzf=K15177,A8277,B8275,A8280,A9415,A8284,A8318
 1qgfby9=B5904,A6389
 1rc71e6=B4512,A4513
 1ugcpz7=E1437,GIronforge
 1uiyk2u=C21383,C5087
+1xdb7jv=M5163
 1xvksne=E1453,GSouthshore
 1yd1fmg=B5084,A5085
 1yefim7=B6389,B6185,H,B5803,A5505,B5505
@@ -1958,6 +2042,7 @@ civ7ea=D52
 iext2x=B239,A109,A11,A91738,B91738
 keefq8=C91733,D52,D52,C88,C91733,C91733
 lgxphs=A91736,B91736,C247824
+md780e=B6,B21,B91741,A54,A96627,I,A5623,B3905
 qb53ux=B91752,A91758,B91758,A91772,O91772
 qm1h05=C88
 rb664e=D94792,B94792,A94863,D94863,B94863,A94864,D94864,B94864,A94793,B94793
@@ -2048,13 +2133,17 @@ cgcdtf=J6737,A983,B3524,A4681,A4811,B1141
 e232t7=E1453,K352
 e3ovq3=A40,B40,A35
 grvast=E1439,F984
+jak31o=B985,A965,B4813,B2138,A2139,A947,B4762,A97914,N,B4728,B4725
 mqmeyy=B985,B4813,N,B4728
 ocvl0u=B2118,B4811,A4812,B98025,B4722,B4723,M4812,C4812,N
+rbsqfh=B958,B984,A985,A4761,A982
 s48kc6=J6737,A983,A4811,B1141
+uns30z=B2118,A2138,B4811,A4812,B98025,B4722,B4723,B4761,A4762,M4812,C4812,N
 vtktal=N
 w2uze4=B958,B984,A985
 x1ssla=O957,D2138
 12438xf=E1453,K352,B97220,A97222,O97222,B97222
+13vqb7n=A4763,M12346,C12347
 14y3dtg=A399
 18g7ilw=O4811,F4811
 1kbqyk4=E1439,F2118
@@ -2094,7 +2183,7 @@ aus1r=B848,B872,B867,A875,B881,A905,A4921,A899,J3934,B870,A877
 2hs9ci=J7714,B882,A907,A6382,B1823,A1824,B1511,A1515,B5052,B883
 2i7jbp=D871,D871,C5041,D871,E1413,C903
 38it41=B880,A3301,B875,A876
-4u8l1g=E1456,GRatchet
+47y50o=C97003
 5q8t0d=B903,A881,J3934,B848,B872,B867,A875,A4921,A899,B870,A877
 82e6bb=B1824,A1825,B913
 8lliyb=O905,O905,O905
@@ -2125,6 +2214,7 @@ ptzxey=C867
 ptzxez=C868
 ptzxgl=C880
 qyqs35=B902,A1483,A3921,A891,N
+rr5nzs=B1062,A1063,B6629,B6523,A6401,H
 s4st9c=B887,B895,A890,B97253,B890,A892,B892,A888
 sa5uel=C851,O877,D6129
 v965b0=B907,A913,B884
@@ -2152,6 +2242,7 @@ zma1b7=A858,C865
 16mof66=B1524,A1525
 17prid4=C6127,B6127,A6128,P3490
 186p1oq=B896,B863,B865,N
+195z8li=B869,A3281,A853,B881,A905,B875,A876,A6541
 1aicgsv=B903,A881,B848,B872,B867,A875,A4921,A899,B870,A877
 1amlaoe=E1413,C845
 1b05ek7=GThunder Bluff,I
@@ -2164,7 +2255,6 @@ zma1b7=A858,C865
 1h9y44b=B877,A880
 1htdvzv=B95774,B868
 1hwmsrn=C30,B30,A31,B6129,A6130
-1j5k9a0=B1062,B6629,B6523,A6401,H
 1jstarr=B844,A845,B869,A3281
 1lmq4zp=D871,D871,D871,C5041
 1m51kwb=D871
@@ -2175,6 +2265,7 @@ zma1b7=A858,C865
 1qs1nnp=D872,D872,C872,C1525
 1r2n97l=B880,B95774,B868
 1sn7m1l=A840,B99051
+1sw7lg1=B880,B95774,A868
 1t1et8w=B840,A842,B809,B1498,A1502
 1tgf1ed=C855,F870,C848
 1tq84ol=GThunder Bluff,I,A98340
@@ -2229,12 +2320,14 @@ RA1195,B883,B884,B885
 T0.3.4	The Barrens
 4fmhg=C1824
 hi72i=B98405,A98342,B98341,A98404,C98342,C98342,C98342,C98404,C98404,C98404,B98342,A98739,B98404,A98738
+1nwvei=A1064
+1nwvge=A1086
 1nwytb=A1483
 1nwzh2=A1510
+1wpaa2=B1063,A1064
 20hky3=D98093,B98093
 2xxdc0=B95774,B906,B868
 3griwu=A95494,A95507
-3wshjq=B843,A846
 429fzi=C15883
 46ayx1=B899,B4921,A95774
 47ug99=C92706
@@ -2264,6 +2357,7 @@ fcd59p=C5052,C5099,A883
 fkyt88=C6393,C86576,D6282,O6381,D6282,D6282,D6282
 fpm3gp=E1413,L19
 fscv7q=B98340,A98405,A98341
+iyuwlu=B1067,A1086
 jfu79v=C907,C5102,A884
 jmg2fg=C858,B858,A863
 jxogh6=B1068,H
@@ -2273,6 +2367,7 @@ ktx3cq=D878,D878,D878,C899
 lcteir=C891,D891,D891,D891
 mgko1y=E1413,A4542
 nq4nyq=B5052,A879,B883
+nxipcc=B1064,A1065
 offqzb=L20,A1511
 pjj81d=C2478,D2478,D2478,D2478,C2478,C2478
 prtyuk=B95495,A95621
@@ -2313,9 +2408,11 @@ zlzyak=E1456,GCrossroads
 1c4trud=B876,A1060,B6128,A6129,B1509
 1c7nkwa=B1515,A1512
 1cune3g=C850,C6128,C6128
+1edvyeh=B843,A846,B98093
 1eq55wb=Q4921
 1hwmsrn=C30,B30,A31,B6129,A6130
 1j2tp13=A92706
+1jm4xs9=M1086,F1086
 1k7uw5s=B850,A851
 1kvuwj0=A1507,B1507,A1508,B1508,A1509
 1l8r2ea=B95621,A95508,F95508,B95508
@@ -2412,7 +2509,9 @@ ptzuqr=C509
 ptzxfr=C873
 pygxep=B513,A515,I,N
 q22rru=D93739
+ry2th9=I,A97538,A1195,GCrossroads
 s932mw=E1424,GThe Sepulcher,B516,B95981
+tn8tvt=RShadowfang Keep,F1014
 vfahwd=B546,B528,A98094,A529
 w31gnl=B1536,A1534
 zkaaxz=A98095,B98095,B98094
@@ -2425,6 +2524,8 @@ zkaaxz=A98095,B98095,B98094
 1azr0gi=B98094,A98095
 1aztnnv=D549,D549,O498,O498
 1cafdls=E1424,GThe Sepulcher,B95981,B479
+1fib9xp=A1064,B1064,A1065
+1fr3lnh=B1063,A1064,B1064,A1065
 1kvdwhu=E1424,GThe Sepulcher,B516,B95981,B479
 1lidjs6=K2389,M1536,C1536,A501,A496,B493,B1065,A1066,B494,A527,A549,A498,J2388
 1mijonn=D539,D567,D539
@@ -2443,6 +2544,7 @@ RB2,B24,B4881
 4ijld=C5151
 1nww7r=A1151
 1o0tcu=A6441
+1v9xas=B2,B247
 4fznf9=H
 74svch=E1440,F6641
 9203y4=B4767,B5147,B5064,B4904,B98070,N
@@ -2451,9 +2553,10 @@ b09i83=A6641,B6562,A6563
 bdpjge=K4317,A4767,A4821,B4542,A4841,A5147,A98070,A98069
 bnh65y=D98070,D98070,D98070,C98069,C1150
 bw9j6w=B23,B2,B24
-cldqed=B1131
+cldpou=B1086
 cldqg6=B1150
 cldx2q=B1918
+ey7v41=GCamp Taurajo
 h4nbxo=B4841,A5064,B4821,A4865,J11116
 hdtos5=E1413,GFreewind Post,E1441
 i6wq0y=B6641,H,B216,A6621,B6563,B6462
@@ -2461,6 +2564,7 @@ jff1yy=C1104,C1110
 kgeubx=A857,C857,B857
 m96u4g=C96260,D96259,D96259,C96241
 mkylt6=B4770,B4865,H
+ovlwcm=B1131,A1136
 ps3yfx=A6383,B6383
 q24ytv=D96261
 r17fd3=A824,B6482
@@ -2475,6 +2579,7 @@ yqmi5x=A96260,A96241,A96261,A96259
 zl7ue1=E1440,A78132,B78132,A78133,B78133,A78134,B78134
 zqgzyc=B1150,A1151
 105aze7=K2995,D93739
+106oapo=E1441,GThunder Bluff
 1087cxa=B4767,B5147,B5064,B4904,A98070,A98069,N,H
 10us41l=A824,J12196,A6504,B6504,N
 12wmiz1=K4317,A4767,A4821,J11116,B4542,A4841,A5147,A98070
@@ -2484,8 +2589,10 @@ zqgzyc=B1150,A1151
 17wgt78=B4770,B4865,H,B4881,A4966
 18qi34k=C6462,A6482,F6482
 18ud5jy=J12196,B6544,A6504,B6504,N
+19otow0=E1456,GSplintertree Post
 1drfccp=E1440,GCamp Taurajo
 1e9nieq=B4767,B5147,B5064,B4904,B98070,B98069,N
+1efry1b=K2995,Q93739
 1es70ka=E1413,GZoram'gar Outpost
 1hg49m3=E1441,L29
 1jm0orx=C5147,A4904,F4904
@@ -2501,12 +2608,13 @@ zqgzyc=B1150,A1151
 @forever/horde/30-40/01-hillsbrad-foothills
 T0.3.5	Hillsbrad Foothills & Arathi Highlands
 T0.3.6	Hillsbrad Foothills & Arathi Highlands
-T0.3.7	Hillsbrad Foothills & Arathi Highlands
 T0.3.7.1	Hillsbrad Foothills & Arathi Highlands
 T0.3.7.2	Hillsbrad Foothills & Arathi Highlands
+T0.3.7	Hillsbrad Foothills & Arathi Highlands
 r0sr0=B539,B567,B556,B544,A557,A545,H,B515,A517
 1y5dye=B7321,B567,B546,A533,H
 47nf5g=B529,A532,B509,A513,A552
+47y9au=C97539
 4fznf9=H
 4hckyv=B532,A539,B552,A553,A544,A93680,A556,A676
 50fsg9=D529,D529,C529
@@ -2516,11 +2624,11 @@ r0sr0=B539,B567,B556,B544,A557,A545,H,B515,A517
 9jvoyr=O498,O498
 9kjwge=B517,A524,B524
 9oin26=D528,D567
+bfziox=E1413
 bfzip0=E1416
 bfzip1=E1417
 bfzirm=E1441
 cqshqv=B552,H
-dd2jkx=C672,C97539
 e24uh6=E1424,C515
 f1r4x4=B7321,B539,B567,A533,H
 jbkymh=M553
@@ -2532,6 +2640,8 @@ pcdpm3=E1424,GUndercity
 pean1r=A567,A509,A7321,P2393
 ptzurm=C517
 ptzutc=C533
+ptzvr8=C672
+qvvurc=A544,A93680,A556,A1361,A676,H
 tz4emu=A655,K2851,A8263,B8263,B676,A677,B655,A672,A671,A97539
 v6w5wf=C544,C544,C544,C544,C93680,C556
 zlzyak=E1456,GCrossroads
@@ -2540,19 +2650,23 @@ zlzyak=E1456,GCrossroads
 134j333=B529
 134j33w=B535
 134j35o=B553
+134j41p=B671
 14016yh=D527,D527,D527,D527
 14y3fak=A517
 14y3fcc=A535
 15ispj1=D529,D529,C529,D567
 17hgk5k=B532,A539,B533,B552,A553,A544,A93680,A556,A676
+1anb7dc=B97539,A92519
 1axpnjv=D677,D677,D677
 1b05ek7=GThunder Bluff,I
+1demu3g=B672,A674,B674,A675,B675
 1dton2v=A544,A93680,A556,A676,H
 1hllr1q=B532,A539,B552,H
 1i0apqx=M553,M553
 1j74v59=A655,K2851,B8263,B676,A677,B655,A672,A671,A97539
 1jzlb9i=E1424,B553
 1mijonn=D539,D567,D539
+1olp38p=B92519
 1qzcqqx=B529,A532,B509,A513,A552,A546
 1r2wuqv=A552,A533,A532,J2388,P2388
 1rz3ksj=D676,D676
@@ -2608,6 +2722,7 @@ xwrwhf=D6143,D6143,D6143,C6161
 1t3pbj6=B1434,B1435,B1480,A1436,H,B1365,H
 1visfe4=D1434,D1434,D1434,D1434,D97265,D97265,D97265,D97265,D97265
 1wvv70n=B1434,B1435,B1480,A1436,H,B1365,A1366,A93225
+1yofyun=B1110,A1111,B1104,B1105,A1106,B1176,A1178
 @forever/horde/30-40/03-stranglethorn-vale
 39m2h=B194,A195,B188
 70ap9n=C605,C189,D194,C188
@@ -2632,12 +2747,17 @@ spvhdu=A583,B583,B5762,B5763,A194,A185,A190
 t3vjg4=C596,C582
 t9b2pi=B1178,A1180,B1111,H
 tu0kit=E1434,GGrom'gol,A570
+ubgnar=E1434,GGrom'gol
+v8zm46=B187,A188
+vhpno0=B629,N,H
 x5j58u=D185,D190,C581,C4614,A635
 xur2cu=C570,C570,C577,D569
 y6hjc6=C570,C570,D192,C577
 yeo10a=B191,A192,B186,A187,A338,A339,A340,A341,A342
 128f543=B582,B596,B629,N
 134izvk=B188
+134j38d=B581
+177ncvb=B191,A192,B186,A187
 17q1uvv=C575,D185,D190,C581,C4614,A635
 1er8dt1=A575,N,A605,A213,K2858,A189,A201,J6807
 1f39gnv=B575,A577,B605,B201,B189
@@ -2675,6 +2795,7 @@ g583yo=E1456,GBrackenwall Village,E1445
 jfrnzw=E1443,M5581,F5581
 nubmfz=B1177,B1202,B1239,A1240,B1273
 pk4ium=B5581,H
+pnkan5=A1114,B1114,A1115
 su4dy2=E1454,GCrossroads
 t3te4c=B1178,H,B1270
 tp8p9l=E1413,GCamp Taurajo
@@ -2689,6 +2810,7 @@ znbiuu=B1202,B1239,A1240
 12g6i3o=A5381,A6143
 160j402=B1184,B2841
 17ke7dw=P3713,A1718
+185qgow=B1175,B1112,A1114,B1114,A1115
 193g2r0=B1177,B1202,B1239,A1240
 1b05ek7=GThunder Bluff,I
 1cc7q2o=B97265,B5381,A5581,B6143
@@ -2710,53 +2832,83 @@ znbiuu=B1202,B1239,A1240
 @forever/horde/30-40/05-arathi-highlands
 T0.3.5	Alterac Mountains & Arathi Highlands
 T0.3.6	Alterac Mountains & Arathi Highlands
-T0.3.7	Alterac Mountains & Arathi Highlands
 T0.3.7.1	Alterac Mountains & Arathi Highlands
 T0.3.7.2	Alterac Mountains & Arathi Highlands
-T0.4.0	Alterac Mountains & Arathi Highlands
+T0.3.7	Alterac Mountains & Arathi Highlands
 T0.4.0.1	Alterac Mountains & Arathi Highlands
-T0.4.1	Alterac Mountains & Arathi Highlands
+T0.4.0	Alterac Mountains & Arathi Highlands
 T0.4.1.1	Alterac Mountains & Arathi Highlands
-T0.4.2	Alterac Mountains & Arathi Highlands
+T0.4.1	Alterac Mountains & Arathi Highlands
 T0.4.2.1	Alterac Mountains & Arathi Highlands
 T0.4.2.2	Alterac Mountains & Arathi Highlands
-T0.4.3	Alterac Mountains & Arathi Highlands
+T0.4.2	Alterac Mountains & Arathi Highlands
 T0.4.3.1	Alterac Mountains & Arathi Highlands
-T0.4.4	Alterac Mountains & Arathi Highlands
+T0.4.3	Alterac Mountains & Arathi Highlands
 T0.4.4.1	Alterac Mountains & Arathi Highlands
 T0.4.4.2	Alterac Mountains & Arathi Highlands
-T0.4.5	Alterac Mountains & Arathi Highlands
+T0.4.4	Alterac Mountains & Arathi Highlands
 T0.4.5.1	Alterac Mountains & Arathi Highlands
 T0.4.5.2	Alterac Mountains & Arathi Highlands
+T0.4.5	Alterac Mountains & Arathi Highlands
+T0.5.0.1	Stranglethorn Vale, Hillsbrad Foothills, Alterac Mountains & Arathi Highlands
+T0.5.0.2	Stranglethorn Vale, Hillsbrad Foothills, Alterac Mountains & Arathi Highlands
+T0.5.0	Stranglethorn Vale, Hillsbrad Foothills, Alterac Mountains & Arathi Highlands
+4fgku=C1116
 mw0fw=A533,A544,A93680,A556,A676,J2388
+o4sg6=J5814,A568,A95748
 3l9e01=C639,D679,D679,C680
 3mla8a=B557,B545,H,B508,B566
+47wrjq=C95748
+47wrmc=C95773
+47y54g=C97047
 5l6jpo=B533,A503,B556,A557,B544,B93680,A545
 6ispyv=A1164,E1458,GTarren Mill
 7me1cc=C503,B503,A506
+928nby=E1434,GBooty Bay
 99tnt3=A533,A544,A93680,A556,A676,P2388,J2388
 auvdmr=C503,F503,B503,A506
+bfziqs=E1434
 c7937x=B638,A678,B671,A701,A92519
+clds8f=B1393
 cy21ib=B557,B545,H,B508
 d9wi9f=D664,C666,D664,C662,C662,C662,C662
 f5va4h=B92519,B701,A702,B678
+gr4msl=D569,D569
 m58jis=A663,B663,A662,A664,A665
 maj8jb=A503,J2388
+n6gwtq=B93429,B93430,B1389
 o1m89i=B92519,B701,A702,B678,B702,A847,B847,N
 p1tt2v=B639,B673,B679,B680
 pephra=B662,B664,B666,A668,B668,A669,H
 ptzuw6=C566
+ptzux4=C577
+ubgnar=E1434,GGrom'gol
+ug91u1=E1417,GUndercity,B1164,GHammerfall
 v6w5wf=C544,C544,C544,C544,C93680,C556
 wjme92=B97539,A92519,B672,A674,B674,A675,B675,A701,B677,A678
 xy21cw=A655,K2851,B8263,B638,B676,A677,B655,A672,A97539
+zpnhvw=B568,A569,B95748,A95773,N
 119jwym=A679,A680,B702,A847,B847,N
 11eausx=B639,B679,B680
+134izwe=B195
+134j36r=B569
 137u70q=A655,K2851,B8263,B638,B676,A677,B655,A672,A97539,J9501
 14y3ga7=A673
+15d8xxi=C93430,D93429,C1389
+15z2wzy=A1393,F1393
+1arawlw=E1435,GGrom'gol
+1buup35=B97048,B577,B1115,A1116
 1db3558=B506,A507
+1f4q51a=A93429,A93430,A1389
+1j2xdwa=A97047
+1kbp9vo=E1435,GBooty Bay,B1116,H,E1434,GGrom'gol
+1kpvl43=C97047,B97047,A97048
 1m2qwkc=D507,B507,A508
 1nls06l=C639,C673,D679,D679,C680
+1ogxi7b=K6026,A1418
+1olrg9a=B95773
 1rz3ksj=D676,D676
+1wy6zvj=D195,D568
 1xl1sxa=A503,A566,J2388
 @forever/horde/30-40/06-badlands
 7edyy9=B712,A716,B716
@@ -2772,9 +2924,12 @@ yxj4pa=C1419,C2258,C2258
 1bwkvxd=B1419,B2258,H
 1cnvkqr=K2861,A1419,A1420,A2258,N
 1i8nkqd=C1108,C703
+1u3z7x8=K2861,B1418,A1419,A1420,A2258,A97663,N
 @forever/horde/40-50/01-stranglethorn-vale
 RA624,B1392,B338,B339,B340,B341,B342
 37og=D2537,C609,D2535,C609,D2536,C609
+3gx4y=C596,C582,D97453,C570,C570
+4fifu=C1389
 ulu8o=B699,A1422,B1422,A1426
 10i6vh=B1240,A95748
 1js7cu=B609,B621,B209
@@ -2820,7 +2975,9 @@ tsofo0=B597,A599,A576,B599,A604,A587
 tvrabo=B606,A607,B600,B1182,A1183,A209,B607,A609,B628,A576,A604,A587,N
 vtktal=N
 w6izds=B587,B604,B576,A348
+we4vr0=J5814,B1240,A1261,A2932,A570,A582,A596,A97453
 wicho0=E1434,GStonard
+wst4yd=A580,A2872
 xo45a4=J5814,B1240,A95748,A1261,A598,A2932
 xx5zon=C598,C585,C585
 xzhw5l=B1392,B1389
@@ -2839,8 +2996,11 @@ yg4u4v=B1240,A95748,A1261,A598,A2932
 18r2g5o=B584,B95748,A586,A585,A2932,A598,A95770
 1ercxgx=B584,A586,A585
 1f8udtd=I7953,H
+1fztcs1=A196,B192
 1id6spr=E1435,GBooty Bay
 1igy27b=D196,H
+1jh7xk3=B582,A584,B596,A598,B97453,B570,A572
+1m51f2i=D195
 1m51f2j=D196
 1mu7ave=B349,C348
 1nlr4ux=A698,A1430,K6026,B1420,J6930,A1424
@@ -2860,6 +3020,8 @@ yg4u4v=B1240,A95748,A1261,A598,A2932
 @forever/horde/40-50/01b-riverglades
 RA94670,A94739,A94962,A94964,A94965,A95063,A95267,C95427
 47wnea=C95267
+47xe4q=C96105
+bg0bcb=E2548
 dx5x0f=F95432
 xcwn13=A94965,F94965,B94965,A95063,F95063,B95063
 11j21lc=B95951,A95955,B93786,B93787,A94480,A94483,B94480,A94481,B93788,B94535,A93976,B94532
@@ -2879,18 +3041,21 @@ RA2767,F2767,B2766,B2978,B2979
 T0.3.4	Feralas & Tanaris
 T0.3.5	Feralas & Tanaris
 T0.3.6	Feralas & Tanaris
-T0.3.7	Feralas & Tanaris
 T0.3.7.1	Feralas & Tanaris
 T0.3.7.2	Feralas & Tanaris
-T0.4.0	Feralas & Tanaris
+T0.3.7	Feralas & Tanaris
 T0.4.0.1	Feralas & Tanaris
-T0.4.1	Feralas & Tanaris
+T0.4.0	Feralas & Tanaris
 T0.4.1.1	Feralas & Tanaris
-T0.4.2	Feralas & Tanaris
+T0.4.1	Feralas & Tanaris
 T0.4.2.1	Feralas & Tanaris
 T0.4.2.2	Feralas & Tanaris
+T0.4.2	Feralas & Tanaris
+1nxtur=A2864
 3ceoyv=D586,D586,D586,C586
+5gxdrp=E1418,GGrom'gol
 5veywb=I3690,H
+6qg3k9=B2822,A7734,B2980,B2979,A3002,H
 7a107t=B1690,A1691,B1707,A1878
 9onrc6=GRatchet,B3631,A4490,B4490
 bdgvw3=B8365,B2873,A2874,B2875,B8366,A3520
@@ -2908,7 +3073,7 @@ klyhgv=C604,C604,C576,C587,D604
 la52wb=B1690,A1691,B1707
 m1jyow=D1691,D1691,D1691,C2781
 mj6qyj=B2974,A2976,B2903,A7730,A7731,B2980,B2979,A3002
-oe96nm=C209,C598
+p35jto=A8365,A2781,A2875,A8366,A97530,B2872,A2873,A3520,B95296
 ptzuy3=C589
 rfug3v=B604,B576,B587
 s1qd0q=D8366,C8365,D8366,D8366,C2873,D8366,C2875,C9250,A2876
@@ -2918,9 +3083,12 @@ unuzxi=E1444,GOrgrimmar
 vunogg=B8365,B2873,A2874,B2875,B2876,B8366
 we2dqa=B348,B621,B609
 wicho0=E1434,GStonard
+wst4yd=A580,A2872
 xgp0k8=C1707,D1690,D1690
 z0bxpj=I4752,H,H
+10h8guw=A992,B2864,A1690,A1707
 134j38l=B589
+142853x=B621,B609
 14gp7zb=K8020,A2987,B2981,A2975,B95033,A3121,A2822,J7737,A2862,A2973
 14y3fgy=A586
 15set2z=C1707,C8483,D1690,D1690
@@ -2946,8 +3114,10 @@ z0bxpj=I4752,H,H
 1qilkcq=A580,A348,A2872
 1t64n2u=M2987,C2987,D2975,D2975,D2975,C9370,A2978
 1tnhqld=D8366,C8365,D8366,D8366,C2873,D8366,C2875
+1u9snpp=E1434,GBooty Bay,B95326,A95327
 1uo6krt=A8365,A2781,A2875,A8366,B2872,A2873
 1ur3wmw=B1137,A1190,B1183,A1186,B1186,B1191,B1190,A1194,B1194
+1w0biap=K7824,A992,B2864,A1690,B243,A379,A1707
 1wg0pkx=E1446,GThunder Bluff
 1y9cc0k=C7730,C7731
 1ytq5b5=B7730,B7731,B2822,A7734,A7732,B2980,B2979,A3002,H
@@ -2956,13 +3126,13 @@ RA1173,F1173,B1173
 T0.3.4	Feralas, Dustwallow Marsh & Swamp of Sorrows
 T0.3.5	Feralas, Dustwallow Marsh & Swamp of Sorrows
 T0.3.6	Feralas, Dustwallow Marsh & Swamp of Sorrows
-T0.3.7	Feralas, Dustwallow Marsh & Swamp of Sorrows
 T0.3.7.1	Feralas, Dustwallow Marsh & Swamp of Sorrows
 T0.3.7.2	Feralas, Dustwallow Marsh & Swamp of Sorrows
-T0.4.0	Feralas, Dustwallow Marsh & Swamp of Sorrows
+T0.3.7	Feralas, Dustwallow Marsh & Swamp of Sorrows
 T0.4.0.1	Feralas, Dustwallow Marsh & Swamp of Sorrows
-T0.4.1	Feralas, Dustwallow Marsh & Swamp of Sorrows
+T0.4.0	Feralas, Dustwallow Marsh & Swamp of Sorrows
 T0.4.1.1	Feralas, Dustwallow Marsh & Swamp of Sorrows
+T0.4.1	Feralas, Dustwallow Marsh & Swamp of Sorrows
 4fj4g=C1424
 4fj59=C1430
 4h02b=C3128
@@ -3030,24 +3200,24 @@ RA648,F648,B351
 T0.3.4	Tanaris & Searing Gorge
 T0.3.5	Tanaris & Searing Gorge
 T0.3.6	Tanaris & Searing Gorge
-T0.3.7	Tanaris & Searing Gorge
 T0.3.7.1	Tanaris & Searing Gorge
 T0.3.7.2	Tanaris & Searing Gorge
-T0.4.0	Tanaris & Searing Gorge
+T0.3.7	Tanaris & Searing Gorge
 T0.4.0.1	Tanaris & Searing Gorge
-T0.4.1	Tanaris & Searing Gorge
+T0.4.0	Tanaris & Searing Gorge
 T0.4.1.1	Tanaris & Searing Gorge
-T0.4.2	Tanaris & Searing Gorge
+T0.4.1	Tanaris & Searing Gorge
 T0.4.2.1	Tanaris & Searing Gorge
 T0.4.2.2	Tanaris & Searing Gorge
-T0.4.3	Tanaris & Searing Gorge
+T0.4.2	Tanaris & Searing Gorge
 T0.4.3.1	Tanaris & Searing Gorge
-T0.4.4	Tanaris & Searing Gorge
+T0.4.3	Tanaris & Searing Gorge
 T0.4.4.1	Tanaris & Searing Gorge
 T0.4.4.2	Tanaris & Searing Gorge
-T0.4.5	Tanaris & Searing Gorge
+T0.4.4	Tanaris & Searing Gorge
 T0.4.5.1	Tanaris & Searing Gorge
 T0.4.5.2	Tanaris & Searing Gorge
+T0.4.5	Tanaris & Searing Gorge
 4h05s=C3161
 4h2mr=C3443
 4k80n=C7722
@@ -3062,6 +3232,7 @@ bb8ezr=A4449,D4449,C4449,B4449
 bfzipy=E1427
 bfzirp=E1444
 cldtu3=B1560
+cleo45=B2875
 clg450=B4449
 clg45p=B4451
 clihsn=B7728
@@ -3072,6 +3243,7 @@ i77c76=B654,A864,B10,A110,B110,A113,B113,A32,A2741
 i8mspq=B5863,B379
 iel2d6=B5863,B379,H
 l1v8j8=D7723,D7729,D7729
+o0oo7b=B1560,A97540,B97540,B97530
 rt8cm6=B654,A864,B10,A110,B110,A113,B113,A32
 sqr8z0=A4449,D4449,C4449
 srfyfb=C11818,C3442,C3442,D7724,D7727,C7722
@@ -3082,6 +3254,7 @@ we0b9c=B7729,B7727,B7724,B7723,B7722
 xv96n4=A351,B351,A648,F648
 117cimj=C11818,C3442,A4451,C3442,D7724,D7727,C7722
 14lm0lt=C8623,C2605
+14y3iur=A992
 15xzo7i=B3441,A3442
 15z3gpd=A4451,B4451
 1cf8reu=A1560,F1560
@@ -3094,33 +3267,34 @@ xv96n4=A351,B351,A648,F648
 1jmhauh=B3443,H
 1o6g6j7=A3362,A5863,B243,A379,J7733,A2605
 1obxslp=B3443,A3452,H
+1pbrhi2=A3362,A5863,A97534,J7733,A95144,A2605
 1qrovqv=C3443,C7728
 1ryt39s=B3442,A3443
 1u6qrv5=D3362,C8623,D3362,C2605
 1vj604p=C11818,C3442,C3442,D7724,D7727
 @forever/horde/40-50/05-the-hinterlands
-RA836,F836,B485
+RA836,F836,B2767,B485,B648,B836
 T0.3.4	The Hinterlands & Blasted Lands
 T0.3.5	The Hinterlands & Blasted Lands
 T0.3.6	The Hinterlands & Blasted Lands
-T0.3.7	The Hinterlands & Blasted Lands
 T0.3.7.1	The Hinterlands & Blasted Lands
 T0.3.7.2	The Hinterlands & Blasted Lands
-T0.4.0	The Hinterlands & Blasted Lands
+T0.3.7	The Hinterlands & Blasted Lands
 T0.4.0.1	The Hinterlands & Blasted Lands
-T0.4.1	The Hinterlands & Blasted Lands
+T0.4.0	The Hinterlands & Blasted Lands
 T0.4.1.1	The Hinterlands & Blasted Lands
-T0.4.2	The Hinterlands & Blasted Lands
+T0.4.1	The Hinterlands & Blasted Lands
 T0.4.2.1	The Hinterlands & Blasted Lands
 T0.4.2.2	The Hinterlands & Blasted Lands
-T0.4.3	The Hinterlands & Swamp of Sorrows
+T0.4.2	The Hinterlands & Blasted Lands
 T0.4.3.1	The Hinterlands & Swamp of Sorrows
-T0.4.4	The Hinterlands & Swamp of Sorrows
+T0.4.3	The Hinterlands & Swamp of Sorrows
 T0.4.4.1	The Hinterlands & Swamp of Sorrows
 T0.4.4.2	The Hinterlands & Swamp of Sorrows
-T0.4.5	The Hinterlands & Swamp of Sorrows
+T0.4.4	The Hinterlands & Swamp of Sorrows
 T0.4.5.1	The Hinterlands & Swamp of Sorrows
 T0.4.5.2	The Hinterlands & Swamp of Sorrows
+T0.4.5	The Hinterlands & Swamp of Sorrows
 4k8wo=C7840
 1nxt2c=A2784
 6diqs1=E1427,GTarren Mill
@@ -3149,29 +3323,30 @@ rzpzrk=E1427,GHammerfall
 1iygr8v=E1425,L49
 1ko6p4i=M9618,D7828,C7839,D7844,D7844,C7830,D7829
 1pkmtqh=A7839,A7845,J14731,A7840,A7850,K4314,A7815,A7849,A7830,A7829,A7828,A7841,A7844
+1pu6top=B2767,B648,B836,B3721,B2874,A608,B580
 1sx7z6n=C2581,C2583,C2585,C2601,C2585,C2603,C2581,C2603,C2601,C2583,C2583,C2585,C2581
 @forever/horde/40-50/06-azshara
 T0.3.4	Azshara, Feralas & Stranglethorn Vale
 T0.3.5	Azshara, Feralas & Stranglethorn Vale
 T0.3.6	Azshara, Feralas & Stranglethorn Vale
-T0.3.7	Azshara, Feralas & Stranglethorn Vale
 T0.3.7.1	Azshara, Feralas & Stranglethorn Vale
 T0.3.7.2	Azshara, Feralas & Stranglethorn Vale
-T0.4.0	Azshara, Feralas & Stranglethorn Vale
+T0.3.7	Azshara, Feralas & Stranglethorn Vale
 T0.4.0.1	Azshara, Feralas & Stranglethorn Vale
-T0.4.1	Azshara, Feralas & Stranglethorn Vale
+T0.4.0	Azshara, Feralas & Stranglethorn Vale
 T0.4.1.1	Azshara, Feralas & Stranglethorn Vale
-T0.4.2	Azshara, Feralas & Stranglethorn Vale
+T0.4.1	Azshara, Feralas & Stranglethorn Vale
 T0.4.2.1	Azshara, Feralas & Stranglethorn Vale
 T0.4.2.2	Azshara, Feralas & Stranglethorn Vale
-T0.4.3	Stranglethorn Vale, Azshara, Feralas & Tanaris
+T0.4.2	Azshara, Feralas & Stranglethorn Vale
 T0.4.3.1	Stranglethorn Vale, Azshara, Feralas & Tanaris
-T0.4.4	Stranglethorn Vale, Azshara, Feralas & Tanaris
+T0.4.3	Stranglethorn Vale, Azshara, Feralas & Tanaris
 T0.4.4.1	Stranglethorn Vale, Azshara, Feralas & Tanaris
 T0.4.4.2	Stranglethorn Vale, Azshara, Feralas & Tanaris
-T0.4.5	Stranglethorn Vale, Azshara, Feralas & Tanaris
+T0.4.4	Stranglethorn Vale, Azshara, Feralas & Tanaris
 T0.4.5.1	Stranglethorn Vale, Azshara, Feralas & Tanaris
 T0.4.5.2	Stranglethorn Vale, Azshara, Feralas & Tanaris
+T0.4.5	Stranglethorn Vale, Azshara, Feralas & Tanaris
 4gdf7=C2741
 4gzbk=C3062
 4h1w4=C3381
@@ -3225,6 +3400,7 @@ yjj3fu=B5535,B5536
 14y3fhq=A591
 15x0pv7=GBooty Bay
 16tm925=C7726,C7725,M7725,C3127,M3127
+17sc3ao=A2661,A4504,J7733
 19uqr1k=A4494,I
 1ahfyyq=E1447,GThunder Bluff
 1arawlw=E1435,GGrom'gol
@@ -3249,24 +3425,24 @@ yjj3fu=B5535,B5536
 T0.3.4	Un'Goro Crater, Eastern Plaguelands & Burning Steppes
 T0.3.5	Un'Goro Crater, Eastern Plaguelands & Burning Steppes
 T0.3.6	Un'Goro Crater, Burning Steppes & Western Plaguelands
-T0.3.7	Un'Goro Crater, Burning Steppes & Western Plaguelands
 T0.3.7.1	Un'Goro Crater, Burning Steppes & Western Plaguelands
 T0.3.7.2	Un'Goro Crater, Burning Steppes & Western Plaguelands
-T0.4.0	Un'Goro Crater, Burning Steppes & Western Plaguelands
+T0.3.7	Un'Goro Crater, Burning Steppes & Western Plaguelands
 T0.4.0.1	Un'Goro Crater, Burning Steppes & Western Plaguelands
-T0.4.1	Un'Goro Crater, Burning Steppes & Western Plaguelands
+T0.4.0	Un'Goro Crater, Burning Steppes & Western Plaguelands
 T0.4.1.1	Un'Goro Crater, Burning Steppes & Western Plaguelands
-T0.4.2	Un'Goro Crater, Burning Steppes & Western Plaguelands
+T0.4.1	Un'Goro Crater, Burning Steppes & Western Plaguelands
 T0.4.2.1	Un'Goro Crater, Burning Steppes & Western Plaguelands
 T0.4.2.2	Un'Goro Crater, Burning Steppes & Western Plaguelands
-T0.4.3	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
+T0.4.2	Un'Goro Crater, Burning Steppes & Western Plaguelands
 T0.4.3.1	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
-T0.4.4	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
+T0.4.3	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
 T0.4.4.1	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
 T0.4.4.2	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
-T0.4.5	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
+T0.4.4	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
 T0.4.5.1	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
 T0.4.5.2	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
+T0.4.5	Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes
 4h2nn=C3452
 4h5xw=C3822
 4hst0=C4290
@@ -3369,27 +3545,28 @@ y9jdnz=B4504,B4496,A4507
 1xlcd7o=B6021,B5211,B5510,H
 1yphmx9=A5094,A3568,I,B3542,A3564
 @forever/horde/50-60/02-felwood
+RB8470
 T0.3.4	Felwood & Western Plaguelands
 T0.3.5	Felwood & Western Plaguelands
 T0.3.6	Felwood & Western Plaguelands
-T0.3.7	Felwood & Western Plaguelands
 T0.3.7.1	Felwood & Western Plaguelands
 T0.3.7.2	Felwood & Western Plaguelands
-T0.4.0	Felwood & Western Plaguelands
+T0.3.7	Felwood & Western Plaguelands
 T0.4.0.1	Felwood & Western Plaguelands
-T0.4.1	Felwood & Western Plaguelands
+T0.4.0	Felwood & Western Plaguelands
 T0.4.1.1	Felwood & Western Plaguelands
-T0.4.2	Western Plaguelands, Azshara & Felwood
+T0.4.1	Felwood & Western Plaguelands
 T0.4.2.1	Western Plaguelands, Azshara & Felwood
 T0.4.2.2	Western Plaguelands, Azshara & Felwood
-T0.4.3	Azshara & Felwood
+T0.4.2	Western Plaguelands, Azshara & Felwood
 T0.4.3.1	Azshara & Felwood
-T0.4.4	Azshara & Felwood
+T0.4.3	Azshara & Felwood
 T0.4.4.1	Azshara & Felwood
 T0.4.4.2	Azshara & Felwood
-T0.4.5	Azshara & Felwood
+T0.4.4	Azshara & Felwood
 T0.4.5.1	Azshara & Felwood
 T0.4.5.2	Azshara & Felwood
+T0.4.5	Azshara & Felwood
 15kdh=B5155,A5157,B8460,A8462,A8466,B8466
 4ijlg=C5154
 4jbck=C6162
@@ -3423,8 +3600,9 @@ clfdao=B3563
 clgu2w=B5202
 clgu2x=B5203
 clgv4k=B5385
-clj74i=B8470
+clj73n=B8462
 dd00z0=B91531,B91547,B3541,A3563
+dm2opc=B86746,A86752
 ees853=E1448,F4506
 efp1si=D4120,D4120,L54
 egcao7=B6162,B4505,A4506
@@ -3450,14 +3628,12 @@ z3u3m7=A5096,C12814
 z548k4=D4984,B5152,A5153,C5153,B5403,H,B5402
 11wtj06=B5203,A5204,B5155,A5157,B8460,A8462,A8466,B8466
 159jua6=B5407,B5408,B5096,A5098,A5228,B5228,A5229,H
-16r6bh8=B8462,A8461
 17tvi8w=E1447,GSplintertree Post
 18bnes2=B5153,A5154
 18nj5t3=D5204,B5204
 18xw6ju=C6164,C5901,C5408,H
 19a54e0=D4984,D6004,D6004,D6004
 19abcqk=A5402,A5403
-1ax8257=D8461,D8461,D8461,C20741,A8470
 1c0zpjg=C20741,A8470
 1ciy3vs=B4984,A4985
 1cnjlsu=B5058,C12738,C12739,B5059,B5060
@@ -3471,7 +3647,6 @@ z548k4=D4984,B5152,A5153,C5153,B5403,H,B5402
 1li5gz7=C4102,L54
 1lxk1qg=D8461,D8461,D8461
 1noe50x=B5156,B5157,A5158,B4102,B86577,H
-1ol2sum=B86746
 1paosts=E1448,L54
 1paostt=E1448,L55
 1q8r6eh=B8461,A8465,A8467,B8467,H
@@ -3487,30 +3662,31 @@ z548k4=D4984,B5152,A5153,C5153,B5403,H,B5402
 T0.3.4	Winterspring
 T0.3.5	Winterspring
 T0.3.6	Winterspring
-T0.3.7	Winterspring
 T0.3.7.1	Winterspring
 T0.3.7.2	Winterspring
-T0.4.0	Winterspring
+T0.3.7	Winterspring
 T0.4.0.1	Winterspring
-T0.4.1	Winterspring
+T0.4.0	Winterspring
 T0.4.1.1	Winterspring
-T0.4.2	Winterspring, Felwood & Thunder Bluff
+T0.4.1	Winterspring
 T0.4.2.1	Winterspring, Felwood & Thunder Bluff
 T0.4.2.2	Winterspring, Felwood & Thunder Bluff
-T0.4.3	Winterspring & Felwood
+T0.4.2	Winterspring, Felwood & Thunder Bluff
 T0.4.3.1	Winterspring & Felwood
-T0.4.4	Winterspring & Felwood
+T0.4.3	Winterspring & Felwood
 T0.4.4.1	Winterspring & Felwood
 T0.4.4.2	Winterspring & Felwood
-T0.4.5	Winterspring & Felwood
+T0.4.4	Winterspring & Felwood
 T0.4.5.1	Winterspring & Felwood
 T0.4.5.2	Winterspring & Felwood
+T0.4.5	Winterspring & Felwood
 4h596=C3783
 4hqzy=C4041
 4hxmi=C4809
 selxd=D8464
 19f3rd=B7826,B7827,B7831,H
 1nz6jc=A4041
+1o2cv6=A8461
 48tzgp=M4506,F4506
 96sq1y=B3908,A3909,A5082,B980,H
 bdwt1u=E1448,GCamp Mojache
@@ -3519,6 +3695,7 @@ bjfw5b=B3908,A3909,A5082,H
 clg1ie=B4102
 clg4vi=B4506
 clgtdd=B5157
+clj74i=B8470
 hw1icf=A7833,B7833,A7834,B7834,A7835,B7835,A7836
 ifvu48=B3782,A3786,F3786,B3786,C11040
 j8xoct=E1452,GCamp Mojache
@@ -3531,6 +3708,7 @@ qpwd4k=M4505,C4505
 s37m0h=B3783,A977
 uoipfh=A7833,A7834,A7835
 vd39jh=B3782,A3786,F3786,B3786,C11040,B3804
+vg8aou=B8461,A8465,B8467
 xsb44r=D5082,D5082,D5082,D8464,D4521,C12771,A5083,C20742,A8471
 10ktet8=E1452,GSplintertree Post
 11siioy=B8465,A8464
@@ -3539,6 +3717,7 @@ xsb44r=D5082,D5082,D5082,D8464,D4521,C12771,A5083,C20742,A8471
 195jes0=A1000,A7820,B7820,A7821,B7821,A7822,B7822
 19rs7dk=A7826,B7826,A7827,B7827,A7831,B7831,A7824,H
 1aab461=E1444,F3909
+1ax8257=D8461,D8461,D8461,C20741,A8470
 1dhcugk=B3908,B6603,A3909,A5082,H
 1esc2mg=B6162,B4505,B86612,A4506,B4521,A4741,H
 1eug96m=B3782,A3786,F3786,B3786,A3804,F3804,B3804
@@ -3558,27 +3737,28 @@ xsb44r=D5082,D5082,D5082,D8464,D4521,C12771,A5083,C20742,A8471
 T0.3.4	Azshara & The Barrens
 T0.3.5	Azshara & The Barrens
 T0.3.6	Azshara & The Barrens
-T0.3.7	Azshara & The Barrens
 T0.3.7.1	Azshara & The Barrens
 T0.3.7.2	Azshara & The Barrens
-T0.4.0	Azshara & The Barrens
+T0.3.7	Azshara & The Barrens
 T0.4.0.1	Azshara & The Barrens
-T0.4.1	Azshara & The Barrens
+T0.4.0	Azshara & The Barrens
 T0.4.1.1	Azshara & The Barrens
-T0.4.2	The Barrens, Undercity & Western Plaguelands
+T0.4.1	Azshara & The Barrens
 T0.4.2.1	The Barrens, Undercity & Western Plaguelands
 T0.4.2.2	The Barrens, Undercity & Western Plaguelands
-T0.4.3	The Barrens & Western Plaguelands
+T0.4.2	The Barrens, Undercity & Western Plaguelands
 T0.4.3.1	The Barrens & Western Plaguelands
-T0.4.4	The Barrens & Western Plaguelands
+T0.4.3	The Barrens & Western Plaguelands
 T0.4.4.1	The Barrens & Western Plaguelands
 T0.4.4.2	The Barrens & Western Plaguelands
-T0.4.5	The Barrens & Western Plaguelands
+T0.4.4	The Barrens & Western Plaguelands
 T0.4.5.1	The Barrens & Western Plaguelands
 T0.4.5.2	The Barrens & Western Plaguelands
+T0.4.5	The Barrens & Western Plaguelands
 4imwm=C5534
 18woak=F3505,B3505,A91497
 1nyjqx=A3601
+1nymam=A3912
 1nzy9t=A5049
 1nzyai=A5051
 1ttxo9=A97891,B97891,B3568,A3569,B3569,A3570,B3570
@@ -3611,6 +3791,7 @@ y12y65=B5023,A5049,B5049,A5050,H,A79095,B79095
 144xd5p=E1447,F3568
 16pgekx=A79095,B79095
 18e8u9p=E1413,GValormok
+18zuxgq=A8276,I
 1a87k02=E1413,GOrgrimmar
 1af02t3=D3505,D3505
 1d3ib4n=B3561,A3565
@@ -3630,24 +3811,26 @@ y12y65=B5023,A5049,B5049,A5050,H,A79095,B79095
 1tvyi1i=F3505,B3505,A3506,C3506
 1up1ti1=B3568,A3569,B3569,A3570,B3570
 1uski0g=B3601,A5534
+1v3z2jk=E1452,GValormok
 1xmrh5n=B7833,B7834,B7835,A7836
 @forever/horde/50-60/05-eastern-plaguelands
 RA5202
 T0.3.4	Eastern Plaguelands, Winterspring & Tanaris
 T0.3.5	Eastern Plaguelands, Winterspring & Tanaris
 T0.3.6	Eastern Plaguelands, Winterspring & Tanaris
-T0.3.7	Eastern Plaguelands, Winterspring & Tanaris
 T0.3.7.1	Eastern Plaguelands, Winterspring & Tanaris
 T0.3.7.2	Eastern Plaguelands, Winterspring & Tanaris
-T0.4.0	Eastern Plaguelands, Winterspring & Tanaris
+T0.3.7	Eastern Plaguelands, Winterspring & Tanaris
 T0.4.0.1	Eastern Plaguelands, Winterspring & Tanaris
-T0.4.1	Eastern Plaguelands, Winterspring & Tanaris
+T0.4.0	Eastern Plaguelands, Winterspring & Tanaris
 T0.4.1.1	Eastern Plaguelands, Winterspring & Tanaris
-T0.4.2	Western & Eastern Plaguelands, Felwood & Winterspring
+T0.4.1	Eastern Plaguelands, Winterspring & Tanaris
 T0.4.2.1	Western & Eastern Plaguelands, Felwood & Winterspring
 T0.4.2.2	Western & Eastern Plaguelands, Felwood & Winterspring
+T0.4.2	Western & Eastern Plaguelands, Felwood & Winterspring
 2gqrt=E1423,D6042,L56
 4gdf7=C2741
+4hxmi=C4809
 4ijo4=C5181
 4imuo=C5510
 4imxj=C5544
@@ -3694,6 +3877,7 @@ r4hzzr=E1423,Q5211,C15447,F6022
 rwzdy1=A6022,B5961,A6042,A6133
 s2p0gk=B3912,A3913
 uqxyl0=E1456,GBloodvenom Post
+utnl7i=B4808,A4809
 w05f4p=A6022,A6042,A6133,B5961
 wo0v42=M11243,B3912,A3913
 wstnde=D6042,C5181
@@ -3701,6 +3885,7 @@ xs0h1v=B5165,A5242
 yebt8a=B5159,A5165
 yn2s7b=D6004,D6004,D6004,D6004,B5902,A6390
 ysv1za=B5281,B6164
+zyzam5=B4809,B977,H
 111rnc0=B4971,A4972
 13lli31=M5165,O5165,M5165,O5165,M5165,O5165,M5165,O5165
 14th660=E1446,GMarshal's Refuge
@@ -3731,11 +3916,13 @@ ysv1za=B5281,B6164
 1ouzboa=C12886,C12887,C12888,C5149
 1pvwbre=E1452,GGadgetzan
 1qh7mdv=B5149,A5152,A5241,H
+1qrz11a=D5242,D5242,C5242,C13140,C11515
 1se1rr3=E1424,GLight's Hope Chapel
 1tniy1b=D6133,D6133,D6133,C6133
 1u1976v=B977,A5163,H
 1ucguks=B5154,A5210
 1vdf0u5=O5165,O5165,O5165,O5165
+1vgfu9e=D5204,B5204,A5385
 1vp84cu=B5210,A5181,A5281,H
 1x5wwik=A4492,B3914,A3941,H
 1xdg7u5=B5234,A5235,B5901,A5902
@@ -3745,16 +3932,16 @@ ysv1za=B5281,B6164
 T0.3.4	Silithus, Western Plaguelands & Eastern Plaguelands
 T0.3.5	Silithus, Western Plaguelands & Eastern Plaguelands
 T0.3.6	Silithus, Western Plaguelands & Eastern Plaguelands
-T0.3.7	Silithus, Western Plaguelands & Eastern Plaguelands
 T0.3.7.1	Silithus, Western Plaguelands & Eastern Plaguelands
 T0.3.7.2	Silithus, Western Plaguelands & Eastern Plaguelands
-T0.4.0	Silithus, Western Plaguelands & Eastern Plaguelands
+T0.3.7	Silithus, Western Plaguelands & Eastern Plaguelands
 T0.4.0.1	Silithus, Western Plaguelands & Eastern Plaguelands
-T0.4.1	Silithus, Western Plaguelands & Eastern Plaguelands
+T0.4.0	Silithus, Western Plaguelands & Eastern Plaguelands
 T0.4.1.1	Silithus, Western Plaguelands & Eastern Plaguelands
-T0.4.2	Silithus & Un'Goro Crater
+T0.4.1	Silithus, Western Plaguelands & Eastern Plaguelands
 T0.4.2.1	Silithus & Un'Goro Crater
 T0.4.2.2	Silithus & Un'Goro Crater
+T0.4.2	Silithus & Un'Goro Crater
 3m01m=B5543,B5544,B5542,A5742,F5742,B5742,A5781
 4fglr=C1126
 4hst2=C4292
@@ -3802,8 +3989,10 @@ d9dyve=B6004,A6023
 e44i4r=B2741,B4507,A4509
 edxhws=B4292,H
 fwplpv=B5232,A5233,B964,B105
+fzqufu=A8277,B8276,A8280,A8284,K15178
 ieshuf=B5902,A6390
 ika8ca=B8318,A8304,B8281,B8278,A8282
+inxj8q=A8318,A8304,B8281,B8278,A8282
 irlss5=B3914,A3941,B3941,A3942,H,M5163,D5163
 jf4fnx=E1451,L57
 jf4fny=E1451,L58
@@ -3862,30 +4051,31 @@ RA5087,C5086,C5087,B5086,B5087,B6031,B8470
 T0.3.4	Felwood, Moonglade & Winterspring
 T0.3.5	Felwood, Moonglade & Winterspring
 T0.3.6	Felwood, Moonglade & Winterspring
-T0.3.7	Felwood, Moonglade & Winterspring
 T0.3.7.1	Felwood, Moonglade & Winterspring
 T0.3.7.2	Felwood, Moonglade & Winterspring
-T0.4.0	Felwood, Moonglade & Winterspring
+T0.3.7	Felwood, Moonglade & Winterspring
 T0.4.0.1	Felwood, Moonglade & Winterspring
-T0.4.1	Felwood, Moonglade & Winterspring
+T0.4.0	Felwood, Moonglade & Winterspring
 T0.4.1.1	Felwood, Moonglade & Winterspring
-T0.4.2	Felwood, Moonglade & Winterspring
+T0.4.1	Felwood, Moonglade & Winterspring
 T0.4.2.1	Felwood, Moonglade & Winterspring
 T0.4.2.2	Felwood, Moonglade & Winterspring
-T0.4.3	Felwood, Moonglade & Winterspring
+T0.4.2	Felwood, Moonglade & Winterspring
 T0.4.3.1	Felwood, Moonglade & Winterspring
-T0.4.4	Felwood, Moonglade & Winterspring
+T0.4.3	Felwood, Moonglade & Winterspring
 T0.4.4.1	Felwood, Moonglade & Winterspring
 T0.4.4.2	Felwood, Moonglade & Winterspring
-T0.4.5	Felwood, Moonglade & Winterspring
+T0.4.4	Felwood, Moonglade & Winterspring
 T0.4.5.1	Felwood, Moonglade & Winterspring
 T0.4.5.2	Felwood, Moonglade & Winterspring
+T0.4.5	Felwood, Moonglade & Winterspring
 sc87u=D5163
 1nzzug=A5202
 1o053f=A5887
 4fznf9=H
 5m9iv2=E1454,GSplintertree Post
 7fyysi=B6031,B8470
+a0mt9a=A6606,B6606,A969,A92859
 bauwh0=C5086,L59
 bfzipr=E1420
 bfzirt=E1448
@@ -3902,6 +4092,7 @@ cliims=B7824
 cliinr=B7836
 f9o23m=B6844,A6845
 frp3mu=B8464,A8469
+g2sbqr=C92859,C92859
 hw8v82=B6845,H
 i2fl03=B4084,H,I,I
 kjhnjk=E1452,L59
@@ -3921,10 +4112,11 @@ xs0h1v=B5165,A5242
 1d01qy6=B5159,A5165,B3942,H
 1l6w102=B7836,B7824
 1ngpyfs=D5242,D5242,C5242,C5887
-1ouimd3=A6606,B6606,A969
+1olp5v4=B92859
 1rouafw=C258323
 1tzkwpc=C5086,C4084,C4084
 1vdf0u5=O5165,O5165,O5165,O5165
+1vgfu9e=D5204,B5204,A5385
 1vw69nv=B980,A4842,B5086,A5087
 1xrvv7v=E1452,C8469
 @forever/horde/orc/01-durotar
@@ -4090,6 +4282,7 @@ RA99152,A99153,B99152,B99153
 4ydasg=A1819,D1819,B1819
 5tplmo=B5482,A99142,B368,A369,I,A91282,B398,B358,A359,P2118,P2118,B375
 65hs5x=C99142,C1882,D371,D371,C369
+6bjq4s=K4551,B1473,A1471,M6284,D1471,B1471,B5658,B1882
 7vmp5g=B5482,A99142,B368,A369,A91282,B398,B358,A359,P2118,B375,B5650,I
 93s6js=B398,B426,A1819,B362,B354,A355,B361,A1881,A1478,I,B355,A96895
 bfziox=E1413
@@ -4120,6 +4313,7 @@ yl1wwx=B95314,H
 1b3p5hk=B99134,A367,A86784,C99141,A404
 1bnvsq7=B1473,A1471,M6284,D1471,B1471,A5658,B5658,B1882
 1boisb5=C376,C376
+1c5otfn=B95314,B408,H
 1cfn69r=Q246143
 1dvbo9z=A8
 1jywjbc=K3615,A844,A869,A1492,A848,A5041,A871,A867
@@ -4176,59 +4370,59 @@ ns.LegacyMovedIn = {
 	["forever/alliance/02-westfall"] = "35,37,39,40,45,52,71,83,1689,5545,91725,91733",
 	["forever/alliance/03-darkshore-return"] = "729,731,944,945,949,950,951,968,986,990,993,994,2098,4728,4730,4731,4732,4733,4740,5061,6123,6124,6125,87760,98013,98042,98341,98393,98394,98396,98397,98404,98461,98731,98738",
 	["forever/alliance/03-loch-modan"] = "14,89,92,125,127,129,130,131,150,244,246,1787,1788,92747,92748,97926,98407",
-	["forever/alliance/04-redridge-mountains"] = "20,56,57,66,95,101,148,149,164,165,173,174,175,226,230,245,343,96139,98386,98387",
+	["forever/alliance/04-redridge-mountains"] = "20,56,57,66,95,101,148,149,164,165,174,175,226,230,245,343,96139,98386,98387",
 	["forever/alliance/05-duskwood"] = "58,177,181,269,270",
 	["forever/alliance/06-ashenvale"] = "288,289,990,1016,1025,1054,1140,1716,2360,5645,5673,94819,97926,98027",
 	["forever/alliance/06-wetlands"] = "275,281,284,285,286,288,289,290,292,293,296,299,321,322,324,464,465,471,472,631,632,633,634,637,683,990,991,1011,1012,1016,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1035,1045,1046,1054,1055,1179,1241,1242,1243,1274,4581,5061,95737,98027,98072,98189,98190,98191,98216,98219,98221,98245,98283,98310",
 	["forever/alliance/07-thousand-needles"] = "173",
 	["forever/alliance/30-40/01-hillsbrad-foothills"] = "290,292,293,1078,98230,98313",
-	["forever/alliance/30-40/02-desolace"] = "1012,1031,1454,1455,1456,5501,6027,6161,93224",
+	["forever/alliance/30-40/02-desolace"] = "1012,1031,1454,1455,5501,6027,6161,93224",
 	["forever/alliance/30-40/03-ashenvale"] = "1104,1106,1110,1252,1253,1259,1265,1266,1284,1285,1738,5762,65602",
-	["forever/alliance/30-40/04-stranglethorn-vale"] = "192,210,328",
-	["forever/alliance/30-40/04b-stranglethorn-vale"] = "188,195,196,205,207,210,328,329,330,331,574,600,602,606,627,1181",
-	["forever/alliance/30-40/05-arathi-highlands"] = "505,510,511,512,514,525,647,707",
-	["forever/alliance/30-40/06-badlands"] = "738,2500",
-	["forever/alliance/30-40/06b-desolace"] = "261,1052,1454,1455,1457,1466,1467,5501,6027,6132,6134,6161,93224",
+	["forever/alliance/30-40/04-stranglethorn-vale"] = "210,328",
+	["forever/alliance/30-40/04b-stranglethorn-vale"] = "188,192,195,196,205,207,210,328,329,330,331,574,600,602,606,627,690,1181",
+	["forever/alliance/30-40/05-arathi-highlands"] = "505,510,511,512,514,525,564,647,659,689,707,92432",
+	["forever/alliance/30-40/06-badlands"] = "704,738,1137,2500",
+	["forever/alliance/30-40/06b-desolace"] = "261,1052,1454,1455,1456,1457,1466,1467,5501,6027,6132,6134,6161,93224",
 	["forever/alliance/40-50/01-stranglethorn-vale"] = "193,209,213,606,662,663,664,665,666,668,669,1265,1395",
-	["forever/alliance/40-50/02-badlands"] = "17,537,551,554,704,706,712,732,1137",
+	["forever/alliance/40-50/02-badlands"] = "17,537,551,554,706,712,732",
 	["forever/alliance/40-50/03-feralas"] = "2940,2941,3445,3661,3763,3764",
-	["forever/alliance/40-50/04-tanaris"] = "1450,1451,2606,2877,2880,2944,2988,3444,5535,5536,88807,88809,88857,89001,92345,96797",
+	["forever/alliance/40-50/04-tanaris"] = "1450,1451,2606,2877,2880,2944,2988,3444,5535,5536,88807,88857,89001,92345,96797",
 	["forever/alliance/40-50/05-the-hinterlands"] = "348,604,609,617,621,623,624,2989",
 	["forever/alliance/40-50/06-searing-gorge"] = "625,3448,3449,3450,3451,4512,8250,8254",
-	["forever/alliance/40-50/07-un-goro-crater"] = "10,110,113,162,4285,4287,4289",
+	["forever/alliance/40-50/07-un-goro-crater"] = "10,82,110,113,162,3022,3362,4285,4287,4289,5863",
 	["forever/alliance/50-60/01-burning-steppes"] = "2581,2583,2585,2601,2603,3701,3702",
-	["forever/alliance/50-60/02-felwood"] = "978,2844,2845,2943,3764,3781,3909,4493,7003,7721",
-	["forever/alliance/50-60/03-winterspring"] = "974,978,979,980,1047,3461,3601,3781,3881,3882,3883,3912,3913,3914,3941,3942,4005,4084,4243,4285,4287,4288,4289,4292,4301,4321,4491,4492,4496,4501,4504,4842,4861,4863,4906,5159,5165,5202,5203,5204,5242,5249,5534,6031,6604,6761,6762,8251,8252,8255,8256,8465,8470,86746,87492,88809",
-	["forever/alliance/50-60/04-western-plaguelands"] = "939,3961,4441,4442,4507,4508,4510,4809,4864,4901,4984,5021,5022,5048,5083,5084,5085,5086,5087,5092,5097,5142,5149,5152,5163,5211,5215,5216,5217,5219,5225,5226,5241,5281,5385,5845,5846,5903,5904,6021,6023,6025,6389,7261,8471",
+	["forever/alliance/50-60/02-felwood"] = "978,2844,2845,2943,3764,3781,3909,4493,7003,7721,7733",
+	["forever/alliance/50-60/03-winterspring"] = "974,978,979,980,1047,3461,3601,3781,3881,3882,3883,3912,3913,3914,3941,3942,4005,4084,4243,4285,4287,4288,4289,4292,4301,4321,4491,4492,4496,4501,4504,4842,4861,4863,4906,5159,5165,5202,5203,5204,5242,5249,6031,6604,6761,6762,8251,8252,8255,8256,8465,8470,86746,87492,88809",
+	["forever/alliance/50-60/04-western-plaguelands"] = "939,3961,4507,4508,4510,4809,4864,4901,4984,5021,5022,5048,5083,5084,5085,5086,5087,5092,5097,5142,5149,5152,5211,5215,5216,5217,5219,5225,5226,5241,5281,5385,5845,5846,5903,5904,6021,6023,6025,6389,7261,8471",
 	["forever/alliance/50-60/06-silithus"] = "1125,1126,6844,8277,8278,8280,8281,8284,8318",
 	["forever/alliance/nightelf/01-teldrassil"] = "983,1001,4681,4811",
 	["forever/alliance/nightelf/02-darkshore"] = "947,963,965,982,1001,1002,2138,2139,4681,4725,4761,4762,4763,97914,97926",
 	["forever/horde/02-the-barrens"] = "27,28,30,840,842,850,851,852,863,868,878,882,883,884,891,898,907,913,1060,1090,1092,1093,1094,1483,1507,1508,1509,1510,1511,1512,1515,1528,1530,1535,1536,1823,1824,1825,2458,2460,3261,5052,5646,6126,6127,6128,6129,6130,6382,6541,92706,95494,95495,95507,95508,95621,95774,98340,98341,98342,98362,98404,98405,98738,98739",
 	["forever/horde/03-silverpine-forest"] = "445,96895,96897,96898,97891",
-	["forever/horde/04-the-barrens"] = "873,874,884,1058,1064,1065,1087,1534,5881,6282,6301,6381,6393,6562,86576",
+	["forever/horde/04-the-barrens"] = "873,874,884,1058,1087,1534,5881,6282,6301,6381,6393,6562,86576",
 	["forever/horde/05-stonetalon-mountains"] = "479,493,516,2478,6641,95981",
-	["forever/horde/06-hillsbrad-foothills"] = "31,1064,1065",
+	["forever/horde/06-hillsbrad-foothills"] = "31",
 	["forever/horde/07-ashenvale"] = "25,216,857,4542,6462,6482,6503",
-	["forever/horde/30-40/01-hillsbrad-foothills"] = "63,96,100,498,509,513,527,528,529,532,533,535,539,544,546,552,556,567,655,671,672,674,675,676,1066,1361,92519,97539,98094,98095",
-	["forever/horde/30-40/02-thousand-needles"] = "1104,1106,1110,1149,1150,1431,1432,1433,1434,1435,1480,1481,1482,1531,5741,5762,5763,6142,98069,98070",
-	["forever/horde/30-40/03-stranglethorn-vale"] = "185,186,187,188,189,190,191,192,194,195,201,213,575,577,581,583,605,629,635,638,1718",
-	["forever/horde/30-40/04-dustwallow-marsh"] = "1148,1365,1366,1482,1484,5561,6143,97265",
-	["forever/horde/30-40/05-arathi-highlands"] = "503,506,533,535,544,545,553,557,568,569,642,651,655,663,665,666,668,669,671,672,674,675,676,677,678,701,702,847,1389,1393,93680,95748,97539",
+	["forever/horde/30-40/01-hillsbrad-foothills"] = "63,96,100,498,509,513,527,528,529,532,533,535,539,546,552,556,567,655,671,672,674,675,1066,1361,92519,97539,98094,98095",
+	["forever/horde/30-40/02-thousand-needles"] = "1104,1110,1149,1150,1431,1432,1433,1434,1435,1480,1481,1482,1531,5741,5762,5763,6142,98069,98070",
+	["forever/horde/30-40/03-stranglethorn-vale"] = "185,186,187,189,190,191,194,195,201,213,575,577,581,583,605,629,635,638,1718",
+	["forever/horde/30-40/04-dustwallow-marsh"] = "1106,1136,1148,1365,1366,1482,1484,5561,6143,97265",
+	["forever/horde/30-40/05-arathi-highlands"] = "503,506,533,535,544,545,553,557,642,651,655,663,665,666,668,669,671,672,674,675,676,677,678,701,702,847,93680,97539",
 	["forever/horde/30-40/06-badlands"] = "703,709,710,711,728,1108,1419,1420,2258",
-	["forever/horde/40-50/01-stranglethorn-vale"] = "338,339,340,341,342,570,572,582,583,584,596,699,1182,1183,2932",
+	["forever/horde/40-50/01-stranglethorn-vale"] = "188,192,338,339,340,341,342,568,569,570,572,582,583,584,596,699,1116,1182,1183,93429,93430,95773,97047,97048",
 	["forever/horde/40-50/01b-riverglades"] = "712",
-	["forever/horde/40-50/02-feralas"] = "232,238,243,348,379,580,585,625,698,699,1422,1424,1426,1427,1428,1429,1430,2864,2872,2874,2995,3520,7734",
+	["forever/horde/40-50/02-feralas"] = "232,238,243,348,379,580,585,625,698,699,1422,1424,1426,1427,1428,1429,1430,2864,2872,2874,2932,2995,3520",
 	["forever/horde/40-50/03-feralas"] = "649,650,1166,1168,1169,3122,7732",
-	["forever/horde/40-50/04-tanaris"] = "992",
+	["forever/horde/40-50/04-tanaris"] = "992,2781,2875,97530",
 	["forever/horde/40-50/05-the-hinterlands"] = "507,508,566,586,588,589,591,592,594,608,3441,3442,3443,3452,3568,4449,4451,7722,7723,7724,7727,7728,7729,8552,8553,95122,95123,95124,95165",
-	["forever/horde/40-50/06-azshara"] = "3063,3128,4120,7003,7721,7738",
+	["forever/horde/40-50/06-azshara"] = "3063,3128,3362,4120,5863,7003,7721,7734,7738",
 	["forever/horde/50-60/01-un-goro-crater"] = "974,980,4289,4491,4492,4501",
-	["forever/horde/50-60/02-felwood"] = "977,3505,3517,3518,3541,3542,3561,3565,3601,3783,3909,4506,5082,5534,5535,5536,6029,6030,86746,91497,91500,91538,91547,91568,91569",
-	["forever/horde/50-60/03-winterspring"] = "3562,4741,5158,5159,8461,8465,8470",
-	["forever/horde/50-60/04-azshara"] = "1124,2581,2583,2585,2601,2603,2621,2622,2784,3452,3453,3454,3462,3463,3481,3563,3564,3821,3822,3906,3912,4022,4061,4081,4296,4494,4726,4808,4984,5021,5023,5051,5083,5084,5085,5086,5094,5096,5098,5165,5228,5229,5230,5242,5527,5901,8471,91531",
-	["forever/horde/50-60/05-eastern-plaguelands"] = "838,964,1000,1123,4809,4971,4972,4984,4985,4987,5149,5152,5153,5154,5202,5203,5204,5210,5211,5231,5232,5233,5234,5235,5236,5385,5542,5543,5544,5742,5781,5845,5846,5901,5902,6004,6021,6023,6164,6390",
+	["forever/horde/50-60/02-felwood"] = "977,3505,3517,3518,3541,3542,3561,3565,3601,3783,3909,4506,5082,5534,5535,5536,6029,6030,8461,8465,8470,86746,91497,91500,91538,91547,91568,91569",
+	["forever/horde/50-60/03-winterspring"] = "3562,4741,5158,5159",
+	["forever/horde/50-60/04-azshara"] = "1124,2581,2583,2585,2601,2603,2621,2622,2784,3452,3453,3454,3462,3463,3481,3563,3564,3821,3822,3906,4022,4061,4081,4296,4494,4726,4808,4984,5021,5023,5051,5083,5084,5085,5086,5094,5096,5098,5165,5228,5229,5230,5242,5527,5901,8471,91531",
+	["forever/horde/50-60/05-eastern-plaguelands"] = "838,964,1000,1123,4809,4971,4972,4984,4985,4987,5149,5152,5153,5154,5202,5203,5204,5210,5211,5231,5232,5233,5234,5235,5236,5385,5542,5543,5544,5742,5781,5845,5846,5901,5902,6004,6021,6023,6164,6390,8276,92859",
 	["forever/horde/50-60/06-silithus"] = "1125,1126,3913,3914,3941,4496,4507",
-	["forever/horde/50-60/07-felwood"] = "5385,8464,93406",
+	["forever/horde/50-60/07-felwood"] = "3912,5385,8464,93406",
 	["forever/horde/orc/01-durotar"] = "1524,1525,97242,97246,97249,97275,97326",
 	["forever/horde/skyborne/01-zephras-isle"] = "834,835,97281",
 	["forever/horde/tauren/01-mulgore"] = "834,835,1498,1524,1525,97281",

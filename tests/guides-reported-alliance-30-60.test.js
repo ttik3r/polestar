@@ -83,15 +83,12 @@ test('Offer audit (#1116, #1114): Lightforge Ingots only after The Lost Ingots, 
 		const give = list.findIndex(({ goal }) => is('turnin', 98240)(goal));
 		if (give >= 0) assert.ok(list.slice(0, give).some(({ goal }) => is('accept', 98240)(goal)), `${guide}: Crimson Crate Delivery is handed in only after it is taken`);
 	}
-	// Darkshire's visits open 04-redridge-mountains since the Alliance 20-30 re-order (Duskwood's first loop, then
-	// Redridge's first pass): the gate and the accept are read where the accept is.
-	const duskwood = ['forever/alliance/04-redridge-mountains.guide', 'forever/alliance/05-duskwood.guide'].map((g) => goals(g)).find((l) => l.some(({ goal }) => is('accept', 173)(goal)));
-	const worgen = at(duskwood, 'accept 173', is('accept', 173));
-	assert.ok(duskwood.slice(0, worgen).some(({ goal }) => goal.t === 'level' && goal.level >= 23), 'a level 23 gate comes before Worgen in the Woods');
-	// The gate holds back only Calor's accept: it is the goal right before it, in its step, and the
-	// accept comes on the second Darkshire visit (Sirra Von'Indi's hand-in), not the first.
-	assert.ok(duskwood[worgen - 1].goal.t === 'level' && duskwood[worgen - 1].s === duskwood[worgen].s, 'the level 23 gate is the goal right before accept 173, in its step');
-	assert.ok(at(duskwood, 'turnin 96139', is('turnin', 96139)) < worgen, 'Worgen in the Woods is taken on the second Darkshire visit');
+	// Worgen in the Woods (173, minLevel 23) is now taken in 07-thousand-needles at 29+ (not carried from 04-redridge),
+	// well past its level 23 minimum and right before its Duskwood wolves.
+	assert.ok(!goals('forever/alliance/04-redridge-mountains.guide').some(({ goal }) => is('accept', 173)(goal)), '173 not accepted early in 04-redridge');
+	const tn = goals(THOUSAND_NEEDLES);
+	const worgen = at(tn, 'accept 173', is('accept', 173));
+	assert.ok(worgen < at(tn, 'kill 173', (g) => g.t === 'kill' && g.quest === 173), 'Worgen in the Woods taken right before its wolves in 07-thousand-needles');
 });
 
 test(`forever/alliance/40-50/05-the-hinterlands.guide: Mokk's heart waits for Unbagwa's ritual, its hand-in done (#2561 sweep)`, { skip }, () => {
@@ -141,12 +138,12 @@ test(`${HILLSBRAD_ALLIANCE}: julesbruu's report: Old Habits is taken while Nek'r
 	const gate = when.find((p) => p.k === 'onquest' && !p.neg);
 	assert.ok(gate, 'the step shows only while a quest of the chain is in the log');
 	assert.deepEqual([gate.q].flat().sort((a, b) => a - b), [465, 474], 'Nek\'rosh\'s Gambit or Defeat Nek\'rosh');
-	// The hand-in at Menethil holds only players who took the quest, in a step of its own: Red Jack Flint's accept
-	// beside it stays for everyone.
+	// The hand-in at Menethil holds only players who took the quest, in a step of its own; Red Jack Flint's
+	// accept (1132) is taken by everyone on 30-40/03-ashenvale's Menethil departure (not duplicated here).
 	const back = list[at(list, 'turnin 98223', is('turnin', 98223))];
 	assert.ok((back.step.when || []).some((p) => p.k === 'onquest' && !p.neg && [p.q].flat().includes(98223)), 'the hand-in step is when onquest 98223');
-	assert.ok(!back.step.goals.some((g) => is('accept', 1132)(g)), 'Red Jack Flint is not in the hand-in step');
-	assert.ok(list.some(({ step, goal }) => is('accept', 1132)(goal) && !(step.when || []).length), 'Red Jack Flint is taken by everyone');
+	assert.ok(!list.some(({ goal }) => is('accept', 1132)(goal)), 'Red Jack Flint is not duplicated in 01-hillsbrad');
+	assert.ok(goals(ASHENVALE_30).some(({ step, goal }) => is('accept', 1132)(goal) && !(step.when || []).length), 'Red Jack Flint is taken by everyone in 03-ashenvale');
 	let seen = 0;
 	for (const guide of allGuides()) seen += goals(guide).filter(({ goal }) => is('accept', 98223)(goal)).length;
 	assert.equal(seen, 1, 'taken in one guide');
@@ -1511,13 +1508,15 @@ test('Alliance 30-40 re-order: the Mirage Raceway on the Theramore crossing, Des
 	const bad = goals(BADLANDS);
 	const badStep = (t, q) => bad[at(bad, `${t} ${q}`, is(t, q))].s;
 	assert.equal(badStep('turnin', 1106), badStep('accept', 703), 'Martek on the first Valley of Fangs stop, with Rigglefuzz');
-	assert.equal(badStep('accept', 1108), badStep('accept', 703), 'Indurium accepted at Martek and deferred to 40-50/02-badlands');
+	assert.equal(badStep('accept', 1108), badStep('accept', 703), 'Indurium accepted at Martek');
+	assert.ok(badStep('turnin', 1108) > badStep('accept', 1108), 'Indurium worked and turned in on 30-40/06-badlands at 41-42');
 	assert.ok(goals('forever/alliance/40-50/04-tanaris.guide').some(({ goal }) => is('turnin', 1137)(goal)), 'News for Fizzle handed in at the Raceway in 40-50/04');
 	const late = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	for (const q of [1284, 1253, 1319, 1320]) assert.ok(!late.some(({ goal }) => goal.quest === q), `40-50/01 no longer carries ${q}`);
 	assert.ok(late.some(({ goal }) => is('accept', 1265)(goal)), '40-50/01 takes The Missing Diplomat on at Theramore');
-	// The Karnitol Shipwreck (1454-1455) opens on 30-40/02 and carries the satchel errand (1456) to 30-40/06b.
-	assert.ok(goals('forever/alliance/30-40/02-desolace.guide').some(({ goal }) => is('accept', 1456)(goal)), 'The Karnitol Shipwreck satchel errand taken on the first Desolace visit');
+	// The Karnitol Shipwreck (1454-1455) finishes on 30-40/02, and the optional satchel errand (1456) is taken on 30-40/06b at Nijel's Point.
+	assert.ok(!goals('forever/alliance/30-40/02-desolace.guide').some(({ goal }) => is('accept', 1456)(goal)), '02-desolace does not prematurely carry 1456');
+	assert.ok(goals(DESOLACE_SOUTH).some(({ goal }) => is('accept', 1456)(goal) && goal.optional), '06b takes Karnitol\'s Satchel optional at Nijel\'s Point');
 	assert.ok(goals(DESOLACE_SOUTH).some(({ goal }) => goal.t === 'collect' && goal.quest === 1456), '06b works Karnitol\'s Satchel on the north-west coast');
 	assert.ok(!goals(HILLSBRAD_ALLIANCE).some(({ goal }) => is('accept', 707)(goal)), 'Ironband Wants You! (37) is not taken at 32');
 	assert.ok(goals(ARATHI).some(({ goal }) => is('accept', 707)(goal)), 'it is taken on the Ironforge stop before Loch Modan');
@@ -1694,7 +1693,10 @@ test('Alliance 40-50: ... and Bugs\' crawler legs come from the Silt Crawlers at
 test('#934: Winterspring (Alliance): the level 55.05 top-up grinds Winterfall furbolgs, never Timbermaw', { skip }, () => {
 	for (const name of ['02-felwood', '03-winterspring', '04-western-plaguelands']) {
 		const list = goals(`forever/alliance/50-60/${name}.guide`);
-		assert.ok(!list.some(({ goal }) => goal.t === 'level' && !(goal.level === 55 && !goal.grind)), `${name}: no top-up`);
+		assert.ok(
+			!list.some(({ step, goal }) => goal.t === 'level' && !(goal.level === 55 && !goal.grind) && !(name === '04-western-plaguelands' && goal.level === 56 && goal.grind === 8530 && (step.when || []).some((p) => p.k === 'level' && p.op === '<' && p.n === 56))),
+			`${name}: no unconditional top-up`,
+		);
 		for (const { step, goal } of list) {
 			if (goal.t === 'kill') assert.doesNotMatch(`${goal.text || ''} ${goal.npcName || ''}`, /Timbermaw/, `${step.label || step.title}: nothing kills Timbermaw`);
 		}
@@ -2111,8 +2113,12 @@ for (const [guide, quests] of Object.entries(ALLIANCE_5060_VOLUME)) test(`${guid
 
 
 // A level goal on the Plaguelands guide other than the level 55 gate right before Scholomance's accept (#3974: its
-// minimum level, about 0.07 of a level for the model there) counts as a top-up.
-const topUp04 = ({ goal }, i, list) => goal.t === 'level' && !(goal.level === 55 && !goal.grind && list[i + 1]?.goal.t === 'accept' && list[i + 1].goal.quest === 5533);
+// minimum level, about 0.07 of a level for the model there) or the conditional `when level<56` Cannibal Ghoul safety
+// guard before level 57-58 Frenzied Plaguehounds counts as a top-up.
+const topUp04 = ({ step, goal }, i, list) =>
+	goal.t === 'level'
+	&& !(goal.level === 55 && !goal.grind && list[i + 1]?.goal.t === 'accept' && list[i + 1].goal.quest === 5533)
+	&& !(goal.level === 56 && goal.grind === 8530 && (step.when || []).some((p) => p.k === 'level' && p.op === '<' && p.n === 56));
 
 
 // The mid-WPL Stormwind hop (6182-6184) and Marris Stead (6185-6186: level 58-59 Blighthounds at 54-55 with no later
@@ -2121,6 +2127,27 @@ test('Alliance 50-60: 04-western-plaguelands leaves out Bolvar\'s Stormwind/Marr
 	const g = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	for (const q of [6182, 6183, 6184, 6185, 6186]) assert.ok(!g.some(({ goal }) => goal.quest === q), `no ${q} in 04`);
 	assert.ok(!g.some(topUp04), 'no top-up on the Plaguelands guide');
+	const guardHits = g
+		.map((entry, idx) => ({ entry, idx }))
+		.filter(({ entry: { step, goal } }) => goal.t === 'level' && goal.level === 56 && goal.grind === 8530 && (step.when || []).some((p) => p.k === 'level' && p.op === '<' && p.n === 56));
+	assert.equal(guardHits.length, 1, 'exactly one guarded level-56 Cannibal Ghoul safety step on 04-western-plaguelands');
+	const t5903 = at(g, 'turnin 5903', is('turnin', 5903));
+	const k5542 = at(g, 'kill 5542.3', (x) => x.t === 'kill' && x.quest === 5542 && x.oi === 3);
+	assert.ok(guardHits[0].idx > t5903 && guardHits[0].idx < k5542, 'level-56 safety guard sits strictly between turnin 5903 and Frenzied Plaguehounds (5542.3)');
+
+	// Ravencrest 88812 tracks Nullifying Ward + completion, 5882 shards wait until after 4101 (on 04-wpl),
+	// and 40-50/02 Southshore deliveries 95786/1052 activate only in Hillsbrad Foothills.
+	const g3 = goals('forever/alliance/50-60/03-winterspring.guide');
+	assert.ok(g3.some(({ goal }) => goal.t === 'use' && goal.item === 238449 && goal.quest === 88812), '03-winterspring tracks Nullifying Ward (238449) on 88812');
+	assert.ok(g3.some(({ goal }) => goal.t === 'complete' && goal.quest === 88812), '03-winterspring verifies 88812 completion before leaving Ravencrest');
+	assert.ok(!g3.some(({ goal }) => is('turnin', 5882)(goal)), '03-winterspring does not collect/turn in 5882 shards before Cleansing Felwood (4101)');
+	assert.ok(g.some(({ goal }) => is('turnin', 5882)(goal)), '04-western-plaguelands turns in optional 5882 after Shadow Hold II');
+
+	const b2 = goals('forever/alliance/40-50/02-badlands.guide');
+	for (const q of [95786, 1052]) {
+		const hit = b2[at(b2, `turnin ${q}`, is('turnin', q))];
+		assert.ok((hit.step.when || []).some((p) => p.k === 'zone' && !p.neg && p.name === 'Hillsbrad Foothills'), `40-50/02 gates Southshore turnin ${q} on zone Hillsbrad Foothills`);
+	}
 });
 
 
@@ -2604,10 +2631,12 @@ test('Alliance Desolace: the Karnitol chest on the first visit, one Nijel\'s Poi
 	assert.ok(chest < at(des, 'turnin 1438', is('turnin', 1438)), 'before Thunder Axe Fortress');
 	const report = at(des, 'turnin 1455', is('turnin', 1455));
 	assert.equal(des[report].s, des[at(des, 'turnin 1459', is('turnin', 1459))].s, "on the last Kreldig stop");
-	assert.equal(des[at(des, 'accept 1456', is('accept', 1456))].s, des[report].s, 'the satchel errand taken there');
+	assert.ok(!des.some(({ goal }) => is('accept', 1456)(goal)), 'the optional satchel errand waits for 06b Nijel\'s Point');
 
 	const sth = goals('forever/alliance/30-40/06b-desolace.guide');
+	const take1456 = at(sth, 'accept 1456', is('accept', 1456));
 	const satchel = at(sth, 'collect 6245', (g) => g.t === 'collect' && g.quest === 1456);
+	assert.ok(take1456 < satchel && sth[take1456].goal.optional, '1456 accepted optional at Nijel\'s Point before the coast');
 	const statue = at(sth, 'use 15766', (g) => g.t === 'use' && g.quest === 6027);
 	const golden = at(sth, 'collect 15881', (g) => g.t === 'collect' && g.item === 15881);
 	assert.ok(sth[satchel].s <= sth[golden].s && sth[golden].s <= sth[statue].s, 'the golden key on the naga coast, between the satchel and the statue');
@@ -2618,7 +2647,6 @@ test('Alliance Desolace: the Karnitol chest on the first visit, one Nijel\'s Poi
 	}
 	const kreldig = sth.map(({ goal }, i) => ((goal.t === 'turnin' && [1455, 1456, 1466].includes(goal.quest)) || (goal.t === 'accept' && [1457, 1467].includes(goal.quest)) ? i : -1)).filter((i) => i >= 0);
 	assert.ok(kreldig.every((i) => i > satchel && sth[i].s === sth[kreldig[kreldig.length - 1]].s), "Kreldig's hand-ins on one stop after the coast");
-	assert.ok(!sth.some(({ goal }) => is('accept', 1456)(goal)), 'the satchel errand comes from 02');
 });
 
 
@@ -2928,19 +2956,20 @@ test('Alliance level tidy 30-40: no solo quest sends players at mobs two levels 
 	const has = (list, q) => list.some(({ goal }) => goal.quest === q);
 	const hills = g('01-hillsbrad-foothills');
 	const arathi = g('05-arathi-highlands');
-	for (const q of [505, 510, 511, 514]) assert.ok(!hills.some(({ goal }) => goal.quest === q && !is('accept', 505)(goal)), `01: no ${q} work`);
-	const shore = hills[at(hills, 'getfp Southshore', (x) => x.t === 'getfp' && /Southshore/.test(x.location || ''))].s;
-	assert.equal(hills[at(hills, 'accept 505', is('accept', 505))].s, shore, '01: Maleb gives Syndicate Assassins on the Southshore stop (pick up now, work later)');
+	for (const q of [505, 510, 511, 514]) assert.ok(!hills.some(({ goal }) => goal.quest === q), `01: no ${q} work or premature carry`);
 	const camp = at(arathi, 'kill 2241 quest 505', (x) => x.t === 'kill' && x.quest === 505);
-	assert.ok(at(arathi, 'accept 505', is('accept', 505)) < camp && camp < at(arathi, 'getfp Refuge Pointe', (x) => x.t === 'getfp' && /Refuge Pointe/.test(x.location || '')), '05: the camp on the road from Southshore to Refuge Pointe');
+	assert.ok(at(arathi, 'accept 505', is('accept', 505)) < camp && camp < at(arathi, 'getfp Refuge Pointe', (x) => x.t === 'getfp' && /Refuge Pointe/.test(x.location || '')), '05: 505 accepted in Southshore before the camp on the road to Refuge Pointe');
 	assert.ok(at(arathi, 'turnin 510', is('turnin', 510)) < at(arathi, 'collect 3505', (x) => x.t === 'collect' && x.quest === 512), '05: Noble Deaths taken before Strahnbrad');
 	const stv = g('04-stranglethorn-vale');
 	const stv2 = g('04b-stranglethorn-vale');
 	for (const q of [188, 195]) {
 		assert.ok(!stv.some(({ goal }) => goal.quest === q && !['accept', 'turnin'].includes(goal.t)), `04: ${q} not worked at 34`);
-		assert.ok(stv.some(({ goal }) => is('accept', q)(goal)), `04: ${q} taken where its giver hands in the elder tigers and raptors`);
-		if (q === 195) assert.ok(at(stv2, `accept ${q}`, is('accept', q)) < at(stv2, `turnin ${q}`, is('turnin', q)), `04b: ${q} taken and handed in`);
-		else {
+		if (q === 195) {
+			assert.ok(stv.some(({ goal }) => is('accept', q)(goal)), `04: ${q} taken where its giver hands in the elder raptors`);
+			assert.ok(at(stv2, `accept ${q}`, is('accept', q)) < at(stv2, `turnin ${q}`, is('turnin', q)), `04b: ${q} taken and handed in`);
+		} else {
+			assert.ok(!stv.some(({ goal }) => is('accept', 188)(goal)), '04: 188 deferred to 04b Nesingwary stop');
+			assert.ok(stv2.some(({ goal }) => is('accept', 188)(goal)), '04b: 188 accepted at Nesingwary');
 			const paw = stv2[at(stv2, 'collect the paw', is('collect', 188))];
 			assert.ok(paw.goal.optional, 'the paw never holds the raptor hunt');
 			assert.ok(paw.step.when.some(p => p.k === 'level' && !p.neg && p.op === '>=' && p.n === 36), "no Sin'Dall hunt below 36");
@@ -2950,7 +2979,8 @@ test('Alliance level tidy 30-40: no solo quest sends players at mobs two levels 
 	}
 	assert.deepEqual(stv.filter(({ goal }) => goal.t === 'level'), [], '04: no grind hold needed');
 	for (const q of [192, 205]) assert.ok(!stv2.some(({ goal }) => goal.quest === q && goal.t !== 'accept'), `04b: no ${q} work`);
-	assert.ok(stv.some(({ goal }) => is('accept', 192)(goal)), '04: Erlgadin gives Panther Mastery on the Panthers hand-in');
+	assert.ok(!stv.some(({ goal }) => is('accept', 192)(goal)), '04: 192 deferred off 04 to cut quest-log carry');
+	assert.ok(stv2.some(({ goal }) => is('accept', 192)(goal)), '04b: Erlgadin gives Panther Mastery at Nesingwary');
 	assert.equal(stv2[at(stv2, 'accept 205', is('accept', 205))].s, stv2[at(stv2, 'turnin 207', is('turnin', 207))].s, '04b: Nimetz gives Troll Witchery on the Kurzen hand-in');
 	const jungle = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	for (const [q, giver] of [[192, 196], [205, 622], [188, 196]]) {
@@ -2961,11 +2991,9 @@ test('Alliance level tidy 30-40: no solo quest sends players at mobs two levels 
 	assert.ok(g('02-desolace').some(({ goal }) => is('accept', 6161)(goal)), "02: Rackmore's Log taken beside Karnitol's Chest");
 	const bad = g('06-badlands');
 	assert.ok(at(bad, 'accept 97617', is('accept', 97617)) < at(bad, 'accept 719', is('accept', 719)), '06: Dorgaron gives Safety Checks at the foot of the pass');
-	assert.ok(!bad.some(({ goal }) => goal.t === 'collect' && goal.item === 278404), "06: no Pristine Mattock among Agmond's End's Shamans and Murdaloc");
-	const badlands2 = goals('forever/alliance/40-50/02-badlands.guide');
-	const mattock = badlands2.findIndex(({ goal }) => goal.t === 'collect' && goal.item === 278404);
-	assert.ok(mattock >= 0 && badlands2[mattock].s === badlands2[at(badlands2, 'kill quest 739', (x) => x.t === 'kill' && x.quest === 739)].s, '40-50/02: the mattock with Murdaloc');
-	assert.ok(mattock < at(badlands2, 'turnin 97617', is('turnin', 97617)), '40-50/02: Dorgaron takes Safety Checks on the ride north');
+	const mattock = bad.findIndex(({ goal }) => goal.t === 'collect' && goal.item === 278404);
+	assert.ok(mattock >= 0 && bad[mattock].s === bad[at(bad, 'kill quest 739', (x) => x.t === 'kill' && x.quest === 739)].s, '06-badlands (at 41-42): the mattock with Murdaloc at Agmond\'s End');
+	assert.ok(mattock < at(bad, 'turnin 97617', is('turnin', 97617)), '06-badlands: Dorgaron takes Safety Checks on the ride north');
 	for (const q of [662, 664, 665, 666]) {
 		for (const { step } of arathi.filter(({ goal }) => goal.quest === q)) assert.ok(whenOn(step, 'group', 665), `05: ${q} only on the Faldir's Cove group choice`);
 	}
@@ -3073,16 +3101,15 @@ test(`${HILLSBRAD_ALLIANCE}: the guide opens on the Dragonmaw catapult, no goal-
 });
 
 
-// 0.4.0 route audit (Refs #2025): Retrieval for Mauren (1078) was taken in 06-ashenvale at about 25 and carried nine
-// levels to the Saltstone Basilisks at the Mirage Raceway (30-40/03). Collin Mauren stands in the Slaughtered Lamb
-// beside Archmage Malin, whom 30-40/01's Mage Quarter stop visits right before 30-40/03: the quest is taken there.
-test(`${HILLSBRAD_ALLIANCE}: Retrieval for Mauren is taken on the Mage Quarter stop, with Archmage Malin`, { skip }, () => {
+// 0.4.0 route audit (Refs #2025): Retrieval for Mauren (1078) is taken optional on 30-40/01's Mage Quarter stop right
+// before 30-40/03 (while Archmage Malin's 690 is deferred to 30-40/04b's visit to the same Slaughtered Lamb tavern).
+test(`${HILLSBRAD_ALLIANCE}: Retrieval for Mauren is taken optional on the Mage Quarter stop`, { skip }, () => {
 	const list = goals(HILLSBRAD_ALLIANCE);
 	const take = at(list, 'accept 1078', is('accept', 1078));
-	assert.equal(list[take].s, list[at(list, 'accept 690', is('accept', 690))].s, 'on the stop with Archmage Malin');
+	assert.equal(list[take].goal.optional, true, '1078 accept is optional so it never leaks');
+	assert.ok(!list.some(({ goal }) => is('accept', 690)(goal)), '690 deferred off 01-hillsbrad to 04b-stv');
+	assert.ok(goals('forever/alliance/30-40/04b-stranglethorn-vale.guide').some(({ goal }) => is('accept', 690)(goal)), '690 taken at Archmage Malin in 04b-stv');
 	assert.ok(goals(ASHENVALE_30).some(({ goal }) => goal.t === 'collect' && goal.quest === 1078), 'the scales at the Raceway in 30-40/03');
-	const pairs = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8')).deliberate.pairs;
-	assert.ok(pairs.some((p) => p.faction === 'Alliance' && `${p.a}` === 'accept,690' && `${p.b}` === 'accept,1078'), 'a record the build keeps');
 });
 
 
@@ -3194,18 +3221,18 @@ test("Un'Goro Crater (Alliance 50-51): no written grind hold; Making Sense of It
 // 43-44. The level-45 grind came first, on the Feral Scar yetis (43-45), and the Rage Scar yetis' hides after it. Level
 // tidy 0.4.0: the Rage Scar yetis (46-49) are still two or more over the 45 player there, so Improved Quality and the
 // Pristine Yeti Hide are left out: the guide never sends you to them.
-test("Bennistrov's report (#1999): Feralas never grinds on Rage Scar yetis and keeps Improved Quality (7733) on outer 46-47 yetis after 46+", { skip }, () => {
+test("Bennistrov's report (#1999): Feralas never grinds on Rage Scar yetis and Improved Quality (7733) runs on outer 46-47 yetis on the 50-60/02-felwood pass", { skip }, () => {
 	const list = goals('forever/alliance/40-50/03-feralas.guide');
 	const at45 = list.findIndex(({ goal }) => goal.t === 'level' && goal.level >= 45);
 	assert.ok(at45 >= 0, 'a level-45 grind');
 	const rageScar = new Set([5296, 5297, 5299]);
 	assert.ok(!list.some(({ goal }) => goal.t === 'level' && rageScar.has(goal.grind)), 'never grinds on Rage Scar yetis');
 	assert.ok(!list.some(({ goal }) => goal.quest === 7735 || (goal.t === 'collect' && goal.item === 18969)), 'no Pristine Yeti Hide (7735) requirement');
-	const c7733 = at(list, 'collect 18947 (7733)', (g) => g.t === 'collect' && g.quest === 7733 && g.item === 18947);
-	const t2871 = at(list, 'turnin 2871', is('turnin', 2871));
-	assert.equal(list[c7733].goal.npc, 5296, '7733 targets only outer Rage Scar Yetis (5296, 46-47)');
-	assert.ok(list[c7733].goal.x && list[c7733].goal.x < 53, '7733 pinned to western outer ridge away from Elder Rage Scars');
-	assert.ok(c7733 > t2871, '7733 runs after Isle of Dread when the player is 46+');
+	assert.ok(!list.some(({ goal }) => goal.quest === 7733), '7733 moved off 03-feralas boat bounce to 50-60/02-felwood');
+	const fw = goals('forever/alliance/50-60/02-felwood.guide');
+	const c7733 = at(fw, 'collect 18947 (7733)', (g) => g.t === 'collect' && g.quest === 7733 && g.item === 18947);
+	assert.equal(fw[c7733].goal.npc, 5296, '7733 targets only outer Rage Scar Yetis (5296, 46-47)');
+	assert.ok(fw[c7733].goal.x && fw[c7733].goal.x < 53, '7733 pinned to western outer ridge away from Elder Rage Scars');
 });
 
 
@@ -3284,15 +3311,14 @@ test('Alliance Winterspring: To Winterspring! (5249) from Felwood is handed in r
 // 50-60 rework: 01-burning-steppes hearths once from Azshara to Ironforge's inn (where 40-50/05 binds), flies straight
 // to Nethergarde Keep (no Chillwind/Southshore detour), Aerie Peak only for Gammerita's group, Morgan's Vigil by its
 // flight path when known, and Thelsamar only for The Horn of the Beast's group.
-test('Alliance 50-60/01: hearths to Ironforge, Aerie Peak only for Gammerita\'s group, flies to Nethergarde Keep', { skip }, () => {
+test('Alliance 50-60/01: hearths to Ironforge, flies straight to Nethergarde Keep with no dead Aerie Peak bounce', { skip }, () => {
 	const bs = goals('forever/alliance/50-60/01-burning-steppes.guide');
 	const has = (e, k, neg) => (e.step.when || []).some((p) => p.k === k && !!p.neg === neg);
 	assert.ok(!bs.some(({ goal }) => goal.t === 'goto' && /Stoutlager/.test(goal.text || goal.label || '')), 'no hearth to Thelsamar');
-	assert.equal(bs.filter(({ goal }) => goal.t === 'goto' && goal.map === 1455 && goal.x === 18.15).length, 1, 'one hearth to Ironforge\'s inn from Azshara');
-	const aerie = bs.filter(({ goal }) => goal.t === 'fly' && goal.location === 'Aerie Peak');
-	assert.ok(aerie.length === 1 && has(aerie[0], 'group', false), 'Aerie Peak only for the group');
+	assert.equal(bs.filter(({ goal }) => goal.t === 'goto' && goal.map === 1455 && goal.x === 18.15).length, 1, 'one hearth to Ironforge\'s inn from Darnassus');
+	assert.equal(bs.filter(({ goal }) => goal.t === 'fly' && goal.location === 'Aerie Peak').length, 0, 'no dead Aerie Peak flight');
 	const nk = bs.filter(({ goal }) => goal.t === 'fly' && goal.location === 'Nethergarde Keep');
-	assert.ok(nk.some((e) => has(e, 'group', true)) && nk.some((e) => has(e, 'group', false)), 'Nethergarde Keep straight from Ironforge, or from Aerie Peak for the group');
+	assert.equal(nk.length, 1, 'single clean Ironforge -> Nethergarde Keep flight');
 	const mv = bs.find(({ goal }) => goal.t === 'fly' && goal.location === "Morgan's Vigil");
 	assert.ok(mv && has(mv, 'taxi', false), "the flight to Morgan's Vigil when its flight path is known");
 	const fp = bs.find(({ goal }) => goal.t === 'getfp' && /Morgan/.test(goal.location || ''));
@@ -3730,7 +3756,7 @@ test('#2822: Wetlands (Alliance): Death to the Dragonmaw is a group choice at Ho
 	const accept = at(list, 'accept 98291', is('accept', 98291));
 	assert.equal(list[accept].goal.npc, 270637, 'from Howin Kindfeather');
 	assert.ok(at(list, 'turnin 98245', is('turnin', 98245)) < accept && at(list, 'turnin 98246', is('turnin', 98246)) < accept, 'after both of his quests it needs');
-	assert.ok(at(list, 'turnin 98291', is('turnin', 98291)) < at(list, 'accept 1132', is('accept', 1132)), 'handed in before the walk west to Menethil');
+	assert.ok(at(list, 'turnin 98291', is('turnin', 98291)) < at(list, 'turnin 98223', is('turnin', 98223)), 'handed in before the walk west to Menethil');
 	assert.ok(!list.some(({ goal }) => goal.quest === 98297 || goal.quest === 98300), 'Stopping the Cycle and Word to Ironforge stay out');
 });
 
@@ -3787,12 +3813,12 @@ test('forever/alliance/40-50/02-badlands.guide: Pearl Diving is handed in only w
 
 
 // #3235 (Soggy, 0.4.1.1): the Snapshot of Gammerita comes from using the Super Snapper FX on her, not from her corpse;
-// the step had a collect from her for a group of 2. Only the camera's use goal is left, and the tip says she need not die.
-test('forever/alliance/50-60/01-burning-steppes.guide: Gammerita is photographed, not killed (#3235)', { skip }, () => {
-	const list = goals('forever/alliance/50-60/01-burning-steppes.guide');
+// now photographed solo on 40-50/05-the-hinterlands with only the camera's use goal (no collect).
+test('forever/alliance/40-50/05-the-hinterlands.guide: Gammerita is photographed, not killed (#3235)', { skip }, () => {
+	const list = goals('forever/alliance/40-50/05-the-hinterlands.guide');
 	assert.ok(!list.some(({ goal }) => goal.t === 'collect' && goal.item === 9330), 'no collect of the snapshot');
 	const { step } = list[at(list, 'use 9328', (g) => g.t === 'use' && g.item === 9328 && g.quest === 2944)];
-	assert.match(step.note || '', /need not die/);
+	assert.match(step.note || '', /without fighting her/);
 });
 
 
@@ -3822,18 +3848,12 @@ test('forever/alliance/50-60/01-burning-steppes.guide: Kum\'isha\'s fragment ste
 });
 
 
-// #3337 (Dahai.Li): the Burning Steppes guide flew to Aerie Peak and Gammerita for The Super Snapper FX whenever the
-// group answer was "do it", quest in the log or not. Those steps need the quest too; without it the guide flies
-// from Ironforge straight to Southshore. The Horn of the Beast's flight back from Thelsamar needs its next part.
-test('forever/alliance/50-60/01-burning-steppes.guide: the Hinterlands trip only with The Super Snapper FX in the log (#3337)', { skip }, () => {
+// #3337 (Dahai.Li): dead group-2944 Aerie Peak flight branches are now removed from 01-burning-steppes (2944 runs solo
+// in 40-50/05-the-hinterlands); The Horn of the Beast's flight back from Thelsamar still requires its next part.
+test('forever/alliance/50-60/01-burning-steppes.guide: no dead Aerie Peak bounce, and Thelsamar flight back requires 3182 (#3337)', { skip }, () => {
 	const { steps } = compiled('forever/alliance/50-60/01-burning-steppes.guide');
-	const flies = (st, where) => st.goals.some((g) => g.t === 'fly' && String(g.name || g.to || g.label || '').includes(where)) || st.title === `Fly to ${where}`;
 	const has = (st, k, q, neg = false) => (st.when || []).some((p) => p.k === k && !!p.neg === neg && [].concat(p.q).includes(q));
-	const hinterlands = steps.filter((st) => has(st, 'group', 2944) && (flies(st, 'Aerie Peak') || st.goals.some(is('use', 2944)) || st.goals.some((g) => g.t === 'use' && g.item === 9328)));
-	assert.ok(hinterlands.length >= 2, 'the Aerie Peak flight and Gammerita');
-	for (const st of hinterlands) assert.ok(has(st, 'onquest', 2944), `"${st.title}": when onquest 2944`);
-	const back = steps.filter((st) => st.title === 'Fly to Nethergarde Keep' && has(st, 'group', 2944));
-	assert.ok(back.some((st) => has(st, 'onquest', 2944, true)), 'a straight flight to Nethergarde Keep for a "do it" answer without the quest');
+	assert.ok(!steps.some((st) => has(st, 'group', 2944)), 'no dead group 2944 Aerie Peak branches');
 	const thelsamar = steps.find((st) => st.title === 'Fly to Ironforge' && has(st, 'group', 3181));
 	assert.ok(has(thelsamar, 'onquest', 3182), 'the flight back from Thelsamar only after Pebblebitty');
 });
@@ -3936,11 +3956,11 @@ test("forever/alliance/50-60/02-felwood.guide: Pokey's report: both ooze steps s
 // #4253 (nepyanbin, zhCN): the note on Eridan's next task named the quest Ancient Spirit (4261), but the compiler took
 // the words for the same-named creature, so other languages showed the creature's name there. The note writes the
 // quest's token itself.
-test("forever/alliance/50-60/04-western-plaguelands.guide: nepyanbin's report: Eridan's note names the quest Ancient Spirit (#4253)", { skip }, () => {
+test("forever/alliance/50-60/04-western-plaguelands.guide: nepyanbin's report: Eridan's note names quests by token (#4253)", { skip }, () => {
 	const list = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	const note = list.find(({ goal }) => goal.t === 'note' && /next task, .*Kayneth|next task, .*\{npc:3848\}/.test(goal.text || ''));
 	assert.ok(note, "the note on Eridan's next task is in the guide");
-	assert.match(note.goal.text, /next task, \{quest:4261\},/, note.goal.text);
+	assert.match(note.goal.text, /\{quest:4441\}[\s\S]*\{quest:4261\}/, note.goal.text);
 });
 
 
@@ -4001,11 +4021,12 @@ describe('alliance-1-40 rework', () => {
 		assert.ok(Math.abs(warder.x - 16.8) < 0.3 && Math.abs(warder.y - 30.1) < 0.3, '323 pinned to northern graves');
 	});
 
-	test('Wetlands (#13): no Auberdine-Rut\'theran-Darnassus ping-pong for Velinde Starsong', { skip }, () => {
+	test('Wetlands (#13): no Auberdine-Rut\'theran-Darnassus ping-pong for Velinde Starsong; drops grey 161 and defers 689', { skip }, () => {
 		const wet = goals('forever/alliance/06-wetlands.guide');
 		assert.ok(!wet.some(({ goal }) => goal.quest === 1037 || goal.quest === 1038 || goal.quest === 1039), 'no 1037-1039 ping-pong');
-		assert.ok(wet.some(({ goal }) => is('turnin', 161)(goal)), '161 handed in at Dun Modr');
-		assert.ok(wet.some(({ goal }) => is('accept', 689)(goal)), 'A King\'s Tribute (689) opened in Ironforge');
+		assert.ok(!wet.some(({ goal }) => goal.quest === 161), 'grey 161 dropped');
+		assert.ok(!wet.some(({ goal }) => is('accept', 689)(goal)), 'A King\'s Tribute (689) deferred to 30-40/05-arathi-highlands');
+		assert.ok(goals(ARATHI).some(({ goal }) => is('accept', 689)(goal)), '689 opened on 05-arathi Ironforge stop');
 	});
 
 	test('Hillsbrad & Ashenvale (#14): Deeprun Tram replaces IF->SW and SW->Menethil overflights; zero-combat Hillsbrad errands added', { skip }, () => {
@@ -4033,16 +4054,17 @@ describe('alliance-1-40 rework', () => {
 		assert.ok(ar.some(({ goal }) => is('turnin', 700)(goal)), 'A King\'s Tribute (689 -> 700) turned in in Ironforge');
 	});
 
-	test('Desolace & Badlands (#12 + #16): Badlands defers Agmond\'s End troggs without a grind hold; 06b-desolace runs one counter-clockwise loop', { skip }, () => {
+	test('Desolace & Badlands (#12 + #16): Badlands runs Agmond\'s End at 41-42 without a grind hold; 06b-desolace runs one counter-clockwise loop and finishes 1382', { skip }, () => {
 		const des = goals('forever/alliance/30-40/02-desolace.guide');
-		assert.ok(des.some(({ goal }) => is('turnin', 1382)(goal)), 'Strange Alliance (1382) finished in 02-desolace');
+		assert.ok(!des.some(({ goal }) => is('turnin', 1382)(goal)), '02-desolace avoids Gelkis Village 1382->1384 reversal');
 		assert.ok(des.some(({ goal }) => is('accept', 6027)(goal)), 'Book of the Ancients taken at Azore for 06b-desolace');
 		const bad = goals(BADLANDS);
-		assert.ok(!bad.some(({ goal }) => goal.t === 'collect' && goal.quest === 1108), '1108 trogg combat deferred to 40-50/02-badlands');
-		assert.ok(!bad.some(({ goal }) => goal.t === 'kill' && goal.quest === 739), '739 Bonesnappers deferred to 40-50/02-badlands');
+		assert.ok(bad.some(({ goal }) => goal.t === 'collect' && goal.quest === 1108), '1108 trogg combat un-deferred into 30-40/06-badlands at 41-42');
+		assert.ok(bad.some(({ goal }) => goal.t === 'kill' && goal.quest === 739), '739 Bonesnappers un-deferred into 30-40/06-badlands at 41-42');
 		assert.ok(!bad.some(({ goal }) => goal.t === 'level'), 'no grind hold in 06-badlands');
 		assert.equal(compiled(BADLANDS).next, 'forever/alliance/40-50/01b-riverglades', '06-badlands chains to 40-50/01b-riverglades');
 		const south = goals(DESOLACE_SOUTH);
+		assert.ok(south.some(({ goal }) => is('turnin', 1382)(goal)), 'Strange Alliance (1382) turned in on 06b-desolace loop');
 		assert.ok(at(south, 'turnin 6027', is('turnin', 6027)) < at(south, 'accept 6132', is('accept', 6132)), '06b visits north-west coast before Melizza/south loop');
 		const brain = south[at(south, 'collect 6250', (g) => g.t === 'collect' && g.item === 6250)].s;
 		const wing = south[at(south, 'collect 6251', (g) => g.t === 'collect' && g.item === 6251)].s;
@@ -4085,27 +4107,29 @@ describe('alliance-40-50 route rework', () => {
 		at(list, 'accept 95296', is('accept', 95296));
 	});
 
-	test('02-badlands: cuts early Hinterlands detour, adds 712 and deferred 1108/1137/97617 trogg work, pins Agmond\'s End north of Zaricotl', { skip }, () => {
+	test('06-badlands & 02-badlands: cuts early Hinterlands detour, runs Agmond\'s End 1108/1137/739/97617 in 06-badlands pinned north of Zaricotl, and turns in 1052/95786 at Southshore', { skip }, () => {
 		const list = goals('forever/alliance/40-50/02-badlands.guide');
 		for (const { step } of list.filter(({ goal }) => goal.t === 'fly' && goal.location === 'Southshore')) {
 			assert.ok(holdsQuest(step, 525), 'Southshore flight only for Further Mysteries (525) hand-in');
 		}
 		assert.ok(!list.some(({ goal }) => goal.quest === 2880 || goal.quest === 2988), 'Witherbark quests moved to 05-the-hinterlands');
 		at(list, 'turnin 712', is('turnin', 712));
-		const k739 = list[at(list, 'kill 2893 (739)', (g) => g.t === 'kill' && g.quest === 739 && g.npc === 2893)];
+		at(list, 'turnin 95786', is('turnin', 95786));
+		at(list, 'turnin 1052', is('turnin', 1052));
+		assert.ok(!list.some(({ goal }) => goal.quest === 739 || goal.quest === 1108 || goal.quest === 97617), 'Agmond\'s End no longer repeated in 02-badlands');
+		const bad1 = goals(BADLANDS);
+		const k739 = bad1[at(bad1, 'kill 2893 (739)', (g) => g.t === 'kill' && g.quest === 739 && g.npc === 2893)];
 		assert.ok(k739.goal.y && k739.goal.y < 66, 'Stonevault Bonebreakers pinned to northern entrance');
-		const c1108 = at(list, 'collect 5797 (1108)', (g) => g.t === 'collect' && g.quest === 1108 && g.item === 5797);
-		const t1108 = at(list, 'turnin 1108', is('turnin', 1108));
-		const a1137 = at(list, 'accept 1137', is('accept', 1137));
-		assert.equal(list[c1108].s, k739.s, 'Indurium Flakes collected on the Agmond\'s End trogg step');
+		const c1108 = at(bad1, 'collect 5797 (1108)', (g) => g.t === 'collect' && g.quest === 1108 && g.item === 5797);
+		const t1108 = at(bad1, 'turnin 1108', is('turnin', 1108));
+		const a1137 = at(bad1, 'accept 1137', is('accept', 1137));
+		assert.equal(bad1[c1108].s, k739.s, 'Indurium Flakes collected on the Agmond\'s End trogg step');
 		assert.ok(c1108 < t1108 && t1108 < a1137, 'Indurium flakes -> turnin 1108 -> accept 1137 at Martek');
-		assert.ok(holdsQuest(list[t1108].step, 1108), 'Martek turnin 1108 gated with when onquest 1108');
-		assert.ok((list[a1137].step.when || []).some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(1108)), 'Martek accept 1137 gated with when turnedin 1108');
-		const c97617 = at(list, 'collect 278402 (97617)', (g) => g.t === 'collect' && g.quest === 97617 && g.item === 278402);
-		assert.equal(list[c97617].s, k739.s, 'remaining Unstudied Artifacts finished on the Agmond\'s End step');
+		const c97617 = at(bad1, 'collect 278402 (97617)', (g) => g.t === 'collect' && g.quest === 97617 && g.item === 278402);
+		assert.equal(bad1[c97617].s, k739.s, 'remaining Unstudied Artifacts finished on the Agmond\'s End step');
 	});
 
-	test('03-feralas: takes 95219, 2741 egg, and 7733 (after Isle of Dread at 46+), runs Darnassus then Isle of Dread after Thalanaar', { skip }, () => {
+	test('03-feralas: takes 95219 and 2741 egg, runs Darnassus then Isle of Dread before Thalanaar, moves 7733 to 50-60/02-felwood', { skip }, () => {
 		const list = goals('forever/alliance/40-50/03-feralas.guide');
 		at(list, 'turnin 95219', is('turnin', 95219));
 		at(list, 'collect 8564 (Hippogryph Egg)', (g) => g.t === 'collect' && g.item === 8564);
@@ -4113,10 +4137,12 @@ describe('alliance-40-50 route rework', () => {
 		const back = list.findIndex(({ step }) => step.title === 'To Feathermoon Stronghold');
 		const shalz = at(list, 'collect 2870', (g) => g.t === 'collect' && g.quest === 2870);
 		assert.ok(t2972 < back && back < shalz, 'Darnassus -> back to Feathermoon -> Isle of Dread');
-		const a7733 = at(list, 'accept 7733', is('accept', 7733));
-		const c7733 = at(list, 'collect 18947 (7733)', (g) => g.t === 'collect' && g.quest === 7733 && g.item === 18947);
-		const t7733 = at(list, 'turnin 7733', is('turnin', 7733));
-		assert.ok(a7733 < shalz && shalz < c7733 && c7733 < t7733, '7733 accepted at Pratt, collected after Isle of Dread, turned in before Thalanaar');
+		assert.ok(!list.some(({ goal }) => goal.quest === 7733), '7733 boat bounce moved to 50-60/02-felwood');
+		const fw = goals('forever/alliance/50-60/02-felwood.guide');
+		const a7733 = at(fw, 'accept 7733', is('accept', 7733));
+		const c7733 = at(fw, 'collect 18947 (7733)', (g) => g.t === 'collect' && g.quest === 7733 && g.item === 18947);
+		const t7733 = at(fw, 'turnin 7733', is('turnin', 7733));
+		assert.ok(a7733 < c7733 && c7733 < t7733, '7733 accepted at Pratt, collected at Rage Scar Hold, turned in at Feathermoon on 02-felwood');
 	});
 
 	test('04-tanaris: adds 1183/1186/2741/97536/95753/2944/95296 chain and SW Azshara sweep, removes 47.06 grind', { skip }, () => {
@@ -4259,9 +4285,10 @@ describe('alliance-50-60 route rework', () => {
 	test('06-silithus: finishes post-Hyjal Everlook, Silithus and Moonglade chains to 60', { skip }, () => {
 		const si = goals('forever/alliance/50-60/06-silithus.guide');
 		const pos = (t, q) => at(si, `${t} ${q}`, is(t, q));
-		for (const q of [93406, 969, 5163, 6844, 6845, 1185]) {
+		for (const q of [93406, 969, 6844, 6845, 1185]) {
 			assert.ok(si.some(({ goal }) => goal.t === 'turnin' && goal.quest === q), `06 hands in ${q}`);
 		}
+		assert.ok(!si.some(({ goal }) => goal.quest === 5163), '06 drops 5163 3-flight detour');
 		for (const q of [86752, 86791, 86777, 86792, 86799, 86804, 86925, 86926, 86927, 86812, 86813]) {
 			assert.ok(!si.some(({ goal }) => goal.quest === q), `06 no longer carries level 53-54 quest ${q}`);
 		}
@@ -4297,16 +4324,20 @@ describe('alliance-50-60 route rework', () => {
 		} finally { pack.dispose(); }
 	});
 
-	test('03-winterspring: Shadow Hold Corrupted Soul Shards (11515) and Blood Red Key (13140) stay optional and explain the Cenarion Beacon (#4551)', { skip }, () => {
+	test('03-winterspring & 04-western-plaguelands: Shadow Hold Blood Red Key (13140) and post-4101 Corrupted Soul Shards (11515) stay optional and explain the Cenarion Beacon (#4551)', { skip }, () => {
 		const ws = goals('forever/alliance/50-60/03-winterspring.guide');
-		const shards = ws[at(ws, 'collect 11515 (Corrupted Soul Shard)', (g) => g.t === 'collect' && g.item === 11515)];
-		assert.equal(shards.goal.optional, true, 'Corrupted Soul Shards never hold the step without a Cenarion Beacon');
 		const key = ws[at(ws, 'collect 13140 (Blood Red Key)', (g) => g.t === 'collect' && g.item === 13140)];
 		assert.equal(key.goal.optional, true, 'Blood Red Key (~3% drop) stays optional');
-		const tip = [shards.step.tip, shards.step.note].flat().filter(Boolean).join(' ');
-		assert.match(tip, /Cenarion Beacon, which Arathandris Silversky hands out on request once Cleansing Felwood is done/, tip);
 		const accept5202 = ws[at(ws, 'accept 5202', is('accept', 5202))];
 		assert.ok((accept5202.step.when || []).some((p) => p.k === 'has' && p.item === 13140), 'accept 5202 gated on carrying Blood Red Key');
+		const c4101 = ws[at(ws, 'turnin 4101', is('turnin', 4101))];
+		assert.match([c4101.step.tip, c4101.step.note].flat().filter(Boolean).join(' '), /Cenarion Beacon/i);
+
+		const wpl = goals('forever/alliance/50-60/04-western-plaguelands.guide');
+		const shards = wpl[at(wpl, 'collect 11515 (Corrupted Soul Shard)', (g) => g.t === 'collect' && g.item === 11515)];
+		assert.equal(shards.goal.optional, true, 'Corrupted Soul Shards never hold the step without a Cenarion Beacon');
+		const tip = [shards.step.tip, shards.step.note].flat().filter(Boolean).join(' ');
+		assert.match(tip, /Cenarion Beacon.*Arathandris Silversky/i, tip);
 	});
 });
 

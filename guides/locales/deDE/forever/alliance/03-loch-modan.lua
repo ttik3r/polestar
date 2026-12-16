@@ -31,10 +31,10 @@ return {
 	["{npc:1343}: {npc:1416}'s package"] = "{npc:1343}: das Paket von {npc:1416}",
 
 	-- Step 6: Mountaineer Rockgar
-	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands
-	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} return."] = "",
-	-- {npc:1342} Mountaineer Rockgar · {zone:1437} Wetlands · {area:836} Dun Algaz
-	["{npc:1342}: worked on the {zone:1437} guide's {area:836} pass"] = "",
+	-- {npc:1342} Mountaineer Rockgar · {area:925} Algaz Station · {quest:455} The Algaz Gauntlet · {zone:1437} Wetlands · {zone:1440} Ashenvale
+	["{npc:1342} stands right at {area:925}: take {quest:455} for your {zone:1437} pass after {zone:1440}."] = "",
+	-- {npc:1342} Mountaineer Rockgar · {zone:1440} Ashenvale
+	["{npc:1342}: worked on the {zone:1440} guide's Wetlands Dun Algaz pass"] = "",
 
 	-- Step 7: Silver Stream Mine
 	["East along the hills to the mine: the Miners' League crates sit in its tunnels among the Tunnel Rat kobolds."] = "Folge den Hügeln nach Osten zur Mine: Die Kisten der Miners' League stehen in ihren Tunneln, zwischen den Tunnel-Rat-Kobolden.",
@@ -53,10 +53,6 @@ return {
 	["The {object:257}"] = "Das {object:257}",
 	-- plural, as words: Dark Iron Sappers = {npc:1222} Dark Iron Sapper
 	["Walk east along the dam, down its eastern ramp, then back west along the foot of the dam on the land side: two Dark Iron Sappers guard the barrel. Kill them, then open the barrel: it ends this quest and starts the next."] = "Geh den Damm entlang nach Osten, die östliche Rampe hinunter und dann am Fuß des Damms auf der Landseite zurück nach Westen: Zwei Pioniere der Dunkeleisenzwerge bewachen das Fass. Töte sie und öffne dann das Fass: Es beendet diese Quest und startet die nächste.",
-
-	-- Step 11: Stonewrought Dam
-	-- {npc:1093} Chief Engineer Hinderweir VII · {npc:1073} Ashlan Stonesmirk · {area:205} Dun Modr · {zone:1437} Wetlands
-	["{npc:1093}: for {npc:1073} in {area:205}, on the {zone:1437} visit"] = "",
 
 	-- Step 12: The loch
 	["The loch"] = "Der See",
@@ -412,8 +408,8 @@ return {
 	["{npc:381}, on the docks: the murlocs are for your next Redridge visit"] = "{npc:381}, an den Docks: Die Murlocs sind für deinen nächsten Besuch in Rotkammgebirge",
 
 	-- Step 72: Fly to Stormwind
-	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
-	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "Zurück zu {area:442} für die südlichen Schleifen von {zone:1439}: den Greifen zu {zone:1453}, dann das Boot vom Hafen. Der Ruhestein ist seit dem ersten {zone:1439}-Besuch in {area:442} gebunden, und diese Schritte fallen weg, sobald du in {zone:1439} bist.",
+	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind · {quest:92748} Explosive Consultation · {quest:97914} Expanding Horizons · {quest:3765} The Corruption Abroad
+	["Back to {area:442} for {zone:1439}'s southern loops: flying to {zone:1453} hands in {quest:92748} and {quest:97914}, trains your level 20 spells, and picks up {quest:3765} before the boat. If you prefer to use your Auberdine Hearthstone instead, these {zone:1453} steps drop once you are in {zone:1439}."] = "",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "Flugmeister von {area:69}",
 
@@ -458,6 +454,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north to {npc:234}. For your {area:1581} run he then sends you after {npc:639}, and {npc:820}, beside him at the top of the tower, wants {quest:214}. Look for a group now if you have none yet."] = "Zurück nach Norden zu {npc:234}. Für deinen Run durch {area:1581} schickt er dich danach hinter {npc:639} her, und {npc:820} neben ihm oben auf dem Turm will {quest:214}. Such dir jetzt eine Gruppe, falls du noch keine hast.",
 	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Zurück nach {area:442} für die südlichen Runden durch {zone:1439}: der Greif nach {zone:1453}, dann das Boot vom Hafen. Ruhestein bereit (seit dem ersten Besuch in {zone:1439} in {area:442} gebunden)? Benutze ihn stattdessen: Diese Schritte fallen weg, sobald du in {zone:1439} bist.",
+	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "Zurück zu {area:442} für die südlichen Schleifen von {zone:1439}: den Greifen zu {zone:1453}, dann das Boot vom Hafen. Der Ruhestein ist seit dem ersten {zone:1439}-Besuch in {area:442} gebunden, und diese Schritte fallen weg, sobald du in {zone:1439} bist.",
 	-- ["Back toward town, swim east from the bridge into {area:68}; the chest lies on the lake bed beside a sunken boat. Murloc Flesheaters and Tidecallers line the south shore around it: any of them can carry a {item:1467}."] = "Zurück Richtung Stadt, schwimm von der Brücke nach Osten in {area:68}; die Truhe liegt auf dem Seegrund neben einem gesunkenen Boot. Murloc Flesheaters und Tidecallers säumen das Südufer um sie herum: Jeder von ihnen kann einen {item:1467} tragen.",
 	-- ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "Keine Defias-Bruderschaft von Wiley (sie beginnt mit dem Brief von {npc:234} in {zone:1436}): Überspring {zone:1436}. Folge der Straße von {area:87} nach Norden nach {zone:1453}: {npc:466} sitzt auf seinem Pferd am fernen Ende der Brücke vor dem Haupttor. Danach zu den Greifen im {object:2096}, zurück nach {area:69}.",
 	-- ["South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then {npc:269185}.\nCareful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the {zone:1418}: stay by the banner and don't chase troggs south."] = "Südlich von Thelsamar liegt Ylva tot im Eingang einer Trogg-Höhle. Nimm ihr Banner, stell es neben ihr auf und halte die Stellung: Troggs kommen in Wellen von beiden Seiten, danach {npc:269185}.\nVorsicht: Stonevault-Höhlenjäger (36, Elite) halten den Pass direkt südlich von Ylva, Richtung {zone:1418}: Bleib beim Banner und jag den Troggs nicht nach Süden hinterher.",

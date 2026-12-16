@@ -87,7 +87,7 @@ step Mulgris Deepriver
 
 step Mulgris Deepriver
   zone Western Plaguelands
-  tip Ride east past Dalson's Tears to the Writhing Haunt farmhouse: Mulgris waits inside, and his bears roam the hills north and east of it. Leave Cauldron Lord Razarch (56) until after Andorhal.
+  tip Ride east past Dalson's Tears to the Writhing Haunt farmhouse: Mulgris waits inside, and his bears roam the hills north and east of it.
   accept 4985                         -- Inside
 
 step Diseased Grizzlies
@@ -99,6 +99,13 @@ step Mulgris Deepriver
   zone Western Plaguelands
   turnin 4985                         -- Inside
   accept 4987                         -- Mulgris Deepriver: Glyphed Oaken Branch, for Nara Wildmane in Thunder Bluff later in this guide
+
+step Target: Writhing Haunt
+  zone Western Plaguelands
+  tip Just outside the Writhing Haunt farmhouse: Cauldron Lord Razarch (56) guards the cauldron.
+  collect 13197 quest 5233.1 @52.9,66.1 map 1422
+  turnin 5233
+  accept 5234                         -- from the cauldron, for Shadow Priestess Vandis at the Bulwark
 
 # ---------------------------------------------------------------- Sorrow Hill, Darrowshire and Andorhal (one visit)
 
@@ -175,13 +182,6 @@ step Counting Out Time
 step Chromie
   zone Western Plaguelands
   turnin 4972                         -- Upstairs
-
-step Target: Writhing Haunt
-  zone Western Plaguelands
-  tip Ride just east from Andorhal to the Writhing Haunt cauldron: Cauldron Lord Razarch (56) guards it.
-  collect 13197 quest 5233.1 @52.9,66.1 map 1422
-  turnin 5233
-  accept 5234                         -- from the cauldron, for Shadow Priestess Vandis at the Bulwark
 
 step The Bulwark
   zone Tirisfal Glades
@@ -311,6 +311,13 @@ step Terrordale: Plague Termites
   collect 12841 x10 optional -- Invader's Scourgestone: Terrordale's undead drop them while you wear the Argent Dawn Commission (optional)
   note Take the termites west to the Bulwark and clear Kirsta's Scarlets now so you hit 56+ before Plaguewood and Mercutio.
 
+step Augustus the Touched
+  zone Eastern Plaguelands
+  tip Before riding west out of Terrordale: Augustus sits inside Egan's hut, and his receipt book lies upstairs in the inn across the road.
+  accept 6164                         -- Augustus, inside
+  collect 15884 quest 6164 @17.4,31.1 -- Upstairs
+  turnin 6164                         -- Augustus, inside
+
 # ---------------------------------------------------------------- Western Plaguelands: Kirsta & Northridge
 
 step Kirsta Deepshadow
@@ -438,13 +445,6 @@ step Artist Renfray
   tip Ride south-west across the river and lake to Caer Darrow: Artist Renfray stands outside the south gate of the island.
   turnin 5846                         -- Artist Renfray
 
-step Augustus the Touched
-  zone Eastern Plaguelands
-  tip Swing north-east back past Terrordale on your final ride west: Augustus sits inside Egan's hut, and his receipt book lies upstairs in the inn across the road.
-  accept 6164                         -- Augustus, inside
-  collect 15884 quest 6164 @17.4,31.1 -- Upstairs
-  turnin 6164                         -- Augustus, inside
-
 step Target: Gahrron's Withering
   when onquest 5235
   zone Western Plaguelands
@@ -476,6 +476,14 @@ step Apothecary Dithers
   turnin 964                          -- Apothecary Dithers
 
 # ---------------------------------------------------------------- Orgrimmar & Thunder Bluff
+
+step Cenarion Emissary Blackhoof
+  when level>=54
+  when !onquest 8276
+  when !turnedin 8276
+  zone Orgrimmar
+  tip Hearth to Orgrimmar from the Bulwark: the Hearthstone is still bound there from the previous guide's Orgrimmar stop (Mages teleport). Cenarion Emissary Blackhoof stands in the Valley of Strength.
+  accept 8276                         -- Cenarion Emissary Blackhoof, Valley of Strength: keep it for Silithus
 
 step Class trainer
   only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock

@@ -15,13 +15,13 @@ return {
 	-- {zone:1460} Warsong Gulch · {npc:14733} Sentinel Farsong
 	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14733} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1460} 是 10 对 10 的夺旗战场，10 级起可参加。在主城任意战场军官处，或从战场界面排队。经典怀旧服中，队伍每夺得一面旗，所有队员都获得 35 点声望（{zone:1460} 战场节日周末为 45 点）；每场获胜奖励 3 枚战歌峡谷荣誉奖章，失败奖励 1 枚。{npc:14733} 会收取一枚奖章，奖励 200 点声望，每个角色仅一次：这是你能交出的最划算的一枚奖章。无限的传承天赋“外交家”使本指南的每项数值最多额外提高 10%。",
 	-- {zone:1460} Warsong Gulch · {item:20558} Warsong Gulch Mark of Honor
-	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "",
+	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "排队进入{zone:1460}战场，获得1枚{item:20558}",
 
 	-- Step 2: Alliance Brigadier General
 	-- {npc:15351} Alliance Brigadier General · {quest:8402} Fight for Warsong Gulch · {area:3319} Silverwing Grove · {npc:14733} Sentinel Farsong · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:1460} Warsong Gulch
 	["The {npc:15351} pays 100 reputation for 3 Warsong Gulch Marks of Honor the first time, then 50 for every 3 more ({quest:8402}). One stands right here at {area:3319} beside {npc:14733}; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1460} marks: hand in or spend them before you reach that."] = "{npc:15351}首次接受3枚战歌峡谷荣誉奖章时，会提供100点声望，之后每3枚提供50点（{quest:8402}）。这里{area:3319}的{npc:14733}旁就有一位；其他人在{zone:1453}、{zone:1455}和{zone:1457}，以及{zone:1417}的{area:320}和{zone:1459}两侧大门处。无限服PvP装备除了荣誉外也需要荣誉奖章：交还前先决定想换什么。{zone:1460}奖章最多携带30枚：达到上限前及时交还或花掉。",
 	-- {zone:1460} Warsong Gulch
-	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "",
+	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "排队进入{zone:1460}战场，获得3枚战歌峡谷荣誉奖章",
 
 	-- Step 3: Silverwing Sentinels to Friendly
 	-- {faction:890} Silverwing Sentinels

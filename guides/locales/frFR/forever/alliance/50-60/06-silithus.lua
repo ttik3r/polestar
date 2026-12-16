@@ -33,48 +33,28 @@ return {
 	-- {area:2255} Everlook
 	["{area:2255} hand-ins"] = "",
 
-	-- Step 6: Fly to Gadgetzan
-	-- {area:976} Gadgetzan
-	["Fly to {area:976}"] = "Prendre un vol pour {area:976}",
-	-- {area:2255} Everlook · {area:976} Gadgetzan · {zone:1446} Tanaris
-	["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "",
-	["Maethrya, the Alliance flight master"] = "",
-
-	-- Step 7: Gadgetzan: Sprinkle
-	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["{npc:7583} stands in the northern half of {area:976}."] = "",
-	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["{npc:7583}, in {area:976}"] = "",
-
-	-- Step 8: Fly to Marshal's Refuge from Tanaris
-	-- {area:541} Marshal's Refuge · {zone:1446} Tanaris
-	["Fly to {area:541} from {zone:1446}"] = "",
-	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly west from {area:976} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
-
-	-- Step 9: Marshal's Refuge: Quixxil
-	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["{npc:10977} stands near the tents of {area:541} on your way west to {zone:1451}."] = "",
-	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge
-	["{npc:10977}, in {area:541}"] = "",
-
-	-- Step 10: Fly to Marshal's Refuge
+	-- Step 6: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Prendre un vol pour {area:541}",
+	-- {area:2255} Everlook · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+	["Maethrya, the Alliance flight master"] = "",
+
+	-- Step 7: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
 	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
 
-	-- Step 12: Into Silithus
+	-- Step 8: Into Silithus
 	-- {zone:1451} Silithus
 	["Into {zone:1451}"] = "Vers {zone:1451}",
 	-- {area:541} Marshal's Refuge · {zone:1451} Silithus
 	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "",
 
-	-- Step 13: Layo Starstrike
+	-- Step 9: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "",
 
-	-- Step 16: Cenarion Hold
+	-- Step 12: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Ride on west to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Continuez vers l'ouest jusqu'au {area:3425}. {npc:15189} se tient à l'étage de son bâtiment : montez par l'intérieur, la flèche ne distingue pas les étages.",
 	-- {npc:15183} Geologist Larksbane
@@ -82,26 +62,26 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: his Twilight texts come from the dig"] = "",
 
-	-- Step 17: Silithus: kill these as you meet them
+	-- Step 13: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451} : tuez-les au passage",
-	-- {npc:15185} Brood of Nozdormu · {area:2300} Caverns of Time
+	-- {npc:15185} Brood of Nozdormu
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
-	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "",
+	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "",
 
-	-- Step 18: Cenarion Hold
+	-- Step 14: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "",
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189}, upstairs"] = "{npc:15189}, à l'étage",
 
-	-- Step 19: Silithus: kill these as you meet them
+	-- Step 15: Silithus: kill these as you meet them
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher · Stonelash Pincers = {npc:11736} Stonelash Pincer · Rock Stalkers = {npc:11739} Rock Stalker
 	["From the hold, west into the sands: Dredge Crushers dig there; Stonelash Pincers, Flayers and Rock Stalkers hunt the same sands."] = "Depuis le fort, à l'ouest dans les sables : des Ecraseurs térébrants y creusent ; des Pinceurs Cinglepierre, des Écorcheurs et des Traqueuses des rochers chassent dans les mêmes sables.",
 	-- {npc:11741} Dredge Crusher
 	["{npc:11741} walks around here: look inside the circle on the map"] = "{npc:11741} se promène par ici : cherchez dans le cercle sur la carte",
 
-	-- Step 20: Cenarion Hold
+	-- Step 16: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189} se tient à l'étage de son bâtiment : montez par l'intérieur, la flèche ne distingue pas les étages.",
 	-- {npc:15190} Noggle Ficklespragg · {npc:15189} Beetix Ficklespragg
@@ -109,7 +89,7 @@ return {
 	-- {npc:15181} Commander Mar'alith
 	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "",
 
-	-- Step 21: Hive'Ashi: kill these as you meet them
+	-- Step 17: Hive'Ashi: kill these as you meet them
 	-- {area:2742} Hive'Ashi
 	["{area:2742}: kill these as you meet them"] = "{area:2742} : tuez-les au passage",
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
@@ -122,88 +102,82 @@ return {
 	-- {quest:8323} True Believers
 	["Ten more for {quest:8323}"] = "Dix de plus pour {quest:8323}",
 
-	-- Step 23: Southwind Village
+	-- Step 19: Southwind Village
 	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "",
 
-	-- Step 24: Layo Starstrike
+	-- Step 20: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["Ride north-east to {npc:13220} at {area:3077}."] = "",
 
-	-- Step 25: The Hive'Ashi tower
+	-- Step 21: The Hive'Ashi tower
 	-- {area:2742} Hive'Ashi
 	["The {area:2742} tower"] = "La tour de {area:2742}",
 	-- {area:2742} Hive'Ashi · {area:2738} Southwind Village
 	["Ride back south-west to the {area:2742} tower in {area:2738}; climb it and kill the ambushers that rise for the encrusted object."] = "Revenez vers le sud-ouest jusqu'à la tour de {area:2742} à {area:2738} ; gravissez-la et tuez les embusqués qui surgissent pour l'objet incrusté.",
 
-	-- Step 26: Layo Starstrike
+	-- Step 22: Layo Starstrike
 	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
 	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
 
-	-- Step 27: Hermit Ortell
+	-- Step 23: Hermit Ortell
 	-- {area:2738} Southwind Village
 	["The hermit hides among the rocks south-east of {area:2738}."] = "L'ermite se cache parmi les rochers au sud-est de {area:2738}.",
 	["Below ground"] = "Sous terre",
 
-	-- Step 28: Bronzebeard's Encampment
+	-- Step 24: Bronzebeard's Encampment
 	["Bronzebeard's Encampment"] = "Campement de Bronzebeard",
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper · {npc:15190} Noggle Ficklespragg
 	["Ride south-west to the dwarves' camp near the southern mountains and question {npc:15171} and {npc:15170}. {npc:15190}'s satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away."] = "Chevauchez vers le sud-ouest jusqu'au camp des nains près des montagnes du sud et interrogez {npc:15171} et {npc:15170}. La Sacoche de {npc:15190} se trouve dans le sable au sud-est du camp, là où patrouille Poigne-de-mort, un scorpide élite : prenez-la pendant qu'il est éloigné.",
 
-	-- Step 29: Brann Bronzebeard's Lost Letter
+	-- Step 25: Brann Bronzebeard's Lost Letter
 	-- {area:2742} Hive'Ashi · {npc:15170} Rutgar Glyphshaper
 	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "",
 
-	-- Step 31: The Twilight Post
+	-- Step 27: The Twilight Post
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
 	-- was: ["Careful: the Twilight Keepers are level 60, a level or two over you: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "Attention : les Gardiens du crépuscule sont niveau 60, un ou deux niveaux au-dessus de vous : éliminez d'abord les sectateurs autour de chacun et affrontez le gardien avec toute votre vie.\nLe {npc:11803} tient le camp des sectateurs, tout au sud-ouest."
 	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "",
 
-	-- Step 32: Twilight Keeper Mayna
+	-- Step 28: Twilight Keeper Mayna
 	["Ride north along the west side to Mayna's small camp.\nCareful: Mayna is level 60: clear her camp first and fight her at full health."] = "Chevauchez vers le nord le long du côté ouest jusqu'au petit camp de Mayna.\nAttention : Mayna est niveau 60 : nettoyez d'abord son camp et affrontez-la avec toute votre vie.",
 
-	-- Step 33: Twilight Keeper Havunth
+	-- Step 29: Twilight Keeper Havunth
 	-- {area:3425} Cenarion Hold
 	["Havunth's camp sits just west of {area:3425}.\nCareful: Havunth is level 60: clear his camp first and fight him at full health."] = "Le camp d'Havunth se trouve juste à l'ouest de {area:3425}.\nAttention : Havunth est niveau 60 : nettoyez d'abord son camp et affrontez-le avec toute votre vie.",
 
-	-- Step 34: Hermit Ortell
+	-- Step 30: Hermit Ortell
 	["Ride back south-east to the hermit."] = "Revenez vers le sud-est jusqu'à l'ermite.",
 	["Hand him the ten texts you kept"] = "Remettez-lui les dix textes que vous avez gardés",
 
-	-- Step 35: Cenarion Hold
+	-- Step 31: Cenarion Hold
 	-- {npc:15190} Noggle Ficklespragg
 	["{npc:15190} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15190} se tient à l'étage de son bâtiment : montez par l'intérieur, la flèche ne distingue pas les étages.",
 
-	-- Step 36: Fly to Everlook: Umi Rumplesnicker
-	-- {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
-	["Fly to {area:2255}: {npc:10305}"] = "",
-	-- {area:2255} Everlook · {area:493} Moonglade · {item:12928} Umi's Mechanical Yeti
-	["Hop north to {area:2255} on your way to {area:493} to return {item:12928}."] = "",
-
-	-- Step 38: Fly to Moonglade
+	-- Step 32: Fly to Moonglade
 	-- {area:493} Moonglade
 	["Fly to {area:493}"] = "Volez vers {area:493}",
 	-- {area:493} Moonglade · {zone:1457} Darnassus
 	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
 
-	-- Step 39: Nighthaven
+	-- Step 33: Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
 	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
 
-	-- Step 40: Fly to Rut'theran Village
+	-- Step 34: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "Prendre un vol pour {area:702}",
 
-	-- Step 42: Erelas Ambersky
+	-- Step 36: Erelas Ambersky
 	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
 	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
 
-	-- Step 46: Arch Druid Fandral Staghelm
+	-- Step 40: Arch Druid Fandral Staghelm
 	-- {npc:3516} Arch Druid Fandral Staghelm
 	["{npc:3516}, upstairs"] = "",
 
-	-- Step 47: Level 60
+	-- Step 41: Level 60
 	["Level 60"] = "Niveau 60",
 	-- {area:3425} Cenarion Hold · {area:2057} Scholomance · {area:2279} Stratholme · {area:3197} Chillwind Camp · {area:2268} Light's Hope Chapel · {zone:1451} Silithus
 	-- plural, as words: Twilight Avengers = {npc:11880} Twilight Avenger · Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker

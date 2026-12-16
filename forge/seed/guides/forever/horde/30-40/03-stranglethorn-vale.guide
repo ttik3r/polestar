@@ -17,6 +17,7 @@ next forever/horde/30-40/04-dustwallow-marsh
 # Mok'thardin's Enchantment (570), Panther Mastery (192), Tiger Mastery / Sin'Dall (188), and
 # Weed Whacked (97453) so every 36-38 northern Stranglethorn step runs on-level at 39-40 without
 # a level-35 grind hold here.
+# Hearthstone: bound at Grom'gol Base Camp (the northern Stranglethorn hub and zeppelin exit), not Booty Bay.
 
 step Fly to Orgrimmar
   only !Druid
@@ -195,8 +196,7 @@ step Stranglethorn Tigers and Panthers
   kill 736 quest 191
 
 step Nesingwary's camp
-  turnin 191                          -- Sir S. J. Erlgadin
-  accept 192                          -- Sir S. J. Erlgadin: Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40
+  turnin 191                          -- Sir S. J. Erlgadin (Shadowmaw Panthers wait for the next Stranglethorn visit at 38-40)
   turnin 186                          -- Ajeck Rouack
   accept 187
 
@@ -214,9 +214,8 @@ step Lake Nazferiti: Venture Co. Geologists
   collect 4106 quest 213.1 npc 1096 -- Tumbled Crystals, eastern shore geologists
 
 step Nesingwary's camp
-  tip Back north to the camp. Sin'Dall (37) and Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40.
+  tip Back north to the camp. Sin'Dall (37) and Shadowmaw Panthers (37-38) are picked up on the next Stranglethorn visit at 38-40.
   turnin 187                          -- Ajeck Rouack
-  accept 188                          -- Ajeck Rouack: Sin'Dall (37) waits for the next Stranglethorn visit at 39-40
 
 step Thoroughly Scavenged Supplies
   zone Stranglethorn Vale
@@ -256,10 +255,23 @@ step Escort Zimmix
   complete 97331 @26.8,11.4
   note Escort Zimmix out of the ruins and keep him alive: Lozgil takes the news once he is safe.
 
+# ---------------------------------------------------------------- The Vile Reef
+
+step The Vile Reef
+  zone Stranglethorn Vale
+  tip Head south from Zul'Kunda along the Savage Coast and swim out to the outer western edge of the Vile Reef (23.5,22.5 to 24.2,22.4) to loot the Tablet Shard from Gri'lek the Wanderer on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins.
+  loop
+  goto 24.2,22.4 map 1434 r 30
+  goto 23.5,22.5 map 1434 r 30
+  collect 4094 quest 629.1            -- Underwater, outer western reef edge away from Gazban
+
 step Grom'gol
   zone Stranglethorn Vale
-  tip Back south to Grom'gol to hand in Nimboya's tusks before flying to Booty Bay.
+  tip Back south-east to Grom'gol to hand in Nimboya's tusks and Kin'weelay's Vile Reef tablet and clear your bags before flying south to Booty Bay.
   turnin 581                          -- Nimboya
+  turnin 629                          -- Kin'weelay
+  vendor nearest
+  note Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, Sin'Dall and the Swamp of Sorrows run together on the 38-40 Stranglethorn return.
 
 step Fly to Booty Bay
   zone Stranglethorn Vale
@@ -277,34 +289,6 @@ step Booty Bay
   turnin 201                          -- Krazek, upstairs
   turnin 97328                        -- Wharfmaster Lozgil, on the pier: the Stolen Shipments
   turnin 97331                        -- Wharfmaster Lozgil: Zimmix is safe
-
-step Fly to Grom'gol
-  zone Stranglethorn Vale
-  goto 26.8,77.0 "Booty Bay flight master"
-  fly "Grom'gol"
-
-# ---------------------------------------------------------------- The Vile Reef
-
-step The Vile Reef
-  zone Stranglethorn Vale
-  tip North-west of Grom'gol, swim out to the outer western edge of the Vile Reef (23.5,22.5 to 24.2,22.4) to loot the Tablet Shard from Gri'lek the Wanderer on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins.
-  loop
-  goto 24.2,22.4 map 1434 r 30
-  goto 23.5,22.5 map 1434 r 30
-  collect 4094 quest 629.1            -- Underwater, outer western reef edge away from Gazban
-
-step Grom'gol
-  zone Stranglethorn Vale
-  tip Back to Grom'gol to hand in the Vile Reef tablet and clear your bags before flying south to Booty Bay for the boat to Ratchet.
-  turnin 629                          -- Kin'weelay
-  vendor nearest
-  note Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Enemies in the Water and the Swamp of Sorrows run at 35-37 right after Dustwallow Marsh and Desolace; Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, Sin'Dall and Carnivorous Weeds wait for 39-40.
-
-step Fly to Booty Bay
-  when zone "Stranglethorn Vale"
-  zone Stranglethorn Vale
-  goto 32.5,29.3 "Grom'gol flight master"
-  fly "Booty Bay"
 
 step Boat to Ratchet
   when !zone "The Barrens"

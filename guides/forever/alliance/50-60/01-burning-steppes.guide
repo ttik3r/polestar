@@ -12,7 +12,7 @@ pitch Ironforge, the Blasted Lands, and the Burning Steppes in one Eastern Kingd
 # into this file.
 # Order: pure Eastern Kingdoms pass chained after 03-winterspring at 55+: hearths from Darnassus to Ironforge
 # (turning in Return to Tymor 3461 and A Little Slime Goes a Long Way 4512, training, Archesonus 3702 and group
-# Pebblebitty/Gammerita fallbacks), flies to Nethergarde Keep for the Blasted Lands (45-52 beasts, Fallen Hero
+# Pebblebitty fallback), flies to Nethergarde Keep for the Blasted Lands (45-52 beasts, Fallen Hero
 # 2783/2801, Deflective Surface 87295, Chains That Bind 81917 from Searing Gorge's 81900, The Orphan follow-up chain
 # 96798 -> 96811 -> 96799 -> 96812 from Alterac's 96797, optional Kum'isha 3501 when an Imperfect Draenethyst Fragment
 # drops), flies north to Morgan's Vigil for the Burning Steppes at 55+ (Dreadmaul Rock 3823 -> Gor'tesh 3824 -> Flame
@@ -92,53 +92,7 @@ step Curator Thorius
   when group 3181
   turnin 3182
 
-step Fly to Aerie Peak
-  when group 2944
-  when onquest 2944
-  when !complete 2944
-  zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
-  fly "Aerie Peak"
-  zone The Hinterlands
-
-step The Super Snapper FX
-  when group 2944
-  when onquest 2944
-  when !complete 2944
-  tip Gammerita need not die: target her and use the Super Snapper FX. She is a level 48 elite, so keep your distance.
-  tip Gammerita walks the Hinterlands shore below the Overlook Cliffs, from the arrow south to about 75,66 and north to about 82,52: if she isn't at the arrow, follow the shore.
-  use 9328 quest 2944.1 @80.4,58.2 map 1425 -- the Super Snapper FX on Gammerita: no kill
-
 step Fly to Nethergarde Keep
-  when group 2944
-  when onquest 2944
-  when zone "The Hinterlands"
-  zone The Hinterlands
-  goto 11.1,46.1 "Aerie Peak flight master"
-  fly "Nethergarde Keep"
-  zone Blasted Lands
-
-step Fly to Nethergarde Keep
-  when !group 2944
-  when !zone "Blasted Lands"
-  zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
-  fly "Nethergarde Keep"
-  zone Blasted Lands
-
-step Fly to Nethergarde Keep
-  when group 2944
-  when !onquest 2944
-  when !zone "Blasted Lands"
-  zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
-  fly "Nethergarde Keep"
-  zone Blasted Lands
-
-step Fly to Nethergarde Keep
-  when group 2944
-  when complete 2944
-  when !zone "The Hinterlands"
   when !zone "Blasted Lands"
   zone Ironforge
   goto 55.9,47.9 "Ironforge flight master"
@@ -293,9 +247,9 @@ step Morgan's Vigil flight master
 step Morgan's Vigil
   label burning-steppes
   zone Burning Steppes
-  tip Morgan's Vigil sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take Dreadmaul Rock and FIFTY! YEP! from Oralius: the Ember Worgs and Blackrock orcs you fight across the Steppes drop Blackrock Medallions as you go.
+  tip Morgan's Vigil sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take Dreadmaul Rock from Oralius; FIFTY! YEP! is optional if you want to gather fifty Blackrock Medallions from the Ember Worgs and Blackrock orcs across the Steppes.
   accept 3823
-  accept 4283                         -- Oralius: FIFTY! YEP!, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes
+  accept 4283 optional                -- Oralius: optional FIFTY! YEP!, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes
 
 step Dreadmaul Rock
   zone Burning Steppes
@@ -315,19 +269,6 @@ step Gor'tesh the Brute Lord
   zone Burning Steppes
   tip Ride west across the Burning Steppes to the ruins south of the Blackrock camp: Gor'tesh (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for FIFTY! YEP! as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby.
   collect 11080 quest 3824.1 @39.33,55.3 map 1428 -- Gor'tesh's Lopped Off Head
-
-step Burning Steppes: FIFTY! YEP!
-  when onquest 4283
-  when !complete 4283
-  loop
-  zone Burning Steppes
-  tip Optional: Blackrock Medallions drop across the Steppes as you quest. If you want to finish all fifty now rather than keeping the quest for later, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of Morgan's Vigil (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can move straight on to Flame Crest at any time.
-  goto 63.05,54.34 r 20
-  goto 68.16,60.96 r 20
-  goto 72.44,46.88 r 20
-  goto 84.06,60.61 r 20
-  goto 89.34,50.65 r 20
-  collect 11467 quest 4283.1 optional -- Blackrock Medallion, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes
 
 # ---------------------------------------------------------------- Flame Crest and the Ruins of Thaurissan
 
@@ -406,6 +347,19 @@ step Morgan's Vigil
   tip Ride back south to Oralius at Morgan's Vigil, then fly straight north to Ironforge for the Plaguelands.
   vendor nearest
   turnin 3825                         -- Oralius
+
+step Burning Steppes: FIFTY! YEP!
+  when onquest 4283
+  when !complete 4283
+  loop
+  zone Burning Steppes
+  tip Optional: if you took FIFTY! YEP! and want to finish the remaining Blackrock Medallions before leaving the Steppes, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of Morgan's Vigil (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can fly straight north to Ironforge at any time.
+  goto 63.05,54.34 r 20
+  goto 68.16,60.96 r 20
+  goto 72.44,46.88 r 20
+  goto 84.06,60.61 r 20
+  goto 89.34,50.65 r 20
+  collect 11467 quest 4283.1 optional -- Blackrock Medallion, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes
 
 step Morgan's Vigil: FIFTY! YEP!
   when complete 4283

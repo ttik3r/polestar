@@ -310,6 +310,9 @@ fn set_v(s: &Set) -> V {
 			if let Some(id) = a.subzone {
 				pairs.push(("subzone", id.into()));
 			}
+			if let Some(other) = a.open_to {
+				pairs.push(("openTo", other.into()));
+			}
 			obj(pairs)
 		};
 		pairs.push(("areas", s.areas.iter().map(area).collect::<Vec<V>>().into()));

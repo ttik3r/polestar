@@ -872,7 +872,7 @@ end
 function Codex.Instance(key)
 	if key == nil or not ready() then return nil end
 	local rec = get("instance", key)
-	if rec and rec.allianceEntrance and ns.Compat.UseAllianceEntrance(key) then
+	if rec and rec.allianceEntrance and ns.Compat and ns.Compat.UseAllianceEntrance and ns.Compat.UseAllianceEntrance(key) then
 		local view = {}
 		for k, v in pairs(rec) do view[k] = v end
 		view.entrance = rec.allianceEntrance

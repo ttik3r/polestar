@@ -98,7 +98,6 @@ return {
 	["{zone:1427}: kill these as you meet them"] = "{zone:1427}：沿途击杀以下目标",
 	-- {item:11818} Grimesilt Outhouse Key · {area:1443} Slag Pit
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster · Searing Lava Spiders = {npc:5858} Searing Lava Spider · Incendosaurs = {npc:9318} Incendosaur · Dark Iron Slavers = {npc:5844} Dark Iron Slaver
-	-- was: ["Heavy War Golems patrol the Cauldron below {npc:8479} and drop the oil; the Magma and Blazing Elementals drifting among them drop the hearts. The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the {item:11818}: keep it.\nThe Searing Lava Spiders roam the plateaus and lava pools in the south-west of the gorge.\n{area:1443} opens in the north of the Cauldron. Incendosaurs swim in its lava pools: pull them to the edge. The secret plans lie on the pit's upper ledge.\nCareful: Dark Iron Slavers (level 45-46) call for help from allies within 15 yd when pulled, cast Net from up to 15 yd, and use Rend in melee. The biggest Incendosaurs and Lava Spiders are 49: pull them one at a time."] = "重型作战傀儡在{npc:8479}下方的大熔炉巡逻，掉落油；其间游荡的熔岩元素和炽热元素掉落心脏。黑铁工头和黑铁奴隶贩子在小路上驱赶奴隶；奴隶贩子可能掉落{item:11818}，记得保留。\n巨型熔岩蜘蛛在峡谷西南部的高地和熔岩池一带游荡。\n{area:1443}的入口在大熔炉北部。熏火龙在里面的熔岩池中游动，将它们引到池边。秘密计划在矿坑上方的平台上。\n注意：黑铁奴隶贩子（45-46级）被引到时会向15码内的盟友求援，可在最远15码外施放投网，并在近战中使用撕裂。最大的熏火龙和熔岩蜘蛛为49级，一次只引一只。"
 	["The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the {item:11818}: keep it.\nThe Searing Lava Spiders roam the plateaus and lava pools in the south-west of the gorge.\n{area:1443} opens in the north of the Cauldron. Incendosaurs swim in its lava pools: pull them to the edge. The secret plans lie on the pit's upper ledge.\nCareful: Dark Iron Slavers (level 45-46) call for help from allies within 15 yd when pulled, cast Net from up to 15 yd, and use Rend in melee. The biggest Incendosaurs and Lava Spiders are 49: pull them one at a time."] = "黑铁工头和黑铁奴隶贩子在小路上驱赶奴隶。奴隶贩子有几率掉落{item:11818}，记得留着。\n灼热熔岩蜘蛛（指南中也称巨型熔岩蜘蛛）在峡谷西南部的高地和熔岩池一带游荡。\n{area:1443}的入口在大熔炉北部。熏火龙在里面的熔岩池中游动，把它们引到池边打。秘密设计图在矿坑上层的岩架上。\n小心！黑铁奴隶贩子（45-46级）被引到时会向15码内的同伴求援，最远能从15码外撒网，近战时还会使用撕裂。熏火龙和熔岩蜘蛛最高有49级，一次只引一只。",
 	-- {item:11818} Grimesilt Outhouse Key
 	["{item:11818}, a rare drop"] = "{item:11818}，稀有掉落",
@@ -215,7 +214,6 @@ return {
 	["{area:1917}: kill these as you meet them"] = "{area:1917}：沿途遇到就击杀",
 	-- {area:1917} Shaol'watha · {area:351} Skulk Rock · {item:9618} Wildkin Muisek Vessel · {npc:14738} Otho Moji'ko · {spell:7367} Infected Bite · {npc:2925} Silvermane Howler
 	-- plural, as words: Silvermane Stalkers = {npc:2926} Silvermane Stalker · Savage Owlbeasts = {npc:2929} Savage Owlbeast · Razorbeak Skylords = {npc:2659} Razorbeak Skylord
-	-- was: ["West of the island, the Vilebranch scalpers hold the temples of {area:1884} and {area:1917}. Slagtree's tools lie at one of the temples.\nThe Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between the temples and {area:351}. The {item:9618} works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for {npc:14738}'s second message (ten).\nCareful: Silvermane Stalkers are level 47-48 and stay stealthed while out of combat. Up close they use {spell:7367}. When a {npc:2925} falls to 50% health or lower, it calls for help from anything within 25 yd."] = "岛屿西边，邪枝割颅者占据着 {area:1884} 和 {area:1917} 的神庙。斯拉提的工具就在其中一座神庙里。\n银鬃捕猎者、野蛮的枭兽和翱翔的锋喙狮鹫出没在神庙与 {area:351} 之间的丘陵。对死掉的枭兽使用 {item:9618}。留十根狮鹫掉落的「细长的狮鹫羽毛」，用于 {npc:14738} 的第二封信。\n小心，银鬃捕猎者是47-48级，脱战时会保持潜行，近身会使用 {spell:7367}。{npc:2925} 的生命值降至50%或以下时，会向25码内的怪物求援。"
 	["West of the island, the Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between {area:1917} and {area:351}. Slagtree's tools lie at the temple, the {item:9618} works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for {npc:14738}'s second message (ten).\nCareful: Silvermane Stalkers are level 47-48 and stay stealthed while out of combat. Up close they use {spell:7367}. When a {npc:2925} falls to 50% health or lower, it calls for help from anything within 25 yd."] = "岛屿西边，{area:1917}和{area:351}之间的山丘上出没着银鬃捕猎者、野蛮的枭兽和翱翔的锋喙狮鹫。斯拉提的工具在神庙里。击杀枭兽后，对尸体使用{item:9618}。狮鹫掉落的细长的狮鹫羽毛要留十根，用于{npc:14738}的第二个警告任务。\n小心！银鬃捕猎者（47-48级）脱战时一直潜行，近身后会使用{spell:7367}。{npc:2925}的生命值降至50%或以下时，会向25码内的所有怪物求援。",
 
 	-- Step 44: Shaol'watha: Vilebranch trolls
@@ -249,7 +247,6 @@ return {
 	-- Step 49: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",
 	-- {area:351} Skulk Rock · {area:307} The Overlook Cliffs · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
-	-- was: ["Only with the distress beacon: the robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}; its reward waits with Oglethorpe in {area:35}.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "仅在持有求救定位器时进行：机器人位于 {area:351} 西侧的河流源头。护送它向东到 {area:307} 以外的海岸；奖励需去 {area:35} 找奥格索普·奥布诺提斯领取。\n小心：护送途中会出现两波伏兵，先是三只枭兽，再是三个巨魔。每次遇袭前，机器人都会停下并说它察觉到危险。沿途的软泥怪、潜行的狼和一只大海龟都可能加入战斗，即使提前清掉，它们也会刷新。"
 	["Only with the distress beacon: the robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}; its reward waits with {npc:7406} in {area:35}.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "有求救定位器才做这一步。机器人在{area:351}西边的河流源头。向东护送它，经过{area:307}抵达海岸，之后到{area:35}找{npc:7406}领取奖励。\n小心！护送途中会遭遇两次伏击，先是三只枭兽，接着是三名巨魔。每次伏击前，机器人都会停下来，提示它察觉到了危险。沿途的软泥怪、潜行的狼和一只大海龟也可能加入战斗，即使提前清掉也会刷新。",
 
 	-- Step 50: Gilveradin Sunchaser's camp
@@ -323,10 +320,24 @@ return {
 	["{area:272} flight master"] = "{area:272}的飞行管理员",
 
 	-- Step 67: Mirelle Tremayne
-	-- {object:36070} War Quarter · {area:16723} Sunnyglade · {npc:5819} Mirelle Tremayne · {object:3202} Grom'gol
-	["In the {object:36070}: turn in the blacksmithing book from {area:16723} to {npc:5819} before taking the {object:3202} zeppelin."] = "先到{object:36070}，把从{area:16723}带来的锻造书交给{npc:5819}，再搭乘前往{object:3202}的飞艇。",
+	-- {object:36070} War Quarter · {area:16723} Sunnyglade · {npc:5819} Mirelle Tremayne
+	["In the {object:36070}: turn in the blacksmithing book from {area:16723} to {npc:5819} if you still carry it."] = "",
 
-	-- Step 68: Chemist Fuely
+	-- Step 68: Oran Snakewrithe
+	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter · {quest:2782} Rin'ji's Secret
+	["{npc:7825} stands in the {object:36082}: hand in {quest:2782} while it pays full experience."] = "",
+
+	-- Step 69: Oran Snakewrithe: Lines of Communication
+	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter · {quest:2995} Lines of Communication
+	["{npc:7825} stands in the {object:36082}: hand in {quest:2995} from Highvale."] = "",
+
+	-- Step 70: Apothecary Zinge
+	-- {quest:864} Return to Apothecary Zinge
+	["In the Apothecarium, right beside Chemists Fuely and Cuely: hand in {quest:864} from Tanaris Field Sampling."] = "",
+	-- {npc:5204} Apothecary Zinge
+	["{npc:5204}, the Apothecarium"] = "{npc:5204}在炼金房",
+
+	-- Step 71: Chemist Fuely
 	-- {npc:10136} Chemist Fuely · {zone:1449} Un'Goro Crater · {zone:1448} Felwood · {npc:8390} Chemist Cuely · {zone:1447} Azshara · {zone:1458} Undercity
 	["In the Apothecarium: {npc:10136} wants slime samples from {zone:1449} and {zone:1448}, and {npc:8390} beside him wants tide-pool samples from {zone:1447} — all gathered on the Kalimdor loop before your next {zone:1458} stop."] = "在炼金房里，{npc:10136}需要{zone:1449}的泥浆怪样本和{zone:1448}的软泥怪样本，旁边的{npc:8390}需要{zone:1447}海潮之池的水样。下次回{zone:1458}前，沿卡利姆多的路线就能收齐。",
 	-- {npc:10136} Chemist Fuely
@@ -334,24 +345,24 @@ return {
 	-- {npc:8390} Chemist Cuely · {quest:3568} Seeping Corruption · {zone:1447} Azshara
 	["{npc:8390}: {quest:3568} ({zone:1447} tide pools)"] = "找{npc:8390}接取“{quest:3568}”（去{zone:1447}的海潮之池取样）",
 
-	-- Step 69: Zeppelin to Grom'gol
+	-- Step 72: Zeppelin to Grom'gol
 	-- {object:3202} Grom'gol
 	["Zeppelin to {object:3202}"] = "乘飞艇前往{object:3202}",
 
-	-- Step 70: Grom'gol Base Camp
+	-- Step 73: Grom'gol Base Camp
 	-- {area:117} Grom'gol Base Camp · {npc:2497} Nimboya · {object:2076} Bubbling Cauldron
 	["The zeppelin lands at {area:117}; {npc:2497} stands by the {object:2076}."] = "飞艇在{area:117}降落，{npc:2497}就站在{object:2076}旁。",
 
-	-- Step 71: Speaking with Gan'zulah
+	-- Step 74: Speaking with Gan'zulah
 	-- {object:2076} Bubbling Cauldron · {quest:586} Speaking with Gan'zulah · {npc:1059} Ana'thek the Cruel
 	["the {object:2076}: {quest:586} ({npc:1059} 45)"] = "在{object:2076}处接取“{quest:586}”，目标是{npc:1059}（45级）",
 
-	-- Step 72: Zul'Mamwe
+	-- Step 75: Zul'Mamwe
 	["Zul'Mamwe"] = "祖玛维废墟",
 	-- {npc:1059} Ana'thek the Cruel · {npc:1060} Mogh the Undying
 	["Ride east to the Skullsplitter ruins east of the Venture Co. mine. {npc:1059} (45) walks the south-western ruins with two guards; pull the guards first. Watch for {npc:1060} (elite, 44) around 47.7,44.3."] = "向东前往风险投资公司矿洞以东的劈颅巨魔废墟。{npc:1059}（45级）带着两名护卫在废墟西南部巡逻，先把护卫引开。小心（47.7,44.3）附近的{npc:1060}（44级精英）。",
 
-	-- Step 73: Grom'gol Base Camp: Speaking with Gan'zulah
+	-- Step 76: Grom'gol Base Camp: Speaking with Gan'zulah
 	-- {object:3202} Grom'gol
 	["Back west to {object:3202}."] = "向西返回{object:3202}。",
 	-- {object:2076} Bubbling Cauldron
@@ -361,20 +372,30 @@ return {
 	-- {npc:2519} Kin'weelay · {area:35} Booty Bay
 	["{npc:2519}: the basilisks bask beside the road south, on the ride to {area:35}"] = "{npc:2519}：蜥蜴在南边的道路旁晒太阳，就在前往{area:35}的路上",
 
-	-- Step 74: Ironjaw Basilisks
+	-- Step 77: Ironjaw Basilisks
 	-- plural, as words: Ironjaw Basilisks = {npc:1551} Ironjaw Basilisk
 	["Ironjaw Basilisks"] = "铁腭蜥蜴",
 	-- {area:35} Booty Bay
 	-- plural, as words: Ironjaw Basilisks = {npc:1551} Ironjaw Basilisk
 	["Ride south along the road towards {area:35}; the Ironjaw Basilisks bask on the rocks east of it in the middle of the jungle."] = "沿路向南前往{area:35}。到了丛林中部，路东边的岩石上有铁腭蜥蜴在晒太阳。",
 
-	-- Step 75: Booty Bay
-	-- {area:35} Booty Bay · {npc:7406} Oglethorpe Obnoticus · {npc:2491} Whiskey Slim · {npc:2498} Crank Fizzlebub
-	["Continue south into {area:35}. {npc:7406} has his workshop on the upper ring of the bay; {npc:2491} and {npc:2498} sit in the inn."] = "继续向南进入{area:35}。{npc:7406}的工坊在海湾上层的环道旁，{npc:2491}和{npc:2498}坐在旅店里。",
+	-- Step 78: Oglethorpe Obnoticus
+	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
+	["Only if you escorted the {zone:1444} robot: {npc:7406} has his workshop on the upper ring of {area:35}."] = "",
 	-- {npc:7406} Oglethorpe Obnoticus
 	["{npc:7406}, inside"] = "{npc:7406}：在屋内",
-	-- {npc:7406} Oglethorpe Obnoticus
-	["{npc:7406}: OOX-09/HL"] = "找{npc:7406}交“拯救OOX-09/HL！”",
+
+	-- Step 79: Oglethorpe Obnoticus
+	-- {zone:1446} Tanaris · {npc:7406} Oglethorpe Obnoticus
+	["Only if you escorted the {zone:1446} robot: {npc:7406} takes it too."] = "",
+
+	-- Step 80: Oglethorpe Obnoticus
+	-- {zone:1425} The Hinterlands · {npc:7406} Oglethorpe Obnoticus
+	["Only if you escorted the {zone:1425} robot: {npc:7406} takes OOX-09/HL as well."] = "",
+
+	-- Step 81: Booty Bay
+	-- {area:35} Booty Bay · {npc:7406} Oglethorpe Obnoticus · {npc:2491} Whiskey Slim · {npc:2498} Crank Fizzlebub
+	["Continue south into {area:35}. {npc:7406} has his workshop on the upper ring of the bay; {npc:2491} and {npc:2498} sit in the inn."] = "继续向南进入{area:35}。{npc:7406}的工坊在海湾上层的环道旁，{npc:2491}和{npc:2498}坐在旅店里。",
 	-- {zone:1446} Tanaris
 	["\"Sea Wolf\" MacKinley, on the top floor: Stoley's shipment from {zone:1446}"] = "“海狼”马克基雷，位于最顶层：来自{zone:1446}的斯托利的货物",
 	-- {npc:2487} Fleet Master Seahorn
@@ -382,40 +403,40 @@ return {
 	-- {npc:2491} Whiskey Slim
 	["{npc:2491}, in the inn"] = "{npc:2491}，在旅店里",
 
-	-- Step 76: Booty Bay: carried errands
+	-- Step 82: Booty Bay: carried errands
 	-- {area:35} Booty Bay
 	["{area:35}: carried errands"] = "{area:35}：交之前接的任务",
 	-- {npc:2498} Crank Fizzlebub · {quest:1118} Back to Booty Bay
 	["{npc:2498}, inside the inn: {quest:1118}"] = "在旅店里找{npc:2498}交“{quest:1118}”",
 
-	-- Step 77: The Bloodsail ships
+	-- Step 83: The Bloodsail ships
 	["The Bloodsail ships"] = "血帆海盗船",
 	-- {area:43} Wild Shore · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon
 	["South of Booty Bay, three Bloodsail ships lie off the {area:43}: {npc:2550}, {npc:2548} and {npc:2546} each stand on a deck with their crews. Swim out and work from ship to ship."] = "藏宝海湾南边、{area:43}外停着三艘血帆船：{npc:2550}、{npc:2548}和{npc:2546}分别与船员待在各自的甲板上。游过去，逐艘清理。",
 
-	-- Step 79: Monogrammed Sash
+	-- Step 85: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone."] = "这里都是精英怪，建议找人组队。“{quest:8552}”需要2人组队，单人就跳过。",
 
-	-- Step 84: King Mukla
+	-- Step 90: King Mukla
 	-- {npc:1559} King Mukla · {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {item:4103} Shackle Key
 	["{npc:1559} (level 51, elite) sits on {area:297} a short walk south-east of {npc:2634}, with his gorillas around him: grouping up is advised. Clear the gorillas first, then pull him: he carries the {item:4103}."] = "{npc:1559}（51级精英）在{area:297}上，从{npc:2634}往东南走一小段就能看到。周围有一群大猩猩，建议组队。先清掉大猩猩，再引他出来，击杀后拾取{item:4103}。",
 
-	-- Step 85: Fly to Grom'gol
+	-- Step 91: Fly to Grom'gol
 	-- {object:3202} Grom'gol
 	["Fly to {object:3202}"] = "飞往{object:3202}",
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "{area:35}的飞行管理员",
 
-	-- Step 87: Back to Grom'gol
+	-- Step 93: Back to Grom'gol
 	-- {object:3202} Grom'gol
 	["Back to {object:3202}"] = "返回{object:3202}",
 
-	-- Step 88: The Mind's Eye
+	-- Step 94: The Mind's Eye
 	-- {npc:818} Mai'Zoth
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:818} (level 47 elite) needs a group of 2. Skip it if you are alone.\nCareful: Two elite caster guards, around level 45, stand with {npc:818} and join the fight together with him."] = "这里都是精英怪，建议找人组队。对付{npc:818}（47级精英）需要2人组队，单人就跳过。\n小心！{npc:818}身旁有两名45级左右的精英施法者护卫，开怪时会一起参战。",
 
-	-- Step 90: Saving Yenniku
+	-- Step 96: Saving Yenniku
 	["while he is alive: the gem fills; don't kill him"] = "趁他活着：宝石会充满；不要杀死他",
 	-- {item:3912} Soul Gem
 	["Use the {item:3912} on Yenniku"] = "对耶尼库使用{item:3912}",
@@ -432,6 +453,7 @@ return {
 	-- ["Huntsman Malkhor's skull lies on a pile below the Vilebranch ruins, his bones on a pile at the foot of {area:354}. The Vessels of Tainted Blood sit on the lower terraces, and {npc:14757} is held at the top. Keep to the paths: the trolls inside are elite."] = "猎户莫克霍尔的颅骨在邪枝废墟下方的一堆骨头上，他的骨头在{area:354}脚下的一堆上。污染之血容器放在下层平台上，{npc:14757}被关在最顶上。沿着小路走：里面的巨魔都是精英。",
 	-- ["Huntsman Malkhor's skull lies on a pile below the Vilebranch ruins, his bones on a pile at the foot of {area:354}. The Vessels of {spell:19478} sit on the lower terraces, and {npc:14757} is held at the top. Keep to the paths: the trolls inside are elite."] = "猎户莫克霍尔的颅骨在邪枝废墟下方的一堆骨头上，他的骨头在{area:354}脚下的一堆上。{spell:19478}容器放在下层平台上，{npc:14757}被关在最顶上。沿着小路走：里面的巨魔都是精英。",
 	-- ["If you skipped {quest:7816} or the {area:354} group quests, grind here to level 49.02 to stay on the route's plan."] = "如果跳过了{quest:7816}或{area:354}的组队任务，就在这里刷到49.02级，以跟上路线进度。",
+	-- ["In the {object:36070}: turn in the blacksmithing book from {area:16723} to {npc:5819} before taking the {object:3202} zeppelin."] = "先到{object:36070}，把从{area:16723}带来的锻造书交给{npc:5819}，再搭乘前往{object:3202}的飞艇。",
 	-- ["Level 49.02"] = "等级 49.02",
 	-- ["No flight path to {area:75} yet: the arrow takes the quickest way there (by the {object:3202} flight and the road through {zone:1431} and {zone:1430}). Learn {area:75}'s flight path when you arrive."] = "还没有{area:75}的飞行路线：箭头会带你走最快的路（乘{object:3202}的航班，再沿路穿过{zone:1431}和{zone:1430}）。到达后学习{area:75}的飞行路线。",
 	-- ["North along the coast, {npc:14731}'s picnic basket is on the small island; a {npc:14748} guards it."] = "沿海岸向北，{npc:14731}的午餐篮在小岛上；一个{npc:14748}守着它。",
@@ -484,6 +506,7 @@ return {
 	-- ["{npc:14731}'s lunch"] = "{npc:14731}的午餐",
 	-- ["{npc:2926} on the way"] = "顺路击杀{npc:2926}",
 	-- ["{npc:6741}: for {zone:1456}, around level 50"] = "{npc:6741}：交给{zone:1456}，大约50级时",
+	-- ["{npc:7406}: OOX-09/HL"] = "找{npc:7406}交“拯救OOX-09/HL！”",
 	-- ["{npc:7643}'s The {npc:950} is a level 55 quest: leave it."] = "{npc:7643}的“{npc:950}”是55级任务：跳过。",
 	-- ["{npc:7825}, the {object:36126}"] = "{npc:7825}，在{object:36126}",
 	-- ["{zone:1425} first, then {area:75} and the {zone:1419}."] = "先去{zone:1425}，再去{area:75}和{zone:1419}。",

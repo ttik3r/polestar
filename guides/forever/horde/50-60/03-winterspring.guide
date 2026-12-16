@@ -34,50 +34,20 @@ step Raging Owlbeasts
   goto 54.89,31.57 map 1452 r 30
   kill 7451 quest 4521.1
 
-# ---------------------------------------------------------------- Timbermaw Hold and Felpaw Village
-
-step Nafien
-  zone Felwood
-  tip Ride through Timbermaw Hold to its Felwood mouth: take Deadwood of the North from Nafien right outside the tunnel.
-  accept 8461
-
-step Felpaw Village: Deadwood furbolgs
-  zone Felwood
-  tip Work the Deadwood Gardeners, Warriors and Pathfinders along the western edge of Felpaw Village (60.9,8.4 to 61.2,7.8), clear of denser packs. If a Deadwood Ritual Totem drops, right-click it; don't stay to farm one.
-  loop
-  goto 60.9,8.42 map 1448 r 30
-  goto 61.18,7.75 map 1448 r 30
-  kill 7156 quest 8461.1
-  kill 7157 quest 8461.2
-  kill 7158 quest 8461.3
-  collect 20741 optional              -- Deadwood Ritual Totem, a rare drop from the Deadwood furbolgs
-  accept 8470 optional
-
-step Nafien
-  zone Felwood
-  turnin 8461
-  accept 8465
-  turnin 8467 direct optional
-
-step Kernda
-  when onquest 8470
-  when rep "Timbermaw Hold" Neutral
-  zone Felwood
-  turnin 8470                         -- Kernda walks around here: look inside the circle on the map
+# ---------------------------------------------------------------- Timbermaw Hold and Felwood south to Splintertree Post
 
 step Salfa
+  when onquest 8465
   zone Winterspring
-  tip Step out the Winterspring mouth of the tunnel to hand Salfa Nafien's message before riding back through the tunnel down Felwood.
+  tip Only if you still carry Speak to Salfa: hand it in right outside the Winterspring mouth of the tunnel before riding down Felwood.
   turnin 8465
 
 step Moonglade flight path
   when rep "Timbermaw Hold" Neutral
   when !taxi "Moonglade"
   zone Moonglade
-  tip Step back into Timbermaw Hold, take its north-west branch into Moonglade and learn the flight path from Faustron beside Lake Elune'ara before riding back through the tunnel down Felwood: the next guide can then fly straight back here from Bloodvenom Post.
+  tip If you have not learned Moonglade's flight path yet, dip through Timbermaw Hold's north-west branch to Faustron beside Lake Elune'ara before riding south down Felwood.
   getfp "Moonglade" npc 12740         -- Faustron
-
-# ---------------------------------------------------------------- Felwood south to Splintertree Post
 
 step Bloodvenom Post
   zone Felwood

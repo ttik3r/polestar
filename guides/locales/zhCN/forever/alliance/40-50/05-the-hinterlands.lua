@@ -71,7 +71,6 @@ return {
 	-- Step 12: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",
 	-- {area:351} Skulk Rock · {area:307} Overlook Cliffs · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
-	-- was: ["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "机器人在{area:351}西边的河流源头。向东护送它到{area:307}另一侧的海岸，然后骑马向西返回{area:348}。奖励找{npc:7406}领取，他在{area:35}，本指南稍后会到那里。\n护送途中有两次伏击，第一波是三只枭兽，第二波是三名巨魔。每次伏击前，机器人都会停下并提醒有危险。沿途的软泥怪、潜行的狼和一只大乌龟可能加入战斗，即使提前清掉也会刷新。"
 	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "机器人在{area:351}西边的河流源头。向东护送它，经过{area:307}抵达海岸，再做东边海滩上的任务。稍后按本篇指南前往{area:35}时，找{npc:7406}领取奖励。\n小心！护送途中会遭遇两次伏击，先是三只枭兽，接着是三名巨魔。每次伏击前，机器人都会停下来，提示它察觉到了危险。沿途的软泥怪、潜行的狼和一只大海龟也可能加入战斗，即使提前清掉也会刷新。",
 
 	-- Step 13: Overlook Cliffs and eastern beach
@@ -141,27 +140,23 @@ return {
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, beside the inn"] = "{npc:2486}，在旅店旁边",
 
-	-- Step 24: Krazek
-	-- {npc:773} Krazek · {object:56910} Salty Sailor Tavern · {npc:4452} Kravel Koalbeard · {area:2240} Mirage Raceway · {zone:1446} Tanaris
-	["{npc:773} stands upstairs in the {object:56910}: his note goes to {npc:4452} at the {area:2240} on the Un'Goro guide's {zone:1446} landing."] = "{npc:773}在{object:56910}楼上。按安戈洛指南抵达{zone:1446}后，把他的便条交给{area:2240}的{npc:4452}。",
-
-	-- Step 25: Caravaneer Ruzzgot
+	-- Step 24: Caravaneer Ruzzgot
 	-- {npc:3945} Caravaneer Ruzzgot · {quest:95295} I Know a Guy · {zone:2548} Riverglades
 	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "将你在{zone:2548}从弗里兹那里接到的“{quest:95295}”交给{npc:3945}",
 
-	-- Step 26: Caravaneer Ruzzgot
+	-- Step 25: Caravaneer Ruzzgot
 	-- {quest:95322} Get the Goods · {area:35} Booty Bay
 	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "{quest:95322}：血帆提箱就在{area:35}外",
 
-	-- Step 27: Oglethorpe Obnoticus
+	-- Step 26: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	["Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}."] = "护送过{zone:1444}的机器人，才能在这里找{npc:7406}领奖励。他就在{area:35}。",
 
-	-- Step 28: Oglethorpe Obnoticus
+	-- Step 27: Oglethorpe Obnoticus
 	-- {zone:1425} The Hinterlands · {npc:7406} Oglethorpe Obnoticus
 	["Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too."] = "护送过{zone:1425}的机器人，也可以找{npc:7406}领奖励。",
 
-	-- Step 29: Wild Shore: kill these as you meet them
+	-- Step 28: Wild Shore: kill these as you meet them
 	-- {area:43} Wild Shore
 	["{area:43}: kill these as you meet them"] = "{area:43}：沿途击杀以下目标",
 	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
@@ -174,34 +169,33 @@ return {
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
 	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "{item:4098}：有几率从岸边半埋的瓶子里开出（可选）",
 
-	-- Step 30: Princess Poobah
+	-- Step 29: Princess Poobah
 	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
 	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "向东游过海峡到{area:297}，把便条交给{npc:2634}。跳过她的后续任务，目标是51级精英{npc:1559}。",
 
-	-- Step 33: The Bloodsail captains
+	-- Step 32: The Bloodsail captains
 	["The Bloodsail captains"] = "血帆船长",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
-	-- was: ["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "三艘血帆海盗船停泊在{area:35}正南方的近海：{npc:2550}（45级）和{npc:2548}（46级）在较近的两艘船上，{npc:2546}（48级）在旗舰上，每艘船都有42-45级的海盗船员。游过去，从甲板边缘开始清理，一次引一个。"
 	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "三艘血帆海盗船停泊在{area:35}正南方的近海。{npc:2550}（45级）和{npc:2548}（46级）分别在较近的两艘船的甲板上，{npc:2546}（48级）在旗舰上。每艘船都有42-45级的海盗。游过去，从每艘船的甲板边缘开始清怪，一次只引一个。再到下层甲板找{quest:624}的卷轴（可选，三艘船总共只刷一份，已被拿走就跳过）。",
 	-- {quest:624} Cortello's Riddle
 	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "{quest:624}：三艘船共用一份卷轴，在其中一艘船的下层甲板上（可选）",
 
-	-- Step 35: Bloodsail Trunk
+	-- Step 34: Bloodsail Trunk
 	["Bloodsail Trunk"] = "血帆提箱",
 	-- {area:35} Booty Bay
 	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "刚出{area:35}的隧道，先查看崖边小路上的血帆提箱，再沿海岸向北去找纳迦。",
 
-	-- Step 36: Naga Explorers
+	-- Step 35: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer
 	["Naga Explorers"] = "纳迦探险者",
 	["Leave town by the tunnel and ride north along the coast past the Bloodsail camp: the naga comb the beaches beyond it and drop the reeds."] = "从隧道出镇，沿海岸向北骑过血帆营地：更远处的海滩上有纳迦游荡，它们会掉落芦苇。",
 
-	-- Step 37: Zanzil's village
+	-- Step 36: Zanzil's village
 	["Zanzil's village"] = "赞吉尔的村子",
 	-- {npc:2537} Chucky "Ten Thumbs"
 	["Ride on north along the coast to Zanzil's village. Every Zanzil follower can drop the mixture; {npc:2537} walks the south of the camp."] = "沿海岸继续向北骑到赞吉尔的村子。所有赞吉尔的信徒都可能掉落混合物；{npc:2537}在营地南部游荡。",
 
-	-- Step 38: Maury "Club Foot" Wilkins and Jon-Jon
+	-- Step 37: Maury "Club Foot" Wilkins and Jon-Jon
 	-- {npc:2535} Maury "Club Foot" Wilkins
 	["{npc:2535} and Jon-Jon"] = "{npc:2535}和火柴棍乔乔",
 	-- {npc:2535} Maury "Club Foot" Wilkins · {npc:2536} Jon-Jon the Crow
@@ -209,20 +203,20 @@ return {
 	-- {item:3925} Jon-Jon's Golden Spyglass · {npc:2536} Jon-Jon the Crow
 	["{item:3925}, from {npc:2536}"] = "从{npc:2536}身上取得{item:3925}。",
 
-	-- Step 39: Gorilla hills
+	-- Step 38: Gorilla hills
 	["Gorilla hills"] = "猩猩山丘",
 	-- {area:35} Booty Bay · {npc:1449} Witch Doctor Unbagwa
 	-- plural, as words: Gorilla Fangs = {item:2799} Gorilla Fang · Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
 	["Ride back south-east to the Mistvale gorilla hills above {area:35}. {npc:1449} sits among the gorillas: take ten Gorilla Fangs from the Elder Mistvale Gorillas first."] = "向东南骑回{area:35}上方迷雾谷猩猩所在的山丘。{npc:1449}坐在猩猩群中：先从老迈的迷雾谷猩猩身上收集十颗猩猩牙。",
 
-	-- Step 40: Unbagwa's ritual
+	-- Step 39: Unbagwa's ritual
 	["Unbagwa's ritual"] = "安巴格瓦的仪式",
 	-- {npc:1514} Mokk the Savage
 	["Hand in the fangs and stay: three waves of gorillas come, {npc:1514} last.\nCareful: three waves of gorillas come one after another with little rest between, then {npc:1514}. Start at full health and mana, and stay near Unbagwa. Some classes find it hard alone: a friend makes it easy."] = "交还猩猩牙后留在原地：会来三波猩猩，最后是{npc:1514}。\n注意：三波猩猩接连出现，中间几乎没有喘息时间，之后是{npc:1514}。开始前回满生命值和法力值，并待在安巴格瓦附近。有些职业独自完成较难：找个朋友帮忙就轻松了。",
 	-- {npc:1449} Witch Doctor Unbagwa · {area:1742} Spirit Den
 	["{npc:1449}, inside {area:1742}"] = "{npc:1449}，位于{area:1742}内部",
 
-	-- Step 42: Booty Bay
+	-- Step 41: Booty Bay
 	["Ride back down to town."] = "骑回镇上。",
 	-- {npc:2616} Privateer Groy
 	["for {npc:2616} in Theramore: keep it, the Un'Goro guide lands there"] = "交给塞拉摩的{npc:2616}：保留它，安戈洛指南会在那里开始",
@@ -230,15 +224,15 @@ return {
 	["{npc:2498}'s next Zanzil errand starts in {zone:1441}: skip it."] = "{npc:2498}的下一个赞吉尔差事从{zone:1441}开始：跳过。",
 	["MacKinley's next task sends you after elite ogres: skip it."] = "马克基雷的下一个任务要你对付精英食人魔：跳过。",
 
-	-- Step 44: Fin Fizracket
+	-- Step 42: Fin Fizracket
 	-- {npc:2486} Fin Fizracket
 	["{npc:2486}, by the inn"] = "{npc:2486}在旅店旁",
 
-	-- Step 46: Monogrammed Sash
+	-- Step 44: Monogrammed Sash
 	-- {quest:8552} The Monogrammed Sash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:8552} needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "这些是精英敌人，建议寻找其他玩家组队完成。{quest:8552}需要 2 人小队。独自一人时可跳过，路线会安排刷怪补回经验。",
 
-	-- Step 50: Negolash's bait
+	-- Step 48: Negolash's bait
 	-- {npc:1494} Negolash
 	["{npc:1494}'s bait"] = "{npc:1494}的诱饵",
 	-- {npc:1494} Negolash · {quest:619} Enticing Negolash · {area:35} Booty Bay · {item:4595} Junglevine Wine · {npc:2832} Nixxrax Fillamug
@@ -249,7 +243,7 @@ return {
 	-- {object:2289} Ruined Lifeboat · {npc:1494} Negolash
 	["{object:2289}: the food goes in, {npc:1494} comes"] = "{object:2289}：把食物放进去，{npc:1494}就会来",
 
-	-- Step 51: Facing Negolash
+	-- Step 49: Facing Negolash
 	-- {npc:1494} Negolash
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:1494} (level 52 elite) needs a group of 2. Skip it if you are alone: the route has you grind the XP back."] = "这些是精英敌人，建议寻找其他玩家组队完成。{npc:1494}（52 级精英）需要 2 人小队。独自一人时可跳过，路线会安排刷怪补回经验。",
 
@@ -316,6 +310,7 @@ return {
 	-- ["{npc:3516}, at the top of the tree"] = "{npc:3516}，在树顶",
 	-- ["{npc:5385}, upstairs"] = "{npc:5385}：在楼上",
 	-- ["{npc:7505}: keep the five, their beasts (48-53) wait for the level-52 {zone:1419} stop"] = "{npc:7505}：保留这五个任务，其中的野兽（48-53）留到52级去{zone:1419}时再做",
+	-- ["{npc:773} stands upstairs in the {object:56910}: his note goes to {npc:4452} at the {area:2240} on the Un'Goro guide's {zone:1446} landing."] = "{npc:773}在{object:56910}楼上。按安戈洛指南抵达{zone:1446}后，把他的便条交给{area:2240}的{npc:4452}。",
 	-- ["{npc:7740}, beside her"] = "{npc:7740}，在她旁边",
 	-- ["{npc:7744}: the last guide binds here, so this usually ticks at once"] = "{npc:7744}：上一份指南在这里绑定炉石，所以这一步通常会立即完成",
 	-- ["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907}在楼上，{npc:7916}的上方：从室内上楼，箭头无法区分楼层。",

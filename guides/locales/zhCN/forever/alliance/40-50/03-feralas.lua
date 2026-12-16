@@ -28,14 +28,14 @@ return {
 	["Boat to {area:1116}"] = "乘船前往{area:1116}",
 
 	-- Step 4: Feathermoon Stronghold
-	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7880} Ginro Hearthkindle
-	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116}位于{area:1108}近海的{area:1120}，可从海岸码头乘船前往。{npc:7880}在建筑楼上，从屋内上楼，箭头无法区分楼层。",
+	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7852} Pratt McGrubben · {npc:7941} Mardrack Greenwell · {npc:3936} Shandris Feathermoon · {npc:7877} Latronicus Moonspear · {npc:7880} Ginro Hearthkindle · {npc:7764} Troyas Moonbreeze · {npc:7900} Angelas Moonbreeze
+	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. Sweep from the north courtyard ({npc:7852}, {npc:7941}, inn, flight master) south to {npc:3936} and {npc:7877}, then east to {npc:7880} (upstairs in his building: go up inside, the arrow cannot tell the floors apart), {npc:7764} and {npc:7900}."] = "",
 	-- {npc:7941} Mardrack Greenwell
 	["{npc:7941}, by the vendor stall"] = "{npc:7941}在商贩的摊位旁",
-	-- {npc:3936} Shandris Feathermoon
-	["{npc:3936}, beside him"] = "{npc:3936}，在他旁边",
-	-- {npc:7877} Latronicus Moonspear
-	["{npc:7877}, at the top of the stronghold"] = "{npc:7877}，在要塞顶层",
+	-- {npc:7877} Latronicus Moonspear · {npc:3936} Shandris Feathermoon
+	["{npc:7877}, beside {npc:3936}"] = "",
+	-- {npc:7880} Ginro Hearthkindle
+	["{npc:7880}, upstairs"] = "",
 	-- {npc:7764} Troyas Moonbreeze · {area:702} Rut'theran Village
 	["{npc:7764}: his answer waits in {area:702}, later"] = "{npc:7764}：他的回复之后在{area:702}等你",
 
@@ -83,8 +83,6 @@ return {
 	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "返回{area:1108}，乘船前往{area:1116}。{npc:7900}在{npc:7880}所在的楼旁，{npc:7880}本人在楼上。进屋上楼，导航箭头无法区分楼层。离开时会经过飞行管理员，{npc:7852}就在旁边。",
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}：在楼上",
-	-- {npc:7852} Pratt McGrubben · {npc:5296} Rage Scar Yeti
-	["{npc:7852}: {npc:5296} hides wait for the end of this guide, at 46+"] = "在{npc:7852}处接任务，等到本篇指南末尾、升到46级或以上再收集{npc:5296}的毛皮",
 
 	-- Step 16: Fly to Thalanaar
 	-- {area:489} Thalanaar
@@ -213,7 +211,6 @@ return {
 	-- Step 45: Isle of Dread
 	-- {area:1120} Sardor Isle · {area:1121} Isle of Dread · {npc:8136} Lord Shalzaru
 	-- plural, as words: Hatecrest Serpent Guards = {npc:5333} Hatecrest Serpent Guard
-	-- was: ["Swim south from the island to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "从岛上向南游到{area:1121}。{npc:5333}和憎世巫师占据着那里；{npc:8136}（47级）在南端的洞穴里等候。先拉他的卫兵。"
 	["Swim south from {area:1120} to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "从{area:1120}向南游到{area:1121}。岛上有憎世毒蛇守卫和憎世巫师把守，{npc:8136}（47级）在岛南端的洞穴里。先把他的守卫引出来打。",
 	-- {item:9248} Mysterious Relic
 	["{item:9248}; below ground"] = "{item:9248}：在地下",
@@ -222,18 +219,6 @@ return {
 	-- {area:1120} Sardor Isle · {npc:7877} Latronicus Moonspear · {npc:7878} Vestia Moonspear
 	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "向北游回{area:1120}，{npc:7877}和{npc:7878}就在入口附近。",
 
-	-- Step 47: Boat to Forgotten Coast
-	-- {area:1108} Forgotten Coast · {area:1115} Rage Scar Hold · {npc:7852} Pratt McGrubben
-	["Take the boat back to the {area:1108} and ride north-east to the outer western ridge of {area:1115} for {npc:7852}'s hides."] = "乘船返回{area:1108}，再向东北前往{area:1115}西侧外围的山脊，为{npc:7852}收集毛皮。",
-
-	-- Step 48: Rage Scar Hold
-	-- plural, as words: Rage Scar Yetis = {npc:5296} Rage Scar Yeti · Elder Rage Scars = {npc:5297} Elder Rage Scar
-	["Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell."] = "到西侧外围的山脊上，在52.4,29.7附近猎杀狂暴的怒痕雪人（46-47级）。别进东边的深洞，里面有老年怒痕雪人（48-49级）。",
-
-	-- Step 50: Pratt McGrubben
-	-- {npc:7852} Pratt McGrubben · {area:1120} Sardor Isle
-	["{npc:7852} stands right beside the flight master on {area:1120}."] = "{npc:7852}就在{area:1120}的飞行管理员身旁。",
-
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Boat to the {area:1108} and ride east across {zone:1444} to the Grimtotem camp north of the road. {npc:7956} waits outside it; free the Sprite Darters from the pen in the middle and keep {npc:7956} and at least six of them alive."] = "乘船前往{area:1108}，向东骑过{zone:1444}，到道路北边的恐怖图腾营地。{npc:7956}在营地外等候；解救中间围栏里的{npc:5278}，保证{npc:7956}和至少六只精灵龙存活。",
 	-- ["Boat to the {area:1108} and ride east into {area:1105}. {npc:14637}'s quests on the coast need level 45."] = "乘船前往{area:1108}，向东骑进{area:1105}。{npc:14637}在海岸的任务需要45级。",
@@ -241,6 +226,7 @@ return {
 	-- ["From Theramore, fly to {area:608} and ride south out of {zone:1443} into {zone:1444}; the road leads west to the {area:1108} dock, where the boat crosses to Feathermoon on {area:1120}."] = "从塞拉摩岛飞往{area:608}，向南骑出{zone:1443}进入{zone:1444}；道路向西通往{area:1108}的码头，船会渡海前往{area:1120}的羽月要塞。",
 	-- ["Giants and elementals"] = "巨人和元素",
 	-- ["Hearth to Feathermoon."] = "用炉石返回羽月要塞。",
+	-- ["Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell."] = "到西侧外围的山脊上，在52.4,29.7附近猎杀狂暴的怒痕雪人（46-47级）。别进东边的深洞，里面有老年怒痕雪人（48-49级）。",
 	-- ["Into {area:17}"] = "进入{area:17}",
 	-- ["Ironfur bears"] = "铁鬃熊",
 	-- ["No flight path to {area:489} yet: take the boat back to the coast and ride east along the road to {area:489}, on the {zone:1441} border."] = "还没有到{area:489}的飞行路线：乘船回到海岸，沿路向东骑到位于{zone:1441}边界的{area:489}。",
@@ -260,6 +246,7 @@ return {
 	-- ["Running {area:978} instead of grinding gets you there faster in a group. The troll city lies in northern {zone:1446}, the next zone on the route; come back to {npc:14637} on the {area:1108} afterwards."] = "组队刷{area:978}代替刷怪升级更快。巨魔城市在{zone:1446}北部，也就是路线的下一个区域；之后回到{area:1108}找{npc:14637}。",
 	-- ["Shore Striders, Deep Striders and Wave Striders (elite giants) wade along the coast north of the dock: zap one with {item:18904} and kill the shrunken giant. Sea Elementals and Sea Sprays drift in the same surf."] = "{npc:5359}、{npc:5360}和{npc:5361}（精英巨人）在码头北边的海岸涉水：用{item:18904}电一只，然后杀掉缩小的巨人。{npc:5461}和{npc:5462}在同一片浪花中飘荡。",
 	-- ["Swim south from the island to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "从岛上向南游到{area:1121}。{npc:5333}和憎世巫师占据着那里；{npc:8136}（47级）在南端的洞穴里等候。先拉他的卫兵。",
+	-- ["Take the boat back to the {area:1108} and ride north-east to the outer western ridge of {area:1115} for {npc:7852}'s hides."] = "乘船返回{area:1108}，再向东北前往{area:1115}西侧外围的山脊，为{npc:7852}收集毛皮。",
 	-- ["The {area:1121} is the island just south of {area:1120}: swim over. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "{area:1121}是{area:1120}南侧的岛屿，游过去即可。这里由憎世毒蛇守卫和女巫占据，47 级的{npc:8136}在岛屿南端洞穴内等候，先清理他的守卫。",
 	-- ["The {zone:1446} guide starts with the trip east, past {area:489}."] = "{zone:1446}指南从向东赶路开始，途中经过{area:489}。",
 	-- ["You end at the {area:1108} dock: the {zone:1446} guide starts with the trip east from here."] = "你在{area:1108}的码头结束：{zone:1446}指南从这里向东出发开始。",
@@ -267,12 +254,17 @@ return {
 	-- ["grind on {npc:5296}"] = "刷{npc:5296}升级",
 	-- ["if you carry {quest:1100} from {zone:1441}"] = "仅当你带着来自{zone:1441}的{quest:1100}",
 	-- ["{area:1108}: kill these as you meet them"] = "{area:1108}：沿途击杀以下目标",
+	-- ["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116}位于{area:1108}近海的{area:1120}，可从海岸码头乘船前往。{npc:7880}在建筑楼上，从屋内上楼，箭头无法区分楼层。",
 	-- ["{area:1136}: kill these as you meet them"] = "{area:1136}：沿途击杀以下目标",
 	-- ["{area:978} instead of grinding"] = "用{area:978}代替刷怪",
 	-- ["{npc:14637}'s refills are level 55: skip them."] = "{npc:14637}的补充任务是55级：跳过。",
 	-- ["{npc:3936} then asks you to carry news to {zone:1457}: skip it, {area:976} sends you there instead."] = "{npc:3936}接着会让你把消息带到{zone:1457}：跳过，{area:976}会让你去那里。",
+	-- ["{npc:3936}, beside him"] = "{npc:3936}，在他旁边",
 	-- ["{npc:3936}: {quest:4267}, for {npc:7740} on the {zone:1446} guide's {zone:1457} stop: keep it"] = "从{npc:3936}接{quest:4267}，先留着给{npc:7740}，到{zone:1446}指南的{zone:1457}站再交",
 	-- ["{npc:7774} wanders the hills north of {npc:7765}, among the Northspring harpies; her bell is in the chest beside her."] = "{npc:7774}在{npc:7765}北边的山丘上、北泉鹰身人之间游荡；她的铃铛在她旁边的箱子里。",
 	-- ["{npc:7774}'s escort"] = "护送{npc:7774}",
+	-- ["{npc:7852} stands right beside the flight master on {area:1120}."] = "{npc:7852}就在{area:1120}的飞行管理员身旁。",
 	-- ["{npc:7852}'s next order, Improved Quality, wants Rage Scar hides from yetis of 46-49: skip it."] = "{npc:7852}的下一个订单“品质提升”需要46-49级雪人掉落的怒痕毛皮：跳过它。",
+	-- ["{npc:7852}: {npc:5296} hides wait for the end of this guide, at 46+"] = "在{npc:7852}处接任务，等到本篇指南末尾、升到46级或以上再收集{npc:5296}的毛皮",
+	-- ["{npc:7877}, at the top of the stronghold"] = "{npc:7877}，在要塞顶层",
 }

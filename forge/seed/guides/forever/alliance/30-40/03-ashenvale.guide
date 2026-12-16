@@ -248,7 +248,6 @@ step Ratchet
   turnin 1178                         -- Gazlowe
   accept 1180                         -- Gazlowe: for Wharfmaster Lozgil, on Booty Bay's dock where the boat lands
   turnin 1111                         -- Wharfmaster Dizzywig
-  accept 1112                         -- Wharfmaster Dizzywig: Parts for Kravel, for Mirage Raceway at the start of 40-50/01 (keep it)
 
 step Fly to Talrendis Point
   when taxi "Talrendis Point"

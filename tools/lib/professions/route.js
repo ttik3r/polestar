@@ -35,6 +35,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const D = require('./describe');
+const { CARAVAN_VENDORS } = require('../dsl/candidates');
 const { INSTRUCTION, TIP_MAX } = require('./tips');
 
 const DIR = path.join(__dirname, 'routes');
@@ -153,10 +154,14 @@ function checkRoute(route, prof, data) {
 		for (const side of SIDES) if (need.has(side) && !((by || {})[side] || []).length) errs.push(`${what}: no ${side} vendor`);
 		vendorsOk(by, Number(item), what);
 		// Several sellers go to the nearest of every one the data knows: the step names them all.
+		// Temporary caravan vendors (#5213) are left out when permanent sellers are already listed.
 		for (const side of SIDES) {
 			const ids = (by || {})[side] || [];
 			if (ids.length < 2) continue;
-			for (const v of (items[item] || {}).vendors || []) if (npcs[v] && sideOk(npcs[v], side) && !ids.includes(v)) errs.push(`${what}: ${npcs[v].name} sells it to the ${side} too; list every seller (the step goes to the nearest)`);
+			for (const v of (items[item] || {}).vendors || []) {
+				if (CARAVAN_VENDORS.has(v)) continue;
+				if (npcs[v] && sideOk(npcs[v], side) && !ids.includes(v)) errs.push(`${what}: ${npcs[v].name} sells it to the ${side} too; list every seller (the step goes to the nearest)`);
+			}
 		}
 	}
 	// Who teaches the profession: its trainers, and the NPCs of a rank from a quest (the Triage doctors teach

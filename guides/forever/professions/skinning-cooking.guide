@@ -565,7 +565,7 @@ step Skin beasts for 20 Big Bear Meat
 step Buy Recipe: Big Bear Steak · Ulthaan
   when !knows 3397
   only Alliance
-  buy 3734 x1 nearest
+  buy 3734 x1 npc 3960
 
 step Use Recipe: Big Bear Steak
   when !knows 3397
@@ -1034,7 +1034,7 @@ step Get 28 Lion Meat
 step Buy Recipe: Hot Lion Chops · Zargh
   when !knows 3398
   only Horde
-  buy 3735 x1 nearest
+  buy 3735 x1 npc 3489
 
 step Use Recipe: Hot Lion Chops
   when !knows 3398

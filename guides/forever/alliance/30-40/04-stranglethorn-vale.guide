@@ -167,7 +167,6 @@ step Panthers and looted crate
 
 step Sir S. J. Erlgadin
   turnin 191
-  accept 192                          -- keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide
 
 # ---------------------------------------------------------------- Booty Bay
 
@@ -211,7 +210,6 @@ step Nesingwary's Expedition
   accept 341 optional
   accept 342 optional
   turnin 187                          -- Ajeck Rouack
-  accept 188                          -- Keep it for another visit: Sin'Dall (37) prowls the Lashtail hill.
   turnin 194                          -- Hemet Nesingwary
   accept 195                          -- keep it: the Lashtail Raptors come on the second loop (04b), around Sin'Dall's hill
 

@@ -365,7 +365,7 @@ step Buy Recipe: Big Bear Steak · Ulthaan
   when way meat
   when !knows 3397
   only Alliance
-  buy 3734 x1 nearest
+  buy 3734 x1 npc 3960
 
 step Use Recipe: Big Bear Steak
   when way meat
@@ -705,7 +705,7 @@ step Buy Recipe: Hot Lion Chops · Zargh
   when way meat
   when !knows 3398
   only Horde
-  buy 3735 x1 nearest
+  buy 3735 x1 npc 3489
 
 step Use Recipe: Hot Lion Chops
   when way meat

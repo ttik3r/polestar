@@ -141,7 +141,6 @@ return {
 
 	-- Step 24: Morgan's Vigil: Jalinda Sprig
 	-- {npc:9561} Jalinda Sprig · {area:2418} Morgan's Vigil · {zone:1428} Burning Steppes · {quest:4262} Overmaster Pyron · {area:133} Gnomeregan · {area:1584} Blackrock Depths
-	-- was: ["{npc:9561} at {area:2418}, in the south-east of the {zone:1428}, wants {quest:4262} dead: 100 {area:133} reputation (level 52: in Classic 40 at 60). Her next quest, Incendius!, needs a {area:1584} group: 100 more, in full."] = "{zone:1428} 东南部 {area:2418} 的 {npc:9561} 要求杀死 {quest:4262}：奖励100点 {area:133} 声望（任务等级52；在经典旧世中，60级做时只有40点）。她的后续任务“伊森迪奥斯!”需要 {area:1584} 小队：再给100点，全额获得。"
 	["{npc:9561} at {area:2418}, in the south-east of the {zone:1428}, wants {quest:4262} dead: 100 {area:133} reputation (in full at any level in Forever). Her next quest, Incendius!, needs a {area:1584} group: 100 more, in full."] = "{zone:1428}东南部{area:2418}的{npc:9561}要你击杀{quest:4262}，奖励100点{area:133}声望。她的后续任务“伊森迪奥斯！”需要组队前往{area:1584}，再奖励100点。无限服任何等级都给全额声望。",
 
 	-- Step 25: Blackrock Mountain: Overmaster Pyron

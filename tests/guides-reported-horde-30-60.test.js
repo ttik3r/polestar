@@ -137,8 +137,8 @@ test('forever/horde/30-40/06-badlands.guide: no bind at Kargath', { skip }, () =
 test('forever/horde/30-40: Bracers of Binding and Dalaran Patrols are taken on the 38-39 visit, not carried from 31', { skip }, () => {
 	const early = goals('forever/horde/30-40/01-hillsbrad-foothills.guide');
 	assert.deepEqual(early.filter(({ goal }) => goal.t === 'accept' && [545, 557].includes(goal.quest)).map(({ goal }) => goal.quest), [], 'not taken at 30-31');
-	// Horde 30-40 v2: 544 and 93680 are only accepted at 30-31 (worked at 37+); 556 (Stone Tokens) is worked on the safe southern Dalaran ruins and turned in at 30-31 so nothing sits idle.
-	assert.deepEqual([...new Set(early.filter(({ goal }) => [544, 93680].includes(goal.quest)).map(({ goal }) => goal.t))], ['accept'], '544 and 93680 are only taken at 30-31');
+	// 544 and 93680 wait for 30-40/05's Tarren Mill arrival right before working them; 556 (Stone Tokens) is worked and turned in on 30-40/01.
+	assert.deepEqual([...new Set(early.filter(({ goal }) => [544, 93680].includes(goal.quest)).map(({ goal }) => goal.t))], [], '544 and 93680 are not carried from 30-31');
 	assert.ok(early.some(({ goal }) => is('turnin', 556)(goal)), '556 is completed and turned in on 30-40/01');
 	const list = goals('forever/horde/30-40/05-arathi-highlands.guide');
 	const crater = at(list, 'the first Bloodstone piece', (g) => g.t === 'collect' && g.quest === 544);
@@ -575,8 +575,8 @@ test('Horde 40-50: Feralas & Tanaris opens from Stonard or from Kargath, and eve
 	// The Riverglades guide hands over at Kargath (about 45); a character who starts Feralas & Tanaris fresh in the
 	// Badlands may not know Stonard's flight path.
 	const whenOf = (step, k) => (step.when || []).filter((p) => p.k === k);
-	const opener = goals(H40('02-feralas')).filter(({ goal }) => goal.t === 'fly' && goal.location === "Grom'gol").slice(0, 2);
-	assert.equal(opener.length, 2, 'two ways to the Grom\'gol flight at the start');
+	const opener = goals(H40('02-feralas')).filter(({ goal }) => goal.t === 'fly' && goal.location === 'Booty Bay').slice(0, 2);
+	assert.equal(opener.length, 2, 'two ways to the Booty Bay flight at the start');
 	const zones = opener.map(({ step }) => whenOf(step, 'zone').map((p) => `${p.neg ? '!' : ''}${p.zone || p.name || p.v}`).join());
 	assert.ok(zones.some((z) => /Swamp of Sorrows/.test(z)) && zones.some((z) => /Badlands/.test(z)), `one from Stonard, one from Kargath: ${zones}`);
 	// Horde 40-50 v2: 05-the-hinterlands no longer visits Stonard (Swamp II / Blasted Lands moved to 50-60/04); 02-feralas keeps the Stonard taxi guard.
@@ -733,7 +733,8 @@ test('Horde 40-50/02: flown in to Gadgetzan, its quests come before the Mirage R
 	const landed = steps.findIndex(has('turnin', 2864));
 	assert.ok(landed >= 0 && landed < raceway, 'Tran\'rek before the raceway');
 	assert.ok(taxi(steps[landed], false), 'for those who flew in');
-	for (const q of [992, 1690, 1707]) assert.ok(has('accept', q)(steps[landed]), `accept ${q} on landing`);
+	for (const q of [1690, 1707]) assert.ok(has('accept', q)(steps[landed]), `accept ${q} on landing`);
+	assert.ok(!has('accept', 992)(steps[landed]), 'Gadgetzan Water Survey (992) waits for 40-50/04');
 	const zf = steps.findIndex((st, i) => i < raceway && taxi(st, false) && has('accept', 2865)(st));
 	assert.ok(zf > landed && (steps[zf].when || []).some((p) => p.k === 'dungeon' && !p.neg), "the Zul'Farrak pick-ups too, for its runners");
 	const back = steps.findIndex((st) => st.title === 'To Gadgetzan');
@@ -896,7 +897,8 @@ test('Horde Swamp and Feralas flow re-order (#1166): the Pool of Tears before Mi
 	const turnin = at(az, 'turnin 7734', is('turnin', 7734));
 	assert.ok(harpies < yetis && yetis < turnin && turnin < at(az, 'turnin 3063', is('turnin', 3063)) + 1, 'harpies, Rage Scar yetis, then Mojache');
 	assert.ok(!goals('forever/horde/40-50/03-feralas.guide').some(({ goal }) => goal.quest === 7734), 'no yetis on 03');
-	assert.ok(goals('forever/horde/40-50/02-feralas.guide').some(({ goal }) => is('accept', 7734)(goal)), 'Improved Quality comes from the first Feralas visit');
+	assert.ok(!goals('forever/horde/40-50/02-feralas.guide').some(({ goal }) => is('accept', 7734)(goal)), 'Improved Quality is not carried across 4 guides from 02');
+	assert.ok(at(az, 'accept 7734', is('accept', 7734)) < yetis, 'Improved Quality is taken on Camp Mojache arrival in 06 before the yetis');
 });
 
 
@@ -914,11 +916,16 @@ test('forever/horde/40-50/05-the-hinterlands.guide: flow re-order: Caught! on th
 
 
 // Flow review, Horde 40-60 (#1166): Salfa stands where Timbermaw Hold's tunnel comes out; Speak to Salfa was carried
-// to Everlook and back west.
-test('forever/horde/50-60/03-winterspring.guide: flow re-order: Salfa where the tunnel comes out', { skip }, () => {
+// to Everlook and back west. Nafien's Timbermaw quest (8461 -> 8465) now completes on the northern Felwood pass in
+// 50-60/02-felwood right before entering Winterspring, while 50-60/03 keeps a zero-detour catch-up at Salfa.
+test('forever/horde/50-60/02-felwood & 03-winterspring: flow re-order: Nafien -> Salfa on the tunnel pass with no Everlook backtrack', { skip }, () => {
+	const f2 = goals('forever/horde/50-60/02-felwood.guide');
+	assert.ok(at(f2, 'accept 8461', is('accept', 8461)) < at(f2, 'turnin 8461', is('turnin', 8461)), '8461 done at Nafien in 02-felwood');
+	assert.ok(at(f2, 'accept 8465', is('accept', 8465)) < at(f2, 'turnin 8465', is('turnin', 8465)), '8465 handed in to Salfa on Winterspring entry in 02-felwood');
 	const list = goals('forever/horde/50-60/03-winterspring.guide');
+	assert.ok(!list.some(({ goal }) => goal.quest === 8461), 'no 8461 Felwood backtrack in 03-winterspring');
 	const salfa = at(list, 'turnin 8465', is('turnin', 8465));
-	assert.ok(salfa < at(list, 'turnin 4521', is('turnin', 4521)), 'Salfa at the tunnel mouth before riding down to Bloodvenom Post');
+	assert.ok(salfa < at(list, 'turnin 4521', is('turnin', 4521)), 'Salfa catch-up at the tunnel mouth before riding down to Bloodvenom Post');
 	// Winterfall Activity (8464: the village's Shamans and Ursas 56-58) waits for the last Winterspring loop since the
 	// 0.4.0 level tidy: taken from Salfa there, not here.
 	assert.ok(!list.some(({ goal }) => goal.quest === 8464), 'no Winterfall Activity at 53');
@@ -1461,7 +1468,8 @@ test('Horde 40-60 flow pass: givers and enders are visited when the route passes
 	assert.equal(hin[at(hin, 'accept 589', is('accept', 589))].s, hin[at(hin, 'turnin 588', is('turnin', 588))].s, "The Singing Crystals with The Fate of Yenniku");
 	assert.ok(at(hin, 'collect 3911 quest 589', (x) => x.t === 'collect' && x.quest === 589) < at(hin, 'turnin 589', is('turnin', 589)), 'the basilisks handed in at Grom\'gol at the end of 05');
 	assert.ok(!az.some(({ goal }) => goal.quest === 589), 'no Singing Crystals left in 06');
-	before('40-50/04-tanaris', ['accept', 5863], ['turnin', 992], 'Gadgetzan on landing, before Sandsorrow Watch');
+	before('40-50/04-tanaris', ['accept', 992], ['turnin', 992], 'Gadgetzan Water Survey accepted on landing, before Sandsorrow Watch');
+	assert.ok(at(az, 'accept 5863', is('accept', 5863)) < at(az, 'kill 5474 (5863)', (g) => g.t === 'kill' && g.quest === 5863), 'Dunemaul Compound accepted on 06 Gadgetzan stop before working it');
 	before('40-50/05-the-hinterlands', ['turnin', 3442], ['turnin', 7729], 'Velarok on the way back north to Thorium Point');
 	// Routes v2: Everlook's yetis (3783) close 50-60/02, well before the Frostfire camps (5082) on 50-60/04's 54+ opener.
 	assert.ok(goals(H('50-60/02-felwood')).some(({ goal }) => is('turnin', 3783)(goal)), 'Everlook yetis done in 02-felwood');
@@ -1604,15 +1612,14 @@ test('Horde 30-40 re-order: the chain runs Hillsbrad, the Flats and Desolace, St
 	for (const q of [5561, 6143, 1365, 1366, 93225]) assert.ok(has(dust, 'turnin', q) && !has(tn, 'turnin', q), `${q} on the second Desolace stop`);
 	for (const q of [5581, 5381]) assert.ok(!has(dust, 'turnin', q) && !has(tn, 'turnin', q), `${q} skipped at zero-grind 34.8`);
 	for (const q of [503, 533, 544, 651, 677]) assert.ok(has(alterac, 'turnin', q), `${q} on the 38-39 Alterac and Arathi visit`);
-	const shells = at(tn, 'turnin 1105', is('turnin', 1105));
-	assert.ok(shells < at(tn, 'accept 1106', is('accept', 1106)), 'Martek the Exiled taken after Hardened Shells');
+	assert.ok(!has(tn, 'accept', 1106) && has(dust, 'accept', 1106), 'Martek the Exiled deferred to 30-40/04 Mirage Raceway revisit');
 	assert.ok(!has(goals('forever/horde/07-ashenvale.guide'), 'accept', 1106), 'not after Salt Flat Venom alone');
-	// Short written grind steps (2026-11-07, Fitz): each skipped once the player is at its level, none above the next zone's quests.
+	// Short written grind steps (2026-11-07, Fitz): each skipped once the player is at its level, none above the next quests' mobs.
 	for (const g of H3040) {
 		for (const { step, goal } of goals(g).filter(({ goal }) => goal.t === 'level')) {
 			const want = (goal.level || 0) + (goal.frac || 0);
 			assert.ok((step.when || []).some((p) => p.k === 'level' && p.op === '<' && !p.neg && Math.abs((p.n || 0) + (p.frac || 0) - want) < 0.6), `${g}: "${step.title}" is skipped at level ${want}`);
-			assert.ok(want <= 37.5, `${g}: "${step.title}" stays a short top-up (${want})`);
+			assert.ok(want <= 38, `${g}: "${step.title}" stays a short safety guard (${want})`);
 		}
 	}
 	assert.ok(!dust.some(({ goal }) => [1166, 1168, 1169].includes(goal.quest) && goal.t === 'accept'), 'the level-43 Brackenwall quests are left for the 40-50 Dustwallow visit');
@@ -1933,7 +1940,6 @@ test('Horde 30-40 audit: Badlands slabs beside Agmond\'s End, Lotwil on the way 
 // in Thousand Needles' raceway and Stranglethorn's two Grom'gol stops, and since 2026-11-20 Hillsbrad's level 30
 // top-up, which came before the last Tarren Mill stop's four hand-ins).
 test("Mokii's report (#1431): Horde 30-40 grinds are eliminated in 02-06 and 01's safety guard comes after ready hand-ins", { skip }, () => {
-	// Horde 30-40 v2 eliminates written level-grind holds in 02..06; 01-hillsbrad keeps its level-30 safety guard (0m active) after the ready Tarren Mill hand-ins.
 	for (const g of H3040.slice(1)) {
 		assert.equal(goals(g).filter(({ goal }) => goal.t === 'level').length, 0, `${g}: no written level-grind holds`);
 	}
@@ -2647,7 +2653,7 @@ test('forever/horde/30-40/01-hillsbrad-foothills.guide: Discord: the guide says 
 	assert.match(g.pitch || '', /at or under your level/, 'the pitch says its quests fit the label');
 	const hills = goals('forever/horde/30-40/01-hillsbrad-foothills.guide');
 	for (const q of [553, 677]) assert.ok(!hills.some(({ goal }) => goal.quest === q), `${q} is not in the 29-31 guide`);
-	for (const q of [544, 676]) assert.deepEqual(hills.filter(({ goal }) => goal.quest === q).map(({ goal }) => goal.t), ['accept'], `${q} is only taken in the 29-31 guide (pick up now, do later)`);
+	for (const q of [544, 676]) assert.deepEqual(hills.filter(({ goal }) => goal.quest === q).map(({ goal }) => goal.t), [], `${q} waits for the 35-38 Tarren Mill arrival (no 5-guide carry)`);
 });
 
 
@@ -3504,7 +3510,7 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: Defenders of Darrowshire
 // sat alone in steps gated on carrying the totem's quest and on Neutral with the Timbermaw, written `optional`, and a
 // step of optional goals is done once it is reached, so a player holding the totem was never led to Kernda. The
 // hand-in is required there; the gates keep it from holding anyone below Neutral or without the quest.
-for (const [guide, quest] of [['forever/horde/50-60/03-winterspring.guide', 8470], ['forever/horde/50-60/04-azshara.guide', 8471]]) {
+for (const [guide, quest] of [['forever/horde/50-60/02-felwood.guide', 8470], ['forever/horde/50-60/04-azshara.guide', 8471]]) {
 	test(`#5046: ${guide}: Kernda takes the totem (${quest}) as a required hand-in, only at Neutral and while carrying it`, { skip }, () => {
 		const g = compiled(guide);
 		const steps = g.steps.filter((s) => s.goals.some((x) => x.t === 'turnin' && x.quest === quest));
@@ -3519,26 +3525,23 @@ for (const [guide, quest] of [['forever/horde/50-60/03-winterspring.guide', 8470
 }
 
 describe('horde-1-40 route rework', () => {
-	test('02-the-barrens: Ratchet precedes Orgrimmar/Thunder Bluff with no Crossroads bounce, keeping 3923 and 1069', { skip }, () => {
+	test('02-the-barrens: Orgrimmar/Thunder Bluff at 20 precedes Ratchet with no double-Ratchet bounce, keeping 3923 and 1069', { skip }, () => {
 		const list = goals('forever/horde/02-the-barrens.guide');
 		const ratchet = at(list, 'turnin 896 (Ratchet)', is('turnin', 896));
 		const rilli = at(list, 'turnin 3923 (Orgrimmar)', is('turnin', 3923));
 		const eggsAcc = at(list, 'accept 1069', is('accept', 1069));
 		const eggsCol = at(list, 'collect 5570 quest 1069', (g) => g.t === 'collect' && g.quest === 1069);
-		assert.ok(ratchet < rilli, 'Orgrimmar visit comes after Ratchet');
+		assert.ok(rilli < ratchet, 'Orgrimmar at 20 precedes Ratchet/Northwatch so every class trains before Northwatch without bouncing back to Ratchet');
 		assert.ok(eggsAcc < eggsCol, 'Deepmoss Spider Eggs accepted at Ratchet before Webwinder Path');
 		const g = list[eggsCol].goal;
 		assert.ok(g.map === 1442 && Math.hypot(g.x - 61.4, g.y - 56.7) < 0.5, `1069 pinned clear of Besseleth (${g.map} ${g.x},${g.y})`);
 	});
 
-	test('05-stonetalon-mountains: flies direct Zoram\'gar -> Orgrimmar with no Thunder Bluff detour, while 04-the-barrens restores 1063 -> 1064', { skip }, () => {
+	test('05-stonetalon-mountains: flies direct Zoram\'gar -> Orgrimmar with no Thunder Bluff detour, and 1063->1065 grey carry is dropped', { skip }, () => {
 		const stone = goals('forever/horde/05-stonetalon-mountains.guide');
 		assert.ok(!stone.some(({ goal }) => goal.t === 'fly' && /Thunder Bluff/.test(goal.location || '')), 'no Zoram\'gar -> Thunder Bluff detour');
 		const barrens4 = goals('forever/horde/04-the-barrens.guide');
-		const t1063 = at(barrens4, 'turnin 1063', is('turnin', 1063));
-		const a1064 = at(barrens4, 'accept 1064', is('accept', 1064));
-		const t1064 = at(barrens4, 'turnin 1064', is('turnin', 1064));
-		assert.ok(t1063 <= a1064 && a1064 < t1064, '1063 -> 1064 handed in on 04-the-barrens Thunder Bluff stop');
+		assert.ok(!barrens4.some(({ goal }) => [1063, 1064, 1065, 1067, 1086].includes(goal.quest)), 'grey 1063->1065 carry and unreachable 1067/1086 removed from 04-the-barrens');
 	});
 
 	test('06-hillsbrad-foothills: Magistrate Burnside (528) comes after Durnholde (498) and points away from town guards', { skip }, () => {
@@ -3671,7 +3674,7 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(fer.some(({ goal }) => is('accept', 232)(goal)) && fer.some(({ goal }) => is('accept', 2995)(goal)), 'keeps Zinge (232) and Lines of Communication (2995)');
 		const oracle = at(fer, 'Marsh Oracle (1428.3)', (g) => g.t === 'kill' && g.quest === 1428 && g.oi === 3);
 		assert.ok(fer[oracle].goal.x > 90 && fer[oracle].goal.map === 1435, 'Marsh Oracles pinned to Misty Reed Strand');
-		assert.ok(fer.some(({ goal }) => is('accept', 97530)(goal)), 'Dunemaul Dues (97530) taken in Steamwheedle Port');
+		assert.ok(!fer.some(({ goal }) => is('accept', 97530)(goal)), 'Dunemaul Dues (97530) deferred out of 02-feralas to 04-tanaris');
 		const waterspring = at(fer, 'turnin 1691', is('turnin', 1691));
 		const cove = at(fer, 'Lost Rigger Cove (8366)', (g) => g.t === 'kill' && g.quest === 8366);
 		assert.ok(waterspring < cove, 'Waterspring Field turned in before Lost Rigger Cove');
@@ -3809,4 +3812,110 @@ test('Shadow Hold cave steps lead to the Shadow Hold entrance first (#6328)', ()
 		assert.ok(row, `${faction} ${guide} quest ${quest}: cave mouth rows record exists`);
 		assert.deepEqual(row.rows.before, ['goto 35.12,60.09 map 1448 "Shadow Hold"']);
 	}
+});
+
+
+describe('Horde 30-60 route flow audit', () => {
+	test('P0-1: 30-40/05 goes straight Orgrimmar -> Undercity -> Alterac -> Arathi with no STV/Swamp pre-show or mid-Arathi 1164 flight; 40-50/01 carries STV II + Swamp I cleanly', { skip }, () => {
+		const ar = goals('forever/horde/30-40/05-arathi-highlands.guide');
+		assert.ok(!ar.some(({ goal }) => [568, 569, 95748, 95773, 577, 195, 97047, 97048, 1115, 1116, 93429, 93430, 1389, 1393, 1418].includes(goal.quest)), 'no STV II or Swamp I quests in 30-40/05');
+		assert.ok(!ar.some(({ goal }) => goal.t === 'fly' && /Booty Bay|Grom'gol|Stonard|Undercity/.test(goal.location || '')), 'no STV/Swamp or mid-Arathi Undercity flights in 30-40/05');
+		assert.ok(ar.some(({ goal }) => is('accept', 1164)(goal)) && !ar.some(({ goal }) => is('turnin', 1164)(goal)), '1164 accepted and worked in 30-40/05 without flying back to Undercity mid-Arathi');
+
+		const stv3 = goals('forever/horde/30-40/03-stranglethorn-vale.guide');
+		assert.ok(!stv3.some(({ goal }) => [188, 192].includes(goal.quest) && goal.t === 'accept'), '188 and 192 deferred out of 30-40/03 to 40-50/01');
+		assert.ok(at(stv3, 'collect 4094 (629 Vile Reef)', (g) => g.t === 'collect' && g.quest === 629) < at(stv3, 'fly Booty Bay', (g) => g.t === 'fly' && g.location === 'Booty Bay'), '30-40/03 works Vile Reef (629) before its single Booty Bay flight');
+		assert.equal(stv3.filter(({ goal }) => goal.t === 'fly' && goal.location === 'Booty Bay').length, 1, '30-40/03 flies to Booty Bay once');
+
+		const stv4 = goals('forever/horde/40-50/01-stranglethorn-vale.guide');
+		for (const q of [568, 569, 95748, 95773, 577, 195, 97047, 97048, 1115, 93429, 93430, 1389, 1393]) {
+			assert.ok(stv4.some(({ goal }) => is('turnin', q)(goal)), `40-50/01 turns in ${q}`);
+		}
+		assert.ok(at(stv4, 'turnin 569', is('turnin', 569)) < at(stv4, 'collect 3916 (582)', (g) => g.t === 'collect' && g.quest === 582), 'turnin 569 precedes task 582');
+		assert.ok(at(stv4, 'turnin 1393', is('turnin', 1393)) < at(stv4, 'turnin 1389', is('turnin', 1389)), 'turnin 1393 precedes turnin 1389');
+		assert.ok(at(stv4, 'turnin 1389', is('turnin', 1389)) < at(stv4, 'collect 6175 (1424)', (g) => g.t === 'collect' && g.quest === 1424), 'turnin 1389 precedes task 1424');
+		assert.ok(at(stv4, 'collect 6175 (1424)', (g) => g.t === 'collect' && g.quest === 1424) < at(stv4, 'turnin 698', is('turnin', 698)), 'task 1424 precedes turnin 698');
+		assert.ok(stv4.some(({ goal }) => is('accept', 188)(goal)) && stv4.some(({ goal }) => is('accept', 192)(goal)), '40-50/01 accepts deferred 188 and 192 at Nesingwary');
+		assert.ok(!stv4.some(({ goal }) => [580, 2932].includes(goal.quest) && goal.t === 'accept'), '580 and 2932 deferred out of 40-50/01 to 40-50/02');
+
+		const fer = goals('forever/horde/40-50/02-feralas.guide');
+		assert.ok(fer.some(({ goal }) => is('turnin', 1116)(goal)) && fer.some(({ goal }) => is('accept', 1117)(goal)), '40-50/02 turns in 1116 and accepts 1117 on its Booty Bay stop');
+		assert.ok(fer.some(({ goal }) => is('turnin', 1164)(goal)) && fer.some(({ goal }) => is('turnin', 97884)(goal)), '40-50/02 turns in 1164 and 97884 on its Undercity stop');
+		assert.ok(fer.some(({ goal }) => is('accept', 580)(goal)) && fer.some(({ goal }) => is('accept', 2932)(goal)), '40-50/02 accepts deferred 580 and 2932');
+	});
+
+	test('P0-2 & OOX: 40-50/05 clears 864/2782->8273/2995 on its Undercity stop and moves OOX turn-ins to non-optional when complete steps', { skip }, () => {
+		const hin = goals('forever/horde/40-50/05-the-hinterlands.guide');
+		for (const q of [864, 2782, 8273, 2995]) assert.ok(hin.some(({ goal }) => is('turnin', q)(goal)), `40-50/05 turns in ${q} in Undercity`);
+		const hinSteps = compiled('forever/horde/40-50/05-the-hinterlands.guide').steps;
+		for (const q of [2767, 648, 836]) {
+			const step = hinSteps.find((s) => s.goals.some((g) => is('turnin', q)(g)));
+			assert.ok(step, `OOX turnin ${q} exists`);
+			const g = step.goals.find((x) => is('turnin', q)(x));
+			assert.ok(!g.optional, `OOX turnin ${q} is non-optional`);
+			assert.ok((step.when || []).some((p) => p.k === 'complete' && !p.neg && [].concat(p.q).includes(q)), `OOX turnin ${q} is gated on when complete ${q}`);
+		}
+	});
+
+	test('P0-3, P0-4, P1-1, P1-3, P1-5, P2: flow cleanups across 30-40 and 40-60', { skip }, () => {
+		const h30 = compiled('forever/horde/30-40/01-hillsbrad-foothills.guide').steps;
+		assert.equal(h30.filter((s) => /Hammerfall/.test(s.title) && s.goals.some((g) => g.t === 'turnin')).length, 3, '30-40/01 collapses Hammerfall into 2 work loops (initial + 2 return stops)');
+
+		const tn = goals('forever/horde/30-40/02-thousand-needles.guide');
+		assert.ok(at(tn, 'turnin 79229', is('turnin', 79229)) < at(tn, 'kill 4670 (1434)', (g) => g.t === 'kill' && g.quest === 1434), 'Kormek\'s Hut (79229) handed in before Sargeron');
+
+		const rgSrc = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/horde/40-50/01b-riverglades.guide'), 'utf8');
+		assert.match(rgSrc, /step Fly to Kargath\n\s+when !onquest 94744[\s\S]*?fly "Kargath"\n\s+zone Badlands/, '40-50/01b Kargath exit flight sets zone Badlands');
+
+		const fer = goals('forever/horde/40-50/02-feralas.guide');
+		for (const q of [992, 2781, 2875, 97530]) assert.ok(!fer.some(({ goal }) => is('accept', q)(goal)), `40-50/02 defers Tanaris quest ${q}`);
+		const flyGrom = at(fer, 'fly Grom\'gol', (g) => g.t === 'fly' && g.location === "Grom'gol");
+		const t95326 = at(fer, 'turnin 95326', is('turnin', 95326));
+		assert.ok(flyGrom < t95326 && !fer.slice(flyGrom + 1, t95326).some(({ goal }) => goal.t === 'fly' && goal.location === 'Booty Bay'), 'no BB -> Grom\'gol -> BB flight bounce for 95326');
+		const ferSteps = compiled('forever/horde/40-50/02-feralas.guide').steps;
+		for (const skipStep of ferSteps.slice(0, 2)) {
+			const sk = (skipStep.skipto || []).find((x) => (x.to || x.label) === 'feralas');
+			assert.ok(sk, '40-50/02 opener keeps skipto feralas');
+			const onq = [].concat(sk.when || []).find((p) => p.k === 'onquest' && p.neg);
+			for (const q of [598, 1164, 97884]) assert.ok(onq && [].concat(onq.q).includes(q), `40-50/02 skipto guard includes ${q}`);
+		}
+		const stvSteps = compiled('forever/horde/40-50/01-stranglethorn-vale.guide').steps;
+		for (const q of [93429, 93430]) {
+			const st = stvSteps.find((s) => s.goals.some((g) => is('accept', q)(g)));
+			assert.ok(st && !(st.when || []).some((p) => p.k === 'turnedin' && [].concat(p.q).includes(1389)), `40-50/01 accept ${q} is not gated on !turnedin 1389`);
+		}
+
+		const tan = goals('forever/horde/40-50/04-tanaris.guide');
+		for (const q of [992, 2781, 2875, 97530]) assert.ok(tan.some(({ goal }) => is('accept', q)(goal)), `40-50/04 accepts ${q}`);
+		assert.ok(!tan.some(({ goal }) => [3362, 5863].includes(goal.quest) && goal.t === 'accept'), '40-50/04 defers 3362 and 5863 to 40-50/06');
+		const az40 = goals('forever/horde/40-50/06-azshara.guide');
+		for (const q of [3362, 5863]) assert.ok(az40.some(({ goal }) => is('accept', q)(goal)), `40-50/06 accepts ${q} on Gadgetzan stop`);
+
+		const az50 = goals('forever/horde/50-60/04-azshara.guide');
+		assert.equal(az50.filter(({ goal }) => goal.t === 'fly' && goal.location === 'Valormok').length, 1, '50-60/04 flies to Valormok once');
+		assert.ok(at(az50, 'turnin 91500', is('turnin', 91500)) < at(az50, 'turnin 5082', is('turnin', 5082)), 'Magus Rimtori (91500) cleared on first Valormok stop before Winterspring');
+		assert.ok(at(az50, 'turnin 87346', is('turnin', 87346)) < at(az50, 'turnin 5085', is('turnin', 5085)), 'Chieftain Bloodmaw (87346) cleared right at Gorn One Eye before crossing back to Donova');
+		assert.ok(!az50.some(({ goal }) => [8276, 3912].includes(goal.quest) && goal.t === 'accept'), '8276 and 3912 deferred out of 50-60/04');
+		const a4081 = az50[at(az50, 'accept 4081', is('accept', 4081))];
+		const c4081 = az50[at(az50, 'complete 4081', (g) => g.t === 'complete' && g.quest === 4081)];
+		const lvlOf = (s) => {
+			const p = (s.when || []).find((w) => w.k === 'level' && w.op === '>=');
+			return p ? p.n + (p.frac || 0) : 0;
+		};
+		assert.equal(lvlOf(a4081.step), lvlOf(c4081.step), '4081 BRD pickup level gate matches BRD dungeon portal level gate (54.7)');
+
+		const epl = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+		assert.ok(at(epl, 'turnin 5233', is('turnin', 5233)) < at(epl, 'accept 5142', is('accept', 5142)), 'Writhing Haunt cauldron (5233) done right after Mulgris before Sorrow Hill');
+		assert.ok(at(epl, 'collect 15002 (5901)', (g) => g.t === 'collect' && g.quest === 5901) < at(epl, 'accept 6164', is('accept', 6164)), 'Augustus (6164) follows Plague Termites in Terrordale');
+		assert.ok(at(epl, 'turnin 6164', is('turnin', 6164)) < at(epl, 'accept 6004', is('accept', 6004)), 'Augustus (6164) cleared in Terrordale before riding west to Kirsta');
+		assert.ok(epl.some(({ goal }) => is('accept', 8276)(goal)), '8276 accepted at Orgrimmar in 50-60/05');
+
+		const f7 = goals('forever/horde/50-60/07-felwood.guide');
+		assert.ok(at(f7, 'accept 969', is('accept', 969)) < at(f7, 'accept 8464', is('accept', 8464)), 'Mau\'ari (6606/969) accepted on Everlook entry in 50-60/07');
+		assert.ok(f7.some(({ goal }) => is('accept', 3912)(goal)), '3912 accepted at Donova Snowden in 50-60/07');
+
+		const sil = goals('forever/horde/50-60/06-silithus.guide');
+		assert.ok(at(sil, 'turnin 3913', is('turnin', 3913)) < at(sil, 'turnin 4496', is('turnin', 4496)), 'Gaeriyan (3913->3914) handed in right at the graveyard before Gadgetzan');
+		assert.equal(sil[at(sil, 'accept 8318', is('accept', 8318))].s, sil[at(sil, 'accept 8304', is('accept', 8304))].s, '8318 and 8304 taken together on first Cenarion Hold stop');
+	});
 });

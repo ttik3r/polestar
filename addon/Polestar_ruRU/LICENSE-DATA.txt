@@ -35,7 +35,7 @@ File: Ding/DB/CREDITS.md (sha256 d32ce3d857766e88d0afd94d39eb0d4e3317ccc5538a467
 File: Ding/DB/Locales/ruRU.lua (sha256 3a7ec4e35701a690282ed0b5ec91240c8c7c62b1f0a32d0000e780f5d52f8636)
 License: GPL-3.0 (Copyright Yendi), used in Polestar with his permission
 (THIRD_PARTY.md in the Polestar repository).
-Names taken: 4174 quests, 8076 NPCs, 973 objects, 11 items.
+Names taken: 4174 quests, 8077 NPCs, 973 objects, 11 items.
 DingDB's base data is generated from Questie and QuestieDB: see CREDITS.md
 beside this file.
 

@@ -23,6 +23,14 @@ step Innkeeper Vizzie
   tip Back from Mount Hyjal in Everlook: Innkeeper Vizzie inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's Winterspring loop.
   accept 93406                        -- Innkeeper Vizzie: Unfrozen Deliveries
 
+step Witch Doctor Mau'ari
+  when zone "Winterspring"
+  zone Winterspring
+  tip While you are already in Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in town, for Frostmaul Shards on this guide's Winterspring loop.
+  accept 6606 optional                -- Harlo Wigglesworth: A Little Luck
+  turnin 6606 optional                -- Witch Doctor Mau'ari
+  accept 969
+
 step Fly to Bloodvenom Post
   when zone "Winterspring"
   zone Winterspring
@@ -82,6 +90,13 @@ step Donova Snowden
   turnin 5086
   accept 5087
 
+step Donova Snowden: Meet at the Grave
+  when turnedin 3909
+  when available 3912
+  zone Winterspring
+  tip Take Meet at the Grave from Donova now for Gaeriyan at the Gadgetzan graveyard in the next guide.
+  accept 3912                         -- Donova Snowden: Meet at the Grave, in Gadgetzan next guide
+
 step Donova Snowden: Strange Sources
   when available 4842
   zone Winterspring
@@ -111,13 +126,6 @@ step Kernda
   zone Felwood
   tip The Deadwood totem from Felpaw Village, if you are Neutral with the Timbermaw now: Kernda waits at the tunnel mouth of Timbermaw Hold.
   turnin 8470                         -- Kernda walks around here: look inside the circle on the map
-
-step Witch Doctor Mau'ari
-  zone Winterspring
-  tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge.
-  accept 6606 optional                -- Harlo Wigglesworth: A Little Luck
-  turnin 6606 optional                -- Witch Doctor Mau'ari
-  accept 969
 
 step Winterspring
   zone Winterspring

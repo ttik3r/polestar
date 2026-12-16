@@ -15,6 +15,7 @@ next forever/horde/40-50/02-feralas
 # Order: the way in on foot from Kargath through Twilight's Shroud (after the Stranglethorn Vale & Swamp of Sorrows
 # guide, about level 42: a flight from Stonard to Kargath, then Rog'mar first and Sleebo's workshop), or by the goblin
 # boat from Tanaris for a character without Kargath's flight path (Powderfuse Port, Sleebo's workshop, then Rog'mar);
+# Hearthstone: stays at Grom'gol Base Camp for 40-50/02-feralas.
 # Rog'mar (flight path; Hearthstone stays at Grom'gol for the Feralas guide), Neza Bloodsnout's three hunts on the plains with Sleebo's marsh on the first one, a western loop
 # (Turner's Logging Camp, the Bristle Hills, Gelinda Coppergleam's Cinderscale hollow, Meadowsbrook) and back to
 # Rog'mar, the training grounds, then the river and the Farholde training camp.
@@ -706,6 +707,7 @@ step Fly to Kargath
   when taxi "Kargath"
   tip The rest of this guide is Da'grosh's camp in the west, which waits on Chogg'Zac: without him the Riverglades end here. Ride back to Rog'mar from the port: Grakna, the wind rider master in the middle of the fort, flies to Kargath in the Badlands, where the next guide starts.
   fly "Kargath"
+  zone Badlands
 
 step Da'grosh
   when onquest 94744

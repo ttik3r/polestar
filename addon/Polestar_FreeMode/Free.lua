@@ -395,11 +395,49 @@ end
 -- with the open goals' places measured from `from`. Its gain is its XP; at
 -- the level cap (Free.Maxed) its rewards' worth (`worth`: known, money, rep;
 -- Free.Steps fills in the gaps) and no XP.
+-- Quest items sitting in the bank instead of the bags (#6483): item-started
+-- quests (An Old History Book), `bring` items, and item objectives where the
+-- client marks the quest ready even though the NPC cannot complete it until
+-- the item is in the player's bags.
+local hasBanked = false
+local function bankedItems(rec)
+	local K = ns.Compat
+	if not (rec and K and K.GetItemCount) then return nil end
+	local out, seen = nil, nil
+	local function check(id, need)
+		if type(id) ~= "number" or (seen and seen[id]) then return end
+		seen = seen or {}
+		seen[id] = true
+		local inBags = K.GetItemCount(id, false) or 0
+		if inBags >= need then return end
+		local withBank = K.GetItemCount(id, true) or 0
+		if withBank > inBags then
+			out = out or {}
+			out[#out + 1] = { item = id, count = need }
+		end
+	end
+	for _, b in ipairs(type(rec.bring) == "table" and rec.bring or {}) do
+		check(b.item, b.count or 1)
+	end
+	for _, o in ipairs(rec.objectives or {}) do
+		if o.type == "item" then check(o.id, o.count or 1) end
+	end
+	for _, id in ipairs(type(rec.start) == "table" and type(rec.start.item) == "table" and rec.start.item or {}) do
+		check(id, 1)
+	end
+	return out
+end
+
 local function questRow(q, from, p, details)
 	local C, K = Codex(), ns.Compat
 	local rec = C and C.Quest(q)
 	local title = K.GetQuestTitle(q) or (rec and rec.title) or ("#" .. q)
 	local ready = K.IsQuestReadyForTurnIn(q) and true or false
+	local banked = ready and bankedItems(rec) or nil
+	if banked then
+		ready = false
+		hasBanked = true
+	end
 	local lines = not ready and K.GetQuestObjectives(q) or nil
 	local qlvl = K.GetQuestLevel(q) or (rec and rec.level)
 	local row = { quest = q, title = title, ready = ready, qlvl = qlvl, effort = Order.Effort(lines, ready, p.level) }
@@ -449,6 +487,22 @@ local function questRow(q, from, p, details)
 		end
 		if details and g.t == "turnin" and row.xp then g.rewards = { xp = row.xp } end
 		if details and g.t == "turnin" and row.money and row.money > 0 then g.rewards = { money = row.money } end
+	end
+	if banked then
+		local bank = ns.Materials and ns.Materials.Nearest and ns.Materials.Nearest("bank") or nil
+		for i = #banked, 1, -1 do
+			local b = banked[i]
+			local g = {
+				t = "collect", item = b.item, count = b.count,
+				itemName = (C and C.Name and C.Name("item", b.item)) or (K.GetItemName and K.GetItemName(b.item)) or ("#" .. b.item),
+				title = title, note = L["In your bank"],
+			}
+			if bank and bank.map and bank.x and bank.y then
+				g.map, g.x, g.y, g.f = bank.map, bank.x, bank.y, bank.f
+				g.npc, g.npcName = bank.id, bank.name
+			end
+			table.insert(goals, 1, g)
+		end
 	end
 	if not hasEnd then
 		-- No place for its hand-in (or none of it in the data): the quest's
@@ -804,6 +858,7 @@ end
 function Free.Steps(from)
 	from = from or ns.PlayerPoint()
 	worldAt = {}
+	hasBanked = false
 	local f, p = saved(), Lookup.PlayerInfo()
 	local details = ns.Get("free.details") and true or false
 	local skip = skippedQuests()
@@ -1127,6 +1182,9 @@ end)
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "GROUP_ROSTER_UPDATE" }) do
 	ns.RegisterEvent(event, changed)
 end
+ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
+	if open and hasBanked then later() end
+end)
 -- The flight landed (the control back, off the taxi): plan from the ground.
 -- A flight taken while Free mode had no plan to make still lands where every
 -- walk differs from take-off's, so the taxi's start is noted too.

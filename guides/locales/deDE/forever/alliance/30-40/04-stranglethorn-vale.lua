@@ -94,10 +94,6 @@ return {
 	-- {object:661516} Thoroughly Scavenged Supplies
 	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
 
-	-- Step 18: Sir S. J. Erlgadin
-	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "Behalte sie: Die Schattentatzenpanther (37-38) warten auf den Schlingendorn-Guide für 40-50",
-
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
 	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
@@ -140,8 +136,6 @@ return {
 	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}: Sieh dich einfach im Lager der Jäger um",
-	-- {npc:729} Sin'Dall
-	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "Behalte es für einen anderen Besuch: {npc:729} (37) streift durch den Lashtail-Hügel.",
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "Behalte sie: Die Schmetterschwänze kommen in der zweiten Runde (04b), rund um den Hügel von {npc:729}",
@@ -227,6 +221,7 @@ return {
 	-- ["Gluggle, a rare murloc on the coast west of camp, drops the {item:4614}: take it if you meet him"] = "Gluckser, ein seltener Murloc an der Küste westlich des Lagers, lässt den {item:4614} fallen: Nimm ihn mit, falls du ihm begegnest",
 	-- ["Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave. Pick up Green Hills pages as they drop."] = "Kurzens Kopfschrumpfer stehen tiefer im Lager; Kurzens Kommandosoldaten lauern getarnt darum herum und in der Höhle. Heb Seiten der Grünen Hügel auf, wenn sie fallen.",
 	-- ["Herod's records lie in a hut on the compound's west side; his strongbox sits farther east, by the cave mouth."] = "Herods Aufzeichnungen liegen in einer Hütte auf der Westseite des Lagers; seine Geldkassette steht weiter östlich beim Höhleneingang.",
+	-- ["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "Behalte es für einen anderen Besuch: {npc:729} (37) streift durch den Lashtail-Hügel.",
 	-- ["Level 33.2"] = "Stufe 33,2",
 	-- ["Level 33.6"] = "Stufe 33,6",
 	-- ["Level 34"] = "Stufe 34",
@@ -267,6 +262,7 @@ return {
 	-- ["grind on {npc:1085}"] = "Grinde an {npc:1085}",
 	-- ["grind on {npc:682}"] = "Grinde an {npc:682}",
 	-- ["grind on {npc:937}"] = "Grinde an {npc:937}",
+	-- ["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "Behalte sie: Die Schattentatzenpanther (37-38) warten auf den Schlingendorn-Guide für 40-50",
 	-- ["keep it: {npc:729} (37) comes in the 40-50 Stranglethorn guide, at about 41"] = "Behalte sie: {npc:729} (37) kommt im Schlingendorn-Guide für 40-50, mit etwa 41",
 	-- ["{area:150} flight master"] = "Flugmeister von {area:150}",
 	-- ["{area:1537} has no druid trainer: take the {area:2257} from {object:171524} to {zone:1453} and train with {npc:5504}."] = "{area:1537} hat keinen Druidenlehrer: Nimm die {area:2257} von {object:171524} nach {zone:1453} und trainiere bei {npc:5504}.",

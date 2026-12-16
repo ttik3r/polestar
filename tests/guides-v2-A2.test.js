@@ -57,12 +57,12 @@ describe('Alliance 32-45 (Band A2) route v2', () => {
 	test('adds verified solo quests across 32-45 and keeps Faldir\'s Cove mounted at 41+', () => {
 		const checks = [
 			['forever/alliance/30-40/04-stranglethorn-vale.guide', [74, 75, 78, 79, 80, 97, 98]],
-			['forever/alliance/30-40/03-ashenvale.guide', [98155, 98156, 1175, 1112]],
+			['forever/alliance/30-40/03-ashenvale.guide', [98155, 98156, 1175, 1106]],
 			['forever/alliance/30-40/02-desolace.guide', [1012, 98418, 1031, 5821]],
-			['forever/alliance/30-40/05-arathi-highlands.guide', [651, 525, 95315]],
-			['forever/alliance/30-40/06b-desolace.guide', [94841]],
-			['forever/alliance/40-50/01-stranglethorn-vale.guide', [1114, 1115, 1116, 663, 662, 664, 665, 666, 668, 669, 670, 94929]],
-			['forever/alliance/40-50/02-badlands.guide', [667, 537, 551, 554]],
+			['forever/alliance/30-40/05-arathi-highlands.guide', [651, 525, 95315, 689, 505, 564, 659, 92432]],
+			['forever/alliance/30-40/06b-desolace.guide', [94841, 1456, 1382]],
+			['forever/alliance/40-50/01-stranglethorn-vale.guide', [663, 662, 664, 665, 666, 668, 669, 94929]],
+			['forever/alliance/40-50/02-badlands.guide', [537, 551, 554, 1052, 95786]],
 		];
 		for (const [rel, qids] of checks) {
 			const { ast } = readGuide(rel);
@@ -71,10 +71,20 @@ describe('Alliance 32-45 (Band A2) route v2', () => {
 				assert.ok(list.some(({ goal }) => goal.quest === qid), `${rel} should include quest ${qid}`);
 			}
 		}
-		// Faldir's Cove moved off 30-40/05-arathi-highlands to 40-50/01-stranglethorn-vale.
+		// Faldir's Cove moved off 30-40/05-arathi-highlands to 40-50/01-stranglethorn-vale; 670/667 Refuge Pointe bounce and 1112-1116 Raceway bounce are cut.
 		const arathi = readGuide('forever/alliance/30-40/05-arathi-highlands.guide');
 		for (const qid of [663, 662, 664, 665, 666, 668, 669]) {
 			assert.ok(!allGoals(arathi.ast).some(({ goal }) => goal.quest === qid), `05-arathi no longer runs Faldir's Cove quest ${qid}`);
+		}
+		const ash = readGuide('forever/alliance/30-40/03-ashenvale.guide');
+		assert.ok(!allGoals(ash.ast).some(({ goal }) => goal.quest === 1112), '03-ashenvale drops 1112 Mirage Raceway bounce');
+		const stv40 = readGuide('forever/alliance/40-50/01-stranglethorn-vale.guide');
+		for (const qid of [1112, 1114, 1115, 1116, 670]) {
+			assert.ok(!allGoals(stv40.ast).some(({ goal }) => goal.quest === qid), `40-50/01-stv drops ${qid}`);
+		}
+		const bad2 = readGuide('forever/alliance/40-50/02-badlands.guide');
+		for (const qid of [670, 667]) {
+			assert.ok(!allGoals(bad2.ast).some(({ goal }) => goal.quest === qid), `40-50/02-badlands drops Refuge Pointe detour ${qid}`);
 		}
 	});
 
@@ -120,8 +130,46 @@ describe('Alliance 32-45 (Band A2) route v2', () => {
 			assert.ok(allGoals(riv.ast).some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `A-S2 seam quest ${qid} accepted`);
 		}
 
-		const bad2 = readGuide('forever/alliance/40-50/02-badlands.guide');
-		assert.ok(allGoals(bad2.ast).some(({ goal }) => goal.verb === 'accept' && goal.quest === 1137), 'A-S2 seam quest 1137 accepted');
+		const bad1 = readGuide('forever/alliance/30-40/06-badlands.guide');
+		assert.ok(allGoals(bad1.ast).some(({ goal }) => goal.verb === 'accept' && goal.quest === 1137), 'A-S2 seam quest 1137 accepted in 30-40/06-badlands');
+		assert.ok(allGoals(bad1.ast).some(({ goal }) => goal.verb === 'turnin' && goal.quest === 739), 'Agmond\'s End (739) un-deferred to 30-40/06-badlands');
+		assert.ok(allGoals(bad1.ast).some(({ goal }) => goal.verb === 'turnin' && goal.quest === 97617), 'Unstudied Artifacts (97617) un-deferred to 30-40/06-badlands');
+
+		// Route-flow audit: Band A2 quest-log hoarding cuts, optional lifecycle guards, and Gelkis/Riverglades order.
+		const hb = readGuide('forever/alliance/30-40/01-hillsbrad-foothills.guide');
+		const hbGoals = allGoals(hb.ast);
+		for (const qid of [1132, 505, 564, 659, 92432, 690, 689]) {
+			assert.ok(!hbGoals.some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `01-hillsbrad defers premature accept ${qid}`);
+		}
+		assert.ok(hbGoals.some(({ goal }) => goal.verb === 'accept' && goal.quest === 1078 && goal.optional), '1078 accept is optional so it never leaks');
+		assert.equal(hbGoals.filter(({ goal }) => goal.verb === 'buy' && goal.item === 3713).length, 1, '01-hillsbrad keeps a single buy 3713');
+
+		const stv30 = readGuide('forever/alliance/30-40/04-stranglethorn-vale.guide');
+		for (const qid of [188, 192]) {
+			assert.ok(!allGoals(stv30.ast).some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `04-stv defers ${qid} to 04b-stv`);
+		}
+		const stv4b = readGuide('forever/alliance/30-40/04b-stranglethorn-vale.guide');
+		for (const qid of [690, 188, 192]) {
+			assert.ok(allGoals(stv4b.ast).some(({ goal }) => goal.verb === 'accept' && goal.quest === qid), `04b-stv accepts ${qid}`);
+		}
+
+		const des1 = readGuide('forever/alliance/30-40/02-desolace.guide');
+		const des1Goals = allGoals(des1.ast);
+		assert.ok(!des1Goals.some(({ goal }) => goal.quest === 1057), '02-desolace drops grey 1057');
+		assert.ok(!des1Goals.some(({ goal }) => goal.quest === 1456), '02-desolace defers 1456 to 06b-desolace');
+		assert.ok(!des1Goals.some(({ goal }) => goal.quest === 1384), '02-desolace cuts 1382->1384 Gelkis reversal');
+		const g5821 = des1Goals.filter(({ goal }) => goal.quest === 5821);
+		assert.ok(g5821.length === 3 && g5821.every(({ goal }) => goal.optional), '5821 Bodyguard for Hire is fully optional');
+		const idx5821 = des1.ast.steps.findIndex((s) => s.goals.some((g) => g.quest === 5821));
+		const idxSmeed = des1.ast.steps.findIndex((s) => s.title === 'Smeed Scrabblescrew');
+		assert.ok(idx5821 > 0 && idx5821 < idxSmeed, '5821 sits north of Smeed Scrabblescrew');
+
+		const des2 = readGuide('forever/alliance/30-40/06b-desolace.guide');
+		assert.ok(allGoals(des2.ast).some(({ goal }) => goal.verb === 'accept' && goal.quest === 1456 && goal.optional), '06b-desolace accepts 1456 optional at Nijel\'s Point');
+
+		const idxGelinda = riv.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'accept' && g.quest === 95792));
+		const idxCedric = riv.ast.steps.findIndex((s) => s.title === 'Cedric Dalton');
+		assert.ok(idxGelinda > 0 && idxGelinda < idxCedric, '01b-riverglades visits Gelinda Coppergleam right after Snargl before returning to Southern Watch / Cedric Dalton');
 	});
 
 	test('keeps seed guides synced with Band A2 changes', () => {

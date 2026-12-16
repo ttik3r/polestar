@@ -108,7 +108,6 @@ return {
 
 	-- Step 20: Stormheart
 	-- {npc:270094} Stormheart · {area:484} Freewind Post
-	-- was: ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone: the route has you grind the XP back.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "这些是精英敌人，建议寻找其他玩家组队完成。{npc:270094}是30级精英，多数职业到32级可以单刷，但你可能需要帮手。如果你是单人，就跳过：路线会让你把经验刷回来。\n{npc:270094}在{area:484}升降梯东边的峡谷道路上走动，就在去盐滩的路上：杀死他取得他的心脏。"
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "这些都是精英怪，建议找人组队。{npc:270094}是30级精英，大多数职业到32级就能单挑，但你可能仍需要帮手。独自一人就跳过。\n{npc:270094}在{area:484}升降梯东边的峡谷道路上来回走动，去盐滩时正好经过。击杀他，取走心脏。",
 	-- {item:279186} Stormheart's Still-beating Heart · {npc:270094} Stormheart
 	["{item:279186}, from {npc:270094}"] = "{item:279186}，来自{npc:270094}",
@@ -131,7 +130,6 @@ return {
 	-- {area:439} Shimmering Flats
 	["{area:439}: kill these as you meet them"] = "{area:439}：沿途击杀这些目标",
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk · Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise · Salt Flats Scavengers = {npc:4154} Salt Flats Scavenger · Sparkleshell Snappers = {npc:4143} Sparkleshell Snapper · Scorpid Terrors = {npc:4139} Scorpid Terror
-	-- was: ["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east and are over you here: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "从赛道往东北进入盐碱地。盐石蜥蜴（30-31）在赛道西北方晒太阳，盐壳龟（30-31）在西部盐碱地的蜥蜴之间游荡；盐湖食腐鹫和秃鹫在东部盐碱地盘旋。每只秃鹫都掉骨头，约三只盐壳龟掉一个龟壳。\n小心：食腐鹫和秃鹫会在你生命值低时使用斩杀。盐壳钳嘴龟（34-35）聚集在东北方一艘半埋的船周围，对你来说等级过高：西部盐碱地的盐壳龟掉龟壳的几率一样，所以就打它们。毒液从北半部的恐蝎劫掠者（31-32）身上拿，别碰更南边的恐蝎（33-34）。"
 	["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "从赛道向东北进入盐滩。盐石蜥蜴（30-31级）在赛道西北方晒太阳，盐壳龟（30-31级）在西部盐滩的蜥蜴之间游荡，盐湖食腐鹫和盐湖秃鹫则在东部盐滩盘旋。每只秃鹫都掉落一根骨头，平均每3只盐壳龟掉落1个龟壳。\n小心，盐湖食腐鹫和盐湖秃鹫会在你生命值较低时使用斩杀。东北方一艘半埋在沙里的船周围聚集着盐壳钳嘴龟（34-35级）。西部盐滩的盐壳龟掉落龟壳的几率一样，留在西边打就好。去北半部打恐蝎劫掠者（31-32级）收集毒液，别招惹更南边的恐蝎（33-34级）。",
 	-- {item:5795} Hardened Tortoise Shell
 	-- plural, as words: Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise
@@ -148,8 +146,6 @@ return {
 	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "向西南返回赛道。南部盐滩的盐石凝视者（34-35级）和{area:479}的异种侵略者（34-35级）先不打，等到《尘泥沼泽与{zone:1443}》篇途经{area:976}时再来，那时等级正合适。",
 	-- {npc:4452} Kravel Koalbeard · {quest:1111} Wharfmaster Dizzywig · {area:392} Ratchet
 	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "{npc:4452}的零件订单，下一篇到{area:392}交给{quest:1111}",
-	-- {npc:4454} Fizzle Brassbolts · {zone:1418} Badlands
-	["{npc:4454}: his letter goes to Martek in the {zone:1418}, at 39"] = "{npc:4454}：他的信要交给{zone:1418}的流放者马特克，39级时会去",
 	-- {npc:4630} Pozzik · {area:392} Ratchet
 	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "在{npc:4630}处接任务，下一篇到{area:392}交给加兹鲁维",
 
@@ -178,8 +174,8 @@ return {
 	["{npc:5641} and {npc:4498}"] = "{npc:5641}和{npc:4498}",
 
 	-- Step 32: Extinguished Campfire
-	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire (no name in this language: may be words) · {npc:11438} Bibbly F'utzbuckle · {area:603} Sargeron
-	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it on your walk back south-west from {area:603}."] = "在{area:597}以西不远的{area:596}边缘点击熄灭的营火。从{area:603}向西南返回时，顺路找{npc:11438}交任务。",
+	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire (no name in this language: may be words) · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:603} Sargeron
+	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it at {area:2407} on your walk north-east to {area:603}."] = "",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire (no name in this language: may be words)
 	["{quest:79229}: the {object:417353}"] = "{quest:79229}：那堆熄灭的营火",
 
@@ -205,12 +201,19 @@ return {
 	-- {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
 	["{npc:4498}: {item:6441} at {area:603}, next"] = "{npc:4498}需要的{item:6441}，接下来去{area:603}收集",
 
-	-- Step 37: Sargeron
+	-- Step 37: Kormek's Hut
+	-- {area:597} Ghost Walker Post · {area:603} Sargeron · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
+	["On your walk north-east from {area:597} toward {area:603}, {npc:11438} waits beside {area:2407} right on the way."] = "",
+	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
+	["{npc:11438}: for Tokal in {area:35}, next guide"] = "在{npc:11438}处接任务，下一篇到{area:35}交给托卡尔",
+
+	-- Step 38: Sargeron
 	-- {area:603} Sargeron
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue
-	["North-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "沿北部山丘向东北前往萨特盘踞的{area:603}废墟。留在废墟内，避开外面山丘上游荡的高等级野兽。\n小心，怨怒潜行者和怨怒巡影者都会潜行，可能在你战斗时突然偷袭。",
+	-- was: ["North-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "沿北部山丘向东北前往萨特盘踞的{area:603}废墟。留在废墟内，避开外面山丘上游荡的高等级野兽。\n小心，怨怒潜行者和怨怒巡影者都会潜行，可能在你战斗时突然偷袭。"
+	["Continue north-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
 
-	-- Step 38: Sargeron: Shadowstalker Scalp
+	-- Step 39: Sargeron: Shadowstalker Scalp
 	-- {item:6441} Shadowstalker Scalp · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
 	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "怨怒巡影者（32-33级）潜行在废墟中，会掉落{npc:4498}需要的{item:6441}。",
@@ -218,19 +221,12 @@ return {
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
 	["{item:6441}, from Hatefury Shadowstalkers"] = "{item:6441}，由怨怒巡影者掉落",
 
-	-- Step 39: Kormek's Hut
-	-- {area:603} Sargeron · {area:597} Ghost Walker Post · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
-	["South-west from {area:603} towards {area:597}: {npc:11438} waits beside {area:2407} right on the way."] = "从{area:603}向西南前往{area:597}，途中会在{area:2407}旁遇到{npc:11438}。",
-	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
-	["{npc:11438}: for Tokal in {area:35}, next guide"] = "在{npc:11438}处接任务，下一篇到{area:35}交给托卡尔",
-
 	-- Step 40: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:5600} Khan Dez'hepah · {zone:1443} Desolace
 	["South-west down the road to the rise west of {area:597}. Felgur's {npc:5600} and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second {zone:1443} visit at about 36-37."] = "沿路向西南前往{area:597}西边的高地。费古尔的“{npc:5600}”和“悬赏半人马”、斯米德的“诱捕科多兽”以及古尔达的图腾任务，都等到约36-37级第二次来{zone:1443}时再做。",
 	-- {npc:5641} Takata Steelblade · {npc:5640} Keldran · {zone:1454} Orgrimmar
 	["{npc:5641}: for {npc:5640} in {zone:1454}, next guide"] = "{npc:5641}：交给{zone:1454}的{npc:5640}，下篇指南会去",
 	-- {npc:5641} Takata Steelblade
-	-- was: ["{npc:5641}'s next errand sends you after a demon lord with an elite guard: skip it."] = "{npc:5641}的下一个差事要你去对付一个带着精英护卫的恶魔领主：跳过它。"
 	["{npc:5641}'s next errand sends you after a demon lord with an elite guard: leave it."] = "{npc:5641}的后续任务要对付一名有精英护卫的恶魔领主，跳过不接。",
 
 	-- Step 41: Ghost Walker Post: The Corrupter hand-in
@@ -259,7 +255,6 @@ return {
 
 	-- Step 45: Ethel Rethor: Sceptre of Light
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle
-	-- was: ["North along the coast, then inland to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "沿海岸向北，再往内陆走，到{npc:11863}的塔楼。接着沿海岸一路向北到{area:2406}，顺路收集蛤蜊、击杀纳迦。"
 	["Back west to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "向西返回{npc:11863}的塔楼。接下来沿海岸一路向北前往{area:2406}，途中收集蛤蜊、击杀纳迦。",
 	-- {npc:11863} Azore Aldamort · {item:15803} Book of the Ancients · {npc:12369} Lord Kragaru · {area:2406} Ranazjar Isle · {zone:1443} Desolace
 	["{npc:11863}'s next errand, the {item:15803}, needs {npc:12369} (38) out on {area:2406}: leave it for the second {zone:1443} visit."] = "{npc:11863}的后续任务要去{area:2406}找{npc:12369}（38级）拿{item:15803}，等第二次来{zone:1443}时再做。",
@@ -283,7 +278,6 @@ return {
 
 	-- Step 48: Sar'theris Strand
 	-- {area:598} Sar'theris Strand · {item:15881} Rackmore's Golden Key · {zone:1443} Desolace
-	-- was: ["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), up to two over you at 33: work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second {zone:1443} visit, at about 37."] = "继续北上到{area:598}找{item:15881}，任意滑刃纳迦都有可能掉落。\n小心，滑刃侍从（34-35级）和会施法的滑刃海巫、滑刃智者（34-36级）守着海滩北半部，你33级时它们最多高出你两级。先在南半部打滑刃纳迦和滑刃巫师（32-33级），直到拿到钥匙。北半部留到约37级第二次来{zone:1443}时再去。"
 	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave Other Fish to Fry for the second {zone:1443} visit, at about 36-37."] = "继续向北前往{area:598}，收集{item:15881}。所有滑刃纳迦都有几率掉落。\n小心，海滩北半部有滑刃侍从（34-35级）和会施法的滑刃海巫、滑刃智者（34-36级）。在南半部打滑刃纳迦和滑刃巫师（32-33级），直到拿到钥匙。“另一种鱼”等约36-37级第二次来{zone:1443}时再做。",
 	-- {item:15881} Rackmore's Golden Key
 	["{item:15881}, from the southern Slitherblade naga"] = "{item:15881}，由南边的滑刃纳迦掉落",
@@ -320,6 +314,7 @@ return {
 	-- ["Head west to the troll village on the coast, keeping clear of the {area:606} on the way. {npc:268705} stands on the path just north of the village."] = "向西前往海岸上的巨魔村庄，途中避开{area:606}。{npc:268705}站在村子北边不远的小路上。",
 	-- ["Head west to the troll village on the coast, keeping clear of the {area:606} on the way. {npc:268705} stands on the path just north of the village.\n{npc:268705} may not be here on Forever: if {npc:268705} doesn't offer {quest:97265}, skip it."] = "向西前往海岸上的巨魔村庄，途中避开 {area:606}。{npc:268705} 站在村子北边不远的小路上。\n{npc:268705} 在无限服可能不在这里：如果 {npc:268705} 没有提供 {quest:97265}，就跳过。",
 	-- ["Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast."] = "用炉石回葬影村（来时已绑定），或者沿海岸向南走回去。",
+	-- ["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it on your walk back south-west from {area:603}."] = "在{area:597}以西不远的{area:596}边缘点击熄灭的营火。从{area:603}向西南返回时，顺路找{npc:11438}交任务。",
 	-- ["Keep killing silithid at the dig site for the heart, the talons and the carapaces."] = "继续在挖掘场击杀异种虫，收集心脏、爪子和甲壳。",
 	-- ["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), up to two over you at 33: work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second {zone:1443} visit, at 38."] = "继续向北前往{area:598}获取{item:15881}：任何滑刃纳迦都可能掉落。\n小心：海滩北半部有侍从（34-35级）以及海巫和神谕者（34-36级，施法者），在33级时最多比你高两级：先在南半部打纳迦和女巫（32-33级）直到钥匙掉落，北边留到38级第二次来{zone:1443}时再去。",
 	-- ["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), up to two over you at 33: work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second {zone:1443} visit, at about 37."] = "继续北上到{area:598}找{item:15881}，任意滑刃纳迦都有可能掉落。\n小心，滑刃侍从（34-35级）和会施法的滑刃海巫、滑刃智者（34-36级）守着海滩北半部，你33级时它们最多高出你两级。先在南半部打滑刃纳迦和滑刃巫师（32-33级），直到拿到钥匙。北半部留到约37级第二次来{zone:1443}时再去。",
@@ -330,6 +325,7 @@ return {
 	-- ["Level 33"] = "33级",
 	-- ["North along the coast, then inland to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "沿海岸向北，再往内陆走，到{npc:11863}的塔楼。接着沿海岸一路向北到{area:2406}，顺路收集蛤蜊、击杀纳迦。",
 	-- ["North from the dig to {npc:4483}'s camp on the western edge of the flats."] = "从挖掘场向北，前往盐碱地西缘{npc:4483}的营地。",
+	-- ["North-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "沿北部山丘向东北前往萨特盘踞的{area:603}废墟。留在废墟内，避开外面山丘上游荡的高等级野兽。\n小心，怨怒潜行者和怨怒巡影者都会潜行，可能在你战斗时突然偷袭。",
 	-- ["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east and are over you here: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "从赛道往东北进入盐碱地。盐石蜥蜴（30-31）在赛道西北方晒太阳，盐壳龟（30-31）在西部盐碱地的蜥蜴之间游荡；盐湖食腐鹫和秃鹫在东部盐碱地盘旋。每只秃鹫都掉骨头，约三只盐壳龟掉一个龟壳。\n小心：食腐鹫和秃鹫会在你生命值低时使用斩杀。盐壳钳嘴龟（34-35）聚集在东北方一艘半埋的船周围，对你来说等级过高：西部盐碱地的盐壳龟掉龟壳的几率一样，所以就打它们。毒液从北半部的恐蝎劫掠者（31-32）身上拿，别碰更南边的恐蝎（33-34）。",
 	-- ["Run {area:133} with a group when it suits you: {npc:7800} at the end drops his Safe Combination; open his safe behind the northern bomb pillar for the {item:9153}."] = "方便时组队前往{area:133}：最终首领{npc:7800}会掉落他的保险箱密码；用它打开北侧炸弹柱后方的保险箱，取得{item:9153}。",
 	-- ["Scorpashi Lashers"] = "荒土鞭尾蝎",
@@ -344,6 +340,7 @@ return {
 	-- ["South-west back to the raceway."] = "向西南返回赛道。",
 	-- ["South-west down the road to the post."] = "沿路向西南下行，返回岗哨。",
 	-- ["South-west down the road to the post: {npc:5641} and {npc:4498} on the rise west of it, {npc:5395} and {npc:5412} side by side in the post."] = "沿路向西南到岗哨。{npc:5641}和{npc:4498}在岗哨西边的高地上，{npc:5395}和{npc:5412}并排站在岗哨里。",
+	-- ["South-west from {area:603} towards {area:597}: {npc:11438} waits beside {area:2407} right on the way."] = "从{area:603}向西南前往{area:597}，途中会在{area:2407}旁遇到{npc:11438}。",
 	-- ["Sparkleshell Snappers"] = "盐壳钳嘴龟",
 	-- ["Stay in the southern half of the strand, where Rackmore's key drops: eight Myrmidons (34-35) walk there among the Naga, Sorceresses and Warriors (32-34).\nCareful: the northern half belongs to the Sea Witches (35-36, casters) and, at its tip, the Tidehunters (36-37): keep south of the middle of the beach."] = "留在海滩南半部，拉克摩尔的钥匙就在那里掉落：八只侍从（34-35级）在纳迦、女巫和战士（32-34级）之间游荡。\n小心：北半部是海巫（35-36级，施法者）的地盘，其顶端还有潮行者（36-37级）：待在海滩中部以南。",
 	-- ["Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}. He is well above you: rest to full first. {object:177786} stands on the shore beside the statue: open it with both keys."] = "从最北端游到{area:2406}，对{object:177673}使用{item:15766}：{npc:12369}（38）会现身，击杀他取得{quest:6027}。他等级比你高不少，先休息至满状态。{object:177786}就在雕像旁的岸边，用两把钥匙打开它。",
@@ -391,6 +388,7 @@ return {
 	-- ["{npc:3428}'s {quest:1145} needed level 29 on the last guide's Crossroads stop: take it now, on a short flight to the Crossroads and back."] = "上一份指南经过十字路口时，{npc:3428}的{quest:1145}需要29级：现在接取，飞去十字路口再飞回来，路程很短。",
 	-- ["{npc:3428}: for {npc:4485} in {zone:1454}"] = "{npc:3428}：交给 {zone:1454} 的 {npc:4485}",
 	-- ["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, later on the route"] = "{npc:4452}：他的零件订单要交给{area:392}的{quest:1111}，后续路线会去",
+	-- ["{npc:4454}: his letter goes to Martek in the {zone:1418}, at 39"] = "{npc:4454}：他的信要交给{zone:1418}的流放者马特克，39级时会去",
 	-- ["{npc:4485} stands in the {object:172958}."] = "{npc:4485}站在{object:172958}。",
 	-- ["{npc:4630}: for Gazlowe in {area:392}, later on the route"] = "{npc:4630}：交给{area:392}的加兹鲁维，后续路线会去",
 	-- ["{npc:4671}, on the way south"] = "{npc:4671}，向南途中击杀",

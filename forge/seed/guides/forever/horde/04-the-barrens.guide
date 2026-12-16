@@ -86,44 +86,8 @@ next forever/horde/07-ashenvale
 step Fly to Thunder Bluff
   skipto camp-taurajo when !onquest 868,959,1094,1491,1536,6401
   when !onquest 97538
-  tip Fly to Thunder Bluff (without its flight path the arrow goes by Camp Taurajo and Mulgore): two of its elders give quests worked on this guide's and the next guide's walks, and Apothecary Zamah takes Lydon's toxin.
+  tip Fly to Thunder Bluff (without its flight path the arrow goes by Camp Taurajo and Mulgore): two of its elders give quests worked on this guide's and the next guide's walks.
   fly "Thunder Bluff"
-
-step Elder Rise
-  zone Thunder Bluff
-  when onquest 1063
-  tip Magatha Grimtotem stands on Elder Rise; Apothecary Zamah waits in the Pools of Vision under Spirit Rise.
-  turnin 1063                         -- Magatha Grimtotem
-  accept 1064                         -- Magatha Grimtotem: for Apothecary Zamah below
-
-step Elder Rise
-  zone Thunder Bluff
-  when turnedin 1063
-  when available 1064
-  tip Magatha Grimtotem stands on Elder Rise; take Forsaken Aid for Apothecary Zamah below.
-  accept 1064                         -- Magatha Grimtotem: for Apothecary Zamah below
-
-step Apothecary Zamah
-  zone Thunder Bluff
-  when onquest 1064
-  tip Apothecary Zamah stands in the Pools of Vision, the caves under Spirit Rise, west of Tal.
-  turnin 1064                         -- Apothecary Zamah
-  accept 1065                         -- Journey to Tarren Mill, handed in on 30-40/01-hillsbrad-foothills
-
-step Apothecary Zamah
-  zone Thunder Bluff
-  when onquest 1067
-  tip Apothecary Zamah stands in the Pools of Vision, the caves under Spirit Rise, west of Tal.
-  turnin 1067                         -- Apothecary Zamah
-  accept 1086                         -- Apothecary Zamah: the Toxic Fogger goes on the Venture Co. Copter Pad at Windshear Crag, on this guide's Windshear trip
-
-step Apothecary Zamah
-  skipto camp-taurajo when !onquest 868,959,1094,1491,1536,6401
-  zone Thunder Bluff
-  when turnedin 1067
-  when available 1086
-  tip The toxin is already with Apothecary Zamah: take The Flying Machine Airport from her in the Pools of Vision, under Spirit Rise.
-  accept 1086                         -- Apothecary Zamah: the Toxic Fogger goes on the Venture Co. Copter Pad at Windshear Crag, on this guide's Windshear trip
 
 step Thunder Bluff
   skipto camp-taurajo when !onquest 868,959,1094,1491,1536,6401
@@ -136,6 +100,7 @@ step Thunder Bluff
 
 step Fly to Camp Taurajo
   skipto camp-taurajo when !onquest 868,959,1094,1491,1536,6401
+  when !subzone "Camp Taurajo"
   tip Fly to Camp Taurajo: Tal on Thunder Bluff's central rise, or the Crossroads' wind rider master if you start this guide there.
   fly "Camp Taurajo"
   zone The Barrens
@@ -230,6 +195,11 @@ step Chen's Empty Keg: Stormhides and Thunderhawks
   collect 4898 quest 822.1            -- Lightning Gland
   collect 4897 quest 822.2            -- Thunderhawk Saliva Gland
 
+step Sulhasa
+  zone The Barrens
+  tip Hand Field to Clear back to Sulhasa in her tree on the way south to Bael Modan.
+  turnin 98093 @47.8,77.6             -- Sulhasa, in the tree just east of Gann
+
 step Bael Modan
   tip South of Gann, the Bael'dun dwarves dig at Bael Modan. Excavators and Foremen work the pit; Prospector Khazgorm (26) carries the journal: pull him alone.
   tip Careful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight.
@@ -240,7 +210,6 @@ step Bael Modan
 step Gann Stonespire
   turnin 843                          -- Gann Stonespire walks around Blackthorn Ridge: look inside the circle on the map
   accept 846
-  turnin 98093 @47.8,77.6             -- Sulhasa, in the tree just east of Gann
 
 step Bael'dun fortress
   tip Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where General Twinbraid (30) and his Officers stand.
@@ -448,13 +417,6 @@ step Gerenzo Wrenchwhistle
   when onquest 1096
   tip On east to Windshear Crag, past where XT:4 roams: Gerenzo Wrenchwhistle (27) stands at the top of the Venture Co. tower. Clear the Venture Co. on the way up. His Mechanical Arm is for Ziz.
   collect 5736 quest 1096 @64.5,40.3  -- Gerenzo's Mechanical Arm, from Gerenzo Wrenchwhistle
-
-step The Flying Machine Airport
-  zone Stonetalon Mountains
-  when onquest 1086
-  tip Zamah takes the fogger back at the next guide's Thunder Bluff stop.
-  use 5638 quest 1086.1 @66.4,45.5
-  complete 1086 @66.44,45.46          -- Place the Toxic Fogger on the Venture Co. Copter Pad
 
 step Ziz Fizziks
   zone Stonetalon Mountains

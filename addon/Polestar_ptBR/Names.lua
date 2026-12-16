@@ -10088,7 +10088,7 @@ R("npc", 10468, 11793, [[
 11792	Assombrante de Pútridus
 11793	Dríade Celebriana
 ]])
-R("npc", 11794, 13551, [[
+R("npc", 11794, 13550, [[
 
 11794	Irmã de Celebras
 11795	Mylentha Curva do Rio
@@ -10265,6 +10265,7 @@ R("npc", 11794, 13551, [[
 12254	Marca de Detonação (NESH)
 12255	Marca de Detonação (NE)
 12256	Marca de Detonação (SE)
+12257	Yeti Mecânico
 12258	Azorrague
 12259	Geena
 12261	Esfolamusgo Infectado
@@ -10589,10 +10590,10 @@ R("npc", 11794, 13551, [[
 13548	Explorador Campeão da Minafria
 13549	Invasor Experiente da Minafria
 13550	Invasor Veterano da Minafria
-13551	Invasor Campeão da Minafria
 ]])
-R("npc", 13552, 15323, [[
+R("npc", 13551, 15320, [[
 
+13551	Invasor Campeão da Minafria
 13552	Guarda Experiente de Ferrofundo
 13553	Guarda Veterano de Ferrofundo
 13554	Guarda Campeão de Ferrofundo
@@ -11092,10 +11093,10 @@ R("npc", 13552, 15323, [[
 15318	Zangão Colme'Zara
 15319	Recolhedor Colme'Zara
 15320	Soldado Colme'Zara
-15323	Espreitareia Colme'Zara
 ]])
-R("npc", 15324, 243046, [[
+R("npc", 15323, 242498, [[
 
+15323	Espreitareia Colme'Zara
 15324	Gladiador Qiraji
 15325	Vespa Colme'Zara
 15327	Aguilhante Colme'Zara
@@ -11595,10 +11596,10 @@ R("npc", 15324, 243046, [[
 239822	Comandante Verocanto
 240482	Berdúnio Cervanhasco
 242498	Robô de Reagentes
-243046	Capitão Escarlate
 ]])
-R("npc", 244808, 270844, [[
+R("npc", 243046, 270693, [[
 
+243046	Capitão Escarlate
 244808	Aramis Cerramartelo
 246143	Paladina Assustada
 246152	Shária Calmafonte
@@ -12098,10 +12099,10 @@ R("npc", 244808, 270844, [[
 270513	Tecencantos Thaldris
 270637	Alvinho Penagentil
 270693	Presadaga
-270844	Sylessa Murmussombra
 ]])
-R("npc", 271012, 276793, [[
+R("npc", 270844, 276793, [[
 
+270844	Sylessa Murmussombra
 271012	Bicograve
 271035	Naldo Rangechave
 271080	Remapraga

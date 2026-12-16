@@ -18,7 +18,6 @@ return {
 
 	-- Step 2: Danitha Morr
 	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {zone:1458} Undercity · {area:159} Brill · {npc:246378} Danitha Morr
-	-- was: ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602}位于提瑞斯法西部的悬崖上，{area:156}西北方：离开{zone:1458}，沿道路向西经过{area:159}。{npc:246378}在城堡内的楼上。"
 	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. Enter through the south gate; {npc:246378} is inside the keep, upstairs."] = "{area:16602}坐落在提瑞斯法西部的峭壁上，位于{area:156}西北方。离开{zone:1458}，沿路向西经过{area:159}，从南门进入。{npc:246378}在城堡楼上。",
 
 	-- Step 3: Summon Warhorse

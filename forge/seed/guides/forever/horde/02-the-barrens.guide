@@ -230,7 +230,7 @@ step Razormane camp
   collect 5026 quest 1525.1 only Shaman
 
 step Razormane camp: Thork's quilboar
-  only Orc,Troll,Warrior,Shaman
+  only Orc,Troll
   zone The Barrens
   tip While you are in the camp: Thork's Water Seekers and Thornweavers in its western half, the Hunters in the middle, and, if you took his supplies with a group, the supply crates at its eastern end.
   tip Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand in the camp's north-east, beside the supply crates: pull the quilboar away from them one at a time.
@@ -239,7 +239,7 @@ step Razormane camp: Thork's quilboar
   kill 3265 quest 871.3
 
 step Thork's supply crates
-  only Orc,Troll,Warrior,Shaman
+  only Orc,Troll
   when group 5041
   when onquest 5041
   tip With your group: the supply crates sit at the camp's eastern end. Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand beside the crates.
@@ -527,7 +527,6 @@ step The Crossroads
   accept 905                          -- Sergra Darkthorn: the raptor nests south of the Crossroads
   turnin 875                          -- Darsok Swiftdagger
   accept 876                          -- Darsok Swiftdagger, on the tower: Serena Bloodfeather leads the harpies in the Dry Hills
-  accept 6541                         -- Thork, on the tower, from level 17. Keep it: Kadrak at the Mor'shan Rampart, next guide
 
 # ---------------------------------------------------------------- Druids: Thunder Bluff and Moonglade
 
@@ -805,64 +804,13 @@ step The Crossroads
   accept 95774                        -- Mankrik offers Her Name Is Olgra once Lost in Battle is handed in
   note Korran's Egg Hunt waits for this guide's last Crossroads stop: its eggs come on the next Barrens guide's walk south, at about 25.
 
-# ---------------------------------------------------------------- Ratchet and Northwatch Hold before Orgrimmar
-
-step Ishamuhale
-  tip Head east from the Crossroads toward Ratchet. Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, lay it at the Dead Tree north-west of Ratchet, north of the road, and be ready when he arrives.
-  collect 10338                       -- Fresh Zhevra Carcass, from any zhevra; Zhevra Chargers graze around the tree
-  use 10338 quest 882.1 @59.95,30.21  -- At the Dead Tree: summons Ishamuhale
-  collect 5101 quest 882.1
-
-step Ratchet
-  turnin 896                          -- Wharfmaster Dizzywig
-  turnin 863                          -- Sputtervalve
-  turnin 865                          -- Mebok Mizzyrix
-  accept 1069                         -- Mebok Mizzyrix: Deepmoss Eggs along the Webwinder Path at the end of this guide
-  accept 891                          -- Captain Thalo'thas Brightsun
-  vendor nearest
-
-step Brewmaster Drohn
-  when complete 821
-  zone The Barrens
-  tip Brewmaster Drohn stands beside the inn in Ratchet. Keep his next keg errand for the southern Barrens in the next Barrens guide.
-  turnin 821                          -- Brewmaster Drohn
-  accept 822                          -- Brewmaster Drohn: Lightning Glands, Kodo Liver and Thunderhawk Saliva Gland in southern Barrens, next Barrens guide
-
-step Northwatch Hold: kill these as you meet them
-  zone The Barrens
-  tip South along the beach past the pirate camp to Northwatch Hold, on the coast. The Theramore Marines and Preservers (15-16) drop the medals; Captain Fairmount (20) and the two cannoneers (19) stand in the keep and on its walls.
-  tip Careful: Each named target is linked to a healer and guards, and Fairmount has three extra marines with her. Killing the healer first makes the fight easier.
-  collect 5078 quest 891.4
-  kill 3393 quest 891.1               -- On the top floor
-  kill 3455 quest 891.2               -- On the top floor
-  kill 3454 quest 891.3               -- Upstairs
-
-step Free From the Hold
-  tip Gilthares Firebough is chained inside the hold. Talk to him to start the escort and stay close: Theramore soldiers attack on the way out. He walks you back to Ratchet.
-  accept 898                          -- Inside
-
-step Ratchet
-  goto 62.3,39.1
-  complete 898
-
-step Ratchet
-  turnin 898                          -- Captain Thalo'thas Brightsun
-  turnin 891
-
-step Ratchet: Wailing Caverns quests
-  when dungeon "Wailing Caverns"
-  when level>=18
-  tip Your Wailing Caverns quests, if you have not taken them yet: Mebok Mizzyrix beside the WANTED poster, Crane Operator Bigglefuzz on the dock by the flight master. The run is later in this guide, after Hezrul.
-  accept 1491                         -- Mebok Mizzyrix
-  accept 959                          -- Crane Operator Bigglefuzz
-
 # ---------------------------------------------------------------- Orgrimmar at 20
 
 step Fly to Orgrimmar
   only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
   zone The Barrens
-  tip Train your level 20 ranks in Orgrimmar now: fly from Bragok in Ratchet, then hearth back to the Crossroads.
-  goto 63.1,37.1 "Ratchet flight master"
+  tip Train your level 20 ranks in Orgrimmar before Northwatch Hold: fly from the Crossroads flight master, then fly on to Ratchet.
+  goto 51.5,30.4 "Crossroads flight master"
   fly "Orgrimmar"
   zone Orgrimmar
 
@@ -912,10 +860,18 @@ step Ur'kyo
   turnin 5680 direct only Troll -- Ur'kyo: Shadowguard
   accept 5646 only Undead             -- Ur'kyo: Aelthalyste in the Undercity, two guides on
 
-step Ratchet flight master
+step Fly to Ratchet
+  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
+  zone Orgrimmar
+  tip Fly to Ratchet for your hand-ins and Northwatch Hold.
+  goto 45.3,63.7 "Orgrimmar flight master"
+  fly "Ratchet"
+  zone The Barrens
+
+step Crossroads flight master
   only Paladin
   zone The Barrens
-  goto 63.1,37.1 "Ratchet flight master"
+  goto 51.5,30.4 "Crossroads flight master"
 
 step Thunder Bluff
   only Paladin
@@ -925,15 +881,23 @@ step Thunder Bluff
   getfp "Thunder Bluff" npc 2995      -- Tal
   train class
 
-step Ratchet flight master
+step Fly to Ratchet
+  only Paladin
+  zone Thunder Bluff
+  tip Fly from Tal on the central rise to Ratchet for your hand-ins and Northwatch Hold.
+  goto 46.7,49.9 "Thunder Bluff flight master"
+  fly "Ratchet"
+  zone The Barrens
+
+step Crossroads flight master
   only Druid
   zone The Barrens
-  goto 63.1,37.1 "Ratchet flight master"
+  goto 51.5,30.4 "Crossroads flight master"
 
 step The Great Cat Spirit
   only Druid
   zone Thunder Bluff
-  tip Fly from Ratchet to Thunder Bluff and train your level 20 ranks: Turak Runetotem is on Elder Rise. Cat Form and Cure Poison follow in Moonglade on the same trip, then Bunthen Plainswind flies you back here and you hearth to the Crossroads.
+  tip Fly from the Crossroads to Thunder Bluff and train your level 20 ranks: Turak Runetotem is on Elder Rise. Cat Form and Cure Poison follow in Moonglade on the same trip, then Bunthen Plainswind flies you back here and you fly on to Ratchet.
   fly "Thunder Bluff"
   train class
   level 20
@@ -1001,22 +965,76 @@ step Turak Runetotem
   turnin 98362 only Skyborne,Tauren -- Turak Runetotem: Cat Form
 
 step Fly to Ratchet
-  only Shaman
-  zone Orgrimmar
-  tip Fly to Ratchet for Islen Waterseer on the hill south of town, then hearth back to the Crossroads.
-  goto 45.3,63.7 "Orgrimmar flight master"
+  only Druid
+  zone Thunder Bluff
+  tip Fly from Tal on the central rise to Ratchet for your hand-ins and Northwatch Hold.
+  goto 46.7,49.9 "Thunder Bluff flight master"
   fly "Ratchet"
   zone The Barrens
 
+# ---------------------------------------------------------------- Ratchet and Northwatch Hold
+
+step Ratchet
+  zone The Barrens
+  turnin 896                          -- Wharfmaster Dizzywig
+  turnin 863                          -- Sputtervalve
+  turnin 865                          -- Mebok Mizzyrix
+  accept 1069                         -- Mebok Mizzyrix: Deepmoss Eggs along the Webwinder Path at the end of this guide
+  accept 891                          -- Captain Thalo'thas Brightsun
+  vendor nearest
+
+step Brewmaster Drohn
+  when complete 821
+  zone The Barrens
+  tip Brewmaster Drohn stands beside the inn in Ratchet. Keep his next keg errand for the southern Barrens in the next Barrens guide.
+  turnin 821                          -- Brewmaster Drohn
+  accept 822                          -- Brewmaster Drohn: Lightning Glands, Kodo Liver and Thunderhawk Saliva Gland in southern Barrens, next Barrens guide
+
 step Islen Waterseer
   only Shaman
-  tip Islen waits on the hill south of Ratchet.
+  zone The Barrens
+  tip Islen waits on the hill south of Ratchet, on the way down to Northwatch Hold.
   turnin 1528
   accept 1530
 
+step Northwatch Hold: kill these as you meet them
+  zone The Barrens
+  tip South along the beach past the pirate camp to Northwatch Hold, on the coast. The Theramore Marines and Preservers (15-16) drop the medals; Captain Fairmount (20) and the two cannoneers (19) stand in the keep and on its walls.
+  tip Careful: Each named target is linked to a healer and guards, and Fairmount has three extra marines with her. Killing the healer first makes the fight easier.
+  collect 5078 quest 891.4
+  kill 3393 quest 891.1               -- On the top floor
+  kill 3455 quest 891.2               -- On the top floor
+  kill 3454 quest 891.3               -- Upstairs
+
+step Free From the Hold
+  tip Gilthares Firebough is chained inside the hold. Talk to him to start the escort and stay close: Theramore soldiers attack on the way out. He walks you back to Ratchet.
+  accept 898                          -- Inside
+
+step Ratchet
+  goto 62.3,39.1
+  complete 898
+
+step Ratchet
+  turnin 898                          -- Captain Thalo'thas Brightsun
+  turnin 891
+
+step Ratchet: Wailing Caverns quests
+  when dungeon "Wailing Caverns"
+  when level>=18
+  tip Your Wailing Caverns quests, if you have not taken them yet: Mebok Mizzyrix beside the WANTED poster, Crane Operator Bigglefuzz on the dock by the flight master. The run is later in this guide, after Hezrul.
+  accept 1491                         -- Mebok Mizzyrix
+  accept 959                          -- Crane Operator Bigglefuzz
+
+step Ishamuhale
+  zone The Barrens
+  tip Head west from Ratchet toward the Crossroads. Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, lay it at the Dead Tree north-west of Ratchet, north of the road, and be ready when he arrives.
+  collect 10338                       -- Fresh Zhevra Carcass, from any zhevra; Zhevra Chargers graze around the tree
+  use 10338 quest 882.1 @59.95,30.21  -- At the Dead Tree: summons Ishamuhale
+  collect 5101 quest 882.1
+
 step The Crossroads
   zone The Barrens
-  tip Back to the Crossroads (use your hearthstone if it is ready, or fly from Ratchet).
+  tip Continue west from the Dead Tree into the Crossroads (or use your hearthstone if it is ready).
   goto 51.5,30.3 "The Crossroads"
 
 step Gazrog
@@ -1170,9 +1188,10 @@ step Camp Taurajo
 
 step The Crossroads
   zone The Barrens
-  tip North up the Gold Road to the Crossroads: Tonga Runetotem at the south gate, Mankrik by the inn, Korran west of the north gate.
+  tip North up the Gold Road to the Crossroads: Tonga Runetotem at the south gate, Mankrik by the inn, Thork on the tower platform, Korran west of the north gate.
   turnin 880                          -- Tonga Runetotem
   turnin 95774                        -- Mankrik
+  accept 6541                         -- Thork, on the tower: Kadrak at the Mor'shan Rampart, next guide
   accept 868                          -- Korran, west of the north gate: keep Egg Hunt, its eggs lie on the next Barrens guide's walk south from Camp Taurajo, at about 25
 
 step Thun'grim Firegaze
@@ -1287,7 +1306,6 @@ step Seereth Stonebreak
   zone The Barrens
   tip East along the road to Seereth and Makaba's camp, on the way back out of Stonetalon.
   turnin 1062                         -- Seereth Stonebreak
-  accept 1063                         -- Seereth Stonebreak: The Elder Crone, Magatha in Thunder Bluff, on the Thunder Bluff stop ahead
   turnin 6629                         -- Makaba Flathoof
   turnin 6523                         -- Makaba Flathoof
   accept 6401                         -- Makaba Flathoof: keep it, Tammra Windfield at Sun Rock Retreat in the Barrens & Stonetalon guide
