@@ -117,7 +117,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- corner of the goal's pill (or of the one pill round them all): the right edge keeps the tick boxes alone, in
 	-- one column. Elsewhere (no guide, the guide's end, the step list) the full size, in a row of its own (gearRow).
 	local MINI_BTN = 24
-	local BADGE, BADGE_GLYPH = 16, 12
+	local BADGE, BADGE_GLYPH = 20, 15
 	-- The badge's middle on the rounded corner's arc (GF.PILL_R), so it stands as the corner; on a square one, near it.
 	local BADGE_IN, BADGE_IN_SQUARE = 4, 1
 	function GF.StarInRow() return GF.Minimal() and GF.State() == "steps" end

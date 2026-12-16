@@ -387,7 +387,7 @@ local function bar()
 	GF.Layout()
 	local r = GF.rows[1]
 	local p, rel, rp = GF.mini.Menu:GetPoint(1)
-	return { corner = rel == P.card and p .. " " .. rp, small = GF.mini.Menu:GetWidth() < 20, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
+	return { corner = rel == P.card and p .. " " .. rp, small = GF.mini.Menu:GetWidth() < 24, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
 end
 Polestar.Set("ui.minimal", true)
 local mini = bar()
@@ -517,7 +517,7 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([pill.menuAtCorner, pill.tickEdge, pill.fullW], [4, true, true], "the menu button on the pill's rounded corner, the tick box at the right edge, the goal full width");
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
-	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 12], 'the star on its disc on both bars, small');
+	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 15], 'the star on its disc on both bars, small');
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
 	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
 	for (const [bar, g] of [['slim', slim], ['pill', pill]]) {
