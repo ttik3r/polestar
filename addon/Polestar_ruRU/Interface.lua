@@ -5920,7 +5920,6 @@ L["Auto-accept guide quests"] = "Автопринятие заданий гай�
 L["Auto turn-in guide quests"] = "Автосдача заданий гайда"
 -- L["Party line"] = ""
 -- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
-L["Party line in compact mode"] = "Строка группы в компактном режиме"
 L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "В компактном режиме строка группы остается под шагом. Если выключено, она видна, только пока у вашей группы есть этот шаг."
 L["In compact mode"] = "В компактном режиме"
 L["Journey in compact mode"] = "Путь в компактном режиме"
