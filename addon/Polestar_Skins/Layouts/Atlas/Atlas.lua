@@ -2616,9 +2616,13 @@ local function stepHeader(person, width)
 			person.Where:SetJustifyH("LEFT")
 		end
 	end
+	-- The super compact star's badge stands over the card's top-left corner (Polestar's placeMini, G.StarInRow): the
+	-- title starts clear of its disc.
+	local G = frame()
+	local inX = (G and G.StarInRow and G.StarInRow()) and 6 or 0
 	person.Name:ClearAllPoints()
-	person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", pad, -top)
-	person.Name:SetWidth(width - (whereW > 0 and whereW + 10 or 0))
+	person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", pad + inX, -top)
+	person.Name:SetWidth(width - inX - (whereW > 0 and whereW + 10 or 0))
 	if whereW > 0 then
 		person.Where:ClearAllPoints()
 		person.Where:SetPoint("TOP", person.Name, "TOP", 0, 0)
