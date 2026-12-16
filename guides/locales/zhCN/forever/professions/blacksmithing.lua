@@ -73,17 +73,17 @@ return {
 
 	-- Step 15: Get 20 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 20 {item:2836}"] = "",
+	["Get 20 {item:2836}"] = "获取{item:2836} ×20",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["For 10 Coarse Grinding Stones, if yours are gone."] = "",
+	["For 10 Coarse Grinding Stones, if yours are gone."] = "如果之前做的已用完，用这些材料再制作粗制砂轮 ×10。",
 
 	-- Step 16: Learn Coarse Grinding Stone
 	["Taught at 75, earlier in the guide."] = "指南前面已安排在 75 时学习。",
 
 	-- Step 17: Craft 10 Coarse Grinding Stones
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["Craft 10 Coarse Grinding Stones"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 10 Coarse Grinding Stones"] = "制作粗制砂轮 ×10",
+	["Only if the ones made earlier are gone."] = "之前做的用完了才需要再做。",
 
 	-- Step 18: Learn Patterned Bronze Bracers
 	-- {spell:2672} Patterned Bronze Bracers
@@ -117,13 +117,13 @@ return {
 
 	-- Step 25: Get 40 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 40 {item:2836}"] = "",
+	["Get 40 {item:2836}"] = "获取{item:2836} ×40",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["For 20 Coarse Grinding Stones, if yours are gone."] = "",
+	["For 20 Coarse Grinding Stones, if yours are gone."] = "如果之前做的已用完，用这些材料再制作粗制砂轮 ×20。",
 
 	-- Step 27: Craft 20 Coarse Grinding Stones
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["Craft 20 Coarse Grinding Stones"] = "",
+	["Craft 20 Coarse Grinding Stones"] = "制作粗制砂轮 ×20",
 
 	-- Step 28: Learn Patterned Bronze Bracers
 	["Taught at 95, earlier in the guide."] = "指南前面已在技能达到 95 时安排学习。",
@@ -144,13 +144,13 @@ return {
 
 	-- Step 33: Get 60 Coarse Stone
 	-- {item:2836} Coarse Stone
-	["Get 60 {item:2836}"] = "",
+	["Get 60 {item:2836}"] = "获取{item:2836} ×60",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["For 30 Coarse Grinding Stones, if yours are gone."] = "",
+	["For 30 Coarse Grinding Stones, if yours are gone."] = "如果之前做的已用完，用这些材料再制作粗制砂轮 ×30。",
 
 	-- Step 35: Craft 30 Coarse Grinding Stones
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
-	["Craft 30 Coarse Grinding Stones"] = "",
+	["Craft 30 Coarse Grinding Stones"] = "制作粗制砂轮 ×30",
 
 	-- Step 36: Learn Silvered Bronze Gauntlets
 	-- {spell:3333} Silvered Bronze Gauntlets
@@ -230,14 +230,14 @@ return {
 
 	-- Step 53: Get 90 Heavy Stone
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
-	["For 30 Heavy Grinding Stones, if yours are gone."] = "",
+	["For 30 Heavy Grinding Stones, if yours are gone."] = "如果之前做的已用完，用这些材料再制作重砂轮 ×30。",
 
 	-- Step 54: Learn Heavy Grinding Stone
 	["Taught at 100, earlier in the guide."] = "指南前面已安排在 100 点时学习。",
 
 	-- Step 55: Craft 30 Heavy Grinding Stones
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
-	["Craft 30 Heavy Grinding Stones"] = "",
+	["Craft 30 Heavy Grinding Stones"] = "制作重砂轮 ×30",
 
 	-- Step 56: Learn Golden Scale Bracers
 	["Taught at 175, earlier in the guide."] = "指南前面已在技能达到 175 时安排学习。",
@@ -656,13 +656,13 @@ return {
 
 	-- Step 173: Get 24 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 24 {item:7912}"] = "",
+	["Get 24 {item:7912}"] = "获取{item:7912} ×24",
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
-	["For 6 Solid Grinding Stones, if yours are gone."] = "",
+	["For 6 Solid Grinding Stones, if yours are gone."] = "如果之前做的已用完，用这些材料再制作坚固的砂轮 ×6。",
 
 	-- Step 175: Craft 6 Solid Grinding Stones
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
-	["Craft 6 Solid Grinding Stones"] = "",
+	["Craft 6 Solid Grinding Stones"] = "制作坚固的砂轮 ×6",
 
 	-- Step 178: Craft 6 Heavy Mithril Axes until 215
 	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe

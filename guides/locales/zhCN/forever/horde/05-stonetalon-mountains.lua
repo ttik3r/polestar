@@ -32,7 +32,7 @@ return {
 	-- Step 5: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
-	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
+	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "暗夜精灵{quest:6503}（23-24级）潜伏在伐木营地西南边的树林里。留在沙普塔隆巡逻路线的西侧，避开东南方更远处的“痛苦的沉睡者”，并留意潜行的斥候。",
 
 	-- Step 6: Warsong lumber camp
 	["Warsong lumber camp"] = "战歌伐木营地",
@@ -73,7 +73,7 @@ return {
 	["Fly to {area:1637}"] = "飞往{area:1637}",
 	-- {area:1637} Orgrimmar · {area:2897} Zoram'gar Outpost
 	-- was: ["Fly to {area:1637} from the {area:2897} flight master."] = "在{area:2897}的飞行管理员处飞往{area:1637}。"
-	["Fly direct to {area:1637} from the {area:2897} flight master."] = "",
+	["Fly direct to {area:1637} from the {area:2897} flight master."] = "在{area:2897}找飞行管理员，直接飞往{area:1637}。",
 	-- {area:2897} Zoram'gar Outpost
 	["{area:2897} flight master"] = "{area:2897}的飞行管理员",
 

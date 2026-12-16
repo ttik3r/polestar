@@ -113,9 +113,11 @@ return {
 	["{npc:16031}, in the Baron's room"] = "{npc:16031}, im Raum des Barons",
 	["she gives you her locket"] = "sie gibt dir ihr Medaillon",
 
-	-- Step 21: Lhara
+	-- Step 21: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "{quest:8947} verlangt 20 {item:12810}. Verzauberer stellen es her und das Auktionshaus hat es; {npc:14846} verkauft es auf dem Dunkelmond-Jahrmarkt, der abwechselnd in {zone:1429} oder {zone:1412} steht: Geh dorthin, wo er gerade ist.",
+	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
 
 	-- Step 23: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara
@@ -172,8 +174,8 @@ return {
 	["{item:12846}, while you fight the Scourge"] = "{item:12846}, solange du gegen die Geißel kämpfst",
 
 	-- Step 37: Hallowed Brazier
-	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp
-	["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "Rüstmeister von {object:2160} ({area:2268}, {area:3197}, das Bollwerk) verkaufen es: 133 Gold 33 Silber, weniger mit deinem Rufrabatt.",
+	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:813} Bulwark
+	["{object:2160} quartermasters ({area:2268}, {area:3197}, the {area:813}) sell it: 133 gold 33 silver, less with your reputation discount."] = "Rüstmeister von {object:2160} ({area:2268}, {area:3197}, {area:813}) verkaufen es: 133 Gold 33 Silber, weniger mit deinem Rufrabatt.",
 
 	-- Step 38: Blackrock Depths and Upper Blackrock Spire
 	-- {area:1584} Blackrock Depths
@@ -262,4 +264,5 @@ return {
 	-- ["{npc:16032} finishes the {item:21986}: plant it in the Ring of Law in {area:1584}."] = "{npc:16032} stellt {item:21986} fertig: Platziere es im Ring des Gesetzes in {area:1584}.",
 	-- ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:21989} (the {npc:15206}, {zone:1451}) and a {item:22014} from the {faction:529}."] = "Der Geist von {npc:16033} steht auf dem Felsvorsprung vor dem Portal nach {area:1583}, hoch oben in {area:254}, und nur mit dem Geisterenthüller siehst du ihn. {quest:8961} verlangt {item:21987} ({npc:9017}, {area:1584}), {item:21988} ({npc:9816}, Obere Schwarzfelsspitze), {item:21989} ({npc:15206}, {zone:1451}) und {item:22014} von {faction:529}.",
 	-- ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}: use the Ghost Revealer there. {quest:8961} wants the {item:21987} ({npc:9017} in {area:1584}), the {item:21988} ({npc:9816} in Upper Blackrock Spire), the {item:21989} (the {npc:15206} in {zone:1451}) and a {item:22014} from the {faction:529}."] = "Der Geist von {npc:16033} steht auf dem Felsvorsprung vor dem Portal nach {area:1583}, hoch oben in {area:254}: Benutze dort den Geisterenthüller. {quest:8961} verlangt {item:21987} ({npc:9017} in {area:1584}), {item:21988} ({npc:9816} in der Oberen Schwarzfelsspitze), {item:21989} ({npc:15206} in {zone:1451}) und {item:22014} von {faction:529}.",
+	-- ["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "Rüstmeister von {object:2160} ({area:2268}, {area:3197}, das Bollwerk) verkaufen es: 133 Gold 33 Silber, weniger mit deinem Rufrabatt.",
 }

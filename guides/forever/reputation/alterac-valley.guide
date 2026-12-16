@@ -58,24 +58,24 @@ step Lieutenant Haggerdin
   accept 7102                          -- destroy a tower or bunker banner, 100
   accept 7122                          -- capture a mine, 100
 
-step Dun Baldar
+step Dun Baldar (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
   tip Queue at the gate, at any battlemaster or from the battleground screen; you enter at Dun Baldar in the north. Before the gates open, take the quests in the town: they are done during the battle.
-  accept 7121                          -- Mountaineer Boombellow: The Quartermaster, 10
-  turnin 7121
-  accept 7223                          -- Murgot Deepforge: 20 Armor Scraps, 100
-  accept 7282                          -- Commander Karl Philips: Brotherly Love, 100
-  accept 7301                          -- Commander Duffy: Fallen Sky Lords, 100
-  accept 7367                          -- Stormpike Explosives Expert: Defusing the Threat, 100
+  accept 7121                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): The Quartermaster, 10
+  turnin 7121                          -- Inside the Alterac Valley battleground
+  accept 7223                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): 20 Armor Scraps, 100
+  accept 7282                          -- Inside the Alterac Valley battleground: Brotherly Love, 100
+  accept 7301                          -- Inside the Alterac Valley battleground: Fallen Sky Lords, 100
+  accept 7367                          -- Inside the Alterac Valley battleground: Defusing the Threat, 100
 
-step Icewing Cavern
+step Icewing Cavern (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
   tip Icewing Cavern lies southwest of Dun Baldar. The Stormpike Banner stands at the back of the cave, past the yetis and harpies.
-  collect 17849 quest 7162.1           -- Stormpike Banner
+  collect 17849 quest 7162.1           -- Stormpike Banner (inside the Alterac Valley battleground)
 
-step The battle
+step The battle (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
   tip Most of this happens on the way to Drek'Thar. Loot Armor Scraps from Horde players and guards you kill. Assault the Snowfall Graveyard or any Horde graveyard, burn a Horde tower (click its banner), and take Coldtooth Mine. Commander Louis Philips stands at Tower Point; the Frostwolf Explosives Expert at Frostwolf Village. Fallen Sky Lords asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, Captain Galvangar 125 and Drek'Thar about 300.
@@ -89,13 +89,13 @@ step The battle
   kill 14030 quest 7301.3              -- Wing Commander Slidore's spot
   kill 13597 quest 7367.1              -- Frostwolf Explosives Expert
 
-step Back in Dun Baldar
+step Back in Dun Baldar (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
-  turnin 7223
-  turnin 7282
-  turnin 7301
-  turnin 7367
+  turnin 7223                          -- Inside the Alterac Valley battleground
+  turnin 7282                          -- Inside the Alterac Valley battleground
+  turnin 7301                          -- Inside the Alterac Valley battleground
+  turnin 7367                          -- Inside the Alterac Valley battleground
 
 step Back at the gate
   only Alliance
@@ -106,7 +106,7 @@ step Back at the gate
   turnin 7102
   turnin 7122
   accept 8375
-  collect 20560 x3 quest 8375.1 @39.3,82.3  -- Alterac Valley Marks of Honor: play games
+  collect 20560 x3 quest 8375.1 @39.3,82.3  -- Queue for the Alterac Valley battleground: earn 3 Alterac Valley Marks of Honor
   turnin 8375
 
 step Stormpike Guard to Friendly
@@ -169,24 +169,24 @@ step Warmaster Laggrond
   accept 7101                          -- capture a tower or bunker, 100
   accept 7124                          -- capture a mine, 100
 
-step Frostwolf Village
+step Frostwolf Village (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
   tip Queue at the gate, at any battlemaster or from the battleground screen; you enter at Frostwolf Village in the south. Before the gates open, take the quests in the village: they are done during the battle.
-  accept 7123                          -- Jotek: Speak with our Quartermaster, 10
-  turnin 7123
-  accept 7224                          -- Smith Regzar: 20 Armor Scraps, 100
-  accept 7281                          -- Commander Louis Philips: Brotherly Love, 100
-  accept 7302                          -- Commander Mulfort: Fallen Sky Lords, 100
-  accept 7368                          -- Frostwolf Explosives Expert: Defusing the Threat, 100
+  accept 7123                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): Speak with our Quartermaster, 10
+  turnin 7123                          -- Inside the Alterac Valley battleground
+  accept 7224                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): 20 Armor Scraps, 100
+  accept 7281                          -- Inside the Alterac Valley battleground: Brotherly Love, 100
+  accept 7302                          -- Inside the Alterac Valley battleground: Fallen Sky Lords, 100
+  accept 7368                          -- Inside the Alterac Valley battleground: Defusing the Threat, 100
 
-step Wildpaw Cavern
+step Wildpaw Cavern (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
   tip Wildpaw Cavern lies south of Frostwolf Keep. The Frostwolf Banner stands at the back of the cave, past the gnolls.
-  collect 17850 quest 7161.1           -- Frostwolf Banner
+  collect 17850 quest 7161.1           -- Frostwolf Banner (inside the Alterac Valley battleground)
 
-step The battle
+step The battle (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
   tip Most of this happens on the way to Vanndar Stormpike. Loot Armor Scraps from Alliance players and guards you kill. Assault the Snowfall Graveyard or any Alliance graveyard, burn an Alliance bunker (click its banner), and take Irondeep Mine. Commander Karl Philips stands at Icewing Bunker; the Stormpike Explosives Expert in Dun Baldar. Fallen Sky Lords asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, Captain Balinda Stonehearth 125 and Vanndar about 300.
@@ -200,13 +200,13 @@ step The battle
   kill 14027 quest 7302.3              -- Wing Commander Mulverick's spot
   kill 13598 quest 7368.1              -- Stormpike Explosives Expert
 
-step Back in Frostwolf Village
+step Back in Frostwolf Village (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
-  turnin 7224
-  turnin 7281
-  turnin 7302
-  turnin 7368
+  turnin 7224                          -- Inside the Alterac Valley battleground
+  turnin 7281                          -- Inside the Alterac Valley battleground
+  turnin 7302                          -- Inside the Alterac Valley battleground
+  turnin 7368                          -- Inside the Alterac Valley battleground
 
 step Back at the gate
   only Horde
@@ -217,7 +217,7 @@ step Back at the gate
   turnin 7101
   turnin 7124
   accept 8369
-  collect 20560 x3 quest 8369.1 @63.1,59.9  -- Alterac Valley Marks of Honor: play games
+  collect 20560 x3 quest 8369.1 @63.1,59.9  -- Queue for the Alterac Valley battleground: earn 3 Alterac Valley Marks of Honor
   turnin 8369
 
 step Frostwolf Clan to Friendly

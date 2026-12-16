@@ -14,13 +14,14 @@ return {
 	-- Step 1: Sentinel Farsong
 	-- {zone:1460} Warsong Gulch · {npc:14733} Sentinel Farsong
 	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14733} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1460}, 10. seviyeden itibaren girilebilen 10'a 10 bayrak kapma savaşıdır. Başkentlerdeki herhangi bir Battlemaster'dan ya da savaş alanı ekranından sıraya gir. Classic'te takımının ele geçirdiği her bayrak herkese 35 itibar verir ({zone:1460} tatil hafta sonunda 45); bir oyun ise galibiyette 3, yenilgide 1 Warsong Gulch Mark of Honor verir. {npc:14733} tek bir mark için 200 itibar verir, karakter başına bir kez: teslim edeceğin en değerli mark bu. Forever'ın Legacy avantajı Diplomat, bu rehberdeki her sayıya %10'a kadar ekler.",
-	-- {item:20558} Warsong Gulch Mark of Honor
-	["one {item:20558}: play a game"] = "bir {item:20558}: bir oyun oyna",
+	-- {zone:1460} Warsong Gulch · {item:20558} Warsong Gulch Mark of Honor
+	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "",
 
 	-- Step 2: Alliance Brigadier General
 	-- {npc:15351} Alliance Brigadier General · {quest:8402} Fight for Warsong Gulch · {area:3319} Silverwing Grove · {npc:14733} Sentinel Farsong · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:1460} Warsong Gulch
 	["The {npc:15351} pays 100 reputation for 3 Warsong Gulch Marks of Honor the first time, then 50 for every 3 more ({quest:8402}). One stands right here at {area:3319} beside {npc:14733}; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1460} marks: hand in or spend them before you reach that."] = "{npc:15351} ilk seferde 3 Warsong Gulch Mark of Honor için 100 itibar, sonra her 3 mark için 50 itibar verir ({quest:8402}). Biri tam burada, {area:3319} içinde {npc:14733}'un yanında durur; diğerleri {zone:1453}, {zone:1455} ve {zone:1457} şehirlerinde, {zone:1417} bölgesindeki {area:320} kampında ve {zone:1459} bölgesinin iki kapısında. Forever'ın PvP ekipmanı da honor puanının yanı sıra Marks of Honor ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:1460} markı taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
-	["three Warsong Gulch Marks of Honor"] = "üç Warsong Gulch Mark of Honor",
+	-- {zone:1460} Warsong Gulch
+	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "",
 
 	-- Step 3: Silverwing Sentinels to Friendly
 	-- {faction:890} Silverwing Sentinels
@@ -109,4 +110,8 @@ return {
 	["Exalted gives the Legacy Point \"Master of Warsong Gulch\" and opens the epics: {item:19578} (plate), {item:19582} (mail), {item:19587} (leather) and {item:19595} (cloth) for levels 40, 50 and 60 (2g47s to 12g11s), and the level 60 Outrider's legs in plate, chain, mail, leather, lizardhide and silk (16g57s to 25g33s). The {item:19505} is 5g."] = "Exalted, \"Master of Warsong Gulch\" Legacy Point'ini verir ve Epic eşyaları açar: 40, 50 ve 60. seviyeler için {item:19578} (plate), {item:19582} (mail), {item:19587} (leather) ve {item:19595} (cloth) (2g47s ile 12g11s arası) ve plate, chain, mail, leather, lizardhide ve silk türlerinde 60. seviye Outrider's bacaklıkları (16g57s ile 25g33s arası). {item:19505} 5g.",
 	-- {item:19505} Warsong Battle Tabard
 	["{item:19505}, 5g"] = "{item:19505}, 5g",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["one {item:20558}: play a game"] = "bir {item:20558}: bir oyun oyna",
+	-- ["three Warsong Gulch Marks of Honor"] = "üç Warsong Gulch Mark of Honor",
 }

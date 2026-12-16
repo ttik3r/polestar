@@ -70,6 +70,13 @@ step Salfa
   tip Step out the Winterspring mouth of the tunnel to hand Salfa Nafien's message before riding back through the tunnel down Felwood.
   turnin 8465
 
+step Moonglade flight path
+  when rep "Timbermaw Hold" Neutral
+  when !taxi "Moonglade"
+  zone Moonglade
+  tip Step back into Timbermaw Hold, take its north-west branch into Moonglade and learn the flight path from Faustron beside Lake Elune'ara before riding back through the tunnel down Felwood: the next guide can then fly straight back here from Bloodvenom Post.
+  getfp "Moonglade" npc 12740         -- Faustron
+
 # ---------------------------------------------------------------- Felwood south to Splintertree Post
 
 step Bloodvenom Post

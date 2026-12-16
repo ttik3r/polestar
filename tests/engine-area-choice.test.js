@@ -307,6 +307,32 @@ emit({ label = t and t.label or false, place = t and t.place or false })`);
 	assert.equal(out.place, 'Red Cloud Mesa');
 });
 
+test('a mining material goal names the chosen area\'s localized veins on the arrow (#6192)', () => {
+	const tin = RED_CLOUD.replace('items = "2770"', 'items = "2771,2836", nodes = "Tin Vein"');
+	const inconsistent = tin.replace('items = "2771,2836"', 'items = "2770,2835"');
+	const withBars = (candidate, locale = 'enUS') => engine([RED_CLOUD], { level: 39, at: [1412, 45, 60] }, `
+GetLocale = function() return "${locale}" end
+local objectName = Polestar.Names.Object
+Polestar.Names.Object = function(id)
+	if id == 1732 and GetLocale() == "frFR" then return "Filon d'étain" end
+	return objectName(id)
+end
+Polestar.Compat.GetSkillRank = function(line) if line == 186 then return 65, 75 end end
+Polestar.RegisterGuide({ id = "test/bars", pack = "test", title = "Blacksmithing", category = "Professions", minLevel = 1, maxLevel = 60,
+	steps = { { title = "Get 120 Bronze Bars", goals = {
+		{ t = "collect", item = 2841, itemName = "Bronze Bar", count = 120, gather = { rank = 65, skill = "Mining", skillLine = 186 }, candidates = { ${candidate} } },
+	} } },
+})
+E.SetGuide("test/bars"); stub.advance(0.6)
+local t = N.GetTarget()
+local g = E.GetStepView(1).goals[1]
+emit({ label = t and t.label or false, item = g.item })`);
+	assert.deepEqual(withBars(tin), { label: 'Mine Tin Veins in Red Cloud Mesa', item: 2841 });
+	assert.equal(withBars(tin, 'frFR').label, "Mine Filon d'étain in Red Cloud Mesa");
+	assert.equal(withBars(inconsistent).label, 'Collect Bronze Bar in Red Cloud Mesa');
+	assert.equal(withBars(RED_CLOUD).label, 'Mine Bronze Bar in Red Cloud Mesa');
+});
+
 test('a skill step is named one way: the arrow\'s label takes its action row\'s words, never its title\'s', () => {
 	const skill = RED_CLOUD.replace('aid = 404', 'aid = 404, nodes = "Copper Vein,Chunk of Amber"');
 	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
@@ -821,4 +847,54 @@ emit({ banked = banked, pickRet = pickRet, cycleRet = cycleRet, afterPick = afte
 	assert.match(out.picked.label, /^Fish for Raw Longjaw Mud Snapper in /);
 	assert.equal(out.beastsBank, false, 'AreaBeasts returns nil while leather is waiting in bank');
 	assert.equal(out.beastsEmpty, '1765,1766', 'AreaBeasts returns the area beasts once bank is empty');
+});
+
+test('Nat Pagle’s quest fish keep a waypoint and level warning when no safe water is available (#6167)', () => {
+	const water = (level) => withMiddle(area(1412, 'Lake', level, box(40, 78, 50, 90), ', skill = 225, stands = "45,84"'));
+	const run = (item, rank, extra = '') => engine([RED_CLOUD], { level: 35, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return ${rank}, 225 end end
+Polestar.RegisterGuide({ id = "test/angler", pack = "test", title = "Fishing", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ goals = { { t = "collect", item = ${item}, itemName = "Fish", count = 1, gather = { skill = "Fishing", skillLine = 356, rank = 225 },
+		candidates = { ${water(43)}, ${water(40)}${extra} } } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/angler"); stub.advance(0.6); assert(E.GetGuide().id == "test/angler", E.GetGuide().id)
+local function check()
+	local v = E.AreaChoices(1, 1)
+	local wp = E.GetWaypoint()
+	return { warning = v.list[1] and v.list[1].aboveLevel or nil, count = #v.list, level = v.list[1] and v.list[1].safeFrom or false, arrow = wp and wp.areaCand ~= nil or false }
+end
+local before = check()
+w.accept(6607, {}); stub.advance(1)
+local during = check()
+w.abandon(6607); stub.advance(1)
+emit({ before = before, during = during, after = check() })`);
+	const blocked = { count: 0, level: false, arrow: false };
+	assert.deepEqual(run(16967, 225), { before: blocked, during: { warning: true, count: 1, level: 40, arrow: true }, after: blocked });
+	assert.deepEqual(run(16970, 225, ', ' + water(35)).during, { count: 1, level: 35, arrow: true });
+	assert.deepEqual(run(16967, 224).during, blocked);
+	assert.deepEqual(run(6289, 225).during, blocked);
+});
+
+test('Nat Pagle’s quest fish keep a waypoint across high-level transit zones when no safe-trip shore exists (#6167, #6353)', () => {
+	const shore = withMiddle(area(1411, 'Misty Shore', 36, box(50, 40, 60, 50), ', skill = 225, stands = "55,45"'));
+	const out = engine([RED_CLOUD], { level: 35, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 225, 225 end end
+Polestar.Maps.GetZoneLevels = function(map)
+	if map == 1413 then return 55, 60 end -- high-level transit zone between 1412 and 1411
+	if map == 1411 then return 36, 45 end
+	if map == 1412 then return 18, 30 end
+end
+Polestar.RegisterGuide({ id = "test/angler-trip", pack = "test", title = "Fishing", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
+	{ goals = { { t = "collect", item = 16970, itemName = "Misty Reed Mahi Mahi", count = 1, gather = { skill = "Fishing", skillLine = 356, rank = 225 },
+		candidates = { ${shore} } } } },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/angler-trip"); stub.advance(0.6)
+local before = E.AreaChoices(1, 1)
+w.accept(6607, {}); stub.advance(1)
+local during = E.AreaChoices(1, 1)
+local wp = E.GetWaypoint()
+emit({ before = #before.list, during = #during.list, above = during.list[1] and during.list[1].aboveLevel or nil, arrow = wp and wp.areaCand ~= nil or false })`);
+	assert.deepEqual(out, { before: 0, during: 1, above: true, arrow: true });
 });

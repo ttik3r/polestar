@@ -105,3 +105,33 @@ test('the pick is kept per character and guide: what the session saves is what a
 	assert.equal(reloaded.steps[0].goals[1].status, 'done');
 	assert.equal(reloaded.steps[5].applies, false);
 });
+
+test('Next at the last shared step shows the unanswered choice without changing a skip (#6277)', () => {
+	const guide = [...GUIDE.slice(0, 4), 'step Hand in the shared quest', '  task "Shared"', ...GUIDE.slice(4)];
+	const [result] = playGuide(guide, `
+		E.Skip()
+		E.Next()
+		local choice = E.GetStepIndex()
+		local live = E.GetLiveStep()
+		E.ToggleGoal(1, 2)
+		E.Goto(2)
+		E.Next()
+		emit({ choice = choice, live = live, fish = E.GetStepIndex() })
+	`, COOKING);
+	assert.deepEqual(result, { choice: 1, live: 2, fish: 5 });
+});
+
+test('an apparently finished guide resumes on picking a way from its last shared step (#6277)', () => {
+	const guide = [...GUIDE.slice(0, 4), 'step Shared', '  task "Shared"', ...GUIDE.slice(4)];
+	const [result] = playGuide(guide, `
+		E.Skip()
+		E.ToggleGoal(2, 1)
+		E.Goto(2)
+		local finished = E.GetLiveStep() == nil
+		E.Next()
+		local choice = E.GetStepIndex()
+		E.ToggleGoal(choice, 1)
+		emit({ finished = finished, choice = choice, meat = E.GetLiveStep() })
+	`, COOKING);
+	assert.deepEqual(result, { finished: true, choice: 1, meat: 3 });
+});

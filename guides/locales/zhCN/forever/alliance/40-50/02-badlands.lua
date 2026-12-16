@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1418} Badlands · {zone:1432} Loch Modan
-	["{zone:1418}, {zone:1432}, Arathi and Alterac clean-up, then Theramore."] = "",
+	["{zone:1418}, {zone:1432}, Arathi and Alterac clean-up, then Theramore."] = "先去{zone:1418}和{zone:1432}，再到阿拉希高地和奥特兰克山脉收尾，最后去塞拉摩。",
 
 	-- Step 1: Thelsamar
 	-- {npc:1470} Ghak Healtouch · {area:144} Thelsamar · {area:1517} Uldaman · {zone:1418} Badlands
@@ -29,26 +29,26 @@ return {
 	-- Step 5: Agmond's End
 	-- {npc:269577} Dorgaron · {item:278404} Pristine Mattock · {quest:739} Murdaloc · {npc:4618} Martek the Exiled · {area:345} Agmond's End
 	-- plural, as words: Indurium Flakes = {item:5797} Indurium Flake · Unstudied Artifacts = {item:278402} Unstudied Artifact
-	["{npc:269577}'s {item:278404} lies in the middle of the Stonevault trogg camp, where {quest:739} walks; the Stonevault troggs here also drop Indurium Flakes for {npc:4618} and any remaining Unstudied Artifacts for {npc:269577}.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "",
+	["{npc:269577}'s {item:278404} lies in the middle of the Stonevault trogg camp, where {quest:739} walks; the Stonevault troggs here also drop Indurium Flakes for {npc:4618} and any remaining Unstudied Artifacts for {npc:269577}.\nCareful: Zaricotl (level 55-56, rare) patrols the southern ridge above {area:345}: work the northern excavation entrance first and pull troggs one at a time away from the ridge."] = "{npc:269577}要的{item:278404}就在石窟穴居人营地中央，{quest:739}也在这里走动。击杀这里的石窟穴居人还能为{npc:4618}收集精铁碎片，并补齐{npc:269577}要的未研究的神器。\n小心！稀有怪扎里科特（55-56级）在{area:345}上方的南侧山脊巡逻。先从北边的挖掘场入口清起，把穴居人一只只引到远离山脊的地方打。",
 
 	-- Step 6: Martek the Exiled
 	-- {npc:4618} Martek the Exiled · {area:1877} Valley of Fangs
-	["{npc:4618} camps right beside Rigglefuzz in the {area:1877}."] = "",
+	["{npc:4618} camps right beside Rigglefuzz in the {area:1877}."] = "{npc:4618}在{area:1877}扎营，就在里格弗兹旁边。",
 
 	-- Step 7: Martek the Exiled
 	-- {quest:1137} News for Fizzle · {npc:4454} Fizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1446} Tanaris
-	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1446}, keep it"] = "",
+	["{quest:1137}: for {npc:4454} at the {area:2240} in {zone:1446}, keep it"] = "先留着“{quest:1137}”，到{zone:1446}的{area:2240}交给{npc:4454}",
 
 	-- Step 8: Lotwil Veriatus
 	-- {npc:2921} Lotwil Veriatus · {area:1877} Valley of Fangs · {npc:2944} Boss Tho'grun
-	["{npc:2921} camps north-west of the {area:1877}, on the way to {npc:2944}'s western loop."] = "",
+	["{npc:2921} camps north-west of the {area:1877}, on the way to {npc:2944}'s western loop."] = "{npc:2921}的营地在{area:1877}西北边，去{npc:2944}巡逻路线的西段时会路过。",
 
 	-- Step 9: Greater Rock Elementals
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["Greater Rock Elementals"] = "{npc:2736}",
 	-- {zone:1418} Badlands · {npc:2944} Boss Tho'grun
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
-	["The Greater Rock Elementals (42-44) roam the rocky hills in the south-west of the {zone:1418}, beside {npc:2944}'s patrol path."] = "",
+	["The Greater Rock Elementals (42-44) roam the rocky hills in the south-west of the {zone:1418}, beside {npc:2944}'s patrol path."] = "巨型石元素（42-44级）在{zone:1418}西南部的石山间游荡，就在{npc:2944}的巡逻路线旁。",
 
 	-- Step 10: Boss Tho'grun
 	-- {npc:2944} Boss Tho'grun · {area:342} Camp Boff · {zone:1418} Badlands
@@ -56,7 +56,7 @@ return {
 
 	-- Step 11: Lotwil Veriatus
 	-- {npc:2921} Lotwil Veriatus · {npc:2888} Garek
-	["Hand the bracers back to {npc:2921} on the ride east to {npc:2888}."] = "",
+	["Hand the bracers back to {npc:2921} on the ride east to {npc:2888}."] = "向东前往{npc:2888}处，途中把护腕交还给{npc:2921}。",
 
 	-- Step 12: Garek
 	-- {area:1898} Dustwind Gulch
@@ -110,59 +110,59 @@ return {
 
 	-- Step 24: Fly to Refuge Pointe
 	-- {area:320} Refuge Pointe
-	["Fly to {area:320}"] = "",
+	["Fly to {area:320}"] = "飞往{area:320}",
 	-- {area:144} Thelsamar
 	["{area:144} flight master"] = "{area:144}的飞行管理员",
 
 	-- Step 25: Faldir's Cove: Death From Below
 	-- {area:320} Refuge Pointe · {area:327} Faldir's Cove · {npc:2610} Shakes O'Breen
-	["Ride south-west from {area:320} to {area:327}: {npc:2610} takes Seahorn's letter and sends waves of level 40-41 Daggerspine naga at the cove. Hold them off beside him, then hand it in."] = "",
+	["Ride south-west from {area:320} to {area:327}: {npc:2610} takes Seahorn's letter and sends waves of level 40-41 Daggerspine naga at the cove. Hold them off beside him, then hand it in."] = "从{area:320}向西南前往{area:327}。把卡拉·海角的信交给{npc:2610}后，40-41级的刺脊纳迦会一波波袭击海湾。在他身旁击退它们，再交任务。",
 	-- {npc:2610} Shakes O'Breen
-	["Defend {npc:2610}"] = "",
+	["Defend {npc:2610}"] = "保护{npc:2610}",
 
 	-- Step 26: Faldir's Cove: Death From Below (catch-up)
 	-- {area:327} Faldir's Cove · {quest:667} Death From Below
-	["{area:327}: {quest:667} (catch-up)"] = "",
+	["{area:327}: {quest:667} (catch-up)"] = "{area:327}的{quest:667}（补做）",
 	-- {npc:2610} Shakes O'Breen
-	["{npc:2610}: catch-up if 670 was handed in before this guide"] = "",
+	["{npc:2610}: catch-up if 670 was handed in before this guide"] = "如果在开始本篇指南前就交了任务670，到{npc:2610}处补接",
 
 	-- Step 27: Fly to Southshore
 	-- {area:271} Southshore
 	["Fly to {area:271}"] = "飞往{area:271}",
 	-- {area:271} Southshore · {npc:1356} Prospector Stormpike · {npc:2276} Magistrate Henry Maleb
-	["Fly to {area:271} for {npc:1356}'s errand to {npc:2276}."] = "",
+	["Fly to {area:271} for {npc:1356}'s errand to {npc:2276}."] = "飞往{area:271}，找{npc:2276}交{npc:1356}委托的任务。",
 
 	-- Step 28: Southshore: Dark Council
 	-- {npc:2276} Magistrate Henry Maleb
-	["{npc:2276}, inside the town hall"] = "",
+	["{npc:2276}, inside the town hall"] = "{npc:2276}在市政厅里",
 	-- {quest:537} Dark Council · {npc:2320} Nagaz · {area:280} Strahnbrad
 	-- plural, as words: Argus Shadow Mages = {npc:2318} Argus Shadow Mage
-	["{quest:537}: Argus Shadow Mages and {npc:2320} north of {area:280}"] = "",
+	["{quest:537}: Argus Shadow Mages and {npc:2320} north of {area:280}"] = "{quest:537}的目标是{area:280}以北的暗影大法师和{npc:2320}",
 
 	-- Step 29: Southshore: Dark Council (catch-up)
 	-- {area:271} Southshore · {quest:537} Dark Council
-	["{area:271}: {quest:537} (catch-up)"] = "",
+	["{area:271}: {quest:537} (catch-up)"] = "{area:271}的{quest:537}（补做）",
 	-- {npc:2276} Magistrate Henry Maleb
-	["{npc:2276}: catch-up if 525 was handed in before this guide"] = "",
+	["{npc:2276}: catch-up if 525 was handed in before this guide"] = "如果在开始本篇指南前就交了任务525，到{npc:2276}处补接",
 
 	-- Step 30: Dark Council
 	-- {area:271} Southshore · {area:280} Strahnbrad · {npc:2320} Nagaz · {object:1765} Worn Wooden Chest · {item:3706} Ensorcelled Parchment
 	-- plural, as words: Argus Shadow Mages = {npc:2318} Argus Shadow Mage
-	["Ride north from {area:271} past {area:280}: Argus Shadow Mages (35-36) hold the ridge north-east of the ruins, and {npc:2320} (40) waits at the Syndicate house further north-west. Loot the {object:1765} right beside him for the {item:3706} and right-click it."] = "",
+	["Ride north from {area:271} past {area:280}: Argus Shadow Mages (35-36) hold the ridge north-east of the ruins, and {npc:2320} (40) waits at the Syndicate house further north-west. Loot the {object:1765} right beside him for the {item:3706} and right-click it."] = "从{area:271}向北走，经过{area:280}。暗影大法师（35-36级）占据着废墟东北方的山脊，{npc:2320}（40级）在更西北边的辛迪加小屋那边。打开他身旁的{object:1765}，拾取{item:3706}，再右键点击羊皮纸。",
 	-- {object:1765} Worn Wooden Chest · {npc:2320} Nagaz · {item:3706} Ensorcelled Parchment
-	["{object:1765} beside {npc:2320}: {item:3706}"] = "",
+	["{object:1765} beside {npc:2320}: {item:3706}"] = "打开{npc:2320}身旁的{object:1765}，拾取{item:3706}",
 
 	-- Step 31: Southshore turn-ins
 	-- {area:271} Southshore
-	["{area:271} turn-ins"] = "",
+	["{area:271} turn-ins"] = "到{area:271}交任务",
 	-- {area:271} Southshore · {npc:2276} Magistrate Henry Maleb · {npc:2277} Loremaster Dibbs
-	["Ride back south to {area:271}: {npc:2276} and {npc:2277} both wait inside the town hall."] = "",
+	["Ride back south to {area:271}: {npc:2276} and {npc:2277} both wait inside the town hall."] = "向南返回{area:271}，{npc:2276}和{npc:2277}都在市政厅里。",
 	-- {npc:2276} Magistrate Henry Maleb
 	["{npc:2276}, inside"] = "{npc:2276}：在屋内",
 	-- {npc:2277} Loremaster Dibbs
-	["{npc:2277}, inside"] = "",
+	["{npc:2277}, inside"] = "{npc:2277}在里面",
 	-- {quest:554} Stormpike's Deciphering · {npc:1356} Prospector Stormpike · {zone:1455} Ironforge
-	["{quest:554}: for {npc:1356} in {zone:1455}"] = "",
+	["{quest:554}: for {npc:1356} in {zone:1455}"] = "到{zone:1455}找{npc:1356}交{quest:554}",
 
 	-- Step 32: Fly to Ironforge
 	-- {area:1537} Ironforge
@@ -170,11 +170,11 @@ return {
 
 	-- Step 33: Prospector Stormpike
 	-- {object:32356} Hall of Explorers · {npc:1356} Prospector Stormpike
-	["Ride into the {object:32356} to hand the deciphered parchment to {npc:1356}."] = "",
+	["Ride into the {object:32356} to hand the deciphered parchment to {npc:1356}."] = "进入{object:32356}，把解读过的羊皮纸交给{npc:1356}。",
 
 	-- Step 34: Gerrig Bonegrip
 	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
-	["{npc:2786} stands in the {object:32383}."] = "",
+	["{npc:2786} stands in the {object:32383}."] = "{npc:2786}在{object:32383}里。",
 
 	-- Step 35: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor

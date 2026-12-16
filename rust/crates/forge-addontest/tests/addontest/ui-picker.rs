@@ -1023,7 +1023,7 @@ fn the_details_art_the_zone_s_painting_from_the_client_around_the_guide_s_focus_
 	let out = run(r#"
 		C_Map = C_Map or {}
 		C_Map.GetMapArtLayers = function(id)
-			if id == 1436 then return { { layerWidth = 1002, layerHeight = 668, tileWidth = 256, tileHeight = 256 } } end
+			if id == 1415 then return { { layerWidth = 1002, layerHeight = 668, tileWidth = 256, tileHeight = 256 } } end
 			return {}
 		end
 		C_Map.GetMapArtLayerTextures = function() local t = {}; for i = 1, 12 do t[i] = 200000 + i end; return t end
@@ -1033,14 +1033,24 @@ fn the_details_art_the_zone_s_painting_from_the_client_around_the_guide_s_focus_
 		P.SetCategory("All") -- Browse: Home's details follow its own list
 		P.Select("forever/alliance/02-westfall")
 		local a = D().Art
+		local btiles = 0
+		for _, t in ipairs(a.Tiles) do if t:IsShown() then btiles = btiles + 1 end end
+		local r = {
+			banner = { painted = P.detail.art, band = a.Band:IsShown(), tiles = btiles, pic = a.psPic and a.psPic:IsShown() or false, file = a.psPic and a.psPic:GetTexture() or false, desat = a.psDesat },
+		}
+		-- A continent/unmapped zone with no painted banner falls back to the client's world-map painting around GuideFocus.
+		uistub.guides["forever/alliance/02-westfall"].zone = 1415
+		P.Select("forever/alliance/02-westfall")
 		local tiles = 0
 		for _, t in ipairs(a.Tiles) do if t:IsShown() then tiles = tiles + 1 end end
 		local _, _, _, cx = a.Canvas:GetPoint(1)
-		local r = { painted = P.detail.art, band = a.Band:IsShown(), tiles = tiles, first = a.Tiles[1]:GetTexture(), cw = a.Canvas:GetWidth(), cx = cx, w = a:GetWidth() }
+		r.painted, r.band, r.tiles, r.first, r.cw, r.cx, r.w = P.detail.art, a.Band:IsShown(), tiles, a.Tiles[1]:GetTexture(), a.Canvas:GetWidth(), cx, a:GetWidth()
+		r.fallbackPic, r.fallbackDesatNil = a.psPic and a.psPic:IsShown() or false, a.psDesat == nil
+		uistub.guides["forever/alliance/03-darkshore"].zone = 9999
 		P.Select("forever/alliance/03-darkshore")
 		local shown = 0
 		for _, t in ipairs(a.Tiles) do if t:IsShown() then shown = shown + 1 end end
-		r.other = { painted = P.detail.art, band = a.Band:IsShown(), tiles = shown }
+		r.other = { painted = P.detail.art, band = a.Band:IsShown(), tiles = shown, pic = a.psPic and a.psPic:IsShown() or false }
 		Polestar.CharState().ui.pickerSelected = "gone"
 		PolestarPicker:Hide()
 		Polestar.Engine.SetGuide(nil)
@@ -1048,8 +1058,21 @@ fn the_details_art_the_zone_s_painting_from_the_client_around_the_guide_s_focus_
 		UI.ShowPicker()
 		r.none = { P.detail == nil, D().EmptyTitle:IsShown(), a.Band:IsShown(), D().Load:IsShown() }
 		emit(r)"#);
+	assert_eq!(
+		out["banner"],
+		json!({
+			"painted": true,
+			"band": false,
+			"tiles": 0,
+			"pic": true,
+			"file": r"Interface\AddOns\Polestar\Media\Zones\westfall",
+			"desat": 0,
+		})
+	);
 	assert_eq!(out["painted"], true);
 	assert_eq!(out["band"], false);
+	assert_eq!(out["fallbackPic"], false);
+	assert_eq!(out["fallbackDesatNil"], true);
 	let tiles = out["tiles"].as_f64().unwrap();
 	assert!(tiles > 0.0 && tiles < 12.0, "only the tiles that meet the art are drawn ({} of 12)", out["tiles"]);
 	let first = out["first"].as_f64().unwrap();
@@ -1057,7 +1080,7 @@ fn the_details_art_the_zone_s_painting_from_the_client_around_the_guide_s_focus_
 	// The focus (56%) sits at the band's centre, the painting never showing past its edge.
 	let (cx, w, cw) = (out["cx"].as_f64().unwrap(), out["w"].as_f64().unwrap(), out["cw"].as_f64().unwrap());
 	assert!((-cx + w / 2.0 - 0.56 * cw).abs() < 0.5, "centre {}", out["cx"]);
-	assert_eq!(out["other"], json!({ "painted": false, "band": true, "tiles": 0 }));
+	assert_eq!(out["other"], json!({ "painted": false, "band": true, "tiles": 0, "pic": false }));
 	assert_eq!(out["none"], json!([true, true, true, false]));
 }
 

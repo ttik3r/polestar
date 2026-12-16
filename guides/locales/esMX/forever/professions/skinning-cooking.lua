@@ -155,9 +155,9 @@ return {
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
 	["For 20 Big Bear Steaks. {skill:393} 125 to 150 on the way."] = "",
 
-	-- Step 38: Buy Recipe: Big Bear Steak · Ulthaan or Super-Seller 680
-	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan · {npc:12246} Super-Seller 680
-	["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "",
+	-- Step 38: Buy Recipe: Big Bear Steak · Ulthaan
+	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan
+	["Buy {item:3734} · {npc:3960}"] = "",
 
 	-- Step 39: Use Recipe: Big Bear Steak
 	-- {item:3734} Recipe: Big Bear Steak
@@ -287,9 +287,9 @@ return {
 	-- {item:3731} Lion Meat
 	["Get 28 {item:3731}"] = "",
 
-	-- Step 73: Buy Recipe: Hot Lion Chops · Zargh or Vendor-Tron 1000
-	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh · {npc:12245} Vendor-Tron 1000
-	["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "",
+	-- Step 73: Buy Recipe: Hot Lion Chops · Zargh
+	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh
+	["Buy {item:3735} · {npc:3489}"] = "",
 
 	-- Step 74: Use Recipe: Hot Lion Chops
 	-- {item:3735} Recipe: Hot Lion Chops
@@ -330,13 +330,13 @@ return {
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
 	["For 55 Roast Raptors. {skill:393} 200 to 225 on the way."] = "",
 
-	-- Step 85: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
-	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Compra {item:12228} · {npc:2810}, {npc:4897}, {npc:734} o {npc:12245}",
+	-- Step 85: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
+	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth
+	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "",
 
-	-- Step 86: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
-	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Compra {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} o {npc:12245}",
+	-- Step 86: Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist
+	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist
+	["Buy {item:12228} · {npc:2821}, {npc:4879} or {npc:1148}"] = "",
 
 	-- Step 87: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
@@ -467,4 +467,8 @@ return {
 	["Cook 86 Monster Omelets until 300"] = "",
 	-- {zone:1425} Hinterlands
 	["{zone:1425} owlbeasts and rocs drop the eggs."] = "",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Compra {item:12228} · {npc:2810}, {npc:4897}, {npc:734} o {npc:12245}",
+	-- ["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Compra {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} o {npc:12245}",
 }

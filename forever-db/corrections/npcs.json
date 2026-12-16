@@ -500,6 +500,16 @@
 		},
 		"note": "Lady Sylvanas Windrunner stands only in the Undercity's Royal Quarter. The Silverpine Forest point 74.6,13.4 (map 1421) is the same spot read in Silverpine's map frame (the city lies under that corner of the map), so the written guide titled her step Lordamere Lake and called it underwater (Skyborne's Exploring the Horde, c15 writer-only, c15 review)."
 	},
+	"10307": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Witch Doctor Mau’ari (10307), Everlook faction 855. Forever’s NPC data gives friendly reactions to both factions."
+		},
+		"note": "Both sides can speak to Witch Doctor Mau'ari for her quests in Winterspring."
+	},
 	"11957": {
 		"addSpawns": {
 			"1450": {
@@ -589,6 +599,26 @@
 			}
 		],
 		"note": "Lady Dena Kennedy (npc 15991), ender of the Alliance's Crest of Lordaeron (95189, started by the crest that drops in the Ruins of Lordaeron), stands in Stormwind City between 68.15,29.0 and 70.18,29.86 on the city's map as the game shows it (live frame, with the harbour), by the Deeprun Tram's building, where players hand it in. The merged data placed her nowhere (#1326 sweep); that record gave her spots in the older map's frame, which puts them about 100 yd south, toward the Trade District, so the arrow led away from her (#1870)."
+	},
+	"16788": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Festival Flamekeeper (16788), faction 35, friendly to both sides in Forever’s NPC data."
+		},
+		"note": "Both factions turn in Flickering Flames in Kalimdor and Flickering Flames in the Eastern Kingdoms at their own celebrations."
+	},
+	"32631": {
+		"set": {
+			"faction": "A"
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Alfred Copperworth, creature 32631, faction template 2007. Forever’s NPC data lists Alliance reaction."
+		},
+		"note": "Alfred Copperworth serves the Alliance in the Alterac Mountains. Keep him out of Horde cooking supplies and vendor stops."
 	},
 	"209797": {
 		"set": {
@@ -5300,6 +5330,26 @@
 		],
 		"note": "Wandering Swordsman is not a rare players meet on Forever: no recorded player saw it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rares list."
 	},
+	"228619": {
+		"set": {
+			"spawns": {
+				"1423": {
+					"f": "l",
+					"pts": [
+						[
+							23.0,
+							73.5
+						]
+					]
+				}
+			}
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings meet Orthas near the Undercroft in south-western Eastern Plaguelands among the Slack-Jawed Ghouls (npc 228620), matching Orthas 228622 (22.99,73.54) and Rotting Dwarf Corpse 229018 (23.05,73.52)" },
+			{ "kind": "in-game-check", "ref": "#5298" }
+		],
+		"note": "Orthas (npc 228619), giver of the Paladin chain starting with Oi! (84318) and continuing through A Wee Bit O' Necromancy (84330), appears when a Slack-Jawed Ghoul (228620) near the Undercroft (Eastern Plaguelands 23.0,73.5, live frame) is killed. The imported spawns put him in Corin's Crossing and Ironforge where players later summoned him with Orthas' Favorite Gold Tooth (#5298)."
+	},
 	"228721": {
 		"set": { "rank": 0 },
 		"source": [
@@ -6012,5 +6062,12 @@
 			{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-11, data/recorded/quests.json quest 92017 line 1): Grand Hippogryph Feather (item 274287, dropped by Mountain Squallclimber) ticked at 76.63,46.59 (4 voters, status trusted) and 70.23,47.21 (2 voters)" }
 		],
 		"note": "Mountain Squallclimber (npc 249491) spawns on the Summit of Eternity slopes east and south-east of Marn Euhorn as well as in western Hyjal; QuestieDB carried only one spawn at 36.48,66.77, sending Cleansing Winds (92017) across the zone instead of to the slopes beside the Summit."
+	},
+	"10667": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#6267 (Ceaser, Horde Mage 57 in Western Plaguelands): While you're here offered 'Sell at Chromie · 1 yd', and Chromie only opens a merchant window after completing her opening quests" }
+		],
+		"note": "Chromie (npc 10667) upstairs in Andorhal's ruined inn only trades after her opening quests are completed; pfQuest and QuestieDB listed her as an unconditional vendor, so While you're here offered sell stops to characters who cannot trade with her yet (#6267)."
 	}
 }

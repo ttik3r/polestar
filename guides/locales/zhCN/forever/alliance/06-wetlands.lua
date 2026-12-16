@@ -64,7 +64,7 @@ return {
 	-- {npc:2094} James Halloran
 	["{npc:2094}, by the docks"] = "{npc:2094}，在码头旁",
 	-- {npc:270844} Sylessa Duskwhisper · {npc:2094} James Halloran
-	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "",
+	["{npc:270844}, upstairs in the building beside {npc:2094} by the docks"] = "到码头边找{npc:2094}，{npc:270844}就在旁边那栋楼的楼上",
 
 	-- Step 15: Harlo Barnaby
 	-- {npc:2097} Harlo Barnaby · {npc:1071} Longbraid the Grim · {area:205} Dun Modr
@@ -123,7 +123,7 @@ return {
 	-- {npc:2094} James Halloran · {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist · {npc:1239} First Mate Fitzsimmons
 	["In from the north: {npc:2094} by the docks, {npc:1242} on the pier, {npc:2104} in the keep, then {npc:1239} in the inn."] = "从北面进城：{npc:2094}在码头旁，{npc:1242}在栈桥上，{npc:2104}在要塞内，然后去旅店找{npc:1239}。",
 	-- {npc:270844} Sylessa Duskwhisper
-	["{npc:270844}, upstairs in the building beside him"] = "",
+	["{npc:270844}, upstairs in the building beside him"] = "{npc:270844}，进他旁边的房子上楼就能找到",
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["For {npc:3649} in {area:442}, on this guide's boat trip: keep it"] = "交给{area:442}的{npc:3649}，在本指南的乘船途中完成：先留着",
 	-- {npc:1242} Karl Boran · {npc:2104} Captain Stoutfist
@@ -149,7 +149,7 @@ return {
 	["{area:118}: kill these as you meet them"] = "{area:118}：沿途击杀以下目标",
 	-- {npc:1353} Sarltooth · {object:331} Loose Soil
 	-- plural, as words: Goaz Warders = {npc:270892} Goaz Warder
-	["The relics lie along the outer northern and western edges of the dig. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it.\nGoaz Warders (elite, 32) stand among the relics and the {object:331}: stick to the outer edges and work around them; don't pull them."] = "",
+	["The relics lie along the outer northern and western edges of the dig. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it.\nGoaz Warders (elite, 32) stand among the relics and the {object:331}: stick to the outer edges and work around them; don't pull them."] = "圣物散落在挖掘场北侧和西侧的外围。大型刺喉龙{npc:1353}在挖掘场西边不远的迅猛龙山谷里游荡。\n圣物和{object:331}之间有戈阿兹守卫（32级精英）。沿外围走，绕开它们，别引到怪。",
 	-- {item:2661} Neru Fragment · {object:331} Loose Soil
 	["{item:2661}: the {object:331}"] = "{item:2661}：{object:331}",
 
@@ -218,25 +218,24 @@ return {
 
 	-- Step 40: Crimson Whelps
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
-	["Crimson Whelps"] = "",
+	["Crimson Whelps"] = "深红雏龙",
 	-- {npc:1244} Rethiel the Greenwarden · {quest:98283} Carnage · {area:1038} Dragonmaw Gates
 	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
-	["East from {npc:1244}: work the Crimson Whelps (25-26) along this northern hill loop away from the elite Dragonmaw patrols to the south and east, {quest:98283} to the north, and Ados at the {area:1038}."] = "",
+	["East from {npc:1244}: work the Crimson Whelps (25-26) along this northern hill loop away from the elite Dragonmaw patrols to the south and east, {quest:98283} to the north, and Ados at the {area:1038}."] = "从{npc:1244}处向东走，沿北边的山丘绕圈击杀深红雏龙（25至26级）。避开南边和东边的龙喉精英巡逻队、北边的{quest:98283}以及{area:1038}的阿度斯。",
 
 	-- Step 41: Dragonmaw Gates: kill these as you meet them
 	-- {area:1038} Dragonmaw Gates
 	["{area:1038}: kill these as you meet them"] = "{area:1038}：沿途击杀以下目标",
 	-- {area:205} Dun Modr · {quest:98283} Carnage · {npc:270892} Goaz Warder · {area:1038} Dragonmaw Gates · {npc:270637} Howin Kindfeather
 	-- plural, as words: Highland Razormaws = {npc:1018} Highland Razormaw · Perfect Razormaw Eggs = {item:280132} Perfect Razormaw Egg
-	-- was: ["East from {npc:1244}: the Crimson Whelps (25-26) nest in the hills north-east of the {area:1036}, and the Highland Razormaws (27-28) hunt the highlands north of them, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "从{npc:1244}向东走。深红雏龙（25-26级）在{area:1036}东北的山丘上筑巢，高地刺喉龙（27-28级）在雏龙以北、靠{area:205}方向的高地上觅食。完美的刺喉龙蛋就在迅猛龙的巢里。\n注意：精英迅猛龙{quest:98283}在雏龙北面的山丘上游荡，精英{npc:270892}阿度斯守在{area:1038}，都要远远避开。{npc:270637}东面的龙喉兽人也是精英。"
-	["The Highland Razormaws (27-28) hunt the highlands north of the whelps, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "",
+	["The Highland Razormaws (27-28) hunt the highlands north of the whelps, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "高地刺喉龙（27至28级）在雏龙北边、通往{area:205}的高地上觅食。完美的刺喉龙蛋就在迅猛龙巢里。\n小心，精英迅猛龙{quest:98283}在雏龙北面的山丘上游荡，精英{npc:270892}阿度斯守在{area:1038}，两者都要远远避开。{npc:270637}东边的龙喉兽人也是精英。",
 
 	-- Step 42: The Algaz Gauntlet
 	-- {area:205} Dun Modr · {area:836} Dun Algaz · {npc:2086} Valstag Ironjaw
 	-- plural, as words: Dragonmaw Scouts = {npc:2103} Dragonmaw Scout
-	["Before heading north to {area:205}, swing south-west to the {area:836} pass for Dragonmaw Scouts and Grunts (19-21), then hand in to {npc:2086} along the road."] = "",
+	["Before heading north to {area:205}, swing south-west to the {area:836} pass for Dragonmaw Scouts and Grunts (19-21), then hand in to {npc:2086} along the road."] = "向北前往{area:205}前，先绕到西南方的{area:836}山口，击杀龙喉斥候和龙喉步兵（19至21级），再找路边的{npc:2086}交还任务。",
 	-- {area:836} Dun Algaz
-	["Traverse {area:836}"] = "",
+	["Traverse {area:836}"] = "穿过{area:836}",
 
 	-- Step 43: Longbraid the Grim
 	-- {area:205} Dun Modr · {npc:1071} Longbraid the Grim · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
@@ -244,10 +243,9 @@ return {
 
 	-- Step 44: Dun Modr
 	-- {npc:1075} Rhag Garmason · {npc:1073} Ashlan Stonesmirk · {npc:1071} Longbraid the Grim · {area:205} Dun Modr · {object:147516} Dark Iron
-	-- was: ["{npc:1075} stands beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075}和{npc:1071}都在{area:205}路东侧的矮人营地，两人站在一起。别进路西的{object:147516}废墟，莫德尔（32级精英）在那里巡逻。"
-	["{npc:1075} and {npc:1073} stand beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "",
+	["{npc:1075} and {npc:1073} stand beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "{npc:1075}和{npc:1073}就站在{npc:1071}旁边，都在{area:205}路东侧的矮人营地里。别进路西侧的{object:147516}废墟，莫德尔（32级精英）在那里巡逻。",
 	-- {npc:1073} Ashlan Stonesmirk · {npc:1093} Chief Engineer Hinderweir VII · {zone:1432} Loch Modan
-	["{npc:1073}, from {npc:1093} in {zone:1432}"] = "",
+	["{npc:1073}, from {npc:1093} in {zone:1432}"] = "在{zone:1432}从{npc:1093}处接的任务，交给{npc:1073}",
 
 	-- Step 45: Ebenezer Rustlocke
 	["Ebenezer Rustlocke"] = "伊贝尼瑟的尸体",
@@ -272,7 +270,7 @@ return {
 	-- Step 48: Waterlogged Envelope
 	-- {area:880} Thandol Span · {item:4433} Waterlogged Envelope · {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	-- plural, as words: Dark Iron Saboteurs = {npc:1052} Dark Iron Saboteur
-	["Drop off the {area:880} into the river under its Arathi end for the {item:4433} lying on the bottom ({npc:2695} in {zone:1455} takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them."] = "",
+	["Drop off the {area:880} into the river under its Arathi end for the {item:4433} lying on the bottom ({npc:2695} in {zone:1455} takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them."] = "从{area:880}靠阿拉希高地的一端跳进河里，潜到河底拾取{item:4433}。本指南最后要把它交给{zone:1455}的{npc:2695}。小心，上方的桥墩有黑铁破坏者（28至29级精英）把守，留在水里，游远些避开它们。",
 	["Underwater"] = "在水下",
 
 	-- Step 49: Rhag Garmason again
@@ -459,37 +457,41 @@ return {
 	-- {npc:221269} Maseara Autumnmoon · {area:430} Satyrnaar
 	["{npc:221269}: her husband's trail in {area:430}, on the way back from the lake"] = "{npc:221269}：在{area:430}追寻她丈夫的踪迹，从湖边返回时顺路完成",
 
-	-- Step 83: The Dor'Danil Barrow Den: kill these as you meet them
+	-- Step 83: Talrendis Point
+	-- {zone:1447} Azshara · {area:3137} Talrendis Point · {zone:1440} Ashenvale · {area:392} Ratchet
+	["Follow the road east past the bridge into {zone:1447} for the {area:3137} flight path before heading south: it lets later {zone:1440} and {zone:1447} guides fly straight here instead of walking from {area:392} or running across {zone:1440}."] = "",
+
+	-- Step 84: The Dor'Danil Barrow Den: kill these as you meet them
 	-- {area:432} The Dor'Danil Barrow Den
 	["{area:432}: kill these as you meet them"] = "{area:432}：沿途击杀以下目标",
 	-- {area:2358} Forest Song · {object:19021} Rusty Chest
 	-- plural, as words: Rotting Slimes = {npc:3928} Rotting Slime
 	["The Forsaken's camp lies in the woods south of {area:2358}.\nRotting Slimes in and around the Barrow Den leave a {object:19021} when they die: open the chests until one holds the pommel.\nCareful: Non-elite Forsaken of about level 28-30 guard the camp. Some of them are stealthed, and the ones around the table often aggro together."] = "被遗忘者的营地在{area:2358}南面的树林里。\n朵丹尼尔兽穴内外的腐烂的泥浆怪死后会留下{object:19021}。逐个开箱，直到找到铁质柄头。\n注意：营地有约28-30级的非精英被遗忘者把守。部分敌人处于潜行状态，桌子周围的敌人往往会一起参战。",
 
-	-- Step 84: Fallen Sky Lake
+	-- Step 85: Fallen Sky Lake
 	-- {npc:3931} Shadethicket Oracle · {quest:1035} Fallen Sky Lake · {object:669176} Gleaming Crescent Pendant
 	["The {npc:3931} walks the shore of {quest:1035}, south-west of the chests; the {object:669176} lies north of the lake, on the way.\nCareful: Other mobs, some of them underwater, sit near the island. Clear them first so they don't join the fight when you pull the Oracle."] = "{npc:3931}在箱子西南侧的{quest:1035}岸边巡逻；途中可在湖北侧找到{object:669176}。\n注意：岛屿附近还有其他怪物，部分位于水下。先清理周围，避免拉神谕者时其他敌人加入战斗。",
 	-- {object:669176} Gleaming Crescent Pendant · {npc:3961} Maliynn · {area:415} Astranaar
 	["{object:669176}: for {npc:3961} in {area:415}"] = "{object:669176}：交给{area:415}的{npc:3961}",
 
-	-- Step 85: Satyrnaar
+	-- Step 86: Satyrnaar
 	-- {area:430} Satyrnaar · {area:2358} Forest Song · {object:19901} Circle of Imprisonment · {object:673431} Kurothel's Knapsack · {item:281014} Vine-Wrapped Scroll · {area:428} Night Run
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
 	["North from the lake to the satyr camp of {area:430}, just west of {area:2358}: the {object:19901} stands in it, and {object:673431} lies beside it with the {item:281014}.\nCareful: The Felmusk Rogues in {area:428} often go stealthed, and {area:430} has satyr casters."] = "从湖边向北前往{area:2358}西边不远处的{area:430}萨特营地：{object:19901}就在营地里，旁边是{object:673431}，里面有{item:281014}。\n注意：{area:428}的魔草潜行者经常潜行，{area:430}也有萨特施法者。",
 	-- {item:281014} Vine-Wrapped Scroll · {object:673431} Kurothel's Knapsack
 	["{item:281014}, from {object:673431}"] = "{item:281014}，从{object:673431}中获取",
 
-	-- Step 86: Kayneth Stillwind
+	-- Step 87: Kayneth Stillwind
 	-- {npc:3848} Kayneth Stillwind · {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den
 	["Optional: {npc:3848} also offers {quest:1012}, three level 32 druids deep in {area:432}, a cave of quickly respawning, stealthed mobs, and back to her afterwards. It is above your level here: take it only if you are grouped or want the extra XP; the guide doesn't need it."] = "可选：{npc:3848}还提供{quest:1012}，需要到{area:432}深处对付3名32级德鲁伊，之后再回来找她。洞内有潜行怪物，刷新也很快。此任务目前高于路线等级，仅在组队或想多拿经验时接取；主线流程不需要完成。",
 	-- {npc:221269} Maseara Autumnmoon
 	["{npc:221269}, a few steps east"] = "{npc:221269}，在东边几步远",
 
-	-- Step 87: The Dor'Danil Barrow Den's entrance
+	-- Step 88: The Dor'Danil Barrow Den's entrance
 	-- {area:432} The Dor'Danil Barrow Den
 	["{area:432}'s entrance"] = "{area:432}的入口",
 
-	-- Step 88: Insane druids
+	-- Step 89: Insane druids
 	["Insane druids"] = "发狂的德鲁伊",
 	-- {area:432} The Dor'Danil Barrow Den · {npc:3940} Taneel Darkwood · {npc:3941} Uthil Mooncall · {npc:3942} Mavoris Cloudsbreak
 	["The three druids are inside {area:432}, apart from each other: go in at its mouth, south of the Forsaken camp, not over the hill above them. {npc:3940} is in the eastern halls, {npc:3941} deepest down at the north-east end and {npc:3942} at the western end.\nCareful: The den has many mobs that respawn quickly, including stealthed undead and patrols, so extra mobs often join a fight."] = "3名德鲁伊分散在{area:432}内：从被遗忘者营地南面的洞口进入，别从他们上方的山丘翻过去。{npc:3940}在东侧洞厅，{npc:3941}在东北端最深处，{npc:3942}在西端。\n注意：洞内怪物密集、刷新很快，还有潜行亡灵和巡逻队，战斗时容易引来其他敌人。",
@@ -500,19 +502,19 @@ return {
 	-- {npc:3942} Mavoris Cloudsbreak · {area:432} The Dor'Danil Barrow Den
 	["{npc:3942}, inside {area:432}"] = "{npc:3942}，位于{area:432}内部",
 
-	-- Step 90: Night Run
+	-- Step 91: Night Run
 	-- {object:19901} Circle of Imprisonment · {area:428} Night Run
 	["The second {object:19901} lies in the valley of {area:428}, on the way west."] = "第二个{object:19901}在{area:428}的山谷里，就在向西的路上。",
 
-	-- Step 92: Hidden Shrine
+	-- Step 93: Hidden Shrine
 	["The shrine sits on the hill just south-east of the moonwell; follow the winding path up."] = "隐蔽的神龛在月亮井东南方不远处的山丘上；沿蜿蜒的小路上去。",
 
-	-- Step 94: The Howling Vale
+	-- Step 95: The Howling Vale
 	-- {area:419} Howling Vale · {npc:3792} Terrowulf Packlord
 	-- plural, as words: Terrowulf Fleshrippers = {npc:3789} Terrowulf Fleshripper
 	["Take the tunnel into the {area:419}; the tome lies in the ruins at its west end. Careful: Terrowulf Fleshrippers and Shadow Weavers (28-30) stand in tight packs around the tome, and the {npc:3792}, a level 32 rare, walks the vale. Pull the wolves one at a time from the tunnel and let the Packlord pass first."] = "穿过隧道进入{area:419}；书在西端的废墟里。小心：恐狼撕裂者和恐狼影法师（28-30级）在书周围紧密成群，32级稀有怪{npc:3792}在山谷中游走。从隧道里一次引一只狼，先让族长走过去。",
 
-	-- Step 95: Astranaar
+	-- Step 96: Astranaar
 	-- {npc:3691} Raene Wolfrunner · {npc:3961} Maliynn · {npc:3894} Pelturas Whitemoon
 	["{npc:3691} and {npc:3961} are in the inn; {npc:3894} is inside the building just south of it."] = "{npc:3691}和{npc:3961}在旅店内；{npc:3894}在旅店正南方的建筑内。",
 	-- {npc:3961} Maliynn
@@ -520,16 +522,16 @@ return {
 	-- {npc:3894} Pelturas Whitemoon
 	["{npc:3894}, inside the building south of the inn"] = "{npc:3894}，在旅店南侧的建筑内",
 
-	-- Step 96: Raene Wolfrunner
+	-- Step 97: Raene Wolfrunner
 	-- {zone:1440} Ashenvale · {npc:3691} Raene Wolfrunner · {quest:1025} An Aggressive Defense · {npc:3897} Krolg · {quest:1054} Culling the Threat · {npc:3987} Dal Bloodclaw · {area:413} Maestra's Post
 	["Not done on your first {zone:1440} visit? {npc:3691} also has {quest:1025} (the Foulweald, on the way to {npc:3897}) and {quest:1054} ({npc:3987}, on the way back from {area:413})."] = "如果第一次来{zone:1440}时没做，还可以从{npc:3691}接取{quest:1025}（去找{npc:3897}时顺路去污林）和{quest:1054}（从{area:413}回来时顺路打{npc:3987}）。",
 
-	-- Step 97: The Foulweald
+	-- Step 98: The Foulweald
 	["The Foulweald"] = "污林",
 	-- {npc:3897} Krolg · {area:415} Astranaar
 	["On the way south-east to {npc:3897}: the Foulweald furbolgs live in the woods south of the road, south-east of {area:415}. The Den Watcher and the Ursas guard the den."] = "在向东南前往{npc:3897}的途中：污林熊怪住在{area:415}东南、道路南边的树林里。巢穴守望者和熊怪守卫着巢穴。",
 
-	-- Step 98: Mystral Lake
+	-- Step 99: Mystral Lake
 	-- {npc:3885} Sentinel Velene Starstrike · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg · {npc:12759} Tideress
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
 	["{npc:3885} is at {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake, and {npc:12759}, a level 27 water elemental among them, also drops the bracers."] = "{npc:3885}在{area:421}东岸的{area:420}，就在通往{npc:3897}的路北边。污浊的水元素在湖中活动，其中27级的水元素{npc:12759}也会掉落护腕。",
@@ -537,102 +539,102 @@ return {
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
 	["Kill the elementals for 5 Intact Elemental Bracers, then use the {item:5456}"] = "击杀元素获得5个{item:12220}，然后使用{item:5456}",
 
-	-- Step 99: Shandrina
+	-- Step 100: Shandrina
 	-- {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg
-	["{npc:3955} stands at {area:420} on the east shore of {area:421}, on the road down to {npc:3897}."] = "",
+	["{npc:3955} stands at {area:420} on the east shore of {area:421}, on the road down to {npc:3897}."] = "沿路下坡去找{npc:3897}时，会在{area:421}东岸的{area:420}遇到{npc:3955}。",
 	-- {npc:3955} Shandrina · {quest:86757} Slowing the Orc Advance · {npc:3897} Krolg
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
-	["{npc:3955}: {quest:86757}, Horde Grunts and Scouts south-east of {npc:3897}"] = "",
+	["{npc:3955}: {quest:86757}, Horde Grunts and Scouts south-east of {npc:3897}"] = "找{npc:3955}接取{quest:86757}，去{npc:3897}东南方击杀部落步兵和部落斥候",
 
-	-- Step 100: Krolg
+	-- Step 101: Krolg
 	-- {npc:3897} Krolg · {area:421} Mystral Lake · {item:5462} Dartol's Rod of Transformation
 	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. He only speaks to a furbolg, and {item:5462} makes you one."] = "{npc:3897}是一名未受腐化影响的熊怪，坐在{area:421}南面那条路的南侧。他只和熊怪说话，用{item:5462}变成熊怪再去找他。",
 
-	-- Step 101: Ran Bloodtooth
+	-- Step 102: Ran Bloodtooth
 	-- {npc:3696} Ran Bloodtooth · {npc:3897} Krolg
 	["{npc:3696} and his guards camp just east of {npc:3897}.\nCareful: Wolves and spiders roam near the camp and can join a fight. Some of the wolves come in pairs."] = "{npc:3696}和守卫就在{npc:3897}东侧扎营。\n注意：营地附近有游荡的狼和蜘蛛，可能加入战斗；部分狼会两只一起出现。",
 	-- {item:5388} Ran Bloodtooth's Skull · {npc:3696} Ran Bloodtooth
 	["{item:5388}, from {npc:3696}"] = "{item:5388}，击杀{npc:3696}获得",
 
-	-- Step 102: Warsong border camp
-	["Warsong border camp"] = "",
+	-- Step 103: Warsong border camp
+	["Warsong border camp"] = "战歌边境营地",
 	-- {npc:3696} Ran Bloodtooth · {zone:1413} Barrens
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt · Horde Scouts = {npc:11680} Horde Scout
-	["Follow the southern woods east from {npc:3696}: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the {zone:1413} border and drop the swords and daggers."] = "",
+	["Follow the southern woods east from {npc:3696}: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the {zone:1413} border and drop the swords and daggers."] = "从{npc:3696}处沿南边的树林向东走。部落步兵（29至30级）和部落斥候（26至28级）在通往{zone:1413}边境的南路上巡逻，分别掉落剑和匕首。",
 	-- {item:279505} Jagged Orcish Sword
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
-	["{item:279505}, from Horde Grunts"] = "",
+	["{item:279505}, from Horde Grunts"] = "{item:279505}，击杀部落步兵获得",
 	-- {item:279507} Curved Orcish Dagger
 	-- plural, as words: Horde Scouts = {npc:11680} Horde Scout
-	["{item:279507}, from Horde Scouts"] = "",
+	["{item:279507}, from Horde Scouts"] = "{item:279507}，击杀部落斥候获得",
 
-	-- Step 104: Shandrina
+	-- Step 105: Shandrina
 	-- {area:421} Mystral Lake · {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:416} Shrine of Aessina
-	["North past {area:421} to {npc:3955} at {area:420}, then west along the southern hills to the {area:416}."] = "",
+	["North past {area:421} to {npc:3955} at {area:420}, then west along the southern hills to the {area:416}."] = "向北经过{area:421}，到{area:420}找{npc:3955}，再沿南边的山丘向西前往{area:416}。",
 
-	-- Step 105: Melyria and Illiyana
+	-- Step 106: Melyria and Illiyana
 	-- {npc:3897} Krolg · {area:416} Shrine of Aessina · {npc:3901} Illiyana
 	["West from {npc:3897} along the southern hills to the {area:416}: Melyria and {npc:3901} stand together by it."] = "从{npc:3897}沿南面山丘向西前往{area:416}：哨兵梅丽瑞亚·霜影和{npc:3901}一起站在旁边。",
 
-	-- Step 106: Illiyana
+	-- Step 107: Illiyana
 	-- {npc:3901} Illiyana
 	["{npc:3901} stands beside Melyria."] = "{npc:3901}站在梅莉瑞亚旁边。",
 	-- {npc:3901} Illiyana · {item:5461} Branch of Cenarius
 	["{npc:3901}: the {item:5461}"] = "{npc:3901}：{item:5461}",
 
-	-- Step 107: The Branch of Cenarius, taken alone
+	-- Step 108: The Branch of Cenarius, taken alone
 	-- {quest:1031} The Branch of Cenarius
 	["{quest:1031}, taken alone"] = "{quest:1031}，单人接取",
 	-- {quest:1031} The Branch of Cenarius · {npc:4619} Geltharis
 	["Not grouped? {quest:1031} ({npc:4619}, 32) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "没有组队？{quest:1031}（{npc:4619}，32级）在当前等级需要组队：放弃它，路线之后不会再回来做。",
 
-	-- Step 108: Insane Druids, taken alone
+	-- Step 109: Insane Druids, taken alone
 	-- {quest:1012} Insane Druids
 	["{quest:1012}, taken alone"] = "{quest:1012}，单人接取",
 	-- {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den
 	["Not grouped? {quest:1012} (the {area:432}) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "没有组队？{quest:1012}（{area:432}）在当前等级需要组队：放弃它，路线之后不会再回来做。",
 
-	-- Step 109: Delgren the Purifier
+	-- Step 110: Delgren the Purifier
 	-- {npc:3663} Delgren the Purifier · {quest:967} The Tower of Althalaxx · {zone:1439} Darkshore
 	["{npc:3663}: {quest:967}, if you still carry it from {zone:1439}"] = "{npc:3663}：{quest:967}，如果你还带着从{zone:1439}拿来的任务",
 
-	-- Step 110: Delgren the Purifier
+	-- Step 111: Delgren the Purifier
 	-- {area:413} Maestra's Post
 	["North to {area:413}."] = "向北前往{area:413}。",
 	-- {npc:3661} Balthule Shadowstrike · {area:442} Auberdine
-	["For {npc:3661} north of {area:442}, right off your flight back"] = "",
+	["For {npc:3661} north of {area:442}, right off your flight back"] = "飞回来后，落地就去找{area:442}北边的{npc:3661}交还",
 
-	-- Step 111: Dal Bloodclaw
+	-- Step 112: Dal Bloodclaw
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3987} Dal Bloodclaw
 	["From {area:413}, east to the Thistlefur camp north of {area:415}: {npc:3987} leads the furbolgs there. Then south to {area:415}.\nCareful: The furbolgs near him usually join in when he is pulled. Killing the ones along his path first lets you fight him alone."] = "从{area:413}向东前往{area:415}北边的蓟皮熊怪营地：{npc:3987}率领那里的熊怪。然后向南前往{area:415}。\n注意：拉他时附近的熊怪通常会一起加入战斗。先清掉他路线上的熊怪，就能单独对付他。",
 
-	-- Step 112: Astranaar
+	-- Step 113: Astranaar
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3691} Raene Wolfrunner
 	["Back east along the road from {area:413} to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "从{area:413}沿路向东返回{area:415}。{npc:3691}在旅店里，飞行管理员在镇子西端。",
 
-	-- Step 113: Fly to Auberdine
+	-- Step 114: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "飞往{area:442}",
 	-- {area:415} Astranaar
 	["{area:415} flight master"] = "{area:415}的飞行管理员",
 
-	-- Step 114: Balthule Shadowstrike
+	-- Step 115: Balthule Shadowstrike
 	-- {area:442} Auberdine · {npc:3661} Balthule Shadowstrike · {area:444} Tower of Althalaxx
-	["Head north-east up the road from {area:442} to {npc:3661} outside the {area:444}."] = "",
+	["Head north-east up the road from {area:442} to {npc:3661} outside the {area:444}."] = "从{area:442}沿路向东北走，去{area:444}外找{npc:3661}。",
 	-- {npc:3660} Athrikus Narassin
-	["{npc:3660} stands inside the tower right beside him"] = "",
+	["{npc:3660} stands inside the tower right beside him"] = "{npc:3660}就在他旁边那座塔里",
 
-	-- Step 115: The Tower of Althalaxx
+	-- Step 116: The Tower of Althalaxx
 	-- {area:444} Tower of Althalaxx · {npc:3660} Athrikus Narassin · {npc:3661} Balthule Shadowstrike
-	["Clear into the {area:444} for {npc:3660} (31) and take his head back to {npc:3661} outside."] = "",
+	["Clear into the {area:444} for {npc:3660} (31) and take his head back to {npc:3661} outside."] = "一路清怪进入{area:444}，击杀{npc:3660}（31级），把他的头颅带回去交给塔外的{npc:3661}。",
 	-- {npc:3663} Delgren the Purifier · {area:413} Maestra's Post · {zone:1440} Ashenvale
-	["For {npc:3663} at {area:413} on your next {zone:1440} visit: keep it"] = "",
+	["For {npc:3663} at {area:413} on your next {zone:1440} visit: keep it"] = "先留着，下次去{zone:1440}时交给{area:413}的{npc:3663}",
 
-	-- Step 117: Caitlin Grassman
+	-- Step 118: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman
 	["Off the boat, {npc:1480} stands beside Menethil's inn, on the way to the flight master."] = "下船后，{npc:1480}站在米奈希尔的旅店旁，就在去飞行管理员的路上。",
 
-	-- Step 118: Fly to Ironforge
+	-- Step 119: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "飞往{area:1537}",
 	-- {npc:1571} Shellei Brondir
@@ -640,94 +642,94 @@ return {
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "{area:150}的飞行管理员",
 
-	-- Step 120: High Explorer Magellas
+	-- Step 121: High Explorer Magellas
 	-- {quest:98824} Prehistoric Prism · {npc:5387} High Explorer Magellas · {object:32356} Hall of Explorers · {object:32372} Great Forge
 	["{quest:98824}: {npc:5387} stands in the {object:32356}, north-east of the {object:32372}."] = "{quest:98824}：{npc:5387}在{object:32356}，位于{object:32372}东北方。",
 
-	-- Step 121: Ironforge priests
+	-- Step 122: Ironforge priests
 	-- {zone:1455} Ironforge
 	["{zone:1455} priests"] = "{zone:1455}的牧师",
 	-- {npc:11406} High Priest Rohan · {npc:258785} High Priestess Mims · {object:32386} Hall of Mysteries · {object:32362} Mystic Ward
 	["{npc:11406} and {npc:258785} are in the {object:32386}, in the {object:32362}."] = "{npc:11406}和{npc:258785}在{object:32362}的{object:32386}。",
 
-	-- Step 122: Sara Balloo
+	-- Step 123: Sara Balloo
 	-- {area:880} Thandol Span · {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["Sully Balloo's letter, from the {area:880}: {npc:2695} takes it here in {zone:1455}."] = "从{area:880}拿到的苏利·巴鲁的信，在{zone:1455}交给{npc:2695}。",
 	-- {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["{npc:2695}: for King Magni, on the same {zone:1455} stop"] = "{npc:2695}：交给国王麦格尼·铜须，在同一次{zone:1455}行程中",
 
-	-- Step 123: King Magni Bronzebeard
+	-- Step 124: King Magni Bronzebeard
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
 	["{npc:2784} holds court in the {object:171709}."] = "{npc:2784}在{object:171709}理政。",
 	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
-	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
+	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "在{zone:1455}向{npc:2784}接任务，交给隔壁的{npc:2790}",
 
-	-- Step 124: Grand Mason Marblesten
+	-- Step 125: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward · {item:4521} Alterac Granite · {area:271} Southshore · {zone:1417} Arathi Highlands
-	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road out of {area:271} in the {zone:1417} guide."] = "",
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road out of {area:271} in the {zone:1417} guide."] = "{npc:2790}在平民区，靠近{object:32362}入口。按{zone:1417}指南走时，出{area:271}的路上就能找到他要的{item:4521}。",
 	-- {npc:2790} Grand Mason Marblesten · {zone:1416} Alterac Mountains
-	["{npc:2790}: keep it for the {zone:1416} trip in 30-40/05"] = "",
+	["{npc:2790}: keep it for the {zone:1416} trip in 30-40/05"] = "找{npc:2790}接取，等按指南30-40/05去{zone:1416}时再做",
 
-	-- Step 125: Tram to Stormwind
+	-- Step 126: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "乘地铁前往{zone:1453}",
 
-	-- Step 126: Baros Alexston
+	-- Step 127: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square
 	["{npc:1646} stands in the {object:2098}."] = "{npc:1646}站在{object:2098}。",
 	-- {npc:1646} Baros Alexston · {quest:97914} Expanding Horizons · {npc:3649} Thundris Windweaver
 	["{npc:1646}: {quest:97914}, {npc:3649}'s letter, if you still carry it"] = "{npc:1646}：{quest:97914}，{npc:3649}的信，如果你还带着",
 
-	-- Step 127: Grimand Elmore
+	-- Step 128: Grimand Elmore
 	-- {object:28027} Dwarven District · {npc:1416} Grimand Elmore
 	["The tram comes in at the {object:28027}: {npc:1416} works at the forge there."] = "地铁在{object:28027}停靠，{npc:1416}就在那里的铁匠铺干活。",
 	-- {npc:1416} Grimand Elmore · {quest:322} Blessed Arm · {npc:1217} Glorin Steelbrow
 	["{npc:1416}: {quest:322}, from {npc:1217} in Menethil"] = "找{npc:1416}交{quest:322}，任务是在米奈希尔的{npc:1217}处接的。",
 
-	-- Step 128: Cathedral of Light
+	-- Step 129: Cathedral of Light
 	["Cathedral of Light"] = "光明大教堂",
 	-- {area:2257} Deeprun Tram · {object:171524} Tinker Town · {zone:1453} Stormwind · {object:28027} Dwarven District · {object:2098} Cathedral Square
 	["Take the {area:2257} from {object:171524} to {zone:1453}'s {object:28027}, then walk to the {object:2098}."] = "从{object:171524}乘{area:2257}前往{zone:1453}的{object:28027}，然后步行到{object:2098}。",
 	-- {npc:4982} Thomas
 	["{npc:4982}, in the Cathedral of Light"] = "{npc:4982}，在光明大教堂",
 
-	-- Step 129: Archbishop Benedictus
+	-- Step 130: Archbishop Benedictus
 	-- {quest:293} Cleansing the Eye · {npc:1217} Glorin Steelbrow · {npc:1284} Archbishop Benedictus
 	["{quest:293}, from {npc:1217} in Menethil: {npc:1284} stands in the Cathedral of Light."] = "{quest:293}是在米奈希尔的{npc:1217}处接的，去光明大教堂找{npc:1284}。",
 
-	-- Step 130: Stormwind Keep
+	-- Step 131: Stormwind Keep
 	-- {quest:337} An Old History Book · {zone:1431} Duskwood
 	["Only if you looted {quest:337} in {zone:1431}"] = "仅当你在{zone:1431}拾取了{quest:337}",
 
-	-- Step 131: Lord Grayson Shadowbreaker
+	-- Step 132: Lord Grayson Shadowbreaker
 	-- {npc:928} Lord Grayson Shadowbreaker
 	["Back to the Cathedral of Light: {npc:928} stands inside."] = "回到光明大教堂：{npc:928}站在里面。",
 	-- {npc:2228} Lieutenant Farren Orinelle · {area:271} Southshore
 	["For {npc:2228} in {area:271}: keep it"] = "交给{area:271}的{npc:2228}：先留着",
 
-	-- Step 132: Warden Thelwater
+	-- Step 133: Warden Thelwater
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square
 	["For your {area:717} run: {npc:1719} keeps the {area:717}'s gate, south of the {object:2098}."] = "为{area:717}之行做准备：{npc:1719}看守着{area:717}的大门，位于{object:2098}南边。",
 
-	-- Step 133: Warden Thelwater
+	-- Step 134: Warden Thelwater
 	-- {npc:1719} Warden Thelwater · {quest:389} Bazil Thredd · {npc:1646} Baros Alexston
 	["{npc:1719}: {quest:389}, from {npc:1646}"] = "{npc:1719}：{quest:389}，来自{npc:1646}",
 
-	-- Step 135: Stockade
+	-- Step 136: Stockade
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square · {npc:1663} Dextren Ward · {quest:389} Bazil Thredd
 	["{area:717} is a dungeon for a group of five, about levels 23 to 29, and a run takes under an hour. Its gate is {npc:1719}'s, south of the {object:2098}.\nInside: the Defias prisoners, convicts and insurgents for Thelwater, {npc:1663}'s hand for Millstipe, and {quest:389} at the far end."] = "{area:717}是适合23-29级左右五人小队的地下城，打一次不到一小时。大门由{npc:1719}看守，位于{object:2098}南边。\n副本内：塞尔沃特要的迪菲亚囚犯、罪犯和叛乱者，米尔斯迪普要的{npc:1663}的手，以及最深处的{quest:389}。",
 
-	-- Step 136: Warden Thelwater
+	-- Step 137: Warden Thelwater
 	-- {npc:1719} Warden Thelwater
 	["{npc:1719}, at the gate"] = "{npc:1719}，在大门处",
 
-	-- Step 138: Jorgen and Elling Trias
+	-- Step 139: Jorgen and Elling Trias
 	-- {npc:4959} Jorgen · {npc:482} Elling Trias
 	["{npc:4959} and {npc:482}"] = "{npc:4959}和{npc:482}",
 	-- {npc:482} Elling Trias · {object:2096} Trade District
 	["{npc:482}, the cheese shop in the {object:2096}"] = "{npc:482}，在{object:2096}的奶酪店",
 
-	-- Step 139: Trade District
+	-- Step 140: Trade District
 	-- {area:42} Darkshire
 	["Next: fly to {area:42}."] = "下一步：飞往{area:42}。",
 

@@ -859,7 +859,9 @@ function Pins.MinimapPinSize(p, layerScale, zoomK, sizeK)
 	return size
 end
 
-local function showTooltip(owner, p)
+-- layer: the pin's layer (its name goes to Hooks.PinLines' callbacks, which add
+-- their lines after the pin's own).
+local function showTooltip(owner, p, layer)
 	local tip = p and p.tooltip
 	if not tip then return end
 	GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
@@ -868,6 +870,8 @@ local function showTooltip(owner, p)
 	else
 		GameTooltip:SetText(tostring(tip))
 	end
+	local H = ns.Hooks
+	if H and H.PinTooltip then H.PinTooltip(GameTooltip, layer and layer.name, p) end
 	if ns.Theme then ns.Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end
@@ -1437,7 +1441,7 @@ do
 		f:EnableMouse(true)
 		f:SetScript("OnEnter", function(self)
 			mousePin = self
-			showTooltip(self, self.data.pin)
+			showTooltip(self, self.data.pin, self.data.layer)
 		end)
 		f:SetScript("OnLeave", function(self)
 			if mousePin == self then mousePin = nil end
@@ -1927,7 +1931,7 @@ do
 				unhover()
 				if f then
 					hovered, hoveredPin = f, p
-					showTooltip(f, p)
+					showTooltip(f, p, f.data.layer)
 				end
 			end
 		end
@@ -2420,7 +2424,7 @@ local function acquireMinimap()
 	if not f then
 		f = ns.CreateFrameUnder("Frame", nil, Pins.MinimapFace())
 		buildLook(f)
-		f:SetScript("OnEnter", function(self) showTooltip(self, self.pin) end)
+		f:SetScript("OnEnter", function(self) showTooltip(self, self.pin, self.layer) end)
 		f:SetScript("OnLeave", function() GameTooltip:Hide() end)
 		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self, true) end)
 	end

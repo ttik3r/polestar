@@ -1880,6 +1880,19 @@ local function arrowFirst(from)
 	return false
 end
 
+-- A creature to use a quest item on before looting an object. Keep these
+-- separate from droppers so they never affect farming or loot estimates.
+TL.collectTargets = {
+	[4726] = { item = 12283, npc = 7047, name = "Black Broodling" }, -- Draco-Incarcinatrix (#6172)
+}
+
+-- Dungeon Set 2 banners and braziers list summoning triggers as sources.
+-- The separate kill goals name the bosses players can target.
+TL.summonTriggers = {
+	[16044] = true, [16045] = true, [16046] = true,
+	[16047] = true, [16048] = true, [16079] = true,
+}
+
 -- The mobs of one open kill, collect or use goal (view gv, raw rg) into the
 -- goal newGoal started last. qdb: Polestar.QuestDB when it is loaded.
 local function addGoalNames(gv, rg, qdb)
@@ -1904,11 +1917,19 @@ local function addGoalNames(gv, rg, qdb)
 	if gv.t == "use" then
 		-- The creatures the item works on: those the quest's objective credits
 		-- (Kodo Roundup's Aged, Dying and Ancient Kodos, #1614).
-		for i = 1, type(src) == "table" and #src or 0 do addSource(src[i], rg) end
+		for i = 1, type(src) == "table" and #src or 0 do
+			local e = src[i]
+			if type(e) == "table" and not TL.summonTriggers[e.npc] then addSource(e, rg) end
+		end
 		return
 	end
 	-- The item a row shows, in the client's language where Polestar.Names has it.
 	TL.item = (N and N.Item and N.Item(gv.item or rg.item)) or gv.itemName or rg.itemName
+	local target = TL.collectTargets[gv.quest or rg.quest]
+	if target and target.item == (gv.item or rg.item) then
+		addName((N and N.Npc(target.npc)) or target.name, target.npc)
+		return
+	end
 	-- The mobs the arrow leads to come first: the farm spot the engine
 	-- chose (`collect … nearest`), then the guide's own sources for this
 	-- point (`fromNpcs`). The item's droppers follow, and stand alone for
@@ -2149,7 +2170,7 @@ end
 -- only a kill goal's first name, its own NPC, carries one (addGoalNames), and
 -- a goal's left-over names come after the one placed.
 TL.goalOf, TL.more, TL.moreMark = {}, {}, {}
-TL.all, TL.allRaw, TL.toTake, TL.sigParts, TL.sigInfo, TL.stepSideParts = {}, {}, {}, {}, {}, {}
+TL.all, TL.allRaw, TL.toTake, TL.toComplete, TL.sigParts, TL.sigInfo, TL.stepSideParts = {}, {}, {}, {}, {}, {}, {}
 TL.macroOrder, TL.macroLines, TL.EMPTY = {}, {}, {}
 TL.macroPool, TL.macroPoolSeen = {}, {}
 TL.macroPrefix, TL.macroCmds, TL.macroTargets = {}, {}, {}
@@ -2554,12 +2575,17 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	-- give nothing yet, and the giver the arrow leads to is named instead
 	-- (#5222: at Muigin, the button named the Bloodpetal mobs before Muigin
 	-- and Larion was taken).
-	local toTake
+	local toTake, toComplete
 	for g = 1, own do
 		local gv = goals[g]
-		if gv.t == "accept" and gv.quest and QoL.Open(gv) then
-			if not toTake then toTake = wipe(TL.toTake) end
-			toTake[gv.quest] = true
+		if QoL.Open(gv) and gv.quest then
+			if gv.t == "accept" then
+				if not toTake then toTake = wipe(TL.toTake) end
+				toTake[gv.quest] = true
+			elseif not NPC_VERBS[gv.t] then
+				if not toComplete then toComplete = wipe(TL.toComplete) end
+				toComplete[gv.quest] = true
+			end
 		end
 	end
 	for g = 1, own do
@@ -2599,7 +2625,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		for g = 1, own do
 			local gv = goals[g]
 			local rg = raws and raws[g] or gv
-			if QoL.Open(gv) and NPC_VERBS[gv.t] then
+			if QoL.Open(gv) and NPC_VERBS[gv.t] and not (gv.t == "turnin" and toComplete and gv.quest and toComplete[gv.quest]) then
 				newGoal(gv.t, stepIndex, g)
 				local id = gv.npc or rg.npc
 				addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
@@ -2742,7 +2768,9 @@ end
 -- Gadgetzan) is no unit you can assist, and /cleartarget then /targetexact
 -- have made the target that NPC. In a fight the target is not cleared, so
 -- only one you cannot attack is marked, never the mob you are fighting.
-local MARK_UNIT = { mob = "[@target,harm,nodead]", npc = "[@target,exists,nodead,nocombat][@target,noharm,nodead]" }
+-- The marker command defaults to the current target. Use that space for
+-- exists so a miss cannot try to mark an empty target or shorten the list.
+local MARK_UNIT = { mob = "[@target,harm,nodead]", npc = "[@target,exists,nodead,nocombat][exists,noharm,nodead]" }
 local MARK_KEY = { mob = "qol.markMob", npc = "qol.markNpc" }
 local MARK_DEFAULT = { mob = 8, npc = 1 }
 local OTHER = { mob = "npc", npc = "mob" }
@@ -2831,7 +2859,7 @@ function Buttons.MarkLine(kind) return markLine(kind, MARK_UNIT[kind]) end
 -- while marking is off or not allowed; one kind's line alone while the other
 -- is set to no icon.
 function Buttons.MixedMarkLines()
-	local mob, npc = Buttons.MarkLine("mob"), markLine("npc", "[@target,noharm,nodead]")
+	local mob, npc = Buttons.MarkLine("mob"), markLine("npc", "[exists,noharm,nodead]")
 	if mob and npc then return mob .. "\n" .. npc end
 	return mob or npc
 end
@@ -3467,8 +3495,8 @@ do
 		for _, unit in ipairs(FACE_UNITS) do
 			local exists = UnitExists(unit)
 			if not secret(exists) and exists then
-				local dead, player, name = UnitIsDead(unit), UnitIsPlayer(unit), UnitName(unit)
-				if not (secret(dead) or secret(player) or secret(name)) and not dead and not player
+				local dead, player, owned, name = UnitIsDead(unit), UnitIsPlayer(unit), UnitPlayerControlled and UnitPlayerControlled(unit) or false, UnitName(unit)
+				if not (secret(dead) or secret(player) or secret(owned) or secret(name)) and not dead and not player and not owned
 					and name and not closeByName[name] then
 					closeByName[name] = unit
 				end
@@ -4525,7 +4553,8 @@ local function seeUnit(unit)
 	-- The plate's look, or the list's colours (beside the list the plate is off).
 	if not (b and (target.list[1] or (b.aList and b.aList[1])) and (QoL.On("targetPlate") or not simple())) then return end
 	local C = ns.Compat
-	if not C.Readable(UnitExists and UnitExists(unit)) or C.Readable(UnitIsPlayer and UnitIsPlayer(unit)) ~= false then return end
+	if not C.Readable(UnitExists and UnitExists(unit)) or C.Readable(UnitIsPlayer and UnitIsPlayer(unit)) ~= false
+		or (UnitPlayerControlled and C.Readable(UnitPlayerControlled(unit))) then return end
 	local name = C.Readable(UnitName and UnitName(unit))
 	if not name or not (listed(target.list, name) or listed(b.aList, name)) then return end
 	local changed = false

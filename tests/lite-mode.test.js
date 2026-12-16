@@ -39,7 +39,7 @@ test('defaults to Full Mode, switches cleanly via API and slash commands, and pr
 		local inLite = Polestar.LiteMode() and Polestar.Mode() == "lite"
 		local qolOffInLite = not Polestar.QoL.On("oldRanks") and not Polestar.QoL.On("levelUpSpells")
 			and not Polestar.QoL.On("targetButton") and not Polestar.QoL.On("itemButton")
-			and not Polestar.QoL.On("ridingReminder") and not Polestar.QoL.On("trainerPanel")
+			and not Polestar.QoL.On("ridingReminder")
 			and not Polestar.QoL.On("rewardHighlight") and not Polestar.QoL.On("wearOffer")
 
 		Polestar.RunCommand("full")
@@ -312,14 +312,33 @@ test('Settings exposes Mode on Setup > General, trims non-Lite pages/sections in
 			modeRow.psMode.Cards[2]:Click("LeftButton")
 			local litePages = visiblePages()
 
-			-- Guide page in Lite Mode has no Dynamic Questing, Level pace, or Step errands
+			-- Guide page in Lite Mode keeps Dynamic Questing (without vendor reminders or step key)
+			-- while hiding Level pace and Step errands
 			UI.ShowOptions("guide")
 			local guideBannerLink = O.view and O.view.XLink and O.view.XLink:IsShown() and O.view.XLink.psTarget and O.view.XLink.psTarget.page
-			local guideHasWhileHere = false
+			local guideHasDynamic = false
+			local guideHasHiddenSections = false
+			local guideDynamicKeys = {}
+			local flights = {}
 			for _, t in ipairs(K.shownTabs(O.page)) do
 				for _, s in ipairs(t.sections) do
-					if K.sectionShown(s) and (s.name == "Dynamic Questing" or s.name == "Level pace" or s.name == "Step errands") then
-						guideHasWhileHere = true
+					if K.sectionShown(s) then
+						if s.name == "Dynamic Questing" then
+							guideHasDynamic = true
+							if s.toggle and K.available(s.toggle) and s.toggle.key then guideDynamicKeys[s.toggle.key] = true end
+							for _, c in ipairs(s.controls) do
+								if K.available(c) and c.key then guideDynamicKeys[c.key] = true end
+								for _, sub in ipairs(c.children or {}) do
+									if K.available(sub) and sub.key then guideDynamicKeys[sub.key] = true end
+								end
+							end
+						elseif s.name == "Routes" then
+							for _, c in ipairs(s.controls) do
+								if c.key and K.available(c) then flights[c.key] = true end
+							end
+						elseif s.name == "Level pace" or s.name == "Step errands" then
+							guideHasHiddenSections = true
+						end
 					end
 				end
 			end
@@ -373,7 +392,10 @@ test('Settings exposes Mode on Setup > General, trims non-Lite pages/sections in
 				fullHasQol = fullPages.qualityoflife == true,
 				litePages = litePages,
 				guideBannerLink = guideBannerLink,
-				guideHasWhileHere = guideHasWhileHere,
+				guideHasDynamic = guideHasDynamic,
+				guideHasHiddenSections = guideHasHiddenSections,
+				guideDynamicKeys = guideDynamicKeys,
+				flights = flights,
 				dungeonsAliasPage = dungeonsAliasPage,
 				discoveryKeys = discoveryKeys,
 				foundMode = foundMode,
@@ -398,7 +420,19 @@ test('Settings exposes Mode on Setup > General, trims non-Lite pages/sections in
 	assert.equal(out.discoveryKeys['alts.enabled'], undefined, 'Characters stays hidden on Discovery in Lite Mode');
 	assert.equal(out.discoveryKeys['rares.enabled'], undefined, 'Rares stays hidden on Discovery in Lite Mode');
 	assert.equal(out.guideBannerLink, 'language', 'Guide page links to Setup > General in Lite Mode');
-	assert.equal(out.guideHasWhileHere, false, 'Dynamic Questing / Level pace / Step errands hidden on Guide in Lite Mode');
+	assert.equal(out.guideHasDynamic, true, 'Dynamic Questing section stays visible on Guide in Lite Mode');
+	assert.equal(out.guideHasHiddenSections, false, 'Level pace / Step errands stay hidden on Guide in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHere'], true, 'behavior.whileHere available in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereSound'], true, 'behavior.whileHereSound available in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereToast'], true, 'behavior.whileHereToast available in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereVendors'], undefined, 'sell/repair reminders toggle hidden in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereSellSlots'], undefined, 'sell slot threshold hidden in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereRepairPercent'], undefined, 'repair threshold hidden in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereGather'], undefined, 'gathering spots toggle hidden in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereOtherTabs'], undefined, 'other-guide items toggle hidden in Lite Mode');
+	assert.equal(out.guideDynamicKeys['behavior.whileHereStepKey'], undefined, 'step keybind target toggle hidden in Lite Mode');
+	assert.equal(out.flights['qol.flightHighlight'], true, 'Lite players can adjust the flight marker');
+	assert.equal(out.flights['qol.flightAutoTake'], undefined, 'flight automation stays hidden');
 	assert.equal(out.foundMode, true, 'Settings search finds ui.mode');
 	assert.equal(out.foundDungeons, true, 'Settings search finds dungeons.enabled in Lite Mode');
 	assert.equal(out.foundRares, false, 'Settings search hides rares.enabled in Lite Mode');
@@ -680,4 +714,122 @@ test('Dungeons, Attunements and Dungeon Run tracking work end-to-end in Lite Mod
 	assert.equal(out.attuneListCount, 1, 'Attunements UI lists attunements in Lite Mode');
 	assert.equal(out.runKeyInLite, 'molten-core', 'Dungeons.Run tracks active instance in Lite Mode');
 	assert.equal(out.runKeyWhenOff, undefined, 'Dungeons.Run clears when dungeons.enabled is turned off');
+});
+
+test('Dynamic Questing works in Lite Mode (suggestions and toast) while sell and repair vendor reminders stay off', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: [{ name: 'Polestar', files: ALL }],
+		script: `
+			local w = stub.world
+			w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+			w.moveTo(1429, 50.0, 50.0)
+			w.setLevel(10)
+			w.onQuest(9001, { { text = "Kobold Worker slain: 0/5", type = "monster", required = 5, fulfilled = 0 } }, "Kobold Camp Cleanup")
+			w.onQuest(9002, { { text = "Wolf Paw: 0/8", type = "item", required = 8, fulfilled = 0 } }, "Wolves Across the Border")
+			Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+			Polestar.Set("behavior.suggestFrom", "test")
+			Polestar.RegisterGuide({
+				id = "test/lite-here", pack = "test", title = "Leveling", category = "Leveling", minLevel = 1, maxLevel = 60,
+				steps = {
+					{ goals = { { t = "turnin", quest = 9002, title = "Wolves Across the Border", npc = 241, npcName = "Deputy Willem", map = 1429, x = 80.0, y = 50.0 } } },
+					{ goals = { { t = "kill", quest = 9001, target = "Kobold Worker", npc = 257, count = 5, map = 1429, x = 50.2, y = 50.0,
+						spots = { { x = 50.2, y = 50.0, r = 10, n = 1 } } } } },
+				},
+			})
+			Polestar.RegisterGuide({
+				id = "test/lite-cook", pack = "test", title = "Cooking", category = "Professions", minLevel = 1, maxLevel = 60,
+				steps = {
+					{ goals = { { t = "collect", item = 769, count = 4, target = "Chunk of Boar Meat", map = 1429, x = 50.1, y = 50.0,
+						spots = { { x = 50.1, y = 50.0, r = 10, n = 1 } } } } },
+				},
+			})
+			stub.login()
+
+			-- Stub nearby repair vendor, gathering node, and second tab item right beside the player
+			local vc, vx, vy = Polestar.Compat.MapToWorld(1429, 50.1, 50.0)
+			Polestar.Nav = Polestar.Nav or {}
+			Polestar.Nav.nearby = Polestar.Nav.nearby or {}
+			Polestar.Nav.nearby.PlacesOn = function(kind, c)
+				return { { npc = 1234, name = "Brother Danil", map = 1429, x = 50.1, y = 50.0, c = vc, wx = vx, wy = vy } }
+			end
+			Polestar.Gather = Polestar.Gather or {}
+			Polestar.Gather.KindsOn = function(c) return { 1618 } end
+			Polestar.Gather.Kind = function(k) return { id = k, name = "Peacebloom", line = 182 } end
+			Polestar.Gather.Nearest = function(c, px, py, r, ok)
+				if ok and not ok(1618, 1) then return nil end
+				return 1618, 5, 1429, 50.1, 50.0, nil, vx, vy, 1
+			end
+			Polestar.QoL = Polestar.QoL or {}
+			Polestar.QoL.Space = { Count = function() return 0, 16 end }
+			GetInventoryItemDurability = function(slot) if slot == 5 then return 10, 100 end end
+
+			Polestar.SetLiteMode(true)
+			Polestar.Set("behavior.whileHere", true)
+			Polestar.Set("behavior.whileHereVendors", true)
+			Polestar.Set("behavior.whileHereGather", true)
+			Polestar.Set("behavior.whileHereOtherTabs", true)
+			Polestar.Set("behavior.whileHereToast", true)
+			Polestar.Set("behavior.whileHerePopups", true)
+			Polestar.Set("ui.shown", false)
+
+			stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
+			local E = Polestar.Engine
+			E.OpenTab("test/lite-cook", true)
+			E.OpenTab("test/lite-here", true)
+			for _ = 1, 4 do stub.advance(0.6) end
+
+			local liteList = E.GetWhileHereList()
+			local liteHasQuest, liteHasExtra = false, false
+			for _, v in ipairs(liteList) do
+				if v.quest == 9001 then liteHasQuest = true end
+				if v.here == "sell" or v.here == "repair" or v.here == "rune" or v.here == "gather" or v.here == "tab" then liteHasExtra = true end
+			end
+			local toastShownInLite = Polestar.UI.WhileHereToast.frame and Polestar.UI.WhileHereToast.frame:IsShown() or false
+			local liteState = E.WhileHereState()
+
+			-- Switching to Full Mode enables extra helpers; switching back to Lite Mode drops them while keeping quest lines
+			Polestar.SetLiteMode(false)
+			for _ = 1, 4 do stub.advance(0.6) end
+			local fullHasVendor, fullHasGather = false, false
+			for _, v in ipairs(E.GetWhileHereList()) do
+				if v.here == "sell" or v.here == "repair" or v.here == "rune" then fullHasVendor = true end
+				if v.here == "gather" then fullHasGather = true end
+			end
+
+			Polestar.SetLiteMode(true)
+			for _ = 1, 4 do stub.advance(0.6) end
+			local backLiteHasQuest, backLiteHasExtra = false, false
+			for _, v in ipairs(E.GetWhileHereList()) do
+				if v.quest == 9001 then backLiteHasQuest = true end
+				if v.here == "sell" or v.here == "repair" or v.here == "rune" or v.here == "gather" or v.here == "tab" then backLiteHasExtra = true end
+			end
+
+			-- Turning Dynamic Questing off in Lite Mode clears suggestions
+			Polestar.Set("behavior.whileHere", false)
+			stub.advance(0.6)
+			local offCount = #E.GetWhileHereList()
+
+			emit({
+				liteHasQuest = liteHasQuest,
+				liteHasExtra = liteHasExtra,
+				toastShownInLite = toastShownInLite,
+				fullHasVendor = fullHasVendor,
+				fullHasGather = fullHasGather,
+				backLiteHasQuest = backLiteHasQuest,
+				backLiteHasExtra = backLiteHasExtra,
+				offCount = offCount,
+				liteWhy = liteState.why or false,
+				liteCands = liteState.candidates or -1,
+			})
+		`,
+	}).emitted;
+	assert.equal(out.liteHasQuest, true, `Dynamic Questing quest suggestions appear in Lite Mode (cands=${out.liteCands}, why=${out.liteWhy})`);
+	assert.equal(out.liteHasExtra, false, 'sell/repair, gathering spots, and other-tab items stay off in Lite Mode');
+	assert.equal(out.toastShownInLite, true, 'While-you\'re-here toast shows in Lite Mode when guide window is hidden');
+	assert.equal(out.fullHasVendor, true, 'sell/repair vendor reminders still appear in Full Mode');
+	assert.equal(out.fullHasGather, true, 'gathering spots still appear in Full Mode');
+	assert.equal(out.backLiteHasQuest, true, 'quest suggestions survive switching back to Lite Mode');
+	assert.equal(out.backLiteHasExtra, false, 'extra helpers clear when switching back to Lite Mode');
+	assert.equal(out.offCount, 0, 'turning behavior.whileHere off clears suggestions in Lite Mode');
 });

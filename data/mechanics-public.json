@@ -976,6 +976,18 @@
 			],
 			"note": "What the Wind Carries (6566, the Horde's Onyxia chain): its one objective, Thrall's Tale, is met by listening to Thrall. Source: the game's quest text ('Listen to Thrall'); Forever's quest data places the objective at Thrall in Grommash Hold."
 		},
+		"5862": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "talk",
+					"target": { "type": "npc", "id": 11872 },
+					"fact": "Talk to Myranda the Hag and choose the gossip option to apply the Scarlet Illusion.",
+					"confidence": "high"
+				}
+			],
+			"note": "Scarlet Subterfuge (5862): apply the Scarlet Illusion through Myranda the Hag's gossip option before continuing. Source: the player's report of the in-game quest flow."
+		},
 		"6570": {
 			"steps": [
 				{
@@ -1243,11 +1255,12 @@
 		},
 		"7067": {
 			"steps": [
+				{ "n": 1, "action": "accept", "target": { "type": "npc", "id": 13717 }, "fact": "Centaur Pariah patrols the road south of Mannoroc Coven in southern Desolace (around 42,84 to 52,87); walk east or west along the road to meet him.", "place": { "map": 1443, "x": 46.7, "y": 86.7, "f": "l" }, "confidence": "high" },
 				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 13718 }, "item": { "id": 17757 }, "fact": "Kill the Nameless Prophet in Maraudon's outer caves first, for the Amulet of Spirits: it drops only while you have the quest.", "place": { "map": 1443, "x": 28.1, "y": 63, "f": "e" }, "confidence": "high" },
 				{ "n": 3, "action": "use-item", "item": { "id": 17757 }, "fact": "Use the amulet on each Khan's spirit: the spirit then fights you and drops its gem. The first, second and third Khans' spirits are in the outer caves; the fourth and fifth Khans, Maraudos and Veng, are inside Maraudon.", "confidence": "high" },
 				{ "n": 5, "action": "use-item", "item": { "id": 17761 }, "fact": "With all five gems and the amulet in your bags, use one of the gems: it joins them into the Amulet of Union.", "confidence": "high" }
 			],
-			"note": "The Pariah's Instructions (7067): the Amulet of Union is made, never dropped, from the five Khans' gems and the Amulet of Spirits (the game's data: spell 21957, Create Amulet of Union, with those six reagents, cast from a gem). Our data has the Amulet of Spirits drop from the Nameless Prophet (13718) in the outer caves, the first three gems from the Khans' spirits there (12240, 12239, 12241) and the fourth and fifth from Maraudos and Veng inside the instance. The pick-up guide listed the gems before the amulet and said nothing on how they are had (a player's report on Discord, 0.4.3.1)."
+			"note": "The Pariah's Instructions (7067): Centaur Pariah (13717) patrols the road south of Mannoroc Coven in southern Desolace (spawn 50.4,86.6, recorded encounters along 41.8..51.9, median 46.7,86.7; confirmed in game on #5567, #5668, #5835, #6209, #6341). The Amulet of Union is made, never dropped, from the five Khans' gems and the Amulet of Spirits (the game's data: spell 21957, Create Amulet of Union, with those six reagents, cast from a gem). Our data has the Amulet of Spirits drop from the Nameless Prophet (13718) in the outer caves, the first three gems from the Khans' spirits there (12240, 12239, 12241) and the fourth and fifth from Maraudos and Veng inside the instance. The pick-up guide listed the gems before the amulet and said nothing on how they are had (a player's report on Discord, 0.4.3.1)."
 		},
 		"7029": {
 			"steps": [
@@ -1343,6 +1356,34 @@
 				}
 			],
 			"note": "Dreadsteed of Xoroth (7631, Warlocks): the summoning with the Black Lodestone (18629) is its spell 23061 (the client's item effect table), which takes a Soul Shard (6265) as its reagent (the client's spell reagent table), and no objective names the shard. Step 50 names it so Lookup's guides have it in the bags first (#4351's sweep); its number leaves the server's own steps 1-5 as they are."
+		},
+		"84318": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 228620 },
+					"raises": { "type": "npc", "id": 228619 },
+					"place": { "map": 1423, "x": 23.0, "y": 73.5, "f": "l" },
+					"fact": "Kill a Slack-Jawed Ghoul near the Undercroft in south-western Eastern Plaguelands to make Orthas appear and offer the quest.",
+					"confidence": "high"
+				}
+			],
+			"note": "Oi! (84318, start of Orthas's Paladin chain in Eastern Plaguelands leading into Oh No Ye Don't! 84319 and A Wee Bit O' Necromancy 84330): Orthas (228619) is not standing there until a Slack-Jawed Ghoul (228620) near the Undercroft is killed. Source: players' in-game recordings meeting Orthas near the Undercroft among the Slack-Jawed Ghouls and the reporter's in-game confirmation on #5298."
+		},
+		"84330": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "accept",
+					"target": { "type": "npc", "id": 228620 },
+					"raises": { "type": "npc", "id": 228619 },
+					"place": { "map": 1423, "x": 23.0, "y": 73.5, "f": "l" },
+					"fact": "Kill a Slack-Jawed Ghoul near the Undercroft in south-western Eastern Plaguelands to make Orthas appear (or summon him with Orthas' Favorite Gold Tooth from earlier in his chain).",
+					"confidence": "high"
+				}
+			],
+			"note": "A Wee Bit O' Necromancy (84330): third quest in Orthas's (228619) Paladin chain after Oi! (84318) and Oh No Ye Don't! (84319). Orthas appears when you kill a Slack-Jawed Ghoul (228620) near the Undercroft in south-western Eastern Plaguelands (or via Orthas' Favorite Gold Tooth 227687 given by 84318). Source: players' in-game recordings and the reporter's in-game confirmation on #5298."
 		},
 		"99258": {
 			"kinds": [
@@ -1452,6 +1493,30 @@
 				{ "n": 1, "action": "collect", "target": { "type": "object", "id": 164958 }, "item": 11315, "count": 3, "fact": "Bloodpetal Sprouts is Muigin's follow-up to Haze of Evil: pick three Bloodpetal Sprouts from the small sprout plants on the ground around Un'Goro Crater, then bring them to Muigin at Marshal's Refuge. He takes them in one talk, so the quest never shows in your log.", "confidence": "high" }
 			],
 			"note": "Bloodpetal Sprouts (4144) is a hand-in at one talk with Muigin (9119), never in the log (quests.json `direct`). Source: players' in-game recordings to 2026-12-06: 32 people handed it in, none accepted it first; the sprouts come from the Bloodpetal Sprout object (164958) in the data. The hand-in guide's collect step said nothing about what the sprouts are for (#5408)."
+		},
+		"5845": {
+			"steps": [
+				{ "n": 1, "action": "collect-object", "target": { "type": "object", "id": 177264 }, "item": 14625, "count": 1, "fact": "The Symbol of Lost Honor is not dropped by anything: it lies on the floor of the lake by Northdale. Swim down and click it to pick it up, and watch for the trolls around the village on the shore.", "confidence": "medium" }
+			],
+			"note": "Of Lost Honor (5845): the Symbol of Lost Honor (14625) comes only from the object of the same name (177264, 100% in the data), which the data places at Eastern Plaguelands 62.53,26.81, and the Alliance and Horde 50-60 guides both send the player under the lake's water for it. Player report #6231 asked for the step to say how it is picked up."
+		},
+		"5781": {
+			"steps": [
+				{ "n": 1, "action": "interact", "fact": "Click the loose dirt mound in the Undercroft to call up Mercutio Filthgorger (57). Four non-elite adds come with him and walk to the grave instead of appearing on the spot: clear the ghouls nearby first and come ready for a real fight.", "confidence": "medium" }
+			],
+			"note": "Of Forgotten Memories (5781): Taelan's Hammer drops from Mercutio Filthgorger (11886), who has to be called up first. Source: the Alliance 50-60 guide's own Undercroft step (the dirt mound, the four non-elite adds that walk to the grave) and player report #6226, which asked for the warning. The Lookup guide's kill line said nothing about the mound or the adds."
+		},
+		"94481": {
+			"kinds": [
+				{ "kind": "use-item-on-mob", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "use-item-on-mob", "item": 265066, "npcs": [256749] }
+			],
+			"steps": [
+				{ "n": 1, "action": "use-item", "target": { "type": "npc", "id": 256749 }, "item": 265066, "count": 8, "fact": "Feed the Rog'mar Trainees at the training grounds with Gorg's Hearty Stew: use it on each trainee, don't kill them.", "confidence": "high" }
+			],
+			"note": "A Serving of Strength (94481): the quest's own text is 'Feed 8 Rog'mar Trainees at the training grounds.' and Gorg gives the Hearty Stew (265066) as its start item; the Horde Riverglades guide already has the player use the stew on the trainees (256749). The objective is a kill of the trainee in the data, so the tooltip and the Lookup line read 'Kill Rog'mar Trainee'. Player report #6232."
 		}
 	}
 }

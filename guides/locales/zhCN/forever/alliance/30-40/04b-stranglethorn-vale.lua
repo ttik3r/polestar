@@ -17,9 +17,9 @@ return {
 
 	-- Step 2: Kimberly Grant
 	-- {npc:11827} Kimberly Grant · {object:28027} Dwarven District · {object:2096} Trade District · {zone:1453} Stormwind
-	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "",
+	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "{npc:11827}在{zone:1453}靠近{object:28027}和{object:2096}的那一侧。",
 	-- {npc:11827} Kimberly Grant · {quest:98156} Packaged Pristine Pelts · {area:489} Thalanaar
-	["{npc:11827}: {quest:98156} from {area:489}"] = "",
+	["{npc:11827}: {quest:98156} from {area:489}"] = "向{npc:11827}交还在{area:489}接的{quest:98156}",
 
 	-- Step 3: Class training
 	["Class training"] = "职业训练",
@@ -101,7 +101,7 @@ return {
 
 	-- Step 14: Water Elementals
 	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "",
+	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "从岸边向西南游到闹鬼的小岛，次级水元素（36-37级）会从岛周围的水里冒出来。一次只引一只。",
 
 	-- Step 15: Sin'Dall on the raptor hill
 	-- {npc:729} Sin'Dall
@@ -118,7 +118,7 @@ return {
 	-- {quest:187} Tiger Mastery · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
 	-- was: ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "从废墟向东，到奈辛瓦里营地西南的山丘附近猎杀鞭尾迅猛龙。如果已接{quest:187}、至少36级，又看到{npc:729}（37级）落单，可以现在打她拿爪子，也可以留到下次再打。"
-	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
+	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "从海岸向东，到奈辛瓦里营地西南边的山丘附近猎杀鞭尾迅猛龙。如果已接{quest:187}，且已达到36级，遇到落单的{npc:729}（37级）时，可以现在就击杀她拿爪子，也可以留到下次再来。",
 
 	-- Step 17: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
@@ -170,7 +170,7 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks"] = "{npc:4631}，在码头上",
 	-- {npc:4631} Wharfmaster Lozgil · {quest:1180} Goblin Sponsorship · {area:392} Ratchet
-	["{npc:4631}: {quest:1180} from {area:392}"] = "",
+	["{npc:4631}: {quest:1180} from {area:392}"] = "向{npc:4631}交还在{area:392}接的{quest:1180}",
 	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
 	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "{npc:4631}：带给酒馆楼上的{npc:2496}",
 

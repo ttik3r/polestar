@@ -47,7 +47,8 @@ return {
 	-- Step 6: Horde Warbringer (30-39)
 	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {area:321} Hammerfall · {zone:1459} Alterac Valley · {zone:2524} Darkspear Islands
 	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. You can carry at most 30 {zone:2524} marks."] = "",
-	["Darkspear Islands Marks of Honor: play games"] = "Marcas de honor de las islas Lanza Negra: juega partidas",
+	-- {zone:2524} Darkspear Islands
+	["Queue for the {zone:2524} battleground: earn 3 Darkspear Islands Marks of Honor"] = "",
 
 	-- Step 7: Horde Warbringer (40-49)
 	-- {npc:15350} Horde Warbringer · {quest:98889} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
@@ -189,6 +190,7 @@ return {
 	["{npc:263569}: Exalted rewards"] = "{npc:263569}: recompensas de Exaltado",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Darkspear Islands Marks of Honor: play games"] = "Marcas de honor de las islas Lanza Negra: juega partidas",
 	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275273} (200) and a new first mark quest (150)."] = "De Neutral a Amistoso son 3000 de reputación. Forever no dijo cuánto paga una partida por sí sola; lo seguro son los 100 del General de brigada por cada 3 marcas, que es una victoria, así que como mucho 30 victorias desde Neutral, aun sin contar la reputación propia de las partidas. Cada tramo nuevo (40, 50, 60) trae una nueva primera victoria para {npc:275273} (200) y una nueva primera misión de marcas (150).",
 	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275276} (200) and a new first mark quest (150)."] = "De Neutral a Amistoso son 3000 de reputación. Forever no dijo cuánto paga una partida por sí sola; lo seguro son los 100 del Belisario por cada 3 marcas, que es una victoria, así que como mucho 30 victorias desde Neutral, aun sin contar la reputación propia de las partidas. Cada tramo nuevo (40, 50, 60) trae una nueva primera victoria para {npc:275276} (200) y una nueva primera misión de marcas (150).",
 	-- ["Revered to Exalted is 21000 reputation, half the climb. Revered opens the weapons for levels 28, 38, 48 and 58: {item:271924} (two-handed axe), {item:271928} (dagger), {item:271936} and {item:271932} (off-hand), 1g44s to 37g15s."] = "De Reverenciado a Exaltado son 21000 de reputación, la mitad de la subida. Reverenciado abre las armas para los niveles 28, 38, 48 y 58: {item:271924} (hacha de dos manos), {item:271928} (daga), {item:271936} y {item:271932} (mano izquierda), de 1g44s a 37g15s.",

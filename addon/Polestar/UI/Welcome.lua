@@ -3325,6 +3325,7 @@ function WEL._render(from)
 	for key, P in pairs(F.pages) do
 		if key == current then
 			P:Show()
+			if F:IsShown() and Theme.RetextOnce then Theme.RetextOnce(P) end
 			P.Hero:SetAlpha(1)
 			if animate then
 				Anim.To(P, "alpha", 0, 1, Anim.BASE, "out")

@@ -14,7 +14,7 @@ return {
 	["Each robot starts with a distress beacon that mobs in its zone drop, about one kill in 40 to 100 in Classic's data. In {zone:1444} the best are the Coast Crawl Snapclaws and Deepseers (levels 43-45) on the {area:1108} and the Sprite Dragons (47-48), about 2.5%; ogres, harpies, naga and Grimtotems drop it about 1%. You can loot it from level 40."] = "每个机器人的任务都始于一枚求救信号器，由所在地区的怪物掉落，经典版数据中的概率约为40到100只出一个。{zone:1444}最适合刷的是{area:1108}的海滩利爪龙虾人和海滩龙虾人先知（43-45级），以及精龙（47-48级），掉率约2.5%；食人魔、鹰身人、纳迦和恐怖图腾的掉率约为1%。40级起就能拾取。",
 	-- {area:1108} Forgotten Coast
 	-- plural, as words: Coast Crawl Snapclaws = {npc:5327} Coast Crawl Snapclaw
-	["Coast Crawl Snapclaws and Deepseers, {area:1108}"] = "",
+	["Coast Crawl Snapclaws and Deepseers, {area:1108}"] = "{area:1108}的海滩利爪龙虾人和海滩龙虾人先知",
 
 	-- Step 2: OOX-22/FE's beacon
 	["OOX-22/FE's beacon"] = "OOX-22/FE定位器",
@@ -23,7 +23,7 @@ return {
 
 	-- Step 3: Find OOX-22/FE!
 	-- {area:1105} Feral Scar Vale
-	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes."] = "",
+	["OOX-22/FE sits in a cave near {area:1105}, among yetis and apes."] = "OOX-22/FE在{area:1105}附近的山洞里，周围有雪人和猩猩。",
 
 	-- Step 4: Rescue OOX-22/FE
 	["Rescue OOX-22/FE"] = "营救自动导航机器人OOX-22/FE",
@@ -36,10 +36,10 @@ return {
 	["{item:8623} in {zone:1446}"] = "{zone:1446}的{item:8623}",
 	-- {zone:1446} Tanaris · {area:981} Gaping Chasm · {area:1336} Lost Rigger Cove
 	-- plural, as words: Living Storms = {npc:9397} Living Storm
-	["{zone:1446} mobs drop OOX-17/TN's beacon about one kill in 80 to 200. Hazzali silithids (47-50, up to 1.2%) and Living Storms (47-49, 3%) around the {area:981} are dense and sit right beside the robot; Southsea pirates in {area:1336} (44-45, about 0.5-0.6%) are an easier alternative at lower levels. You can loot it from level 43."] = "",
+	["{zone:1446} mobs drop OOX-17/TN's beacon about one kill in 80 to 200. Hazzali silithids (47-50, up to 1.2%) and Living Storms (47-49, 3%) around the {area:981} are dense and sit right beside the robot; Southsea pirates in {area:1336} (44-45, about 0.5-0.6%) are an easier alternative at lower levels. You can loot it from level 43."] = "在{zone:1446}大约每击杀80到200只怪就能捡到1个OOX-17/TN定位器。{area:981}周围的哈扎里异种蝎（47-50级，掉率最高1.2%）和活风暴（47-49级，掉率3%）分布密集，离机器人也很近。等级较低时，去{area:1336}打南海海盗（44-45级，掉率约0.5%-0.6%）更轻松。43级起可拾取定位器。",
 	-- {zone:1446} Tanaris
 	-- plural, as words: Living Storms = {npc:9397} Living Storm
-	["Hazzali silithids and Living Storms, south-central {zone:1446}"] = "",
+	["Hazzali silithids and Living Storms, south-central {zone:1446}"] = "{zone:1446}中南部的哈扎里异种蝎和活风暴",
 
 	-- Step 6: OOX-17/TN's beacon
 	["OOX-17/TN's beacon"] = "OOX-17/TN定位器",
@@ -48,7 +48,7 @@ return {
 
 	-- Step 7: Find OOX-17/TN!
 	-- {area:981} Gaping Chasm · {zone:1446} Tanaris
-	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}."] = "",
+	["OOX-17/TN stands in the hills near the {area:981} in south-east {zone:1446}."] = "OOX-17/TN在{zone:1446}东南部、{area:981}附近的山丘上。",
 
 	-- Step 8: Rescue OOX-17/TN
 	["Rescue OOX-17/TN"] = "营救自动导航机器人OOX-17/TN",
@@ -61,9 +61,9 @@ return {
 	["{item:8704} in the {zone:1425}"] = "{zone:1425}的{item:8704}",
 	-- {zone:1425} Hinterlands · {area:352} Zun'watha
 	-- was: ["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Silvermane wolves, owlbeasts, Highvale elves, Witherbark and Vilebranch trolls. You can loot it from level 43."] = "{zone:1425} 的大多数怪物约每击杀100只掉落一次 OOX-09/HL 的定位器，包括银鬃狼、枭兽、高原 精灵、枯木巨魔和邪枝巨魔。43级起可拾取。"
-	["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Witherbark trolls at {area:352}, Silvermane wolves, owlbeasts, Highvale elves and Vilebranch trolls. You can loot it from level 43."] = "",
+	["Most {zone:1425} mobs drop OOX-09/HL's beacon about once in 100 kills: Witherbark trolls at {area:352}, Silvermane wolves, owlbeasts, Highvale elves and Vilebranch trolls. You can loot it from level 43."] = "{zone:1425}的大多数怪物都会掉落OOX-09/HL定位器，平均约每100只掉1个。可以打{area:352}的枯木巨魔，也可以打银鬃狼、枭兽、高原精灵和邪枝巨魔。43级起可拾取。",
 	-- {area:352} Zun'watha
-	["Witherbark trolls and Silvermane wolves, {area:352}"] = "",
+	["Witherbark trolls and Silvermane wolves, {area:352}"] = "{area:352}的枯木巨魔和银鬃狼",
 
 	-- Step 10: OOX-09/HL's beacon
 	["OOX-09/HL's beacon"] = "OOX-09/HL定位器",
@@ -72,7 +72,7 @@ return {
 
 	-- Step 11: Find OOX-09/HL!
 	-- {area:351} Skulk Rock
-	["OOX-09/HL waits on the largest island of the lake west of {area:351}."] = "",
+	["OOX-09/HL waits on the largest island of the lake west of {area:351}."] = "{area:351}西边有个湖，OOX-09/HL就在湖中最大的岛上。",
 
 	-- Step 12: Rescue OOX-09/HL
 	["Rescue OOX-09/HL"] = "营救自动导航机器人OOX-09/HL",

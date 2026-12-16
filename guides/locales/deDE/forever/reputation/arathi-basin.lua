@@ -21,9 +21,13 @@ return {
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "{npc:15351}: drei Abzeichen, 100",
 
-	-- Step 2: Arathi Basin
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
 	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:14984}, drei für den Brigadegeneral. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst.",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "Greife das Banner der Mine an",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "Greife das Banner von {area:3422} an",
@@ -48,7 +52,8 @@ return {
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "Auf Stufe 60 und Freundlich bittet {npc:14983} dein Team, vier Basen gleichzeitig zu halten: 200 Ruf, einmalig. Sie schaltet {quest:8115} für Ehrfürchtig frei.",
-	["four bases held at once"] = "vier Basen gleichzeitig gehalten",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "Der Bund von Arathor auf Wohlwollend",
@@ -80,7 +85,8 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "Bei Ehrfürchtig bittet {npc:14983} dein Team, alle fünf Basen gleichzeitig zu halten. Das zahlt 200 Ruf und den {item:20132}, der nur so zu bekommen ist.",
-	["all five bases held at once"] = "alle fünf Basen gleichzeitig gehalten",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
@@ -90,7 +96,7 @@ return {
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "{npc:15350}: drei Abzeichen, 100",
 
-	-- Step 12: Arathi Basin
+	-- Step 12: Arathi Basin (battleground)
 	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:15022}, drei für den Kriegshetzer. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst.",
 	["Assault the Stables banner"] = "Greife das Banner der Ställe an",
@@ -151,6 +157,8 @@ return {
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15350} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Spiel weiter {zone:1461}. An Wochenenden mit „Zu den Waffen: {zone:1461}“ nimmt {npc:15350} in den Hauptstädten drei Ehrenabzeichen des Arathibeckens für zusätzlichen Ruf an.",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15351} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Spiel weiter {zone:1461}. An Wochenenden mit „Zu den Waffen: {zone:1461}“ nimmt {npc:15351} in den Hauptstädten drei Ehrenabzeichen des Arathibeckens für zusätzlichen Ruf an.",
 	-- ["Keep playing {zone:1461}; wins with many bases held pay the most."] = "Spiel weiter {zone:1461}; Siege mit vielen gehaltenen Stützpunkten bringen am meisten.",
+	-- ["all five bases held at once"] = "alle fünf Basen gleichzeitig gehalten",
+	-- ["four bases held at once"] = "vier Basen gleichzeitig gehalten",
 	-- ["{faction:509} fights for {zone:1461} from {area:320}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:509} kämpft von {area:320} aus um {zone:1461}. Der Ruf kommt vom Schlachtfeld: Die Ressourcen, die dein Team sammelt, bringen allen Ruf, also bringt es mehr, mehr Stützpunkte länger zu halten. Melde dich bei einem beliebigen Kampfmeister an. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["{faction:510} fight for {zone:1461} from {area:321}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:510} kämpfen von {area:321} aus um {zone:1461}. Der Ruf kommt vom Schlachtfeld: Die Ressourcen, die dein Team sammelt, bringen allen Ruf, also bringt es mehr, mehr Stützpunkte länger zu halten. Melde dich bei einem beliebigen Kampfmeister an. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["{npc:14983}'s The Battle for {zone:1461}! (assault every base) and Control Four Bases / Control Five Bases are one-time quests; {npc:14984} beside him takes Arathi Resource Crates."] = "Die Schlacht um das {zone:1461}! von {npc:14983} (greif jeden Stützpunkt an) und Kontrolliert vier Stützpunkte / Kontrolliert fünf Stützpunkte sind einmalige Quests; {npc:14984} neben ihm nimmt Arathivorratskisten an.",

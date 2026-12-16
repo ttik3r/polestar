@@ -283,6 +283,8 @@ local function arrowLine()
 		if own then line = line .. SEP .. L["your own waypoint"] end
 		local pos = where(t.map, t.x, t.y, t.f)
 		if pos then line = line .. (own and " " or SEP) .. pos end
+		local trip = own and N.Trip and N.Trip()
+		if trip and trip.npc and trip.npc.id then line = line .. SEP .. "npc " .. tostring(trip.npc.id) end
 	end
 	return cut(line)
 end
@@ -405,10 +407,14 @@ local function whileHereLine()
 	local E = ns.Engine
 	local st = E and E.WhileHereState and E.WhileHereState()
 	if not st then return nil end
-	local function step(s)
-		-- The Engine's VENDOR_STEP (a sell or repair reminder), GATHER_STEP (a gathering spot line) and FLY_STEP (a
-		-- "Learn the flight path" line).
-		if type(s) == "number" and s < 1 then return s == -4 and "sell or repair" or s == -3 and "gathering spot" or "flight path" end
+	local function step(s, h)
+		-- The Engine's VENDOR_STEP (a sell or repair reminder), GATHER_STEP (a gathering spot line),
+		-- FLY_STEP (a "Learn the flight path" line), TAB_STEP (an other tab's item line) and DUNGEON_STEP.
+		if type(s) == "number" and s < 1 then
+			if h == "tab" then return "other tab" end
+			if h == "take" and s == -5 then return "dungeon" end
+			return s == -4 and "sell or repair" or s == -3 and "gathering spot" or "flight path"
+		end
 		return ("step %s (guide %d)"):format(tostring((E.StepNumber(s))), s)
 	end
 	if not st.on then return cut((L["While here: %s"]):format("off")) end
@@ -416,7 +422,7 @@ local function whileHereLine()
 	if st.shown then
 		local lines = {}
 		for i, v in ipairs(st.shown) do
-			lines[i] = table.concat({ plain(v.text or "?"), ("quest %s"):format(tostring(v.quest)), step(v.step), ("%d yd"):format(v.yards or 0) }, SEP)
+			lines[i] = table.concat({ plain(v.text or "?"), ("quest %s"):format(tostring(v.quest)), step(v.step, v.here), ("%d yd"):format(v.yards or 0) }, SEP)
 		end
 		parts[1] = table.concat(lines, "; ")
 	else
@@ -428,7 +434,7 @@ local function whileHereLine()
 	if not st.shown then
 		local n = st.nearest
 		local why = st.why or "?"
-		parts[#parts + 1] = n and ("nearest quest %s, %s, %d yd%s%s: %s"):format(tostring(n.quest), step(n.step), n.yards,
+		parts[#parts + 1] = n and ("nearest quest %s, %s, %d yd%s%s: %s"):format(tostring(n.quest), step(n.step, n.here), n.yards,
 			n.detour and (", %d s out of the way"):format(n.detour) or "", n.seen and ", its mob in sight" or "", why) or why
 	end
 	-- Longer than the other lines (LINE_MAX): what shows and why all count.

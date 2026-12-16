@@ -699,7 +699,7 @@ local SPECS = {
 			-- left side) and follows the layout when it changes.
 			get = function()
 				local s = ns.GetStored("guideWindow.tabStyle")
-				return s == nil and "default" or s
+				return (s == nil or s == ns.GetDefault("guideWindow.tabStyle")) and "default" or s
 			end,
 			set = function(v)
 				ns.Set("guideWindow.tabStyle", v ~= "default" and v or nil)

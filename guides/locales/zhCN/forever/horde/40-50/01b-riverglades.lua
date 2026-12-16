@@ -96,7 +96,11 @@ return {
 	-- Step 17: The lions
 	["The lions"] = "狮子",
 	-- {area:16743} Rog'mar · {npc:263315} Ombassa · {npc:263380} Ghostmaw · {npc:257079} Cavalry Scout Alturin
-	["The Wildplains lions roam the plains south-east of {area:16743}. Stay along this eastern loop away from {npc:263315} (41, elite) around 59.6,53.2, {npc:263380} along the river, and {npc:257079} to the north-west."] = "",
+	["The Wildplains lions roam the plains south-east of {area:16743}. Stay along this eastern loop away from {npc:263315} (41, elite) around 59.6,53.2, {npc:263380} along the river, and {npc:257079} to the north-west."] = "狂野平原狮群出没在{area:16743}东南边的平原上。沿东侧这条路线绕一圈，避开59.6,53.2附近的{npc:263315}（41级精英）、河边的{npc:263380}和西北边的{npc:257079}。",
+
+	-- Step 18: Ombassa
+	-- {npc:263315} Ombassa · {item:271779} Tallstrider Call
+	["{npc:263315} only appears when called with the {item:271779} at the clearing."] = "",
 
 	-- Step 20: Neza Bloodsnout's elites
 	-- {npc:258031} Neza Bloodsnout
@@ -131,8 +135,7 @@ return {
 	-- {area:16743} Rog'mar · {area:117} Grom'gol Base Camp · {zone:1444} Feralas · {npc:263190} Tan'jani · {npc:256418} Krom'rosh · {npc:256655} Gorg · {npc:256657} Kreza Darkthorn · {npc:258031} Neza Bloodsnout
 	["Ride back to {area:16743} (keep your Hearthstone at {area:117} for the {zone:1444} guide): {npc:263190} on the fort's west side first, then {npc:256418}, {npc:256655} by the cook fire, {npc:256657} and {npc:258031} on your way east through the fort."] = "",
 	-- {npc:263190} Tan'jani · {quest:95033} On the Other Side · {npc:8115} Witch Doctor Uzer'i · {area:1099} Camp Mojache · {zone:1444} Feralas
-	-- was: ["{npc:263190}: {quest:95033}, for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "{npc:263190}：{quest:95033}，在{zone:1444}指南中交给{area:1099}的{npc:8115}"
-	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "",
+	["{npc:263190}: {quest:95033} (min level 40), for {npc:8115} at {area:1099} in the {zone:1444} guide"] = "向{npc:263190}接取“{quest:95033}”（至少40级），按{zone:1444}指南到达{area:1099}时交给{npc:8115}",
 	-- {npc:256655} Gorg
 	["{npc:256655}, by the cook fire"] = "{npc:256655}，在篝火旁",
 	-- {quest:93976} The Goblin Trader · {npc:255897} Friz Frazzlespark · {area:16727} Powderfuse Port
@@ -204,7 +207,7 @@ return {
 
 	-- Step 43: Armory of Sunnyglade
 	-- {area:16723} Sunnyglade · {item:278868} Tremayne Family Blacksmithing Techniques · {npc:5819} Mirelle Tremayne · {zone:1458} Undercity
-	["Just west of the ritual circles in {area:16723}'s forge: recover the {item:278868} for {npc:5819} in {zone:1458}."] = "",
+	["Just west of the ritual circles in {area:16723}'s forge: recover the {item:278868} for {npc:5819} in {zone:1458}."] = "在{area:16723}的铁匠铺里，到仪式法阵西边替{zone:1458}的{npc:5819}找回{item:278868}。",
 
 	-- Step 45: Twilight No More!
 	-- {npc:256899} Chogg'Zac · {area:16723} Sunnyglade · {npc:260931} Clubtoe · {quest:95420} Land of Giants · {npc:255829} Clugfist · {quest:94668} Bloodmaster's Ring · {area:16726} Bolder'ok · {npc:258570} Da'grosh
@@ -219,7 +222,7 @@ return {
 
 	-- Step 48: Gelinda Coppergleam
 	-- {area:16723} Sunnyglade · {npc:262399} Gelinda Coppergleam
-	["South-west from {area:16723} into the Cinderscale dragonkin's hollow: {npc:262399}, a prospector who deals with both sides, camps by its mouth."] = "",
+	["South-west from {area:16723} into the Cinderscale dragonkin's hollow: {npc:262399}, a prospector who deals with both sides, camps by its mouth."] = "从{area:16723}向西南进入烬鳞龙人的山坳。{npc:262399}是位与双方阵营都有往来的勘察员，就在入口旁扎营。",
 
 	-- Step 49: The Cinderscale hollow
 	["The Cinderscale hollow"] = "烬鳞洼地",
@@ -341,17 +344,17 @@ return {
 	-- Step 71: The murlocs, south-west
 	["The murlocs, south-west"] = "西南边的鱼人",
 	-- {npc:257001} Old Rot-Chum · {quest:95260} Terrors From the Deep · {npc:260231} Argo Brinewhistle
-	["South-west along the shore from the port: the saltwater murlocs camp along this northern stretch of the beach — stay along this loop clear of {npc:257001} (42, elite) patrolling south-east around 77,73. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "",
+	["South-west along the shore from the port: the saltwater murlocs camp along this northern stretch of the beach — stay along this loop clear of {npc:257001} (42, elite) patrolling south-east around 77,73. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "从港口沿海岸向西南走，咸水鱼人在这片海滩的北段扎营。沿这条路线绕一圈，避开在东南边77,73附近巡逻的{npc:257001}（42级精英）。途中路旁撑着一张彩绘毛皮，点击可接取“{quest:95260}”，回码头交给{npc:260231}。",
 
 	-- Step 72: The sand crawlers, south-west
-	["The sand crawlers, south-west"] = "",
+	["The sand crawlers, south-west"] = "西南海滩的沙行蟹",
 	-- {npc:257001} Old Rot-Chum · {npc:257861} Admiral Lamora
-	["Work the sand crawlers along this stretch of the south-west beach before heading back to port — clear of {npc:257001} to the south and {npc:257861} north of the docks."] = "",
+	["Work the sand crawlers along this stretch of the south-west beach before heading back to port — clear of {npc:257001} to the south and {npc:257861} north of the docks."] = "返回港口前，先沿西南海滩的这一段击杀沙行蟹。避开南边的{npc:257001}和码头北边的{npc:257861}。",
 
 	-- Step 74: Back through the port
 	["Back through the port"] = "返回穿过港口",
 	-- {npc:259962} Fimbo Greasemitz
-	["Back north along the shore: hand in the murlocs, the hide, and {npc:259962}'s Taste of the Sea on the docks on your way north."] = "",
+	["Back north along the shore: hand in the murlocs, the hide, and {npc:259962}'s Taste of the Sea on the docks on your way north."] = "沿海岸向北返回，经过码头时，把鱼人任务、彩绘毛皮任务和{npc:259962}的“海之味”一起交了。",
 	-- {quest:95261} It Takes Guts
 	["{quest:95261}: the beasts' entrails come as you go; the mushrooms grow on the ridge west of the pirates"] = "{quest:95261}：野兽内脏顺路收集；蘑菇长在海盗营地西边的山脊上",
 
@@ -360,11 +363,11 @@ return {
 	["{item:268632} as you go"] = "顺路收集{item:268632}",
 	-- {zone:2548} Riverglades · {item:268632} Beast Entrails · {npc:260231} Argo Brinewhistle · {npc:257001} Old Rot-Chum · {npc:263380} Ghostmaw
 	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}: work the Young Paletusks and Plains Prowlers along the ridge west of the pirates (72.4,39.9 to 73.0,41.0).\nCareful: {npc:257001} (elite, 42) wanders the south shore and {npc:263380} (elite, 42) the river: take your beasts away from them."] = "",
+	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}: work the Young Paletusks and Plains Prowlers along the ridge west of the pirates (72.4,39.9 to 73.0,41.0).\nCareful: {npc:257001} (elite, 42) wanders the south shore and {npc:263380} (elite, 42) the river: take your beasts away from them."] = "{zone:2548}的大多数野兽都会掉落{npc:260231}需要的{item:268632}。沿海盗营地西边的山脊（72.4,39.9至73.0,41.0）击杀幼年苍牙野猪和原野徘徊狮。\n小心！{npc:257001}（42级精英）在南岸游荡，{npc:263380}（42级精英）在河里游荡，打野兽时离它们远些。",
 
 	-- Step 76: Trapclaw
 	-- {npc:260235} Trapclaw · {npc:259758} Gul'gash
-	["East of the docks among the shore rocks: {npc:260235}, a big crab, scuttles along the outer rocks away from the town guards. {npc:259758}, a rare elite of level 49, roams the coast from the docks north to the pirates' camp: if you see him, keep well away."] = "",
+	["East of the docks among the shore rocks: {npc:260235}, a big crab, scuttles along the outer rocks away from the town guards. {npc:259758}, a rare elite of level 49, roams the coast from the docks north to the pirates' camp: if you see him, keep well away."] = "在码头东边的海岸礁石间，大螃蟹{npc:260235}沿着远离城镇卫兵的外侧礁石爬行。{npc:259758}是49级稀有精英，会沿海岸从码头向北巡逻到海盗营地，看到他就远远绕开。",
 
 	-- Step 77: The Eastsea pirates
 	["The Eastsea pirates"] = "东海海盗",
@@ -373,48 +376,45 @@ return {
 
 	-- Step 78: Powderfuse Port
 	-- {npc:259961} Wharfmaster Whizzbuzz · {zone:1446} Tanaris · {area:16727} Powderfuse Port
-	["Back to the port, from the north pier west through the docks. Leave {npc:259961}'s level 44-45 pirate follow-ups for when the {zone:1446} boat brings you back to {area:16727} later."] = "",
+	["Back to the port, from the north pier west through the docks. Leave {npc:259961}'s level 44-45 pirate follow-ups for when the {zone:1446} boat brings you back to {area:16727} later."] = "从北边的栈桥向西穿过码头，回到港口。{npc:259961}的44-45级海盗后续任务，留到稍后从{zone:1446}乘船返回{area:16727}时再做。",
 	-- {quest:95293} Smuggler's Special · {npc:260390} Captain Bentcoin
 	["{quest:95293}: for {npc:260390} at the pirates' camp"] = "{quest:95293}：交给海盗营地的{npc:260390}",
 
 	-- Step 80: Sweetberries
 	["Sweetberries"] = "甜浆果",
 	-- {npc:257058} Gobam · {item:265808} Sweetberry
-	["North along the coast toward the pirates' camp: {npc:257058}'s {item:265808} bushes grow on the slopes west of the camp."] = "",
+	["North along the coast toward the pirates' camp: {npc:257058}'s {item:265808} bushes grow on the slopes west of the camp."] = "沿海岸向北前往海盗营地。{npc:257058}要的{item:265808}就长在营地西边山坡的灌木上。",
 
 	-- Step 81: Captain Bentcoin
 	-- {npc:260390} Captain Bentcoin · {npc:260391} Captain Haynes · {npc:259758} Gul'gash
-	-- was: ["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him."] = "沿悬崖向东到海盗营地的最远端：{npc:260390}在水边等候，{npc:260391}在他旁边。"
-	["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him. Watch for {npc:259758} on these cliffs."] = "",
+	["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him. Watch for {npc:259758} on these cliffs."] = "沿悬崖向东走到海盗营地尽头，{npc:260390}在水边等着，{npc:260391}就在他身旁。在悬崖上留意{npc:259758}。",
 
 	-- Step 82: Rotflesh Mushrooms
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom
 	["Rotflesh Mushrooms"] = "腐肉蘑菇",
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
-	-- was: ["West from the northern ship, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "从北边那艘船向西爬上山脊：腐肉蘑菇长在岩石间，靠近暮光食人魔的营地。山脊上的成年苍牙野猪也会掉落内脏。"
-	["West from the pirates' camp, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "",
+	["West from the pirates' camp, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "从海盗营地向西登上山脊。腐肉蘑菇长在暮光食人魔营地附近的岩石间，山脊上的成年苍牙野猪也掉落内脏。",
 
 	-- Step 83: Finish the Beast Entrails
 	-- {item:268632} Beast Entrails
 	["Finish the {item:268632}"] = "收集完{item:268632}",
 	-- {item:268632} Beast Entrails · {npc:259758} Gul'gash
 	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
-	["Work the Young Paletusks and Plains Prowlers on this ridge south-east of the mushroom camp to finish {item:268632} safely away from the port bruisers and {npc:259758}."] = "",
+	["Work the Young Paletusks and Plains Prowlers on this ridge south-east of the mushroom camp to finish {item:268632} safely away from the port bruisers and {npc:259758}."] = "在长着蘑菇的营地东南边的这条山脊上击杀幼年苍牙野猪和原野徘徊狮，收齐{item:268632}。这里离港口卫兵和{npc:259758}都很远。",
 
 	-- Step 84: Powderfuse Port
 	-- {npc:255897} Friz Frazzlespark · {area:35} Booty Bay · {area:977} Steamwheedle Port · {npc:260231} Argo Brinewhistle
-	["Down to the port: {npc:255897} has two errands for {area:35} and {area:977}, and {npc:260231} wants the sea monster off the southern shallows."] = "",
+	["Down to the port: {npc:255897} has two errands for {area:35} and {area:977}, and {npc:260231} wants the sea monster off the southern shallows."] = "下山回港口。{npc:255897}有两个任务，分别要你去{area:35}和{area:977}。{npc:260231}则要你对付南边浅滩外的海怪。",
 	-- {npc:255897} Friz Frazzlespark · {quest:95295} I Know a Guy · {npc:3945} Caravaneer Ruzzgot · {area:35} Booty Bay
-	["{npc:255897}: {quest:95295}, for {npc:3945} in {area:35} in the next guide"] = "",
+	["{npc:255897}: {quest:95295}, for {npc:3945} in {area:35} in the next guide"] = "向{npc:255897}接取“{quest:95295}”，按下一篇指南到达{area:35}时交给{npc:3945}",
 	-- {npc:255897} Friz Frazzlespark · {quest:95296} Shipping and Handling · {npc:260405} Wharfmaster Steamfizzle · {area:977} Steamwheedle Port
-	-- was: ["{npc:255897}: {quest:95296}, for {npc:260405} at {area:977} in the {zone:1444} & {zone:1446} guide"] = "{npc:255897}：{quest:95296}，在{zone:1444}和{zone:1446}指南中交给{area:977}的{npc:260405}"
-	["{npc:255897}: {quest:95296}, for {npc:260405} at {area:977} in the next guide"] = "",
+	["{npc:255897}: {quest:95296}, for {npc:260405} at {area:977} in the next guide"] = "向{npc:255897}接取“{quest:95296}”，按下一篇指南到达{area:977}时交给{npc:260405}",
 	-- {quest:95267} The Monster Surfaces · {npc:260244} Monstrous Threshadon
-	["{quest:95267}: summon the {npc:260244} (level 42) in the western shallows south-west of the port"] = "",
+	["{quest:95267}: summon the {npc:260244} (level 42) in the western shallows south-west of the port"] = "“{quest:95267}”：在港口西南方的西侧浅滩召唤{npc:260244}（42级）",
 
 	-- Step 85: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
-	["The {npc:260244} (level 42) surfaces in the western shallows south-west of the port, well clear of {npc:257001} along the eastern shore."] = "",
+	["The {npc:260244} (level 42) surfaces in the western shallows south-west of the port, well clear of {npc:257001} along the eastern shore."] = "{npc:260244}（42级）会在港口西南方的西侧浅滩浮出水面，离东岸的{npc:257001}很远。",
 	-- {item:268633} Sea Monster's Head
 	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}，在你召唤时脱颚龙浮出水面的地方",
 
@@ -466,7 +466,7 @@ return {
 	["The Twilight camps"] = "暮光营地",
 	-- {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg · {npc:258032} Twilight Forgemaster · {item:265821} Twilight Key · {npc:257450} Rog'mar Scout
 	-- plural, as words: Twilight Champions = {npc:256799} Twilight Champion · Twilight Enforcers = {npc:256800} Twilight Enforcer
-	["Work the northern Twilight camp below the mine, well north of {npc:256881} and {npc:256891} (elites, 46) in the fortress and the {npc:258032} (46, rare) to the south. Twilight Champions drop the {item:265821} that frees a captive {npc:257450}. Watch for patrolling Twilight Enforcers (elites, 45)."] = "",
+	["Work the northern Twilight camp below the mine, well north of {npc:256881} and {npc:256891} (elites, 46) in the fortress and the {npc:258032} (46, rare) to the south. Twilight Champions drop the {item:265821} that frees a captive {npc:257450}. Watch for patrolling Twilight Enforcers (elites, 45)."] = "在矿洞下方的北部暮光营地做任务。留在北边，远离要塞里的{npc:256881}和{npc:256891}（均为46级精英），也要避开南边的{npc:258032}（46级稀有）。击杀暮光勇士可获得{item:265821}，用来解救被俘的{npc:257450}。留意巡逻的暮光执行者（45级精英）。",
 	-- plural, as words: Rog'mar Scouts = {npc:257450} Rog'mar Scout
 	["free five captive Rog'mar Scouts"] = "救出五名被俘的洛格玛斥候",
 
@@ -487,33 +487,32 @@ return {
 
 	-- Step 103: Kargath
 	-- {area:3} Badlands · {area:340} Kargath · {npc:1068} Gorn · {npc:2944} Boss Tho'grun
-	-- was: ["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress."] = "穿过{area:3}前往{area:340}，这座部落要塞建在该地区西缘的悬崖上：飞行管理员站在要塞脚下。"
-	["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress, and {npc:1068} inside wants {npc:2944} in the south-western {area:3}."] = "",
+	["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress, and {npc:1068} inside wants {npc:2944} in the south-western {area:3}."] = "穿过{area:3}前往{area:340}。这座部落要塞依山崖而建，位于地图最西边。飞行管理员就在要塞脚下，里面的{npc:1068}要你去{area:3}西南部击杀{npc:2944}。",
 
 	-- Step 104: Lotwil Veriatus
 	-- {npc:2921} Lotwil Veriatus · {npc:2944} Boss Tho'grun
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
-	["East along the road to {npc:2921}: his Greater Rock Elementals (42-44) wait in the same south-western hills as {npc:2944}."] = "",
+	["East along the road to {npc:2921}: his Greater Rock Elementals (42-44) wait in the same south-western hills as {npc:2944}."] = "沿路向东去找{npc:2921}。他要你打的巨型石元素（42-44级）和{npc:2944}都在西南边的山丘一带。",
 
 	-- Step 105: Boss Tho'grun
 	-- {npc:2944} Boss Tho'grun · {area:3} Badlands · {area:342} Camp Boff · {npc:269756} Malevolent Mirage
-	["{npc:2944} (41-42) does not stay in one spot: he walks a long loop across the southern {area:3} with his guards, from {area:342} in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for {npc:269756} (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern {area:3}."] = "",
+	["{npc:2944} (41-42) does not stay in one spot: he walks a long loop across the southern {area:3} with his guards, from {area:342} in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for {npc:269756} (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern {area:3}."] = "{npc:2944}（41-42级）没有固定位置。他带着护卫在{area:3}南部绕大圈巡逻，从西边的{area:342}沿南部走到约61,69，再向北走到约49,49，然后折向西。沿巡逻路线找他，留意在{area:3}南部游荡的{npc:269756}（42级精英）、安纳塞姆斯（45级稀有）和扎里科特（55-56级稀有）。",
 	-- {item:4640} Sign of the Earth · {npc:2944} Boss Tho'grun
-	["{item:4640}, from {npc:2944}"] = "",
+	["{item:4640}, from {npc:2944}"] = "击杀{npc:2944}，拾取{item:4640}",
 
 	-- Step 106: Greater Rock Elementals
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["Greater Rock Elementals"] = "{npc:2736}",
 	-- {npc:2944} Boss Tho'grun
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
-	["Just west of {npc:2944}, Greater Rock Elementals (42-44) roam the western slopes."] = "",
+	["Just west of {npc:2944}, Greater Rock Elementals (42-44) roam the western slopes."] = "巨型石元素（42-44级）就在{npc:2944}西边的山坡上游荡。",
 	-- {item:4628} Bracers of Rock Binding
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
-	["{item:4628}, from Greater Rock Elementals"] = "",
+	["{item:4628}, from Greater Rock Elementals"] = "击杀巨型石元素，拾取{item:4628}",
 
 	-- Step 108: Kargath: Broken Alliances
 	-- {area:340} Kargath · {npc:1068} Gorn · {item:4640} Sign of the Earth · {object:3202} Grom'gol
-	["Back to {area:340}: {npc:1068} takes the {item:4640}, then the next guide flies from {area:340} to {object:3202}."] = "",
+	["Back to {area:340}: {npc:1068} takes the {item:4640}, then the next guide flies from {area:340} to {object:3202}."] = "返回{area:340}，把{item:4640}交给{npc:1068}。下一篇指南会让你从{area:340}飞往{object:3202}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress."] = "穿过{area:3}前往{area:340}，这座部落要塞建在该地区西缘的悬崖上：飞行管理员站在要塞脚下。",

@@ -10,7 +10,7 @@ return {
 	-- {area:2897} Zoram'gar Outpost
 	["Fly to {area:2897}"] = "飞往{area:2897}",
 	-- {area:392} Ratchet · {area:378} Camp Taurajo · {area:2897} Zoram'gar Outpost
-	["From {area:392}'s flight master (or from the Crossroads / {area:378}), fly to {area:2897}."] = "",
+	["From {area:392}'s flight master (or from the Crossroads / {area:378}), fly to {area:2897}."] = "从{area:392}的飞行管理员处飞往{area:2897}，也可以从十字路口或{area:378}出发。",
 
 	-- Step 2: Zoram'gar Outpost
 	-- {npc:12736} Je'neu Sancrea · {npc:12757} Karang Amakkar · {npc:12721} Mitsuwa
@@ -44,7 +44,7 @@ return {
 	-- Step 8: Thistlefur Hold
 	["Thistlefur Hold"] = "蓟皮熊怪的巢穴",
 	-- plural, as words: Troll Chests = {object:178144} Troll Chest
-	["Inside the hold, Troll Chests lie along the tunnels."] = "巢穴里，巨魔箱子（{object:178144}）沿着隧道摆放。",
+	["Inside the hold, Troll Chests lie along the tunnels."] = "进入巢穴后，沿隧道找巨魔的箱子。",
 	["Below ground"] = "在地下",
 
 	-- Step 9: Ruul Snowhoof
@@ -90,7 +90,7 @@ return {
 	-- Step 19: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners · {npc:12676} Sharptalon
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
-	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
+	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "暗夜精灵{quest:6503}（23-24级）潜伏在伐木营地西南边的树林里。留在{npc:12676}巡逻路线的西侧，避开东南方更远处的“痛苦的沉睡者”，并留意潜行的斥候。",
 
 	-- Step 20: Warsong lumber camp
 	-- {npc:12867} Kuray'bin
@@ -110,7 +110,7 @@ return {
 	["Felmusk satyrs"] = "魔草萨特",
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
 	-- was: ["North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "在碎木岗哨西北，魔草萨特在树林里扎营。每个萨特都可能掉落角。小心：魔草潜行者和魔草捕猎者会潜行移动，毫无预警地加入战斗。"
-	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "",
+	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "魔草萨特（25-27级）在碎木岗哨西北边的树林里扎营。所有萨特都可能掉落萨特的角。小心，魔草潜行者和魔草巡影者会潜行，可能突然加入战斗。",
 
 	-- Step 26: Shadumbra
 	-- {npc:12677} Shadumbra · {area:426} Raynewood Retreat
@@ -147,9 +147,9 @@ return {
 
 	-- Step 32: Ordanus
 	-- {area:426} Raynewood Retreat · {npc:4273} Keeper Ordanus · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "",
+	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "组队时，向东北返回碎木岗哨的路上，顺路去{area:426}的塔楼击杀{npc:4273}（29级）和他的守卫。前往{zone:1443}时，在{area:460}把他的头颅交给布莱林·火拳。",
 	-- {item:5686} Ordanus' Head · {area:426} Raynewood Retreat
-	["{item:5686}, in the tower at {area:426}"] = "",
+	["{item:5686}, in the tower at {area:426}"] = "{item:5686}，在{area:426}的塔楼里",
 
 	-- Step 33: Sharptalon
 	-- {npc:12676} Sharptalon
@@ -263,17 +263,17 @@ return {
 
 	-- Step 63: Feegly the Exiled
 	-- {area:485} Great Lift · {npc:3421} Feegly the Exiled · {area:359} Bael Modan · {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox · {area:2157} Bael'dun Keep
-	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "",
+	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "{npc:3421}在{area:359}南边扎营，就在通往{area:485}的大路东侧。他的{item:5038}放在{area:2157}内的{object:3646}里。",
 
 	-- Step 64: The Tear of the Moons
 	-- {area:2157} Bael'dun Keep · {npc:3414} General Twinbraid
-	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "",
+	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "{npc:3414}（30级）站在{area:2157}中央大厅的箱子旁。先清掉附近的巴尔丹军官（26级）和巴尔丹火枪手（24-25级），再单独击杀塔文布莱德将军，拾取箱中物品。",
 	-- {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox
-	["{item:5038}, from {object:3646}"] = "",
+	["{item:5038}, from {object:3646}"] = "{item:5038}，从{object:3646}中拾取",
 
 	-- Step 65: Feegly the Exiled
 	-- {npc:3421} Feegly the Exiled · {area:485} Great Lift
-	["Back south to {npc:3421}, then head west to the {area:485}."] = "",
+	["Back south to {npc:3421}, then head west to the {area:485}."] = "向南回到{npc:3421}身边，再向西前往{area:485}。",
 
 	-- Step 66: Great Lift
 	-- {npc:12576} Grish Longrunner · {npc:10079} Brave Moonhorn · {area:485} Great Lift · {area:484} Freewind Post
@@ -406,7 +406,7 @@ return {
 
 	-- Step 90: Incendia Agave
 	-- {area:2237} Whitereach Post · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle · {npc:216463} Ailgrha Splittusk
-	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "",
+	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "向东返回，经过{area:2237}。{item:12732}长在{area:2097}下方恐怖图腾营地西北边缘的地上。只采西北边这四株，采完等它们刷新，别再往东走。\n小心，从坐标约（36,35）起，营地南边和东边有肆虐的元素生物（38-40级）和{npc:216463}（38级精英）。别为了采龙舌兰越过它们。",
 
 	-- Step 91: Roguefeather Den
 	-- {area:487} Roguefeather Den · {npc:4877} Jandia · {npc:4490} Grenka Bloodscreech · {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
@@ -430,9 +430,9 @@ return {
 
 	-- Step 94: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441} on {area:1641} takes {quest:1131}'s rib and offers {quest:1136} (killed in {zone:1416} on 30-40/05)."] = "",
+	["{npc:3441} on {area:1641} takes {quest:1131}'s rib and offers {quest:1136} (killed in {zone:1416} on 30-40/05)."] = "在{area:1641}把{quest:1131}的肋骨交给{npc:3441}，再接取{quest:1136}（在30-40级指南第05篇中前往{zone:1416}击杀目标）。",
 	-- {npc:3441} Melor Stonehoof · {quest:1136} Frostmaw · {zone:1416} Alterac Mountains
-	["{npc:3441}: {quest:1136}, in {zone:1416}"] = "",
+	["{npc:3441}: {quest:1136}, in {zone:1416}"] = "{npc:3441}：{quest:1136}，目标在{zone:1416}",
 
 	-- Step 95: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle
@@ -442,25 +442,25 @@ return {
 	-- {area:431} Splintertree Post
 	["Fly to {area:431}"] = "飞往{area:431}",
 	-- {area:431} Splintertree Post · {quest:6383} The Ashenvale Hunt · {quest:2} Sharptalon's Claw · {quest:247} The Hunt Completed · {area:378} Camp Taurajo
-	["Now at level 30, fly to {area:431} to finish {quest:6383} ({quest:2} and {quest:247}, 5,500 XP together) before heading to {area:378}."] = "",
+	["Now at level 30, fly to {area:431} to finish {quest:6383} ({quest:2} and {quest:247}, 5,500 XP together) before heading to {area:378}."] = "现在已到30级，先飞往{area:431}完成{quest:6383}（{quest:2}和{quest:247}共奖励5,500点经验），再前往{area:378}。",
 
 	-- Step 97: Sharptalon
 	-- {npc:12676} Sharptalon · {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "",
+	["{npc:12676} (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of {area:431}. Pull her alone away from the Outrunners, loot her claw and accept {quest:2}."] = "{npc:12676}（31级）在战歌伐木营地东南边的树林里游荡，从{area:431}向南走一小段就到。把它单独引到远离灰谷先驱者的地方击杀，拾取它的爪子，接取{quest:2}。",
 
 	-- Step 98: Fly to Splintertree Post: Sharptalon's Claw
 	-- {area:431} Splintertree Post · {quest:2} Sharptalon's Claw
-	["Fly to {area:431}: {quest:2}"] = "",
+	["Fly to {area:431}: {quest:2}"] = "飞往{area:431}：{quest:2}",
 	-- {quest:2} Sharptalon's Claw · {area:431} Splintertree Post · {npc:12696} Senani Thunderheart
-	["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "",
+	["You already carry {quest:2}: fly to {area:431} to turn it in to {npc:12696}."] = "你已接取{quest:2}，飞往{area:431}找{npc:12696}交还任务。",
 
 	-- Step 99: Splintertree Post
 	-- {npc:12696} Senani Thunderheart
-	["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "",
+	["Back north to {npc:12696} beside the Splintertree flight master for both final hunt hand-ins."] = "向北返回碎木岗哨，找飞行管理员旁的{npc:12696}交还最后两个狩猎任务。",
 
 	-- Step 100: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample
-	["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "",
+	["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "飞往{area:378}，在飞行管理员旁交还{quest:1153}。",
 
 	-- Step 101: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge

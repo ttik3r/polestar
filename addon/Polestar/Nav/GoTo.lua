@@ -87,6 +87,7 @@ local function buildServices()
 	end
 
 	reg("innkeeper", L["Innkeeper"], { L["Inn"], "innkeeper", "inn", "tavern", "hearth" }, "innkeeper", "icon-sethome", "innkeeper")
+	reg("anvil", L["Anvil"], { "anvil" }, nil, "icon-goto")
 	reg("mailbox", L["Mailbox"], { L["Mail"], "mailbox", "mail", "postbox", "post" }, nil, "icon-goto", nil, { object = "mailbox" })
 	reg("auction", L["Auction house"], { L["Auctioneer"], "auction house", "auctioneer", "auction", "ah" }, "auctioneer", "icon-vendor")
 	reg("flight", L["Flight master"], { L["Flight path"], "flight master", "flightmaster", "flight", "fp", "gryphon master", "wind rider master", "bat handler", "hippogryph master" }, "flightmaster", "icon-fly", "flightmaster")
@@ -103,6 +104,7 @@ local function buildServices()
 	reg("ranged", L["Bows & guns"], { "bows and guns", "bows & guns", "ranged vendor" }, "sells:ranged", "icon-vendor", nil, { without = "trainer", titled = true })
 	reg("vendor", L["Vendor"], { L["Merchant"], "vendor", "merchant", "shop", "sell" }, "vendor", "icon-vendor", nil, { without = "trainer", skip = "MOUNT_VENDORS", titled = true })
 	reg("stable", L["Stable master"], { "stable master", "stablemaster", "stable" }, "stablemaster", "icon-interact")
+	reg("pet", L["Pet trainer"], { "pet trainer", "pet" }, "trainer", "icon-train", "trainer", { subName = "pet trainer" })
 	reg("transmogrifier", L["Transmogrifier"], { "transmogrifier", "transmog" }, "transmogrifier", "icon-interact")
 
 	if info.class then
@@ -158,6 +160,26 @@ local function matchService(body)
 			if find(e.phrase, body, 1, true) == 1 and (not best or e.len < best.len) then best = e end
 		end
 		if best then return best.def, "", false end
+		local words = wordsOf(body)
+		if #words > 1 then
+			local bestIdx, bestLen
+			for wi = 1, #words do
+				local w = words[wi]
+				if #w >= 3 then
+					for i = 1, #entries do
+						local e = entries[i]
+						if find(e.phrase, w, 1, true) == 1 and (not best or #w > bestLen or (#w == bestLen and e.len < best.len)) then
+							best, bestIdx, bestLen = e, wi, #w
+						end
+					end
+				end
+			end
+			if best then
+				local rest = {}
+				for wi = 1, #words do if wi ~= bestIdx then rest[#rest + 1] = words[wi] end end
+				return best.def, table.concat(rest, " "), false
+			end
+		end
 	end
 	return nil, body, false
 end
@@ -208,6 +230,7 @@ local function serviceCandidates(def)
 	local C, X = ns.Compat, ns.Codex
 	local info = C and C.GetPlayerInfo and C.GetPlayerInfo() or {}
 	local code, mask = FACTION[info.faction], FMASK[info.faction]
+	if def.key == "anvil" then return Nav.nearby.Anvils() end
 	if def.key == "riding" then
 		local t = ns.QoL and ns.QoL.Riding and ns.QoL.Riding.TrainerFor and ns.QoL.Riding.TrainerFor(info.race, info.faction)
 		if not t then return {}, nil end
@@ -320,6 +343,13 @@ local function serviceCandidates(def)
 	if def.only then
 		local keep, out = ns.QoL and ns.QoL.data and ns.QoL.data[def.only] or {}, {}
 		for _, p in ipairs(list) do if keep[p.id] then out[#out + 1] = p end end
+		list = out
+	end
+	if def.subName then
+		local out = {}
+		for _, p in ipairs(list) do
+			if p.sub and lower(p.sub) == def.subName then out[#out + 1] = p end
+		end
 		list = out
 	end
 	return list, nil

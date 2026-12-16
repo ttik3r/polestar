@@ -34,7 +34,7 @@ return {
 
 	-- Step 7: Silverpine Forest
 	-- {quest:78127} The Dalaran Digest · {area:233} Ambermill · {item:210177} Ataeric: On Arcane Curiosities · {area:228} Sepulcher
-	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "",
+	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "{quest:78127}在银松森林东南部的法师村落{area:233}。部落玩家可在{area:228}的主楼内找到{item:210177}。",
 
 	-- Step 8: Tirisfal Glades
 	-- {area:159} Brill
@@ -116,7 +116,7 @@ return {
 	-- Step 27: Greater Friend of the Library
 	-- {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
 	-- was: ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "达到 20 级且已交还 20 本不同书籍后，{npc:211033} 会提供 {quest:79536}：奖励 {item:281634} 或 {item:281635}。"
-	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "",
+	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "达到20级并交过20本不同的书后，可向图书管理员接取“{quest:79536}”，奖励为{item:281634}或{item:281635}，二选一。",
 
 	-- Step 28: The Hinterlands
 	-- {area:353} Shadra'Alor · {zone:1425} The Hinterlands
@@ -147,7 +147,7 @@ return {
 	["The second {quest:79536}"] = "第二次{quest:79536}",
 	-- {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
 	-- was: ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "达到35级并交还25本不同的书后，{npc:211033}会提供第二次{quest:79536}：{item:277254}、{item:277258}或{item:277260}（40级可装备）。"
-	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "",
+	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "达到35级并交过25本不同的书后，可向图书管理员接取第二个“{quest:79536}”。奖励可从{item:277254}、{item:277258}和{item:277260}中任选一件，40级才能装备。",
 
 	-- Step 37: Level 60 books: Western Plaguelands
 	-- {zone:1422} Western Plaguelands
@@ -183,13 +183,13 @@ return {
 	-- {npc:5497} Jennea Cannon
 	["The level 60 books: {npc:5497}"] = "60级书籍：{npc:5497}",
 	-- {npc:5497} Jennea Cannon · {npc:211033} Garion Wendell
-	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
+	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "60级的书交给法师训练师{npc:5497}。她在巫师圣殿里，就站在{npc:211033}旁边。书放在背包里，她才会提供对应的任务。每次接一本书的任务，交完再接下一本，没找到的书就跳过。",
 
 	-- Step 43: The level 60 books: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe
 	["The level 60 books: {npc:7825}"] = "60级书籍：{npc:7825}",
 	-- {npc:7825} Oran Snakewrithe · {npc:211022} Owen Thadd · {object:36082} Magic Quarter
-	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
+	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "60级的书交给{npc:7825}。他在{object:36082}里，就站在{npc:211022}旁边。书放在背包里，他才会提供对应的任务。每次接一本书的任务，交完再接下一本，没找到的书就跳过。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At {area:233}, the mage village in south-eastern Silverpine."] = "在银松森林东南部的法师村庄 {area:233}。",

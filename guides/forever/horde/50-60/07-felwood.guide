@@ -36,6 +36,7 @@ step Rakaiah
   when onquest 5204
   zone Felwood
   tip Only if Jessir Moonbow sent you after Rakaiah (the Blood Red Key's chain): ride south to Jaedenar and enter Shadow Hold, the cave at the back of the camp. Kill Rakaiah (56) first, then the Remains of Trey Lightforge take her quest and give the next for Jessir.
+  goto 35.12,60.09 map 1448 "Shadow Hold"
   kill 9518 quest 5204.1              -- Rakaiah
   turnin 5204                         -- Remains of Trey Lightforge
   accept 5385
@@ -113,11 +114,10 @@ step Kernda
 
 step Witch Doctor Mau'ari
   zone Winterspring
-  tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge; Evie Whirlbrew inside town wants Chimaera Fur and Owl Feathers.
+  tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge.
   accept 6606 optional                -- Harlo Wigglesworth: A Little Luck
   turnin 6606 optional                -- Witch Doctor Mau'ari
   accept 969
-  accept 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
 
 step Winterspring
   zone Winterspring
@@ -138,12 +138,6 @@ step Frostmaul Shards
   tip The shards lie on the ground along the west side of Frostwhisper Gorge, among the Frostmaul Giants and Preservers. Careful: the giants are elites of 59-60: pick up the shards that lie clear of them, wait for a patrol to pass, and leave Kashoch the Reaver (60, east side) alone.
   collect 12334 x4 quest 969.1 @58.7,67.4 map 1452
 
-step Shroud of the Winter Wilds
-  zone Winterspring
-  tip On the ride north toward Everlook, Chillwind Chimaeras and Winterspring Owls roam the snowfields west and south of town for Evie Whirlbrew's fur and feathers.
-  collect 281241 quest 92859.1 @55.5,47.0 map 1452
-  collect 281242 quest 92859.2 @55.4,47.2 map 1452
-
 step Ice Thistle yetis
   when onquest 93406
   zone Winterspring
@@ -161,10 +155,6 @@ step Innkeeper Vizzie
   when onquest 93406
   zone Winterspring
   turnin 93406                        -- Innkeeper Vizzie, in the inn: Unfrozen Deliveries
-
-step Everlook
-  zone Winterspring
-  turnin 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
 
 step Witch Doctor Mau'ari
   when onquest 969

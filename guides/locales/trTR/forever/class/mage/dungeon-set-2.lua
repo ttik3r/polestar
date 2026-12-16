@@ -113,9 +113,11 @@ return {
 	["{npc:16031}, in the Baron's room"] = "{npc:16031}, Baron'un odasında",
 	["she gives you her locket"] = "sana madalyonunu verir",
 
-	-- Step 21: Lhara
+	-- Step 21: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "{quest:8947} görevi 20 {item:12810} ister. Enchanting bilenler yapar, Auction House'ta da bulunur; {npc:14846} onu Darkmoon Faire'de satar, fuar sırayla {zone:1429}'ta ya da {zone:1412}'da kurulur: şu an nerede kuruluysa oraya git.",
+	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
 
 	-- Step 23: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara
@@ -172,8 +174,8 @@ return {
 	["{item:12846}, while you fight the Scourge"] = "{item:12846}, Scourge ile savaşırken",
 
 	-- Step 37: Hallowed Brazier
-	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp
-	["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "{object:2160} levazımcıları ({area:2268}, {area:3197}, Bulwark) satar: 133 altın 33 gümüş, itibar indiriminle daha az.",
+	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:813} Bulwark
+	["{object:2160} quartermasters ({area:2268}, {area:3197}, the {area:813}) sell it: 133 gold 33 silver, less with your reputation discount."] = "{object:2160} levazımcıları ({area:2268}, {area:3197}, {area:813}) satar: 133 altın 33 gümüş, itibar indiriminle daha az.",
 
 	-- Step 38: Blackrock Depths and Upper Blackrock Spire
 	-- {area:1584} Blackrock Depths
@@ -257,4 +259,5 @@ return {
 	-- ["What the chain asks, so you can plan: about 30 quests from {zone:1446} to {area:254}. The first part is solo ({area:976}, the {zone:1428}, {zone:1451}, {zone:1452}, the {zone:1423}). Then come runs of {area:2279}, {area:2577}, {area:1584}, Lower and Upper Blackrock Spire and {area:2057}, a summoned Duke in {zone:1451}, two bosses your class's brazier calls, {npc:16042}, and elites in the open world: that part needs a group, and the guide asks before each quest of it. {npc:230317} stands in Grommash Hold, in the {object:172957}."] = "Önceden planlayabilmen için zincirin istedikleri: {zone:1446}'ten {area:254}'a kadar yaklaşık 30 görev. İlk kısım tek başına yapılır ({area:976}, {zone:1428}, {zone:1451}, {zone:1452}, {zone:1423}). Ardından {area:2279}, {area:2577}, {area:1584}, Lower ve Upper Blackrock Spire ile {area:2057} koşuları, {zone:1451}'ta çağrılan bir Duke, sınıfının mangalının çağırdığı iki boss, {npc:16042} ve açık dünyadaki elitler gelir: bu kısım grup ister ve rehber her görevinden önce sorar. {npc:230317}, {object:172957}'daki Grommash Hold'da durur.",
 	-- ["What the chain asks, so you can plan: about 30 quests from {zone:1446} to {area:254}. The first part is solo ({area:976}, the {zone:1428}, {zone:1451}, {zone:1452}, the {zone:1423}). Then come runs of {area:2279}, {area:2577}, {area:1584}, Lower and Upper Blackrock Spire and {area:2057}, a summoned Duke in {zone:1451}, two bosses your class's brazier calls, {npc:16042}, and elites in the open world: that part needs a group, and the guide asks before each quest of it. {npc:230319} stands in the {object:171709}, King Magni's throne room."] = "Önceden planlayabilmen için zincirin istedikleri: {zone:1446}'ten {area:254}'a kadar yaklaşık 30 görev. İlk kısım tek başına yapılır ({area:976}, {zone:1428}, {zone:1451}, {zone:1452}, {zone:1423}). Ardından {area:2279}, {area:2577}, {area:1584}, Lower ve Upper Blackrock Spire ile {area:2057} koşuları, {zone:1451}'ta çağrılan bir Duke, sınıfının mangalının çağırdığı iki boss, {npc:16042} ve açık dünyadaki elitler gelir: bu kısım grup ister ve rehber her görevinden önce sorar. {npc:230319}, King Magni'nin taht salonu olan {object:171709}'te durur.",
 	-- ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}, and only the Ghost Revealer shows him. {quest:8961} needs the {item:21987} ({npc:9017}, {area:1584}), the {item:21988} ({npc:9816}, Upper Blackrock Spire), the {item:21989} (the {npc:15206}, {zone:1451}) and a {item:22014} from the {faction:529}."] = "{npc:16033}'nin hayaleti {area:254}'ın içinde, yukarıda, {area:1583} portalının önündeki çıkıntıda durur ve onu yalnızca Ghost Revealer gösterir. {quest:8961} görevi şunları ister: {item:21987} ({npc:9017}, {area:1584}), {item:21988} ({npc:9816}, Upper Blackrock Spire), {item:21989} ({npc:15206}, {zone:1451}) ve {faction:529}'dan bir {item:22014}.",
+	-- ["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "{object:2160} levazımcıları ({area:2268}, {area:3197}, Bulwark) satar: 133 altın 33 gümüş, itibar indiriminle daha az.",
 }

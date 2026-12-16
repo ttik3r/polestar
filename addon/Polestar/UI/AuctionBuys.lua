@@ -68,6 +68,7 @@ local HEAD_H = 56
 local ROW_H = 40
 local BODY_MAX = 320
 local ICON = 28
+local ICON_GAP = 10
 local DOT = "  \194\183  "
 
 local function AB() return ns.AuctionBuys end
@@ -369,7 +370,7 @@ local function row(i, pool)
 	r.Wait:SetScript("OnClick", ns.Hook("click AuctionBuys r.Wait", search))
 	r.Wait:Hide()
 	r.Title = W.Text(r, "label", "text")
-	r.Title:SetPoint("TOPLEFT", r.Item, "TOPRIGHT", 10, 0)
+	r.Title:SetPoint("TOPLEFT", r.Item, "TOPRIGHT", ICON_GAP, 0)
 	r.Title:SetJustifyH("LEFT")
 	r.Title:SetWordWrap(true)
 	r.Why = W.Text(r, "note", "textDim")
@@ -400,11 +401,13 @@ local function fill(r, item, count, title, why, open, price, wait)
 	W.SetButtonText(r.Search, wait and L["Wait…"] or L["Search"])
 	r.Search:SetEnabled(not wait)
 	r.Wait:SetShown(open and wait or false)
-	local right = open and r.Search or r
-	local point = open and "LEFT" or "RIGHT"
-	r.Title:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Why:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
-	r.Price:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
+	-- The scroll area is sized after the rows. Give the text its wrapping
+	-- width now so GetStringHeight counts every line on the first layout.
+	local room = F.Body:GetWidth() - W.ScrollBarRoom(F.Scroll) - ICON - ICON_GAP
+	local width = math.max(1, room - (open and r.Search:GetWidth() + 8 or 0))
+	r.Title:SetWidth(width)
+	r.Why:SetWidth(width)
+	r.Price:SetWidth(width)
 	r:Show()
 	local height = 13 + r.Title:GetStringHeight() + r.Why:GetStringHeight()
 	if price then height = height + 3 + r.Price:GetStringHeight() end

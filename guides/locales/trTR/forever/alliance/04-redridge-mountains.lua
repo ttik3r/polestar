@@ -247,7 +247,7 @@ return {
 
 	-- Step 40: Looking Further
 	-- {area:2099} Stonewatch Keep
-	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Batıya, {area:2099} kalesinin yanındaki sağlam gözetleme kulesine git: tırman ve tepedeki boş kavanoza Glyph'i bırak.",
+	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
 
 	-- Step 41: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
@@ -291,5 +291,6 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "Mezarlık köyün kuzeyinde. Skeletal Horror ve Skeletal Fiend'ler (23-25) güney yarısında dolaşır ve parmakları taşır; dişler için en çok Flesh Eater'lar (24-25) düşürür, bu yüzden daha içerideki Bone Chewer, Plague Spreader ve Fetid Corpse'lara (26-30) bulaşma. Elit {npc:522} mezarların arasında dolaşır: ondan uzak dur.\nDikkat: 31. seviye elit Eliza, mezarlığın kuzey ucundaki mezarından kalkar: oradan uzak dur.",
 	-- ["The hermit's shack stands in the woods north-east of the {area:492}."] = "Münzevinin kulübesi {area:492} mezarlığının kuzeydoğusundaki ormanda durur.",
+	-- ["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Batıya, {area:2099} kalesinin yanındaki sağlam gözetleme kulesine git: tırman ve tepedeki boş kavanoza Glyph'i bırak.",
 	-- ["{area:492}: kill these as you meet them"] = "{area:492}: bunları karşılaştıkça öldür",
 }

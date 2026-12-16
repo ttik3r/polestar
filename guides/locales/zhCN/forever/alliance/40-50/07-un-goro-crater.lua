@@ -9,7 +9,7 @@ return {
 	-- Guide
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan
 	-- was: ["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "先去{zone:1446}（在{area:976}交任务），再进入安戈洛。适合49到50级的角色，但这里的大多数任务是51-53级：这是有意安排的，为了它们的经验值。第一次来只在环形山东半部活动，那里的野兽为48-52级，所以一次拉一只；水晶塔、骨头和虫巢留到约54级再来安戈洛时完成。"
-	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "",
+	["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54."] = "先去{zone:1446}，在{area:976}交任务，再进入安戈洛环形山。本篇适合49到50级的角色。为了多拿经验，特意挑了些等级较高的任务，大多为51-53级。第一次来只在环形山东半部活动，这里的野兽有48-52级，一次只引一只。西部水晶塔、骨头和虫巢的任务留到54级左右再来安戈洛时做。",
 
 	-- Step 1: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
@@ -22,21 +22,21 @@ return {
 
 	-- Step 4: Sully McCleary
 	-- {npc:260146} Sully McCleary
-	["{npc:260146} stands inside Theramore: talk to him at the docks, follow him west to the tower road, and eavesdrop at the Mage Tower (skip his elite follow-up The Secret Prison)."] = "",
+	["{npc:260146} stands inside Theramore: talk to him at the docks, follow him west to the tower road, and eavesdrop at the Mage Tower (skip his elite follow-up The Secret Prison)."] = "{npc:260146}在塞拉摩城内。先在码头和他交谈，再跟着他往西走到通往塔楼的路上，然后去法师塔偷听。跳过他的后续精英任务“秘密监狱”。",
 
 	-- Step 5: Sully McCleary: Follow-up
 	-- {npc:260146} Sully McCleary
-	["{npc:260146}: Follow-up"] = "",
+	["{npc:260146}: Follow-up"] = "{npc:260146}的后续任务",
 	-- {npc:260146} Sully McCleary
-	["{npc:260146}: catch-up if 95194 was handed in before this guide"] = "",
+	["{npc:260146}: catch-up if 95194 was handed in before this guide"] = "如果开始本篇指南前就已交了任务95194，找{npc:260146}补接后续任务",
 
 	-- Step 6: Overdue Package
 	-- {object:174728} Damaged Crate · {item:11724} Overdue Package · {npc:4706} Razzeric · {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate
-	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}, and grab {npc:4706}'s {item:5862} from the {object:20727} right beside it at 54.1,56.5."] = "",
+	["Ride just west out of Theramore along the road to the {object:174728} at 54.0,55.8 for Goodsteel's {item:11724}, and grab {npc:4706}'s {item:5862} from the {object:20727} right beside it at 54.1,56.5."] = "从塞拉摩沿路向西出城不远，前往（54.0,55.8）处的{object:174728}，取出古德斯迪尔的{item:11724}。再从旁边（54.1,56.5）处的{object:20727}里取出{npc:4706}要的{item:5862}。",
 
 	-- Step 7: Bloodfen Burrow
 	-- {area:498} Bloodfen Burrow · {object:2555} Musty Scroll · {zone:1425} Hinterlands
-	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "",
+	["Continue south-west into {area:498} (31.1,66.0) for the {object:2555} (leave part three, which goes back to the {zone:1425})."] = "继续向西南进入{area:498}，在（31.1,66.0）找到{object:2555}。第三步要回{zone:1425}，先跳过。",
 
 	-- Step 8: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
@@ -45,13 +45,13 @@ return {
 
 	-- Step 9: Mirage Raceway
 	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:4452} Kravel Koalbeard · {npc:4706} Razzeric · {item:5862} Seaforium Booster
-	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4452}'s rumors and {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "",
+	["Ride a minute north out of {area:976} onto the {area:439} to hand in {npc:4452}'s rumors and {npc:4706}'s {item:5862}, then ride straight back to {area:976}."] = "从{area:976}向北骑约一分钟到{area:439}，向{npc:4452}交“地精的谣言”，把{item:5862}交给{npc:4706}，然后直接返回{area:976}。",
 	-- {npc:4706} Razzeric · {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
-	["{npc:4706}: {quest:1188}, for {npc:4708} back in {area:976}"] = "",
+	["{npc:4706}: {quest:1188}, for {npc:4708} back in {area:976}"] = "{npc:4706}：接取“{quest:1188}”，回{area:976}交给{npc:4708}",
 
 	-- Step 10: Mirage Raceway: Safety First
 	-- {npc:4706} Razzeric
-	["{npc:4706}: catch-up if 1187 was handed in before this guide"] = "",
+	["{npc:4706}: catch-up if 1187 was handed in before this guide"] = "如果开始本篇指南前就已交了任务1187，找{npc:4706}补接后续任务",
 
 	-- Step 12: Gadgetzan
 	-- {area:976} Gadgetzan
@@ -59,11 +59,11 @@ return {
 
 	-- Step 13: Sprinkle
 	-- {npc:7583} Sprinkle · {item:8526} Violet Tragan · {zone:1425} Hinterlands
-	["Hand {npc:7583} the {item:8526} from the {zone:1425} lake."] = "",
+	["Hand {npc:7583} the {item:8526} from the {zone:1425} lake."] = "把从{zone:1425}湖里采来的{item:8526}交给{npc:7583}。",
 
 	-- Step 14: Delivery for Marin
 	-- {npc:7583} Sprinkle · {npc:7564} Marin Noggenfogger
-	["Take {npc:7583}'s delivery right beside her to {npc:7564}."] = "",
+	["Take {npc:7583}'s delivery right beside her to {npc:7564}."] = "把{npc:7583}托你送的东西交给她身旁的{npc:7564}。",
 
 	-- Step 16: The Noxious Lair
 	-- {npc:4196} Silithid Swarm
@@ -81,7 +81,7 @@ return {
 	["{quest:3362}: kill these as you meet them"] = "{quest:3362}：沿途击杀以下目标",
 	-- {quest:3362} Thistleshrub Valley
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
-	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "",
+	["Ride west into {quest:3362} for the Gnarled Thistleshrubs and Rootshapers.\nCareful: the thistleshrubs wander a lot, so you can easily pull extra mobs."] = "向西前往{quest:3362}，击杀长瘤的灌木兽和灌木塑根者。\n小心！这些灌木兽四处游荡，很容易多引到怪。",
 
 	-- Step 19: Gadgetzan
 	-- {area:976} Gadgetzan · {npc:11758} Andi Lynn
@@ -153,7 +153,7 @@ return {
 	-- Step 30: Un'Goro Soil
 	-- {quest:3764} Un'Goro Soil
 	-- plural, as words: Bloodpetal Threshers = {npc:6511} Bloodpetal Thresher
-	["Pick up {quest:3764} from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "",
+	["Pick up {quest:3764} from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47."] = "如果你在47级时接了范达尔·鹿盔的任务，就在东部丛林里击杀血瓣花猛击者、搜寻土堆，收集{quest:3764}。",
 	-- {quest:3764} Un'Goro Soil
 	["{quest:3764}, from the Threshers and the dirt piles"] = "{quest:3764}，来自鞭打者和土堆",
 
@@ -165,26 +165,26 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}：在地下",
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}, below ground: Northern Pylon"] = "",
+	["{npc:9117}, below ground: Northern Pylon"] = "在地下找{npc:9117}接取“北部水晶塔”",
 	-- {npc:9117} J.D. Collie
-	["{npc:9117}, below ground: Eastern Pylon"] = "",
-	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "",
+	["{npc:9117}, below ground: Eastern Pylon"] = "在地下找{npc:9117}接取“东部水晶塔”",
+	["Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55."] = "“西部水晶塔”（4288）留到54级左右第二次来安戈洛时再做，塔周围的老年野兽等级高达53-55级。",
 	-- {npc:7775} Gregan Brewspewer · {zone:1444} Feralas
 	["For {npc:7775} in {zone:1444}: keep it"] = "交给{zone:1444}的{npc:7775}：留着",
 
 	-- Step 33: Northern Pylon
 	["Northern Pylon"] = "北部水晶塔",
 	-- {area:541} Marshal's Refuge · {object:164955} Northern Crystal Pylon
-	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "",
+	["Ride east from {area:541} along the northern ridge to the {object:164955}. Give the Pterrordax (50-52) space as you click it."] = "从{area:541}沿北侧山脊向东前往{object:164955}。点击水晶塔时，与附近的翼手龙（50-52级）保持距离。",
 
 	-- Step 34: Eastern Pylon
 	["Eastern Pylon"] = "东部水晶塔",
 	-- {object:164957} Eastern Crystal Pylon
-	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "",
+	["Follow the eastern rim south-east above the jungle to the {object:164957}."] = "沿着环形山东缘、丛林上方的高地向东南走，前往{object:164957}。",
 
 	-- Step 35: Marshal's Refuge
 	-- {npc:9117} J.D. Collie · {area:541} Marshal's Refuge
-	["Ride back to {npc:9117} in the cave at {area:541}."] = "",
+	["Ride back to {npc:9117} in the cave at {area:541}."] = "返回{area:541}的洞穴，找{npc:9117}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Archesonus stands beside King Magni in the {object:171709}."] = "阿克瑟努斯站在{object:171709}中麦格尼国王旁边。",

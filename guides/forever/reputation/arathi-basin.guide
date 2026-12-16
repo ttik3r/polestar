@@ -50,11 +50,12 @@ step Refuge Pointe
   accept 8080                          -- Sergeant Maclear: one mark, 200
   accept 8395                          -- Alliance Brigadier General: three marks, 100
 
-step Arathi Basin
+step Arathi Basin (battleground)
   only Alliance
   zone Arathi Basin
   when level>=50
   tip Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for Sergeant Maclear, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Arathi Basin marks: hand in or spend them before you reach that.
+  note "Queue for the Arathi Basin battleground at any battlemaster or from the battleground screen."
   interact 180091 quest 8105.1 "Assault the Mine banner"
   interact 180090 quest 8105.2 "Assault the Lumber Mill banner"
   interact 180088 quest 8105.3 "Assault the Blacksmith banner"
@@ -84,7 +85,7 @@ step Control Four Bases
   tip At level 60 and Friendly, Field Marshal Oslight asks your team to hold four bases at the same time: 200 reputation, once. It opens Control Five Bases for Exalted.
   level 60
   accept 8114
-  complete 8114 @46.2,45.4 map 1461    -- four bases held at once
+  complete 8114 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): four bases held at once
   turnin 8114
 
 step League of Arathor to Honored
@@ -124,7 +125,7 @@ step Control Five Bases
   tip At Exalted, Field Marshal Oslight asks your team to hold all five bases at the same time. It pays 200 reputation and the Arathor Battle Tabard, the only way to get it.
   level 60
   accept 8115
-  complete 8115 @46.2,45.4 map 1461    -- all five bases held at once
+  complete 8115 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): all five bases held at once
   turnin 8115
 
 step Hammerfall
@@ -136,11 +137,12 @@ step Hammerfall
   accept 8123                          -- Deathstalker Mortis: one mark, 200
   accept 8438                          -- Horde Warbringer: three marks, 100
 
-step Arathi Basin
+step Arathi Basin (battleground)
   only Horde
   zone Arathi Basin
   when level>=50
   tip Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for Deathstalker Mortis, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Arathi Basin marks: hand in or spend them before you reach that.
+  note "Queue for the Arathi Basin battleground at any battlemaster or from the battleground screen."
   interact 180091 quest 8120.1 "Assault the Mine banner"
   interact 180090 quest 8120.2 "Assault the Lumber Mill banner"
   interact 180088 quest 8120.3 "Assault the Blacksmith banner"
@@ -170,7 +172,7 @@ step Take Four Bases
   tip At level 60 and Friendly, Deathmaster Dwire asks your team to hold four bases at the same time: 200 reputation, once. It opens Take Five Bases for Exalted.
   level 60
   accept 8121
-  complete 8121 @46.2,45.4 map 1461    -- four bases held at once
+  complete 8121 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): four bases held at once
   turnin 8121
 
 step The Defilers to Honored
@@ -210,5 +212,5 @@ step Take Five Bases
   tip At Exalted, Deathmaster Dwire asks your team to hold all five bases at the same time. It pays 200 reputation and the Battle Tabard of the Defilers, the only way to get it.
   level 60
   accept 8122
-  complete 8122 @46.2,45.4 map 1461    -- all five bases held at once
+  complete 8122 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): all five bases held at once
   turnin 8122

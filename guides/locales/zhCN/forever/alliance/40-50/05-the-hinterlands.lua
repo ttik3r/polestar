@@ -8,34 +8,34 @@
 return {
 	-- Step 1: Wildhammer Keep
 	-- {npc:270054} Tove Redstone · {area:349} Wildhammer Keep · {area:348} Aerie Peak
-	["{npc:270054}'s missing diplomatic satchel lies inside {area:349}, right beside {area:348}."] = "",
+	["{npc:270054}'s missing diplomatic satchel lies inside {area:349}, right beside {area:348}."] = "{npc:270054}遗失的外交挎包在{area:349}里，就在{area:348}旁边。",
 
 	-- Step 2: Lost Gryphon Eggs
 	-- plural, as words: Lost Gryphon Eggs = {item:279229} Lost Gryphon Egg
 	["Lost Gryphon Eggs"] = "丢失的狮鹫蛋",
-	["Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0."] = "",
+	["Ride just east of the aviary: the lost gryphon eggs lie in the hills around 16.5,50.0."] = "从狮鹫巢往东走一小段，丢失的狮鹫蛋就在（16.5,50.0）附近的山丘上。",
 
 	-- Step 3: Rhapsody Shindigger
 	-- {quest:1451} Rhapsody Shindigger
-	["Continue east along the road to {quest:1451}'s camp."] = "",
+	["Continue east along the road to {quest:1451}'s camp."] = "继续沿路向东，前往{quest:1451}的营地。",
 	-- {npc:5634} Rhapsody Shindigger
-	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "",
+	["Skip {npc:5634}'s Kalimdor Kocktail (it sends you back across Kalimdor)."] = "跳过{npc:5634}给的“拉普索迪的卡利姆多鸡尾酒”，这个任务要你折回去横穿卡利姆多。",
 
 	-- Step 4: Witherbark villages
 	["Witherbark villages"] = "枯木村庄",
 	-- {area:352} Zun'watha · {npc:5634} Rhapsody Shindigger · {area:1885} Hiri'watha · {npc:270772} Witch Doctor Ti'ik
-	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: stay clear of those huts."] = "",
+	["The first two cages stand together in {area:352} south of {npc:5634}; the third is in {area:1885} just east.\nCareful: {npc:270772} (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: stay clear of those huts."] = "前两个笼子挨在一起，位于{npc:5634}南边的{area:352}。第三个在东边不远处的{area:1885}。\n小心！{npc:270772}（49级）和他的妖术幼虫（45级）就在西边村子（25,64）附近的小屋旁，务必避开这些小屋。",
 
 	-- Step 5: Witherbark villages: Troll Tribal Necklaces
 	-- plural, as words: Troll Tribal Necklaces = {item:9259} Troll Tribal Necklace
-	["Witherbark villages: Troll Tribal Necklaces"] = "",
+	["Witherbark villages: Troll Tribal Necklaces"] = "枯木巨魔村落：巨魔部族项链",
 	-- {area:352} Zun'watha · {npc:270772} Witch Doctor Ti'ik · {area:355} Altar of Zul
 	-- plural, as words: Troll Tribal Necklaces = {item:9259} Troll Tribal Necklace
-	["Finish five Troll Tribal Necklaces from the outer Witherbark trolls around {area:352} along this loop (well clear of {npc:270772} to the south and the elite {area:355} to the east)."] = "",
+	["Finish five Troll Tribal Necklaces from the outer Witherbark trolls around {area:352} along this loop (well clear of {npc:270772} to the south and the elite {area:355} to the east)."] = "沿这条路线绕一圈，击杀{area:352}外围的枯木巨魔，凑齐五条巨魔部族项链。远离南边的{npc:270772}和东边有精英怪的{area:355}。",
 
 	-- Step 6: Aerie Peak
 	-- {area:348} Aerie Peak · {quest:2989} The Altar of Zul
-	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "",
+	["Return to {area:348} to turn in the west loop and pick up {quest:2989}."] = "返回{area:348}，交掉西边这一圈的任务，再接取“{quest:2989}”。",
 	-- {npc:7884} Fraggar Thundermantle
 	["{npc:7884}, inside"] = "{npc:7884}：在屋内",
 	-- {npc:5636} Gryphon Master Talonaxe
@@ -43,21 +43,21 @@ return {
 
 	-- Step 7: Sprinkle's Secret Ingredient
 	-- {area:355} Altar of Zul · {item:8526} Violet Tragan
-	["On the ride south-east toward the {area:355}, dive into the lake at 40.5,59.8 and pick the {item:8526} from the bottom."] = "",
+	["On the ride south-east toward the {area:355}, dive into the lake at 40.5,59.8 and pick the {item:8526} from the bottom."] = "向东南前往{area:355}，途中在（40.5,59.8）潜入湖底，采集{item:8526}。",
 	-- {item:8526} Violet Tragan
-	["{item:8526}, underwater"] = "",
+	["{item:8526}, underwater"] = "{item:8526}，在水下",
 
 	-- Step 8: Vilebranch Soothsayers
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
 	["Vilebranch Soothsayers"] = "邪枝占卜者",
 	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer · Vilebranch Totems = {item:279225} Vilebranch Totem
-	["Ride south-east to the west side of the {area:355}. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it."] = "",
+	["Ride south-east to the west side of the {area:355}. The Vilebranch Soothsayers (46-47) walk the ground around the foot of the altar: their totems are for Maret Firetend, and more Vilebranch Totems lie on the ground among them. Careful: {npc:7996} and {npc:8636} (50, elites) stand on the altar's top and south-east side: pull the Soothsayers from the west at 44.6,65.5 and stay clear of the top until you are ready to tag it."] = "向东南前往{area:355}西侧。邪枝占卜者（46-47级）在祭坛脚下游荡，他们掉落的图腾要交给先知玛瑞特·火护，附近地上也能捡到邪枝图腾。小心！{npc:7996}和{npc:8636}（均为50级精英）守在祭坛顶部和东南侧。在西侧（44.6,65.5）引占卜者来打，等准备好触发任务进度时再靠近祭坛顶部。",
 
 	-- Step 9: The Altar of Zul
 	-- {area:355} Altar of Zul · {npc:7996} Qiaga the Keeper · {npc:8636} Morta'gya the Keeper
 	-- plural, as words: Vilebranch Soothsayers = {npc:4467} Vilebranch Soothsayer
-	["Approach the {area:355} from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636} (50, elites), along with linked Vilebranch Soothsayers."] = "",
+	["Approach the {area:355} from the west side, run up to touch the top platform for quest credit, and drop straight back down off the west side without fighting the elites.\nCareful: Elite trolls guard the top platform, including {npc:7996} and {npc:8636} (50, elites), along with linked Vilebranch Soothsayers."] = "从西侧靠近{area:355}，跑上顶层平台触发任务进度，随即从西侧直接跳下去，别和精英怪交手。\n小心！顶层平台有精英巨魔把守，包括{npc:7996}和{npc:8636}（均为50级精英），附近的邪枝占卜者也会联动。",
 
 	-- Step 10: Skulk Rock
 	-- {area:351} Skulk Rock · {zone:1425} The Hinterlands
@@ -72,21 +72,21 @@ return {
 	["OOX-09/HL"] = "OOX-09/HL",
 	-- {area:351} Skulk Rock · {area:307} Overlook Cliffs · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
 	-- was: ["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "机器人在{area:351}西边的河流源头。向东护送它到{area:307}另一侧的海岸，然后骑马向西返回{area:348}。奖励找{npc:7406}领取，他在{area:35}，本指南稍后会到那里。\n护送途中有两次伏击，第一波是三只枭兽，第二波是三名巨魔。每次伏击前，机器人都会停下并提醒有危险。沿途的软泥怪、潜行的狼和一只大乌龟可能加入战斗，即使提前清掉也会刷新。"
-	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "",
+	["The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then work the eastern beach; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand."] = "机器人在{area:351}西边的河流源头。向东护送它，经过{area:307}抵达海岸，再做东边海滩上的任务。稍后按本篇指南前往{area:35}时，找{npc:7406}领取奖励。\n小心！护送途中会遭遇两次伏击，先是三只枭兽，接着是三名巨魔。每次伏击前，机器人都会停下来，提示它察觉到了危险。沿途的软泥怪、潜行的狼和一只大海龟也可能加入战斗，即使提前清掉也会刷新。",
 
 	-- Step 13: Overlook Cliffs and eastern beach
 	-- {area:307} Overlook Cliffs
-	["{area:307} and eastern beach"] = "",
+	["{area:307} and eastern beach"] = "{area:307}与东部海滩",
 	-- {area:307} Overlook Cliffs
-	["Ride east down to the shore past the {area:307}. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach."] = "",
+	["Ride east down to the shore past the {area:307}. Gammerita (level 48 elite turtle) walks the northern stretch of beach: stay at range for her snapshot without fighting her. Bottles of Pupellyverbos Port lie scattered along the sand south along the beach."] = "向东经过{area:307}，下到海边。加莫里塔（48级精英海龟）在海滩北段来回走动，保持距离给它拍照，别和它交战。沿海滩往南走，沙地上散落着一瓶瓶紫葡萄酒。",
 	-- {item:9328} Super Snapper FX
-	["{item:9328} on Gammerita: no kill"] = "",
+	["{item:9328} on Gammerita: no kill"] = "对加莫里塔使用{item:9328}，无需击杀",
 
 	-- Step 14: Wildkin feathers
 	["Wildkin feathers"] = "枭兽羽毛",
 	-- {npc:7916} Erelas Ambersky · {zone:1425} The Hinterlands · {area:348} Aerie Peak
 	-- plural, as words: Wildkin Feathers = {item:10819} Wildkin Feather
-	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: finish picking them up on the ride back west to {area:348}."] = "",
+	["{npc:7916}'s Wildkin Feathers lie on the ground across the {zone:1425}, south and east of {area:348}, where the owlbeasts roam: finish picking them up on the ride back west to {area:348}."] = "{npc:7916}要的枭兽羽毛散落在{zone:1425}各处，{area:348}以南和以东有枭兽出没的地方都能捡到。向西返回{area:348}时顺路捡齐。",
 
 	-- Step 15: Aerie Peak
 	["Inside"] = "在里面",
@@ -116,9 +116,9 @@ return {
 
 	-- Step 20: Stormwind Old Town
 	-- {object:2100} Old Town
-	["Stormwind {object:2100}"] = "",
+	["Stormwind {object:2100}"] = "暴风城{object:2100}",
 	-- {object:2100} Old Town · {npc:332} Master Mathias Shaw
-	["Stop by SI:7 in {object:2100} on the way to the flight master: {npc:332} has a quick errand waiting in Theramore, where the Un'Goro guide lands."] = "",
+	["Stop by SI:7 in {object:2100} on the way to the flight master: {npc:332} has a quick errand waiting in Theramore, where the Un'Goro guide lands."] = "去找飞行管理员的路上，顺道去一趟{object:2100}的军情七处。{npc:332}有个去塞拉摩办的小差事，按安戈洛指南抵达那里时就能顺手做完。",
 
 	-- Step 21: Fly to Booty Bay
 	-- {area:35} Booty Bay
@@ -133,7 +133,7 @@ return {
 	-- {npc:2498} Crank Fizzlebub
 	["{npc:2498}, inside"] = "{npc:2498}：在屋内",
 	-- {npc:2491} Whiskey Slim
-	["{npc:2491}, inside the inn"] = "",
+	["{npc:2491}, inside the inn"] = "{npc:2491}，在旅店里",
 
 	-- Step 23: Fin Fizracket
 	-- {quest:348} Stranglethorn Fever · {npc:1449} Witch Doctor Unbagwa · {npc:1514} Mokk the Savage
@@ -143,15 +143,15 @@ return {
 
 	-- Step 24: Krazek
 	-- {npc:773} Krazek · {object:56910} Salty Sailor Tavern · {npc:4452} Kravel Koalbeard · {area:2240} Mirage Raceway · {zone:1446} Tanaris
-	["{npc:773} stands upstairs in the {object:56910}: his note goes to {npc:4452} at the {area:2240} on the Un'Goro guide's {zone:1446} landing."] = "",
+	["{npc:773} stands upstairs in the {object:56910}: his note goes to {npc:4452} at the {area:2240} on the Un'Goro guide's {zone:1446} landing."] = "{npc:773}在{object:56910}楼上。按安戈洛指南抵达{zone:1446}后，把他的便条交给{area:2240}的{npc:4452}。",
 
 	-- Step 25: Caravaneer Ruzzgot
 	-- {npc:3945} Caravaneer Ruzzgot · {quest:95295} I Know a Guy · {zone:2548} Riverglades
-	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "",
+	["{npc:3945}: {quest:95295}, from Friz in {zone:2548}"] = "将你在{zone:2548}从弗里兹那里接到的“{quest:95295}”交给{npc:3945}",
 
 	-- Step 26: Caravaneer Ruzzgot
 	-- {quest:95322} Get the Goods · {area:35} Booty Bay
-	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "",
+	["{quest:95322}: Bloodsail Trunk just outside {area:35}"] = "{quest:95322}：血帆提箱就在{area:35}外",
 
 	-- Step 27: Oglethorpe Obnoticus
 	-- {zone:1444} Feralas · {npc:7406} Oglethorpe Obnoticus · {area:35} Booty Bay
@@ -166,30 +166,30 @@ return {
 	["{area:43}: kill these as you meet them"] = "{area:43}：沿途击杀以下目标",
 	-- {area:43} Wild Shore · {area:35} Booty Bay · {quest:95385} Torn Mystical Scroll · {npc:260873} Dudd Fizzlescroll · {item:4098} Carefully Folded Note · {npc:2634} Princess Poobah · {area:297} Jaguero Isle
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "",
+	["The charts and orders lie in the pirate camp on the {area:43}, just south of {area:35}; its Swashbucklers walk the shore. The Warlocks and Swashbucklers (41-43) are under you now, and the Warlocks can drop {quest:95385} for {npc:260873} (optional: move on once the camp is done). Half-Buried Bottles also wash up along this beach with a chance at a {item:4098} for {npc:2634} on {area:297} (optional)."] = "血帆海图和血帆计划书都在{area:35}南边不远处的{area:43}海盗营地里，血帆流氓沿岸巡逻。这里的血帆术士和血帆流氓（41-43级）等级都比你低。术士有几率掉落触发{quest:95385}的卷轴，交给{npc:260873}（可选，清完营地就走，不必特意刷）。海滩上还能找到被冲上岸的半埋的瓶子，有几率开出{item:4098}，交给{area:297}的{npc:2634}（可选）。",
 	-- {quest:95385} Torn Mystical Scroll
 	-- plural, as words: Bloodsail Warlocks = {npc:1564} Bloodsail Warlock
-	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "",
+	["{quest:95385}, optional drop from the Bloodsail Warlocks"] = "{quest:95385}：血帆术士有几率掉落任务物品（可选）",
 	-- {item:4098} Carefully Folded Note
 	-- plural, as words: Half-Buried Bottles = {object:2560} Half-Buried Bottle
-	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "",
+	["{item:4098}, optional from Half-Buried Bottles along the shore"] = "{item:4098}：有几率从岸边半埋的瓶子里开出（可选）",
 
 	-- Step 30: Princess Poobah
 	-- {area:297} Jaguero Isle · {npc:2634} Princess Poobah · {npc:1559} King Mukla
-	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "",
+	["Swim east across the channel to {area:297} and hand the note to {npc:2634} (skip her follow-up for {npc:1559}, a level 51 elite)."] = "向东游过海峡到{area:297}，把便条交给{npc:2634}。跳过她的后续任务，目标是51级精英{npc:1559}。",
 
 	-- Step 33: The Bloodsail captains
 	["The Bloodsail captains"] = "血帆船长",
 	-- {area:35} Booty Bay · {npc:2550} Captain Stillwater · {npc:2548} Captain Keelhaul · {npc:2546} Fleet Master Firallon · {quest:624} Cortello's Riddle
 	-- was: ["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time."] = "三艘血帆海盗船停泊在{area:35}正南方的近海：{npc:2550}（45级）和{npc:2548}（46级）在较近的两艘船上，{npc:2546}（48级）在旗舰上，每艘船都有42-45级的海盗船员。游过去，从甲板边缘开始清理，一次引一个。"
-	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "",
+	["The three Bloodsail ships lie at anchor off the coast just south of {area:35}: {npc:2550} (45) and {npc:2548} (46) on the nearer decks, {npc:2546} (48) on the flagship, each with a crew of 42-45 pirates. Swim out, clear each deck from the edge and pull one at a time; check the lower decks for {quest:624} (optional: one shared scroll across the three ships, skip it if already taken)."] = "三艘血帆海盗船停泊在{area:35}正南方的近海。{npc:2550}（45级）和{npc:2548}（46级）分别在较近的两艘船的甲板上，{npc:2546}（48级）在旗舰上。每艘船都有42-45级的海盗。游过去，从每艘船的甲板边缘开始清怪，一次只引一个。再到下层甲板找{quest:624}的卷轴（可选，三艘船总共只刷一份，已被拿走就跳过）。",
 	-- {quest:624} Cortello's Riddle
-	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "",
+	["{quest:624}, shared scroll on a lower deck of one of the three ships (optional)"] = "{quest:624}：三艘船共用一份卷轴，在其中一艘船的下层甲板上（可选）",
 
 	-- Step 35: Bloodsail Trunk
-	["Bloodsail Trunk"] = "",
+	["Bloodsail Trunk"] = "血帆提箱",
 	-- {area:35} Booty Bay
-	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "",
+	["Just outside {area:35}'s tunnel along the cliff path, check the Bloodsail Trunk before heading up the coast to the naga."] = "刚出{area:35}的隧道，先查看崖边小路上的血帆提箱，再沿海岸向北去找纳迦。",
 
 	-- Step 36: Naga Explorers
 	-- plural, as words: Naga Explorers = {npc:1907} Naga Explorer

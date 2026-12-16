@@ -2111,6 +2111,7 @@ local function renderDetails(byId, tabs, active)
 	local E = ns.Engine
 	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source, d.Mark, d.Tally }
 	if not g then
+		d.Art.psDesat = nil
 		d.psArt = ZoneArt.Paint(d.Art, nil, nil, nil, 1)
 		for _, p in ipairs(parts) do p:Hide() end
 		d.LeadHead:Hide()
@@ -2133,9 +2134,16 @@ local function renderDetails(byId, tabs, active)
 	d.EmptyTitle:Hide()
 	d.EmptyNote:Hide()
 	for _, p in ipairs(parts) do p:Show() end
-	local fx, fy
-	if E and E.GuideFocus then fx, fy = E.GuideFocus(g.id) end
-	d.psArt = ZoneArt.Paint(d.Art, g.zone, fx, fy, skyIndex(g.id))
+	local banner = ZoneArt.Banner and ZoneArt.Banner(g.zone)
+	if banner then
+		d.Art.psDesat = 0
+		d.psArt = ZoneArt.Picture(d.Art, banner)
+	else
+		d.Art.psDesat = nil
+		local fx, fy
+		if E and E.GuideFocus then fx, fy = E.GuideFocus(g.id) end
+		d.psArt = ZoneArt.Paint(d.Art, g.zone, fx, fy, skyIndex(g.id))
+	end
 	local fav = P.IsFavorite(g.id)
 	W.SetIconState(d.Star, fav)
 	d.Star.psTip = fav and L["Remove from favourites"] or L["Add to favourites"]

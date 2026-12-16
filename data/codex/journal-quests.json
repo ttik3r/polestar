@@ -352,6 +352,13 @@
 			"instance": "stratholme",
 			"source": { "kind": "recording", "ref": "players' in-game recordings (excluded contributors left out): 4 people (2 established) took Collection of Goods from Ott (3539) in Tarren Mill, its lines Stratholme Holy Water, Arthas' Tears, Runecloth and Arcanite Bar; the quest data has the Stratholme Holy Water from the Supply Crates (176224, 181085), placed only in Stratholme, as for the Alliance's 7642" },
 			"note": "Collection of Goods (Horde paladin; Ott, Tarren Mill): the Stratholme Holy Water comes from the supply crates inside Stratholme, as the Alliance's Collection of Goods (7642)."
+		},
+		{
+			"quest": 7761,
+			"instance": "blackrock-spire",
+			"exclude": true,
+			"source": { "kind": "in-game-check", "ref": "#3695 (Blackwing Lair is not open on Forever yet); #6148: Scarshield Quartermaster (npc 9046) does not spawn to drop Blackhand's Command (18987)" },
+			"note": "Blackhand's Command (Blackwing Lair attunement, level 60): filed under Blackrock Spire (zone_area 1583), so the spire's pick-up guide sent players to kill Scarshield Quartermaster before Blackwing Lair opens."
 		}
 	]
 }

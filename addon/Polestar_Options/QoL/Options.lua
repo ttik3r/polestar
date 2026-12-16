@@ -368,11 +368,13 @@ do
 	})
 end
 
--- Flight masters, after the flight timer (Maps/Options.lua). The route's
--- mark and its auto-take only follow the guide: Guide > Arrow & routes.
+-- Flight masters, after the flight timer (Maps/Options.lua). The mark and
+-- auto-take share their settings with Guide > Arrow & routes.
 register(QOL, L["Travel"], L["Flights"], {
 	{ kind = "toggle", key = "qol.flightAutoOpen", label = L["Open the flight map"],
 		help = L["Talking to a flight master opens the map directly. Hold Shift for the gossip."], search = "flight, taxi, flight path, gryphon, wind rider, fly" },
+	Ref("toggle", "qol.flightHighlight"),
+	Ref("toggle", "qol.flightAutoTake", { child = true }),
 })
 
 -- The Hearthstone's two buttons side by side, after the nearby services
@@ -474,13 +476,6 @@ register(QOL, L["Leveling"], L["Trainers"], {
 	{ kind = "toggle", key = "qol.ridingReminder", label = L["Riding reminder"],
 		help = L["At level 40 and 60, if you have not learned riding yet, says the cost in chat (with any Honored discount) and points the arrow at your race's riding trainer when you can afford it. Warlocks and Alliance Paladins are sent to their free-mount quest NPC instead. Once per tier per character."],
 		search = "mount, riding, horse, epic mount, level 40, level 60" },
-	{ kind = "toggle", key = "qol.trainerPanel", label = L["Class trainer panel"],
-		help = L["Beside your class trainer's window, lists what to buy now and what to skip at this level, this visit's total, the next visits' costs and a warning when you won't have enough gold for the next visit."],
-		search = "class trainer, trainer panel, spells, buy, skip, cost, gold, next visit" },
-	{ kind = "toggle", key = "qol.trainerSaveRiding", label = L["Set aside gold for riding"], child = true,
-		disabled = function() return not QoL.On("trainerPanel") end,
-		help = L["In the class trainer panel, tracks your gold against riding training (100g at 40, 1,000g at 60). The first mount is free after training."],
-		search = "riding, mount, save, savings, gold, 100g, 1000g, level 40, level 60, trainer" },
 	{ kind = "toggle", key = "qol.levelUpSpells", label = L["New spells at level-up"],
 		help = L["When you level up, a card on the guide window shows the class spells you can now train, what they cost together and the nearest class trainer, with a button for the arrow. Not in combat or instances, and not on levels with nothing new."],
 		search = "level up, ding, new spells, trainer, train, ranks, abilities, cost" },
@@ -499,7 +494,7 @@ register(QOL, L["Leveling"], L["Trainers"], {
 -- (the level the guide wants).
 register(GUIDE, L["Arrow & routes"], L["Routes"], {
 	{ kind = "toggle", key = "qol.flightHighlight", label = L["Mark the route's destination"],
-		help = L["Marks where the travel route flies next on the flight map. You still choose the flight."], search = "flight, taxi, flight path, highlight destination" },
+		help = L["Marks where the travel route flies next on the flight map. You still choose the flight."], search = "flight, taxi, flight path, highlight destination, openmap flightmap" },
 	-- 0.3.7: shown once its setting is registered.
 	{ kind = "toggle", key = "qol.flightAutoTake", label = L["Take the marked flight"], disabled = flightMarkOff, child = true,
 		help = L["When the flight map opens, flies to the marked destination. Hold Shift at the flight master to choose yourself."], search = "flight, taxi, flight path, auto fly, take flight" },

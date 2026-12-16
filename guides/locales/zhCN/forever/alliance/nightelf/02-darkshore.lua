@@ -26,7 +26,7 @@ return {
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn"] = "{npc:3666}，在旅店楼上",
 	-- {npc:6737} Innkeeper Shaussiy
-	["{npc:6737}, in the same inn"] = "",
+	["{npc:6737}, in the same inn"] = "{npc:6737}，在同一家旅店里",
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "骷髅海龟",
@@ -103,7 +103,7 @@ return {
 
 	-- Step 16: Cerellean Whiteclaw
 	-- {npc:3644} Cerellean Whiteclaw · {npc:3667} Anaya Dawnrunner · {area:447} Ameth'Aran · {zone:1439} Darkshore
-	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447}: from level 15 you take it after the second loop, else on your next {zone:1439} visit."] = "",
+	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447}: from level 15 you take it after the second loop, else on your next {zone:1439} visit."] = "{npc:3644}在码头与岸边相接处等你。他要的坠饰在{npc:3667}（16级）身上，她在{area:447}游荡。跑完第二圈时如果已到15级，就去拿坠饰，否则等下次来{zone:1439}再拿。",
 	-- {npc:3644} Cerellean Whiteclaw
 	["{npc:3644}, on the pier"] = "{npc:3644}，在码头上",
 
@@ -194,7 +194,7 @@ return {
 
 	-- Step 34: Anaya's Pendant
 	-- {area:447} Ameth'Aran · {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
-	["From level 15: south-east to the {area:447} ruins for {item:5382} before the boat.\nCareful: {npc:3667} (16) walks the ruins: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "",
+	["From level 15: south-east to the {area:447} ruins for {item:5382} before the boat.\nCareful: {npc:3667} (16) walks the ruins: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "达到15级后，乘船前先向东南去{area:447}废墟拿{item:5382}。\n小心，{npc:3667}（16级）在废墟里游荡，等自己满血再把她单独引过来。稀有怪{npc:2184}（17级）也在废墟里游荡，避开她。",
 	-- {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner
 	["{item:5382}: {npc:3667}'s ghost walks the ruins"] = "{item:5382}：{npc:3667}的幽灵在废墟里游荡",
 

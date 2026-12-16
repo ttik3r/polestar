@@ -2986,3 +2986,13 @@ test("forever/horde/undead/01-tirisfal-glades.guide: GustavoCampos1999's report:
 	assert.ok(yards(goal, { map: 1420, x: 31.76, y: 45.89 }) < 5, `at Bareth's top-floor spawn (${goal.x},${goal.y})`);
 	assert.equal(goal.z, 40.3, 'on the top floor\'s height');
 });
+
+// #6375 (Endecs, 0.5.0 Beta): Chol'aruk sits deep inside the Thorn Hill cave (57.53,27.06) and step 44 follows
+// The Disruption Ends with no travel step before it, so the arrow led over the hill instead of the cave mouth
+// (58.16,25.03).
+test("forever/horde/02-the-barrens.guide: Chol'aruk leads to the Thorn Hill cave mouth first (#6375)", () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const row = fixes.find((f) => f.at && f.at.quest === 97003 && f.at.goal === 'objective' && f.at.objective === 1 && f.at.guide === 'forever/horde/02-the-barrens' && f.rows);
+	assert.ok(row, 'data/guide-fixes.json carries a rows record for Chol\'aruk (97003)');
+	assert.deepEqual(row.rows.before, ['goto 58.16,25.03 map 1413 "Thorn Hill cave"']);
+});

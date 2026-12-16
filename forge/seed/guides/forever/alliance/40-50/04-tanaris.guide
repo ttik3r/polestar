@@ -238,7 +238,7 @@ step Challenge of the Desert Wolf
   turnin 95753                        -- Odd Totem
 
 step The Broken Pillar
-  tip The dig camp is at the Broken Pillar, to the south. Marvon's detector helm shows the Gahz'ridian mounds, which lie thick in the sand around the camp and south-west toward the ogres.
+  tip The dig camp is at the Broken Pillar, to the south. Marvon's detector helm reveals the Gahz'ridian mounds around the camp and south-west toward the ogres: when one mound is dug, the next appears nearby.
   accept 3161                         -- Marvon Rivetseeker
   turnin 3445                         -- Marvon Rivetseeker: The Sunken Temple, from Angelas in Feathermoon
   accept 3444                         -- Marvon Rivetseeker: the Stone Circle is in Ratchet, on the Winterspring guide's pass, which hands it in here: keep it
@@ -292,7 +292,18 @@ step Gadgetzan
 
 # ---------------------------------------------------------------- South-west Azshara
 
+step Fly to Talrendis Point
+  when taxi "Talrendis Point"
+  when !zone "Azshara"
+  when !zone "Ashenvale"
+  zone Tanaris
+  tip Fly north directly to Talrendis Point to clear south-west Azshara's level 45-48 quests before crossing to the Eastern Kingdoms.
+  goto 51.0,29.3 "Gadgetzan flight master"
+  fly "Talrendis Point"
+  zone Azshara
+
 step Fly to Astranaar
+  when !taxi "Talrendis Point"
   when !zone "Azshara"
   when !zone "Ashenvale"
   zone Tanaris
@@ -302,6 +313,7 @@ step Fly to Astranaar
   zone Ashenvale
 
 step Into Azshara
+  when !taxi "Talrendis Point"
   when !zone "Azshara"
   tip From Astranaar, ride east along the road past Forest Song into Azshara: Loh'atu stands at the border, and Talrendis Point and Shadowsong Shrine lie just inside Azshara's south-west corner.
   goto 96.3,51.4 map 1440 "East along the road to Shadowsong Shrine"

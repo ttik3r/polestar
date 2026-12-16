@@ -42,39 +42,45 @@ return {
 	-- {zone:1452} Winterspring · {zone:1448} Felwood
 	["Step out the {zone:1452} mouth of the tunnel to hand Salfa Nafien's message before riding back through the tunnel down {zone:1448}."] = "",
 
-	-- Step 8: Bloodvenom Post
+	-- Step 8: Moonglade flight path
+	-- {area:493} Moonglade
+	["{area:493} flight path"] = "",
+	-- {area:1769} Timbermaw Hold · {area:493} Moonglade · {npc:12740} Faustron · {area:656} Lake Elune'ara · {zone:1448} Felwood · {area:1997} Bloodvenom Post
+	["Step back into {area:1769}, take its north-west branch into {area:493} and learn the flight path from {npc:12740} beside {area:656} before riding back through the tunnel down {zone:1448}: the next guide can then fly straight back here from {area:1997}."] = "",
+
+	-- Step 9: Bloodvenom Post
 	-- {area:1769} Timbermaw Hold · {zone:1448} Felwood · {area:1997} Bloodvenom Post
 	["Ride back through {area:1769} and south down the {zone:1448} road to {area:1997}."] = "",
 	-- {npc:10306} Trull Failbane · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
 	["{npc:10306}'s Moontouched Owlbeasts are 57-58, in {zone:1452}: keep it for the {zone:1423} guide's {zone:1452} stop."] = "",
 
-	-- Step 9: Emerald Sanctuary: Shatter Scar
+	-- Step 10: Emerald Sanctuary: Shatter Scar
 	-- {area:2479} Emerald Sanctuary
 	["{area:2479}: Shatter Scar"] = "",
 	-- {area:2479} Emerald Sanctuary · {area:1766} Shatter Scar Vale · {quest:4102} Cleansing Felwood
 	["Ride south to the {area:2479} to hand in {area:1766}, Corrupted Waters, {quest:4102} and Putrescent Organs."] = "",
 
-	-- Step 10: Emerald Sanctuary: Greta Mosshoof
+	-- Step 11: Emerald Sanctuary: Greta Mosshoof
 	-- {npc:10922} Greta Mosshoof · {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["{npc:10922}: {quest:5158}, for {npc:5901} by {area:392}"] = "",
 
-	-- Step 11: Emerald Sanctuary: Seeking Spiritual Aid
+	-- Step 12: Emerald Sanctuary: Seeking Spiritual Aid
 	-- {npc:10922} Greta Mosshoof
 	["{npc:10922}: catch-up if 5157 was handed in earlier"] = "",
 
-	-- Step 12: Emerald Sanctuary: Maybess Riverbreeze
+	-- Step 13: Emerald Sanctuary: Maybess Riverbreeze
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}，在聖地西側",
 	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon · {area:1770} Shadow Hold
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
 	["{npc:9529}: take a {item:11511} if you want Corrupted Soul Shards in {area:1770} later"] = "",
 
-	-- Step 14: Overlord Ror
+	-- Step 15: Overlord Ror
 	-- {area:1761} Deadwood Village · {npc:9464} Overlord Ror · {npc:9620} Dreka'Sur · {area:1997} Bloodvenom Post
 	["Ride just south of the Sanctuary to the far south end of {area:1761} for {npc:9464}; {npc:9620} takes his tusks at {area:1997} on 50-60/05."] = "",
 
-	-- Step 15: Fly to Ratchet
+	-- Step 16: Fly to Ratchet
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "飛往{area:392}",
 	-- {zone:1448} Felwood · {area:431} Splintertree Post · {area:392} Ratchet · {npc:8496} Liv Rizzlefix · {npc:5901} Islen Waterseer
@@ -82,69 +88,70 @@ return {
 	-- {area:431} Splintertree Post
 	["{area:431} flight master"] = "",
 
-	-- Step 16: Liv Rizzlefix
+	-- Step 17: Liv Rizzlefix
 	-- {area:392} Ratchet · {object:149036} Marvon's Chest
 	["Liv's workshop is at the north end of {area:392}'s docks; {object:149036} stands inside it."] = "莉芙的工作室在{area:392}碼頭北端；{object:149036}就在裡面。",
 	["Inside"] = "在裡面",
 
-	-- Step 17: Islen Waterseer
+	-- Step 18: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["{npc:5901} camps on the shore just south of {area:392}, at the water's edge."] = "",
 	-- {area:2479} Emerald Sanctuary · {zone:1448} Felwood
 	["Cleansed Water goes to the {area:2479} in {zone:1448}: keep it for later."] = "淨化過的水要送到{zone:1448}的{area:2479}：保留到稍後。",
 
-	-- Step 18: Fly to Camp Mojache
+	-- Step 19: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
 	["Fly to {area:1099}"] = "飛往{area:1099}",
 	-- {area:392} Ratchet
 	["{area:392} flight master"] = "{area:392}飛行管理員",
 
-	-- Step 20: Evoroot
+	-- Step 21: Evoroot
 	-- {item:11242} Evoroot · {npc:7775} Gregan Brewspewer · {area:1114} Ruins of Ravenwind · {npc:9467} Miblon Snarltooth
 	["The {item:11242} grows inside a ruined building north of {npc:7775}'s camp, east of the harpies' {area:1114}: climb in through the broken part of its wall.\nOr the front door: {npc:9467} guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall."] = "",
 
-	-- Step 21: The Videre Elixir
+	-- Step 22: The Videre Elixir
 	-- {npc:7775} Gregan Brewspewer · {area:976} Gadgetzan
 	["Back south to {npc:7775}. Keep the elixir and don't drink it yet: it kills you, and that is how you meet Gaeriyan by {area:976} later."] = "往南回到{npc:7775}那裡。留著藥劑，先別喝：喝了會死，而這正是之後在{area:976}附近見到蓋瑞恩的方法。",
 	-- {item:11243} Videre Elixir · {npc:7775} Gregan Brewspewer
 	["{item:11243}, {npc:7775}'s reward"] = "{item:11243}，{npc:7775}的獎勵",
 
-	-- Step 23: Fly to Thunder Bluff
+	-- Step 24: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "飛往{area:1638}",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408}的飛行管理員",
 
-	-- Step 25: Bluff Runner Windstrider
+	-- Step 26: Bluff Runner Windstrider
 	-- {npc:10881} Bluff Runner Windstrider · {npc:14728} Rumstag Proudstrider · {area:1641} Hunter Rise
 	-- was: ["{npc:10881} and {npc:14728} stand on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "{npc:10881}和{npc:14728}站在{area:1641}。魯姆斯塔格的每次捐獻都要從揹包裡拿出六十份毛料、絲綢或魔紋布：身上有就交，沒有就跳過。"
 	["{npc:10881} and {npc:14728} stand on the central rise, not on {area:1641}. Each of Rumstag's donations takes sixty Wool, Silk or Mageweave from your bags: hand in what you carry, skip the rest."] = "",
 
-	-- Step 26: Ghede
+	-- Step 27: Ghede
 	-- {npc:9076} Ghede · {area:1639} Elder Rise
 	["{npc:9076} stands on {area:1639}."] = "{npc:9076}站在{area:1639}。",
 
-	-- Step 27: Elder Rise
+	-- Step 28: Elder Rise
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {npc:246344} Alodan the Hopeful
 	["{npc:3033} on {area:1639}; {npc:246344}"] = "{area:1639}的{npc:3033}；{npc:246344}",
-	-- {quest:1123} Rabine Saturna · {zone:1450} Moonglade
-	["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123}在{zone:1450}等著：保留到稍後。",
+	-- {quest:1123} Rabine Saturna · {area:493} Moonglade
+	-- was: ["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123}在{zone:1450}等著：保留到稍後。"
+	["{quest:1123} waits in {area:493}: keep it for later."] = "",
 
-	-- Step 28: Nara Wildmane
+	-- Step 29: Nara Wildmane
 	-- {npc:5770} Nara Wildmane · {area:1639} Elder Rise
 	["{npc:5770} stands on {area:1639} beside Hamuul."] = "",
 
-	-- Step 29: Bashana Runetotem
+	-- Step 30: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
 	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. Growing ten takes time, so the quest is optional."] = "",
 
-	-- Step 31: Magatha Grimtotem
+	-- Step 32: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {zone:1447} Azshara · {area:1237} Valormok
 	["{npc:4046} stands on {area:1639}: take her payment back to Jediga in {zone:1447} (handed in on 50-60/05's {area:1237} stop)."] = "",
 	-- {npc:4046} Magatha Grimtotem · {zone:1447} Azshara
 	["Delivery to {npc:4046}, from Jediga in {zone:1447}"] = "",
 
-	-- Step 32: Magatha Grimtotem: Payment
+	-- Step 33: Magatha Grimtotem: Payment
 	-- {npc:4046} Magatha Grimtotem
 	["{npc:4046}: Payment"] = "",
 	-- {quest:3562} Magatha's Payment to Jediga
@@ -210,6 +217,7 @@ return {
 	-- ["{npc:9087} buys {item:11040} grown from your {quest:3761}. {quest:3782} wants ten, and the {item:11020} gives one try every ten minutes: take it only if you already have the grain."] = "{npc:9087}收購你用{quest:3761}種出的{item:11040}。{quest:3782}需要十個，而{item:11020}每十分鐘只能試一次：只有在你已經帶著穀物時才去接。",
 	-- ["{npc:9996}'s kitten"] = "{npc:9996}的小貓",
 	-- ["{npc:9996}: the {quest:86612}"] = "{npc:9996}：{quest:86612}",
+	-- ["{quest:1123} waits in {zone:1450}: keep it for later."] = "{quest:1123}在{zone:1450}等著：保留到稍後。",
 	-- ["{quest:3909} comes from {npc:7775} in {zone:1444}, later in this guide."] = "{quest:3909}來自{zone:1444}的{npc:7775}，在本指南稍後。",
 	-- ["{quest:5084} is turned in at the {object:176091} in {zone:1448}, on a later trip."] = "{quest:5084}要在之後前往{zone:1448}時，到{object:176091}繳交。",
 	-- ["{quest:8471}, a rare drop from the Winterfall furbolgs"] = "{quest:8471}，冬泉熊怪的稀有掉落",

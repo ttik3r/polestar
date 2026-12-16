@@ -82,8 +82,11 @@ return {
 
 	-- Step 14: Mount Hyjal (1/2)
 	["9 areas to discover here. Its creatures are level 54-60."] = "Burada keşfedilecek 9 alan var. Yaratıkları 54-60. seviyedir.",
-	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge
-	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. It is Forever's endgame leveling zone."] = "{zone:2482} bölgesine {zone:1452} bölgesinden, güneydeki {area:2256} boğazı üzerinden ulaşılır. Forever'ın oyun sonu seviye atlama bölgesidir.",
+	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge · {npc:11188} Evie Whirlbrew · {area:2255} Everlook
+	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. Elite demons line the gorge: {npc:11188} in {area:2255} offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."] = "",
 	-- {area:16849} Summit of Eternity · {npc:41861} Fayran Elthas · {area:16853} Tainted Foothills
 	["Flight paths here: {area:16849} ({npc:41861}), {area:16853} (Bluebell)."] = "Buradaki uçuş noktaları: {area:16849} ({npc:41861}), {area:16853} (Bluebell).",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. It is Forever's endgame leveling zone."] = "{zone:2482} bölgesine {zone:1452} bölgesinden, güneydeki {area:2256} boğazı üzerinden ulaşılır. Forever'ın oyun sonu seviye atlama bölgesidir.",
 }

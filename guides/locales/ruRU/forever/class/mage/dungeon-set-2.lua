@@ -115,9 +115,11 @@ return {
 	["{npc:16031}, in the Baron's room"] = "{npc:16031} в комнате Барона",
 	["she gives you her locket"] = "она отдает вам свой медальон",
 
-	-- Step 21: Lhara
+	-- Step 21: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "Для задания {quest:8947} нужно 20 {item:12810}. Его делают зачарователи, и он есть на аукционе; {npc:14846} продает его на ярмарке Новолуния, которая встает по очереди в зонах {zone:1429} и {zone:1412}: идите туда, где она сейчас.",
+	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
 
 	-- Step 23: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara
@@ -175,8 +177,8 @@ return {
 	["{item:12846}, while you fight the Scourge"] = "",
 
 	-- Step 37: Hallowed Brazier
-	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp
-	["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "Это продают интенданты {object:2160} ({area:2268}, {area:3197}, Бастион): 133 золота 33 серебра, меньше со скидкой за репутацию.",
+	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:813} Bulwark
+	["{object:2160} quartermasters ({area:2268}, {area:3197}, the {area:813}) sell it: 133 gold 33 silver, less with your reputation discount."] = "Это продают интенданты {object:2160} ({area:2268}, {area:3197}, {area:813}): 133 золота 33 серебра, меньше со скидкой за репутацию.",
 
 	-- Step 38: Blackrock Depths and Upper Blackrock Spire
 	-- {area:1584} Blackrock Depths
@@ -271,4 +273,5 @@ return {
 	-- ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}: use the Ghost Revealer there. {quest:8961} wants the {item:21987} ({npc:9017} in {area:1584}), the {item:21988} ({npc:9816} in Upper Blackrock Spire), the {item:21989} (the {npc:15206} in {zone:1451}) and a {item:22014} from the {faction:529}."] = "Призрак {npc:16033} стоит на уступе перед порталом в {area:1583}, высоко внутри {area:254}: используйте там проявитель призраков. Для {quest:8961} нужны {item:21987} ({npc:9017} в месте {area:1584}), {item:21988} ({npc:9816} в Верхней части пика Черной горы), {item:21989} ({npc:15206} в зоне {zone:1451}) и {item:22014} от фракции {faction:529}.",
 	-- ["{npc:230317}: Saving the Best for Last"] = "{npc:230317}: Лучшее напоследок",
 	-- ["{npc:230319}: Saving the Best for Last"] = "{npc:230319}: Лучшее напоследок",
+	-- ["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "Это продают интенданты {object:2160} ({area:2268}, {area:3197}, Бастион): 133 золота 33 серебра, меньше со скидкой за репутацию.",
 }

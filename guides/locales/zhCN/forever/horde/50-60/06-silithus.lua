@@ -9,14 +9,14 @@ return {
 	-- Guide
 	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
 	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "先去{area:976}，再去{zone:1451}、安戈洛，然后回到{zone:1446}。"
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "先前往{area:976}，然后前往{zone:1451}、安戈洛环形山，再返回{zone:1446}和{zone:1454}。",
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "先去{area:976}，再去{zone:1451}和安戈洛环形山，最后返回{zone:1446}和{zone:1454}。",
 
 	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "从{zone:2482}返回",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {npc:7583} Sprinkle · {area:541} Marshal's Refuge · {zone:1451} Silithus
 	-- was: ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "从{zone:2482}回来后，由{area:2255}飞往{area:976}，找{npc:9299}、{npc:7583}和匹斯特苏格。接着去{area:541}，再前往{zone:1451}。"
-	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "如果你是从{zone:2482}直接过来的，就从{area:2255}飞往{area:976}，找{npc:9299}、{npc:7583}和匹斯特苏格，然后前往{area:541}和{zone:1451}。",
 	["Yugrek, the Horde flight master"] = "部落飞行管理员尤格雷克",
 
 	-- Step 2: Gaeriyan
@@ -29,7 +29,7 @@ return {
 
 	-- Step 4: Sprinkle
 	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["Only if you carry Umi's third prank: {npc:7583} stands in {area:976}."] = "",
+	["Only if you carry Umi's third prank: {npc:7583} stands in {area:976}."] = "仅限已接乌米“雪怪计划！”第三步的玩家。{npc:7583}在{area:976}。",
 	-- {npc:7583} Sprinkle · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:7583} with {item:12928}"] = "用{item:12928}吓唬{npc:7583}",
 
@@ -62,11 +62,11 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}：在地下",
 	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
-	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "{npc:8737}的后续任务要向北去{zone:1448}找{npc:9116}，这趟南线收尾不顺路，先别接。",
 
 	-- Step 12: Quixxil
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
-	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "仅限已接乌米“雪怪计划！”第三步的玩家。用{item:12928}吓唬{npc:10977}。",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "对{npc:10977}使用{item:12928}",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
@@ -132,7 +132,7 @@ return {
 	["Flayers and Rock Stalkers"] = "石鞭掠夺者和石行蜘蛛",
 	-- {area:2744} Hive'Regal · {zone:1451} Silithus
 	-- plural, as words: Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker
-	["Stonelash Flayers and Rock Stalkers roam the dunes north of {area:2744}, in the south-east of {zone:1451}."] = "石鞭剥皮者（{npc:11737}）和岩石潜伏者（{npc:11739}）在{zone:1451}东南部、{area:2744}以北的沙丘上游荡。",
+	["Stonelash Flayers and Rock Stalkers roam the dunes north of {area:2744}, in the south-east of {zone:1451}."] = "{npc:11737}和{npc:11739}在{zone:1451}东南部、{area:2744}以北的沙丘上游荡。",
 
 	-- Step 26: Twilight Vanguard
 	["Twilight Vanguard"] = "暮光先锋军营地",
@@ -212,7 +212,7 @@ return {
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "向东北骑往{area:3077}；你从旁边的山口离开{zone:1451}。",
 	-- {npc:13220} Layo Starstrike · {area:493} Moonglade
-	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "",
+	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "{npc:13220}的后续任务要向北去{area:493}找阿姆伯尔，这趟南线收尾不顺路，先别接。",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
@@ -280,15 +280,15 @@ return {
 
 	-- Step 67: Fly to Everlook: Are We There, Yeti?
 	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
-	["Fly to {area:2255}: {quest:5163}"] = "",
+	["Fly to {area:2255}: {quest:5163}"] = "飞往{area:2255}交“{quest:5163}”",
 	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
-	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
+	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "只有带着乌米的“雪怪计划！”第三步走完{zone:1451}，才需要向北飞到{area:2255}找{npc:10305}交任务。",
 
 	-- Step 69: Fly to Moonglade: A Reliquary of Purity
 	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
-	["Fly to {area:493}: {quest:5527}"] = "",
+	["Fly to {area:493}: {quest:5527}"] = "飞往{area:493}交“{quest:5527}”",
 	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
-	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
+	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "仅在去过{area:2577}后接了“{quest:5527}”时，才向北飞到{area:493}，把净化之匣交还给{npc:11801}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A torn scroll lies at the entrance of the {area:2261}, the crypt south of the {area:2260}."] = "一张破损的卷轴在{area:2260}南边的墓穴{area:2261}的入口处。",

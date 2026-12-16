@@ -20,12 +20,12 @@ return {
 	-- {quest:97204} Learning to Ride · {npc:3685} Harb Clawhoof
 	["{quest:97204} to {npc:3685}"] = "把{quest:97204}交给{npc:3685}",
 	-- {npc:3685} Harb Clawhoof · {quest:97204} Learning to Ride
-	["{npc:3685} takes {quest:97204} and then gives you your first kodo for free through his quest."] = "",
+	["{npc:3685} takes {quest:97204} and then gives you your first kodo for free through his quest."] = "找{npc:3685}交任务“{quest:97204}”，再完成他的后续任务，就能免费获得第一头科多兽坐骑。",
 
 	-- Step 3: Your free kodo
 	["Your free kodo"] = "免费领取科多兽",
 	-- {npc:3685} Harb Clawhoof · {quest:96982} Your First Riding Kodo · {item:277960} Lavender Kodo · {npc:269152} Tylana Clawhoof · {zone:1442} Stonetalon Mountains
-	["{npc:3685} offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character. Want the {item:277960}? It isn't one of his: skip this step and take {npc:269152}'s {quest:96982} in {zone:1442} instead."] = "",
+	["{npc:3685} offers {quest:96982}: talk to each kodo beside him, then go back to {npc:3685} and pick the one you like as your reward. It's one free mount per character. Want the {item:277960}? It isn't one of his: skip this step and take {npc:269152}'s {quest:96982} in {zone:1442} instead."] = "找{npc:3685}接取“{quest:96982}”，逐一与他身边的科多兽对话，再回去找{npc:3685}，挑一头喜欢的作为奖励。每个角色只能免费领一头。想要{item:277960}的话，他这里没有，跳过这一步，改去{zone:1442}找{npc:269152}接取“{quest:96982}”。",
 	["pick your kodo"] = "选择一只科多兽",
 
 	-- Step 4: Kodo Riding for other races
@@ -44,15 +44,15 @@ return {
 	["{item:15290}, 20g"] = "{item:15290}，20金",
 	["new in Forever, 20g; beta players found it here"] = "无限服新增，20金币；测试服玩家曾在这里找到",
 	-- {item:277960} Lavender Kodo · {npc:269152} Tylana Clawhoof · {quest:96982} Your First Riding Kodo · {zone:1442} Stonetalon Mountains
-	["{item:277960} is one of the free choices on {npc:269152}'s {quest:96982} in {zone:1442} below (whether she also sells it for 20g is not confirmed in the data yet)."] = "",
+	["{item:277960} is one of the free choices on {npc:269152}'s {quest:96982} in {zone:1442} below (whether she also sells it for 20g is not confirmed in the data yet)."] = "按下方步骤前往{zone:1442}，完成{npc:269152}的“{quest:96982}”，即可免费选取{item:277960}。现有数据尚无法确认她是否也以20金币出售这头坐骑。",
 
 	-- Step 6: Your free Lavender Kodo
 	-- {item:277960} Lavender Kodo
-	["Your free {item:277960}"] = "",
+	["Your free {item:277960}"] = "免费领取{item:277960}",
 	-- {npc:269152} Tylana Clawhoof · {area:460} Sun Rock Retreat · {zone:1442} Stonetalon Mountains · {quest:97446} Your First Riding Kodo · {item:277960} Lavender Kodo · {npc:3685} Harb Clawhoof
-	["{npc:269152} in {area:460}, {zone:1442}, gives her own {quest:97446} with the {item:277960} among the choices: inspect each of her four kodos, then go back to her and pick it. It's the same one free mount per character, so only if you skipped {npc:3685}'s."] = "",
+	["{npc:269152} in {area:460}, {zone:1442}, gives her own {quest:97446} with the {item:277960} among the choices: inspect each of her four kodos, then go back to her and pick it. It's the same one free mount per character, so only if you skipped {npc:3685}'s."] = "在{zone:1442}的{area:460}找{npc:269152}接取她的“{quest:97446}”，奖励中就有{item:277960}。逐一查看她的4头科多兽，再回去找她选取这头。每个角色只能免费领一头，只有跳过了{npc:3685}的任务才能在这里领。",
 	-- {item:277960} Lavender Kodo
-	["pick the {item:277960}"] = "",
+	["pick the {item:277960}"] = "选择{item:277960}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["{item:275993} and {item:277960} are new Forever kodos (level 40, 20g in the client) whose source is not known yet."] = "{item:275993}和{item:277960}是 Forever 新增的科多兽（40级，客户端中20金），来源尚不明确。",

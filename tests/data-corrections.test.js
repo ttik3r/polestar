@@ -60,6 +60,35 @@ test('Imp Delivery sends the jar to the alchemy lab in Scholomance (#6110)', () 
 	assert.match(step.fact, /alchemy lab inside Scholomance/);
 });
 
+test('Of Lost Honor says the symbol lies on the lake floor and is clicked, not dropped (#6231)', () => {
+	const { steps: [step] } = require('../data/mechanics-public.json').quests[5845];
+	assert.deepEqual([step.action, step.target.type, step.target.id, step.item], ['collect-object', 'object', 177264, 14625]);
+	assert.match(step.fact, /floor of the lake/);
+	assert.match(step.fact, /click it/);
+});
+
+test("Scarlet Subterfuge applies the disguise through Myranda's gossip option", () => {
+	const [step] = require('../data/mechanics-public.json').quests[5862].steps;
+	assert.deepEqual([step.n, step.action, step.target.type, step.target.id], [1, 'talk', 'npc', 11872]);
+	assert.match(step.fact, /gossip option/);
+	assert.match(step.fact, /Scarlet Illusion/);
+});
+
+test('Of Forgotten Memories says the dirt mound calls Mercutio up and that his adds come with him (#6226)', () => {
+	const { steps: [step] } = require('../data/mechanics-public.json').quests[5781];
+	assert.equal(step.action, 'interact');
+	assert.match(step.fact, /dirt mound/);
+	assert.match(step.fact, /Mercutio Filthgorger/);
+	assert.match(step.fact, /Four non-elite adds/);
+});
+
+test("A Serving of Strength is fed to the Rog'mar Trainees with the Hearty Stew, not a kill (#6232)", () => {
+	const { params: [use], steps: [step] } = require('../data/mechanics-public.json').quests[94481];
+	assert.deepEqual(use, { kind: 'use-item-on-mob', item: 265066, npcs: [256749] });
+	assert.deepEqual([step.action, step.target.id, step.item], ['use-item', 256749, 265066]);
+	assert.match(step.fact, /don't kill them/);
+});
+
 test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit (#3104, #3270)', () => {
 	const [step] = require('../data/mechanics-public.json').quests[5527].steps;
 	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 11801]);
@@ -95,6 +124,13 @@ test('Service NPCs only QuestieDB has, whom no recorded player met where they wo
 
 test('The Shadowtooth Emissary, not in Forever, has no place and sells nothing (#5418)', () => {
 	assert.deepEqual(corrections.npcs[222408].set, { roles: [], spawns: {} });
+});
+
+test('Uthek\'s Draenethyst Staff is made from the crystal and Uthek\'s Staff, so Test Your Theory sends the player to the staff (#6144)', () => {
+	const [made] = corrections.mechanics[93045].params;
+	assert.equal(made.kind, 'crafted');
+	assert.equal(made.item, 256061);
+	assert.deepEqual(made.reagents, [[256057, 1], [256058, 1]]);
 });
 
 test('Child of Nature starts only with Alfina Nightgaze, and each A Thief\'s Reward only with its own side\'s festival NPC (#4225 sweep)', () => {
@@ -978,6 +1014,12 @@ test('Nat Pagle sells nothing (#5141)', () => {
 	assert.deepEqual(corrections.npcs[12919].set.roles, []);
 });
 
+// #6267: While you're here offered "Sell at Chromie" in Andorhal, whom the merged data had as an unconditional vendor;
+// Chromie only opens a merchant window after completing her opening quests, so clearing her vendor role avoids broken sell stops.
+test('Chromie is not listed as an unconditional vendor (#6267)', () => {
+	assert.deepEqual(corrections.npcs[10667].set.roles, []);
+});
+
 // #3241: Lookup's step for Powering the Pylons (96018) said "Elite: group advised" at the Mana Sieve's altar. The
 // Codex marks an object's objective when hostile elites stand within 40 yards of it, and an elite with no side counts
 // as hostile: the altar's Pylon Protectors (level 61) have none in the merged data, yet players' recordings show them
@@ -1460,4 +1502,75 @@ test('Lord Banehollow (7623) explains the Shadowy Potion from Gorzeeki Wildeyes 
 	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'npc', 14437, 18802, 1]);
 	assert.match(step.fact, /Shadowy Potion/);
 	assert.match(step.fact, /Gorzeeki Wildeyes/);
+});
+
+// #5298 (Dorebellious): Orthas (228619) appears near the Undercroft in south-western Eastern Plaguelands when a
+// Slack-Jawed Ghoul (228620) is killed, and his Paladin chain runs Oi! (84318) -> Oh No Ye Don't! (84319) ->
+// A Wee Bit O' Necromancy (84330).
+test('A Wee Bit O\' Necromancy (84330) chains from Oi! (84318) and explains spawning Orthas via Slack-Jawed Ghoul (#5298)', () => {
+	const mp = require('../data/mechanics-public.json').quests;
+	for (const qid of [84318, 84330]) {
+		const [step] = mp[qid].steps;
+		assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 228620]);
+		assert.deepEqual(step.raises, { type: 'npc', id: 228619 });
+		assert.match(step.fact, /Slack-Jawed Ghoul/);
+		assert.match(step.fact, /Orthas/);
+	}
+	const orthas = corrections.npcs[228619].set.spawns['1423'];
+	assert.equal(orthas.f, 'l');
+	assert.ok(orthas.pts.some(([x, y]) => Math.hypot(x - 23.0, y - 73.5) < 1.0), `Orthas placed near Undercroft: ${JSON.stringify(orthas)}`);
+	assert.deepEqual(corrections.quests[84319].set.preAny, [84318]);
+	assert.equal(corrections.quests[84319].set.classes, 2);
+	assert.deepEqual(corrections.quests[84330].set.preAny, [84319]);
+});
+
+// #5567 (Traxinder; #5668, #5835, #6209, #6341): Centaur Pariah (13717) patrols the road south of Mannoroc Coven in
+// southern Desolace (around 42,84 to 52,87, spawn 50.4,86.6, median 46.7,86.7); players arriving at one end think he
+// is missing, so The Pariah's Instructions (7067) carries an accept patrol note on his step.
+test("Centaur Pariah (13717) carries a patrol note on The Pariah's Instructions (7067) accept (#5567)", () => {
+	const mp = require('../data/mechanics-public.json');
+	const step = mp.quests[7067].steps.find((s) => s.action === 'accept');
+	assert.ok(step, '7067 has an accept step explaining Centaur Pariah patrols');
+	assert.equal(step.n, 1);
+	assert.deepEqual(step.target, { type: 'npc', id: 13717 });
+	assert.deepEqual(step.place, { map: 1443, x: 46.7, y: 86.7, f: 'l' });
+	assert.match(step.fact, /Centaur Pariah patrols/);
+	assert.match(step.fact, /Mannoroc Coven/);
+});
+
+// #6408: More Al'Aketh Ears (93459) pays 200 Nightclaw Druids (2758) reputation per repeatable five-ear turn-in,
+// not 1000 (which is only the one-time Mercy Falls on Deaf Ears, 93165).
+test('More Al\'Aketh Ears (93459) rewards 200 Nightclaw Druids reputation (#6408)', () => {
+	const rep = corrections.quests[93459]?.set?.rewards?.rep;
+	assert.deepEqual(rep, [{ faction: 2758, count: 200 }]);
+});
+
+test('Blacksmith weapon mastery quests (5305-5307) require Weaponsmith (9787) and no competing mastery (#5921)', () => {
+	const { mergeCodex } = require('../tools/lib/codex/build');
+	const expected = {
+		5305: [17039, 17041],
+		5306: [17039, 17040],
+		5307: [17040, 17041],
+	};
+	for (const [id, exclSpells] of Object.entries(expected)) {
+		const set = corrections.quests[id]?.set;
+		assert.ok(set, `quest ${id} correction present`);
+		assert.equal(set.reqSpell, 9787);
+		assert.deepEqual(set.exclSpells, exclSpells);
+		const built = mergeCodex({ forever: { quests: { [id]: { id: Number(id), title: `Q${id}`, ...set } } } }).quests[id];
+		assert.equal(built.reqSpell, 9787);
+		assert.deepEqual(built.exclSpells, exclSpells);
+	}
+});
+
+test('Chunk of Boar Meat (769) includes Mature Paletusk (255851) (#6241)', () => {
+	assert.ok(corrections.items[769].addDrops.npc.includes(255851));
+});
+
+// #5998: Return to Rageroar (86797) requires both Master Feardred (86777) and Thinning Their Forces (86792)
+// (forever-db quest_prereq.jsonl mode all); setting preAny: [86777] dropped Thinning Their Forces in Lookup.
+test('Return to Rageroar (86797) requires both Master Feardred (86777) and Thinning Their Forces (86792) (#5998)', () => {
+	assert.deepEqual(corrections.quests[86797].set.pre, [86777, 86792]);
+	assert.deepEqual(corrections.quests[86797].set.preAll, [86777, 86792]);
+	assert.deepEqual(corrections.quests[86797].set.preAny, []);
 });

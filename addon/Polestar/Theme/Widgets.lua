@@ -3651,21 +3651,24 @@ local function scrollUpdate(sf)
 	local cur = min(range, max(0, sf:GetVerticalScroll()))
 	if cur ~= sf:GetVerticalScroll() then sf:SetVerticalScroll(cur) end
 	local heard = rawget(sf, "psOnScroll")
-	if heard then heard(sf, cur, range) end
 	local bar = sf.Bar
 	if range <= 0 or view <= 0 then
 		bar:Hide()
+		if heard then heard(sf, cur, range) end
 		return
 	end
 	bar:Show()
 	-- A game look's scroll bar keeps its arrow buttons at the ends
 	-- (bar.psInset, Theme/Looks/GameSkins.lua): the thumb runs between them.
 	local inset = bar.psInset or 0
-	local track = max(1, view - 2 * inset)
+	local track = max(1, view - (bar.psBottom or 0) - 2 * inset)
 	local h = max(24, track * view / content)
 	bar.Thumb:SetHeight(h)
 	bar.Thumb:ClearAllPoints()
-	bar.Thumb:SetPoint("TOPRIGHT", bar, "TOPRIGHT", 0, -(inset + (track - h) * (cur / range)))
+	bar.psThumbOffset = (track - h) * (cur / range)
+	bar.Thumb:SetPoint("TOPRIGHT", bar, "TOPRIGHT", 0, -(inset + bar.psThumbOffset))
+	-- Notify last. Measuring newly visible rows can change the range and redraw the thumb.
+	if heard then heard(sf, cur, range) end
 end
 
 local function scrollDrag(bar)
@@ -3675,10 +3678,11 @@ local function scrollDrag(bar)
 	local view = sf.psView or sf:GetHeight()
 	local range = max(0, (sf.psContent or 0) - view)
 	local h = bar.Thumb:GetHeight()
-	local track = view - 2 * (bar.psInset or 0)
+	local track = view - (bar.psBottom or 0) - 2 * (bar.psInset or 0)
 	if track - h <= 0 then return end
-	local dy = (bar.psStartY - y / scale)
-	sf:SetVerticalScroll(min(range, max(0, bar.psStartScroll + dy * range / (track - h))))
+	-- Drag in track pixels. Measuring new cards may change the content range mid-drag.
+	local dy = bar.psStartY - y / scale
+	sf:SetVerticalScroll(range * min(1, max(0, (bar.psStartThumb + dy) / (track - h))))
 	scrollUpdate(sf)
 end
 
@@ -3738,7 +3742,7 @@ function W.Scroll(parent)
 		endGlide(sf)
 		local _, y = GetCursorPosition()
 		self.psStartY = y / self:GetEffectiveScale()
-		self.psStartScroll = sf:GetVerticalScroll()
+		self.psStartThumb = self.psThumbOffset or 0
 		self:SetScript("OnUpdate", ns.Safe(scrollDrag))
 	end)
 	bar:SetScript("OnMouseUp", function(self) self:SetScript("OnUpdate", nil) end)
@@ -4627,6 +4631,18 @@ local function layoutBody(f)
 		f.Scroll:SetPoint("BOTTOMRIGHT", f.Content, "BOTTOMRIGHT", -4, 4)
 	end
 	f.psViewH = f:GetHeight() - SHELL.header - (tabs and SHELL.tabs or 0) - (foot and SHELL.footer or 0) - ph
+	-- Leave room above the bottom-right resize grip when no footer separates
+	-- the scroll bar's bottom arrow from it (game skins' "down" button).
+	local bar = f.Scroll and f.Scroll.Bar
+	if bar then
+		local bottom = (not foot and rawget(f, "Grip")) and 18 or 0
+		if (bar.psBottom or 0) ~= bottom then
+			bar.psBottom = bottom
+			bar:ClearAllPoints()
+			bar:SetPoint("TOPRIGHT", f.Scroll, "TOPRIGHT", -BAR_IN, 0)
+			bar:SetPoint("BOTTOMRIGHT", f.Scroll, "BOTTOMRIGHT", -BAR_IN, bottom)
+		end
+	end
 end
 
 -- The pinned preview's slot, between the tab band and the scrolling body
@@ -5551,6 +5567,7 @@ function W.Shell(name, opts)
 		-- Only the frame follows the drag; the page lays out when it ends.
 		f:HookScript("OnSizeChanged", ns.Hook("size W.Shell", function(self) if self.psSizing then W.ShellLayout(self) end end))
 		f.Grip = grip
+		layoutBody(f)
 	end
 
 	if opts.scalePath then
@@ -5739,6 +5756,8 @@ end
 -- Page title and subtitle. The title keeps its place with or without a
 -- subtitle, so it never jumps between pages.
 function W.ShellTitle(f, title, subtitle)
+	local pageChanged = f.psLastTitle ~= title
+	f.psLastTitle = title
 	f.Title:SetText(title or "")
 	f.psSubtitle = subtitle or ""
 	f.Subtitle:SetShown(subtitle ~= nil and subtitle ~= "")
@@ -5750,6 +5769,7 @@ function W.ShellTitle(f, title, subtitle)
 	end
 	-- A longer title may take room from the header's search.
 	if rawget(f, "psSearchW") and rawget(f, "HeaderTools") then f.HeaderTools.Place() end
+	if pageChanged and f:IsShown() and Theme.RetextLater then Theme.RetextLater(f) end
 end
 
 -- Lay the body out for `height` px of content (the scroll range).

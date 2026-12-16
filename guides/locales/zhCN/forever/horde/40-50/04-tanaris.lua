@@ -8,13 +8,13 @@
 return {
 	-- Guide
 	-- {area:976} Gadgetzan · {zone:1446} Tanaris · {npc:7847} Caliph Scorpidsting · {npc:5955} Tooga
-	["{area:976} and southern {zone:1446} at 46-47: {npc:7847}, {npc:5955}'s escort and the Centipaar hives."] = "",
+	["{area:976} and southern {zone:1446} at 46-47: {npc:7847}, {npc:5955}'s escort and the Centipaar hives."] = "46-47级前往{area:976}和{zone:1446}南部，击杀{npc:7847}、护送{npc:5955}，并清理森提帕尔虫巢。",
 
 	-- Step 1: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "飞往{area:976}",
 	-- {area:1099} Camp Mojache · {area:976} Gadgetzan
-	["Coming from {area:1099}: fly straight to {area:976}."] = "",
+	["Coming from {area:1099}: fly straight to {area:976}."] = "从{area:1099}出发，直接飞往{area:976}。",
 	-- {area:1099} Camp Mojache
 	["{area:1099} flight master"] = "{area:1099}的飞行管理员",
 
@@ -30,18 +30,18 @@ return {
 	-- {npc:7876} Tran'rek
 	["{npc:7876}, beside the wind rider master"] = "{npc:7876}，在双足飞龙管理员旁边",
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound · {npc:12046} Gor'marok the Ravager
-	["{npc:11758}: the {area:983} ({npc:12046} 49) waits for 40-50/06 on the way to Un'Goro"] = "",
+	["{npc:11758}: the {area:983} ({npc:12046} 49) waits for 40-50/06 on the way to Un'Goro"] = "找{npc:11758}接任务，等按40-50级指南《菲拉斯与塔纳利斯》前往安戈洛时，再去{area:983}打{npc:12046}（49级）",
 	-- {npc:11756} Quinn · {quest:97534} Gritty Business · {item:278191} Desert Debris
-	["{npc:11756}: {quest:97534}, {item:278191} lies along the western loop"] = "",
+	["{npc:11756}: {quest:97534}, {item:278191} lies along the western loop"] = "找{npc:11756}接取“{quest:97534}”，沿西边的环线可以捡到{item:278191}",
 	-- {npc:7733} Innkeeper Fizzgrimble · {quest:95144} Overseas Delivery · {npc:255897} Friz Frazzlespark · {area:16727} Powderfuse Port
-	["{npc:7733}: {quest:95144}, for {npc:255897} at {area:16727} on the next guide"] = "",
+	["{npc:7733}: {quest:95144}, for {npc:255897} at {area:16727} on the next guide"] = "找{npc:7733}接取“{quest:95144}”，下一篇指南到{area:16727}时交给{npc:255897}",
 
 	-- Step 7: Senior Surveyor Fizzledowser
 	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。",
 
 	-- Step 8: Gadgetzan
 	-- {area:978} Zul'Farrak · {area:979} Sandsorrow Watch · {npc:7407} Chief Engineer Bilgewhizzle · {quest:2768} Divino-matic Rod · {quest:2864} Tran'rek
-	["For your {area:978} run, after {area:979}: {npc:7407}, by the water tower, wants his {quest:2768} back; {quest:2864} his scarab shells and Trenton Lighthammer Troll Temper, if you have not taken those yet."] = "为{area:979}之后的{area:978}之行做准备：水塔旁的{npc:7407}要回他的{quest:2768}；{quest:2864}要他的圣甲虫壳，特伦顿·轻锤要巨魔淬火剂，如果你还没接这些任务的话。",
+	["For your {area:978} run, after {area:979}: {npc:7407}, by the water tower, wants his {quest:2768} back; {quest:2864} his scarab shells and Trenton Lighthammer Troll Temper, if you have not taken those yet."] = "为{area:979}之后的{area:978}之行做准备：水塔旁的{npc:7407}要回他的{quest:2768}；{quest:2864}要他的完整的圣甲虫壳，特伦顿·轻锤要巨魔调和剂，如果你还没接这些任务的话。",
 
 	-- Step 10: Sandsorrow Watch
 	-- {area:976} Gadgetzan
@@ -59,35 +59,35 @@ return {
 
 	-- Step 12: Mirage Raceway: Razzeric's Tweaking
 	-- {area:2240} Mirage Raceway · {item:5862} Seaforium Booster · {zone:1445} Dustwallow Marsh · {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
-	["Quick ride just north across the border to {area:2240} to hand in the {item:5862} from {zone:1445} and take {quest:1188} back to {npc:4708} in {area:976}."] = "",
+	["Quick ride just north across the border to {area:2240} to hand in the {item:5862} from {zone:1445} and take {quest:1188} back to {npc:4708} in {area:976}."] = "向北越过边界不远就是{area:2240}。交上从{zone:1445}带来的{item:5862}，再接取“{quest:1188}”，回{area:976}交给{npc:4708}。",
 
 	-- Step 13: Mirage Raceway: Safety First
 	-- {quest:1188} Safety First · {npc:4708} Shreev · {area:976} Gadgetzan
-	["{quest:1188}, for {npc:4708} in {area:976}"] = "",
+	["{quest:1188}, for {npc:4708} in {area:976}"] = "接取“{quest:1188}”，交给{area:976}的{npc:4708}",
 
 	-- Step 15: Senior Surveyor Fizzledowser
 	-- {area:976} Gadgetzan
-	["Back east to Fizzledowser on the west side of {area:976}."] = "",
+	["Back east to Fizzledowser on the west side of {area:976}."] = "向东返回{area:976}西侧，找高级勘探员菲兹杜瑟。",
 
 	-- Step 16: Caliph Scorpidsting
 	-- {area:985} Waterspring Field · {npc:7847} Caliph Scorpidsting · {zone:1446} Tanaris
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
-	["Ride south-east to the eastern Wastewander camp at {area:985} for {npc:7847} (46), carried from your earlier {zone:1446} visit.\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. Pull him out toward the towers away from the shadow mages."] = "",
+	["Ride south-east to the eastern Wastewander camp at {area:985} for {npc:7847} (46), carried from your earlier {zone:1446} visit.\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. Pull him out toward the towers away from the shadow mages."] = "向东南前往{area:985}东部的废土营地，击杀{npc:7847}（46级），完成上次来{zone:1446}时接的任务。\n小心！他走到哪里都有两名潜行的废土游荡者跟着。把他往塔楼方向引，远离废土暗法师。",
 
 	-- Step 17: Andre Firebeard
 	-- {area:1336} Lost Rigger Cove · {npc:7883} Andre Firebeard · {zone:1446} Tanaris
-	["Continue south-east to the docks of {area:1336} for {npc:7883} (45), carried from your earlier {zone:1446} visit.\nCareful: Two or three pirates stand with {npc:7883} (45): pull his guards away from him first."] = "",
+	["Continue south-east to the docks of {area:1336} for {npc:7883} (45), carried from your earlier {zone:1446} visit.\nCareful: Two or three pirates stand with {npc:7883} (45): pull his guards away from him first."] = "继续向东南前往{area:1336}的码头，击杀{npc:7883}（45级），完成上次来{zone:1446}时接的任务。\n小心！{npc:7883}（45级）身边有两三名海盗，先把护卫单独引开。",
 
 	-- Step 18: Steamwheedle Port: Andre Firebeard
 	-- {area:977} Steamwheedle Port · {npc:7883} Andre Firebeard · {area:976} Gadgetzan
-	["Ride north to {area:977} to hand in {npc:7883} before returning to {area:976}."] = "",
+	["Ride north to {area:977} to hand in {npc:7883} before returning to {area:976}."] = "向北前往{area:977}，交掉击杀{npc:7883}的任务，再返回{area:976}。",
 	-- {npc:7882} Security Chief Bilgewhizzle
 	["{npc:7882}, inside"] = "{npc:7882}：在屋内",
 
 	-- Step 21: The Noxious Lair
 	-- {area:976} Gadgetzan · {npc:4196} Silithid Swarm
 	-- plural, as words: Centipaar Swarmers = {npc:5457} Centipaar Swarmer
-	["Ride south-west from {area:976} to the Centipaar hives; work the Wasps (45-48) and Tunnelers (47-48) at the eastern edge and leave the level 49-50 Sandreavers alone.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "",
+	["Ride south-west from {area:976} to the Centipaar hives; work the Wasps (45-48) and Tunnelers (47-48) at the eastern edge and leave the level 49-50 Sandreavers alone.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "从{area:976}向西南前往森提帕尔虫巢，在东边缘打森提帕尔异种蝎（45-48级）和森提帕尔掘洞蝎（47-48级），别招惹49-50级的森提帕尔沙行者。\n小心！森提帕尔群居蝎在战斗内外都会施放{npc:4196}，召来的小怪会打断你的施法。",
 
 	-- Step 22: Gadgetzan: Noxious Lair Investigation
 	-- {npc:5594} Alchemist Pestlezugg
@@ -95,7 +95,7 @@ return {
 
 	-- Step 23: Tran'rek
 	-- {area:978} Zul'Farrak · {npc:7876} Tran'rek
-	["Your {area:978} scarab shells: {npc:7876}, beside the wind rider master."] = "{area:978}的圣甲虫壳：{npc:7876}，在双足飞龙管理员旁边。",
+	["Your {area:978} scarab shells: {npc:7876}, beside the wind rider master."] = "{area:978}的完整的圣甲虫壳：{npc:7876}，在双足飞龙管理员旁边。",
 
 	-- Step 24: Chief Engineer Bilgewhizzle
 	-- {quest:2768} Divino-matic Rod · {npc:7407} Chief Engineer Bilgewhizzle
@@ -113,23 +113,22 @@ return {
 	-- {quest:3161} Gahz'ridian
 	["{quest:3161} ornaments"] = "{quest:3161}饰物",
 	-- {quest:3161} Gahz'ridian · {area:1938} Broken Pillar · {area:983} Dunemaul Compound · {npc:11756} Quinn · {item:278191} Desert Debris
-	["Dig up the {quest:3161} ornaments around the {area:1938} and north of the {area:983}, and pick up {npc:11756}'s {item:278191} along the desert floor as you ride west."] = "",
+	["{quest:3161} mounds lie around the {area:1938} and north of the {area:983}: when one mound is dug, the next appears nearby, with {npc:11756}'s {item:278191} along the desert floor to the west."] = "",
 
 	-- Step 28: Dunemaul Dues
 	-- {area:983} Dunemaul Compound · {item:278186} Brilliantly Polished Bangle · {npc:12046} Gor'marok the Ravager · {quest:5863} The Dunemaul Compound
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
-	["Work the Dunemaul Enforcers (45-47) along the north-western edge of the {area:983} for Bilgewhizzle's {item:278186}; leave {npc:12046} (49) and {quest:5863} (5863) for your return at level 50+."] = "",
+	["Work the Dunemaul Enforcers (45-47) along the north-western edge of the {area:983} for Bilgewhizzle's {item:278186}; leave {npc:12046} (49) and {quest:5863} (5863) for your return at level 50+."] = "在{area:983}西北边缘击杀砂槌执行者（45-47级），收集比格维兹要的{item:278186}。等50级以上再回来打{npc:12046}（49级），完成“{quest:5863}”（5863）。",
 	-- {item:278186} Brilliantly Polished Bangle
 	-- plural, as words: Dunemaul Enforcers = {npc:5472} Dunemaul Enforcer
-	["{item:278186}, from Dunemaul Enforcers"] = "",
+	["{item:278186}, from Dunemaul Enforcers"] = "{item:278186}，由砂槌执行者掉落",
 
 	-- Step 29: Thistleshrub Valley: kill these as you meet them
 	-- {quest:3362} Thistleshrub Valley
 	["{quest:3362}: kill these as you meet them"] = "{quest:3362}：沿途击杀以下目标",
 	-- {zone:1446} Tanaris · {quest:2864} Tran'rek · {area:1938} Broken Pillar
 	-- plural, as words: Gnarled Thistleshrubs = {npc:5490} Gnarled Thistleshrub
-	-- was: ["West of the compound the cactus creatures fill the valley; only the Dew Collectors (47-48) carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers (49-50) for the {area:1938} ride into Un'Goro at about 51."] = "营地西侧的山谷遍布仙人掌般的生物，只有灌木露水收集者（47-48级）携带露水腺。{zone:1446}的大多数怪物都有很低的概率掉落OOX-17/TN定位器，捡到了就留着。\n小心，这里其他灌木怪为48-50级，经常四处游荡，很容易多引怪。在山谷边缘打灌木露水收集者。{quest:2864}要打的长瘤的灌木兽和灌木塑根者（49-50级），留到约51级经{area:1938}前往安戈洛环形山时再打。"
-	["West of the compound the cactus creatures fill the valley; work the Dew Collectors (47-48) along the northern edge, clear of the level 49-50 Rootshapers further inside. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's northern edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers (49-50) for the {area:1938} ride into Un'Goro at about 51."] = "",
+	["West of the compound the cactus creatures fill the valley; work the Dew Collectors (47-48) along the northern edge, clear of the level 49-50 Rootshapers further inside. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's northern edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers (49-50) for the {area:1938} ride into Un'Goro at about 51."] = "营地西边的山谷里到处都是仙人掌怪。沿谷地北缘打灌木露水收集者（47-48级），避开深处49-50级的灌木塑根者。{zone:1446}大多数怪物都有很低的几率掉落OOX-17/TN定位器，捡到记得留着。\n小心！这里其他灌木兽有48-50级，四处游荡，很容易多引到怪。只在谷地北缘打灌木露水收集者。{quest:2864}要你杀的长瘤的灌木兽和灌木塑根者（49-50级），留到51级左右经{area:1938}前往安戈洛时再打。",
 	-- {item:8623} OOX-17/TN Distress Beacon
 	["{item:8623}, a rare drop"] = "{item:8623}，稀有掉落",
 
@@ -153,7 +152,7 @@ return {
 
 	-- Step 34: Gadgetzan
 	-- {quest:654} Tanaris Field Sampling
-	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "保留比格维兹给你的4711-FTZ型能量源：它会开始{quest:654}，限时两小时，所以在从斯克林谢尔的虫巢向北返回的途中再使用。",
+	["Keep the Model 4711-FTZ Power Source Bilgewhizzle gave you: it starts {quest:654}, a two-hour timer, so use it on the way back north from Scrimshank's hive."] = "留好比格维兹给你的 4711-FTZ型发电器。使用后会开启限时两小时的“{quest:654}”，等从谢申克所在的虫巢向北返回时再用。",
 
 	-- Step 35: Andi Lynn
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
@@ -194,8 +193,7 @@ return {
 	-- {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
 	["for {npc:7010} in {zone:1454}, around level 50"] = "交给{zone:1454}的{npc:7010}，大约50级时",
 	-- {item:4306} Silk Cloth · {npc:8661} Auctioneer Beardo · {area:247} Grimesilt Dig Site · {zone:1427} Searing Gorge
-	-- was: ["{item:4306}: {npc:8661}, for {quest:4449} at the {area:247} in the {zone:1427}"] = "{item:4306}：找{npc:8661}购买，留给{quest:4449}。交任务的{area:247}位于{zone:1427}"
-	["{item:4306}: {npc:8661}, for Caught! at the {area:247} in the {zone:1427} (next guide)"] = "",
+	["{item:4306}: {npc:8661}, for Caught! at the {area:247} in the {zone:1427} (next guide)"] = "找{npc:8661}购买{item:4306}，下一篇指南到{zone:1427}的{area:247}做“被锁起来的矮人”时要用",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east to Fizzledowser on the west side of {area:976}; {npc:7771} is south from there."] = "向东返回{area:976}西侧，找高级勘探员菲兹杜瑟；{npc:7771}在其南面。",
@@ -205,6 +203,7 @@ return {
 	-- ["Boat to {area:16727}"] = "乘船前往{area:16727}",
 	-- ["Boat to {area:35}"] = "乘船前往{area:35}",
 	-- ["Dark Iron Lookouts"] = "黑铁哨兵",
+	-- ["Dig up the {quest:3161} ornaments around the {area:1938} and north of the {area:983}, and pick up {npc:11756}'s {item:278191} along the desert floor as you ride west."] = "在{area:1938}周围和{area:983}以北挖出{quest:3161}饰物，向西走时顺路捡起沙地上{npc:11756}要的{item:278191}。",
 	-- ["Dig up the {quest:3161} ornaments around the {area:1938} and north of the {area:983}."] = "挖出{quest:3161}饰物，地点在{area:1938}周围和{area:983}北边。",
 	-- ["Dig up the {quest:3161} ornaments around the {area:1938} and north of the {area:983}. Leave the ogres for now: {npc:12046} is 49 and the Brutes 46-48; the {area:983} comes at the end of 40-50/06, at about 52."] = "在{area:1938}周围和{area:983}北边挖出{quest:3161}饰物。先别管食人魔：{npc:12046}49级，蛮兵46-48级；{area:983}放在40-50/06末尾，约52级时再做。",
 	-- ["Fly to {area:1637} and train: the next guide's training stop is the {zone:1458}, which has no Hunter or Shaman trainer. Then fly to {area:392}."] = "飞往{area:1637}训练：下一个指南的训练地点是{zone:1458}，那里没有猎人和萨满祭司训练师。然后飞往{area:392}。",

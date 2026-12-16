@@ -313,6 +313,10 @@ return {
 	-- {npc:263315} Ombassa · {area:16729} Terral's Watch
 	["{npc:263315}, an elite lion (level 41), prowls the plains north of {area:16729}, on your way back north: grouping up is advised."] = "{npc:263315}, um leão elite (nível 41), ronda as planícies ao norte de {area:16729}, no seu caminho de volta para o norte: é recomendado formar um grupo.",
 
+	-- Step 58: Ombassa
+	-- {npc:263315} Ombassa · {item:271779} Tallstrider Call
+	["{npc:263315} only appears when called with the {item:271779} at the clearing."] = "",
+
 	-- Step 59: Sleebo Fizzlespout
 	-- {npc:263367} Sleebo Fizzlespout
 	["North-east to {npc:263367}'s workshop. {npc:263367}'s stress test is a fight with his G45-B4G beside the workshop: hand the quest in once it's beaten."] = "Para nordeste até a oficina de {npc:263367}. O teste de estresse de {npc:263367} é uma luta contra o G45-B4G dele ao lado da oficina: entregue a missão depois de vencê-lo.",

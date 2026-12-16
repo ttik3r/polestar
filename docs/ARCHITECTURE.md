@@ -945,12 +945,15 @@ a new timer is set). Every look checks the age first too, so a login after
 longer away resumes before a dungeon is taken for it. "Inside" never expires.
 In an instance it is "inside" there (another instance moves it on); outside
 after being in, it resumes once the player is alive (a Spirit Healer's
-resurrection too), and stays paused while dead or a ghost, so a wipe and the
-run back do not end it (`PLAYER_ALIVE` also fires on releasing, so the ghost
-state is read again each time). Walking out resumes at once. The Spirit
-Healer's resurrection counts as leaving alive (deliberately), so after taking
-it the player pauses again for the run back. Each change but
-the way in says so in one line in chat; pausing by hand puts up a notice
+resurrection too) unless `pause.resumeOnLeave` is off or `pause.lasts` is
+`never` (in which case it returns quietly to `"armed"` from then so it stays
+paused and any outside timer counts from leaving), and stays paused while dead
+or a ghost, so a wipe and the run back do not end it (`PLAYER_ALIVE` also fires
+on releasing, so the ghost state is read again each time). Walking out resumes
+at once when auto-resume on leaving is on. The Spirit Healer's resurrection
+counts as leaving alive (deliberately), so after taking it the player pauses
+again for the run back. Each change but the way in (and staying paused on
+leaving) says so in one line in chat; pausing by hand puts up a notice
 (`Nav.alerts.ShowNotice`) saying how to resume; a line says the guide is back
 only when it is (`GuideShown()`). Asking for the guide window resumes and
 shows the window (inside, for the visit, as the instance rule's own opening):
@@ -1501,6 +1504,7 @@ Compat.GetOfferedQuests(source)        -> { questID, ... } | nil   (source "goss
 Compat.GossipHasChat()                 -> bool   (the open gossip has an option that is no goods, training, bind or flight one)
 Compat.IsQuestTrivial(qlvl, level)     -> bool   (grey for that level)
 Compat.GetItemCount(itemID, includeBank) -> number   (includeBank: the bank's too)
+Compat.UseAllianceEntrance(key) -> boolean   (Alliance with no carried key to the shared grate)
 Compat.GetItemQuality(itemID)          -> 0..7 | nil (nil while not cached)
 Compat.ItemTipColor(itemID)            -> r, g, b | nil (its tooltip's title colour; nil until loaded)
 Compat.ItemQualityHex(quality)         -> "ffrrggbb" | nil
@@ -1611,6 +1615,7 @@ Polestar.Hooks.ItemLines(owner, fn(tooltip, link, itemID, data)) -- GameTooltip,
 Polestar.Hooks.UnitLines(owner, fn(tooltip, unit))               -- GameTooltip
 Polestar.Hooks.ObjectLines(owner, fn(tooltip, objectID, name))   -- GameTooltip; either may be nil
 Polestar.Hooks.QuestRows(owner, fn(tooltip, kind, id, name, row, rowType, data) -> true)  -- the client's own quest rows on a unit or object tooltip, each before it is drawn; true leaves it out
+Polestar.Hooks.PinLines(owner, fn(tooltip, layer, pin))          -- a map pin's tooltip (world map, minimap), after the pin's own lines; layer the Pins.SetLayer name (stable fields below)
 Polestar.Hooks.ItemClick(owner, fn(link, itemID))                -- modified clicks on chat links, bag and loot items
 Polestar.Hooks.AddLine(tooltip, left, right?, r, g, b, rr, rg, rb)
 
@@ -1623,6 +1628,16 @@ Polestar.Search.Query(text, opts) -> results, counts, more   -- opts = { kinds, 
    -- result = { kind, id, title, subtitle, quality, score, status, curated }; exact > prefix > word prefix > substring
 Polestar.Search.Subtitle(result) ; Search.KINDS ; Search.Status() -> codexLoaded, reason
 ```
+
+`Hooks.PinLines` hands callbacks a layer name and a pin. What is meant to be read, and kept stable:
+
+| Layer | `pin.kind` | `pin.refs` |
+|---|---|---|
+| `quests.available` | `"available"` | the quest ids (numbers) the pin offers |
+| `quests.turnin` | `"turnin"` | one table per quest; `.q` is its quest id |
+| `quests.objectives` | `"objective"` | one table per objective; `.q` is its quest id |
+
+On any layer, the pin's place: `map`/`x`/`y`/`f`, or `c`/`wx`/`wy` (the pin fields in `Nav/Pins.lua`'s header). Other layer names, every other pin field and anything else inside `refs` are internal and may change. Pins are reused between rebuilds, so a callback reads what it needs while it runs and never keeps or writes to a pin.
 
 `Hooks` owns the client hooks: `TooltipDataProcessor.AddTooltipPostCall`
 (Item, Unit, Object) and a `hooksecurefunc` post-hook of
@@ -2324,8 +2339,15 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   `ResetProgress` forgets them; a pack update moves them with the steps
   (`Own.remap`). The live state they read already re-evaluates the guide
   (quest log, `BAG_UPDATE_DELAYED`, zone changes, `PLAYER_LEVEL_UP`,
-  `PLAYER_XP_UPDATE`, `HEARTHSTONE_BOUND`, `PLAYER_MONEY`, `GEAR_UPDATED`), and `Engine.ChooseDungeon`
-  asks for an update itself. A bag change re-evaluates only when an item
+  `HEARTHSTONE_BOUND`, `GEAR_UPDATED`), and `Engine.ChooseDungeon`
+  asks for an update itself. Money, reputation, exploration, achievement and
+  XP events (`PLAYER_MONEY`, `UPDATE_FACTION`, `MAP_EXPLORATION_UPDATED`,
+  `CRITERIA_UPDATE`, `PLAYER_XP_UPDATE`, ...) re-evaluate only once something has read
+  that kind of fact (`Compat.reads`, set by `Compat.GetMoney`,
+  `GetFactionStanding`, `IsAreaExploredAt`, `GetAchievement` and the Engine's
+  `Own.readsXP`; `Own.readEvents`). `PLAYER_XP_UPDATE` also re-evaluates when
+  the client's level differs from the last evaluation's, and otherwise keeps
+  that evaluation's XP current in place. A bag change re-evaluates only when an item
   count or worn state Polestar has read (`Compat.GetItemCount`,
   `Compat.IsItemEquipped`) reads differently now (`Compat.ItemsChanged`,
   `Own.bagsChanged`), or once a guide has asked for a `when upgrade` verdict
@@ -6785,7 +6807,9 @@ player's walk counts as missing from the measure, so the next plan (at most
 once per replan) measures it again: alone (a batch of one from the target,
 at the height and with the opts the measure found its walks with, the other
 places' walks kept, as a batch prices each place's walk on its own) when
-every other place is in the measure, else in a whole batch; meanwhile it is that measure less the
+every other place is in the measure, else in a batch that asks the router only for the places it has no walk
+for (`known` on the rest of the batch's targets, `Path.FindMany`: the walk found before stands; a place new to the
+target is measured once per 30 s (Walk.measureAgain); one the plan rides to, a measure left stale, news (a flight path learned, a new bind or teleport) and the player's own walk are measured at once); meanwhile it is that measure less the
 yards moved (its cost scaled alike), never less than the straight distance (x1.0), so a walk never
 gets dearer for coming closer. Within 400 yd of the target, where it is not measured again, the
 player's walk keeps the straight estimate (#1053: a winding walk measured from the Barrens, less
@@ -10796,6 +10820,13 @@ named NPC stands (the Engine closes the use with that collect), each after
 the quest before it in the list; the last step holds the note and
 the entrance. Nothing left: nil, "done"; the other side's attunement: nil,
 "nothing". `Dungeons.Attune(key, id)` opens it in a new tab.
+
+For the City of Dalaran, the Codex keeps both entrances. Dungeon guides
+and lookups choose the western grate for Horde and for Alliance carrying
+the Dalaran Sewer Key (277507). Other Alliance characters use the pipe in
+Cantrips & Crows. The final attunement waypoint sets `enterMap` to the
+instance map ID. Its coordinates lead to the pipe, but only entering the
+instance or ticking the goal completes the step.
 
 ## UI — guide window, hub and options
 

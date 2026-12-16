@@ -28,6 +28,10 @@ Object.assign(codex.quests, {
 	7301: quest(7301, 'Test of Endurance', 5304, [{ type: 'kill', id: 5301, count: 1, text: 'Grenka Bloodscreech' }], 2450),
 	7302: quest(7302, 'Stop the Screeching', 5305, [{ type: 'kill', id: 5302, count: 5, text: 'Screeching Windcaller' }, { type: 'kill', id: 5303, count: 5, text: 'Screeching Roguefeather' }], 2450),
 });
+codex.quests[7303] = quest(7303, 'Treasure outside the prison', 5304,
+	[{ type: 'event', count: 1, text: 'Find the treasure', map: 9001, x: 42, y: 43 }], 2450);
+codex.quests[7303].kind = 'solo';
+codex.quests[7303].start = { npc: [5399], object: [], item: [] };
 const pack = writeCodexPack(codex);
 after(() => pack.cleanup());
 
@@ -95,4 +99,26 @@ emit({ titles = titles(), goals = goals(1) })`);
 test('a stop where no area is explored is named by its zone', () => {
 	const [o] = run(`emit({ titles = titles() })`, false);
 	assert.equal(o.titles[0], "Hale's Reach", o.titles.join(' | '));
+});
+
+test('Free mode keeps a placed objective when the giver has no known location (#6427)', () => {
+	const [out] = run(`
+Polestar.Dungeons = {
+	QuestMark = function(q) if q == 7303 then return { key = "test-prison" } end end,
+	Get = function() return { kind = "dungeon", name = "Test Prison" } end,
+	Quest = function() return { start = { inside = true }, finish = { inside = false, map = 9001, x = 70, y = 30 } } end,
+}
+w.accept(7303, { { text = "Find the treasure", required = 1 } }, "Treasure outside the prison")
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(2)
+for _, step in ipairs(E.GetGuide().steps) do
+	for _, goal in ipairs(step.goals) do
+		if goal.quest == 7303 and goal.t == "complete" then
+			local listGroup
+			for _, row in ipairs(F.Quests()) do if row.quest == 7303 then listGroup = row.group end end
+			emit({ map = goal.map, x = goal.x, y = goal.y, note = step.note or false, group = listGroup or false })
+		end
+	end
+end`);
+	assert.deepEqual(out, { map: 9001, x: 42, y: 43, note: false, group: false });
 });

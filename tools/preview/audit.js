@@ -45,7 +45,7 @@ const os = require('node:os');
 const path = require('node:path');
 const P = require('../commands/preview');
 const fit = require('./fit');
-const { resolve, readTGA } = require('./render');
+const { resolve, readTGA, readBLP } = require('./render');
 const { LuaPool } = require('../lib/luapool');
 const { ROOT } = require('../lib/paths');
 // The Share tab's profile in use and its two states, as the studio draws them.
@@ -327,11 +327,12 @@ function tga(name) {
 	if (!tgas.has(name)) {
 		let file = null;
 		const other = /^addon:([\w-]+)\/(.+)$/.exec(name);
-		const sub = /^(Nav|Map)\/([\w-]+)$/.exec(name);
+		const sub = /^(Nav|Map|Zones)\/([\w-]+)$/.exec(name);
+		const isZone = sub && sub[1] === 'Zones';
 		if (other) file = path.join(ROOT, 'addon', other[1], other[2] + '.tga');
-		else if (sub) file = path.join(MEDIA, sub[1], sub[2] + '.tga');
+		else if (sub) file = path.join(MEDIA, sub[1], sub[2] + (isZone ? '.blp' : '.tga'));
 		else if (!/^fid:/.test(name)) file = path.join(MEDIA, 'UI', name + '.tga');
-		tgas.set(name, file && fs.existsSync(file) ? readTGA(file) : null);
+		tgas.set(name, file && fs.existsSync(file) ? (isZone ? readBLP(file) : readTGA(file)) : null);
 	}
 	return tgas.get(name);
 }
@@ -342,7 +343,7 @@ function textureName(p) {
 	if (typeof p === 'number' || /^\d+$/.test(String(p))) return null;
 	const m = /Polestar\\Media\\UI\\([\w-]+)$/.exec(p);
 	if (m) return m[1];
-	const sub = /Polestar\\Media\\(Nav|Map)\\([\w-]+)$/.exec(p);
+	const sub = /Polestar\\Media\\(Nav|Map|Zones)\\([\w-]+)$/.exec(p);
 	if (sub) return `${sub[1]}/${sub[2]}`;
 	const own = /AddOns\\((?!Polestar\\)[\w-]+)\\([\w\\-]+)$/.exec(p);
 	if (own) return `addon:${own[1]}/${own[2].replace(/\\/g, '/')}`;

@@ -422,7 +422,7 @@ return {
 	-- Step 94: Windsong Lake
 	-- {item:257128} Zephyrseed · {npc:254344} Endaria Mistgaze · {quest:93736} Unwelcome Spirits · {area:16625} Windsong Lake · {npc:259013} Resaan Nimbuswalker
 	-- plural, as words: Wind Hollows = {npc:251676} Wind Hollow · Wind Hollow Essences = {item:262357} Wind Hollow Essence
-	["{item:257128} cones grow south of the hermit; the Wind Hollows drift east of the lake and also drop the Wind Hollow Essences for {npc:254344}'s {quest:93736}. The refugees' belongings lie along the north shore of {area:16625}; {npc:259013} is at its north-west end."] = "{item:257128}的球果生长在隐士南边；风之空灵在湖的东边飘荡，它们也会掉落{npc:254344}的{quest:93736}所需的风之空灵精华。难民的财物散落在{area:16625}北岸；{npc:259013}在北岸西北端。",
+	["{item:257128} cones grow south of the hermit; the Wind Hollows drift east of the lake and also drop the Wind Hollow Essences for {npc:254344}'s {quest:93736}. The refugees' belongings lie along the north shore of {area:16625}; {npc:259013} is at its north-west end."] = "{item:257128}的球果生长在隐士南边；空洞风灵在湖的东边飘荡，它们也会掉落{npc:254344}的{quest:93736}所需的空洞风灵精华。难民的财物散落在{area:16625}北岸；{npc:259013}在北岸西北端。",
 
 	-- Step 96: Strange Hermit
 	-- {npc:251684} Strange Hermit

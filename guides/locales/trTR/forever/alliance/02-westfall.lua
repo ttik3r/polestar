@@ -293,8 +293,11 @@ return {
 
 	-- Step 56: Shaman training
 	["Shaman training"] = "Shaman eğitimi",
-	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
-	["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}'e git. Orada Shaman eğitmeni yok: {object:28027}'ten {area:2257} ile {zone:1455}'a geç, {npc:258098} ile eğitim al, sonra gemi için tramla geri dön.",
+	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {area:1537} Ironforge · {npc:1573} Gryth Thurden · {object:32372} Great Forge · {npc:258098} Eldrun Stormbreaker
+	-- was: ["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}'e git. Orada Shaman eğitmeni yok: {object:28027}'ten {area:2257} ile {zone:1455}'a geç, {npc:258098} ile eğitim al, sonra gemi için tramla geri dön."
+	["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {area:1537}, learn the {area:1537} flight path from {npc:1573} in the {object:32372}, train with {npc:258098}, then ride the tram back for the boat."] = "",
+	-- {npc:1573} Gryth Thurden · {object:32372} Great Forge
+	["{npc:1573}, in the {object:32372}"] = "{npc:1573}, {object:32372} içinde",
 
 	-- Step 57: Tram to Ironforge
 	-- {area:16919} Hall of Thanes · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge
@@ -303,8 +306,8 @@ return {
 	-- Step 58: Thom Filch and Afadra Dunwall
 	-- {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall
 	["{npc:265003} and {npc:264943}"] = "{npc:265003} ve {npc:264943}",
-	-- {area:16919} Hall of Thanes · {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall · {object:171709} High Seat
-	["For your {area:16919} run: {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "{area:16919} zindanı için: {npc:265003} ve {npc:264943}, şehrin batı tarafında, {object:171709}'in batısında birkaç adım arayla durur. Salonun kapısı biraz daha batıda, kısa bir yürüme mesafesinde.",
+	-- {area:16919} Hall of Thanes · {area:1537} Ironforge · {npc:1573} Gryth Thurden · {object:32372} Great Forge · {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall · {object:171709} High Seat
+	["For your {area:16919} run: learn the {area:1537} flight path from {npc:1573} in the {object:32372} on the way across town. {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "",
 
 	-- Step 59: Hall of Thanes
 	-- {area:16919} Hall of Thanes · {zone:1455} Ironforge · {npc:264943} Afadra Dunwall · {npc:261319} Durgen Dirgehammer · {object:147516} Dark Iron · {npc:265002} Ghostly Attendant · {npc:261306} Faldrim Anvilmar · {item:281030} Treaty of Understanding
@@ -385,7 +388,9 @@ return {
 	["{item:6529}, from {npc:5494}"] = "{item:6529}, {npc:5494}'dan",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["For your {area:16919} run: {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "{area:16919} zindanı için: {npc:265003} ve {npc:264943}, şehrin batı tarafında, {object:171709}'in batısında birkaç adım arayla durur. Salonun kapısı biraz daha batıda, kısa bir yürüme mesafesinde.",
 	-- ["Harvest Watchers"] = "Harvest Watchers",
+	-- ["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}'e git. Orada Shaman eğitmeni yok: {object:28027}'ten {area:2257} ile {zone:1455}'a geç, {npc:258098} ile eğitim al, sonra gemi için tramla geri dön.",
 	-- ["Still short of fifteen? Defias Trappers camp in the fields just west of {area:108}."] = "Hâlâ on beşe ulaşmadın mı? Defias Trapper'lar {area:108}'in hemen batısındaki tarlalarda kamp kurar.",
 	-- ["{item:2589}: you have it from {zone:1436}'s Defias; if not, the Auction House here in the {object:2096} (not the level 25 thugs in {object:2100})"] = "{item:2589}: {zone:1436}'daki Defias'lardan elinde olmalı; yoksa burada, {object:2096} içindeki Auction House'tan al ({object:2100} içindeki 25. seviye haydutlardan değil)",
 }

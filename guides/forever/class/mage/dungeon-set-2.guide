@@ -3,7 +3,7 @@ title Sorcerer's Regalia (Dungeon Set 2)
 category Class
 class Mage
 folder Mage
-levels 59-60
+levels 58-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, Sorcerer's Regalia, Magister's Regalia, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
 reward item 226935
@@ -42,7 +42,7 @@ step Deliana
   tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, Executor Asharell in the Burning Steppes, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Deliana stands in the High Seat, King Magni's throne room.
   note Before you start, gather what can be bought or crafted, so you never ride back for it: a Delicate Arcanite Converter (engineers make it), 4 Greater Eternal Essence, 10 Stonescale Oil (alchemists make it), a stack of Goblin Rocket Fuel, 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a Flask of Supreme Power. Gold: 20, then 40, then 40 for the Fel Elemental Rod, and about 120-133 for the Hallowed Brazier, which needs Honored with the Argent Dawn.
   note Your eight Magister's Regalia pieces are handed in along the way (bracers first, then belt and gloves, then boots, legs and shoulders, then helm and chest): bank spares, a hand-in takes the one in your bags. Where a hand-in offers a choice of pieces, each is cut for a different spec: take the one you play.
-  level 59
+  level 58
   accept 84149
 
 step Mokvar
@@ -51,45 +51,45 @@ step Mokvar
   tip What the chain asks, so you can plan: about 30 quests from Tanaris to Blackrock Mountain. The first part is solo (Gadgetzan, the Burning Steppes, Silithus, Winterspring, the Eastern Plaguelands). Then come runs of Stratholme, Dire Maul, Blackrock Depths, Lower and Upper Blackrock Spire and Scholomance, Executor Asharell in the Burning Steppes, two bosses your class's brazier calls, Lord Valthalak, and elites in the open world: that part needs a group, and the guide asks before each quest of it. Mokvar stands in Grommash Hold, in the Valley of Wisdom.
   note Before you start, gather what can be bought or crafted, so you never ride back for it: a Delicate Arcanite Converter (engineers make it), 4 Greater Eternal Essence, 10 Stonescale Oil (alchemists make it), a stack of Goblin Rocket Fuel, 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a Flask of Supreme Power. Gold: 20, then 40, then 40 for the Fel Elemental Rod, and about 120-133 for the Hallowed Brazier, which needs Honored with the Argent Dawn.
   note Your eight Magister's Regalia pieces are handed in along the way (bracers first, then belt and gloves, then boots, legs and shoulders, then helm and chest): bank spares, a hand-in takes the one in your bags. Where a hand-in offers a choice of pieces, each is cut for a different spec: take the one you play.
-  level 59
+  level 58
   accept 84157
 
 step Winterspring Blood Samples
   only Alliance
   zone Winterspring
   tip The Frostsabers and Shardtooth bears of northern Winterspring, north of Everlook, drop the samples (level 53-60, not elite: at 58 leave the level 60 Frostsaber Stalkers, Pride Watchers and Rabid Shardtooths alone). Fly to Everlook.
-  level 59
+  level 58
   collect 21928 quest 84149.1
 
 step Silithus Venom Samples
   only Horde
   zone Silithus
   tip The Stonelash scorpids, Sand Skitterers and Rock Stalkers of Silithus drop the samples (level 54-59, not elite). Fly to Cenarion Hold.
-  level 59
+  level 58
   collect 22381 quest 84157.1
 
 step Deliana: A Supernatural Device
   only Alliance
   zone Ironforge
   tip Bring the samples, 20 gold and your Magister's Bindings: a rare drop from the mobs of Blackrock Spire, or the auction house. She gives you a Sealed Blood Container for Mux in Gadgetzan.
-  level 59
-  collect 16683 quest 84149.2 @43.6,52.7  -- Magister's Bindings
-  turnin 84149
+  level 58
+  collect 16683 quest 84149.2 map 1427 @34.8,85.3 live  -- Magister's Bindings
+  turnin 84149 npc 230319 map 1455 @43.6,52.7
   accept 8922 npc 230319
 
 step Mokvar: A Supernatural Device
   only Horde
   zone Orgrimmar
   tip Bring the samples, 20 gold and your Magister's Bindings: a rare drop from the mobs of Blackrock Spire, or the auction house. He gives you a Sealed Blood Container for Mux in Gadgetzan.
-  level 59
-  collect 16683 quest 84157.2 @34.7,38.1 live  -- Magister's Bindings
-  turnin 84157
+  level 58
+  collect 16683 quest 84157.2 map 1427 @34.8,85.3 live  -- Magister's Bindings
+  turnin 84157 npc 230317 map 1454 @34.7,38.1 live
   accept 8923 npc 230317
 
 step Mux Manascrambler
   zone Tanaris
   tip Mux works in the north-eastern hut of Gadgetzan, the engineers' hut. He builds the Ectoplasmic Distiller for 40 gold and the parts on your shopping list, plus 25 Volcanic Ash from the Burning Steppes.
-  level 59
+  level 58
   turnin 8922 only Alliance
   turnin 8923 only Horde
   accept 8921
@@ -97,13 +97,13 @@ step Mux Manascrambler
 step Volcanic Ash
   zone Burning Steppes
   tip Click the ash piles along the lava river in the west and centre of the Burning Steppes: each gives a few. They only drop while you have the quest.
-  level 59
+  level 58
   collect 22338 quest 8921.4
 
 step Mux Manascrambler: the Distiller
   zone Tanaris
   tip Hand in the parts and pay 40 gold: Mux pays you with Mux's Quality Goods, a bag holding 8 Goblin Rocket Fuel, and Hunting for Ectoplasm hands you the Ectoplasmic Distiller. Each placement of the distiller uses one fuel, so carry spares.
-  level 59
+  level 58
   collect 16006 quest 8921.1 @52.4,27.3 live  -- Delicate Arcanite Converter
   collect 16203 quest 8921.2 @52.4,27.3 live  -- Greater Eternal Essence
   collect 13423 quest 8921.3 @52.4,27.3 live  -- Stonescale Oil
@@ -113,14 +113,14 @@ step Mux Manascrambler: the Distiller
 step Scorched Ectoplasm
   zone Silithus
   tip Tortured Druids and Sentinels (level 55-57, not elite) haunt Southwind Village, and silithid can join when they die. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes.
-  level 59
+  level 58
   use 21946 quest 8924.1 @62.8,53.2 map 1451
   collect 21937 quest 8924.1
 
 step Frozen Ectoplasm and the Fel Elemental Rod
   zone Winterspring
   tip The Suffering Highborne and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
-  level 59
+  level 58
   use 21946 quest 8924.2 @52.9,42.8 map 1452
   collect 21936 quest 8924.2
   buy 21939 npc 16015  -- Fel Elemental Rod
@@ -128,7 +128,7 @@ step Frozen Ectoplasm and the Fel Elemental Rod
 step Stable Ectoplasm
   zone Eastern Plaguelands
   tip Unseen Servants, Eyeless Watchers, Death Singers and Hate Shriekers (level 55-59, not elite) drop it, many of them around Northdale in the north-east. Ectoplasm drops only from a ghost that dies inside the Distiller's glow, which lasts a few minutes, and the Shriekers' fear can carry you out of it.
-  level 59
+  level 58
   use 21946 quest 8924.3 @45.5,46.7 map 1423 live
   collect 21935 quest 8924.3
 
@@ -163,9 +163,9 @@ step Deliana: Just Compensation
   level 59
   turnin 8977 npc 230319
   accept 84165
-  collect 16685 quest 84165.1 @43.6,52.7  -- Magister's Belt
-  collect 16684 quest 84165.2 @43.6,52.7  -- Magister's Gloves
-  turnin 84165
+  collect 16685 quest 84165.1 map 1423 @26.6,10.6 live  -- Magister's Belt
+  collect 16684 quest 84165.2 map 1422 @69.7,73.2 live  -- Magister's Gloves
+  turnin 84165 npc 230319 map 1455 @43.6,52.7
   accept 8929 npc 230319
 
 step Mokvar: Just Compensation
@@ -175,9 +175,9 @@ step Mokvar: Just Compensation
   level 59
   turnin 8978 npc 230317
   accept 84173
-  collect 16685 quest 84173.1 @34.7,38.1 live  -- Magister's Belt
-  collect 16684 quest 84173.2 @34.7,38.1 live  -- Magister's Gloves
-  turnin 84173
+  collect 16685 quest 84173.1 map 1423 @26.6,10.6 live  -- Magister's Belt
+  collect 16684 quest 84173.2 map 1422 @69.7,73.2 live  -- Magister's Gloves
+  turnin 84173 npc 230317 map 1454 @34.7,38.1 live
   accept 8930 npc 230317
 
 step Anthion Harmon
@@ -203,23 +203,23 @@ step Stratholme: the Baron in 45 minutes
   turnin 8945 @26.5,10.4 live  -- Ysida Harmon, in the Baron's room
   accept 8946 @26.5,10.4 live  -- she gives you her locket
 
-step Lhara
+step Enchanted Leather
   when group 8945
   only Alliance
   when !turnedin 8947
   when !has 12810 x20
-  zone Elwynn Forest
   tip Anthion's Strange Request takes 20 Enchanted Leather. Enchanters make it and the auction house has it; Lhara sells it at the Darkmoon Faire, which stands in Elwynn Forest or Mulgore in turn: go to the one where it is now.
-  buy 12810 x20 npc 14846 @41.2,69.7 live  -- Enchanted Leather
+  auction 12810 x20 either
+  buy 12810 x20 npc 14846 @41.2,69.7 map 1429 live either  -- Enchanted Leather (Lhara, Darkmoon Faire)
 
-step Lhara
+step Enchanted Leather
   when group 8945
   only Horde
   when !turnedin 8947
   when !has 12810 x20
-  zone Mulgore
   tip Anthion's Strange Request takes 20 Enchanted Leather. Enchanters make it and the auction house has it; Lhara sells it at the Darkmoon Faire, which stands in Elwynn Forest or Mulgore in turn: go to the one where it is now.
-  buy 12810 x20 npc 14846 @37.4,44.9 live  -- Enchanted Leather
+  auction 12810 x20 either
+  buy 12810 x20 npc 14846 @37.4,44.9 map 1412 live either  -- Enchanted Leather (Lhara, Darkmoon Faire)
 
 step Anthion Harmon: Anthion's Strange Request
   when group 8945
@@ -301,10 +301,10 @@ step Deliana: Bodley's Unfortunate Fate
   only Alliance
   zone Ironforge
   level 60
-  collect 16682 quest 84181.1 @43.6,52.7  -- Magister's Boots
-  collect 16687 quest 84181.2 @43.6,52.7  -- Magister's Leggings
-  collect 16689 quest 84181.3 @43.6,52.7  -- Magister's Mantle
-  turnin 84181
+  collect 16682 quest 84181.1 map 1423 @26.6,10.6 live  -- Magister's Boots
+  collect 16687 quest 84181.2 map 1423 @41.6,16 live  -- Magister's Leggings
+  collect 16689 quest 84181.3 map 1422 @69.7,73.2 live  -- Magister's Mantle
+  turnin 84181 npc 230319 map 1455 @43.6,52.7
   accept 8960 npc 230319
 
 step Mokvar: Bodley's Unfortunate Fate
@@ -312,10 +312,10 @@ step Mokvar: Bodley's Unfortunate Fate
   only Horde
   zone Orgrimmar
   level 60
-  collect 16682 quest 84189.1 @34.7,38.1 live  -- Magister's Boots
-  collect 16687 quest 84189.2 @34.7,38.1 live  -- Magister's Leggings
-  collect 16689 quest 84189.3 @34.7,38.1 live  -- Magister's Mantle
-  turnin 84189
+  collect 16682 quest 84189.1 map 1423 @26.6,10.6 live  -- Magister's Boots
+  collect 16687 quest 84189.2 map 1423 @41.6,16 live  -- Magister's Leggings
+  collect 16689 quest 84189.3 map 1422 @69.7,73.2 live  -- Magister's Mantle
+  turnin 84189 npc 230317 map 1454 @34.7,38.1 live
   accept 9032
 
 step Bodley
@@ -515,9 +515,9 @@ step Deliana: Saving the Best for Last
   level 60
   turnin 8997 npc 230319
   accept 84197
-  collect 16686 quest 84197.1 @43.6,52.7  -- Magister's Crown
-  collect 16688 quest 84197.2 @43.6,52.7  -- Magister's Robes
-  turnin 84197
+  collect 16686 quest 84197.1 map 1422 @69.7,73.2 live  -- Magister's Crown
+  collect 16688 quest 84197.2 map 1427 @34.8,85.3 live  -- Magister's Robes
+  turnin 84197 npc 230319 map 1455 @43.6,52.7
 
 step Mokvar: Saving the Best for Last
   when group 8995
@@ -527,6 +527,6 @@ step Mokvar: Saving the Best for Last
   level 60
   turnin 8998 npc 230317
   accept 84205
-  collect 16686 quest 84205.1 @34.7,38.1 live  -- Magister's Crown
-  collect 16688 quest 84205.2 @34.7,38.1 live  -- Magister's Robes
-  turnin 84205
+  collect 16686 quest 84205.1 map 1422 @69.7,73.2 live  -- Magister's Crown
+  collect 16688 quest 84205.2 map 1427 @34.8,85.3 live  -- Magister's Robes
+  turnin 84205 npc 230317 map 1454 @34.7,38.1 live

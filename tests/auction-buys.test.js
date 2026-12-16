@@ -375,3 +375,62 @@ test('a step change that leaves the lists as they were announces nothing, and th
 		unread: { step: 4, fired: [{ arrived: false, same: false }], refills: 1 },
 	}]);
 });
+
+test('the shopping list combines remaining amounts across sections and prices the whole stack (#5601)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local M, E = Polestar.Materials, Polestar.Engine
+			E.GetGuide = function() return { id = "test/bars", title = "Engineering" } end
+			local function bars(n, held)
+				return { item = 2841, name = "Bronze Bar", way = "buy", need = n, held = held, toGet = n - held }
+			end
+			local first = bars(20, 0)
+			E.MaterialRows = function() return {
+				{ title = "First", items = { first } },
+				{ title = "Second", items = { bars(30, 0) } },
+			} end
+			M.Price = function(item, count) return count * 2, { short = count > 40 } end
+			local rows = M.BuyRows()
+			local r = rows[1]
+			emit({ #rows, r.toBuy, r.need, r.have, r.section, r.price, r.info and r.info.short })
+			first = bars(20, 5)
+			r = M.BuyRows()[1]
+			emit({ r.toBuy, r.have })
+			first = bars(20, 20)
+			emit(M.BuyRows()[1].toBuy)
+		`,
+	});
+	assert.deepEqual(emitted, [[1, 50, 50, 0, 'First, Second', 100, true], [45, 5], 30]);
+});
+
+test('a queued search for the same commodity fills its own quantity on its own results (#5601)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			AuctionHouseFrame = CreateFrame("Frame", "AuctionHouseFrame", UIParent)
+			function AuctionHouseFrame:SelectBrowseResult(result) end
+			AuctionHouseFrameMixin = { Event = { CommoditiesQuantitySelectionChanged = "quantity" } }
+			function AuctionHouseFrame:TriggerEvent(event, count) emit(count) end
+			C_AuctionHouse = {
+				MakeItemKey = function(id) return { itemID = id } end,
+				GetItemKeyInfo = function() return { isCommodity = true } end,
+				GetNumCommoditySearchResults = function() return 1 end,
+				GetCommoditySearchResultInfo = function() return { unitPrice = 200, quantity = 50 } end,
+			}
+			local M = Polestar.Materials
+			assert(M.Search(2841, 20))
+			assert(M.Search(2841, 30))
+			stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2841)
+			stub.advance(0.1)
+			emit("second result")
+			stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2841)
+			stub.advance(0.1)
+		`,
+	});
+	assert.deepEqual(emitted, ['second result', 30]);
+});

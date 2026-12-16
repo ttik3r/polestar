@@ -29,12 +29,12 @@ return {
 
 	-- Step 6: Get 56 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 56 {item:2589}"] = "",
-	["For 28 Bolts of Linen Cloth, if yours are gone."] = "",
+	["Get 56 {item:2589}"] = "获取{item:2589} ×56",
+	["For 28 Bolts of Linen Cloth, if yours are gone."] = "如果之前做的已用完，用这些材料再制作亚麻布卷 ×28。",
 
 	-- Step 7: Craft 28 Bolts of Linen Cloth
-	["Craft 28 Bolts of Linen Cloth"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 28 Bolts of Linen Cloth"] = "制作亚麻布卷 ×28",
+	["Only if the ones made earlier are gone."] = "之前做的用完了才需要再做。",
 
 	-- Step 8: Learn Linen Belt
 	-- {spell:8776} Linen Belt
@@ -79,19 +79,19 @@ return {
 
 	-- Step 17: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "购买{item:2321} ×32",
 	["For the crafts to 100."] = "用于将技能练到 100 点。",
 
 	-- Step 18: Get 66 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 66 {item:2592}"] = "",
-	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 66 {item:2592}"] = "获取{item:2592} ×66",
+	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "如果之前做的已用完，用这些材料再制作毛布卷 ×22。",
 
 	-- Step 19: Learn Bolt of Woolen Cloth
 	["Taught at 55, earlier in the guide."] = "指南前面已安排在 55 点时学习。",
 
 	-- Step 20: Craft 22 Bolts of Woolen Cloth
-	["Craft 22 Bolts of Woolen Cloth"] = "",
+	["Craft 22 Bolts of Woolen Cloth"] = "制作毛布卷 ×22",
 
 	-- Step 22: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
@@ -100,11 +100,11 @@ return {
 
 	-- Step 23: Get 45 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 45 {item:2592}"] = "",
-	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 45 {item:2592}"] = "获取{item:2592} ×45",
+	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "如果之前做的已用完，用这些材料再制作毛布卷 ×15。",
 
 	-- Step 25: Craft 15 Bolts of Woolen Cloth
-	["Craft 15 Bolts of Woolen Cloth"] = "",
+	["Craft 15 Bolts of Woolen Cloth"] = "制作毛布卷 ×15",
 
 	-- Step 26: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
@@ -130,18 +130,18 @@ return {
 
 	-- Step 31: Buy 5 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 5 {item:2321}"] = "",
+	["Buy 5 {item:2321}"] = "购买{item:2321} ×5",
 
 	-- Step 33: Get 40 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 40 {item:4306}"] = "",
-	["For 10 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 40 {item:4306}"] = "获取{item:4306} ×40",
+	["For 10 Bolts of Silk Cloth, if yours are gone."] = "如果之前做的已用完，用这些材料再制作丝绸卷 ×10。",
 
 	-- Step 34: Learn Bolt of Silk Cloth
 	["Taught at 100, earlier in the guide."] = "指南前面已安排在 100 点时学习。",
 
 	-- Step 35: Craft 10 Bolts of Silk Cloth
-	["Craft 10 Bolts of Silk Cloth"] = "",
+	["Craft 10 Bolts of Silk Cloth"] = "制作丝绸卷 ×10",
 
 	-- Step 36: Learn Azure Silk Hood
 	-- {spell:8760} Azure Silk Hood
@@ -153,7 +153,7 @@ return {
 
 	-- Step 38: Buy 45 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 45 {item:2321}"] = "",
+	["Buy 45 {item:2321}"] = "购买{item:2321} ×45",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["For 15 Small Silk Packs."] = "用于制作 15 个丝绸小包。",
 
@@ -163,11 +163,11 @@ return {
 
 	-- Step 40: Get 180 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 180 {item:4306}"] = "",
-	["For 45 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 180 {item:4306}"] = "获取{item:4306} ×180",
+	["For 45 Bolts of Silk Cloth, if yours are gone."] = "如果之前做的已用完，用这些材料再制作丝绸卷 ×45。",
 
 	-- Step 42: Craft 45 Bolts of Silk Cloth
-	["Craft 45 Bolts of Silk Cloth"] = "",
+	["Craft 45 Bolts of Silk Cloth"] = "制作丝绸卷 ×45",
 
 	-- Step 43: Learn Small Silk Pack
 	-- {spell:3813} Small Silk Pack
@@ -212,7 +212,7 @@ return {
 
 	-- Step 53: Buy 40 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 40 {item:2604}"] = "",
+	["Buy 40 {item:2604}"] = "购买{item:2604} ×40",
 
 	-- Step 54: Get 320 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -235,11 +235,11 @@ return {
 	-- {item:2604} Red Dye
 	["Buy 34 {item:2604}"] = "购买{item:2604} ×34",
 	-- {item:7062} Crimson Silk Pantaloons
-	["For 17 {item:7062}."] = "",
+	["For 17 {item:7062}."] = "用于制作{item:7062} ×17。",
 
 	-- Step 60: Buy 34 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 34 {item:4291}"] = "",
+	["Buy 34 {item:4291}"] = "购买{item:4291} ×34",
 
 	-- Step 61: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -265,9 +265,9 @@ return {
 
 	-- Step 67: Buy 66 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 66 {item:4291}"] = "",
+	["Buy 66 {item:4291}"] = "购买{item:4291} ×66",
 	-- {item:9999} Black Mageweave Leggings
-	["For 22 {item:9999}."] = "",
+	["For 22 {item:9999}."] = "用于制作{item:9999} ×22。",
 
 	-- Step 68: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -345,7 +345,7 @@ return {
 
 	-- Step 87: Buy 34 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Buy 34 {item:8343}"] = "",
+	["Buy 34 {item:8343}"] = "购买{item:8343} ×34",
 
 	-- Step 88: Get 340 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -366,9 +366,9 @@ return {
 
 	-- Step 93: Buy 24 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 24 {item:14341}"] = "",
+	["Buy 24 {item:14341}"] = "购买{item:14341} ×24",
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["For 24 Runecloth Belts."] = "",
+	["For 24 Runecloth Belts."] = "用于制作符文布腰带 ×24。",
 
 	-- Step 94: Get 245 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -393,7 +393,7 @@ return {
 
 	-- Step 99: Buy 11 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 11 {item:14341}"] = "",
+	["Buy 11 {item:14341}"] = "购买{item:14341} ×11",
 	-- {item:13863} Runecloth Gloves
 	["For 11 {item:13863}."] = "用于制作{item:13863} ×11。",
 
@@ -428,7 +428,7 @@ return {
 
 	-- Step 107: Buy 39 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 39 {item:14341}"] = "",
+	["Buy 39 {item:14341}"] = "购买{item:14341} ×39",
 	-- {item:254123} Runecloth Cuffs
 	["For 39 {item:254123}."] = "用于制作{item:254123} ×39。",
 

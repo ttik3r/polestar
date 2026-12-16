@@ -26,7 +26,7 @@ return {
 
 	-- Step 4: Nijel's Point
 	-- {quest:94841} Lost Shipping Crate · {npc:255897} Friz Frazzlespark · {zone:2548} Riverglades
-	["{quest:94841}, beside the flight master: for {npc:255897} in {zone:2548} (keep it)"] = "",
+	["{quest:94841}, beside the flight master: for {npc:255897} in {zone:2548} (keep it)"] = "在飞行管理员旁接取“{quest:94841}”，先留着，之后交给{zone:2548}的{npc:255897}",
 	-- {npc:5638} Kreldig Ungor · {zone:1443} Desolace · {npc:11863} Azore Aldamort
 	["{npc:5638}, if the first {zone:1443} visit didn't take it: the wreck lies below {npc:11863}'s tower"] = "{npc:5638}，如果第一次来{zone:1443}时没有接：沉船就在{npc:11863}的塔下方",
 	-- {npc:5396} Captain Pentigast · {zone:1443} Desolace
@@ -41,7 +41,7 @@ return {
 	-- Step 6: Azore Aldamort
 	-- {zone:1443} Desolace · {area:2405} Ethel Rethor · {npc:11863} Azore Aldamort
 	-- was: ["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the wreck."] = "沿道路向西穿过{zone:1443}北部，前往{area:2405}的废墟。{npc:11863}的塔就在那里的山丘上，在前往沉船的路上。"
-	["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the coast."] = "",
+	["Follow the road west across the north of {zone:1443} to the ruins of {area:2405}. {npc:11863}'s tower stands on the hill there, on the way to the coast."] = "沿路向西穿过{zone:1443}北部，前往{area:2405}的废墟。{npc:11863}的塔就在去海岸途中的山丘上。",
 	-- {npc:11863} Azore Aldamort · {quest:93464} The Visiting Mage · {zone:1435} Swamp of Sorrows
 	["{npc:11863}: {quest:93464}, from Magtoor in the {zone:1435}"] = "{npc:11863}：{quest:93464}，来自{zone:1435}的玛格图尔",
 	-- {npc:11863} Azore Aldamort · {zone:1443} Desolace
@@ -63,9 +63,9 @@ return {
 	["{area:598}: kill these as you meet them"] = "{area:598}：遇到就杀",
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle · {item:15766} Gem of the Serpent · {object:177673} Serpent Statue · {npc:12369} Lord Kragaru · {quest:6027} Book of the Ancients
 	-- was: ["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches, most of them underwater ({spell:131} helps): take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "滑刃纳迦控制着{npc:11863}塔北面的西北海岸，在岸上和水里都有。卡尼托的背包会不时被他们的滑刃潮行者和滑刃海巫掉落，大多在水下（{spell:131}有帮助）：出了就拿，可选的。任何纳迦都可能掉落拉克摩尔的金钥匙。游到远处北端的{area:2406}，对{object:177673}使用{item:15766}：{npc:12369}（38级）现身；杀掉他以完成{quest:6027}。"
-	["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches: take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "",
+	["The Slitherblade naga hold the north-west coast north of {npc:11863}'s tower, on the shore and out in the water. Karnitol's satchel drops now and then from their Tidehunters and Sea Witches: take it if it comes, it is optional. Any naga can drop Rackmore's golden key. Swim out to {area:2406} off the far northern tip and use the {item:15766} on the {object:177673}: {npc:12369} (38) rises; kill him for the {quest:6027}."] = "从{npc:11863}的塔向北到西北海岸，岸上和水里都有滑刃纳迦。滑刃潮行者和滑刃海巫偶尔会掉落卡尼托的背包，掉了就捡，不必专门刷。所有纳迦都有几率掉落拉克摩尔的金钥匙。从海岸最北端游到近海的{area:2406}，对{object:177673}使用{item:15766}。等{npc:12369}（38级）现身后，击杀他并拾取{quest:6027}。",
 	-- {item:6245} Karnitol's Satchel
-	["{item:6245}, from Slitherblade Sea Witches and Tidehunters"] = "",
+	["{item:6245}, from Slitherblade Sea Witches and Tidehunters"] = "击杀滑刃海巫和滑刃潮行者，拾取{item:6245}",
 	-- {item:15881} Rackmore's Golden Key
 	["{item:15881}, from the Slitherblade naga"] = "{item:15881}，击杀滑刃纳迦获取",
 	-- {item:15766} Gem of the Serpent · {object:177673} Serpent Statue
@@ -84,19 +84,19 @@ return {
 	-- Step 13: Maraudine centaurs
 	["Maraudine centaurs"] = "玛洛迪半人马",
 	-- {area:607} Valley of Spears · {npc:11863} Azore Aldamort
-	["The Maraudine centaurs hold the {area:607} south-west of {npc:11863}'s tower; every kind drops the totems."] = "",
+	["The Maraudine centaurs hold the {area:607} south-west of {npc:11863}'s tower; every kind drops the totems."] = "{area:607}在{npc:11863}的塔西南方，那里的玛洛迪半人马不分种类，都会掉落图腾。",
 
 	-- Step 14: Melizza Brimbuzzle
 	-- {npc:11863} Azore Aldamort · {area:607} Valley of Spears · {npc:12277} Melizza Brimbuzzle · {area:596} Kodo Graveyard
 	-- was: ["{npc:12277} is held in the centaur camp west of the graveyard. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "{npc:12277}被关在墓地以西的半人马营地里。救出她，在走出去的路上保护她；她会停在墓地旁。\n小心：护送途中会有六个半人马来袭，而且无法提前清理：它们只在护送时出现，并且会一起上。玩家记录中，接过此任务的30人里有14人至少失败过一次。带个朋友，如果你是单人就跳过。开始前清掉路上的普通半人马会有帮助。"
-	["Head south from {npc:11863}'s tower into the {area:607}: {npc:12277} is held in the centaur camp west of the {area:596}. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "",
+	["Head south from {npc:11863}'s tower into the {area:607}: {npc:12277} is held in the centaur camp west of the {area:596}. Free her and keep her alive on the walk out; she stops by the graveyard.\nCareful: six centaurs attack during the escort, and you can't clear them beforehand: they appear only during the escort and come linked. In players' recordings 14 of 30 people who took it failed at least once. Bring a friend, or skip it if you are alone. Clearing the normal centaurs on the path before you start does help."] = "从{npc:11863}的塔向南进入{area:607}。{npc:12277}被关在{area:596}西边的半人马营地里。救出她，一路护送她安全离开，她会在墓地旁停下。\n注意：护送途中会有6个半人马来袭。它们只在护送时出现，会一起进攻，无法提前清掉。玩家记录显示，接过这个任务的30人中有14人至少失败过一次。建议找人组队，独自一人就跳过。开始前先清掉沿途的普通半人马也有帮助。",
 	-- {npc:12277} Melizza Brimbuzzle
 	["escort {npc:12277} back toward the graveyard"] = "护送{npc:12277}返回墓地方向",
 
 	-- Step 15: Kodo Graveyard
 	-- {npc:6019} Hornizz Brimbuzzle · {area:596} Kodo Graveyard · {npc:12277} Melizza Brimbuzzle · {object:176751} Kodo Bones
 	-- was: ["{npc:6019} stands at the edge of the {area:596}, south-west of {area:2407}; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "{npc:6019}站在{area:596}的边缘、{area:2407}西南方；{object:176751}散落在骸骨堆里。\n注意：部落的勇士雷克萨（62，精英）带着他的熊米沙，沿着墓地旁的路巡逻，见到联盟玩家就会攻击：他经过时离路远一点，让他过去。"
-	["{npc:6019} stands at the edge of the {area:596}, east of where {npc:12277} stops; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "",
+	["{npc:6019} stands at the edge of the {area:596}, east of where {npc:12277} stops; {object:176751} lie among the skeletons.\nCareful: Rexxar (62, elite), the Horde's champion, walks the road past the graveyard with his bear Misha and attacks Alliance players: when he comes by, step well away from the road and let him pass."] = "{npc:6019}站在{area:596}边缘，就在{npc:12277}停下的位置以东。{object:176751}散落在骸骨间。\n注意：部落勇士雷克萨（62级精英）带着熊伙伴米沙沿墓地旁的大路巡逻，会攻击联盟玩家。看到他过来就远离大路，等他走过再继续。",
 
 	-- Step 16: Flesh Picker
 	-- {npc:217590} Flesh Picker · {area:596} Kodo Graveyard · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
@@ -112,15 +112,15 @@ return {
 	-- Step 19: Gelkis Village
 	-- {area:606} Gelkis Village · {area:602} Mannoroc Coven · {npc:5397} Uthek the Wise · {zone:1443} Desolace
 	-- plural, as words: Crude Charms = {item:6079} Crude Charm
-	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes the Crude Charms from the first {zone:1443} visit."] = "",
+	["South-west to {area:606} on the way to {area:602}: {npc:5397} takes the Crude Charms from the first {zone:1443} visit."] = "前往{area:602}途中，先向西南去{area:606}，把第一次来{zone:1443}时收集的粗制咒符交给{npc:5397}。",
 
 	-- Step 20: Mannoroc Coven
 	-- {area:602} Mannoroc Coven · {item:6252} Doomwarder Blood · {npc:5760} Lord Azrethoc
 	-- plural, as words: Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Felhound Brains = {item:6250} Felhound Brain · Nether Maidens = {npc:4679} Nether Maiden · Nether Wings = {item:6251} Nether Wing · Doomwarder Captains = {npc:4680} Doomwarder Captain
-	["Head south-east into the {area:602}: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop {item:6252}.\nCareful: Nether Sorceresses (39-40) stand beside the Doomwarder Captains, and {npc:5760}, a level 40 elite, walks the coven's middle among the Mage Hunters: pull mobs out to you. Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "",
+	["Head south-east into the {area:602}: Mana Eaters (37-38) and Mage Hunters (38-39) on its north edge drop Felhound Brains, Nether Maidens (37-38) on its north-west side drop Nether Wings, and Doomwarder Captains (38) at its south end drop {item:6252}.\nCareful: Nether Sorceresses (39-40) stand beside the Doomwarder Captains, and {npc:5760}, a level 40 elite, walks the coven's middle among the Mage Hunters: pull mobs out to you. Most of the mobs here walk patrol routes, so you can easily pull extra mobs."] = "向东南进入{area:602}。北侧边缘的噬法魔犬（37-38级）和法师猎手（38-39级）掉落地狱犬的脑子，西北侧的地狱魔女（37-38级）掉落魔女之翼，南端的末日看守队长（38级）掉落{item:6252}。\n注意：末日看守队长身旁有地狱巫女（39-40级），40级精英{npc:5760}还会在集会所中部的法师猎手之间巡逻。把怪引出来打。这里大多数怪都在巡逻，很容易多引到几只。",
 	-- {item:6250} Felhound Brain
 	-- plural, as words: Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter
-	["{item:6250}, from the Mana Eaters and Mage Hunters"] = "",
+	["{item:6250}, from the Mana Eaters and Mage Hunters"] = "击杀噬法魔犬和法师猎手，拾取{item:6250}",
 	-- {item:6251} Nether Wing
 	-- plural, as words: Nether Maidens = {npc:4679} Nether Maiden
 	["{item:6251}, from the Nether Maidens"] = "{item:6251}，击杀地狱魔女获取",
@@ -133,16 +133,16 @@ return {
 	["The {area:2657}"] = "{area:2657}",
 	-- {area:2657} Valley of Bones
 	-- plural, as words: Undead Ravagers = {npc:11561} Undead Ravager · Magram Necromancers = {npc:253272} Magram Necromancer
-	["East from the south end of the Coven into the western edge of the {area:2657}: Undead Ravagers roam the bone fields here, clear of Magram Necromancers (42-43) to the north-east and the level 45 elites further east. Pull the Ravagers out to you on the western edge."] = "",
+	["East from the south end of the Coven into the western edge of the {area:2657}: Undead Ravagers roam the bone fields here, clear of Magram Necromancers (42-43) to the north-east and the level 45 elites further east. Pull the Ravagers out to you on the western edge."] = "从集会所南端向东走到{area:2657}西侧边缘。亡灵劫掠者在这里的骸骨间游荡，离东北方的玛格拉姆通灵师（42-43级）和更东边的45级精英都很远。留在西侧边缘，把亡灵劫掠者引出来打。",
 
 	-- Step 22: The ghost magnets
 	["The ghost magnets"] = "幽灵磁铁",
 	-- plural, as words: Magrami Spectres = {npc:11560} Magrami Spectre
-	["Magrami Spectres appear on the fields' eastern side; the Necrokhans and Corpsefeeders (45, elite) walk close by: keep the group together."] = "",
+	["Magrami Spectres appear on the fields' eastern side; the Necrokhans and Corpsefeeders (45, elite) walk close by: keep the group together."] = "玛格拉姆鬼魂出没在白骨之谷东侧。玛格拉姆死灵可汗和食尸者（45级精英）就在附近巡逻，队伍别走散。",
 
 	-- Step 25: Nijel's Point
 	-- {area:608} Nijel's Point · {npc:5396} Captain Pentigast · {npc:5638} Kreldig Ungor · {npc:1182} Brother Anton
-	["Return to {area:608} (your Hearthstone is bound here): {npc:5396} stands at its south end, {npc:5638} in the middle, {npc:1182} to the north."] = "",
+	["Return to {area:608} (your Hearthstone is bound here): {npc:5396} stands at its south end, {npc:5638} in the middle, {npc:1182} to the north."] = "返回{area:608}（你的炉石已绑定在这里）。{npc:5396}在南端，{npc:5638}在中间，{npc:1182}在北边。",
 	-- {npc:5637} Roetten Stonehammer · {zone:1455} Ironforge
 	["for {npc:5637} in {zone:1455}: keep it"] = "交给{zone:1455}的{npc:5637}：先留着",
 	-- {npc:3980} Raleigh the Devout · {area:271} Southshore

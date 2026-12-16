@@ -115,9 +115,11 @@ return {
 	["{npc:16031}, in the Baron's room"] = "남작의 방에 있는 {npc:16031}",
 	["she gives you her locket"] = "그녀가 로켓을 줍니다",
 
-	-- Step 21: Lhara
+	-- Step 21: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "{quest:8947}에는 {item:12810} 20개가 필요합니다. 마법부여사가 만들 수 있고 경매장에서도 구할 수 있습니다. 다크문 축제의 {npc:14846}가 팔며, 축제는 {zone:1429}와(과) {zone:1412}에서 번갈아 열립니다. 지금 열린 곳으로 가세요.",
+	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
 
 	-- Step 23: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara

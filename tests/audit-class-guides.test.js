@@ -142,15 +142,24 @@ test('P0-7 & P1-8: Druid Bear Form removes redundant complete 6001/6002 and fixe
 	assert.ok(hasWhen(g.steps[allianceDeparture], (w) => w.k === 'zone' && !w.neg && w.name === 'Zephras Isle'), 'Skycutter to Dalaran requires zone "Zephras Isle"');
 });
 
-test('P1-4 & P1-6: All 9 Dungeon Set 2 guides hold at level 59 for 84147, stay monotonic (59->60), and mark group summon uses + consumed 22046 optional', () => {
+test('P1-4 & P1-6 & #6345: All 9 Dungeon Set 2 guides start at level 58 for solo pre-Bokk steps, stay monotonic (58->59->60), and mark group summon uses + consumed 22046 optional', () => {
 	const classes = ['druid', 'hunter', 'mage', 'paladin', 'priest', 'rogue', 'shaman', 'warlock', 'warrior'];
 	const optionalUses = new Set([22115, 21986, 22049, 22050, 22051, 22052, 22056, 22048]);
 	for (const cls of classes) {
 		const rel = `forever/class/${cls}/dungeon-set-2.guide`;
 		const g = loadGuide(rel);
+		assert.deepEqual(g.header.levels, { min: 58, max: 60 }, `${rel}: header levels are 58-60`);
 		const allLevels = g.steps.flatMap((s) => stepLevels(s).map((lvl) => ({ title: s.title, lvl })));
 		assert.ok(allLevels.length >= 30, `${rel}: has level holds`);
-		assert.equal(allLevels[0].lvl, 59, `${rel}: first level hold is 59`);
+		assert.equal(allLevels[0].lvl, 58, `${rel}: first level hold is 58`);
+		const ectoplasm = g.steps.filter((s) => /Ectoplasm/.test(s.title));
+		assert.equal(ectoplasm.length, 3, `${rel}: has 3 ectoplasm steps`);
+		for (const s of ectoplasm) {
+			assert.deepEqual(stepLevels(s), [58], `${rel} step "${s.title}": holds at 58, not 59 (#6345)`);
+		}
+		const bokk = g.steps.find((s) => s.title === 'Magma Lord Bokk');
+		assert.ok(bokk, `${rel}: has Magma Lord Bokk step`);
+		assert.deepEqual(stepLevels(bokk), [59], `${rel}: Magma Lord Bokk (level 60 mob) holds at 59`);
 
 		let maxLevel = 0;
 		for (const { title, lvl } of allLevels) {

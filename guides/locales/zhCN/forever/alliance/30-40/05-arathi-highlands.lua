@@ -8,13 +8,13 @@
 return {
 	-- Guide
 	-- {zone:1435} Swamp of Sorrows · {area:271} Southshore
-	["{zone:1435} first, then north to {area:271}, Alterac and Arathi. For characters of 37 to 39."] = "",
+	["{zone:1435} first, then north to {area:271}, Alterac and Arathi. For characters of 37 to 39."] = "先去{zone:1435}，再北上前往{area:271}、奥特兰克山脉和阿拉希高地。适合37至39级的角色。",
 
 	-- Step 1: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "飞往{area:42}",
 	-- {npc:6790} Innkeeper Trelayne · {zone:1435} Swamp of Sorrows
-	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "",
+	["{npc:6790}, Scarlet Raven Tavern: the way back from the {zone:1435}"] = "在血鸦旅店找{npc:6790}绑定炉石，方便从{zone:1435}返回",
 
 	-- Step 3: Watcher Biggs
 	-- {npc:5476} Watcher Biggs · {npc:217412} Amaryllis Webb · {quest:93176} My Little Friends
@@ -27,7 +27,7 @@ return {
 	-- plural, as words: Sorrow Spinners = {npc:858} Sorrow Spinner · Swamp Jaguars = {npc:767} Swamp Jaguar
 	["Young crocolisks, Sorrow Spinners and Swamp Jaguars all roam the swamp around the road."] = "道路周围的沼泽里游荡着小鳄鱼、沼泽纺丝蛛和沼泽虎。",
 	-- {npc:767} Swamp Jaguar · {npc:5476} Watcher Biggs · {npc:14448} Molt Thorn
-	["{npc:767}, around {npc:5476} away from {npc:14448} (42)"] = "",
+	["{npc:767}, around {npc:5476} away from {npc:14448} (42)"] = "在{npc:5476}附近猎杀{npc:767}，避开{npc:14448}（42级）",
 
 	-- Step 6: Father Tuttle
 	-- {npc:255597} Father Tuttle · {area:657} Harborage
@@ -113,7 +113,7 @@ return {
 
 	-- Step 21: Grimand Elmore
 	-- {npc:1416} Grimand Elmore · {object:28027} Dwarven District · {area:2257} Deeprun Tram
-	["{npc:1416} works at the forge in the {object:28027}, right beside the {area:2257}."] = "",
+	["{npc:1416} works at the forge in the {object:28027}, right beside the {area:2257}."] = "{npc:1416}在{object:28027}的熔炉旁干活，就在{area:2257}旁边。",
 
 	-- Step 22: Tram to Ironforge
 	-- {zone:1455} Ironforge
@@ -143,13 +143,13 @@ return {
 	-- Step 28: Syndicate camp
 	-- {area:271} Southshore · {area:272} Tarren Mill · {area:280} Strahnbrad · {zone:1416} Alterac Mountains
 	-- plural, as words: Syndicate Wizards = {npc:2319} Syndicate Wizard
-	["North out of {area:271} to the Syndicate camp on the Alterac border, west of {area:272} (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then head back down to {area:271} to hand them in and pick up the {area:280} signet rings before sweeping {zone:1416}.\nCareful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time."] = "",
+	["North out of {area:271} to the Syndicate camp on the Alterac border, west of {area:272} (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then head back down to {area:271} to hand them in and pick up the {area:280} signet rings before sweeping {zone:1416}.\nCareful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time."] = "从{area:271}向北前往奥特兰克边境的辛迪加营地，就在{area:272}（部落）以西。马雷布要你击杀的就是这里的辛迪加劫匪和辛迪加窃贼，文件也在营地里。然后向南返回{area:271}交任务，接取前往{area:280}收集徽记之戒的任务，再去{zone:1416}各地做任务。\n注意：帐篷间有几名辛迪加巫师（34-35级），会远程施法，一次只引一个。",
 
 	-- Step 29: Southshore: Syndicate hand-in
 	-- {area:271} Southshore
-	["{area:271}: Syndicate hand-in"] = "",
+	["{area:271}: Syndicate hand-in"] = "{area:271}：交辛迪加任务",
 	-- {area:271} Southshore · {npc:2276} Magistrate Henry Maleb · {npc:2277} Loremaster Dibbs · {zone:1416} Alterac Mountains
-	["Back south to {area:271}: {npc:2276} and {npc:2277} in the town hall take the Syndicate camp's quests and send you north into {zone:1416}."] = "",
+	["Back south to {area:271}: {npc:2276} and {npc:2277} in the town hall take the Syndicate camp's quests and send you north into {zone:1416}."] = "向南返回{area:271}，到市政厅找{npc:2276}和{npc:2277}交辛迪加营地的任务。他们会让你向北前往{zone:1416}。",
 	-- {npc:2276} Magistrate Henry Maleb · {area:280} Strahnbrad
 	["{npc:2276}: the signet rings are in {area:280}"] = "{npc:2276}：图章戒指在{area:280}",
 	-- {npc:1356} Prospector Stormpike · {zone:1455} Ironforge
@@ -157,7 +157,7 @@ return {
 
 	-- Step 31: Alterac Granite
 	-- {area:1677} Gavin's Naze · {area:271} Southshore · {object:2714} Alterac Granite · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
-	["Just south-west of {area:1677}, on the way up from {area:271}: gather five slabs of {object:2714} for {npc:2790} in {zone:1455}."] = "",
+	["Just south-west of {area:1677}, on the way up from {area:271}: gather five slabs of {object:2714} for {npc:2790} in {zone:1455}."] = "从{area:271}北上途中，在{area:1677}西南边为{zone:1455}的{npc:2790}采集5块{object:2714}。",
 
 	-- Step 32: Gavin's Naze
 	-- {area:271} Southshore · {area:280} Strahnbrad
@@ -184,7 +184,7 @@ return {
 	-- {npc:2306} Baron Vardus · {area:280} Strahnbrad
 	["Careful: Syndicate Spies and Assassins can be stealthed. Assassins also poison you.\nCareful: {npc:2306} (40) turns up in one spot at a time: the cellar of {area:280}'s inn, or one of the Syndicate tent camps north of the village. Leave him be."] = "注意：辛迪加密探和刺客可能处于隐身状态。刺客还会让你中毒。\n注意：{npc:2306}（40级）每次只出现在一个地点：{area:280}旅店的地窖，或村庄北边的某个辛迪加帐篷营地。别去惹他。",
 	-- {item:3505} Alterac Signet Ring · {area:280} Strahnbrad
-	["{item:3505}, from Syndicate Sentries in {area:280} away from Narillasanz (44)"] = "",
+	["{item:3505}, from Syndicate Sentries in {area:280} away from Narillasanz (44)"] = "在{area:280}击杀辛迪加哨兵，拾取{item:3505}，避开纳瑞尔拉萨斯（44级）",
 
 	-- Step 36: Crushridge ogres
 	["Crushridge ogres"] = "破碎岭食人魔",
@@ -201,13 +201,13 @@ return {
 	-- Step 39: Image of Archmage Modera
 	-- {area:16544} City of Dalaran · {npc:269127} Image of Archmage Modera · {quest:92458} Heart of Disruption · {item:277507} Dalaran Sewer Key
 	-- was: ["For your City of Dalaran run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "为接下来的达拉然城之行做准备：{npc:269127}要你削减城中的奥术残余，并从扰动核心取得一颗微粒。{quest:92458}会给你{item:277507}，用来打开栅栏。"
-	["For your {area:16544} run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "",
+	["For your {area:16544} run, next: the {npc:269127} wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. {quest:92458} brings the {item:277507}, which opens the grate."] = "下一站是{area:16544}。{npc:269127}要你消灭一部分城里的奥术残渣，并从引发动乱的源头取回一颗微粒。接取“{quest:92458}”可获得{item:277507}，用它就能打开下水道格栅。",
 
 	-- Step 40: City of Dalaran
 	-- {area:16544} City of Dalaran · {quest:92457} Starving Arcane · {item:251961} Arcane Mote · {quest:92458} Heart of Disruption
 	-- plural, as words: Seeking Remnants = {npc:247003} Seeking Remnant · Saturated Remnants = {npc:247001} Saturated Remnant
 	-- was: ["The City of Dalaran is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "达拉然城是适合28-33级左右五人小队的地下城：以你的等级会打得很快。入口是城市西墙的下水道栅栏，在湖边，离茉德拉的营地30码。\n副本内：搜寻残余、饱和残余和法力回响是茉德拉的{quest:92457}的目标；{quest:92458}要的{item:251961}也在副本内掉落。"
-	["The {area:16544} is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "",
+	["The {area:16544} is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.\nInside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's {quest:92457}; the {item:251961} for {quest:92458} drops inside too."] = "{area:16544}是适合约28-33级玩家的五人副本，以你现在的等级很快就能打完。入口在城西靠湖的城墙上，离茉德拉的营地30码，打开下水道格栅就能进去。\n进本后，击杀探求残渣、饱和残渣和法力回响，完成茉德拉的“{quest:92457}”。“{quest:92458}”所需的{item:251961}也在副本里掉落。",
 	-- {quest:92457} Starving Arcane
 	["{quest:92457}: the remnants and echoes, inside"] = "{quest:92457}：残余和回响，在副本内",
 	-- {quest:92458} Heart of Disruption · {item:251961} Arcane Mote
@@ -218,7 +218,7 @@ return {
 
 	-- Step 44: Southshore: Alterac hand-in
 	-- {area:271} Southshore
-	["{area:271}: Alterac hand-in"] = "",
+	["{area:271}: Alterac hand-in"] = "{area:271}：交奥特兰克任务",
 	-- {npc:1440} Milton Sheaf · {zone:1453} Stormwind
 	["For {npc:1440} in {zone:1453}: keep it"] = "交给{zone:1453}的{npc:1440}：保留它",
 
@@ -230,15 +230,15 @@ return {
 
 	-- Step 46: Arathi Highlands
 	-- {area:271} Southshore · {area:1057} Thoradin's Wall · {zone:1417} Arathi Highlands · {area:320} Refuge Pointe
-	["Follow the road east from {area:271} over {area:1057} into the {zone:1417} to {area:320}."] = "",
+	["Follow the road east from {area:271} over {area:1057} into the {zone:1417} to {area:320}."] = "从{area:271}沿路向东，越过{area:1057}进入{zone:1417}，前往{area:320}。",
 
 	-- Step 47: Refuge Pointe
 	-- {area:1057} Thoradin's Wall · {area:320} Refuge Pointe
-	["From {area:1057}, follow the road east to {area:320}."] = "",
+	["From {area:1057}, follow the road east to {area:320}."] = "从{area:1057}沿路向东前往{area:320}。",
 	-- {npc:2700} Captain Nials · {npc:1075} Rhag Garmason · {zone:1437} Wetlands
 	["{npc:2700}: {npc:1075}'s plea, from the {zone:1437}"] = "把{npc:1075}在{zone:1437}托付的求援任务交给{npc:2700}。",
 	-- {npc:2700} Captain Nials · {quest:95315} The Riverglades Report · {npc:257558} Demar Brant · {zone:2548} Riverglades
-	["{npc:2700}: {quest:95315}, for {npc:257558} in {zone:2548} (keep it)"] = "",
+	["{npc:2700}: {quest:95315}, for {npc:257558} in {zone:2548} (keep it)"] = "向{npc:2700}接取“{quest:95315}”，先留着，之后交给{zone:2548}的{npc:257558}",
 
 	-- Step 48: Northfold Manor
 	-- {area:320} Refuge Pointe
@@ -247,7 +247,7 @@ return {
 	-- Step 49: Hay Weevil
 	-- {quest:681} Northfold Manor · {npc:217412} Amaryllis Webb · {item:213565} Entomology Starter Kit · {item:213562} Bug Catching Net
 	-- plural, as words: Hay Weevils = {npc:217589} Hay Weevil
-	["Hay Weevils crawl about the north end of {quest:681}'s farm: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "干草象鼻虫（{npc:217589}）在{quest:681}农场北端爬行：打开{npc:217412}的{item:213565}，对其中一只使用里面的{item:213562}。不要杀死它。",
+	["Hay Weevils crawl about the north end of {quest:681}'s farm: open {npc:217412}'s {item:213565} and use its {item:213562} on one. Don't kill it."] = "{npc:217589}在{quest:681}北端出没。打开{npc:217412}的{item:213565}，对其中一只使用里面的{item:213562}。别杀死它。",
 	-- {item:213562} Bug Catching Net · {npc:217589} Hay Weevil · {item:213568} Hay Weevil Specimen
 	["{item:213562}, on a {npc:217589}: the {item:213568}"] = "{item:213562}，用在{npc:217589}上：{item:213568}",
 
@@ -270,14 +270,14 @@ return {
 	["The shards lie at the far end of {area:318}."] = "碎片在{area:318}的尽头。",
 	["Below ground"] = "在地下",
 	-- {quest:651} Stones of Binding
-	["{quest:651}: three elemental keys across the Highlands"] = "",
+	["{quest:651}: three elemental keys across the Highlands"] = "{quest:651}：在高地各处收集3把元素钥匙",
 
 	-- Step 53: Witherbark Village
 	-- {area:318} Drywhisker Gorge · {area:314} Go'Shek Farm · {area:317} Witherbark Village · {item:5040} Shadow Hunter Knife · {npc:2605} Zalas Witherbark
 	-- plural, as words: Witherbark Goliaths = {npc:218032} Witherbark Goliath
-	["South from {area:318}, past {area:314}, into the northern huts of {area:317} first for the Axe Throwers and Witch Doctors (32-34, high tusk and pouch drop rates), then south into the cave for the {item:5040}. Careful: Witherbark Goliaths (35, elite) and {npc:2605} (40, rare) walk the southern end: pull Shadow Hunters out one at a time."] = "",
+	["South from {area:318}, past {area:314}, into the northern huts of {area:317} first for the Axe Throwers and Witch Doctors (32-34, high tusk and pouch drop rates), then south into the cave for the {item:5040}. Careful: Witherbark Goliaths (35, elite) and {npc:2605} (40, rare) walk the southern end: pull Shadow Hunters out one at a time."] = "从{area:318}向南经过{area:314}，先去{area:317}北边的小屋击杀枯木掷斧者和枯木巫医（32-34级），它们掉落獠牙和医药包的几率很高。再向南进洞拿{item:5040}。注意：枯木巨怪（35级精英）和{npc:2605}（40级稀有）在村子南端巡逻，打枯木暗影猎手时要一个个引出来。",
 	-- {item:4503} Witherbark Tusk
-	["{item:4503}, from the northern village"] = "",
+	["{item:4503}, from the northern village"] = "在村子北部收集{item:4503}",
 	-- {item:5040} Shadow Hunter Knife
 	["{item:5040}; below ground"] = "{item:5040}：在地下",
 
@@ -291,7 +291,7 @@ return {
 
 	-- Step 56: Circle of Outer Binding
 	-- plural, as words: Thundering Exiles = {npc:2762} Thundering Exile
-	["Pull the Thundering Exiles (38-39) one at a time away from the center stone before clicking it."] = "",
+	["Pull the Thundering Exiles (38-39) one at a time away from the center stone before clicking it."] = "把雷霆流放者（38-39级）逐个引离法阵中心石，清完再点击石头。",
 
 	-- Step 57: Quae and Kinelory
 	-- {npc:2712} Quae · {npc:2713} Kinelory
@@ -310,7 +310,7 @@ return {
 	-- Step 60: Stones of Binding
 	-- {npc:2712} Quae · {object:2691} Stone of East Binding · {area:314} Go'Shek Farm
 	-- plural, as words: Cresting Exiles = {npc:2761} Cresting Exile
-	["From {npc:2712}'s camp, a short way north-east to the {object:2691}, by the shards' hill north of {area:314}. Clear the Cresting Exiles (38-39) around the center stone one at a time before clicking it."] = "",
+	["From {npc:2712}'s camp, a short way north-east to the {object:2691}, by the shards' hill north of {area:314}. Clear the Cresting Exiles (38-39) around the center stone one at a time before clicking it."] = "从{npc:2712}的营地向东北走一小段就到{object:2691}，它就在{area:314}以北那座有碎片的山丘旁。先逐个清掉法阵中心石周围的水浪流放者（38-39级），再点击石头。",
 
 	-- Step 61: Refuge Pointe
 	-- {area:320} Refuge Pointe
@@ -321,18 +321,18 @@ return {
 	-- Step 62: Circle of West Binding
 	-- {object:2689} Stone of West Binding · {object:2702} Stone of Inner Binding · {area:320} Refuge Pointe
 	-- plural, as words: Burning Exiles = {npc:2760} Burning Exile
-	["Clear the Burning Exiles (38-39) around the {object:2689} one at a time, then hand all three keys in at the {object:2702} west of {area:320}."] = "",
+	["Clear the Burning Exiles (38-39) around the {object:2689} one at a time, then hand all three keys in at the {object:2702} west of {area:320}."] = "逐个清掉{object:2689}周围的烈焰流放者（38-39级），再到{area:320}西边的{object:2702}交齐3把钥匙。",
 
 	-- Step 63: Kor'gresh Coldrage
 	-- {npc:2793} Kor'gresh Coldrage
 	-- was: ["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster, one or two over you here: clear the cave mouth first, then pull him alone at full health."] = "向东南穿过山丘：食人魔法师{npc:2793}占据着枯木山谷南端的洞穴。\n注意：{npc:2793}为39级施法者，比你高一两级：先清理洞口，再在满血时单独拉他。"
-	["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster: clear the cave mouth first, then pull him alone at full health."] = "",
+	["South-east through the hills: {npc:2793}, an ogre mage, holds the cave at the southern end of the Witherbark valley.\nCareful: {npc:2793} is level 39, a caster: clear the cave mouth first, then pull him alone at full health."] = "向东南穿过山丘，食人魔法师{npc:2793}就在枯木山谷南端的洞穴里。\n注意：{npc:2793}是39级施法者。先清掉洞口的怪，回满血后再单独引他出来。",
 	-- {item:4525} Trelane's Wand of Invocation
 	["{item:4525}; below ground"] = "{item:4525}：在地下",
 
 	-- Step 64: Foggy MacKreel
 	-- {npc:2793} Kor'gresh Coldrage · {area:880} Thandol Span · {npc:2696} Foggy MacKreel · {spell:783} Travel Form · {spell:5118} Aspect of the Cheetah · {spell:519} Ghost Wolf · {item:2459} Swiftness Potion · {quest:647} MacKreel's Moonshine · {npc:2705} Brewmeister Bilger · {area:271} Southshore · {area:320} Refuge Pointe · {npc:2789} Skuerto
-	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320}, hand {npc:2793}'s wand to {npc:2789} on the way to the flight master, and fly to {area:271}."] = "",
+	["South-west from {npc:2793}'s cave to the {area:880}: {npc:2696} stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, {spell:783}, {spell:5118}, {spell:519}, or a {item:2459} for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. {quest:647} must reach {npc:2705} in {area:271} within 15 minutes: go straight back to {area:320}, hand {npc:2793}'s wand to {npc:2789} on the way to the flight master, and fly to {area:271}."] = "从{npc:2793}的洞穴向西南前往{area:880}，{npc:2696}站在一截断桥上。从桥北端跳下去找他需要加速，可以用疾跑、{spell:783}、{spell:5118}或{spell:519}，也可以喝所有职业都能用的{item:2459}。没有加速手段就跳过这一步，没跳准会耽误5到10分钟。接到{quest:647}后，必须在15分钟内交给{area:271}的{npc:2705}。直接返回{area:320}，去找飞行管理员的路上把{npc:2793}的魔杖交给{npc:2789}，然后飞往{area:271}。",
 
 	-- Step 66: Fly to Southshore
 	-- {area:320} Refuge Pointe
@@ -340,21 +340,21 @@ return {
 
 	-- Step 67: Southshore
 	-- {area:271} Southshore · {npc:2711} Phin Odelic
-	["Off the flight, straight to the {area:271} inn for Bilger, then {npc:2711} outside."] = "",
+	["Off the flight, straight to the {area:271} inn for Bilger, then {npc:2711} outside."] = "落地后直奔{area:271}的旅店找比格尔，再到外面找{npc:2711}。",
 	-- {npc:2705} Brewmeister Bilger
 	["{npc:2705}, below ground"] = "{npc:2705}，在地下",
 
 	-- Step 69: Ironforge
 	-- {npc:1356} Prospector Stormpike · {quest:525} Further Mysteries · {npc:2276} Magistrate Henry Maleb · {area:271} Southshore
-	["{npc:1356}: {quest:525}, for {npc:2276} in {area:271} (40-50/02-badlands, keep it)"] = "",
+	["{npc:1356}: {quest:525}, for {npc:2276} in {area:271} (40-50/02-badlands, keep it)"] = "向{npc:1356}接取“{quest:525}”，按40–50级荒芜之地指南走到{area:271}时，交给{npc:2276}",
 	-- {npc:1356} Prospector Stormpike · {npc:1344} Prospector Ironband · {zone:1432} Loch Modan
-	["{npc:1356}: for {npc:1344} in {zone:1432} (30-40/06-badlands)"] = "",
+	["{npc:1356}: for {npc:1344} in {zone:1432} (30-40/06-badlands)"] = "找{npc:1356}接任务，按30–40级荒芜之地指南走到{zone:1432}时，交给{npc:1344}",
 
 	-- Step 70: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward
-	["{npc:2790} stands in the Commons, near the {object:32362} entrance."] = "",
+	["{npc:2790} stands in the Commons, near the {object:32362} entrance."] = "{npc:2790}在平民区，靠近{object:32362}入口。",
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
-	["For {npc:2784}, next door in the {object:171709}"] = "",
+	["For {npc:2784}, next door in the {object:171709}"] = "交给隔壁{object:171709}的{npc:2784}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A group stop: two level 40 water elementals ambush {npc:2768}'s escort, and the Daggerspine naga in the reef are 38-40, with Sorceresses among them. Grouping up is encouraged, look for people to do it with. Skip it if you are alone.\nSouth along the west coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "小队环节：两只40级水元素会伏击{npc:2768}的护送，礁石上的刺脊娜迦为38-40级，其中还有女巫。建议组队，找人一起做。如果你是单人就跳过。\n沿西海岸向南前往地精的海湾；洛洛在海湾上方的岩石上放哨。",

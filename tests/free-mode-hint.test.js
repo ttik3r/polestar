@@ -61,3 +61,25 @@ test('quests not seen on Forever yet are not counted, nor led to (#5391)', () =>
 	assert.equal(all.note, '4 quests for your level, 3 of them here.');
 	assert.equal(unseen.note, '2 quests for your level, 1 of them here.', unseen.note);
 });
+
+test('a same-level faction choice replaces the old hint even after an empty scan', () => {
+	const rows = run(`
+assert(F.Start())
+stub.advance(2)
+local function hint()
+	local steps, info = F.Steps()
+	emit({ info.hint or false, steps[1] and steps[1].note or false })
+end
+hint()
+w.faction = "Neutral"
+stub.fire("PLAYER_ENTERING_WORLD")
+stub.advance(2)
+hint()
+w.faction = "Horde"
+stub.fire("NEUTRAL_FACTION_SELECT_RESULT")
+stub.advance(2)
+hint()`);
+	assert.equal(rows[0][1], '4 quests for your level, 3 of them here.');
+	assert.deepEqual(rows[1], [false, false]);
+	assert.match(rows[2][1], /^1 quest for your level:/);
+});

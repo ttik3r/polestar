@@ -659,3 +659,38 @@ emit({ rows = res, full = full, bottomFoot = bottomFoot })`);
 	assert.equal(out.bottomFoot.add, 1, 'barsBottom: edge + opens its top foot');
 	assert.equal(out.bottomFoot.add, out.bottomFoot.tab, 'barsBottom: edge + matches edge tabs');
 });
+
+test('tab style dropdown reads a stored style matching the active layout default as Default (#6407)', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', 'Polestar_Skins', 'Polestar_Options'],
+		login: true,
+		script: `
+local ctrl
+Polestar.Widgets.OnOptionsRegistered(function(spec)
+	for _, c in ipairs(spec.controls or {}) do
+		if c.key == "guideWindow.tabStyle" and c.get and c.choices then ctrl = c end
+	end
+end)
+assert(ctrl, "tabStyle dropdown registered")
+-- Save "strip" while on Default layout (where Default is "underline"), then switch to Atlas (where Default is "strip").
+Polestar.Theme.SetLayout()
+Polestar.Set("guideWindow.tabStyle", "strip")
+Polestar.Theme.SetLayout("atlas")
+local val = ctrl.get()
+local choices = ctrl.choices()
+local hasChoice = false
+for _, c in ipairs(choices) do
+	if c.value == val then hasChoice = true end
+end
+-- Saving a style that differs from Atlas's default ("edge") still returns that style.
+Polestar.Set("guideWindow.tabStyle", "edge")
+local edgeVal = ctrl.get()
+emit({ val = val, hasChoice = hasChoice, def = Polestar.GetDefault("guideWindow.tabStyle"), stored = Polestar.GetStored("guideWindow.tabStyle"), edgeVal = edgeVal })`,
+	}).emitted;
+
+	assert.equal(out.def, 'strip', 'Atlas layout default is strip');
+	assert.equal(out.val, 'default', `Dropdown get() should return "default" when stored value matches active layout default: ${JSON.stringify(out)}`);
+	assert.equal(out.hasChoice, true, 'Dropdown value must exist in choices() so raw internal key is never shown');
+	assert.equal(out.edgeVal, 'edge', 'Explicit non-default style is still preserved');
+});

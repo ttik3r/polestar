@@ -167,7 +167,7 @@ step Winterspring (2/2)
 step Mount Hyjal (1/2)
   zone Mount Hyjal
   tip 9 areas to discover here. Its creatures are level 54-60.
-  note "Mount Hyjal is reached from Winterspring through Darkwhisper Gorge in the south. It is Forever's endgame leveling zone."
+  note "Mount Hyjal is reached from Winterspring through Darkwhisper Gorge in the south. Elite demons line the gorge: Evie Whirlbrew in Everlook offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."
   note "Flight paths here: Summit of Eternity (Fayran Elthas), Tainted Foothills (Bluebell)."
   explore 70.6,73 "Tainted Foothills" live
   explore 50.6,59.1 "Shrine of Aviana" live

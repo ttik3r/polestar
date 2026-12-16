@@ -39,7 +39,7 @@ return {
 	["{item:18791}, 200g"] = "{item:18791}，200金",
 	-- {npc:276793} Ochre Skeletal Warhorse · {quest:99211} An Epic Ride · {npc:4731} Zachariah Post
 	-- plural, as words: Purple Skeletal Horses = {item:265840} Purple Skeletal Horse
-	["{npc:276793} is one of the free choices on {quest:99211} above (whether {npc:4731} also sells it for 200g is not confirmed in the data yet). The new Forever level-40 Green, Dark and Purple Skeletal Horses have no known source yet."] = "",
+	["{npc:276793} is one of the free choices on {quest:99211} above (whether {npc:4731} also sells it for 200g is not confirmed in the data yet). The new Forever level-40 Green, Dark and Purple Skeletal Horses have no known source yet."] = "完成上面的“{quest:99211}”可以免费选取{npc:276793}。现有数据尚无法确认{npc:4731}是否也以200金币出售这匹坐骑。无限服新增的40级坐骑绿色骸骨军马、黑暗骷髅战马和紫色骷髅战马，获取途径暂不明确。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The new Forever Green, Dark and Purple Skeletal Horses and the {npc:265653} (level 60) have no known source yet."] = "无限 新增的绿色骸骨军马、黑暗骷髅战马和{item:265840}以及{npc:265653}（60级）目前来源不明。",

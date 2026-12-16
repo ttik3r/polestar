@@ -115,9 +115,11 @@ return {
 	["{npc:16031}, in the Baron's room"] = "{npc:16031}，在男爵的房間",
 	["she gives you her locket"] = "她把她的墜飾交給你",
 
-	-- Step 21: Lhara
+	-- Step 21: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "{quest:8947}需要20個{item:12810}。附魔師可以製作，拍賣場也有；暗月馬戲團的{npc:14846}有賣，馬戲團輪流駐紮在{zone:1429}和{zone:1412}：去它現在所在的地方。",
+	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
 
 	-- Step 23: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara
@@ -175,8 +177,8 @@ return {
 	["{item:12846}, while you fight the Scourge"] = "",
 
 	-- Step 37: Hallowed Brazier
-	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp
-	["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "{object:2160}軍需官（{area:2268}、{area:3197}、堡壘）有售：133金33銀，有聲望折扣會更便宜。",
+	-- {object:2160} The Argent Dawn · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:813} Bulwark
+	["{object:2160} quartermasters ({area:2268}, {area:3197}, the {area:813}) sell it: 133 gold 33 silver, less with your reputation discount."] = "{object:2160}軍需官（{area:2268}、{area:3197}、{area:813}）有售：133金33銀，有聲望折扣會更便宜。",
 
 	-- Step 38: Blackrock Depths and Upper Blackrock Spire
 	-- {area:1584} Blackrock Depths
@@ -271,4 +273,5 @@ return {
 	-- ["{npc:16033}'s ghost stands on the ledge before the {area:1583} portal, high inside {area:254}: use the Ghost Revealer there. {quest:8961} wants the {item:21987} ({npc:9017} in {area:1584}), the {item:21988} ({npc:9816} in Upper Blackrock Spire), the {item:21989} (the {npc:15206} in {zone:1451}) and a {item:22014} from the {faction:529}."] = "{npc:16033}的鬼魂站在{area:254}高處、{area:1583}傳送門前的平台上：在那裡使用鬼魂顯形器。{quest:8961}需要{item:21987}（{area:1584}的{npc:9017}）、{item:21988}（黑石塔上層的{npc:9816}）、{item:21989}（{zone:1451}的{npc:15206}），以及{faction:529}的一個{item:22014}。",
 	-- ["{npc:230317}: Saving the Best for Last"] = "{npc:230317}：好戲留在最後",
 	-- ["{npc:230319}: Saving the Best for Last"] = "{npc:230319}：好戲留在最後",
+	-- ["{object:2160} quartermasters ({area:2268}, {area:3197}, the Bulwark) sell it: 133 gold 33 silver, less with your reputation discount."] = "{object:2160}軍需官（{area:2268}、{area:3197}、堡壘）有售：133金33銀，有聲望折扣會更便宜。",
 }

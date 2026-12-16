@@ -161,3 +161,36 @@ emit({ atTarget = atTarget, atSetting = samples - s0 })`);
 	assert.ok(out.atTarget >= 1);
 	assert.ok(out.atSetting >= 1);
 });
+
+test('3D arrows use HD as soon as the sprite outgrows its native cell (#6116)', () => {
+	const out = run(`
+local d = A.BuildDial(A.frame)
+local lk = A.ReadLook({})
+local function sheet(px)
+	Polestar.Theme.PixelsPerUnit = function() return px / (A.DIAL * 1.5) end
+	A.PaintDial(d, lk, "3d", "travel", 0, 300, "Goal")
+	return d.hd
+end
+emit({ sheet(96), sheet(102), sheet(115.2), sheet(126), sheet(144), sheet(96) })`);
+	assert.deepEqual(out, [false, false, true, true, true, false]);
+});
+
+test('both 3D frames and their highlights point at the same heading throughout a blend (#6116)', () => {
+	const out = run(`
+local d = A.BuildDial(A.frame)
+local lk, step = A.ReadLook({}), 2 * math.pi / 100
+local worst, highlights = 0, true
+for _, k in ipairs({ 10.25, 10.75, 11.25, 11.5, 99.75, 0.25, -0.5, 0 }) do
+	local a = k * step
+	A.PaintDial(d, lk, "3d", "travel", a, 300, "Goal")
+	local function errorAt(f, t)
+		return math.abs((f * step + t:GetRotation() - a + math.pi) % (2 * math.pi) - math.pi)
+	end
+	worst = math.max(worst, errorAt(d.shownFrame, d.sheet), errorAt(d.nextFrame, d.sheet2))
+	highlights = highlights and d.sheet:GetRotation() == d.sheetSpec:GetRotation()
+		and d.sheet2:GetRotation() == d.sheetSpec2:GetRotation()
+end
+emit({ worst = worst, highlights = highlights })`);
+	assert.ok(out.worst < 0.0002, JSON.stringify(out));
+	assert.equal(out.highlights, true);
+});

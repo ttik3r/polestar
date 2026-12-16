@@ -247,7 +247,7 @@ return {
 
 	-- Step 40: Looking Further
 	-- {area:2099} Stonewatch Keep
-	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Nach Westen zum unversehrten Wachturm neben {area:2099}: Klettere hinauf und lege das Glyph in das leere Gefäß oben.",
+	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
 
 	-- Step 41: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
@@ -321,6 +321,7 @@ return {
 	-- ["The road into {zone:1429}"] = "Die Straße nach {zone:1429}",
 	-- ["The {area:442} boat docks at {area:17203}. Walk up into the city for training and {npc:1646}, then leave by the main gate and follow the road east through {zone:1429}."] = "Das Schiff aus {area:442} legt im {area:17203} an. Geh in die Stadt hinauf zum Training und zu {npc:1646}, verlass sie dann durchs Haupttor und folge der Straße nach Osten durch den {zone:1429}.",
 	-- ["Tram to {zone:1455}"] = "Tiefenbahn nach {zone:1455}",
+	-- ["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Nach Westen zum unversehrten Wachturm neben {area:2099}: Klettere hinauf und lege das Glyph in das leere Gefäß oben.",
 	-- ["{area:492}: kill these as you meet them"] = "{area:492}: Töte diese, wenn sie dir begegnen",
 	-- ["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: jeder Gnoll der Schattenfelle",
 	-- ["{item:280911}: Redridge Thrashers"] = "{item:280911}: Hauer der Rotkammgnolle",

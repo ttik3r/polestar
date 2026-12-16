@@ -54,8 +54,8 @@ return {
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
 	["{item:3499}, from {npc:2428}"] = "{item:3499}，来自{npc:2428}",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain, beside the jailors"] = "",
-	["Drull's ball and chain, on the way back west"] = "",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "{npc:2238}的坚固链球，在狱卒旁",
+	["Drull's ball and chain, on the way back west"] = "德鲁尔的坚固链球，在向西返回的路上",
 
 	-- Step 9: Stanley
 	-- {npc:2274} Stanley · {npc:232} Farmer Ray · {area:286} Hillsbrad Fields
@@ -67,7 +67,7 @@ return {
 	-- {area:287} Hillsbrad · {npc:2335} Magistrate Burnside
 	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
 	-- was: ["The Peasants work the fields south of the farmhouses.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "希尔斯布莱德农民在农舍南边的田里干活。\n小心，农民逃到市政厅可能会引来一大群敌人，包括{area:287}的步兵。用减速、定身等效果拦住他们。农场北边通往奥特兰克的上坡路上有肯瑞托卫兵（55级），留在田里。"
-	["Work the eastern fields north of the road, away from {area:287} town hall where {npc:2335} (30) stands.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "",
+	["Work the eastern fields north of the road, away from {area:287} town hall where {npc:2335} (30) stands.\nCareful: A fleeing peasant that reaches the town hall can bring back many adds, including {area:287} footmen; snares, roots or similar effects keep them from escaping. Kirin Tor Guards (55) stand north of the farms, on the road up toward Alterac: keep to the fields."] = "在大路以北的东边田地里打怪，远离{area:287}的市政厅，{npc:2335}（30级）就在那里。\n小心，逃跑的农夫一旦跑到市政厅，可能会引来大批敌人，包括{area:287}的步兵。用减速、定身等效果阻止他们逃跑。农场北边通往奥特兰克的路上有肯瑞托卫兵（55级），留在田地里。",
 
 	-- Step 11: Tarren Mill
 	-- {quest:528} Battle of Hillsbrad
@@ -163,9 +163,9 @@ return {
 
 	-- Step 32: The Elder Crone
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {npc:3033} Turak Runetotem · {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["{npc:4046} stands on {area:1639} near {npc:3033}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "",
+	["{npc:4046} stands on {area:1639} near {npc:3033}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "{npc:4046}在{area:1639}上，离{npc:3033}不远。{npc:3419}在{area:1640}下方的{area:2197}等你。",
 	-- {quest:1065} Journey to Tarren Mill
-	["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "",
+	["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "{quest:1065}，在30-40级指南第01篇《希尔斯布莱德丘陵》中交还",
 
 	-- Step 34: Back to the Crossroads
 	["Back to the Crossroads"] = "返回十字路口",

@@ -246,7 +246,7 @@ local function offPlace(q, nav)
 			return
 		end
 		local e = Lk and Lk.QuestEnd and Lk.QuestEnd(rec["end"], ns.PlayerPoint and ns.PlayerPoint() or nil, nil, true)
-		local s = e and e.spawn
+		local s = e and not e.hostile and e.spawn
 		if not (s and s.map and s.x and s.y) then
 			off[q] = false
 			return

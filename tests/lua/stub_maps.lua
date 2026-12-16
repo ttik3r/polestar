@@ -80,8 +80,8 @@ m.travel = {
 			ab = 90, ba = 90, waitA = 40, waitB = 40, faction = 2, id = "zeppelin-red", kind = "zeppelin" },
 	},
 	inns = {
-		{ c = 0, f = "e", map = 9000, names = { "West Hold" }, npc = 100, wx = 10, wy = 790, x = 10.5, y = 49.5 },
-		{ c = 0, f = "e", map = 9000, names = { "Mid Camp", "Camp Inn" }, npc = 101, wx = 610, wy = 10, x = 49.5, y = 19.5 },
+		{ c = 0, f = "e", map = 9000, names = { "West Hold" }, faction = 1, npc = 100, wx = 10, wy = 790, x = 10.5, y = 49.5 },
+		{ c = 0, f = "e", map = 9000, names = { "Mid Camp", "Camp Inn" }, faction = 3, npc = 101, wx = 610, wy = 10, x = 49.5, y = 19.5 },
 	},
 }
 

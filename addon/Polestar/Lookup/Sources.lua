@@ -124,8 +124,9 @@ end
 Lookup.PlayerInfo = playerInfo
 
 local function sideOK(code, p)
-	if not code or code == "AH" or not p.code then return true end
-	return code:find(p.code, 1, true) ~= nil
+	if not code or code == "AH" then return true end
+	local side = p and (p.code or (p.faction == "Alliance" and "A" or p.faction == "Horde" and "H" or nil))
+	return side ~= nil and code:find(side, 1, true) ~= nil
 end
 
 local function sideText(code)
@@ -423,6 +424,49 @@ end
 Lookup.QuestEnd = questEnd
 Lookup.SideOK = sideOK
 
+-- Entrance point for an NPC or object inside an instance when it has no outdoor
+-- spawns (#6402), using its wing's door where the instance has one per wing (#5460).
+local function instanceEntrance(rec, from, direct, key)
+	local C = Codex()
+	local instKey = key or (rec and rec.instance)
+	local inst = instKey and C.Instance(instKey)
+	if not inst then return nil end
+	local D = ns.Dungeons
+	local e = (rec and rec.wing and D and D.EntranceFor and D.EntranceFor(inst.key, rec.wing)) or inst.entrance
+	if not e then return nil end
+	return inst, e, measure(from, e, direct)
+end
+
+-- Like questEnd, but falls back to the instance entrance when a quest giver or
+-- ender stands inside a dungeon or raid with no outdoor spawns (Lookup rows and
+-- subtitles only; Lookup.QuestEnd stays outdoor-only for Dungeons/Pickup and
+-- Dungeons/Handin).
+local function questEndOrInstance(ends, from, p, direct)
+	local hit = questEnd(ends, from, p, direct)
+	if hit or type(ends) ~= "table" then return hit end
+	local C = Codex()
+	p = p or playerInfo()
+	local best, other
+	for _, id in ipairs(ends.npc or {}) do
+		local npc = C.Npc(id)
+		local inst, e, t = instanceEntrance(npc, from, direct)
+		if npc and e then
+			local c = { npc = npc.id, name = npc.name, spawn = e, travel = t, instance = inst.key, instanceName = inst.name }
+			if sideOK(npc.faction, p) then best = closer(best, c) else c.faction = npc.faction; other = closer(other, c) end
+		end
+	end
+	for _, id in ipairs(ends.object or {}) do
+		local obj = C.Object(id)
+		local inst, e, t = instanceEntrance(obj, from, direct)
+		if obj and e then
+			best = closer(best, { object = obj.id, name = obj.name, spawn = e, travel = t, instance = inst.key, instanceName = inst.name })
+		end
+	end
+	if best then return best end
+	if other then other.hostile = true end
+	return other
+end
+
 -- Walkers: an NPC who walks about (docs/GUIDE_FORMAT.md, "Spawn areas", walkers),
 -- read from the Codex's spawns, as the game has no movement data: two or
 -- more of its spawns on the goal's map and frame, every one within
@@ -574,10 +618,35 @@ local function missingProfession(q)
 	return line, need
 end
 
+local function hasSpell(id)
+	local C = ns.Compat
+	return C.IsSpellKnown(id) or (C.IsPlayerSpell and C.IsPlayerSpell(id) == true)
+end
+
+local function spellName(id)
+	local N = ns.Names
+	if N and N.Spell then
+		local name = N.Spell(id)
+		if name then return name end
+	end
+	local Codex = ns.Codex
+	if Codex and Codex.IsLoaded() then
+		local name = Codex.Name("spell", id)
+		if name then return name end
+	end
+	local C = ns.Compat
+	if C and C.SpellName then
+		local name = C.SpellName(id)
+		if name then return name end
+	end
+	return nil
+end
+
 -- Quest availability for this character: why, text | nil. A race or class
 -- lock says who it is for ("Warlock only", Lookup.QuestForText, #1730); a
 -- profession it has not learned or not to the rank, which one and the rank
--- when the data names it ("Requires Alchemy", "Requires Blacksmithing 250").
+-- when the data names it ("Requires Alchemy", "Requires Blacksmithing 250");
+-- a required or competing specialization spell blocks it too (#5921).
 local function questBlock(q, p)
 	local side = questSide(q)
 	if side and not sideOK(side, p) then return "faction", sideText(side) end
@@ -592,16 +661,29 @@ local function questBlock(q, p)
 		if need and need > 1 then text = text .. " " .. need end
 		return "profession", text
 	end
+	local C = ns.Compat
+	local spellOK = q.id and C.Supports and C.Supports("spell")
+	local profQuest = type(q.skill) == "number" and q.skill > 0
+	local spellReason = profQuest and "profession" or "spell"
+	if spellOK and type(q.reqSpell) == "number" and q.reqSpell > 0 and not hasSpell(q.reqSpell) then
+		local name = spellName(q.reqSpell)
+		return spellReason, L["Requires"] .. " " .. (name or (L["Spell"] .. " " .. q.reqSpell))
+	end
+	if spellOK and type(q.exclSpells) == "table" then
+		for _, id in ipairs(q.exclSpells) do
+			if hasSpell(id) then return spellReason, L["Not offered"] end
+		end
+	end
 	if q.minLevel and q.minLevel > p.level then return "level", levelText(q.minLevel) end
-	if ns.Compat.IsQuestCompleted(q.id) then return "done", L["Already done"] end
+	if C.IsQuestCompleted(q.id) then return "done", L["Already done"] end
 	-- Active-in-log prerequisites (PrevQuestID < 0, #6157): once completed the dependent quest is
 	-- no longer offered; while not yet held, inherit its minLevel.
-	if type(q.activePre) == "table" and not ns.Compat.IsOnQuest(q.id) then
-		local C = Codex()
+	if type(q.activePre) == "table" and not C.IsOnQuest(q.id) then
+		local X = Codex()
 		for _, aid in ipairs(q.activePre) do
-			if ns.Compat.IsQuestCompleted(aid) then return "closed", L["No longer offered"] end
-			if not ns.Compat.IsOnQuest(aid) and C and C.Quest then
-				local ar = C.Quest(aid)
+			if C.IsQuestCompleted(aid) then return "closed", L["No longer offered"] end
+			if not C.IsOnQuest(aid) and X and X.Quest then
+				local ar = X.Quest(aid)
 				if ar and ar.minLevel and ar.minLevel > p.level then return "level", levelText(ar.minLevel) end
 			end
 		end
@@ -652,9 +734,15 @@ local builders = {}
 builders.vendor = function(src, p, from, direct)
 	local r = newRow(src, "vendor")
 	local npc, s, t = npcSpawn(src.npc, from, direct)
+	local inst
+	if npc and not s and npc.instance then
+		inst, s, t = instanceEntrance(npc, from, direct)
+		if inst then r.instance = inst.key end
+	end
 	r.label = npc and npc.name or L["Vendor"]
 	place(r, s, t)
-	r.detail = detail(L["Vendor"], r.zone)
+	if inst and s then r.z = s.z end
+	r.detail = detail(L["Vendor"], (inst and inst.name) or r.zone)
 	r.price = src.cost
 	if src.limited then r.effort = LIMITED_RESTOCK end
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
@@ -666,9 +754,15 @@ end
 builders.gift = function(src, p, from, direct)
 	local r = newRow(src, "gift")
 	local npc, s, t = npcSpawn(src.npc, from, direct)
+	local inst
+	if npc and not s and npc.instance then
+		inst, s, t = instanceEntrance(npc, from, direct)
+		if inst then r.instance = inst.key end
+	end
 	r.label = npc and npc.name or L["Given by an NPC"]
 	place(r, s, t)
-	r.detail = detail(L["Given by an NPC"], r.zone)
+	if inst and s then r.z = s.z end
+	r.detail = detail(L["Given by an NPC"], (inst and inst.name) or r.zone)
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
 	r.guideable = npc ~= nil and located(r)
 	return r
@@ -689,7 +783,7 @@ builders.drop = function(src, p, from, direct)
 	if inst then
 		-- The door of the dropper's wing where the instance has one per wing (Dire Maul's, #5460).
 		local D = ns.Dungeons
-		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing) or inst.entrance
+		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing, true) or inst.entrance
 		if e then
 			local t = measure(from, e, direct)
 			place(r, e, t)
@@ -721,9 +815,15 @@ end
 builders.object = function(src, p, from, direct)
 	local r = newRow(src, "object")
 	local obj, s, t = objectSpawn(src.object, from, direct)
+	local inst
+	if obj and not s and (src.instance or obj.instance) then
+		inst, s, t = instanceEntrance(obj, from, direct, src.instance)
+		if inst then r.instance = inst.key end
+	end
 	r.label = obj and obj.name or L["Object"]
 	place(r, s, t)
-	r.detail = detail(obj and obj.treasure and L["Treasure"] or L["Object"], r.zone)
+	if inst and s then r.z = s.z end
+	r.detail = detail(obj and obj.treasure and L["Treasure"] or L["Object"], (inst and inst.name) or r.zone)
 	r.chance = src.chance
 	local chance = src.chance
 	if not chance or chance <= 0 then chance = DEFAULT_OBJECT_CHANCE end
@@ -742,17 +842,22 @@ builders.quest = function(src, p, from, direct)
 		r.detail = L["Quest"]
 		return r
 	end
-	local giver = questEnd(q.start, from, p, direct)
-	local finish = questEnd(q["end"], nil, p, direct)
-	if giver then place(r, giver.spawn, giver.travel) end
-	r.detail = detail(src.choice and L["Quest reward choice"] or L["Quest reward"], r.zone)
+	local giver = questEndOrInstance(q.start, from, p, direct)
+	local finish = questEndOrInstance(q["end"], nil, p, direct)
+	if giver then
+		place(r, giver.spawn, giver.travel)
+		if giver.spawn and giver.instance then r.z = giver.spawn.z end
+		if giver.instance then r.instance = giver.instance end
+	end
+	r.detail = detail(src.choice and L["Quest reward choice"] or L["Quest reward"], (giver and giver.instanceName) or r.zone)
 	r.effort = questEffort(q, p)
 	local why, text = questBlock(q, p)
 	if why then block(r, why, text) end
 	if giver and giver.hostile then block(r, "faction", sideText(giver.faction)) end
+	if finish and finish.hostile then block(r, "faction", sideText(finish.faction)) end
 	if q.repFaction and q.repStanding then repGate(r, q.repFaction, q.repStanding) end
 	local startsFromItem = q.start and q.start.item and #q.start.item > 0
-	r.guideable = (giver ~= nil or startsFromItem) and finish ~= nil
+	r.guideable = (giver ~= nil or startsFromItem) and finish ~= nil and not finish.hostile and not (giver and giver.hostile)
 	return r
 end
 
@@ -1135,6 +1240,21 @@ local function spawnRows(entity, kind, p, from, levelGate, direct)
 		r.guideable = located(r)
 		list[#list + 1] = r
 	end
+	if #list == 0 and entity.instance then
+		local inst, e, t = instanceEntrance(entity, from, direct)
+		if inst and e then
+			local r = newRow(nil, kind)
+			r.label = entity.name
+			place(r, e, t)
+			r.z = e.z
+			r.instance = inst.key
+			r.detail = entity.level and detail(inst.name, L["Level"] .. " " .. entity.level) or inst.name
+			if levelBlocked then block(r, "level", levelWhy) end
+			if factionHostile then r.hostile = true end
+			r.guideable = located(r)
+			list[1] = r
+		end
+	end
 	return list
 end
 
@@ -1142,29 +1262,35 @@ end
 local function questRows(q, p, from, direct)
 	local list = {}
 	local why, text = questBlock(q, p)
-	local giver = questEnd(q.start, from, p, direct)
-	local finish = questEnd(q["end"], from, p, direct)
+	local giver = questEndOrInstance(q.start, from, p, direct)
+	local finish = questEndOrInstance(q["end"], from, p, direct)
 	if giver then
 		local r = newRow(nil, "start")
 		r.label = giver.name
 		place(r, giver.spawn, giver.travel)
-		r.detail = detail(L["Starts the quest"], r.zone)
+		if giver.spawn and giver.instance then r.z = giver.spawn.z end
+		if giver.instance then r.instance = giver.instance end
+		r.detail = detail(L["Starts the quest"], giver.instanceName or r.zone)
 		r.effort = questEffort(q, p)
 		if why then block(r, why, text) end
 		if giver.hostile then block(r, "faction", sideText(giver.faction)) end
-		r.guideable = finish ~= nil
+		if finish and finish.hostile then block(r, "faction", sideText(finish.faction)) end
+		r.guideable = not giver.hostile and finish ~= nil and not finish.hostile
 		list[#list + 1] = r
 	end
 	if finish then
 		local r = newRow(nil, "end")
 		r.label = finish.name
 		place(r, finish.spawn, finish.travel)
-		r.detail = detail(L["Ends the quest"], r.zone)
+		if finish.spawn and finish.instance then r.z = finish.spawn.z end
+		if finish.instance then r.instance = finish.instance end
+		r.detail = detail(L["Ends the quest"], finish.instanceName or r.zone)
 		r.effort = questEffort(q, p)
 		if why then block(r, why, text) end
+		if finish.hostile then block(r, "faction", sideText(finish.faction)) end
 		-- Ranked after the giver: the turn-in only helps once the quest is taken.
 		r.effort = r.effort + QUEST_BASE
-		r.guideable = giver ~= nil or (q.start and q.start.item and #q.start.item > 0) or false
+		r.guideable = not finish.hostile and ((giver and not giver.hostile) or (q.start and q.start.item and #q.start.item > 0) or false)
 		list[#list + 1] = r
 	end
 	return list
@@ -1294,7 +1420,12 @@ local function sourceLine(src)
 		return detail(obj and obj.treasure and L["Treasure"] or L["Object"], obj and firstZone(obj.spawns))
 	elseif t == "quest" then
 		local q = src.quest and C.Quest(src.quest)
-		return detail(L["Quest reward"], q and q.zone and zoneName(q.zone))
+		local where = q and q.zone and zoneName(q.zone)
+		if not where and q then
+			local e = questEndOrInstance(q.start, nil, playerInfo(), true)
+			where = e and (e.instanceName or (e.spawn and zoneName(e.spawn.map)))
+		end
+		return detail(L["Quest reward"], where)
 	elseif t == "gift" then
 		local npc = src.npc and C.Npc(src.npc)
 		return detail(L["Given by an NPC"], npc and firstZone(npc.spawns))
@@ -1330,6 +1461,10 @@ function Lookup.Subtitle(kind, id)
 		local q = C.Quest(id)
 		if not q then return nil end
 		local zone = q.zone and zoneName(q.zone)
+		if not zone then
+			local e = questEndOrInstance(q.start, nil, playerInfo(), true)
+			zone = e and (e.instanceName or (e.spawn and zoneName(e.spawn.map)))
+		end
 		local level = q.level and (L["Level"] .. " " .. q.level)
 		if q.minLevel and q.minLevel > playerInfo().level then
 			local from = format(L["From level %d"], q.minLevel)
@@ -1377,6 +1512,7 @@ end
 -- Rows carry NPC, object, quest and zone names as read: drop them when the
 -- names pack lands late or a learned name changes.
 if ns.On then
+	ns.On("PLAYER_FACTION_CHANGED", Lookup.ResetSources)
 	ns.On("NAMES_LOADED", Lookup.ResetSources)
 	ns.On("NAME_LEARNED", Lookup.ResetSources)
 end

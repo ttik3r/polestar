@@ -137,15 +137,15 @@ return {
 
 	-- Step 30: Get 10 Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["For 10 Cured Light Hides, if yours are gone."] = "",
+	["For 10 Cured Light Hides, if yours are gone."] = "如果之前做的已用完，用这些材料再制作熟化轻毛皮 ×10。",
 
 	-- Step 32: Learn Cured Light Hide
-	["Taught at 30, earlier in the guide."] = "",
+	["Taught at 30, earlier in the guide."] = "指南前面已安排在 30 点时学习。",
 
 	-- Step 33: Craft 10 Cured Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["Craft 10 Cured Light Hides"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 10 Cured Light Hides"] = "制作熟化轻毛皮 ×10",
+	["Only if the ones made earlier are gone."] = "之前做的用完了才需要再做。",
 
 	-- Step 34: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
@@ -153,7 +153,7 @@ return {
 	["No points past 75 until Journeyman is trained."] = "学会中级炼金术后，技能才能超过 75 点。",
 
 	-- Step 35: Buy 20 Salt
-	["Buy 20 Salt"] = "",
+	["Buy 20 Salt"] = "购买盐 ×20",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
 	["For 20 Cured Medium Hides."] = "用于制作 20 张熟化中毛皮。",
 
@@ -173,7 +173,7 @@ return {
 
 	-- Step 39: Buy 44 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 44 {item:2320}"] = "",
+	["Buy 44 {item:2320}"] = "购买{item:2320} ×44",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["For 22 Fine Leather Belts."] = "用于制作 22 条优质皮带。",
 
@@ -208,24 +208,24 @@ return {
 
 	-- Step 48: Get 20 Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["For 20 Cured Medium Hides, if yours are gone."] = "",
+	["For 20 Cured Medium Hides, if yours are gone."] = "如果之前做的已用完，用这些材料再制作熟化中毛皮 ×20。",
 
 	-- Step 50: Learn Cured Medium Hide
-	["Taught at 80, earlier in the guide."] = "",
+	["Taught at 80, earlier in the guide."] = "指南前面已安排在 80 点时学习。",
 
 	-- Step 51: Craft 20 Cured Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["Craft 20 Cured Medium Hides"] = "",
+	["Craft 20 Cured Medium Hides"] = "制作熟化中毛皮 ×20",
 
 	-- Step 52: Get 120 Light Leather
 	-- {item:2318} Light Leather
-	["Get 120 {item:2318}"] = "",
+	["Get 120 {item:2318}"] = "获取{item:2318} ×120",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 20 Fine Leather Belts, if yours are gone."] = "",
+	["For 20 Fine Leather Belts, if yours are gone."] = "如果之前做的已用完，用这些材料再制作优质皮带 ×20。",
 
 	-- Step 55: Craft 20 Fine Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["Craft 20 Fine Leather Belts"] = "",
+	["Craft 20 Fine Leather Belts"] = "制作优质皮带 ×20",
 
 	-- Step 56: Learn Dark Leather Belt
 	-- {spell:3766} Dark Leather Belt
@@ -262,7 +262,7 @@ return {
 	["They take {skill:165} to about 130."] = "这一批可把{skill:165}练到约 130 点。",
 
 	-- Step 63: Buy 75 Salt
-	["Buy 75 Salt"] = "",
+	["Buy 75 Salt"] = "购买盐 ×75",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["For 25 Cured Heavy Hides."] = "用于制作 25 张熟化重毛皮。",
 
@@ -281,7 +281,7 @@ return {
 
 	-- Step 67: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "购买{item:2321} ×32",
 	-- {spell:3764} Hillman's Leather Gloves
 	["For 8 {spell:3764}."] = "用于制作{spell:3764} ×8。",
 
@@ -342,16 +342,16 @@ return {
 
 	-- Step 81: Get 15 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 15 Heavy Hides"] = "",
+	["Get 15 Heavy Hides"] = "获取重毛皮 ×15",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 15 Cured Heavy Hides, if yours are gone."] = "",
+	["For 15 Cured Heavy Hides, if yours are gone."] = "如果之前做的已用完，用这些材料再制作熟化重毛皮 ×15。",
 
 	-- Step 82: Buy 45 Salt
-	["Buy 45 Salt"] = "",
+	["Buy 45 Salt"] = "购买盐 ×45",
 
 	-- Step 84: Craft 15 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 15 Cured Heavy Hides"] = "",
+	["Craft 15 Cured Heavy Hides"] = "制作熟化重毛皮 ×15",
 
 	-- Step 85: Craft 15 Barbaric Shoulders until 165
 	-- {item:5964} Barbaric Shoulders
@@ -359,16 +359,16 @@ return {
 
 	-- Step 86: Get 10 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 10 Heavy Hides"] = "",
+	["Get 10 Heavy Hides"] = "获取重毛皮 ×10",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 10 Cured Heavy Hides, if yours are gone."] = "",
+	["For 10 Cured Heavy Hides, if yours are gone."] = "如果之前做的已用完，用这些材料再制作熟化重毛皮 ×10。",
 
 	-- Step 87: Buy 30 Salt
-	["Buy 30 Salt"] = "",
+	["Buy 30 Salt"] = "购买盐 ×30",
 
 	-- Step 89: Craft 10 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 10 Cured Heavy Hides"] = "",
+	["Craft 10 Cured Heavy Hides"] = "制作熟化重毛皮 ×10",
 
 	-- Step 90: Learn Guardian Gloves
 	-- {spell:7156} Guardian Gloves
@@ -386,7 +386,7 @@ return {
 
 	-- Step 93: Buy 20 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 20 {item:2321}"] = "",
+	["Buy 20 {item:2321}"] = "购买{item:2321} ×20",
 	-- {item:5739} Barbaric Harness
 	["For 10 {item:5739}."] = "用于制作{item:5739} ×10。",
 
@@ -407,7 +407,7 @@ return {
 
 	-- Step 98: Buy 44 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 44 {item:4291}"] = "",
+	["Buy 44 {item:4291}"] = "购买{item:4291} ×44",
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["For 22 Nightscape Headbands."] = "用于制作 22 条夜色头带。",
 
@@ -871,7 +871,7 @@ return {
 
 	-- Step 250: Buy 36 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 36 {item:14341}"] = "",
+	["Buy 36 {item:14341}"] = "购买{item:14341} ×36",
 
 	-- Step 251: Skin beasts for 288 Rugged Leather
 	-- {item:8170} Rugged Leather
@@ -898,7 +898,7 @@ return {
 
 	-- Step 256: Buy 49 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 49 {item:14341}"] = "",
+	["Buy 49 {item:14341}"] = "购买{item:14341} ×49",
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["For 49 Runic Leather Headbands."] = "用于制作 49 个符文皮甲头环。",
 

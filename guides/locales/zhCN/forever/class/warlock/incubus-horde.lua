@@ -22,7 +22,7 @@ return {
 
 	-- Step 3: Magar
 	-- {npc:3363} Magar · {object:173018} Magar's Cloth Goods · {object:172960} Cleft of Shadow · {npc:5909} Cazul
-	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Hand in {npc:5909}'s message now; you can return to him at 26 for the incubus scarf once your succubus is bound."] = "",
+	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Hand in {npc:5909}'s message now; you can return to him at 26 for the incubus scarf once your succubus is bound."] = "{npc:3363}经营的{object:173018}就在{object:172960}以东的主街上。现在先把{npc:5909}的口信带给他。等你成功束缚魅魔并达到26级，再回来找他接任务，寻找召唤夜魔用的围巾。",
 
 	-- Step 4: Gazrog
 	-- {npc:3464} Gazrog · {npc:4197} Ken'zigla · {area:2539} Malaka'jin · {zone:1442} Stonetalon Mountains
@@ -46,9 +46,9 @@ return {
 
 	-- Step 8: Magar: Krilge in Ashenvale
 	-- {npc:3363} Magar · {zone:1440} Ashenvale
-	["{npc:3363}: Krilge in {zone:1440}"] = "",
+	["{npc:3363}: Krilge in {zone:1440}"] = "{npc:3363}：前往{zone:1440}寻找格莱基",
 	-- {npc:3363} Magar · {object:173018} Magar's Cloth Goods · {object:172960} Cleft of Shadow · {zone:1440} Ashenvale
-	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Once you are 26, speak with him to take the incubus quest for {zone:1440}."] = "",
+	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Once you are 26, speak with him to take the incubus quest for {zone:1440}."] = "{npc:3363}经营的{object:173018}就在{object:172960}以东的主街上。达到26级后与他交谈，接取前往{zone:1440}的夜魔任务。",
 
 	-- Step 9: Fallen Sky Lake
 	-- {area:422} Fallen Sky Lake · {zone:1440} Ashenvale · {area:431} Splintertree Post · {item:190232} Withered Scarf · {npc:3931} Shadethicket Oracle

@@ -27,7 +27,7 @@ return {
 	-- {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
 	["{npc:5892} stands in the {object:172957}."] = "{npc:5892}站在{object:172957}。",
 	-- {npc:5892} Searn Firewarder · {npc:5905} Prate Cloudseer · {area:484} Freewind Post
-	["{npc:5892}: for {npc:5905} by {area:484}, next"] = "",
+	["{npc:5892}: for {npc:5905} by {area:484}, next"] = "在{npc:5892}处接任务，接下来去{area:484}旁找{npc:5905}",
 
 	-- Step 5: Orgrimmar flight master
 	-- {zone:1454} Orgrimmar
@@ -98,18 +98,18 @@ return {
 
 	-- Step 17: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {npc:4499} Rok'Alim the Pounder
-	["Back across to {npc:2986}'s mesa north-east of the post. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "",
+	["Back across to {npc:2986}'s mesa north-east of the post. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "返回岗哨东北方{npc:2986}所在的高台。{npc:2986}的下一项试炼要对付精英怪{npc:4499}，跳过不接。",
 
 	-- Step 18: Freewind Post: Family Tree
 	-- {npc:10537} Cliffwatcher Longhorn
-	["If you have reached level 32, {npc:10537} stands in the middle of the post on the way to the lift down to the canyon floor."] = "",
+	["If you have reached level 32, {npc:10537} stands in the middle of the post on the way to the lift down to the canyon floor."] = "如果已到32级，去乘升降梯下到谷底时，可以在岗哨中央找到{npc:10537}。",
 	-- {npc:10537} Cliffwatcher Longhorn · {npc:11259} Nataka Longhorn · {zone:1443} Desolace
-	["{npc:10537}: for {npc:11259} in {zone:1443}, on the second visit"] = "",
+	["{npc:10537}: for {npc:11259} in {zone:1443}, on the second visit"] = "在{npc:10537}处接任务，第二次去{zone:1443}时交给{npc:11259}",
 
 	-- Step 20: Stormheart
 	-- {npc:270094} Stormheart · {area:484} Freewind Post
 	-- was: ["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone: the route has you grind the XP back.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "这些是精英敌人，建议寻找其他玩家组队完成。{npc:270094}是30级精英，多数职业到32级可以单刷，但你可能需要帮手。如果你是单人，就跳过：路线会让你把经验刷回来。\n{npc:270094}在{area:484}升降梯东边的峡谷道路上走动，就在去盐滩的路上：杀死他取得他的心脏。"
-	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "",
+	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:270094} is a level 30 elite: most classes solo it at level 32, but you may need help. Skip it if you are alone.\n{npc:270094} walks the canyon road east of {area:484}'s lift, on the way to the salt flats: kill him for his heart."] = "这些都是精英怪，建议找人组队。{npc:270094}是30级精英，大多数职业到32级就能单挑，但你可能仍需要帮手。独自一人就跳过。\n{npc:270094}在{area:484}升降梯东边的峡谷道路上来回走动，去盐滩时正好经过。击杀他，取走心脏。",
 	-- {item:279186} Stormheart's Still-beating Heart · {npc:270094} Stormheart
 	["{item:279186}, from {npc:270094}"] = "{item:279186}，来自{npc:270094}",
 
@@ -132,7 +132,7 @@ return {
 	["{area:439}: kill these as you meet them"] = "{area:439}：沿途击杀这些目标",
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk · Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise · Salt Flats Scavengers = {npc:4154} Salt Flats Scavenger · Sparkleshell Snappers = {npc:4143} Sparkleshell Snapper · Scorpid Terrors = {npc:4139} Scorpid Terror
 	-- was: ["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east and are over you here: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "从赛道往东北进入盐碱地。盐石蜥蜴（30-31）在赛道西北方晒太阳，盐壳龟（30-31）在西部盐碱地的蜥蜴之间游荡；盐湖食腐鹫和秃鹫在东部盐碱地盘旋。每只秃鹫都掉骨头，约三只盐壳龟掉一个龟壳。\n小心：食腐鹫和秃鹫会在你生命值低时使用斩杀。盐壳钳嘴龟（34-35）聚集在东北方一艘半埋的船周围，对你来说等级过高：西部盐碱地的盐壳龟掉龟壳的几率一样，所以就打它们。毒液从北半部的恐蝎劫掠者（31-32）身上拿，别碰更南边的恐蝎（33-34）。"
-	["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "",
+	["North-east of the raceway onto the flats. The Saltstone Basilisks (30-31) sun themselves north-west of it, and the Sparkleshell Tortoises (30-31) wander among them on the western flats; the Salt Flats Scavengers and Vultures circle the eastern flats. Every vulture drops a bone, about one tortoise in three a shell.\nCareful: Scavengers and Vultures use Execute when your health is low. The Sparkleshell Snappers (34-35) crowd round a half-buried ship in the north-east: the Tortoises of the western flats drop the shells just as often, so stay with them. Take the venom from the Reavers (31-32) of the north half and leave the Scorpid Terrors (33-34) further south."] = "从赛道向东北进入盐滩。盐石蜥蜴（30-31级）在赛道西北方晒太阳，盐壳龟（30-31级）在西部盐滩的蜥蜴之间游荡，盐湖食腐鹫和盐湖秃鹫则在东部盐滩盘旋。每只秃鹫都掉落一根骨头，平均每3只盐壳龟掉落1个龟壳。\n小心，盐湖食腐鹫和盐湖秃鹫会在你生命值较低时使用斩杀。东北方一艘半埋在沙里的船周围聚集着盐壳钳嘴龟（34-35级）。西部盐滩的盐壳龟掉落龟壳的几率一样，留在西边打就好。去北半部打恐蝎劫掠者（31-32级）收集毒液，别招惹更南边的恐蝎（33-34级）。",
 	-- {item:5795} Hardened Tortoise Shell
 	-- plural, as words: Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise
 	["{item:5795}, from the Sparkleshell Tortoises of the western flats"] = "{item:5795}，由西部盐碱地的盐壳龟掉落",
@@ -145,17 +145,17 @@ return {
 	-- Step 25: Mirage Raceway
 	-- {area:479} Rustmaul Dig Site · {zone:1443} Desolace · {area:976} Gadgetzan
 	-- plural, as words: Saltstone Gazers = {npc:4150} Saltstone Gazer · Silithid Invaders = {npc:4131} Silithid Invader
-	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "",
+	["South-west back to the raceway. The southern flats (Saltstone Gazers 34-35) and {area:479} (Silithid Invaders 34-35) wait for the Dustwallow & {zone:1443} guide via {area:976}, when you match their level."] = "向西南返回赛道。南部盐滩的盐石凝视者（34-35级）和{area:479}的异种侵略者（34-35级）先不打，等到《尘泥沼泽与{zone:1443}》篇途经{area:976}时再来，那时等级正合适。",
 	-- {npc:4452} Kravel Koalbeard · {quest:1111} Wharfmaster Dizzywig · {area:392} Ratchet
-	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "",
+	["{npc:4452}: his parts order goes to {quest:1111} in {area:392}, next guide"] = "{npc:4452}的零件订单，下一篇到{area:392}交给{quest:1111}",
 	-- {npc:4454} Fizzle Brassbolts · {zone:1418} Badlands
 	["{npc:4454}: his letter goes to Martek in the {zone:1418}, at 39"] = "{npc:4454}：他的信要交给{zone:1418}的流放者马特克，39级时会去",
 	-- {npc:4630} Pozzik · {area:392} Ratchet
-	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "",
+	["{npc:4630}: for Gazlowe in {area:392}, next guide"] = "在{npc:4630}处接任务，下一篇到{area:392}交给加兹鲁维",
 
 	-- Step 26: Gadgetzan
 	-- {zone:1446} Tanaris · {area:976} Gadgetzan · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["South from the raceway over the {zone:1446} border to {area:976}, the walled goblin town: learn its flight path and fly straight to {area:460} for {zone:1443}."] = "",
+	["South from the raceway over the {zone:1446} border to {area:976}, the walled goblin town: learn its flight path and fly straight to {area:460} for {zone:1443}."] = "从赛道向南越过{zone:1446}边界，前往有城墙的地精城镇{area:976}。开通飞行点，直飞{area:460}，准备前往{zone:1443}。",
 
 	-- Step 27: Fly to Sun Rock Retreat
 	-- {area:460} Sun Rock Retreat
@@ -163,15 +163,15 @@ return {
 
 	-- Step 28: Braelyn Firehand
 	-- {npc:4198} Braelyn Firehand · {area:460} Sun Rock Retreat · {zone:1443} Desolace
-	["{npc:4198} stands just outside {area:460}, on your way out south to {zone:1443}."] = "",
+	["{npc:4198} stands just outside {area:460}, on your way out south to {zone:1443}."] = "{npc:4198}就在{area:460}外，向南前往{zone:1443}时会经过。",
 
 	-- Step 29: Desolace
 	-- {zone:1443} Desolace · {area:597} Ghost Walker Post
-	["Head south out of Stonetalon into {zone:1443} and follow the road south-west to {area:597}. Smeed's Kodo Roundup waits for the second {zone:1443} visit at 36-37."] = "",
+	["Head south out of Stonetalon into {zone:1443} and follow the road south-west to {area:597}. Smeed's Kodo Roundup waits for the second {zone:1443} visit at 36-37."] = "从石爪山脉向南进入{zone:1443}，沿路向西南前往{area:597}。斯米德的“诱捕科多兽”等36-37级第二次来{zone:1443}时再做。",
 
 	-- Step 30: Takata Steelblade
 	-- {npc:5641} Takata Steelblade · {npc:4498} Maurin Bonesplitter · {area:597} Ghost Walker Post · {area:596} Kodo Graveyard
-	["{npc:5641} and {npc:4498} wait on the rise west of {area:597}, above the {area:596}."] = "",
+	["{npc:5641} and {npc:4498} wait on the rise west of {area:597}, above the {area:596}."] = "{npc:5641}和{npc:4498}在{area:597}西边的高地上，那里可以俯瞰{area:596}。",
 
 	-- Step 31: Takata Steelblade and Maurin Bonesplitter
 	-- {npc:5641} Takata Steelblade · {npc:4498} Maurin Bonesplitter
@@ -179,66 +179,66 @@ return {
 
 	-- Step 32: Extinguished Campfire
 	-- {area:597} Ghost Walker Post · {area:596} Kodo Graveyard · {object:417353} Extinguished Campfire (no name in this language: may be words) · {npc:11438} Bibbly F'utzbuckle · {area:603} Sargeron
-	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it on your walk back south-west from {area:603}."] = "",
+	["Just west of {area:597} at the edge of the {area:596}, click the {object:417353}: {npc:11438} takes it on your walk back south-west from {area:603}."] = "在{area:597}以西不远的{area:596}边缘点击熄灭的营火。从{area:603}向西南返回时，顺路找{npc:11438}交任务。",
 	-- {quest:79229} Highway Robbery · {object:417353} Extinguished Campfire (no name in this language: may be words)
 	["{quest:79229}: the {object:417353}"] = "{quest:79229}：那堆熄灭的营火",
 
 	-- Step 33: Thunder Axe Fortress
 	-- {area:597} Ghost Walker Post · {area:599} Thunder Axe Fortress · {item:6436} Burning Gem · {object:176581} Hand of Iruxos Crystal · {npc:11876} Demon Spirit · {item:20310} Flayed Demon Skin · {quest:1480} The Corrupter · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Burning Blade Augurs = {npc:4663} Burning Blade Augur
-	["Head north from {area:597} to {area:599}. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the {item:6436} before each cultist dies; stay away from the red {object:176581} inside the main hall, whose {npc:11876} (37) is skipped on this route. Outer Augurs and Reavers occasionally drop a {item:20310} (about 5%, optional) that starts {quest:1480} for {npc:4498}: do not farm for it once your {item:6436} is full."] = "",
+	["Head north from {area:597} to {area:599}. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the {item:6436} before each cultist dies; stay away from the red {object:176581} inside the main hall, whose {npc:11876} (37) is skipped on this route. Outer Augurs and Reavers occasionally drop a {item:20310} (about 5%, optional) that starts {quest:1480} for {npc:4498}: do not farm for it once your {item:6436} is full."] = "从{area:597}向北前往{area:599}，在北侧外围庭院击杀火刃预言师（30-31级）。每个教徒临死前都要使用{item:6436}吸取灵魂。远离大厅内红色的{object:176581}，这条路线不打那里的{npc:11876}（37级）。外围的火刃预言师和火刃劫掠者偶尔会掉落{item:20310}（约5%，可选），可用来接取“{quest:1480}”，交给{npc:4498}。{item:6436}全部灌满后就走，不必专门刷。",
 	-- {item:20310} Flayed Demon Skin
 	-- plural, as words: Burning Blade Augurs = {npc:4663} Burning Blade Augur
-	["{item:20310}, if one drops from outer Burning Blade Augurs and Reavers"] = "",
+	["{item:20310}, if one drops from outer Burning Blade Augurs and Reavers"] = "{item:20310}，外围的火刃预言师和火刃劫掠者有几率掉落",
 
 	-- Step 34: Flayed Demon Skin
 	-- {item:20310} Flayed Demon Skin · {quest:1480} The Corrupter · {npc:4498} Maurin Bonesplitter
-	["Right-click the {item:20310} to start {quest:1480} for {npc:4498}."] = "",
+	["Right-click the {item:20310} to start {quest:1480} for {npc:4498}."] = "右键点击{item:20310}接取“{quest:1480}”，交给{npc:4498}。",
 
 	-- Step 35: Ghost Walker Post: The Burning of Spirits
 	-- {area:597} Ghost Walker Post · {item:6436} Burning Gem · {npc:4498} Maurin Bonesplitter · {area:603} Sargeron
-	["Head south to {area:597} to hand the {item:6436} back to {npc:4498} before heading north-east to {area:603}."] = "",
+	["Head south to {area:597} to hand the {item:6436} back to {npc:4498} before heading north-east to {area:603}."] = "向南返回{area:597}，把{item:6436}交还给{npc:4498}，再向东北前往{area:603}。",
 
 	-- Step 36: Ghost Walker Post: The Corrupter
 	-- {item:20310} Flayed Demon Skin · {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
-	["Hand the {item:20310} to {npc:4498}: his follow-up wants a {item:6441} from the Hatefury satyrs at {area:603}, next."] = "",
+	["Hand the {item:20310} to {npc:4498}: his follow-up wants a {item:6441} from the Hatefury satyrs at {area:603}, next."] = "把{item:20310}交给{npc:4498}。他的后续任务需要一张{item:6441}，接下来去{area:603}打怨怒萨特获取。",
 	-- {npc:4498} Maurin Bonesplitter · {item:6441} Shadowstalker Scalp · {area:603} Sargeron
-	["{npc:4498}: {item:6441} at {area:603}, next"] = "",
+	["{npc:4498}: {item:6441} at {area:603}, next"] = "{npc:4498}需要的{item:6441}，接下来去{area:603}收集",
 
 	-- Step 37: Sargeron
 	-- {area:603} Sargeron
 	-- plural, as words: Hatefury Rogues = {npc:4670} Hatefury Rogue
-	["North-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "",
+	["North-east along the northern hills to the satyrs' ruins of {area:603}. Stay inside the ruins, away from the higher beasts roaming the hills outside.\nCareful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning."] = "沿北部山丘向东北前往萨特盘踞的{area:603}废墟。留在废墟内，避开外面山丘上游荡的高等级野兽。\n小心，怨怒潜行者和怨怒巡影者都会潜行，可能在你战斗时突然偷袭。",
 
 	-- Step 38: Sargeron: Shadowstalker Scalp
 	-- {item:6441} Shadowstalker Scalp · {npc:4498} Maurin Bonesplitter
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
-	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "",
+	["Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the {item:6441} for {npc:4498}."] = "怨怒巡影者（32-33级）潜行在废墟中，会掉落{npc:4498}需要的{item:6441}。",
 	-- {item:6441} Shadowstalker Scalp
 	-- plural, as words: Hatefury Shadowstalkers = {npc:4674} Hatefury Shadowstalker
-	["{item:6441}, from Hatefury Shadowstalkers"] = "",
+	["{item:6441}, from Hatefury Shadowstalkers"] = "{item:6441}，由怨怒巡影者掉落",
 
 	-- Step 39: Kormek's Hut
 	-- {area:603} Sargeron · {area:597} Ghost Walker Post · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut
-	["South-west from {area:603} towards {area:597}: {npc:11438} waits beside {area:2407} right on the way."] = "",
+	["South-west from {area:603} towards {area:597}: {npc:11438} waits beside {area:2407} right on the way."] = "从{area:603}向西南前往{area:597}，途中会在{area:2407}旁遇到{npc:11438}。",
 	-- {npc:11438} Bibbly F'utzbuckle · {area:35} Booty Bay
-	["{npc:11438}: for Tokal in {area:35}, next guide"] = "",
+	["{npc:11438}: for Tokal in {area:35}, next guide"] = "在{npc:11438}处接任务，下一篇到{area:35}交给托卡尔",
 
 	-- Step 40: Ghost Walker Post
 	-- {area:597} Ghost Walker Post · {npc:5600} Khan Dez'hepah · {zone:1443} Desolace
-	["South-west down the road to the rise west of {area:597}. Felgur's {npc:5600} and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second {zone:1443} visit at about 36-37."] = "",
+	["South-west down the road to the rise west of {area:597}. Felgur's {npc:5600} and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second {zone:1443} visit at about 36-37."] = "沿路向西南前往{area:597}西边的高地。费古尔的“{npc:5600}”和“悬赏半人马”、斯米德的“诱捕科多兽”以及古尔达的图腾任务，都等到约36-37级第二次来{zone:1443}时再做。",
 	-- {npc:5641} Takata Steelblade · {npc:5640} Keldran · {zone:1454} Orgrimmar
 	["{npc:5641}: for {npc:5640} in {zone:1454}, next guide"] = "{npc:5641}：交给{zone:1454}的{npc:5640}，下篇指南会去",
 	-- {npc:5641} Takata Steelblade
 	-- was: ["{npc:5641}'s next errand sends you after a demon lord with an elite guard: skip it."] = "{npc:5641}的下一个差事要你去对付一个带着精英护卫的恶魔领主：跳过它。"
-	["{npc:5641}'s next errand sends you after a demon lord with an elite guard: leave it."] = "",
+	["{npc:5641}'s next errand sends you after a demon lord with an elite guard: leave it."] = "{npc:5641}的后续任务要对付一名有精英护卫的恶魔领主，跳过不接。",
 
 	-- Step 41: Ghost Walker Post: The Corrupter hand-in
 	-- {area:597} Ghost Walker Post · {quest:1481} The Corrupter
-	["{area:597}: {quest:1481} hand-in"] = "",
+	["{area:597}: {quest:1481} hand-in"] = "在{area:597}交付“{quest:1481}”",
 	-- {npc:4498} Maurin Bonesplitter · {item:6442} Oracle Crystal · {zone:1443} Desolace
 	-- plural, as words: Slitherblade Oracles = {npc:4718} Slitherblade Oracle
-	["{npc:4498}: {item:6442} from Slitherblade Oracles on the second {zone:1443} visit"] = "",
+	["{npc:4498}: {item:6442} from Slitherblade Oracles on the second {zone:1443} visit"] = "{npc:4498}需要的{item:6442}，第二次来{zone:1443}时再去打滑刃智者获取",
 
 	-- Step 42: Shadowprey Village
 	-- {area:606} Gelkis Village
@@ -250,19 +250,19 @@ return {
 
 	-- Step 43: Ethel Rethor
 	-- {npc:11863} Azore Aldamort · {quest:5741} Sceptre of Light · {area:599} Thunder Axe Fortress
-	["North along the coast, then inland to {npc:11863}'s tower for {quest:5741} before dipping back east to {area:599}'s top floor."] = "",
+	["North along the coast, then inland to {npc:11863}'s tower for {quest:5741} before dipping back east to {area:599}'s top floor."] = "沿海岸向北，再转往内陆，到{npc:11863}的塔楼接取“{quest:5741}”，然后折返向东前往{area:599}顶层。",
 
 	-- Step 44: Thunder Axe Fortress: Sceptre of Light
 	-- {area:2405} Ethel Rethor · {area:599} Thunder Axe Fortress · {npc:13019} Burning Blade Seer · {quest:5741} Sceptre of Light
-	["Head just east from {area:2405} to {area:599}: the {npc:13019} (33) stands on the fortress's top floor with the {quest:5741}."] = "",
+	["Head just east from {area:2405} to {area:599}: the {npc:13019} (33) stands on the fortress's top floor with the {quest:5741}."] = "从{area:2405}向东走不远就到{area:599}。{npc:13019}（33级）在堡垒顶层，身上带着{quest:5741}。",
 	["On the top floor"] = "在最顶层",
 
 	-- Step 45: Ethel Rethor: Sceptre of Light
 	-- {npc:11863} Azore Aldamort · {area:2406} Ranazjar Isle
 	-- was: ["North along the coast, then inland to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "沿海岸向北，再往内陆走，到{npc:11863}的塔楼。接着沿海岸一路向北到{area:2406}，顺路收集蛤蜊、击杀纳迦。"
-	["Back west to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "",
+	["Back west to {npc:11863}'s tower. The coast's clams and naga come next, on one walk north to {area:2406}."] = "向西返回{npc:11863}的塔楼。接下来沿海岸一路向北前往{area:2406}，途中收集蛤蜊、击杀纳迦。",
 	-- {npc:11863} Azore Aldamort · {item:15803} Book of the Ancients · {npc:12369} Lord Kragaru · {area:2406} Ranazjar Isle · {zone:1443} Desolace
-	["{npc:11863}'s next errand, the {item:15803}, needs {npc:12369} (38) out on {area:2406}: leave it for the second {zone:1443} visit."] = "",
+	["{npc:11863}'s next errand, the {item:15803}, needs {npc:12369} (38) out on {area:2406}: leave it for the second {zone:1443} visit."] = "{npc:11863}的后续任务要去{area:2406}找{npc:12369}（38级）拿{item:15803}，等第二次来{zone:1443}时再做。",
 
 	-- Step 46: Rackmore's Log
 	-- {object:177787} Rackmore's Log · {npc:11863} Azore Aldamort
@@ -284,9 +284,9 @@ return {
 	-- Step 48: Sar'theris Strand
 	-- {area:598} Sar'theris Strand · {item:15881} Rackmore's Golden Key · {zone:1443} Desolace
 	-- was: ["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), up to two over you at 33: work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave the north for the second {zone:1443} visit, at about 37."] = "继续北上到{area:598}找{item:15881}，任意滑刃纳迦都有可能掉落。\n小心，滑刃侍从（34-35级）和会施法的滑刃海巫、滑刃智者（34-36级）守着海滩北半部，你33级时它们最多高出你两级。先在南半部打滑刃纳迦和滑刃巫师（32-33级），直到拿到钥匙。北半部留到约37级第二次来{zone:1443}时再去。"
-	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave Other Fish to Fry for the second {zone:1443} visit, at about 36-37."] = "",
+	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters): work the Naga and Sorceresses (32-33) of the southern half until the key drops, and leave Other Fish to Fry for the second {zone:1443} visit, at about 36-37."] = "继续向北前往{area:598}，收集{item:15881}。所有滑刃纳迦都有几率掉落。\n小心，海滩北半部有滑刃侍从（34-35级）和会施法的滑刃海巫、滑刃智者（34-36级）。在南半部打滑刃纳迦和滑刃巫师（32-33级），直到拿到钥匙。“另一种鱼”等约36-37级第二次来{zone:1443}时再做。",
 	-- {item:15881} Rackmore's Golden Key
-	["{item:15881}, from the southern Slitherblade naga"] = "",
+	["{item:15881}, from the southern Slitherblade naga"] = "{item:15881}，由南边的滑刃纳迦掉落",
 
 	-- Step 49: Rackmore's Chest
 	-- {area:2406} Ranazjar Isle · {object:177786} Rackmore's Chest · {object:177673} Serpent Statue
@@ -294,9 +294,9 @@ return {
 
 	-- Step 50: Shadowprey Village
 	-- {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff
-	["Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to {zone:1454} (or {zone:1456} for Druids)."] = "",
+	["Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to {zone:1454} (or {zone:1456} for Druids)."] = "用炉石返回葬影村（来时已绑定），也可以沿海岸向南走回去。下一篇直接从这里飞往{zone:1454}（德鲁伊飞往{zone:1456}）。",
 	-- {zone:1443} Desolace
-	["Drulzegar's Other Fish to Fry and {zone:1443}'s other 36-40 quests wait for the second visit, at about 36-37."] = "",
+	["Drulzegar's Other Fish to Fry and {zone:1443}'s other 36-40 quests wait for the second visit, at about 36-37."] = "杜泽加尔的“另一种鱼”和{zone:1443}其他36-40级任务，等约36-37级第二次来时再做。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back across to {npc:2986}'s mesa north-east of the post, then take the lift down to the canyon floor. {npc:2986}'s next test, {npc:4499}, is an elite: leave it."] = "返回岗哨东北方{npc:2986}所在的平顶山，然后乘升降梯下到峡谷底部。{npc:2986}的下一个试炼{npc:4499}是精英：先不接。",

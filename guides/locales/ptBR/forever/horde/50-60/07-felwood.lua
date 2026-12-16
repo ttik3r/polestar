@@ -70,8 +70,8 @@ return {
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} anda por aqui: procure dentro do círculo no mapa",
 
 	-- Step 16: Witch Doctor Mau'ari
-	-- {area:2255} Everlook · {npc:11755} Harlo Wigglesworth · {npc:10307} Witch Doctor Mau'ari · {area:2249} Frostwhisper Gorge · {npc:11188} Evie Whirlbrew
-	["Ride east along the road to {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in the town, on the way to {area:2249}; {npc:11188} inside town wants Chimaera Fur and Owl Feathers."] = "",
+	-- {area:2255} Everlook · {npc:11755} Harlo Wigglesworth · {npc:10307} Witch Doctor Mau'ari · {area:2249} Frostwhisper Gorge
+	["Ride east along the road to {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in the town, on the way to {area:2249}."] = "",
 
 	-- Step 18: Darkwhisper Gorge
 	-- {area:2249} Frostwhisper Gorge · {area:2256} Darkwhisper Gorge
@@ -83,48 +83,43 @@ return {
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
 	["The shards lie on the ground along the west side of {area:2249}, among the Frostmaul Giants and Preservers. Careful: the giants are elites of 59-60: pick up the shards that lie clear of them, wait for a patrol to pass, and leave {npc:10198} (60, east side) alone."] = "",
 
-	-- Step 20: Shroud of the Winter Wilds
-	-- {area:2255} Everlook · {npc:11188} Evie Whirlbrew
-	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Winterspring Owls = {npc:7455} Winterspring Owl
-	["On the ride north toward {area:2255}, Chillwind Chimaeras and Winterspring Owls roam the snowfields west and south of town for {npc:11188}'s fur and feathers."] = "",
-
-	-- Step 21: Ice Thistle yetis
+	-- Step 20: Ice Thistle yetis
 	["Ice Thistle yetis"] = "Yetis Cardo de Gelo",
 	-- {area:2255} Everlook · {item:258323} Missing Mail
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
 	["On the ride north to {area:2255}, the Ice Thistle Yetis (55-56) in the hills south-east of the town carry Vizzie's {item:258323}: four pieces."] = "",
 
-	-- Step 22: Are We There, Yeti?
+	-- Step 21: Are We There, Yeti?
 	-- {npc:10978} Legacki · {area:2255} Everlook
 	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "",
 	-- {npc:10978} Legacki · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:10978} with {item:12928}"] = "Assuste {npc:10978} com {item:12928}",
 
-	-- Step 23: Innkeeper Vizzie
+	-- Step 22: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {quest:93406} Unfrozen Deliveries
 	["{npc:11118}, in the inn: {quest:93406}"] = "",
 
-	-- Step 26: Winterfall Village
+	-- Step 24: Winterfall Village
 	-- {area:2255} Everlook · {quest:5121} High Chief Winterfall
 	-- was: ["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {npc:10738} (59, elite) and Xandivious (62) are in the cave at the back: stay out."] = "A vila furbolg ocupa o vale a nordeste de {area:2255}. Mate os Xamãs primeiro; eles curam. {npc:10738} (59, elite) e Xandivious (62) ficam na caverna dos fundos: não entre."
 	["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {quest:5121} (59, elite) and Xandivious (62) are in the cave at the back: stay out."] = "",
 
-	-- Step 27: Berserk Owlbeasts
+	-- Step 25: Berserk Owlbeasts
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
 	["Berserk Owlbeasts"] = "",
 	-- {area:2241} Frostsaber Rock · {area:2255} Everlook · {item:12558} Blue-feathered Necklace · {quest:4882} Guarding Secrets
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
 	["The Berserk Owlbeasts (58-59) roam the slopes of {area:2241}, north of {area:2255} and west of the furbolg valley. Now and then an owlbeast drops a {item:12558}: use it to start {quest:4882}."] = "",
 
-	-- Step 28: Donova Snowden
+	-- Step 26: Donova Snowden
 	-- {area:2246} Frostfire Hot Springs
 	["Ride back west along the road to {area:2246}."] = "Volte para oeste pela estrada até {area:2246}.",
 
-	-- Step 29: Donova Snowden: turn in Strange Sources
+	-- Step 27: Donova Snowden: turn in Strange Sources
 	-- {npc:9298} Donova Snowden · {quest:4842} Strange Sources
 	["{npc:9298}: turn in {quest:4842}"] = "",
 
-	-- Step 30: High Chief Winterfall
+	-- Step 28: High Chief Winterfall
 	-- {npc:9298} Donova Snowden · {quest:5121} High Chief Winterfall · {area:2244} Winterfall Village · {area:2255} Everlook · {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
 	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "",
 	-- {quest:5121} High Chief Winterfall
@@ -135,33 +130,33 @@ return {
 	-- {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
 	["for {npc:10920} at the {area:2479}"] = "",
 
-	-- Step 31: Salfa
+	-- Step 29: Salfa
 	-- {zone:1452} Winterspring
 	["North of Donova, at the tunnel's {zone:1452} exit."] = "Ao norte de Donova, na saída do túnel para {zone:1452}.",
 
-	-- Step 32: Beads for Salfa
+	-- Step 30: Beads for Salfa
 	-- {item:21383} Winterfall Spirit Beads · {npc:11556} Salfa
 	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "",
 
-	-- Step 34: Trull Failbane
+	-- Step 32: Trull Failbane
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post
 	["Back through the Timbermaw tunnel and south down the {zone:1448} road to {area:1997}."] = "",
 
-	-- Step 35: Trull Failbane
+	-- Step 33: Trull Failbane
 	-- {quest:4882} Guarding Secrets · {item:12558} Blue-feathered Necklace
 	["{quest:4882}, from the {item:12558}"] = "",
 	-- {quest:4882} Guarding Secrets · {npc:5770} Nara Wildmane · {zone:1456} Thunder Bluff
 	["{quest:4882} goes on to {npc:5770} in {zone:1456}, off this route: leave it."] = "",
 
-	-- Step 36: Jessir Moonbow
+	-- Step 34: Jessir Moonbow
 	-- {area:2479} Emerald Sanctuary · {npc:11019} Jessir Moonbow
 	["South along the road to the {area:2479}: {npc:11019}, at its east side, takes Trey Lightforge's remains."] = "",
 
-	-- Step 37: Kelek Skykeeper
+	-- Step 35: Kelek Skykeeper
 	-- {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
 	["{npc:10920}, at the {area:2479}, takes the High Chief's words."] = "",
 
-	-- Step 38: Fly to Gadgetzan
+	-- Step 36: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "",
 	-- {area:1997} Bloodvenom Post

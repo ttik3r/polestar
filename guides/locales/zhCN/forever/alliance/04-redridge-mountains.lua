@@ -13,9 +13,9 @@ return {
 	-- {item:4371} Bronze Tube · {quest:174} Look to the Stars · {area:42} Darkshire
 	["{item:4371}: the Auction House, for {quest:174} in {area:42}"] = "{item:4371}：拍卖行，为{area:42}的{quest:174}备的",
 	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
-	["{npc:1440}, {object:2117}'s Royal Library"] = "",
+	["{npc:1440}, {object:2117}'s Royal Library"] = "{npc:1440}，在{object:2117}的皇家图书馆",
 	-- {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:24} Northshire Abbey
-	["{npc:1440}: for {quest:344} in {area:24} on your way east"] = "",
+	["{npc:1440}: for {quest:344} in {area:24} on your way east"] = "找{npc:1440}接取，东行途中交给{area:24}的{quest:344}",
 
 	-- Step 2: Woo Ping
 	-- {npc:11867} Woo Ping · {object:2096} Trade District
@@ -43,11 +43,11 @@ return {
 
 	-- Step 7: Brother Paxton
 	-- {area:24} Northshire Abbey · {npc:1440} Milton Sheaf · {quest:344} Brother Paxton
-	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to Redridge."] = "",
+	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to Redridge."] = "先往北去一趟{area:24}，把{npc:1440}的口信带给{quest:344}，再向东前往赤脊山。",
 	-- {quest:344} Brother Paxton · {area:24} Northshire Abbey
-	["{quest:344}, inside {area:24}"] = "",
+	["{quest:344}, inside {area:24}"] = "{quest:344}，在{area:24}内",
 	-- {quest:345} Ink Supplies · {npc:341} Foreman Oslow · {area:69} Lakeshire
-	["{quest:345}: for {npc:341} in {area:69}"] = "",
+	["{quest:345}: for {npc:341} in {area:69}"] = "接取{quest:345}，交给{area:69}的{npc:341}",
 
 	-- Step 8: Theocritus
 	["On the top floor"] = "在最顶层",
@@ -65,7 +65,7 @@ return {
 	-- Step 10: Henze Faulk
 	-- {npc:6172} Henze Faulk · {quest:1786} The Tome of Divinity · {area:86} Stone Cairn Lake · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "{npc:6172}已经复活：在{area:86}以南从他那里接取{quest:1786}的下一部分。他周围的迪菲亚巫师（{npc:474}）身上带着{item:6846}。",
+	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "{npc:6172}已复活，到{area:86}以南找他接取“{quest:1786}”的下一步。他身边的{npc:474}会掉落{item:6846}。",
 
 	-- Step 11: Three Corners
 	-- {area:1002} Three Corners · {zone:1431} Duskwood
@@ -146,7 +146,7 @@ return {
 
 	-- Step 22: Abercrombie
 	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
-	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
+	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "隐士的小屋在{area:492}东北边的树林里。墓地里的食尸鬼和骷髅留到下一篇{zone:1431}指南再打。",
 
 	-- Step 23: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
@@ -195,7 +195,7 @@ return {
 	-- {npc:341} Foreman Oslow
 	["{npc:341}, beside him"] = "{npc:341}，在他旁边",
 	-- {npc:341} Foreman Oslow · {quest:347} Rethban Ore · {area:98} Rethban Caverns
-	["{npc:341}: {quest:347}, in {area:98} north-west of town"] = "",
+	["{npc:341}: {quest:347}, in {area:98} north-west of town"] = "找{npc:341}接取{quest:347}，去镇子西北方的{area:98}收集矿石",
 	-- {npc:900} Bailiff Conacher
 	["{npc:900}, in the town hall"] = "{npc:900}，在市政厅",
 	["The Wanted poster by the inn"] = "旅店旁的通缉布告",
@@ -210,7 +210,7 @@ return {
 
 	-- Step 33: Rethban Caverns
 	-- {npc:342} Martie Jainrose · {area:98} Rethban Caverns · {quest:347} Rethban Ore
-	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "",
+	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "从{npc:342}的花园沿路向西北进入{area:98}，里面的赤脊山豺狼人（20至21级）会掉落{quest:347}。",
 
 	-- Step 34: Lakeshire
 	-- {npc:342} Martie Jainrose
@@ -247,7 +247,7 @@ return {
 
 	-- Step 40: Looking Further
 	-- {area:2099} Stonewatch Keep
-	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "向西到{area:2099}旁那座完好的瞭望塔，登上塔顶，把雕文放进空罐子里。",
+	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
 
 	-- Step 41: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
@@ -321,6 +321,7 @@ return {
 	-- ["The {area:442} boat docks at {area:17203}. Walk up into the city for training and {npc:1646}, then leave by the main gate and follow the road east through {zone:1429}."] = "来自{area:442}的船停靠在{area:17203}。走进城里学习技能并找{npc:1646}，然后从正门离开，沿道路向东穿过{zone:1429}。",
 	-- ["Train, then leave by the main gate and follow the road east through {area:12}."] = "学习技能，然后从正门出城，沿路向东穿过{area:12}。",
 	-- ["Tram to {zone:1455}"] = "乘地铁前往{zone:1455}",
+	-- ["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "向西到{area:2099}旁那座完好的瞭望塔，登上塔顶，把雕文放进空罐子里。",
 	-- ["{area:492}: kill these as you meet them"] = "{area:492}：沿途击杀以下目标",
 	-- ["{area:68}: kill these as you meet them"] = "{area:68}：沿途击杀以下目标",
 	-- ["{item:1075}: any Shadowhide gnoll"] = "{item:1075}：任何暗皮豺狼人",

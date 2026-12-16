@@ -371,8 +371,13 @@ local wanted = false         -- a search is owed (deferred in combat)
 local landX, landY           -- the path just in was searched from here: Walk.Aim catches the follower up to the player (Follow.Catch)
 local askedAt = -huge
 -- Strays while walking away (Walk.Aim, #4873): n the wait's doublings; len the walk's yards from its start (left[1]),
--- worst the most yards left on that walk. (A field, not locals, as Walk.dropped.)
+-- worst the most yards left on that walk, cost the router milliseconds the last stray's search took, stray the stray request
+-- in progress (nil when none is): a table { ms } the request's searches add their router milliseconds to, which becomes cost
+-- when its walk comes in. (A field, not locals, as Walk.dropped.)
 Walk.away = { n = 0 }
+-- A stray waits at least Walk.costWait times the router time of the last stray's search (its milliseconds as seconds), at most
+-- Walk.costMax seconds, and not at all for it indoors or in a capital (Walk.Aim).
+Walk.costWait, Walk.costMax = 80, 5
 local failed = false
 local failAt, failX, failY = 0, 0, 0
 local failAgain = false -- false: the goal's quick re-ask (FAIL_AGAIN) unused; true: owed; nil: spent
@@ -452,7 +457,7 @@ end
 -- has no way for as open (Path.SetTrail, before each ask: the router holds only the last SECONDS of them, never
 -- stored), so a walk from where he has been goes his way. Clear drops them from the router. The gaps found are kept
 -- for /polestar report (Walk.WalkedGaps): where players walk that the maps close. (A table, not locals: the main chunk's locals are near Lua 5.1's 200.)
-local walked = { SPACING = 2, SECONDS = 60, MAX = 300, x = {}, y = {}, t = {}, n = 0, gaps = {}, GAPS = 5 }
+local walked = { SPACING = 2, SECONDS = 60, MAX = 300, x = {}, y = {}, t = {}, n = 0, gaps = {}, GAPS = 5, open = {} } -- open[c]: his steps open a way the maps close
 function walked.Note(pc, px, py)
 	-- Outdoors only: indoors (a cave, a barrow, a city's halls) floors stack, and a place without its height (Forever's
 	-- client gives none) can't say which one the player stands on.
@@ -487,6 +492,9 @@ function walked.Use(P, pc)
 	if #s < 6 then return end
 	local ok, n, gx, gy = pcall(P.SetTrail, pc, s)
 	walked.set = pc
+	walked.open[pc] = ok and type(n) == "number" and n > 0 or nil
+	-- A batch under way searches its next places with these steps open.
+	if walked.open[pc] then walked.Batch(pc) end
 	if ok and type(n) == "number" and n > 0 then
 		local g = walked.gaps
 		local last = g[#g]
@@ -500,6 +508,7 @@ function walked.Use(P, pc)
 end
 function walked.Drop(P)
 	if walked.set and P and P.SetTrail then pcall(P.SetTrail, walked.set, nil) end
+	if walked.set then walked.open[walked.set] = nil end
 	walked.set = nil
 end
 -- Where this session's walks went through what the maps close: { { c, x, y, n }, ... } (n steps), oldest first.
@@ -1526,6 +1535,9 @@ local function ask(P, pc, px, py, flat, terminal)
 	wanted = false
 	askedAt, failed = GetTime(), false
 	Walk.askX, Walk.askY = px, py
+	-- The stray request this search answers (Walk.Aim), if it is one: its explicit retries come back here with it; a search
+	-- that replaces it (a floor's, a new goal's) finds none.
+	local acc = not terminal and Walk.away.stray or nil
 	cancel()
 	walked.Use(P, pc)
 	if P.Available and not P.Available(pc) then
@@ -1533,6 +1545,7 @@ local function ask(P, pc, px, py, flat, terminal)
 		-- faction/level check alone cannot establish a line across it.
 		Walk.blockedReason = "unmapped"
 		failed, failAt, failX, failY = true, askedAt, px, py
+		Walk.away.cost, Walk.away.stray = nil, nil
 		return
 	end
 	local mine = {}
@@ -1567,6 +1580,10 @@ local function ask(P, pc, px, py, flat, terminal)
 		if token ~= mine then return end
 		token, job = nil, nil
 		dropSketch()
+		-- A stray ask's router time, its retries' too, is the cost of its walk (Walk.Aim); a goal's first search is not, nor
+		-- is one that replaced a stray (acc is not away.stray then: a turn back or a failure ended that request).
+		local away = Walk.away
+		if acc and away.stray == acc then acc[1] = acc[1] + (type(answer) == "table" and type(answer.cpu) == "number" and answer.cpu or 0) end
 		local got = type(points) == "table" and #points > 0
 		local said = reason -- the router's own answer, before the checks below may refuse a walk it found
 		if Walk.checkedOnly and not (got and sz ~= nil and not flat and not city.dropped and type(answer) == "table"
@@ -1580,6 +1597,7 @@ local function ask(P, pc, px, py, flat, terminal)
 		-- again for Walk.budgetHold seconds (Walk.failHold), and then only once the player has moved (FAIL_MOVED).
 		if not got and reason == "budget" and not terminal then
 			failed, failAt, failX, failY, Walk.failHold = true, GetTime(), px, py, Walk.budgetHold
+			away.cost, away.stray = nil, nil
 			count, hubs, shape = 0, nil, nil
 			restore(gc, gx, gy)
 			changed()
@@ -1638,6 +1656,7 @@ local function ask(P, pc, px, py, flat, terminal)
 			local none = failAgain == nil and said == "no safe walking route" and not inCity and not Walk.checkedOnly
 				and not (type(answer) == "table" and answer.blockedReason)
 			count, hubs, shape, failed, failAt, failX, failY = 0, nil, nil, true, GetTime(), px, py
+			away.cost, away.stray = nil, nil
 			restore(gc,gx,gy)
 			local T = Nav.travel
 			if none and T and T.WalkUnreachable then T.WalkUnreachable(gc, gx, gy) end
@@ -1661,6 +1680,7 @@ local function ask(P, pc, px, py, flat, terminal)
 		city.Note(city.dropped or (z ~= nil and (not got or approach or offFloor(points, z))), type(approach) == "table" and approach.z or nil)
 		if got then
 			failed = false
+			if acc and away.stray == acc then away.cost, away.stray = acc[1] > 0 and acc[1] or nil, nil end
 			if P.Rush then P.Rush(false) end
 			Walk.blockedReason = nil
 			sightC = gc
@@ -1671,6 +1691,8 @@ local function ask(P, pc, px, py, flat, terminal)
 			if Walk.Split then Walk.Split() end
 		else
 			failed, failAt, failX, failY = true, GetTime(), px, py
+			-- A stray that found no walk sets no cost, and the last one no longer stands: the walk is asked again as a new one.
+			away.cost, away.stray = nil, nil
 			count, hubs, shape = 0, nil, nil
 			Walk.trail.lostC, Walk.trail.lostX, Walk.trail.lostY = gc, gx, gy
 			restore(gc, gx, gy)
@@ -1692,6 +1714,7 @@ local function ask(P, pc, px, py, flat, terminal)
 		end
 		city.Note(z ~= nil or city.dropped)
 		failed, failAt, failX, failY = true, askedAt, px, py
+		Walk.away.cost, Walk.away.stray = nil, nil
 		return
 	end
 	if token == mine then
@@ -1976,6 +1999,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		city.Note(false)
 		askedAt = -huge
 		Walk.away.n, Walk.away.len, Walk.away.worst = 0, nil, nil
+		Walk.away.cost, Walk.away.stray = nil, nil
 		if had then changed() end
 		if checkedOnly or not takeBaked(pc, px, py) then
 			if P.Rush then P.Rush(true) end
@@ -1987,6 +2011,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		floorAsk = false
 		if city.blindDrop and type(gzFor) == "number" then gz, city.dropped = gzFor, nil end
 		city.blindDrop = nil
+		Walk.away.stray = nil
 		ask(P, pc, px, py)
 	elseif failed then
 		local dx, dy = px - failX, py - failY
@@ -2061,6 +2086,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 				and GetTime() - askedAt >= ASK_EVERY and (not city.partialAskX
 					or (px - city.partialAskX)^2 + (py - city.partialAskY)^2 > Nav.follow.REACH^2) then
 				city.partialAskX, city.partialAskY = px, py
+				Walk.away.stray = nil
 				ask(P, pc, px, py)
 			end
 			return nil, nil, nil, nil, true
@@ -2104,13 +2130,30 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	local away = Walk.away
 	if away.len ~= left[1] then away.len, away.worst = left[1], lastLeft end
 	if lastLeft > away.worst then away.worst = lastLeft end
-	if lastLeft < away.worst - FAIL_MOVED then away.n = 0 end
+	if lastLeft < away.worst - FAIL_MOVED then
+		if away.n > 0 then away.cost, away.stray = nil, nil end
+		away.n = 0
+	end
 	local every = lastLeft > ASK_FAR and ASK_FAR_EVERY or ASK_EVERY
 	if away.n > 0 then every = math.min(math.max(every, ASK_EVERY * 2 ^ away.n), ASK_FAR_EVERY) end
+	-- A stray also waits Walk.costWait times as long as the last stray's search took (the router milliseconds it spent, job.cpu,
+	-- as seconds), up to Walk.costMax: each ask searches the whole walk again (13,000-130,000 expansions, 55-660 ms), and
+	-- one every few seconds kept the router at several percent of every frame for as long as a player rode straight at the
+	-- goal beside the line. Its time, not its frames: the slice and the frame rate do not change what a search costs. A
+	-- search of up to 25 ms (2 s at 80 times) keeps the rate above. The goal's first search does not count (its caches and
+	-- packs load in it), nor does a baked leg or a new goal: the first stray of a goal asks at the usual rate. Turning
+	-- back toward the goal after walking away forgets the cost as it does the doublings (riding on toward it keeps it).
+	-- No longer than Walk.costMax: behind a hill or a cliff the arrow points back at the old walk for as long as this
+	-- waits. Indoors and in a capital a wall is nearly always between, and the follower has no sight there: no wait.
+	local cost = away.cost
+	if cost and outdoors and not city.Here(pc, px, py) then
+		every = math.max(every, math.min(cost * Walk.costWait / 1000, Walk.costMax))
+	end
 	local ax0, ay0 = Walk.askX, Walk.askY
 	local moved = not ax0 or (px - ax0) * (px - ax0) + (py - ay0) * (py - ay0) > FAIL_MOVED * FAIL_MOVED
 	if moved and fstate.off > STRAY and not fstate.sighted and token == nil and not wanted and GetTime() - askedAt >= every then
 		away.n = lastLeft >= left[1] and away.n + 1 or 0
+		away.stray = { 0 }
 		ask(P, pc, px, py)
 	end
 	Walk.trail.rebind()
@@ -2342,8 +2385,10 @@ local MEASURE_CHOSEN = 6000 -- straight yards: a place the plan rides to and wal
 local MEASURE_KEEP = 4      -- targets whose measures are kept
 local START_NEAR = 50       -- yards the player can move before the next plan remeasures their walk
 local MEASURE_NEAR = 400    -- straight yards from the player: a nearer target is not measured
+Walk.measureAgain = 30     -- seconds before a target's batch is run again for a place new to it or one it left stale
 
 local measures = {}         -- finished measures, oldest first
+Walk.rearmed = {}           -- targets with a timer to measure them again once the wait is over (Walk.Measure)
 local measuring             -- the measure being taken: { c, x, y, water, pts, si, sx, sy, job }
 local measureOwed           -- { c, x, y, goalZ, places } put off by combat
 
@@ -2357,6 +2402,14 @@ local function findMeasure(c, x, y, water, goalZ)
 		if sameTarget(measures[i], c, x, y, water, goalZ) then return measures[i] end
 	end
 	return nil
+end
+
+function walked.Batch(c)
+	local e = measuring
+	if not (e and e.c == c) then return end
+	e.trail = true
+	-- Prices it was given were found without these steps: once it lands, the next plan measures every place again.
+	if e.kept then e.stale = true end
 end
 
 local function cancelMeasure()
@@ -2518,8 +2571,12 @@ end
 -- joins no walk (answer.unjoined, Routing/Path.lua Safe.many: Foggy MacKreel on
 -- the broken Thandol Span), or that spent its expansions (answer.capped), leaves
 -- its places their estimates and is not asked again (#3553, #3605).
-local function batch(P, mine, z)
+local function batch(P, mine, z, again)
 	local pts, water = mine.pts, mine.water
+	-- Asked again without the height: the walks kept from the last batch were found at it.
+	if again then
+		for i = 1, #pts do pts[i].known, pts[i].knownYards = nil, nil end
+	end
 	mine.z, mine.o = z, mine.o or opts(water, mine.c, nil, nil, mine.x, mine.y, mine.sx, mine.sy)
 	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors, mine.dry = nil, false, nil, nil, nil, nil, nil
 	mine.lookup = mine.lookup or function(wc, wx, wy, start, z0) return measuredCost(mine, wc, wx, wy, start, z0) end
@@ -2571,14 +2628,14 @@ local function batch(P, mine, z)
 			if type(costs[i]) == "number" then found = true
 			elseif costs[i] == false then refused = true end
 		end
-		if not found and z and not inCity and not (mine.goalZ and refused) and not mine.unjoined and not mine.capped and reason ~= "no safe walking route" then return batch(P, mine, nil) end
+		if not found and z and not inCity and not (mine.goalZ and refused) and not mine.unjoined and not mine.capped and reason ~= "no safe walking route" then return batch(P, mine, nil, true) end
 		mine.costs = costs
 		-- A batch that left its places their estimates (unjoined, capped) has decided too: the planner held its route
 		-- for it, and plans once more with the estimates.
 		measured(mine, refused or (found and mine.checked) or mine.unjoined or mine.capped)
 	end, mine.o, true, progress)
 	if not ok then
-		if z and not inCity then return batch(P, mine, nil) end
+		if z and not inCity then return batch(P, mine, nil, true) end
 		measuring = nil
 		return
 	end
@@ -2634,7 +2691,7 @@ local function remeasureStart(P, e, c, x, y, water, p)
 	pts[si], costs[si] = pt, nil
 	if yards then yards[si] = nil end
 	local mine = { c = c, x = x, y = y, water = water, pts = pts, si = si, sx = pt.x, sy = pt.y, z = e.z, goalZ = e.goalZ, o = o, costs = costs, yards = yards, city = e.city,
-		pruned = e.pruned, bound = e.bound, floors = e.floors }
+		pruned = e.pruned, bound = e.bound, floors = e.floors, at = e.at, news = e.news, batch = e.batch, trail = e.trail or walked.open[c] }
 	measuring = mine
 	local ok, handle = pcall(P.FindMany, c, { x = x, y = y, z = e.z, reach = e.z and city.GOAL or nil }, { pt }, function(got, _, answer)
 		if measuring ~= mine then return end
@@ -2679,7 +2736,7 @@ local function remeasureChosen(P, e, c, x, y, water, p)
 	local pt = pts[ci]
 	local mine = { c = c, x = x, y = y, water = water, pts = pts, si = e.si, sx = e.sx, sy = e.sy, z = e.z, goalZ = e.goalZ, o = o,
 		costs = costs, yards = yards, city = e.city, checked = e.checked, pruned = e.pruned, bound = e.bound, floors = e.floors,
-		cappedTried = tried, dry = e.dry }
+		cappedTried = tried, dry = e.dry, at = e.at, news = e.news, batch = e.batch, trail = e.trail or walked.open[c] }
 	measuring = mine
 	local ok, handle = pcall(P.FindMany, c, { x = x, y = y, z = e.z, reach = e.z and city.GOAL or nil }, { pt }, function(got, _, answer)
 		if measuring ~= mine then return end
@@ -2715,7 +2772,7 @@ end
 -- walk, priced by its ground (#1728: from Camp Taurajo the plan flew back to
 -- the Crossroads, 3,800 yd from the target, to walk on from there).
 -- -> true while a measure of this target is being taken.
-function Walk.Measure(c, x, y, water, places, goalZ)
+function Walk.Measure(c, x, y, water, places, goalZ, news)
 	water = water or false
 	if measuring and not sameTarget(measuring, c, x, y, water, goalZ) then
 		cancelMeasure()
@@ -2742,7 +2799,7 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 	local quiet = (Walk.quietUntil or 0) - GetTime()
 	if inCombat() or Nav.Idle() or quiet > 0 then
 		local was = measureOwed
-		measureOwed = { c = c, x = x, y = y, water = water, goalZ = goalZ, places = places }
+		measureOwed = { c = c, x = x, y = y, water = water, goalZ = goalZ, places = places, news = news }
 		if inCombat() or Nav.Idle() then return false end
 		measureOwed.quiet = true
 		if was and was.quiet and was.c == c and was.x == x and was.y == y and was.goalZ == goalZ then
@@ -2807,27 +2864,65 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 	end
 	if not others then return false end
 	local e = findMeasure(c, x, y, water, goalZ)
+	local reuse, o = false, nil
+	local z = city.MeasureZ(P, c, x, y, goalZ)
 	if e then
-		local start, other, unpricedChosen = nil, false, nil
+		local start, other, urgent, from, unpricedChosen = nil, false, false, nil, nil
 		for _, p in ipairs(pick) do
 			if p.start then
+				from = p
 				-- The player was out of reach, changed to another known floor at the same spot, or walked away.
 				-- Never discard a known-floor measurement at the exact same spot merely because trackedZ went nil.
 				local dx, dy = p.wx - (e.sx or p.wx), p.wy - (e.sy or p.wy)
 				if not e.si or (dx == 0 and dy == 0 and p.z ~= nil and e.pts[e.si].z ~= p.z) or dx * dx + dy * dy > START_NEAR * START_NEAR then start = p end
 			else
-				local idx = placeIndex(e, p.wx, p.wy, p.z)
-				if not idx then
-					other = true
-					break
-				elseif p.chosen and e.capped and e.costs and e.costs[idx] == nil and not (e.cappedTried and e.cappedTried[idx]) then
+				local i = placeIndex(e, p.wx, p.wy, p.z)
+				if not i then other = true end
+				-- A landing the plan rides to is not left on its estimate, or on the walk a dearer start left stale.
+				if p.chosen and (not i or (e.stale and type(e.costs and e.costs[i]) ~= "number")) then urgent = true end
+				if i and p.chosen and e.capped and e.costs and e.costs[i] == nil and not (e.cappedTried and e.cappedTried[i]) then
 					unpricedChosen = p
+					-- A chosen landing a capped batch left unpriced is asked for at once (remeasureChosen alone, or in the
+					-- batch when another place is new too), never held for the wait below.
+					urgent = true
 				end
 			end
 		end
 		if not (start or other or unpricedChosen or e.stale) then return false end
 		if unpricedChosen and not other and not e.stale and remeasureChosen(P, e, c, x, y, water, unpricedChosen) then return true end
-		if start and not other and not e.stale and remeasureStart(P, e, c, x, y, water, start) then return true end
+		-- The walks the last batch found into this target stand for a batch with the same options and height: a place's
+		-- walk into the target does not change with the player's move, the planner's other places or the clock, only
+		-- with the target, the walk's options (a hostile town round the player) and the height it was searched at. Not so
+		-- while the player's own steps open a way the maps close (walked.Use), or when they did for that measure: those
+		-- walks are searched again.
+		o = opts(water, c, nil, nil, x, y, from and from.wx, from and from.wy)
+		reuse = e.checked and e.costs and not e.trail and not walked.open[c] and e.z == z and sameOpts(o, e.o) and true or false
+		-- A place new to the target (one that comes and goes as the player moves) is measured once per Walk.measureAgain
+		-- seconds: the plan keeps its estimates between, as before the first measure, and asks again once they are
+		-- over. Not one the plan rides to, not one the plan could not ride before (`news`: a flight path learned, a new
+		-- bind), not a measure left stale (the player's walk dearer than the one its places were compared with), and
+		-- the player's own walk is measured whenever they have moved.
+		local held = reuse and other and not e.stale and not urgent and e.news == news and e.at and GetTime() - e.at < Walk.measureAgain
+		if held then
+			-- One timer per full batch (a start measured again, remeasureStart, is a new measure of the same batch): it
+			-- replans only while that batch is still the target's newest.
+			local key, batch = ("%s:%s:%s:%s:%s"):format(tostring(c), tostring(x), tostring(y), tostring(goalZ), tostring(water)), e.batch
+			if Walk.rearmed[key] ~= batch then
+				Walk.rearmed[key] = batch
+				ns.After(Walk.measureAgain - (GetTime() - e.at) + 0.1, function()
+					if Walk.rearmed[key] == batch then Walk.rearmed[key] = nil end
+					local now = measuring
+					if not (now and sameTarget(now, c, x, y, water, goalZ)) then now = findMeasure(c, x, y, water, goalZ) end
+					local tc, tx, ty, tz = Nav.GetTargetWorld()
+					local T = Nav.travel
+					if now and now.batch == batch and tc == c and tx == x and ty == y and tz == goalZ and T and T.Remeasured then T.Remeasured() end
+				end)
+			end
+			if not start then return false end
+			if remeasureStart(P, e, c, x, y, water, start) then return true end
+		elseif start and not other and not e.stale and remeasureStart(P, e, c, x, y, water, start) then
+			return true
+		end
 	end
 	-- The places picked, the player's walk, and those the last measure had.
 	local pts, si = {}, nil
@@ -2844,14 +2939,27 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 				for k = 1, #pts do
 					if k ~= si and pts[k].x == p.x and pts[k].y == p.y and pts[k].z == p.z then seen = true end
 				end
-				if not seen then pts[#pts + 1] = p end
+				-- A copy: the prices it was kept with are set below, only while they hold.
+				if not seen then pts[#pts + 1] = { x = p.x, y = p.y, z = p.z, first = p.first } end
 			end
 		end
 	end
-	local mine = { c = c, x = x, y = y, goalZ = goalZ, water = water, pts = pts, si = si, sx = si and pts[si].x, sy = si and pts[si].y, city = city.At(c, x, y) }
+	local mine = { c = c, x = x, y = y, goalZ = goalZ, water = water, pts = pts, si = si, sx = si and pts[si].x, sy = si and pts[si].y, city = city.At(c, x, y), at = GetTime(), news = news, batch = {}, trail = walked.open[c] }
+	-- The walks the last batch found, for the places still asked (above): the batch prices only the places it has no
+	-- walk for.
+	if reuse then
+		mine.o = o
+		for k, q in ipairs(pts) do
+			local i = k ~= si and placeIndex(e, q.x, q.y, q.z)
+			if i and type(e.costs[i]) == "number" then
+				mine.kept = true
+				pts[k] = { x = q.x, y = q.y, z = q.z, first = q.first, known = e.costs[i], knownYards = e.yards and e.yards[i] or nil }
+			end
+		end
+	end
 	if owed and owed.quiet then mine.heldAt, mine.gaveUp = owed.heldAt, owed.gaveUp end
 	measuring = mine
-	batch(P, mine, city.MeasureZ(P, c, x, y, goalZ))
+	batch(P, mine, z)
 	return measuring == mine
 end
 
@@ -3770,7 +3878,7 @@ function Walk.MeasureOwed()
 	if tc == o.c and tx == o.x and ty == o.y and tz == o.goalZ then
 		local T = Nav.travel
 		Walk.owedHold = o
-		Walk.Measure(tc, tx, ty, T and T.IsGhost and T.IsGhost() or false, o.places, tz)
+		Walk.Measure(tc, tx, ty, T and T.IsGhost and T.IsGhost() or false, o.places, tz, o.news)
 		Walk.owedHold = nil
 	end
 end

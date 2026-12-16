@@ -308,6 +308,7 @@ end
 
 -- The target as one stop, or nil when it has no point Shortest Path Forever can take.
 local function stopOf(t)
+	if Nav.IsBattlegroundMap and Nav.IsBattlegroundMap(t.map) then return nil end
 	local map, x, y = livePoint(t.map, t.x, t.y, t.f)
 	if not map then return nil end
 	local verb = t.kind ~= "manual" and t.kind or nil

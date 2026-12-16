@@ -169,11 +169,11 @@ Good to know:
 - **Memory:** the arrow's walking routes (`Polestar_Nav`) load after login,
   never in combat, and each continent's walking maps load when you get there.
   **Walk real paths** (Options, Arrow & routes) off never loads them.
-- **Optional:** [Polestar Arcade](https://github.com/Polestar-Guides/polestar-arcade)
+- **Optional:** [Download Polestar Arcade](https://github.com/Polestar-Guides/polestar-arcade/releases/latest)
   (`Polestar_Arcade`) is a separate optional addon that adds the flight arcade
   games (Freedoom Arcade, Sky Jewels and Tetris), loaded on demand only when
-  you press Play — install it from the Polestar Client's Add-ons page,
-  CurseForge, or its own GitHub releases. `Polestar_Recorder`
+  you press Play — install it from the Polestar Client's Add-ons page
+  or download the ZIP linked above. `Polestar_Recorder`
   (`Polestar_Recorder-<version>.zip` in the same release, or from the Polestar
   Client) records your play for the recording program that improves the routes.
   With the Polestar Client it records while sharing is on, which it is by

@@ -119,7 +119,7 @@ return {
 	["Gelkis: {quest:93045}"] = "吉尔吉斯：{quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:256057} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
 	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据，{npc:5397} 会给你她的法杖和一颗 {item:6071}。把两者组合成 {item:258661}，带到村子正东边不远的池塘旁，在仪式地点解除 {item:255945} 上的诅咒。然后继续向东找 {npc:253177}。"
-	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
+	["From the quest data: {npc:5397} gives you her staff and a {item:256057}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据，{npc:5397}会给你她的法杖和一块{item:256057}。把两者合成{item:258661}，带到村子东边不远处池塘旁的仪式场地，解除{item:255945}上的诅咒。然后继续向东找{npc:253177}。",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "在水池旁驱散{item:255945}的诅咒",
 
@@ -152,9 +152,9 @@ return {
 	-- plural, as words: Outcast Necrokhans = {npc:253275} Outcast Necrokhan
 	["From the quest data: walk into the Magram camp at the {area:16675}, then south-west into the {area:16676}, where Outcast Necrokhans, elite and level 45, stand guard. In a tent there {npc:254040}, a Gelkis the outcasts hold, asks you to get him out: escort him clear of the hideaway, then tell {npc:253177}."] = "根据任务数据：走进{area:16675}的玛格拉姆营地，再向西南进入{area:16676}，那里有45级精英流放者死灵可汗把守。那里的一顶帐篷中，被流放者关押的吉尔吉斯人{npc:254040}请你救他出去：护送他离开藏身处，然后告诉{npc:253177}。",
 	-- {npc:254040} Rokren · {area:16676} Outcast Hideaway
-	["Escort {npc:254040} out of the {area:16676}"] = "",
+	["Escort {npc:254040} out of the {area:16676}"] = "护送{npc:254040}离开{area:16676}",
 	-- {area:16676} Outcast Hideaway
-	["investigate the {area:16676}"] = "",
+	["investigate the {area:16676}"] = "调查{area:16676}",
 
 	-- Step 20: Gelkis: Nerlokh's last order
 	-- {npc:253177} Nerlokh
@@ -215,7 +215,7 @@ return {
 	-- plural, as words: Greater Shadow Protection Potions = {item:13459} Greater Shadow Protection Potion · Massive Iron Axes = {item:3855} Massive Iron Axe
 	["Friendly to Honored is 6,000; after the clan's quests you are about 3,000 into it (4,000 with {quest:1371}), so 2,000 to 3,000 to go. {npc:253139}'s {quest:92811} takes 5 {quest:93224} for 750, again and again; the Maraudine centaurs (level 36-40) of western {zone:1443} drop them, and the totems do not bind, so the auction house is the other source. Gelkis kills add 20 each, but Forever's kill data stops them at the end of Friendly, 1 short of Honored. At Friendly the village has two craft orders for 1,000 each: Mirda's 3 Greater Shadow Protection Potions and Grolkar's 2 Massive Iron Axes (blacksmithing). {npc:5398}'s {quest:92743} (1,000) is no craft order: he wants a {item:254392} from a crypt in the {zone:1418}, and Forever's quest pages put it in his chain before the {quest:92841}, so bring it before you reach Honored. Legacy Diplomat adds up to 10%."] = "友善到尊敬需要 6,000 点；完成部族任务后大约已有 3,000 点（做了 {quest:1371} 则有 4,000 点），还差 2,000 至 3,000 点。{npc:253139} 的 {quest:92811} 可反复交还，每次收取 5 个 {quest:93224}，奖励 750 点；图腾由 {zone:1443} 西部的玛洛迪半人马（36-40 级）掉落，不绑定，也可以从拍卖行购买。击杀吉尔吉斯每名增加 20 点，但无限的击杀数据表明，到友善末尾、差 1 点尊敬时就会停止。友善后村里有两个制造订单，每个奖励 1,000 点：米尔达 要 3 瓶强效暗影防护药水，格罗尔卡 要 2 把巨型铁斧（锻造）。{npc:5398} 的 {quest:92743}（1,000 点）不是制造订单：他需要 {zone:1418} 一处墓穴里的 {item:254392}，无限任务页面将它放在 {quest:92841} 之前的任务链中，所以尊敬前就带来。传承天赋“外交家”最多额外提高 10%。",
 	-- {item:254392} Conqueror's Helm · {zone:1418} Badlands
-	["{item:254392}, in a crypt in the {zone:1418}"] = "",
+	["{item:254392}, in a crypt in the {zone:1418}"] = "{item:254392}，在{zone:1418}的一座墓穴里",
 
 	-- Step 29: Magram: Warug sends you to the valley
 	-- {npc:5398} Warug
@@ -236,7 +236,7 @@ return {
 	-- plural, as words: Undead Ravagers = {npc:11561} Undead Ravager
 	["From the quest data: the Undead Ravagers and the {quest:92846} fill the valley from {npc:253136} south-west to {npc:253177}'s post at its western mouth; players have met them all along it. {npc:253177} is a Gelkis scout. Corpsefeeders, elite and level 45, walk the valley and attack anyone."] = "根据任务数据：亡灵劫掠者和{quest:92846}遍布山谷，从{npc:253136}向西南一直到山谷西侧入口{npc:253177}的哨点；玩家在沿途都遇到过它们。{npc:253177}是一名吉尔吉斯斥候。食尸者（45级，精英）在山谷中走动，会攻击任何人。",
 	-- plural, as words: Gently Cursed Bones = {item:254663} Gently Cursed Bone · Undead Ravagers = {npc:11561} Undead Ravager
-	["Gently Cursed Bones: Undead Ravagers"] = "轻度诅咒的骨头：亡灵劫掠者",
+	["Gently Cursed Bones: Undead Ravagers"] = "被轻微诅咒的骨头：亡灵劫掠者",
 
 	-- Step 32: Magram: Corrupting Tears
 	-- {quest:92847} Corrupting Tears
@@ -251,11 +251,11 @@ return {
 	["Magram: {quest:92873}"] = "玛格拉姆：{quest:92873}",
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
-	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "根据任务数据，用 {npc:253136} 的 {item:254870} 唤起他摆在哨点正东边不远的山丘上的两具骷髅。从新生的亡灵劫掠者身上获取被强力诅咒的骨头。",
+	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "根据任务数据，用 {npc:253136} 的 {item:254870} 唤起他摆在哨点正东边不远的山丘上的两具骷髅。从初生的亡灵劫掠者身上获取被强力诅咒的骨头。",
 	-- {npc:253136} Orgrul
-	["on the hill just east of {npc:253136}'s post"] = "",
+	["on the hill just east of {npc:253136}'s post"] = "就在{npc:253136}的哨所东边不远的山丘上",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
-	["Well Cursed Bones: Nascent Undead Ravagers"] = "精心诅咒的骨头：新生的亡灵劫掠者",
+	["Well Cursed Bones: Nascent Undead Ravagers"] = "被强力诅咒的骨头：初生的亡灵劫掠者",
 
 	-- Step 34: Magram: Orgrul's next tasks
 	-- {npc:253136} Orgrul

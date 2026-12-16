@@ -410,7 +410,7 @@ end
 
 local lastTarget, lastW, lastStop, lastMap, lastX, lastY, lastQuest, lastGuide
 local function sync(target, refresh)
-	local enabled = target and not Nav.HandedOff() and not ns.ArrowHidden()
+	local enabled = target and not Nav.HandedOff() and not ns.ArrowHidden() and not (Nav.IsBattlegroundMap and Nav.IsBattlegroundMap(target.map))
 	local T = enabled and ns.Get("nav.tomtom") and tomtom()
 	local wantsArrow = T and ns.Get("nav.useTomTomArrow")
 	-- An addon following Polestar that sets the game's pin itself (Nav.API.Follow

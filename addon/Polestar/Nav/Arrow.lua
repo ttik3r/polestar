@@ -397,6 +397,7 @@ local function dialRotate(d, a)
 		-- light, blends exactly. The shares go through SetVertexColor, which
 		-- holds the body's tint as well (the client keeps one alpha for both).
 		local f, g, w = Nav.ArrowBlend(a)
+		local changed = f ~= d.shownFrame or g ~= d.nextFrame
 		if f ~= d.shownFrame then
 			d.shownFrame = f
 			local l, r, t, b = Nav.ArrowFrameCoords(f)
@@ -409,7 +410,15 @@ local function dialRotate(d, a)
 			d.sheet2:SetTexCoord(l, r, t, b)
 			d.sheetSpec2:SetTexCoord(l, r, t, b)
 		end
-		if abs(w - d.mix) >= MIX_STEP then
+		if changed or abs(w - d.mix) >= MIX_STEP then
+			-- Align both silhouettes before blending their lighting. Even at the
+			-- same weight the pair can reverse, including across frame 99 and 0.
+			local step = (g - f) % GRID.FRAMES == 1 and GRID.STEP or -GRID.STEP
+			local turn = step * w
+			d.sheet:SetRotation(turn)
+			d.sheetSpec:SetRotation(turn)
+			d.sheet2:SetRotation(turn - step)
+			d.sheetSpec2:SetRotation(turn - step)
 			d.mix = w
 			d.sheet2:SetVertexColor(d.tintR, d.tintG, d.tintB, w)
 			d.sheetSpec:SetVertexColor(1, 1, 1, 1 - w)
@@ -425,12 +434,11 @@ local function dialRotate(d, a)
 end
 
 -- The 3D sheets sharp at the size the dial is drawn (#5223: soft at 1440p).
--- A cell is CELL pixels: drawn larger than HD_AT pixels on screen (1440p, a
--- big arrow scale, 1080p at the game's own UI scale) the arrow takes the
--- sheets at twice the size, else the small ones (a big sheet drawn small
--- shimmers). Only the 3D style loads the big ones. Called when the arrow's
--- size or style changes or the screen's does, never per frame; a swap draws
--- the frames again (dialRotate).
+-- Use the larger sheet as soon as the small cell would stretch. At one
+-- pixel per texel or less keep the small one (the large one would shrink
+-- at least twofold and shimmer). Only the 3D style loads the big ones.
+-- Called when the arrow or screen changes size or the style changes,
+-- never per frame. A swap draws the frames again (dialRotate).
 local contexts = {
 	live = { ink = {}, glow = {}, key = "polestar", style = "3d" },
 	sandbox = { ink = {}, glow = {}, key = "polestar", style = "3d" },
@@ -439,7 +447,6 @@ local cur = contexts.live
 
 local dialSharp
 do
-	local HD_AT = GRID.CELL * 1.25
 	function dialSharp(d, skinPick)
 		local Theme = ns.Theme
 		local px = GRID.SPRITE * (Theme and Theme.PixelsPerUnit and Theme.PixelsPerUnit(d.dial) or 1)
@@ -451,7 +458,7 @@ do
 			d.baked3d = true
 			d.hd = false
 		else
-			local hd = d.style == "3d" and px > HD_AT
+			local hd = d.style == "3d" and px > GRID.CELL
 			d.hd = hd
 			d.baked3d = false
 			body = MEDIA .. (hd and "arrow3d-hd" or "arrow3d")
@@ -2136,9 +2143,20 @@ do
 		dialLayout(D, look, mode ~= "travel" or look.distance)
 		syncTimer()
 		mover:SetColorTexture(Nav.Wash("mover", contexts.live.ink))
+		local wasNear = D.near
 		local m = mode
 		mode = nil
 		if m then setMode(m) end
+		-- Re-tint immediately and wake stillness sampling so switching between
+		-- themes that share the same arrow style bucket (e.g. WoW Forever and
+		-- Blizzard, both "hearth") swaps dart art and edge tint without overlap
+		-- while standing still (#6404).
+		still.at = nil
+		if mode == "travel" then
+			D.near = wasNear
+			tint(RGB(wasNear and "arrowNear" or "arrow"))
+			D.near = nil
+		end
 	end
 
 	function Arrow:OnTheme()

@@ -38,8 +38,8 @@ return {
 	["north of {area:68}, Redridge"] = "{area:68}以北（赤脊山）",
 
 	-- Step 6: Reach level 17
-	["Reach level 17"] = "",
-	["Needs level 17 to pass 80; 100 at level 20."] = "",
+	["Reach level 17"] = "升到17级",
+	["Needs level 17 to pass 80; 100 at level 20."] = "角色达到17级，开锁技能才能超过80点。20级时可练到100点。",
 
 	-- Step 7: Pick the Buccaneer's Strongboxes until 100 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
 	-- {area:392} Ratchet · {spell:1804} Pick Lock
@@ -50,16 +50,16 @@ return {
 	["Pick the Practice Lockboxes until 100 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "开启练习用保险箱 至 100 · {area:68}以北（赤脊山） · 法术书中的{spell:1804}（默认 P 键）",
 
 	-- Step 9: Reach level 21
-	["Reach level 21"] = "",
-	["Needs level 21 to pass 100; 150 at level 30."] = "",
+	["Reach level 21"] = "升到21级",
+	["Needs level 21 to pass 100; 150 at level 30."] = "角色达到21级，开锁技能才能超过100点。30级时可练到150点。",
 
 	-- Step 10: Pick the Waterlogged Footlockers until 150 · Lake Everstill, Redridge · Pick Lock: Spellbook (P by default)
 	-- {area:68} Lake Everstill · {spell:1804} Pick Lock
 	-- plural, as words: Waterlogged Footlockers = {object:179487} Waterlogged Footlocker
-	["Pick the Waterlogged Footlockers until 150 · {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "",
-	["Underwater in the lake; deeper ones work from 110."] = "",
+	["Pick the Waterlogged Footlockers until 150 · {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "开启浸水的提箱，练到150点 · 赤脊山的{area:68} · 在法术书中找到{spell:1804}（默认按P键）",
+	["Underwater in the lake; deeper ones work from 110."] = "提箱在湖底。开锁技能达到110点后，就能开深水区的提箱。",
 	-- {area:68} Lake Everstill
-	["{area:68}, Redridge"] = "",
+	["{area:68}, Redridge"] = "赤脊山的{area:68}",
 
 	-- Step 11: Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
 	-- {area:414} Zoram Strand · {zone:1440} Ashenvale · {spell:1804} Pick Lock
@@ -70,8 +70,8 @@ return {
 	["{area:414} shore, {zone:1440}"] = "{area:414}海岸（{zone:1440}）",
 
 	-- Step 12: Reach level 31
-	["Reach level 31"] = "",
-	["Needs level 31 to pass 150; 225 at level 45."] = "",
+	["Reach level 31"] = "升到31级",
+	["Needs level 31 to pass 150; 225 at level 45."] = "角色达到31级，开锁技能才能超过150点。45级时可练到225点。",
 
 	-- Step 13: Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick Lock: Spellbook (P by default)
 	-- {area:338} Angor Fortress · {zone:1418} Badlands · {spell:1804} Pick Lock
@@ -80,8 +80,8 @@ return {
 	["From 175 Dented ones count too, a point each to 215."] = "从 175 起，也可以开启被砸过的箱子，每次涨一点，直到 215。",
 
 	-- Step 14: Reach level 46
-	["Reach level 46"] = "",
-	["Needs level 46 to pass 225; 300 at level 60."] = "",
+	["Reach level 46"] = "升到46级",
+	["Needs level 46 to pass 225; 300 at level 60."] = "角色达到46级，开锁技能才能超过225点。60级时可练到300点。",
 
 	-- Step 15: Pick the Dented Footlockers until 300 · The Slag Pit, Searing Gorge or Lost Rigger Cove, Tanaris · Pick Lock: Spellbook (P by default)
 	-- {area:1443} The Slag Pit · {zone:1427} Searing Gorge · {area:1336} Lost Rigger Cove · {zone:1446} Tanaris · {spell:1804} Pick Lock

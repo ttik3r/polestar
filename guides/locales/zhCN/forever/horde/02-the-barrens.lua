@@ -24,11 +24,11 @@ return {
 
 	-- Step 5: Far Watch Post
 	-- {area:814} Southfury River · {area:379} Far Watch Post · {zone:1413} The Barrens · {npc:3337} Kargal Battlescar · {quest:809} Ak'Zeloth · {npc:5810} Uzzek · {quest:924} The Demon Seed · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire
-	["Back west to the road and over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together. Orcs and Trolls: after taking {quest:924} from {quest:809}, grab a {item:4986} beside him (30-minute timer) for the {object:3525} north of the Crossroads."] = "",
+	["Back west to the road and over the {area:814} bridge: {area:379} sits just above it on the {zone:1413} side. {npc:3337}, {quest:809} and {npc:5810} stand together. Orcs and Trolls: after taking {quest:924} from {quest:809}, grab a {item:4986} beside him (30-minute timer) for the {object:3525} north of the Crossroads."] = "向西回到大路，过{area:814}上的桥。{area:379}就在{zone:1413}一侧的桥头上方。{npc:3337}、{quest:809}和{npc:5810}站在一起。兽人和巨魔从{quest:809}处接取{quest:924}后，在他身旁拿一块{item:4986}（有效期30分钟），带到十字路口北边的{object:3525}去。",
 	-- {quest:809} Ak'Zeloth · {npc:3337} Kargal Battlescar · {npc:3216} Neeru Fireblade · {zone:1454} Orgrimmar
 	["{quest:809}, beside {npc:3337}: from {npc:3216} in {zone:1454}"] = "{quest:809}，在{npc:3337}旁边：来自{zone:1454}的{npc:3216}",
 	-- {quest:809} Ak'Zeloth · {item:4986} Flawed Power Stone
-	["{quest:809}: grab a {item:4986} beside him"] = "",
+	["{quest:809}: grab a {item:4986} beside him"] = "{quest:809}：在他身旁拿一块{item:4986}",
 
 	-- Step 6: Far Watch Post
 	-- {zone:1454} Orgrimmar · {zone:1411} Durotar · {area:814} Southfury River · {npc:5810} Uzzek · {area:379} Far Watch Post
@@ -56,9 +56,9 @@ return {
 
 	-- Step 10: The Demon Seed
 	-- {area:384} Dreadmist Peak · {item:4986} Flawed Power Stone · {object:3525} Altar of Fire · {object:3524} Demon Seed (no name in this language: may be words)
-	["Head north from the Crossroads up onto {area:384} while your {item:4986} is active: fight through the Burning Blade cultists (10-14) to the {object:3525} at the top and destroy the {object:3524}."] = "",
+	["Head north from the Crossroads up onto {area:384} while your {item:4986} is active: fight through the Burning Blade cultists (10-14) to the {object:3525} at the top and destroy the {object:3524}."] = "趁{item:4986}还有效，从十字路口向北登上{area:384}，一路击杀火刃教徒（10-14级），到山顶的{object:3525}摧毁恶魔之种。",
 	-- {object:3525} Altar of Fire · {area:384} Dreadmist Peak
-	["{object:3525}, on {area:384}"] = "",
+	["{object:3525}, on {area:384}"] = "{object:3525}，在{area:384}上",
 
 	-- Step 11: Thun'grim Firegaze
 	-- {npc:5878} Thun'grim Firegaze · {area:392} Ratchet
@@ -80,11 +80,11 @@ return {
 	-- {npc:3429} Thork
 	["{npc:3429}'s supply crates"] = "{npc:3429}的补给箱",
 	-- plural, as words: Razormane Flesheaters = {npc:267308} Razormane Flesheater
-	["With your group: the supply crates sit at the camp's eastern end. Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand beside the crates."] = "和你的队伍一起：补给箱在营地东端。小心：钢鬃食肉者（{npc:267308}）和狂战士（18-19）是精英；它们站在箱子旁边。",
+	["With your group: the supply crates sit at the camp's eastern end. Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand beside the crates."] = "组队前往营地东端，补给箱就在那里。小心箱子旁的{npc:267308}和狂战士，都是 18-19 级的精英。",
 
 	-- Step 15: Far Watch Post: The Demon Seed
 	-- {quest:924} The Demon Seed · {npc:3521} Ak'Zeloth · {area:379} Far Watch Post
-	["Just east of the Razormane camp, hand {quest:924} back to {npc:3521} at {area:379}."] = "",
+	["Just east of the Razormane camp, hand {quest:924} back to {npc:3521} at {area:379}."] = "到钢鬃营地东边不远处的{area:379}，找{npc:3521}交还{quest:924}。",
 
 	-- Step 17: Telf Joolam
 	-- {npc:5900} Telf Joolam · {item:6636} Fire Sapta · {npc:5893} Minor Manifestation of Fire · {item:6655} Glowing Ember
@@ -104,7 +104,7 @@ return {
 
 	-- Step 23: Raptor Heads as you go
 	-- plural, as words: Raptor Heads = {item:5062} Raptor Head
-	["Raptor Heads as you go"] = "顺路收集迅猛龙头",
+	["Raptor Heads as you go"] = "顺路收集迅猛龙的头颅",
 	-- plural, as words: Sunscale Screechers = {npc:3255} Sunscale Screecher
 	["Sunscale raptors roam the plains north and east of the Crossroads, and about three in four drop a head: kill the ones you pass on the way. Careful: Sunscale Screechers call nearby allies within 30 yd once below 30% health."] = "赤鳞迅猛龙在十字路口北边和东边的平原上游荡，大约每四只中有三只掉落头颅：沿途遇到就击杀。小心：赤鳞尖啸龙生命值低于30%时，会呼叫30码内的同伴。",
 
@@ -178,7 +178,7 @@ return {
 	-- Step 39: The Barrens: kill these as you meet them
 	-- {npc:3389} Regthar Deathgate · {npc:3394} Barak Kodobane · {quest:4021} Counterattack! · {npc:9456} Warlord Krom'zar
 	-- plural, as words: Laden Mushrooms = {object:3640} Laden Mushroom · Kolkar Invaders = {npc:9524} Kolkar Invader
-	["The pools lie just north of {npc:3389}. Walk into the water to explore them; the Laden Mushrooms for Helbrim grow around them. Kill every Kolkar you pass for bracers. {npc:3394} stands in the Kolkar camp west of the pools.\nCareful: the Kolkar stand in packs around their camp west of the pools, and the Stormers cast from range: pull them one at a time from the edge. When anyone starts {npc:3389}'s {quest:4021}, Kolkar Invaders (16-17) and {npc:9456} (20, elite) charge his watch post: keep away from it until the attack is over."] = "水池就在{npc:3389}以北。走进水里探索它们；赫布瑞姆要的饱满的蘑菇（{object:3640}）长在周围。经过的每个科卡尔都杀掉，收集护腕。{npc:3394}站在水池以西的科卡尔营地里。\n小心：科卡尔成群站在水池以西的营地周围，风暴召唤者会远程施法：从边缘一次拉一只。当有人开始{npc:3389}的{quest:4021}时，科卡尔入侵者（{npc:9524}，16-17）和{npc:9456}（20，精英）会冲向他的哨所：攻击结束前离远点。",
+	["The pools lie just north of {npc:3389}. Walk into the water to explore them; the Laden Mushrooms for Helbrim grow around them. Kill every Kolkar you pass for bracers. {npc:3394} stands in the Kolkar camp west of the pools.\nCareful: the Kolkar stand in packs around their camp west of the pools, and the Stormers cast from range: pull them one at a time from the edge. When anyone starts {npc:3389}'s {quest:4021}, Kolkar Invaders (16-17) and {npc:9456} (20, elite) charge his watch post: keep away from it until the attack is over."] = "{npc:3389}以北就是水池。下水探索，顺便在池边采集赫布瑞姆要的{object:3640}。沿途击杀科卡尔，收集护腕。{npc:3394}就在水池以西的科卡尔营地里。\n小心，营地周围的科卡尔成群出没，风暴召唤者还会远程施法。先从外围一只只引过来打。有人在{npc:3389}处接取“{quest:4021}”后，{npc:9524}（16-17级）和{npc:9456}（20级精英）会冲向他的哨所。等进攻结束再靠近。",
 
 	-- Step 40: Regthar Deathgate
 	-- {npc:3389} Regthar Deathgate · {npc:3395} Verog the Dervish · {area:388} Stagnant Oasis
@@ -205,6 +205,8 @@ return {
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill
 	-- plural, as words: Razormane Flesheaters = {npc:267308} Razormane Flesheater
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:267307} (level 20 elite) needs a group of 3 and sits deep in the cave under {area:1699}, past the Razormane Flesheaters and Berserkers (18-19, elite). Skip it if you are alone."] = "这些是精英敌人，建议寻找其他玩家组队完成。{npc:267307}（20级精英）需要3人小队，它待在{area:1699}下方洞穴深处，要经过钢鬃食肉者和钢鬃狂暴者（18-19级，精英）。如果你是单人，就跳过。",
+	-- {area:1699} Thorn Hill
+	["{area:1699} cave"] = "",
 
 	-- Step 45: The Crossroads
 	-- {npc:3338} Sergra Darkthorn · {npc:3429} Thork · {npc:3449} Darsok Swiftdagger · {npc:3432} Mankrik · {npc:3448} Tonga Runetotem · {npc:3395} Verog the Dervish · {area:388} Stagnant Oasis · {area:383} Dry Hills · {quest:853} Apothecary Zamah · {zone:1456} Thunder Bluff
@@ -239,10 +241,10 @@ return {
 
 	-- Step 54: Finish the Raptor Heads
 	-- plural, as words: Raptor Heads = {item:5062} Raptor Head
-	["Finish the Raptor Heads"] = "收集完迅猛龙头",
+	["Finish the Raptor Heads"] = "收集完迅猛龙的头颅",
 	-- {quest:881} Echeyakee
 	-- plural, as words: Sunscale Screechers = {npc:3255} Sunscale Screecher
-	["Still short of twelve? Sunscale Screechers are thickest on the open plains just north of {quest:881}'s lair: finish there, then head back south-west to the Crossroads, keeping west of the Razormane camp."] = "还差十二个？日鳞尖啸者（{npc:3255}）在{quest:881}巢穴以北的开阔平原上最多：在那里补齐，然后向西南回到十字路口，保持在钢鬃营地以西。",
+	["Still short of twelve? Sunscale Screechers are thickest on the open plains just north of {quest:881}'s lair: finish there, then head back south-west to the Crossroads, keeping west of the Razormane camp."] = "还没集齐 12 个“迅猛龙的头颅”？{quest:881}巢穴正北的开阔平原上有很多{npc:3255}。在这里补齐，再从钢鬃营地西侧向西南返回十字路口。",
 
 	-- Step 55: The Crossroads
 	-- {npc:3464} Gazrog · {npc:3338} Sergra Darkthorn · {npc:3449} Darsok Swiftdagger · {npc:3429} Thork
@@ -277,7 +279,7 @@ return {
 	-- {item:15877} Shrine Bauble · {object:177785} Bauble Container
 	["{item:15877}, from a {object:177785} in the lake"] = "{item:15877}，来自湖中的{object:177785}",
 	-- {area:2362} Shrine of Remulos · {npc:11799} Tajarri
-	["At the {area:2362} terrace, beside {npc:11799}"] = "",
+	["At the {area:2362} terrace, beside {npc:11799}"] = "在{area:2362}的平台上，{npc:11799}身旁",
 	-- {npc:11799} Tajarri · {area:2362} Shrine of Remulos
 	["{npc:11799}, at the {area:2362}"] = "{npc:11799}，在{area:2362}",
 	-- {quest:30} Trial of the Sea Lion · {area:382} Sludge Fen · {area:287} Hillsbrad
@@ -304,7 +306,7 @@ return {
 	-- Step 63: Ratchet
 	-- {npc:3292} Brewmaster Drohn · {npc:3682} Vrang Wildgore · {area:378} Camp Taurajo
 	-- plural, as words: Stormsnouts = {npc:3240} Stormsnout
-	["{npc:3292}: tusks and kidneys below {npc:3682}'s camp, horn from Stormsnouts near {area:378}"] = "",
+	["{npc:3292}: tusks and kidneys below {npc:3682}'s camp, horn from Stormsnouts near {area:378}"] = "{npc:3292}：在{npc:3682}的营地下方收集獠牙和肾脏，去{area:378}附近击杀雷角蜥蜴取角",
 
 	-- Step 64: Ratchet
 	-- {npc:3442} Sputtervalve · {quest:1483} Ziz Fizziks · {area:1076} Webwinder Path
@@ -357,7 +359,7 @@ return {
 
 	-- Step 77: Wenikee Boltbucket
 	-- {area:382} Sludge Fen · {npc:9316} Wenikee Boltbucket
-	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "",
+	["North along the road from the Crossroads toward the {area:382}: {npc:9316} stands at her camp beside the road."] = "从十字路口沿路向北前往{area:382}，{npc:9316}就在路旁的营地里。",
 
 	-- Step 78: Ignition
 	-- {npc:3439} Wizzlecrank's Shredder · {area:382} Sludge Fen · {npc:3445} Supervisor Lugwizzle
@@ -382,16 +384,16 @@ return {
 
 	-- Step 83: Wenikee Boltbucket
 	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
-	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "",
+	["West from the mine to {npc:9316}'s camp, then west toward the {area:383} for {npc:261366} and {quest:876}."] = "从矿区向西回到{npc:9316}的营地，再向西前往{area:383}，找{npc:261366}和{quest:876}。",
 	-- {quest:3923} Rilli Greasygob · {zone:1454} Orgrimmar · {object:172958} Valley of Honor
 	["Keep it: {quest:3923} is in {zone:1454}'s {object:172958}, on the {zone:1454} trip at 20"] = "先留着：{quest:3923}在{zone:1454}的{object:172958}，20级去{zone:1454}时再做",
 
 	-- Step 84: Chen's Empty Keg: lions and plainstriders
 	-- {quest:821} Chen's Empty Keg
-	["{quest:821}: lions and plainstriders"] = "",
+	["{quest:821}: lions and plainstriders"] = "{quest:821}：草原狮和陆行鸟",
 	-- {npc:9316} Wenikee Boltbucket · {area:383} Dry Hills
 	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler · Ornery Plainstriders = {npc:3245} Ornery Plainstrider
-	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "",
+	["Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of {npc:9316} on the way to the {area:383}: gather the tusks and kidneys here."] = "从{npc:9316}处向西前往{area:383}，沿途的平原上有草原徘徊者（14-15级）和暴躁的平原陆行鸟（16-17级）出没。在这里收集獠牙和肾脏。",
 
 	-- Step 85: Walton
 	-- {npc:261366} Walton · {npc:3682} Vrang Wildgore
@@ -407,8 +409,7 @@ return {
 
 	-- Step 88: The Barrens: kill these as you meet them
 	-- {area:383} Dry Hills · {npc:261366} Walton · {quest:876} Serena Bloodfeather
-	-- was: ["North to the {area:383}: {quest:876} leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "向北前往{area:383}：{quest:876}带领西边山丘中的巫翼鹰身人。\n注意：进入的路会经过隐身的巫翼伏击者和一只巡逻的精英鹰身人。"
-	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "",
+	["West along the {area:383} ridge from {npc:261366}: {quest:876} (level 20) leads the Witchwing harpies in the hills to the west.\nCareful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols."] = "从{npc:261366}处沿{area:383}的山脊向西走。{quest:876}（20级）统领着西边山丘里的巫翼鹰身人。\n小心，进山的路上有潜行的巫翼伏击者，还有一只巡逻的精英鹰身人。",
 	-- {quest:865} Raptor Horns · {npc:3682} Vrang Wildgore
 	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
 	["{quest:865}, if still open: Sunscale Scytheclaws prowl among the lions below {npc:3682}'s camp"] = "如果 {quest:865} 还没完成：赤鳞镰爪龙就在{npc:3682}营地下方的狮群之间游荡",
@@ -447,10 +448,10 @@ return {
 	-- Step 96: Chen's Empty Keg: Stormsnouts
 	-- {quest:821} Chen's Empty Keg
 	-- plural, as words: Stormsnouts = {npc:3240} Stormsnout
-	["{quest:821}: Stormsnouts"] = "",
+	["{quest:821}: Stormsnouts"] = "{quest:821}：雷角蜥蜴",
 	-- {area:1700} Agama'gor · {area:378} Camp Taurajo · {item:4895} Thunder Lizard Horn
 	-- plural, as words: Stormsnouts = {npc:3240} Stormsnout
-	["Stormsnouts (18-19) roam the plains just west of {area:1700} and north of {area:378}: kill them for the {item:4895} on the way back north to the Crossroads."] = "",
+	["Stormsnouts (18-19) roam the plains just west of {area:1700} and north of {area:378}: kill them for the {item:4895} on the way back north to the Crossroads."] = "雷角蜥蜴（18-19级）在{area:1700}西边不远、{area:378}以北的平原上游荡。向北返回十字路口时，顺路击杀它们，收集{item:4895}。",
 
 	-- Step 97: The Crossroads
 	-- {area:458} Gold Road · {npc:3448} Tonga Runetotem · {npc:3432} Mankrik · {npc:3428} Korran · {item:5075} Blood Shard · {npc:3430} Mangletooth · {area:378} Camp Taurajo
@@ -465,8 +466,7 @@ return {
 
 	-- Step 98: Ishamuhale
 	-- {area:392} Ratchet · {quest:882} Ishamuhale · {item:10338} Fresh Zhevra Carcass · {object:147538} Dead Tree (no name in this language: may be words)
-	-- was: ["{quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, then use it at the {object:147538} north-west of {area:392}, north of the road to the Crossroads, and be ready when he arrives."] = "大型赤鳞迅猛龙{quest:882}只会被新鲜猎物吸引：先从斑马身上拾取{item:10338}，再到{area:392}西北方、通往十字路口的道路北边，在枯树旁使用，并准备迎战。"
-	["Head east from the Crossroads toward {area:392}. {quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, lay it at the {object:147538} north-west of {area:392}, north of the road, and be ready when he arrives."] = "",
+	["Head east from the Crossroads toward {area:392}. {quest:882}, a big Sunscale raptor, only comes to a fresh kill: loot a {item:10338} from a zhevra, lay it at the {object:147538} north-west of {area:392}, north of the road, and be ready when he arrives."] = "从十字路口向东前往{area:392}。大型赤鳞迅猛龙{quest:882}只会被刚杀死的猎物引来。击杀斑马拾取{item:10338}，放在{area:392}西北方、大路北侧的枯树旁，准备迎战。",
 	-- {item:10338} Fresh Zhevra Carcass
 	-- plural, as words: Zhevra Chargers = {npc:3426} Zhevra Charger
 	["{item:10338}, from any zhevra; Zhevra Chargers graze around the tree"] = "{item:10338}，任何斑马都可能掉落；冲锋斑马在树周围吃草",
@@ -475,14 +475,14 @@ return {
 
 	-- Step 99: Ratchet
 	-- {npc:3446} Mebok Mizzyrix · {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
-	["{npc:3446}: {object:19541} along the {area:1076} at the end of this guide"] = "",
+	["{npc:3446}: {object:19541} along the {area:1076} at the end of this guide"] = "{npc:3446}：本指南末尾沿{area:1076}收集{object:19541}",
 
 	-- Step 100: Brewmaster Drohn
 	-- {npc:3292} Brewmaster Drohn · {area:392} Ratchet · {zone:1413} The Barrens
-	["{npc:3292} stands beside the inn in {area:392}. Keep his next keg errand for the southern {zone:1413} in the next {zone:1413} guide."] = "",
+	["{npc:3292} stands beside the inn in {area:392}. Keep his next keg errand for the southern {zone:1413} in the next {zone:1413} guide."] = "{npc:3292}就在{area:392}的旅店旁。后续的酒桶任务先留着，下一篇{zone:1413}指南会带你到{zone:1413}南部完成。",
 	-- {npc:3292} Brewmaster Drohn · {item:4896} Kodo Liver · {item:4897} Thunderhawk Saliva Gland · {zone:1413} The Barrens
 	-- plural, as words: Lightning Glands = {item:4898} Lightning Gland
-	["{npc:3292}: Lightning Glands, {item:4896} and {item:4897} in southern {zone:1413}, next {zone:1413} guide"] = "",
+	["{npc:3292}: Lightning Glands, {item:4896} and {item:4897} in southern {zone:1413}, next {zone:1413} guide"] = "{npc:3292}：闪电腺、{item:4896}和{item:4897}都在{zone:1413}南部收集，见下一篇{zone:1413}指南",
 
 	-- Step 101: Northwatch Hold: kill these as you meet them
 	-- {area:385} Northwatch Hold
@@ -507,7 +507,7 @@ return {
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "飞往{area:1637}",
 	-- {area:1637} Orgrimmar · {npc:16227} Bragok · {area:392} Ratchet
-	["Train your level 20 ranks in {area:1637} now: fly from {npc:16227} in {area:392}, then hearth back to the Crossroads."] = "",
+	["Train your level 20 ranks in {area:1637} now: fly from {npc:16227} in {area:392}, then hearth back to the Crossroads."] = "现在到{area:392}找{npc:16227}飞往{area:1637}，学习20级技能，再用炉石回十字路口。",
 
 	-- Step 107: Orgrimmar
 	-- {npc:3354} Sorek · {object:172958} Valley of Honor · {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom
@@ -545,8 +545,7 @@ return {
 
 	-- Step 116: The Great Cat Spirit
 	-- {area:392} Ratchet · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:499} Cat Form · {spell:526} Cure Poison · {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind
-	-- was: ["Fly from the Crossroads to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and on to {area:392}."] = "从十字路口飞往{area:1638}，学习20级技能：{npc:3033}在{area:1639}。{spell:499}和{spell:526}随后在同一趟行程中于{zone:1450}学习，然后{npc:11798}会载你飞回这里，再飞往{area:392}。"
-	["Fly from {area:392} to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and you hearth to the Crossroads."] = "",
+	["Fly from {area:392} to {area:1638} and train your level 20 ranks: {npc:3033} is on {area:1639}. {spell:499} and {spell:526} follow in {zone:1450} on the same trip, then {npc:11798} flies you back here and you hearth to the Crossroads."] = "从{area:392}飞往{area:1638}，到{area:1639}找{npc:3033}学习20级技能。这趟还要去{zone:1450}学习{spell:499}和{spell:526}，然后让{npc:11798}载你飞回这里，再用炉石回十字路口。",
 
 	-- Step 117: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
@@ -569,7 +568,7 @@ return {
 
 	-- Step 124: Fly to Ratchet
 	-- {area:392} Ratchet · {npc:5901} Islen Waterseer
-	["Fly to {area:392} for {npc:5901} on the hill south of town, then hearth back to the Crossroads."] = "",
+	["Fly to {area:392} for {npc:5901} on the hill south of town, then hearth back to the Crossroads."] = "飞往{area:392}，去镇南的山丘上找{npc:5901}，再用炉石回十字路口。",
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454}飞行管理员",
 
@@ -579,7 +578,7 @@ return {
 
 	-- Step 126: The Crossroads
 	-- {area:392} Ratchet
-	["Back to the Crossroads (use your hearthstone if it is ready, or fly from {area:392})."] = "",
+	["Back to the Crossroads (use your hearthstone if it is ready, or fly from {area:392})."] = "返回十字路口。炉石可用就用炉石，也可以从{area:392}飞回去。",
 
 	-- Step 127: Gazrog
 	-- {npc:3464} Gazrog
@@ -719,17 +718,17 @@ return {
 	["{area:1076}: kill these as you meet them"] = "{area:1076}：沿途遇到就击杀",
 	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud · {object:19541} Deepmoss Eggs · {npc:3446} Mebok Mizzyrix
 	-- plural, as words: Grimtotem Brutes = {npc:11912} Grimtotem Brute · Deepmoss Creepers = {npc:4005} Deepmoss Creeper
-	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
+	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "从{area:2539}沿路向北，{npc:11858}和手下的恐怖图腾蛮兵守在拐弯处，深苔爬行者潜伏在小路两侧的蛛网中。顺路在蛛网间为{npc:3446}收集{object:19541}。",
 	-- {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
-	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "",
+	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "{object:19541}，沿{area:1076}东段收集，避开贝瑟莱斯",
 
 	-- Step 160: Webwinder Path: Deepmoss Venomspitters
 	-- {area:1076} Webwinder Path
 	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
-	["{area:1076}: Deepmoss Venomspitters"] = "",
+	["{area:1076}: Deepmoss Venomspitters"] = "{area:1076}：深苔毒蜘蛛",
 	-- {area:1076} Webwinder Path
 	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
-	["Work the Deepmoss Venomspitters along the eastern {area:1076} clear of Besseleth (21, elite) in the south-west web."] = "",
+	["Work the Deepmoss Venomspitters along the eastern {area:1076} clear of Besseleth (21, elite) in the south-west web."] = "沿{area:1076}东段击杀深苔毒蜘蛛，避开西南边蛛网里的贝瑟莱斯（21级精英）。",
 
 	-- Step 161: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {quest:1483} Ziz Fizziks · {area:461} Windshear Crag
@@ -771,7 +770,7 @@ return {
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["East along the road to {npc:4049} and {npc:11857}'s camp, on the way back out of Stonetalon."] = "离开石爪山脉的路上，沿道路向东到{npc:4049}和{npc:11857}的营地。",
 	-- {npc:4049} Seereth Stonebreak · {quest:1063} The Elder Crone · {zone:1456} Thunder Bluff
-	["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the {zone:1456} stop ahead"] = "",
+	["{npc:4049}: {quest:1063}, Magatha in {zone:1456}, on the {zone:1456} stop ahead"] = "{npc:4049}：把{quest:1063}交给{zone:1456}的玛加萨，稍后到{zone:1456}时再交",
 	-- {npc:11857} Makaba Flathoof · {npc:11864} Tammra Windfield · {area:460} Sun Rock Retreat · {zone:1413} The Barrens
 	["{npc:11857}: keep it, {npc:11864} at {area:460} in the {zone:1413} & Stonetalon guide"] = "{npc:11857}：先留着，{zone:1413}和石爪山脉指南中交给{area:460}的{npc:11864}",
 	-- {zone:1413} The Barrens · {area:1703} Mor'shan Rampart · {zone:1440} Ashenvale

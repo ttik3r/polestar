@@ -251,12 +251,29 @@ end
 -- Blackrock Spire's, though its one objective is placed outside it), or an
 -- objective takesGroup reads as a group's.
 local GROUP_KINDS = { dungeon = "dungeon", raid = "raid", ["group-elite"] = "group" }
+
+-- A quest can be on a dungeon's page because it starts inside, even though
+-- everything after accepting it is a placed event and hand-in in another zone.
+local function outdoorEvent(rec, pageQuest)
+	local start, finish = pageQuest and pageQuest.start, pageQuest and pageQuest.finish
+	if not (rec and rec.kind == "solo" and start and start.inside and finish
+		and finish.inside == false and finish.map and finish.x and finish.y) then return false end
+	local objectives = rec.objectives or {}
+	if #objectives == 0 then return false end
+	for _, o in ipairs(objectives) do
+		if o.type ~= "event" or o.map ~= finish.map or not (o.x and o.y) then return false end
+	end
+	return true
+end
+
 local function groupKind(q, rec)
 	local D = ns.Dungeons
 	local mark = D and D.QuestMark and D.QuestMark(q)
 	local d = mark and not mark.quest and not mark.breadcrumb and D.Get and D.Get(mark.key) or nil
 	local k = rec and GROUP_KINDS[rec.kind]
-	if not k and mark and not mark.quest and not mark.breadcrumb then k = (d and d.kind == "raid") and "raid" or "dungeon" end
+	if not k and mark and not mark.quest and not mark.breadcrumb and not outdoorEvent(rec, D.Quest and D.Quest(mark.key, q)) then
+		k = (d and d.kind == "raid") and "raid" or "dungeon"
+	end
 	if not k and takesGroup(q, rec) then k = "group" end
 	if not k then return nil end
 	return k, k ~= "group" and d and d.name or nil
@@ -412,7 +429,7 @@ local function questRow(q, from, p, details)
 		end
 		return D.InsideEntrance(kind, id)
 	end
-	local built = rec and Lookup.QuestStep(rec, from, { direct = true, inside = inside, entrances = inside and true or nil })
+	local built = rec and Lookup.QuestStep(rec, from, { direct = true, inLog = true, inside = inside, entrances = inside and true or nil })
 	for _, g in ipairs(built and built.goals or {}) do
 		if g.t ~= "accept" and g.t ~= "note" then
 			g.title = title
@@ -540,13 +557,13 @@ end
 
 ---------------------------------------------------------------------------
 -- Zone hints: the zone with the most quests this character can take now,
--- worked out over a few frames once per level (Codex quests: its side,
+-- worked out over a few frames once per level and faction (Codex quests: its side,
 -- race, class, a level from just above grey to HINT_ABOVE above, the
 -- prerequisites done, not done or held, a giver with a spawn), and the hub:
 -- the giver with the most others within HUB_YARDS.
 ---------------------------------------------------------------------------
 
-local hint = { level = nil, busy = false, zones = nil }
+local hint = { busy = false }
 
 local function greyLevel(level)
 	local Q = ns.QuestDB
@@ -600,11 +617,10 @@ local function takeable(q, p, grey)
 	return prereqsDone(q)
 end
 
--- Starts the scan for the character's level; on its end, plans again.
-local function scanHints()
+-- The scan spans frames. Only use its result for the level and side it read.
+local function scanHints(p)
 	local C = Codex()
-	local p = Lookup.PlayerInfo()
-	if hint.busy or hint.level == p.level or not (C and C.IsLoaded()) then return end
+	if hint.busy or not (C and C.IsLoaded()) then return end
 	hint.busy = true
 	local ids = {}
 	C.Each("quest", function(id) ids[#ids + 1] = id end)
@@ -628,7 +644,7 @@ local function scanHints()
 		end
 		k = stop + 1
 		if k <= #ids then return ns.After(0, slice) end
-		hint.zones, hint.level, hint.busy = zones, p.level, false
+		hint.zones, hint.level, hint.faction, hint.busy = zones, p.level, p.faction, false
 		Free.Plan(true)
 	end
 	-- Never inside the plan that asked: its end plans again.
@@ -816,12 +832,13 @@ function Free.Steps(from)
 		if r.place then placed = true break end
 	end
 	if not placed and ns.Get("free.hints") and not Free.Maxed() then
-		local h = hintStep(from)
+		local current = hint.level == p.level and hint.faction == p.faction
+		local h = current and hintStep(from)
 		if h then
 			steps[1] = h
 			info.hint = h.hint
-		elseif not hint.zones or hint.level ~= p.level then
-			scanHints()
+		elseif not current then
+			scanHints(p)
 		end
 	end
 	for i, r in ipairs(rows) do
@@ -922,7 +939,7 @@ local function signature()
 	local K, f = ns.Compat, saved()
 	local parts = { pick(), tostring(f.pin), tostring(ns.Compat.GetPlayerLevel and K.GetPlayerLevel() or ""),
 		tostring((ns.PlayerPoint() or {}).map), ns.Get("free.hints") and "h" or "", ns.Get("free.details") and "d" or "", tostring(hint.level),
-		tostring(ns.Get("free.group")) }
+		tostring(ns.Get("free.group")), tostring(K.GetPlayerFaction()), tostring(hint.faction) }
 	local P = ns.Party
 	local members = P and P.Members and IsInGroup and IsInGroup() and P.Members() or {}
 	for _, q in ipairs(heldQuests()) do
@@ -1125,6 +1142,7 @@ local function landed()
 end
 ns.RegisterEvent("PLAYER_CONTROL_GAINED", landed)
 -- A party member's quests (party sync): one sharing a group's quest lets it come first.
+ns.On("PLAYER_FACTION_CHANGED", changed)
 ns.On("PARTY_PROGRESS", changed)
 -- The skips (and their Undo) since the last plan, saved for the character
 -- now: a /reload's first plan has nothing else to read them from.

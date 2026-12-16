@@ -16,11 +16,11 @@ return {
 	-- {npc:4454} Fizzle Brassbolts · {quest:1137} News for Fizzle · {zone:1418} Badlands
 	["{npc:4454}: {quest:1137}, from Martek in the {zone:1418}"] = "{npc:4454}：{quest:1137}，来自 {zone:1418} 的马特克",
 	-- {npc:4630} Pozzik · {quest:1183} Goblin Sponsorship · {npc:2496} Baron Revilgaz · {area:35} Booty Bay
-	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "",
+	["{npc:4630}: {quest:1183}, from {npc:2496} in {area:35}"] = "将你在{area:35}从{npc:2496}处接到的“{quest:1183}”交给{npc:4630}",
 	-- {npc:4706} Razzeric · {npc:4630} Pozzik
 	["{npc:4706}, beside {npc:4630}"] = "{npc:4706}，在{npc:4630}旁边",
 	-- {npc:4706} Razzeric
-	["{npc:4706}: the shipping crate sits beside Goodsteel's crate outside Theramore, on the Un'Goro guide"] = "",
+	["{npc:4706}: the shipping crate sits beside Goodsteel's crate outside Theramore, on the Un'Goro guide"] = "{npc:4706}：货运箱就在塞拉摩城外古德斯迪尔的箱子旁，按安戈洛指南走时再去拿",
 
 	-- Step 4: Gadgetzan
 	-- {area:439} Shimmering Flats · {zone:1446} Tanaris · {area:976} Gadgetzan
@@ -30,7 +30,7 @@ return {
 	-- {quest:2864} Tran'rek · {quest:3362} Thistleshrub Valley · {area:976} Gadgetzan
 	["{quest:2864}: keep it, the {quest:3362} waits for the Un'Goro guide's {area:976} landing"] = "{quest:2864}：先留着，{quest:3362}等到安戈洛指南中你抵达{area:976}时再做",
 	-- {npc:7564} Marin Noggenfogger · {quest:3362} Thistleshrub Valley · {npc:5955} Tooga
-	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {quest:3362} right beside {npc:5955}"] = "",
+	["{npc:7564}: Dew Collectors (47-48) on the northern rim of {quest:3362} right beside {npc:5955}"] = "{npc:7564}：灌木露水收集者（47-48级）就在{quest:3362}北缘的{npc:5955}旁边",
 	-- {npc:7407} Chief Engineer Bilgewhizzle
 	["{npc:7407}, by the water tower"] = "{npc:7407}，在水塔旁",
 	-- {npc:7408} Spigot Operator Luglunket
@@ -38,28 +38,28 @@ return {
 	-- {npc:11758} Andi Lynn · {area:983} Dunemaul Compound
 	["{npc:11758}: keep it, the {area:983} waits for the same landing"] = "{npc:11758}：先留着，{area:983}同样等那时再去",
 	-- {npc:14743} Jhordy Lapforge · {quest:97536} Gnomish Garbage
-	["{npc:14743}: {quest:97536}, dump the crate five times across the desert"] = "",
+	["{npc:14743}: {quest:97536}, dump the crate five times across the desert"] = "{npc:14743}：接取“{quest:97536}”，在沙漠中找五处地方，分别倒出箱里的垃圾",
 	-- {npc:7763} Curgle Cranklehop · {quest:2944} The Super Snapper FX · {zone:1425} Hinterlands
-	["{npc:7763}: {quest:2944}, take Gammerita's photo on the {zone:1425} coast"] = "",
+	["{npc:7763}: {quest:2944}, take Gammerita's photo on the {zone:1425} coast"] = "{npc:7763}：接取“{quest:2944}”，去{zone:1425}海岸给加莫里塔拍照",
 	-- {npc:7763} Curgle Cranklehop · {area:702} Rut'theran Village
 	["{npc:7763}: his crate goes to {area:702}, later"] = "{npc:7763}：他的箱子之后送到{area:702}",
 
 	-- Step 5: The Super Egg-O-Matic
 	-- {item:8564} Hippogryph Egg · {zone:1444} Feralas · {object:142071} Egg-O-Matic · {area:976} Gadgetzan
-	["Drop the {item:8564} from {zone:1444} into the {object:142071} in the middle of {area:976}."] = "",
+	["Drop the {item:8564} from {zone:1444} into the {object:142071} in the middle of {area:976}."] = "把从{zone:1444}带来的{item:8564}放进{area:976}中央的{object:142071}。",
 	-- {object:142071} Egg-O-Matic
-	["{object:142071}, in the middle of town"] = "",
+	["{object:142071}, in the middle of town"] = "{object:142071}，在镇子中央",
 
 	-- Step 6: Gadgetzan
 	-- {area:978} Zul'Farrak · {quest:2864} Tran'rek · {npc:7407} Chief Engineer Bilgewhizzle · {quest:2768} Divino-matic Rod
-	["For your {area:978} run, later in this guide: {quest:2864} wants scarab shells, {npc:7407}, by the water tower, his {quest:2768} back, and Trenton Lighthammer Troll Temper from the Sandfury trolls."] = "为本指南稍后的{area:978}之行做准备：{quest:2864}要圣甲虫壳，水塔旁的{npc:7407}要回他的{quest:2768}，特伦顿·轻锤要沙怒巨魔的巨魔淬火剂。",
+	["For your {area:978} run, later in this guide: {quest:2864} wants scarab shells, {npc:7407}, by the water tower, his {quest:2768} back, and Trenton Lighthammer Troll Temper from the Sandfury trolls."] = "为本指南稍后的{area:978}之行做准备：{quest:2864}要完整的圣甲虫壳，水塔旁的{npc:7407}要回他的{quest:2768}，特伦顿·轻锤要沙怒巨魔的巨魔调和剂。",
 
 	-- Step 7: Steamwheedle Port
 	["Ride east across the dunes to the goblin harbour on the north-east coast."] = "向东骑过沙丘到东北海岸的地精港口热砂港。",
 	-- {npc:260405} Wharfmaster Steamfizzle
-	["{npc:260405}, on the pier"] = "",
+	["{npc:260405}, on the pier"] = "{npc:260405}，在码头上",
 	-- {npc:260857} Tazzik · {npc:220984} Fizbuz Mithril · {area:976} Gadgetzan
-	["{npc:260857}: for {npc:220984} in {area:976}"] = "",
+	["{npc:260857}: for {npc:220984} in {area:976}"] = "在{npc:260857}处接任务，去{area:976}交给{npc:220984}",
 	["The Wanted poster beside him"] = "他旁边的通缉布告",
 	-- {npc:7847} Caliph Scorpidsting · {area:976} Gadgetzan
 	["The same poster: {npc:7847} comes much later, after {area:976}"] = "同一张告示：{npc:7847}要很久以后才会出现，在{area:976}之后",
@@ -70,11 +70,11 @@ return {
 	-- {npc:7881} Stoley
 	["{npc:7881}, in the port's tavern; inside"] = "{npc:7881}，位于港口旅店内",
 	-- {npc:8579} Yeh'kinya · {zone:1444} Feralas · {zone:1448} Felwood
-	["{npc:8579}: the screechers live in {zone:1444}, on the {zone:1448} guide's {zone:1444} pass"] = "",
+	["{npc:8579}: the screechers live in {zone:1444}, on the {zone:1448} guide's {zone:1444} pass"] = "{npc:8579}：尖啸者在{zone:1444}，按{zone:1448}指南途经{zone:1444}时再做",
 
 	-- Step 8: Gnomish Garbage
 	-- {area:976} Gadgetzan
-	["On the ride west back toward {area:976}, stop five times out in the open desert, away from town and away from earlier dump sites."] = "",
+	["On the ride west back toward {area:976}, stop five times out in the open desert, away from town and away from earlier dump sites."] = "向西返回{area:976}的路上，在开阔的沙漠中停五次，每次都要远离城镇和之前倒过垃圾的地方。",
 
 	-- Step 9: Noonshade Ruins: kill these as you meet them
 	-- {area:1937} Noonshade Ruins
@@ -85,7 +85,7 @@ return {
 
 	-- Step 10: Gadgetzan
 	-- {npc:220984} Fizbuz Mithril · {npc:260857} Tazzik · {area:977} Steamwheedle Port
-	["{npc:220984}: confront {npc:260857} back at {area:977}"] = "",
+	["{npc:220984}: confront {npc:260857} back at {area:977}"] = "{npc:220984}：返回{area:977}，找{npc:260857}对质",
 
 	-- Step 11: Waterspring Field
 	-- {area:976} Gadgetzan · {npc:7847} Caliph Scorpidsting
@@ -106,7 +106,7 @@ return {
 	-- {area:35} Booty Bay · {zone:1425} Hinterlands
 	["\"Sea Wolf\" MacKinley in {area:35}: the route takes you there at the end of the {zone:1425} guide, keep it"] = "{area:35}的“海狼”马克基雷：路线会在{zone:1425}指南结束时前往那里，先保留任务",
 	-- {npc:260857} Tazzik · {zone:2548} Riverglades
-	["{npc:260857}'s follow-up goes back to the {zone:2548}: skip it."] = "",
+	["{npc:260857}'s follow-up goes back to the {zone:2548}: skip it."] = "{npc:260857}的后续任务要回{zone:2548}，跳过。",
 
 	-- Step 14: Ship Schedules
 	-- {item:9250} Ship Schedule · {npc:7882} Security Chief Bilgewhizzle
@@ -141,7 +141,7 @@ return {
 
 	-- Step 22: Tran'rek
 	-- {area:978} Zul'Farrak · {npc:7876} Tran'rek
-	["Your {area:978} scarab shells: {npc:7876}, on the north side of town."] = "{area:978}的圣甲虫壳：{npc:7876}，在镇子北侧。",
+	["Your {area:978} scarab shells: {npc:7876}, on the north side of town."] = "{area:978}的完整的圣甲虫壳：{npc:7876}，在镇子北侧。",
 
 	-- Step 23: Chief Engineer Bilgewhizzle
 	-- {quest:2768} Divino-matic Rod · {npc:7407} Chief Engineer Bilgewhizzle
@@ -153,32 +153,32 @@ return {
 
 	-- Step 25: Challenge of the Desert Wolf
 	-- {area:976} Gadgetzan · {npc:222856} Odd Totem
-	["Ride south-west out of {area:976} to the {npc:222856} at 43.0,41.3, take its challenge and run north-east to the second totem at 45.7,37.7."] = "",
-	["Reach Old Totem"] = "",
+	["Ride south-west out of {area:976} to the {npc:222856} at 43.0,41.3, take its challenge and run north-east to the second totem at 45.7,37.7."] = "从{area:976}往西南出城，前往（43.0,41.3）处的{npc:222856}，接受挑战后往东北跑，到达（45.7,37.7）处的第二座图腾。",
+	["Reach Old Totem"] = "抵达第二座怪异图腾",
 
 	-- Step 26: The Broken Pillar
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "{area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
-	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "挖掘营地在南面的{area:1938}。戴上{npc:7771}的探测头盔就能看见{quest:3161}的土堆。营地周围和西南通往食人魔的沙地上有很多这样的土堆。",
+	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm reveals the {quest:3161} mounds around the camp and south-west toward the ogres: when one mound is dug, the next appears nearby."] = "",
 	-- {npc:7771} Marvon Rivetseeker · {quest:3380} The Sunken Temple
 	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "向{npc:7771}交{quest:3380}，任务是从羽月要塞的安吉拉斯·月风那里接的",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {zone:1452} Winterspring
-	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "",
+	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "{npc:7771}：先留着任务。{item:10556}在{area:392}，按{zone:1452}指南途经那里时再拿，之后回这里交任务",
 
 	-- Step 27: Dunemaul Compound
 	-- {npc:12046} Gor'marok the Ravager
 	-- plural, as words: Dunemaul Ogres = {npc:5471} Dunemaul Ogre
-	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "",
+	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "向西南前往食人魔营地，只在南端打砂槌食人魔（45-46级）。营地里的砂槌蛮兵、砂槌执行者和{npc:12046}留到安戈洛指南再打。",
 	-- {item:278186} Brilliantly Polished Bangle
 	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}，任意砂槌食人魔掉落",
 
 	-- Step 28: Thistleshrub Dew Collectors
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
-	["Thistleshrub Dew Collectors"] = "",
+	["Thistleshrub Dew Collectors"] = "灌木露水收集者",
 	-- {quest:3362} Thistleshrub Valley · {item:8428} Laden Dew Gland
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
-	["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
+	["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "向西前往{quest:3362}北缘（28.2,62.9）附近，从外围逐个引出灌木露水收集者（47-48级）击杀，直到拿到{item:8428}。谷地深处的灌木塑根者（49-50级）留到安戈洛指南再打。",
 
 	-- Step 29: Tooga
 	-- {npc:5955} Tooga · {quest:3362} Thistleshrub Valley
@@ -203,86 +203,92 @@ return {
 
 	-- Step 33: Gadgetzan
 	-- {quest:2641} Sprinkle's Secret Ingredient · {item:8526} Violet Tragan · {zone:1425} Hinterlands
-	["{quest:2641}: {item:8526} in the {zone:1425} lake, next guide"] = "",
+	["{quest:2641}: {item:8526} in the {zone:1425} lake, next guide"] = "{quest:2641}：{item:8526}在{zone:1425}的湖里，下一篇指南再去采",
 
-	-- Step 34: Fly to Astranaar
-	-- {area:415} Astranaar
-	["Fly to {area:415}"] = "飞往{area:415}",
-	-- {area:415} Astranaar · {zone:1447} Azshara
-	["Fly north to {area:415} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "",
+	-- Step 34: Fly to Talrendis Point
+	-- {area:3137} Talrendis Point
+	["Fly to {area:3137}"] = "飞往{area:3137}",
+	-- {area:3137} Talrendis Point · {zone:1447} Azshara
+	["Fly north directly to {area:3137} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "{area:976}的飞行管理员",
 
-	-- Step 35: Into Azshara
+	-- Step 35: Fly to Astranaar
+	-- {area:415} Astranaar
+	["Fly to {area:415}"] = "飞往{area:415}",
+	-- {area:415} Astranaar · {zone:1447} Azshara
+	["Fly north to {area:415} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "向北飞往{area:415}，先做完{zone:1447}西南部的45-48级任务，再渡海去东部王国。",
+
+	-- Step 36: Into Azshara
 	-- {zone:1447} Azshara
 	["Into {zone:1447}"] = "进入{zone:1447}",
 	-- {area:415} Astranaar · {area:2358} Forest Song · {zone:1447} Azshara · {npc:11548} Loh'atu · {area:3137} Talrendis Point · {area:1235} Shadowsong Shrine
-	["From {area:415}, ride east along the road past {area:2358} into {zone:1447}: {npc:11548} stands at the border, and {area:3137} and {area:1235} lie just inside {zone:1447}'s south-west corner."] = "",
+	["From {area:415}, ride east along the road past {area:2358} into {zone:1447}: {npc:11548} stands at the border, and {area:3137} and {area:1235} lie just inside {zone:1447}'s south-west corner."] = "从{area:415}沿路向东，经过{area:2358}进入{zone:1447}。{npc:11548}就在边界上，越过边界就是{zone:1447}西南角的{area:3137}和{area:1235}。",
 	-- {area:1235} Shadowsong Shrine
 	["East along the road to {area:1235}"] = "沿道路向东前往{area:1235}",
 
-	-- Step 36: Shadowsong Shrine
+	-- Step 37: Shadowsong Shrine
 	-- {npc:11548} Loh'atu · {zone:1440} Ashenvale · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
-	["{npc:11548} stands on the {zone:1440} border; {area:1235} lies just east, south of {area:3137}."] = "",
+	["{npc:11548} stands on the {zone:1440} border; {area:1235} lies just east, south of {area:3137}."] = "{npc:11548}站在{zone:1440}边界上。往东走不远就是{area:1235}，位于{area:3137}以南。",
 
-	-- Step 38: Highborne ghosts
-	["Highborne ghosts"] = "",
+	-- Step 39: Highborne ghosts
+	["Highborne ghosts"] = "上层精灵的亡魂",
 	-- {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Highborne Apparitions = {npc:6116} Highborne Apparition
-	["The Highborne Apparitions (45-46) and Lichlings (46-47) haunt the ruins of {area:1235} just south-east of {area:3137}."] = "",
+	["The Highborne Apparitions (45-46) and Lichlings (46-47) haunt the ruins of {area:1235} just south-east of {area:3137}."] = "{area:3137}东南边不远处就是{area:1235}，废墟中游荡着上层精灵的幻影（45-46级）和上层精灵鬼巫（46-47级）。",
 
-	-- Step 39: Mosshoof Runners
+	-- Step 40: Mosshoof Runners
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["Mosshoof Runners"] = "苔蹄奔跑者",
 	-- {area:3137} Talrendis Point
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner · Mosshoof Stags = {npc:8760} Mosshoof Stag
-	["The Mosshoof Runners (45-47) graze the hills north-east of {area:3137}, on the way to the satyrs; stay south-west of the Mosshoof Stags (49-51) further north."] = "",
+	["The Mosshoof Runners (45-47) graze the hills north-east of {area:3137}, on the way to the satyrs; stay south-west of the Mosshoof Stags (49-51) further north."] = "去萨特营地的路上，{area:3137}东北方的山坡上有苔蹄奔跑者（45-47级）在吃草。再往北是苔蹄雄鹿（49-51级）的活动范围，留在它们的西南面。",
 
-	-- Step 40: Azshara: kill these as you meet them
+	-- Step 41: Azshara: kill these as you meet them
 	-- {zone:1447} Azshara
 	["{zone:1447}: kill these as you meet them"] = "{zone:1447}：沿途击杀以下目标",
 	-- {npc:222478} Sentinel Keldara Sunblade
-	["The Haldarr satyrs (45-47) hold the camp north-east of the shrine. {npc:222478} is held inside the satyrs' camp: free her and walk her out."] = "",
+	["The Haldarr satyrs (45-47) hold the camp north-east of the shrine. {npc:222478} is held inside the satyrs' camp: free her and walk her out."] = "哈达尔萨特（45-47级）占据了神殿东北方的营地。{npc:222478}被关在营地里，救出她并护送她离开。",
 	-- {npc:222478} Sentinel Keldara Sunblade
 	["{npc:222478}, in the camp"] = "{npc:222478}，在营地中",
 
-	-- Step 41: The western shore
+	-- Step 42: The western shore
 	["The western shore"] = "西海岸",
 	-- plural, as words: Spitelash Warriors = {npc:6190} Spitelash Warrior
-	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "",
+	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "恶鞭战士（46-47级）和恶鞭尖啸者（47-48级）盘踞在这一带的西南海岸，就在萨特营地的东北方。在这里打，避开北面的高级怪营地。",
 
-	-- Step 42: Talrendis Point
+	-- Step 43: Talrendis Point
 	-- {area:3137} Talrendis Point
-	["Ride back south-west to {area:3137}."] = "",
+	["Ride back south-west to {area:3137}."] = "向西南返回{area:3137}。",
 	-- {npc:239822} Commander Truesong · {quest:88809} Preserving Eldarath · {zone:1447} Azshara
-	["{npc:239822}: {quest:88809}, worked on the later {zone:1447} pass"] = "",
+	["{npc:239822}: {quest:88809}, worked on the later {zone:1447} pass"] = "{npc:239822}：接取“{quest:88809}”，下次来{zone:1447}时再做",
 	-- {npc:239822} Commander Truesong · {quest:88821} Making Contact · {npc:239831} Saria Fairmoon · {zone:1447} Azshara
-	["{npc:239822}: {quest:88821}, for {npc:239831} on the later {zone:1447} pass"] = "",
+	["{npc:239822}: {quest:88821}, for {npc:239831} on the later {zone:1447} pass"] = "{npc:239822}：接取“{quest:88821}”，下次来{zone:1447}时交给{npc:239831}",
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
-	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "",
+	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "{npc:239822}：接取“{quest:92345}”后先留着，按{zone:1448}指南到{zone:1457}时交给{npc:4217}",
 	-- {npc:240482} Berdun Cliffbrew · {quest:89013} Gettin' Buzzed · {zone:1447} Azshara
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
-	["{npc:240482}: {quest:89013}, Honey Wasps on the later {zone:1447} pass"] = "",
+	["{npc:240482}: {quest:89013}, Honey Wasps on the later {zone:1447} pass"] = "{npc:240482}：接取“{quest:89013}”，下次来{zone:1447}时再打采蜜黄蜂",
 
-	-- Step 44: Fly to Auberdine
+	-- Step 45: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "飞往{area:442}",
 	-- {area:3137} Talrendis Point · {area:442} Auberdine · {area:150} Menethil Harbor · {area:271} Southshore · {area:348} Aerie Peak
-	["Fly west from {area:3137} to {area:442} for the boat to {area:150}, then on to {area:271} and {area:348}."] = "",
+	["Fly west from {area:3137} to {area:442} for the boat to {area:150}, then on to {area:271} and {area:348}."] = "从{area:3137}向西飞往{area:442}，坐船到{area:150}，再依次前往{area:271}和{area:348}。",
 	-- {area:3137} Talrendis Point
 	["{area:3137} flight master"] = "{area:3137}的飞行管理员",
 
-	-- Step 45: Boat to Menethil Harbor
+	-- Step 46: Boat to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Boat to {area:150}"] = "乘船前往{area:150}",
 
-	-- Step 46: Fly to Southshore
+	-- Step 47: Fly to Southshore
 	-- {area:271} Southshore
 	["Fly to {area:271}"] = "飞往{area:271}",
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "{area:150}的飞行管理员",
 
-	-- Step 47: Southshore
+	-- Step 48: Southshore
 	-- {npc:3980} Raleigh the Devout
 	["{npc:3980} preaches by the inn."] = "{npc:3980}在旅店旁布道。",
 	-- {npc:3980} Raleigh the Devout
@@ -290,39 +296,37 @@ return {
 	-- {area:796} Scarlet Monastery
 	["Raleigh's next errand is in the {area:796}: skip it."] = "虔诚的莱雷恩的下一个差事在{area:796}：跳过。",
 
-	-- Step 48: Loremaster Dibbs
+	-- Step 49: Loremaster Dibbs
 	-- {npc:2277} Loremaster Dibbs · {area:271} Southshore
 	["{npc:2277} stands in {area:271}, by the inn."] = "{npc:2277}在{area:271}的旅店旁。",
 
-	-- Step 49: Orphan Matron Aria
+	-- Step 50: Orphan Matron Aria
 	-- {area:271} Southshore · {npc:34365} Orphan Matron Aria · {area:279} Dalaran · {area:1438} Nethergarde Keep · {zone:1427} Searing Gorge · {quest:96609} A Taste of Home · {npc:29049} Arille Azuregaze · {zone:1447} Azshara
-	["Ride north-west from {area:271} past the border to {npc:34365} outside {area:279}: her message goes to {area:1438}, where the {zone:1427} guide lands. Grab {quest:96609} from {npc:29049} right beside the walls for the Blood Elves in {zone:1447}."] = "",
+	["Ride north-west from {area:271} past the border to {npc:34365} outside {area:279}: her message goes to {area:1438}, where the {zone:1427} guide lands. Grab {quest:96609} from {npc:29049} right beside the walls for the Blood Elves in {zone:1447}."] = "从{area:271}向西北越过边界，前往{area:279}城外找{npc:34365}。她要你把口信捎到{area:1438}，按{zone:1427}指南走时会飞到那里。再找城墙边的{npc:29049}接取“{quest:96609}”，之后去{zone:1447}打血精灵。",
 	-- {npc:34365} Orphan Matron Aria · {quest:96797} The Orphan · {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep
-	["{npc:34365}: {quest:96797}, for {npc:266524} at {area:1438}"] = "",
+	["{npc:34365}: {quest:96797}, for {npc:266524} at {area:1438}"] = "{npc:34365}：接取“{quest:96797}”，交给{area:1438}的{npc:266524}",
 	-- {npc:29049} Arille Azuregaze · {quest:96609} A Taste of Home · {item:274966} Silvermoon Shimmerwine · {zone:1447} Azshara
-	["{npc:29049}: {quest:96609}, {item:274966} from {zone:1447}'s Blood Elves on 50-60/03-winterspring"] = "",
+	["{npc:29049}: {quest:96609}, {item:274966} from {zone:1447}'s Blood Elves on 50-60/03-winterspring"] = "{npc:29049}：接取“{quest:96609}”，到50-60级指南《冬泉谷》时，再去{zone:1447}打血精灵，获取{item:274966}",
 
-	-- Step 50: Hinterlands
+	-- Step 51: Hinterlands
 	-- {area:271} Southshore · {zone:1425} Hinterlands · {area:348} Aerie Peak
-	-- was: ["No flight path to {area:348} yet: ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "还没有{area:348}的飞行路线？从{area:271}沿路向东北骑进{zone:1425}；{area:348}就在边界另一边不远处。"
-	["Ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "",
+	["Ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "从{area:271}沿路向东北进入{zone:1425}，过了边界不远就是{area:348}。",
 
-	-- Step 51: Aerie Peak
+	-- Step 52: Aerie Peak
 	-- {npc:5635} Falstad Wildhammer · {quest:1450} Gryphon Master Talonaxe · {npc:7884} Fraggar Thundermantle · {npc:270054} Tove Redstone · {area:349} Wildhammer Keep
-	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "",
+	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "{npc:5635}在山顶接见来客，{quest:1450}负责照看狮鹫巢，{npc:7884}站在里面，{npc:270054}在{area:349}等你。",
 	-- {quest:1450} Gryphon Master Talonaxe
 	["{quest:1450}, inside"] = "{quest:1450}：在屋内",
 	-- {quest:1450} Gryphon Master Talonaxe · {quest:2988} Witherbark Cages · {area:355} The Altar of Zul
-	["{quest:1450}: {quest:2988}, opens {area:355}"] = "",
+	["{quest:1450}: {quest:2988}, opens {area:355}"] = "{quest:1450}：接取“{quest:2988}”，完成后可接到前往{area:355}的任务",
 	-- {npc:7884} Fraggar Thundermantle
 	["{npc:7884}, inside"] = "{npc:7884}：在屋内",
 	-- {quest:1450} Gryphon Master Talonaxe · {quest:86620} Fledgling Rescue · {area:348} Aerie Peak
-	-- was: ["{npc:5636}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "{npc:5636}：{quest:86620}，蛋在{area:348}东边不远处的山丘里"
-	["{quest:1450}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "",
+	["{quest:1450}: {quest:86620}, the eggs in the hills just east of {area:348}"] = "{quest:1450}：接取“{quest:86620}”，狮鹫蛋就在{area:348}东边不远处的山丘上",
 	-- {npc:270263} Farseer Maret Firetend · {quest:86616} Repurposed Totems · {area:355} The Altar of Zul
 	["{npc:270263}, just east of the aviary: {quest:86616}, from the {area:355}'s Soothsayers"] = "{npc:270263}，在狮鹫栖木东边不远处：{quest:86616}，来自{area:355}的占卜者",
 	-- {npc:270054} Tove Redstone · {area:349} Wildhammer Keep · {quest:86615} Treaty Obligations
-	["{npc:270054}, inside {area:349}: {quest:86615}"] = "",
+	["{npc:270054}, inside {area:349}: {quest:86615}"] = "在{area:349}里找{npc:270054}接取“{quest:86615}”",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Class trainer"] = "职业训练师",
@@ -356,6 +360,7 @@ return {
 	-- ["Take the boat from {area:442}'s dock to {area:702}; {npc:3838}, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village."] = "从{area:442}的码头乘船前往{area:702}；角鹰兽管理员{npc:3838}站在登陆点东边的高地上：上村子的途中学习飞行路线。",
 	-- ["Temple of the Moon"] = "月神殿",
 	-- ["The Wanted poster by {npc:7882}"] = "{npc:7882}旁的通缉布告",
+	-- ["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "挖掘营地在南面的{area:1938}。戴上{npc:7771}的探测头盔就能看见{quest:3161}的土堆。营地周围和西南通往食人魔的沙地上有很多这样的土堆。",
 	-- ["The little turtle {npc:5955} hides at the north end of the valley. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "小乌龟{npc:5955}躲在山谷北端。带他回家去找他妻子{npc:6015}，她在{area:977}东边不远处的水边：他走得慢，沙漠里的野兽会攻击他，保护好他。",
 	-- ["The little turtle {npc:5955} hides at the north end of the {quest:3362}: take him from the edge and leave the Thistleshrubs (48-50) alone. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "小乌龟{npc:5955}躲在{quest:3362}北端：从边缘把他带出来，别去惹灌木谷的蓟灌木怪（48-50级）。带他回家去找他妻子{npc:6015}，她在{area:977}东边不远处的水边：他走得慢，沙漠里的野兽会攻击他，保护好他。",
 	-- ["The little turtle {npc:5955} wanders the west edge of the {quest:3362}, most often where the arrow leads: take him from the edge and leave the Thistleshrubs (48-50) alone. Lead him home to his wife {npc:6015}, by the water just east of {area:977}: he walks slowly and the desert's beasts go for him, so keep him alive."] = "小乌龟{npc:5955}在{quest:3362}西缘游荡，大多在箭头指引处：从边缘把他带出来，别去惹灌木谷的蓟灌木怪（48-50级）。带他回家去找他妻子{npc:6015}，她在{area:977}东边不远处的水边：他走得慢，沙漠里的野兽会攻击他，保护好他。",

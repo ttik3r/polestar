@@ -167,7 +167,7 @@ return {
 	-- Step 24: The New Frontier, Darnassus
 	-- {quest:1123} Rabine Saturna · {npc:10878} Herald Moonstalker · {npc:3516} Arch Druid Fandral Staghelm · {npc:4217} Mathrengyl Bearwalker · {area:2361} Nighthaven · {zone:1450} Moonglade
 	-- was: ["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "可选：{quest:6762}任务链包含7个55至57级任务，总计奖励525塞纳里奥声望，60级仍可全额获取。{npc:10878}让你找{npc:3516}，后者让你找{npc:4217}，再由其引导你前往{zone:1450}的{area:2361}做{quest:6762}。"
-	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "",
+	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "可选：{quest:1123}的系列任务共7个，等级为55-57级，合计奖励525点塞纳里奥议会声望，60级仍给全额。{npc:10878}让你去找{npc:3516}，后者会让你去见{npc:4217}，再由他派你前往{zone:1450}的{area:2361}找{quest:1123}。",
 
 	-- Step 29: Rabine Saturna
 	-- {quest:1123} Rabine Saturna · {area:2361} Nighthaven · {npc:13220} Layo Starstrike · {area:3077} Valor's Rest · {zone:1451} Silithus
@@ -187,7 +187,7 @@ return {
 	-- {faction:609} Cenarion Circle · {zone:1414} Kalimdor · {npc:10739} Mulgris Deepriver · {zone:1422} Western Plaguelands · {area:2100} Maraudon · {quest:1123} Rabine Saturna · {item:18501} Felvine Shard · {area:2577} Dire Maul
 	["The {faction:609}'s other quests are spread over {zone:1414} and the Plaguelands. Forever pays them in full at any level: The Wildlife Suffers Too ({npc:10739}, {zone:1422}, levels 54 and 56) 75 and 75, Corruption of Earth and Seed ({area:2100}, level 51) 150. Shards of the Felvine ({quest:1123}, level 60, the {item:18501} from Alzzin in {area:2577}) pays 150 and its Reliquary 100 at any level."] = "{faction:609}的其他任务分布在{zone:1414}和瘟疫之地。无限在任何等级都提供全额奖励：“大自然的苦楚”（{npc:10739}，{zone:1422}，54和56级）分别奖励75和75点声望，“大地的污染”（{area:2100}，51级）奖励150点。“魔藤碎片”（{quest:1123}，60级，在{area:2577}从奥兹恩处取得{item:18501}）在任何等级都奖励150点声望，相关的“净化之匣”任务奖励100点。",
 	-- {zone:1422} Western Plaguelands · {area:2100} Maraudon · {area:2577} Dire Maul · {faction:609} Cenarion Circle
-	["The {zone:1422}, {area:2100} and {area:2577} quests all pay full {faction:609} reputation at any level in Forever."] = "",
+	["The {zone:1422}, {area:2100} and {area:2577} quests all pay full {faction:609} reputation at any level in Forever."] = "在无限服，无论角色等级多高，{zone:1422}、{area:2100}和{area:2577}的任务都给全额{faction:609}声望。",
 
 	-- Step 33: Encrypted Twilight Texts to Revered
 	-- {quest:8319} Encrypted Twilight Texts

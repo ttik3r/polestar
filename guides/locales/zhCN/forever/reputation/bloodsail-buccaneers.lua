@@ -26,7 +26,7 @@ return {
 	-- Step 3: Dressing the Part
 	-- {npc:2546} Fleet Master Firallon · {area:1757} Crimson Veil · {area:35} Booty Bay · {item:22746} Buccaneer's Uniform · {item:22742} Bloodsail Shirt
 	-- was: ["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out; take the quest and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "达到中立后，血帆船员就不会再攻击你。{npc:2546} 位于 {area:1757}，这是停泊在 {area:35} 南边的海盗船，他在中层甲板。游过去；现场接取并交还任务，获得 {item:22746}：内含 {item:22742}、腰带、长裤和靴子。"
-	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "",
+	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "血帆海盗声望达到中立后，船员就不会再攻击你。游到{area:35}南边停泊的海盗船{area:1757}上，在中层甲板找{npc:2546}交任务，当场领取{item:22746}，内含{item:22742}、血帆腰带、血帆短裤和血帆长靴。",
 	-- {npc:2546} Fleet Master Firallon · {item:22746} Buccaneer's Uniform
 	["{npc:2546}: the {item:22746}"] = "{npc:2546}：{item:22746}",
 

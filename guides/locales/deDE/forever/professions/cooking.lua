@@ -147,9 +147,9 @@ return {
 	-- {item:3730} Big Bear Meat
 	["Get 20 {item:3730}"] = "Besorge 20 {item:3730}",
 
-	-- Step 36: Buy Recipe: Big Bear Steak · Ulthaan or Super-Seller 680
-	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan · {npc:12246} Super-Seller 680
-	["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "Kaufe {item:3734} · {npc:3960} oder {npc:12246}",
+	-- Step 36: Buy Recipe: Big Bear Steak · Ulthaan
+	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan
+	["Buy {item:3734} · {npc:3960}"] = "",
 
 	-- Step 37: Use Recipe: Big Bear Steak
 	-- {item:3734} Recipe: Big Bear Steak
@@ -308,9 +308,9 @@ return {
 	-- {item:3731} Lion Meat
 	["Get 28 {item:3731}"] = "Besorge 28 {item:3731}",
 
-	-- Step 76: Buy Recipe: Hot Lion Chops · Zargh or Vendor-Tron 1000
-	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh · {npc:12245} Vendor-Tron 1000
-	["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "Kaufe {item:3735} · {npc:3489} oder {npc:12245}",
+	-- Step 76: Buy Recipe: Hot Lion Chops · Zargh
+	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh
+	["Buy {item:3735} · {npc:3489}"] = "",
 
 	-- Step 77: Use Recipe: Hot Lion Chops
 	-- {item:3735} Recipe: Hot Lion Chops
@@ -331,13 +331,13 @@ return {
 	-- Step 81: Get 55 Raptor Fleshes
 	["Get 55 Raptor Fleshes"] = "Besorge 55 Raptorfleisch",
 
-	-- Step 82: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
-	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2810}, {npc:4897}, {npc:734} oder {npc:12245}",
+	-- Step 82: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
+	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth
+	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "",
 
-	-- Step 83: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
-	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} oder {npc:12245}",
+	-- Step 83: Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist
+	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist
+	["Buy {item:12228} · {npc:2821}, {npc:4879} or {npc:1148}"] = "",
 
 	-- Step 84: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
@@ -512,6 +512,10 @@ return {
 	-- ["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "{skill:185} (Fachmann) lernst du bei {npc:8125} in {area:976} ({zone:1446}). Der Kochkunstlehrer in {zone:1454} schickt dich hin; erfordert Fertigkeit 225 und Stufe 35.",
 	-- ["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "{skill:185} (Fachmann) lernst du bei {npc:8125} in {area:976} ({zone:1446}). Der Kochkunstlehrer in {zone:1455} schickt dich hin; erfordert Fertigkeit 225 und Stufe 35.",
 	-- ["Buy and read {item:16072} (Expert {skill:185})"] = "Kaufe und lies {item:16072} ({skill:185}, Experte)",
+	-- ["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2810}, {npc:4897}, {npc:734} oder {npc:12245}",
+	-- ["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "Kaufe {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} oder {npc:12245}",
+	-- ["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "Kaufe {item:3734} · {npc:3960} oder {npc:12246}",
+	-- ["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "Kaufe {item:3735} · {npc:3489} oder {npc:12245}",
 	-- ["Catch about 50 {item:6291} here by fishing (see the {skill:356} guide)."] = "Fange hier etwa 50 {item:6291} beim Angeln (siehe den Leitfaden für {skill:356}).",
 	-- ["Catch about 68 {item:6361} here by fishing (see the {skill:356} guide)."] = "Fange hier etwa 68 {item:6361} beim Angeln (siehe den Leitfaden für {skill:356}).",
 	-- ["Coyote (54%), {npc:833} (51%) in {zone:1436}, or wherever the arrow points"] = "Kojote (54%), {npc:833} (51%) in {zone:1436}, oder wohin der Pfeil zeigt",

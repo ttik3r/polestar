@@ -21,9 +21,13 @@ return {
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "{npc:15351} : trois marques, 100",
 
-	-- Step 2: Arathi Basin
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
 	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Attaquer une base, c'est cliquer sur sa bannière jusqu'à ce qu'elle change : inutile de la tenir. Quatre marques en tout : une pour {npc:14984}, trois pour le général de brigade. L'équipement JcJ de Forever coûte aussi des Marques d'honneur en plus de l'honneur : décidez de ce que vous voulez avant de les rendre. Vous pouvez porter au plus 30 marques de {zone:1461} : rendez-les ou dépensez-les avant d'atteindre ce nombre.",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "Attaquez la bannière de la mine",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "Attaquez la bannière de la {area:3422}",
@@ -48,7 +52,8 @@ return {
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "Au niveau 60 et Amical, {npc:14983} demande à votre équipe de tenir quatre bases en même temps : 200 de réputation, une seule fois. Cela débloque {quest:8115} pour Exalté.",
-	["four bases held at once"] = "quatre bases tenues en même temps",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "La Ligue d'Arathor : Honoré",
@@ -80,7 +85,8 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "À Exalté, {npc:14983} demande à votre équipe de tenir les cinq bases en même temps. Cela rapporte 200 de réputation et le {item:20132}, seul moyen de l'obtenir.",
-	["all five bases held at once"] = "les cinq bases tenues en même temps",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
@@ -90,7 +96,7 @@ return {
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "{npc:15350} : trois marques, 100",
 
-	-- Step 12: Arathi Basin
+	-- Step 12: Arathi Basin (battleground)
 	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Attaquer une base, c'est cliquer sur sa bannière jusqu'à ce qu'elle change : inutile de la tenir. Quatre marques en tout : une pour {npc:15022}, trois pour le Porteguerre. L'équipement JcJ de Forever coûte aussi des Marques d'honneur en plus de l'honneur : décidez de ce que vous voulez avant de les rendre. Vous pouvez porter au plus 30 marques de {zone:1461} : rendez-les ou dépensez-les avant d'atteindre ce nombre.",
 	["Assault the Stables banner"] = "Attaquez la bannière des écuries",
@@ -151,6 +157,8 @@ return {
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15350} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Continuez à jouer au {zone:1461}. Pendant les week-ends de l'Appel aux armes du {zone:1461}, {npc:15350} des capitales prend trois Marques d'honneur du bassin d'Arathi contre un supplément de réputation.",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15351} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Continuez à jouer au {zone:1461}. Pendant les week-ends de l'Appel aux armes du {zone:1461}, {npc:15351} des capitales prend trois Marques d'honneur du bassin d'Arathi contre un supplément de réputation.",
 	-- ["Keep playing {zone:1461}; wins with many bases held pay the most."] = "Continuez à jouer {zone:1461} ; les victoires avec beaucoup de bases tenues rapportent le plus.",
+	-- ["all five bases held at once"] = "les cinq bases tenues en même temps",
+	-- ["four bases held at once"] = "quatre bases tenues en même temps",
 	-- ["{faction:509} fights for {zone:1461} from {area:320}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:509} se bat pour {zone:1461} depuis {area:320}. Sa réputation vient du champ de bataille : les ressources que votre équipe accumule la rapportent à tous, donc tenir plus de bases plus longtemps rapporte plus. Inscrivez-vous auprès de n'importe quel maître de guerre. L'atout Diplomate de l'Héritage de Forever augmente les gains de réputation.",
 	-- ["{faction:510} fight for {zone:1461} from {area:321}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:510} se battent pour {zone:1461} depuis {area:321}. Leur réputation vient du champ de bataille : les ressources que votre équipe accumule la rapportent à tous, donc tenir plus de bases plus longtemps rapporte plus. Inscrivez-vous auprès de n'importe quel maître de guerre. L'atout Diplomate de l'Héritage de Forever augmente les gains de réputation.",
 	-- ["{npc:14983}'s The Battle for {zone:1461}! (assault every base) and Control Four Bases / Control Five Bases are one-time quests; {npc:14984} beside him takes Arathi Resource Crates."] = "La bataille pour {zone:1461} ! de {npc:14983} (attaquer chaque base) et Contrôler quatre bases / Prendre cinq bases sont des quêtes uniques ; {npc:14984}, à côté de lui, prend les Caisses de ressources d'Arathi.",

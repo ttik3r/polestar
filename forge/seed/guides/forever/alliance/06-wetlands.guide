@@ -635,6 +635,12 @@ step Forest Song
   accept 1011
   accept 98417                        -- Maseara Autumnmoon: her husband's trail in Satyrnaar, on the way back from the lake
 
+step Talrendis Point
+  when !taxi "Talrendis Point"
+  zone Azshara
+  tip Follow the road east past the bridge into Azshara for the Talrendis Point flight path before heading south: it lets later Ashenvale and Azshara guides fly straight here instead of walking from Ratchet or running across Ashenvale.
+  getfp "Talrendis Point"
+
 # ---------------------------------------------------------------- The south-east
 
 step The Dor'Danil Barrow Den: kill these as you meet them
@@ -768,6 +774,7 @@ step Warsong border camp
   collect 279507 quest 86757.2 -- Curved Orcish Dagger, from Horde Scouts
 
 step Krolg
+  use 5462 @50.8,75.0 map 1440
   turnin 1045
   accept 1046
   complete 1046

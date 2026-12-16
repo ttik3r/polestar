@@ -68,6 +68,34 @@ fn riverglades_old_rot_chum_hand_in_waits_for_the_harpoon() {
 }
 
 #[test]
+fn scaring_shaky_loops_reach_the_northern_mistvale_spawns_5890() {
+	let file = "forever/horde/40-50/01-stranglethorn-vale.guide";
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let before = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap().replace("\r\n", "\n");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 5890).collect::<Vec<_>>() });
+	// Strip the two northern lines from seed first so the test verifies apply() inserts them on a fresh write and is idempotent on a second pass.
+	let northern_points = ["  goto 32.01,59.82 map 1434 era r 22", "  goto 33.60,62.23 map 1434 era r 22"];
+	let before = before.lines().filter(|l| !northern_points.contains(l)).collect::<Vec<_>>().join("\n") + "\n";
+	let mut tree = BTreeMap::from([(file.to_string(), before.clone())]);
+	let write = |tree: &mut BTreeMap<String, String>| apply(tree, &[file.into()], &HashSet::from([571, 606]), Some("Horde"), Records { places: None, guide_fixes: Some(&records) }, None);
+	let fixes = write(&mut tree);
+	assert!(fixes.iter().any(|r| r.state == "applied"), "{fixes:?}");
+	let after = tree[file].clone();
+	let step = after.split("\nstep ").find(|s| s.lines().next() == Some("Mistvale gorillas")).unwrap();
+	assert!(step.lines().any(|l| l.trim() == "loop"), "{step}");
+	for goal in ["collect 3862 quest 571 ", "collect 3919 quest 606.1 "] {
+		assert!(step.lines().any(|l| l.trim_start().starts_with(goal)), "{step}");
+	}
+	for point in northern_points {
+		assert_eq!(step.lines().filter(|l| *l == point).count(), 1, "{step}");
+	}
+	assert_eq!(after.lines().filter(|l| !northern_points.contains(l)).collect::<Vec<_>>(), before.lines().collect::<Vec<_>>());
+	write(&mut tree);
+	assert_eq!(tree[file], after);
+}
+
+#[test]
 fn report_2282_warns_at_arnak_and_lakota_even_when_the_writer_separates_their_steps() {
 	let old = format!("  tip Climb the path to the top of Darkcloud Pinnacle. {ESCORT}\n");
 	for (body, quests, tips) in [
@@ -149,4 +177,30 @@ fn riverglades_bounties_share_the_first_board_visit_in_both_routes() {
 		let rows = write(&mut tree);
 		assert_eq!(tree[&file], after, "{faction}: {rows:?}");
 	}
+}
+
+/// Northshire Abbey after Echo Ridge Mine: Marshal McBride's two follow-ups are taken right after his
+/// hand-in, and Brother Paxton's optional hand-in of the Nibbled-On Book comes after them (McBride once,
+/// not McBride, Paxton, McBride). The book's two earlier hand-ins at the Abbey stay where they are.
+#[test]
+fn northshire_abbey_takes_mcbrides_follow_ups_before_brother_paxton() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| {
+		r["at"]["goal"] == "accept" && (r["at"]["quest"] == 54 || r["at"]["quest"] == 96627)
+	}).collect::<Vec<_>>() });
+	let file = "forever/alliance/human/01-elwynn-forest.guide".to_string();
+	let before = std::fs::read_to_string(root.join("guides").join(&file)).unwrap().replace("\r\n", "\n");
+	let mut tree = BTreeMap::from([(file.clone(), before.clone())]);
+	apply(&mut tree, std::slice::from_ref(&file), &HashSet::from([21, 54, 96627, 91741]), Some("Alliance"), Records { places: None, guide_fixes: Some(&records) }, None);
+	let after = &tree[&file];
+	let goal = |l: &str| l.split("--").next().unwrap().trim().to_string();
+	let step = after.split("\nstep ").find(|s| s.lines().any(|l| goal(l) == "accept 54")).unwrap();
+	let order: Vec<String> = step.lines().map(goal).filter(|l| ["turnin 21", "accept 54", "accept 96627", "turnin 91741 optional"].contains(&l.as_str())).collect();
+	assert_eq!(order, ["turnin 21", "accept 54", "accept 96627", "turnin 91741 optional"], "McBride's hand-in, his two follow-ups, then Paxton");
+	let hand_ins = |text: &str| text.lines().filter(|l| goal(l) == "turnin 91741 optional").count();
+	assert_eq!(hand_ins(after), hand_ins(&before), "no hand-in of the book is added or lost");
+	let first_two = |text: &str| text.lines().enumerate().filter(|(_, l)| goal(l) == "turnin 91741 optional").map(|(n, _)| n).take(2).collect::<Vec<_>>();
+	assert_eq!(first_two(after), first_two(&before), "the two earlier Abbey hand-ins stay where they are");
+	assert_eq!(after.lines().count(), before.lines().count(), "lines move, none is added or dropped");
 }

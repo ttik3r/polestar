@@ -21,9 +21,13 @@ return {
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "{npc:15351}: üç mark, 100",
 
-	-- Step 2: Arathi Basin
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
 	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Bir üsse saldırmak, sancağı dönene kadar ona tıklamak demektir: üssü tutman gerekmez. Toplam dört mark: biri {npc:14984} için, üçü Brigadier General için. Forever'ın PvP ekipmanı da onurun yanında Mark of Honor ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:1461} mark taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "Mine sancağına saldır",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "{area:3422} sancağına saldır",
@@ -48,7 +52,8 @@ return {
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "60. seviyede ve Friendly olduğunda {npc:14983}, takımından aynı anda dört üssü tutmasını ister: bir kereliğine 200 itibar. Bu, Exalted için {quest:8115} görevini açar.",
-	["four bases held at once"] = "aynı anda dört üs tutuldu",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "League of Arathor itibarını Honored seviyesine çıkar",
@@ -80,7 +85,8 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "Exalted olunca {npc:14983}, takımından beş üssün hepsini aynı anda tutmasını ister. 200 itibar ve {item:20132} verir; onu almanın tek yolu budur.",
-	["all five bases held at once"] = "beş üssün hepsi aynı anda tutuldu",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
@@ -90,7 +96,7 @@ return {
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "{npc:15350}: üç mark, 100",
 
-	-- Step 12: Arathi Basin
+	-- Step 12: Arathi Basin (battleground)
 	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Bir üsse saldırmak, sancağı dönene kadar ona tıklamak demektir: üssü tutman gerekmez. Toplam dört mark: biri {npc:15022} için, üçü Warbringer için. Forever'ın PvP ekipmanı da onurun yanında Mark of Honor ister: teslim etmeden önce ne istediğine karar ver. En fazla 30 {zone:1461} mark taşıyabilirsin: o sayıya ulaşmadan teslim et ya da harca.",
 	["Assault the Stables banner"] = "Stables sancağına saldır",
@@ -144,4 +150,8 @@ return {
 	-- Step 20: Take Five Bases
 	-- {npc:15021} Deathmaster Dwire · {item:20131} Battle Tabard of the Defilers
 	["At Exalted, {npc:15021} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20131}, the only way to get it."] = "Exalted olunca {npc:15021}, takımından beş üssün hepsini aynı anda tutmasını ister. 200 itibar ve {item:20131} verir; onu almanın tek yolu budur.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["all five bases held at once"] = "beş üssün hepsi aynı anda tutuldu",
+	-- ["four bases held at once"] = "aynı anda dört üs tutuldu",
 }

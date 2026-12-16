@@ -115,9 +115,11 @@ return {
 	["{npc:16031}, in the Baron's room"] = "{npc:16031} в комнате Барона",
 	["she gives you her locket"] = "она отдает вам свой медальон",
 
-	-- Step 21: Lhara
+	-- Step 21: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "Для задания {quest:8947} нужно 20 {item:12810}. Его делают зачарователи, и он есть на аукционе; {npc:14846} продает его на ярмарке Новолуния, которая встает по очереди в зонах {zone:1429} и {zone:1412}: идите туда, где она сейчас.",
+	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
 
 	-- Step 23: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara

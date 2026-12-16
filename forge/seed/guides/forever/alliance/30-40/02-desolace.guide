@@ -49,6 +49,12 @@ step Maseara Autumnmoon
   zone Ashenvale
   accept 98418                        -- Maseara Autumnmoon: Shared Fury, at Xavian just west
 
+step Talrendis Point
+  when !taxi "Talrendis Point"
+  zone Azshara
+  tip Follow the road east past the bridge into Azshara for the Talrendis Point flight path before heading west: it saves a long trip across Ashenvale on the Azshara visit at 46+.
+  getfp "Talrendis Point"
+
 step Xavian: Branch of Cenarius & Shared Fury
   when turnedin 1021
   zone Ashenvale

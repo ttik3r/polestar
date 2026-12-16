@@ -160,7 +160,7 @@ return {
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "{area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
-	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Kazı kampı güneyde, {area:1938} yanındadır. {npc:7771}'in dedektör miğferi, kampın çevresindeki kumlarda ve güneybatıda ogre'lara doğru yoğun şekilde bulunan {quest:3161} höyüklerini gösterir.",
+	["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm reveals the {quest:3161} mounds around the camp and south-west toward the ogres: when one mound is dug, the next appears nearby."] = "",
 	-- {npc:7771} Marvon Rivetseeker · {quest:3380} The Sunken Temple
 	["{npc:7771}: {quest:3380}, from Angelas in Feathermoon"] = "{npc:7771}: {quest:3380}, Feathermoon'daki Angelas'tan",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {zone:1452} Winterspring
@@ -205,15 +205,21 @@ return {
 	-- {quest:2641} Sprinkle's Secret Ingredient · {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["{quest:2641}: {item:8526} in the {zone:1425} lake, next guide"] = "",
 
-	-- Step 34: Fly to Astranaar
+	-- Step 34: Fly to Talrendis Point
+	-- {area:3137} Talrendis Point
+	["Fly to {area:3137}"] = "",
+	-- {area:3137} Talrendis Point · {zone:1447} Azshara
+	["Fly north directly to {area:3137} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "",
+	-- {area:976} Gadgetzan
+	["{area:976} flight master"] = "{area:976} uçuş ustası",
+
+	-- Step 35: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "{area:415}'a uç",
 	-- {area:415} Astranaar · {zone:1447} Azshara
 	["Fly north to {area:415} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "",
-	-- {area:976} Gadgetzan
-	["{area:976} flight master"] = "{area:976} uçuş ustası",
 
-	-- Step 35: Into Azshara
+	-- Step 36: Into Azshara
 	-- {zone:1447} Azshara
 	["Into {zone:1447}"] = "{zone:1447}'ya giriş",
 	-- {area:415} Astranaar · {area:2358} Forest Song · {zone:1447} Azshara · {npc:11548} Loh'atu · {area:3137} Talrendis Point · {area:1235} Shadowsong Shrine
@@ -221,24 +227,24 @@ return {
 	-- {area:1235} Shadowsong Shrine
 	["East along the road to {area:1235}"] = "Yol boyunca doğuya, {area:1235}'a",
 
-	-- Step 36: Shadowsong Shrine
+	-- Step 37: Shadowsong Shrine
 	-- {npc:11548} Loh'atu · {zone:1440} Ashenvale · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	["{npc:11548} stands on the {zone:1440} border; {area:1235} lies just east, south of {area:3137}."] = "",
 
-	-- Step 38: Highborne ghosts
+	-- Step 39: Highborne ghosts
 	["Highborne ghosts"] = "",
 	-- {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Highborne Apparitions = {npc:6116} Highborne Apparition
 	["The Highborne Apparitions (45-46) and Lichlings (46-47) haunt the ruins of {area:1235} just south-east of {area:3137}."] = "",
 
-	-- Step 39: Mosshoof Runners
+	-- Step 40: Mosshoof Runners
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["Mosshoof Runners"] = "Mosshoof Runners",
 	-- {area:3137} Talrendis Point
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner · Mosshoof Stags = {npc:8760} Mosshoof Stag
 	["The Mosshoof Runners (45-47) graze the hills north-east of {area:3137}, on the way to the satyrs; stay south-west of the Mosshoof Stags (49-51) further north."] = "",
 
-	-- Step 40: Azshara: kill these as you meet them
+	-- Step 41: Azshara: kill these as you meet them
 	-- {zone:1447} Azshara
 	["{zone:1447}: kill these as you meet them"] = "{zone:1447}: bunları karşına çıktıkça öldür",
 	-- {npc:222478} Sentinel Keldara Sunblade
@@ -246,12 +252,12 @@ return {
 	-- {npc:222478} Sentinel Keldara Sunblade
 	["{npc:222478}, in the camp"] = "{npc:222478}, kampta",
 
-	-- Step 41: The western shore
+	-- Step 42: The western shore
 	["The western shore"] = "Batı kıyısı",
 	-- plural, as words: Spitelash Warriors = {npc:6190} Spitelash Warrior
 	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "",
 
-	-- Step 42: Talrendis Point
+	-- Step 43: Talrendis Point
 	-- {area:3137} Talrendis Point
 	["Ride back south-west to {area:3137}."] = "",
 	-- {npc:239822} Commander Truesong · {quest:88809} Preserving Eldarath · {zone:1447} Azshara
@@ -264,7 +270,7 @@ return {
 	-- plural, as words: Honey Wasps = {npc:236028} Honey Wasp
 	["{npc:240482}: {quest:89013}, Honey Wasps on the later {zone:1447} pass"] = "",
 
-	-- Step 44: Fly to Auberdine
+	-- Step 45: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "{area:442}'e uç",
 	-- {area:3137} Talrendis Point · {area:442} Auberdine · {area:150} Menethil Harbor · {area:271} Southshore · {area:348} Aerie Peak
@@ -272,17 +278,17 @@ return {
 	-- {area:3137} Talrendis Point
 	["{area:3137} flight master"] = "",
 
-	-- Step 45: Boat to Menethil Harbor
+	-- Step 46: Boat to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Boat to {area:150}"] = "{area:150}'a giden gemi",
 
-	-- Step 46: Fly to Southshore
+	-- Step 47: Fly to Southshore
 	-- {area:271} Southshore
 	["Fly to {area:271}"] = "{area:271}'a uç",
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "{area:150} uçuş ustası",
 
-	-- Step 47: Southshore
+	-- Step 48: Southshore
 	-- {npc:3980} Raleigh the Devout
 	["{npc:3980} preaches by the inn."] = "{npc:3980} hanın yanında vaaz veriyor.",
 	-- {npc:3980} Raleigh the Devout
@@ -290,11 +296,11 @@ return {
 	-- {area:796} Scarlet Monastery
 	["Raleigh's next errand is in the {area:796}: skip it."] = "Raleigh'nin sonraki görevi {area:796}'de: atla.",
 
-	-- Step 48: Loremaster Dibbs
+	-- Step 49: Loremaster Dibbs
 	-- {npc:2277} Loremaster Dibbs · {area:271} Southshore
 	["{npc:2277} stands in {area:271}, by the inn."] = "{npc:2277} {area:271}'da, hanın yanında durur.",
 
-	-- Step 49: Orphan Matron Aria
+	-- Step 50: Orphan Matron Aria
 	-- {area:271} Southshore · {npc:34365} Orphan Matron Aria · {area:279} Dalaran · {area:1438} Nethergarde Keep · {zone:1427} Searing Gorge · {quest:96609} A Taste of Home · {npc:29049} Arille Azuregaze · {zone:1447} Azshara
 	["Ride north-west from {area:271} past the border to {npc:34365} outside {area:279}: her message goes to {area:1438}, where the {zone:1427} guide lands. Grab {quest:96609} from {npc:29049} right beside the walls for the Blood Elves in {zone:1447}."] = "",
 	-- {npc:34365} Orphan Matron Aria · {quest:96797} The Orphan · {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep
@@ -302,12 +308,12 @@ return {
 	-- {npc:29049} Arille Azuregaze · {quest:96609} A Taste of Home · {item:274966} Silvermoon Shimmerwine · {zone:1447} Azshara
 	["{npc:29049}: {quest:96609}, {item:274966} from {zone:1447}'s Blood Elves on 50-60/03-winterspring"] = "",
 
-	-- Step 50: Hinterlands
+	-- Step 51: Hinterlands
 	-- {area:271} Southshore · {zone:1425} Hinterlands · {area:348} Aerie Peak
 	-- was: ["No flight path to {area:348} yet: ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "Henüz {area:348} uçuş noktan yok: {area:271}'dan kuzeydoğuya çıkan yoldan {zone:1425} bölgesine git; {area:348} sınırın hemen ötesinde."
 	["Ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "",
 
-	-- Step 51: Aerie Peak
+	-- Step 52: Aerie Peak
 	-- {npc:5635} Falstad Wildhammer · {quest:1450} Gryphon Master Talonaxe · {npc:7884} Fraggar Thundermantle · {npc:270054} Tove Redstone · {area:349} Wildhammer Keep
 	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "",
 	-- {quest:1450} Gryphon Master Talonaxe
@@ -333,6 +339,7 @@ return {
 	-- ["Step through the portal into {zone:1457}. The Temple of the Moon is in the south of the city."] = "Portaldan geçip {zone:1457}'a gir. Temple of the Moon şehrin güneyinde.",
 	-- ["Take the boat from {area:442}'s dock to {area:702}; {npc:3838}, the hippogryph master, stands on the rise just east of the landing: learn the flight path on the way up to the village."] = "{area:442} iskelesinden gemiyle {area:702}'e git; hipogrif ustası {npc:3838} iskelenin hemen doğusundaki yükseltide duruyor: köye çıkarken uçuş noktasını öğren.",
 	-- ["Temple of the Moon"] = "Temple of the Moon",
+	-- ["The dig camp is at the {area:1938}, to the south. {npc:7771}'s detector helm shows the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "Kazı kampı güneyde, {area:1938} yanındadır. {npc:7771}'in dedektör miğferi, kampın çevresindeki kumlarda ve güneybatıda ogre'lara doğru yoğun şekilde bulunan {quest:3161} höyüklerini gösterir.",
 	-- ["grind on {npc:5471}, at the compound's south end"] = "yerleşkenin güney ucunda {npc:5471} keserek XP topla",
 	-- ["the book on her table"] = "masasındaki kitap",
 	-- ["the soil comes from {zone:1449}, later"] = "toprak daha sonra {zone:1449}'dan gelecek",

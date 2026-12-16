@@ -977,6 +977,23 @@
 			}
 		},
 		{
+			"id": "mulgore--stonetalon-mountains-north-trail",
+			"source": "The trail north of the pass (#6498). In recordings, 25 people crossed into Stonetalon here and 42 returned. A walk crosses from world -257.2,-28 to -252,-98.3, a straight walk both ways on the walking maps. The Mulgore end is just north of its Era frame.",
+			"a": {
+				"map": 1412,
+				"x": 40.41,
+				"y": -0.46,
+				"offMap": true,
+				"radius": 15
+			},
+			"b": {
+				"map": 1442,
+				"x": 68.48,
+				"y": 97.31,
+				"radius": 15
+			}
+		},
+		{
 			"id": "swamp-of-sorrows--blasted-lands-misty-reed-strand",
 			"source": "The west end of the Misty Reed Strand, where the walking maps' zone field turns from the Swamp of Sorrows to the Blasted Lands along the shore (sampled every 20 yd: the border runs north-south about 25-40 yd east of the Marsh Flesheaters' spot, Swamp of Sorrows 62.00,83.30); the ends are its two sides on the strand (world -10894.6,-3700.1 in the Swamp; -10894.5,-3639.9 on the Blasted Lands side, #4515)",
 			"a": {
@@ -1409,6 +1426,22 @@
 			"z": { "min": 1100, "max": 1300 },
 			"subzone": 16630,
 			"note": "The Shrine of Akir portal reaches the spires, and the terrace portal returns to Valanaar (#1766, #1674). The live-frame box covers both spire platforms. Sampled floors in the shipped walking maps are 1143–1230 yd there and below 1000 yd on the mainland under them. The spires' heightless guide objectives are above the mainland."
+		},
+		{
+			"id": "misty-reed-strand-coast",
+			"name": "Misty Reed Strand",
+			"map": 1419,
+			"box": { "x1": 70.0, "y1": 0.0, "x2": 100.0, "y2": 26.5 },
+			"note": "The coastal strip on the Swamp of Sorrows side east of Nethergarde Keep's cliffs: the walking maps tag these shores as Blasted Lands (1419), including the Blasted Lands end of swamp-of-sorrows--blasted-lands-misty-reed-strand (71.59, 14.68; #4515), while cliffs cut them off from mainland Blasted Lands. Isolating the strip keeps swamp-side routes walking across the beach while overland travel from Nethergarde Keep and Serpent's Coil uses the road pass near Stonard (#6481, #6444)."
+		},
+		{
+			"id": "xylems-tower",
+			"name": "Xylem's Tower",
+			"map": 1447,
+			"box": { "x1": 25.8, "y1": 39.2, "x2": 30.2, "y2": 46.6 },
+			"z": { "min": 200, "max": 350 },
+			"target": true,
+			"note": "Archmage Xylem's tower plateau on the cliff in Azshara: Nyrill's portal down (26.47,46.27, z 227.4), Sanath Lim-yo's landing (26.33,46.25, z 227.3), Coral Moongale (29.65,41.37, z 275.6), Archmage Xylem (29.25,40.21, z 304.8), Rayan Dawnrisen (30.01,40.18, z 304.9), and Joy Ar'nareth (30.02,40.14, z 304.9) stand on the plateau above z 200, while Sanath Lim-yo's camp (28.11,50.09, z 121.1) and surrounding cliff-foot spawns sit outside or below z 174. Reached only via Sanath Lim-yo's teleport and left via Nyrill's, so ground travel cannot walk up the cliff to Nyrill; heightless targets in the plateau box still resolve to the plateau while cliff-foot points stay in Azshara (#5879)."
 		}
 	]
 }

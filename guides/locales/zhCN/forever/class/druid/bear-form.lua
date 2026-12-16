@@ -69,7 +69,7 @@ return {
 	-- {area:279} Dalaran
 	["Skyboat from {area:279}"] = "从{area:279}乘天空飞船",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
-	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "去{zone:2521}学习{spell:5487}。在{area:279}北侧搭乘天空飞船。",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "乘天空飞船前往{zone:2521}",
 
@@ -77,7 +77,7 @@ return {
 	-- {zone:1456} Thunder Bluff
 	["Skyboat from {zone:1456}"] = "从{zone:1456}乘天空飞船",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "去{zone:2521}学习{spell:5487}。在{zone:1456}以北、{area:17045}南边的悬崖上搭乘天空飞船。",
 
 	-- Step 22: Lotheluum Starbreeze
 	-- {npc:252359} Lotheluum Starbreeze · {area:16638} Valanaar
@@ -111,7 +111,7 @@ return {
 	-- {area:279} Dalaran
 	["Skycutter to {area:279}"] = "乘天空快船前往{area:279}",
 	-- {npc:270459} Alfina Nightgaze · {area:279} Dalaran · {zone:2521} Zephras Isle · {area:16638} Valanaar
-	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "",
+	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "{npc:270459}在{area:279}西边的天裔传送门旁等你，从{zone:2521}出发的天空快艇就在那里降落。到{area:16638}东南边的码头高塔登船。沿小路穿过{area:16638}，别从悬崖上跳下去。",
 
 	-- Step 29: Child of Nature
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:2521} Zephras Isle · {npc:2543} Archmage Ansirem Runeweaver

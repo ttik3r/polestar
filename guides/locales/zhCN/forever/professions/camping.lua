@@ -25,9 +25,9 @@ return {
 
 	-- Step 3: Buy Flint and Tinder
 	-- {item:4471} Flint and Tinder
-	["Buy {item:4471}"] = "",
+	["Buy {item:4471}"] = "购买{item:4471}",
 	-- plural, as words: Basic Campfire Kits = {item:279981} Basic Campfire Kit
-	["A tool in your bags for Basic Campfire Kits."] = "",
+	["A tool in your bags for Basic Campfire Kits."] = "制作基础营火工具包时，背包里要有这件工具。",
 
 	-- Step 4: Craft 5 Basic Campfire Kits
 	-- plural, as words: Basic Campfire Kits = {item:279981} Basic Campfire Kit
@@ -83,8 +83,8 @@ return {
 
 	-- Step 15: Get 1 Strange Dust
 	-- {item:10940} Strange Dust
-	["Get 1 {item:10940}"] = "",
-	["Limited stock: vendor, disenchanting or Auction House."] = "",
+	["Get 1 {item:10940}"] = "获取1份{item:10940}",
+	["Limited stock: vendor, disenchanting or Auction House."] = "商人限量出售，也可通过分解装备获得，或去拍卖行购买。",
 
 	-- Step 16: Craft 1 Enchanted Lute
 	-- {item:279976} Enchanted Lute
@@ -102,9 +102,9 @@ return {
 
 	-- Step 19: Get 1 Copper Tube
 	-- {item:4361} Copper Tube
-	["Get 1 {item:4361}"] = "",
+	["Get 1 {item:4361}"] = "获取1根{item:4361}",
 	-- {skill:202} Engineering
-	["Limited stock: vendors, {skill:202} 50, Auction House."] = "",
+	["Limited stock: vendors, {skill:202} 50, Auction House."] = "商人限量出售。{skill:202}达到50点可自行制作，也可去拍卖行购买。",
 
 	-- Step 20: Craft 1 Reagent Bot
 	-- {item:279950} Reagent Bot
@@ -126,7 +126,7 @@ return {
 
 	-- Step 24: Learn Faction Banner
 	-- {spell:1263425} Faction Banner
-	["Learn {spell:1263425}"] = "",
+	["Learn {spell:1263425}"] = "学习{spell:1263425}",
 	-- {skill:197} Tailoring
 	["A camp item: needs {skill:197} skill 20."] = "露营物品，需要{skill:197}达到 20 点。",
 
@@ -144,7 +144,7 @@ return {
 
 	-- Step 28: Craft 1 Faction Banner
 	-- {item:279973} Faction Banner
-	["Craft 1 {item:279973}"] = "",
+	["Craft 1 {item:279973}"] = "制作1面{item:279973}",
 
 	-- Step 29: Craft 1 Faction Banner
 	-- {item:279972} Faction Banner
@@ -252,7 +252,7 @@ return {
 
 	-- Step 56: Place your Faction Banner by the campfire
 	-- {item:279973} Faction Banner
-	["Place your {item:279973} by the campfire"] = "",
+	["Place your {item:279973} by the campfire"] = "把{item:279973}插在营火旁",
 
 	-- Step 57: Place your Faction Banner by the campfire
 	-- {item:279972} Faction Banner

@@ -62,16 +62,16 @@ return {
 
 	-- Step 10: Return to Menara Voidrender
 	-- {npc:6266} Menara Voidrender
-	["Return to {npc:6266}"] = "",
+	["Return to {npc:6266}"] = "回去找{npc:6266}",
 	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "带着净化后的宝珠，回到{area:392}上方的高塔里找{npc:6266}。",
 
 	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
 	-- {item:15108} Orb of Dar'Orahil
 	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "带着净化后的宝珠返回 {area:392} 上方高塔中的 {npc:6266} 处。如果走的是地狱猎犬路线，接受她的最后一个任务，留在她身旁等她完成 {item:15108}（不要攻击她：任务日志将其描述为击杀），再与她交谈，选择副手宝珠或法杖。"
-	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "如果选了地狱犬路线，就接下她的最后一个任务，在旁边等她做完{item:15108}。虽然任务日志写着要击杀她，但千万别动手。完成后再与她交谈，从副手宝珠和法杖中任选一件。",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "在 {npc:6266} 旁等待她制作宝珠",
 

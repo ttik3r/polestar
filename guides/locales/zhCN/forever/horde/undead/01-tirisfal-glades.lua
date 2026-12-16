@@ -145,7 +145,7 @@ return {
 	-- Step 25: Dry Branches
 	["Dry Branches"] = "干枯的树枝",
 	-- {area:159} Brill · {npc:36} Harvest Golem
-	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "",
+	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "干枯的树枝散落在{area:159}西侧边缘的地上。沿西北边这条路线绕一圈，避开南边的{npc:36}。",
 
 	-- Step 26: Eleanor Shackleton
 	-- {area:159} Brill · {zone:1458} Undercity
@@ -403,7 +403,7 @@ return {
 	-- {npc:5724} Ageron Kargal · {npc:5675} Carendin Halgar · {zone:1458} Undercity
 	["{npc:5724}: {npc:5675} in the {zone:1458} takes it"] = "{npc:5724}：交给{zone:1458}的{npc:5675}",
 	-- {npc:1499} Magistrate Sevren · {area:158} Agamand Family Crypt
-	["{npc:1499}: {area:158}, on the way to Leonid"] = "",
+	["{npc:1499}: {area:158}, on the way to Leonid"] = "{npc:1499}：去找莱尼德·巴萨罗梅时，顺路前往{area:158}",
 	-- {npc:1738} Deathguard Terrence · {area:159} Brill
 	["{npc:1738}, if you were below 10 on the last {area:159} visit"] = "{npc:1738}，如果上次拜访 {area:159} 时还没到10级",
 
@@ -471,7 +471,7 @@ return {
 	-- Step 83: The Family Crypt
 	-- {area:157} Agamand Mills · {npc:1658} Captain Dargol
 	-- plural, as words: Rotting Ancestors = {npc:1530} Rotting Ancestor
-	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "",
+	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "向西北去找莱尼德·巴萨罗梅，经过{area:157}时，进入磨坊北边的家族墓穴。一路清掉哀嚎的鬼魂和腐烂的古尸（9-11级），再击杀里面的{npc:1658}（13级），拾取他的头骨。",
 
 	-- Step 84: Leonid Barthalomew the Revered
 	-- {area:159} Brill · {area:157} Agamand Mills · {area:16616} Whispering Forest · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {area:16881} Shadowvale

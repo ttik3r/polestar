@@ -378,6 +378,8 @@ step Mistvale gorillas
   goto 33.03,66.12 map 1434 era r 22
   goto 32.57,66.64 map 1434 era r 22
   collect 2799 x10 npc 1557 optional -- Keep fangs from these same elders for Unbagwa (Stranglethorn Fever, with a group).
+  goto 32.01,59.82 map 1434 era r 22
+  goto 33.60,62.23 map 1434 era r 22
   collect 3862 quest 571 @33.0,66.1 map 1434
   collect 3919 quest 606.1 @33.03,66.12 map 1434 era
 

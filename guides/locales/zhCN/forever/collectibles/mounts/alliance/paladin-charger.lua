@@ -91,7 +91,7 @@ return {
 	-- Step 13: Merideth Carlson
 	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
 	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "{npc:2357}在{area:271}的马厩养马。她能用20块可口的魔法点心制作{quest:7645}，交任务时会收走点心和50金币。还没买点心的话，去{area:3197}找{npc:10857}购买。",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
@@ -105,9 +105,9 @@ return {
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "{item:12800}来自瑟银矿和黑曜石，约一百个矿点出一个；{item:18335}由59级及以上精英低概率掉落（雷瓦克安约九只出一个，{npc:14695}约一百只出一个）。这两种材料通常都从拍卖行购买。",
 	-- {item:12800} Azerothian Diamond
-	["{item:12800}: Trade District Auction House"] = "",
+	["{item:12800}: Trade District Auction House"] = "{item:12800}：贸易区拍卖行",
 	-- {item:18335} Pristine Black Diamond
-	["{item:18335}: Trade District Auction House"] = "",
+	["{item:18335}: Trade District Auction House"] = "{item:18335}：贸易区拍卖行",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding

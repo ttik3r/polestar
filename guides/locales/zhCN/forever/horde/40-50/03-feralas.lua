@@ -26,7 +26,7 @@ return {
 
 	-- Step 2: Zilzibin Drumlore
 	-- {npc:7010} Zilzibin Drumlore · {quest:7731} Stinglasher
-	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "",
+	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "如果已经完成“{quest:7731}”，就去暗巷区找{npc:7010}补交任务",
 
 	-- Step 4: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -45,20 +45,20 @@ return {
 	-- Step 8: Brackenwall Village
 	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4883} Krak · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
 	-- was: ["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}、{npc:4502}和{npc:4501}（在地下）都在村里；他们的任务目标在本次要去的{area:511}。"
-	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "",
+	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "{npc:4500}、{npc:4502}、{npc:4883}和{npc:4501}（在地下）都在村里。这趟要做的任务涉及血沼迅猛龙和{area:511}。",
 	-- {npc:4883} Krak · {quest:98192} Skin Careful, Skin Sharp
-	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "",
+	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "向{npc:4883}接取“{quest:98192}”，南下前往泥链营地的路上猎杀血沼迅猛龙",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "{npc:4501}：在地下",
 
 	-- Step 9: Bloodfen raptors
-	["Bloodfen raptors"] = "",
+	["Bloodfen raptors"] = "血沼迅猛龙",
 	-- {object:2555} Musty Scroll · {area:498} Bloodfen Burrow
 	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
-	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "",
+	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "向西南前往{object:2555}和泥链营地。血沼刺喉龙和血沼鞭尾龙（39-40级）在{area:498}周围的沼泽里游荡。",
 	-- {item:279601} Intact Raptor Hide
 	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
-	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "",
+	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "击杀血沼刺喉龙和血沼鞭尾龙，拾取{item:279601}",
 
 	-- Step 10: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
@@ -108,11 +108,11 @@ return {
 
 	-- Step 19: Gizmorium Shipping Crate
 	-- {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate · {area:2240} Mirage Raceway
-	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "",
+	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "在污壳龙虾人出没的海岸北边不远处，打开{object:20727}取出{item:5862}，按下一篇指南到{area:2240}交给拉泽瑞克。",
 
 	-- Step 20: Deadmire
 	-- {area:496} Brackenwall Village · {quest:1205} Deadmire · {npc:3441} Melor Stonehoof · {zone:1456} Thunder Bluff
-	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "",
+	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "向西北返回{area:496}途中，在沼泽中部为{npc:3441}击杀{quest:1205}（45级）。按40–50级《菲拉斯与塔纳利斯》指南到达{zone:1456}时再交任务。",
 
 	-- Step 21: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
@@ -128,17 +128,17 @@ return {
 
 	-- Step 23: Camp Mojache
 	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:1101} The Writhing Deep · {area:976} Gadgetzan
-	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "",
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "用炉石返回{area:1099}，你在{zone:1444}与{zone:1446}指南里绑定的地点还没变。如果炉石还在冷却，就从{area:496}飞过去。先把东西交给{npc:8115}，再去清理营地东南边的{area:1101}。之后按{zone:1446}指南直接飞往{area:976}。",
 	-- {zone:1425} Hinterlands
 	["for the {zone:1425} owlbeasts, around level 49"] = "留到去{zone:1425}打枭兽时再做，大约49级",
 
 	-- Step 24: The Writhing Deep
 	-- {area:1099} Camp Mojache · {quest:7731} Stinglasher
-	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "",
+	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "祖卡什虫巢深入{area:1099}东南边的山丘，{quest:7731}（47级）就在最深处的洞室里。先清掉它周围的虫子，回满血后再单独把它引出来。",
 
 	-- Step 26: Hadoken Swiftstrider: Zukk'ash Report
 	-- {npc:7875} Hadoken Swiftstrider · {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
-	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "",
+	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "向{npc:7875}接任务，按40–50级《菲拉斯与塔纳利斯》指南到达{zone:1454}时交给{npc:7010}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:75}: the Atal'ai artifacts lie in the water and on the banks of the {quest:1424}."] = "往回向东经过{area:75}：阿塔莱神器在{quest:1424}的水里和岸边。",

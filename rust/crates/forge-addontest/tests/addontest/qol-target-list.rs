@@ -1090,7 +1090,7 @@ fn target_list_names_the_step_s_npcs_when_it_has_no_mob_with_the_npc_mark_and_th
 	"#,
 		"SLASH_PING1 = \"/ping\"",
 	);
-	let npc_mark = "/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1";
+	let npc_mark = "/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1";
 	assert_eq!(
 		out[0],
 		json!([
@@ -1456,7 +1456,7 @@ fn target_list_a_step_s_npc_and_while_you_re_here_mobs_each_row_with_its_own_kin
 		),
 		"SLASH_PING1 = \"/ping\"",
 	);
-	let npc_mark = "/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1";
+	let npc_mark = "/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1";
 	assert_eq!(
 		out[0],
 		json!([
@@ -1511,8 +1511,8 @@ fn target_list_folded_a_step_s_npc_and_a_while_you_re_here_mob_mark_and_advance_
 		emit({ kinds, r:GetAttribute("macrotext") })
 	"#
 	));
-	assert_eq!(out[0], json!([1, format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] ~2\n/tm [@target,noharm,nodead] !1")]), "the mob's line first, then the NPC's on a friendly target alone");
-	assert_eq!(out[1], json!([["mob"], format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] ~3\n/tm [@target,noharm,nodead] !1")]), "the hostile result advances the mob's cycle, not the NPC's mark");
+	assert_eq!(out[0], json!([1, format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] ~2\n/tm [exists,noharm,nodead] !1")]), "the mob's line first, then the NPC's on a friendly target alone");
+	assert_eq!(out[1], json!([["mob"], format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] ~3\n/tm [exists,noharm,nodead] !1")]), "the hostile result advances the mob's cycle, not the NPC's mark");
 }
 
 #[test]
@@ -1530,8 +1530,8 @@ fn target_list_folded_a_step_s_npc_and_a_while_you_re_here_mob_a_friendly_result
 		emit({ kinds, r:GetAttribute("macrotext") })
 	"#
 	));
-	assert_eq!(out[0], format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] ~1"));
-	assert_eq!(out[1], json!([["npc"], format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] !8\n/tm [@target,noharm,nodead] ~2")]));
+	assert_eq!(out[0], format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] !8\n/tm [exists,noharm,nodead] ~1"));
+	assert_eq!(out[1], json!([["npc"], format!("{MIXED_NAMES}\n/tm [@target,harm,nodead] !8\n/tm [exists,noharm,nodead] ~2")]));
 }
 
 #[test]
@@ -1639,7 +1639,7 @@ fn target_list_a_name_that_turns_from_an_npc_goal_into_a_kill_takes_the_mob_s_ma
 	assert_eq!(
 		out[0],
 		json!([
-			"/cleartarget [nocombat][dead]\n/targetexact Same Name\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1",
+			"/cleartarget [nocombat][dead]\n/targetexact Same Name\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1",
 			["Same Name", "success", "textDim", false]
 		])
 	);
@@ -1924,7 +1924,7 @@ fn target_list_rows_mark_by_default_a_skull_on_a_mob_and_a_star_on_an_npc_and_pi
 		"SLASH_PING1 = \"/ping\"",
 	);
 	let skull = "/tm [@target,harm,nodead] !8";
-	let star = "/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1";
+	let star = "/tm [@target,exists,nodead,nocombat][exists,noharm,nodead] !1";
 	assert_eq!(out[0][0], json!(true), "mark on by default");
 	assert_eq!(out[0][1], json!(false), "Ping what they target is off by default");
 	assert_eq!(out[0][2], json!([format!("{VERMIN}\n{skull}")]), "the mob's row with the skull, no ping on the left click");
@@ -2626,4 +2626,28 @@ fn target_list_kill_and_collect_pair_shows_multi_badge_and_arrow_first_stays_lea
 		json!([["Sentinel Tysha Moonblade", ""], ["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],]),
 		"the arrow's NPC goal stays ahead of later-goal shared mobs"
 	);
+}
+
+#[test]
+fn target_list_ignores_player_controlled_hunter_pets_for_close_highlight_and_portrait_6168() {
+	let out = run(r#"
+		function UnitPlayerControlled(u)
+			local info = q.units[u]
+			return info and info.controlled or false
+		end
+		q.step({
+			{ t = "collect", item = 253597, itemName = "Lowlands Galestrider Tenderloin",
+				fromNpcs = { { npc = 251707, npcName = "Ornery Galestrider" } } },
+		})
+		q.units.nameplate1 = { name = "Ornery Galestrider", controlled = true }
+		stub.fire("NAME_PLATE_UNIT_ADDED", "nameplate1")
+		stub.runTimers()
+		local petClose = B.rows[1].Near:IsShown()
+		q.units.nameplate1 = { name = "Ornery Galestrider", controlled = false }
+		stub.fire("NAME_PLATE_UNIT_ADDED", "nameplate1")
+		stub.runTimers()
+		local wildClose = B.rows[1].Near:IsShown()
+		emit({ petClose = petClose, wildClose = wildClose })
+	"#);
+	assert_eq!(out[0], json!({ "petClose": false, "wildClose": true }));
 }

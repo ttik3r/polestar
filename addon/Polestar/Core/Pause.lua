@@ -30,9 +30,10 @@ local type, max = type, math.max
 -- pause.map: the step's map pins go too (Nav/Layers.lua,
 -- Nav/Upcoming.lua); pause.automation: quest auto-accept and turn-in, the
 -- reward pick and the flight master's map and flight wait
--- (Core/Automation.lua, QoL/Rewards.lua, QoL/Flight.lua); pause.lasts: how
--- long a pause outside waits for a dungeon before it resumes (LASTS).
-ns.RegisterDefaults("pause", { map = false, automation = false, lasts = "2h" })
+-- (Core/Automation.lua, QoL/Rewards.lua, QoL/Flight.lua);
+-- pause.resumeOnLeave: resume by itself when leaving an instance alive;
+-- pause.lasts: how long a pause outside waits for a dungeon before it resumes (LASTS).
+ns.RegisterDefaults("pause", { map = false, automation = false, resumeOnLeave = true, lasts = "2h" })
 
 -- pause.lasts' choices (the Options list has the same): seconds an armed
 -- pause waits for a dungeon before it resumes, false for never (the player
@@ -48,6 +49,13 @@ local LASTS = {
 
 local function lasts()
 	return LASTS[ns.Get("pause.lasts")] or LASTS["2h"]
+end
+
+-- Whether Polestar resumes by itself when leaving an instance alive: off
+-- when "Auto-resume when leaving a dungeon" is off, or with "Until I resume
+-- it" ("never": then only the player ends the pause).
+local function resumesOnLeave()
+	return lasts()[1] ~= false and ns.Get("pause.resumeOnLeave") ~= false
 end
 
 local function readable(v)
@@ -94,6 +102,13 @@ local function evaluate()
 	if state == "armed" then return end
 	-- Outside after being in: only alive (a wipe's ghost keeps it paused).
 	if deadOrGhost() then return end
+	if not resumesOnLeave() then
+		-- Stay paused outside: return to "armed" from now so any outside timer
+		-- starts from leaving the instance and re-enabling auto-resume later
+		-- does not resume for an earlier run.
+		ns.SetPaused(true, "stayed")
+		return
+	end
 	ns.SetPaused(false, "left")
 end
 
@@ -185,7 +200,10 @@ ns.On("POLESTAR_PAUSED", function(state, why)
 	if state then
 		if why ~= "hand" then return end
 		local howTo = ns.PauseHowToEnd()
-		ns.Print(L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."] .. " " .. howTo)
+		local intro = resumesOnLeave()
+			and L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."]
+			or L["Polestar is paused: the arrow and the guide window step aside."]
+		ns.Print(intro .. " " .. howTo)
 		local alerts = ns.Nav and ns.Nav.alerts
 		if alerts and alerts.ShowNotice then alerts.ShowNotice(L["Polestar is paused"], howTo, 10) end
 		return

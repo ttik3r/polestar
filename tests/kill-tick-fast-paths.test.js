@@ -404,3 +404,67 @@ test('AuctionBuys suppresses AUCTION_BUYS_CHANGED on step changes with no read l
 		onAccept: { fired: 1 },
 	}]);
 });
+
+test('accept and turn-in check only the relevant work steps for each held quest (#5754)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local ns, w = Polestar, stub.world
+			${FIND_OWN}
+			local Own, E = assert(findOwn(ns.Engine)), ns.Engine
+			w.addMap(1411, { name = "Durotar", c = 1, left = 1500, right = -1500, top = 500, bottom = -1500 })
+			w.moveTo(1411, 45, 50)
+			ns.QuestDB.SetMeta({})
+			ns.Set("behavior.whileHere", true)
+			assert(ns.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" }))
+			local steps = {}
+			for i = 1, 100 do
+				steps[i] = { goals = { { t = "goto", map = 1411, x = 70, y = 70 } } }
+			end
+			for i = 1, 32 do
+				local q = 9233 - i
+				if q ~= 9232 then w.onQuest(q, { 5 }) end
+				-- The first copy does not apply. The second may have no map.
+				steps[#steps + 1] = { when = { { k = "level", op = ">=", n = 60 } }, goals = { { t = "complete", title = "Future", quest = q } } }
+				steps[#steps + 1] = { goals = { { t = "kill", quest = q, oi = 1, count = 5, npc = 5202, target = "FutureMob",
+					map = q % 2 == 0 and 1411 or nil, x = q % 2 == 0 and 45.1 or nil, y = q % 2 == 0 and 50.1 or nil } } }
+			end
+			assert(ns.RegisterGuide({ id = "test/log", pack = "test", title = "Log", minLevel = 1, maxLevel = 60, steps = steps }))
+			assert(E.SetGuide("test/log"))
+			stub.fire("QUEST_LOG_UPDATE")
+			stub.advance(2)
+			local gone, ahead, checks, queries, matches = Own.gone, Own.workedAhead, 0, 0, 0
+			Own.workedAhead = function(q, live)
+				Own.gone = function(x)
+					if x.goals then checks = checks + 1 end
+					return gone(x)
+				end
+				local ok = ahead(q, live)
+				Own.gone = gone
+				queries = queries + 1
+				if ok then matches = matches + 1 end
+				return ok
+			end
+			local function result()
+				stub.advance(1)
+				local candidate = false
+				for i = 1, Own.hereAllN do
+					if Own.hereAll[i].goal.quest == 9232 then candidate = true end
+				end
+				emit({ queries = queries, checks = checks, matches = matches, candidate = candidate })
+				checks, queries, matches = 0, 0, 0
+			end
+			w.accept(9232, { 5 })
+			result()
+			w.turnIn(9232)
+			result()
+		`,
+	});
+	assert.deepEqual(emitted.map((r) => r.candidate), [true, false]);
+	for (const r of emitted) {
+		assert.ok(r.queries >= 31 && r.matches === r.queries, JSON.stringify(r));
+		assert.ok(r.checks <= 2 * r.queries, JSON.stringify(r));
+	}
+});

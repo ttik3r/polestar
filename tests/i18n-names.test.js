@@ -60,7 +60,6 @@ const NAMED_AS_IN_GAME_KNOWN = {
 		'forever/horde/30-40/06-badlands.lua': [4846, 4872],
 		'forever/horde/50-60/03-winterspring.lua': [7451],
 		'forever/horde/50-60/05-eastern-plaguelands.lua': [11064],
-		'forever/horde/skyborne/01-zephras-isle.lua': [251676],
 		'forever/horde/tauren/01-mulgore.lua': [3131],
 		'forever/reputation/stormwind.lua': [118],
 	},

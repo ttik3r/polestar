@@ -46,7 +46,7 @@ end
 -- are done. `only`: one open quest of your log to search for (a goal row's
 -- button, a quest menu's row), whatever the route; else the current live step's
 -- open quests only.
-function Comm.Search(only)
+function Comm.Search(only, afterJoin)
 	local why = blocked()
 	if why then ns.Print(why) return false end
 	local wait = Comm.SearchCooldown()
@@ -62,6 +62,7 @@ function Comm.Search(only)
 		ns.Print(only and L["That quest is not open in your quest log."] or L["No quest to group for on your current step."])
 		return false
 	end
+	if not afterJoin and Channels.WaitForJoin("search", function() Comm.Search(only, true) end) then return false end
 	local text, count = Protocol.Search(quests)
 	local sentOn = Channels.SendPublic(text)
 	if #sentOn == 0 then ns.Print(L["The finder's channel cannot send right now. Try /polestar finder test."]) return false end
@@ -153,6 +154,7 @@ end
 -- Everything at once: the retries, the session, the wait; Find a group is
 -- back at once.
 function Comm.StopSearch()
+	Channels.CancelSearch()
 	if not ns.Session.Active() then return end
 	Comm.Stop()
 	run = run + 1

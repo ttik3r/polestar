@@ -1343,8 +1343,10 @@ emit({ goals = table.concat(verbs, " "), item = g[1].item or false, x = g[1].x o
 #[test]
 fn a_quest_item_only_vendors_sell_is_bought_from_the_nearest_seller_of_the_character_s_side_5348() {
 	let mut c = ctx();
+	c.codex["npcs"]["5021"] = json!({ "id": 5021, "name": "Neutral Saddler", "level": 25, "levelMax": null, "faction": "AH", "rare": false, "elite": false, "boss": false, "instance": null, "roles": ["questgiver"],
+		"spawns": [{ "map": c.home, "x": 48, "y": 50, "f": "e" }] });
 	c.codex["quests"]["7031"] = json!({ "id": 7031, "title": "A Shifty Saddle", "level": 18, "minLevel": 15, "faction": null, "races": null, "classes": null,
-		"start": { "npc": [5008], "object": [], "item": [] }, "end": { "npc": [5008], "object": [] },
+		"start": { "npc": [5021], "object": [], "item": [] }, "end": { "npc": [5021], "object": [] },
 		"objectives": [{ "type": "item", "id": 8000, "count": 1, "text": "Amber Strider Reins" }],
 		"pre": [], "preAny": [], "zone": c.home, "rewards": [], "choices": [] });
 	c.pack = write_codex_pack(&c.codex, &CodexOpts::default());

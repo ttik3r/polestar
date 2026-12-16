@@ -247,7 +247,7 @@ return {
 
 	-- Step 40: Looking Further
 	-- {area:2099} Stonewatch Keep
-	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Al oeste hasta la atalaya intacta junto a {area:2099}: súbela y deja el glifo en la jarra vacía de arriba.",
+	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
 
 	-- Step 41: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
@@ -307,6 +307,7 @@ return {
 	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "El cementerio está al norte de la aldea. Horrores esqueléticos y Mefistos esqueléticos recorren su mitad sur. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.",
 	-- ["The hermit's shack stands in the woods north-east of the {area:492}."] = "La choza del ermitaño está en el bosque al noreste del {area:492}.",
 	-- ["The {area:442} boat docks at {area:17203}. Walk up into the city for training and {npc:1646}, then leave by the main gate and follow the road east through {zone:1429}."] = "El barco de {area:442} atraca en {area:17203}. Sube a la ciudad para entrenar y ver a {npc:1646}; después sal por la puerta principal y sigue el camino hacia el este por {zone:1429}.",
+	-- ["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Al oeste hasta la atalaya intacta junto a {area:2099}: súbela y deja el glifo en la jarra vacía de arriba.",
 	-- ["{area:492}: kill these as you meet them"] = "{area:492}: mátalos según te los encuentres",
 	-- ["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: cualquier gnol Pielsombra",
 	-- ["{item:280911}: Redridge Thrashers"] = "{item:280911}: Vándalos de Crestagrana",

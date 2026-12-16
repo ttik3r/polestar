@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {area:2057} Scholomance · {item:20134} Skyfury Helm
-	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "60级在{area:2057}进行的战斗，可获得阵营声望与经验；{item:20134}在 Forever 中可能已移除。",
+	["A {area:2057} fight at 60 for faction reputation and experience; the {item:20134} may be gone in Forever."] = "60级时前往{area:2057}完成一场战斗，可获得阵营声望和经验值。无限服可能已不再奖励{item:20134}。",
 	["200 faction reputation"] = "200 点阵营声望",
 
 	-- Step 1: Sagorne Creststrider
@@ -18,7 +18,7 @@ return {
 	-- Step 2: Eldrun Stormbreaker
 	-- {npc:258098} Eldrun Stormbreaker · {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond
 	-- plural, as words: Forlorn Caverns = {object:32383} Forlorn Cavern
-	["At 58 {npc:258098}, the shaman trainer in the Forlorn Caverns of Ironforge, asks for two rare diamonds: an {item:12800} and a {item:18335}."] = "",
+	["At 58 {npc:258098}, the shaman trainer in the Forlorn Caverns of Ironforge, asks for two rare diamonds: an {item:12800} and a {item:18335}."] = "58级时，铁炉堡“荒弃的洞穴”里的萨满祭司训练师{npc:258098}会向你索要两颗稀有钻石：{item:12800}和{item:18335}各一颗。",
 
 	-- Step 3: Two diamonds
 	["Two diamonds"] = "两颗钻石",
@@ -34,7 +34,7 @@ return {
 
 	-- Step 5: Eldrun Stormbreaker
 	-- {npc:258098} Eldrun Stormbreaker · {object:32381} Forlorn Caverns (no name in this language: may be words) · {item:18746} Divination Scryer · {area:2057} Scholomance
-	["Hand in the diamonds to {npc:258098} in the {object:32381}; he hands you the {item:18746} for {area:2057}."] = "",
+	["Hand in the diamonds to {npc:258098} in the {object:32381}; he hands you the {item:18746} for {area:2057}."] = "到{object:32381}把钻石交给{npc:258098}，他会给你去{area:2057}时要用的{item:18746}。",
 
 	-- Step 6: The Great Ossuary
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {zone:1422} Western Plaguelands · {item:18746} Divination Scryer · {object:179746} The Great Ossuary (no name in this language: may be words) · {npc:14516} Death Knight Darkreaver · {spell:686} Shadow Bolt · {spell:6958} Blood Leech
@@ -47,7 +47,7 @@ return {
 
 	-- Step 8: Eldrun Stormbreaker
 	-- {npc:258098} Eldrun Stormbreaker · {item:20134} Skyfury Helm
-	["{npc:258098}: experience and reputation; the {item:20134} may be gone"] = "",
+	["{npc:258098}: experience and reputation; the {item:20134} may be gone"] = "向{npc:258098}交任务可获得经验值和声望，可能已不再奖励{item:20134}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["200 Horde reputation"] = "200点部落声望",

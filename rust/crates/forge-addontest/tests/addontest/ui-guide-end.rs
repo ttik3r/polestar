@@ -244,3 +244,34 @@ fn an_end_held_back_by_a_fight_shows_after_it_with_its_chime() {
 		emit(r)"#);
 	assert_eq!(out, json!({ "inFight": false, "after": true, "chimes": 1 }));
 }
+
+// #6270 (bron, Riverglades): a long next guide title ("Stranglethorn Vale, Swamp of Sorrows, Tanaris & Feralas")
+// stretched Start past the left edge of the footer and covered Close; when "Start <title>" does not fit beside
+// Close inside the footer, the button falls back to "Start guide" (and caps its width if a translation still does
+// not fit).
+#[test]
+fn a_long_next_guide_title_keeps_start_and_close_within_the_footer_6270() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 1); uistub.complete()
+		local origGet = Polestar.Guides.Get
+		Polestar.Guides.Get = function(id)
+			if id == "long/next" then
+				return { id = id, title = "Stranglethorn Vale, Swamp of Sorrows, Tanaris & Feralas", minLevel = 44, maxLevel = 47 }
+			end
+			return origGet(id)
+		end
+		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ next = "long/next" }))
+		local longView = view()
+		local F = PolestarGuideEnd
+		longView.rowW = F.Go:GetWidth() + F.Later:GetWidth() + 8
+		longView.innerW = F:GetWidth() - 48
+		Polestar.UI.GuideEnd.Hide()
+		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ next = NEXT }))
+		local shortView = view()
+		Polestar.Guides.Get = origGet
+		emit({ long = longView, short = shortView })"#);
+	assert_eq!(out["long"]["go"], "Start guide");
+	assert_eq!(out["long"]["later"], "Close");
+	assert!(out["long"]["rowW"].as_f64().unwrap() <= out["long"]["innerW"].as_f64().unwrap(), "Close and Start stay inside the footer: {}", out["long"]);
+	assert_eq!(out["short"]["go"], "Start Westfall", "short next-guide titles keep Start <title>");
+}

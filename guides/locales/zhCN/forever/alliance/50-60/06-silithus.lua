@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {area:2255} Everlook · {zone:1451} Silithus · {area:493} Moonglade · {zone:1457} Darnassus
-	["{area:2255} follow-ups and {zone:1451} to 60, finishing in {area:493} and {zone:1457}."] = "{area:2255}后续任务与{zone:1451}升至60级，最后在{area:493}和{zone:1457}收尾。",
+	["{area:2255} follow-ups and {zone:1451} to 60, finishing in {area:493} and {zone:1457}."] = "做完{area:2255}的后续任务，前往{zone:1451}升到60级，最后到{area:493}和{zone:1457}收尾。",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie
@@ -16,47 +16,47 @@ return {
 
 	-- Step 2: Everlook
 	-- {quest:969} Luck Be With You · {npc:10307} Witch Doctor Mau'ari
-	["Take {quest:969} from {npc:10307} before heading east and south."] = "",
+	["Take {quest:969} from {npc:10307} before heading east and south."] = "先向{npc:10307}接取“{quest:969}”，再往东、往南走。",
 
 	-- Step 3: Missing Mail
 	-- {item:258323} Missing Mail
-	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "",
+	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "在永望镇东边的山丘一带击杀冰蓟雪人，拾取{item:258323}。",
 
 	-- Step 4: Frostwhisper Gorge: Frostmaul Shards
 	-- {area:2255} Everlook · {area:2249} Frostwhisper Gorge · {item:12334} Frostmaul Shards
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
-	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "",
+	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "从{area:2255}向南出发，沿{area:2249}北缘收集4块{item:12334}，远离峡谷深处的霜槌巨人和霜槌保卫者（59-60级精英）。",
 	-- {item:12334} Frostmaul Shards
-	["{item:12334}, northern lip of the gorge"] = "",
+	["{item:12334}, northern lip of the gorge"] = "{item:12334}，在峡谷北缘",
 
 	-- Step 5: Everlook hand-ins
 	-- {area:2255} Everlook
-	["{area:2255} hand-ins"] = "",
+	["{area:2255} hand-ins"] = "在{area:2255}交任务",
 
 	-- Step 6: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "飞往{area:976}",
 	-- {area:2255} Everlook · {area:976} Gadgetzan · {zone:1446} Tanaris
-	["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "",
+	["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "从{area:2255}向南飞往{zone:1446}的{area:976}。",
 	["Maethrya, the Alliance flight master"] = "麦瑟蕾亚，联盟飞行管理员",
 
 	-- Step 7: Gadgetzan: Sprinkle
 	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["{npc:7583} stands in the northern half of {area:976}."] = "",
+	["{npc:7583} stands in the northern half of {area:976}."] = "{npc:7583}在{area:976}北半部。",
 	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
-	["{npc:7583}, in {area:976}"] = "",
+	["{npc:7583}, in {area:976}"] = "{npc:7583}，在{area:976}",
 
 	-- Step 8: Fly to Marshal's Refuge from Tanaris
 	-- {area:541} Marshal's Refuge · {zone:1446} Tanaris
-	["Fly to {area:541} from {zone:1446}"] = "",
+	["Fly to {area:541} from {zone:1446}"] = "从{zone:1446}飞往{area:541}",
 	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly west from {area:976} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+	["Fly west from {area:976} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "从{area:976}向西飞往{zone:1449}的{area:541}，从那里进入{zone:1451}。",
 
 	-- Step 9: Marshal's Refuge: Quixxil
 	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["{npc:10977} stands near the tents of {area:541} on your way west to {zone:1451}."] = "",
+	["{npc:10977} stands near the tents of {area:541} on your way west to {zone:1451}."] = "向西前往{zone:1451}途中，在{area:541}的帐篷附近就能找到{npc:10977}。",
 	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge
-	["{npc:10977}, in {area:541}"] = "",
+	["{npc:10977}, in {area:541}"] = "{npc:10977}，在{area:541}",
 
 	-- Step 10: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
@@ -88,7 +88,7 @@ return {
 	-- {npc:15185} Brood of Nozdormu · {area:2300} Caverns of Time
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
 	-- was: ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "掘泥打击者在要塞西北的沙丘挖掘，石鞭蝎和掠沙蜘蛛在四周游荡。\n注意：西南方约21,82处的时光之穴入口有{npc:15185}（62级精英）把守，别靠近。"
-	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "",
+	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "掘泥打击者在要塞西北方的沙丘里掘沙，石鞭蝎和掠沙蜘蛛在四周游荡。\n小心，{npc:15185}（62级精英）守在西南方的{area:2300}入口（约21,82），别靠近。",
 
 	-- Step 18: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
@@ -137,7 +137,7 @@ return {
 
 	-- Step 26: Layo Starstrike
 	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
-	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
+	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "{quest:6844}：本篇末尾到{area:493}的{area:2361}交任务",
 
 	-- Step 27: Hermit Ortell
 	-- {area:2738} Southwind Village
@@ -176,19 +176,19 @@ return {
 
 	-- Step 36: Fly to Everlook: Umi Rumplesnicker
 	-- {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
-	["Fly to {area:2255}: {npc:10305}"] = "",
+	["Fly to {area:2255}: {npc:10305}"] = "飞往{area:2255}：{npc:10305}",
 	-- {area:2255} Everlook · {area:493} Moonglade · {item:12928} Umi's Mechanical Yeti
-	["Hop north to {area:2255} on your way to {area:493} to return {item:12928}."] = "",
+	["Hop north to {area:2255} on your way to {area:493} to return {item:12928}."] = "前往{area:493}途中，先向北飞到{area:2255}归还{item:12928}。",
 
 	-- Step 38: Fly to Moonglade
 	-- {area:493} Moonglade
 	["Fly to {area:493}"] = "飞往{area:493}",
 	-- {area:493} Moonglade · {zone:1457} Darnassus
-	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
+	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "向北飞往{area:493}，再飞到{zone:1457}，交清60级后剩下的任务。",
 
 	-- Step 39: Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
-	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
+	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "{npc:11939}在{area:2361}南侧附近，{npc:11801}在村子东部。",
 
 	-- Step 40: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
@@ -196,11 +196,11 @@ return {
 
 	-- Step 42: Erelas Ambersky
 	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
-	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
+	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "{quest:4902}：到{zone:1457}交给{npc:3516}",
 
 	-- Step 46: Arch Druid Fandral Staghelm
 	-- {npc:3516} Arch Druid Fandral Staghelm
-	["{npc:3516}, upstairs"] = "",
+	["{npc:3516}, upstairs"] = "{npc:3516}，在楼上",
 
 	-- Step 47: Level 60
 	["Level 60"] = "60级",

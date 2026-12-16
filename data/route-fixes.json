@@ -13286,7 +13286,8 @@
 			},
 			{
 				"q": 92859,
-				"reason": "Horde 50-60 (Winterspring): Shroud of the Winter Wilds (level 60, 3,300 XP) from Evie Whirlbrew in Everlook collects Chimaera Fur and Owl Feathers on the route's final Winterspring loop before Everlook turn-ins. Players' recordings (to 2026-12-11): 11 people handed it in solo."
+				"reason": "Horde 50-60 (Winterspring, #5664 / #6368): Shroud of the Winter Wilds (level 60, min level 55, 3,300 XP) from Evie Whirlbrew in Everlook runs on 05-eastern-plaguelands' Everlook stop right before Mount Hyjal (collecting Chimaera Fur alongside Felnok's Chillwind Horns and Owl Feathers on the ride back) so players carry the three Potions of Winterspring Shrouding (281234) into Darkwhisper Gorge instead of doing the quest after Hyjal in 07-felwood. Players' recordings (to 2026-12-11): 11 Horde and 27 Alliance people handed it in solo.",
+				"issue": "#5664, #6368"
 			},
 			{
 				"q": 95295,

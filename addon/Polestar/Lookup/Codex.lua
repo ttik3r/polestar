@@ -12,7 +12,9 @@
 --   Codex.Load() -> loaded, reason   -- Data.Pack("Polestar_Codex"); fires CODEX_LOADED(meta) once
 --   Codex.IsLoaded() ; Codex.Meta()
 --   Codex.Item(id) / Npc(id) / Object(id) / Quest(id) / Instance(key) / Zone(id) / Faction(id)
---       (a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
+--       a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
+--       `reqSpell` (spell needed to take it) and `exclSpells` (spells that bar it),
+--       nil when none or the pack predates it;
 --       a child quest's `parent`: the quest its giver wants in the log, nil when none or
 --       the pack predates it; a quest's `direct`: true when it is handed in at
 --       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
@@ -504,6 +506,10 @@ local function decodeQuest(group, id, s)
 			local n, bring = numbers(sub(f, 2)), {}
 			for k = 1, #n - 1, 2 do bring[#bring + 1] = { item = n[k], count = n[k + 1] } end
 			rec.bring = bring
+		elseif lead == "T" then
+			-- NPCs to speak to before handing the quest in (Stormwind Rendezvous's Squire Rowe, #5836):
+			-- T<npc>,<npc>...
+			rec.talkBefore = numbers(sub(f, 2))
 		elseif lead == "K" then
 			-- What kind of quest it is (the Codex build's questlog.rs): K<code>;
 			-- none: "solo".
@@ -529,6 +535,12 @@ local function decodeQuest(group, id, s)
 			-- Its objective must be done before something wears off (Mother's
 			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
 			rec.timed = true
+		elseif lead == "Q" then
+			-- Spell required to take it (#5921: Weaponsmith 9787): Q<spell>.
+			rec.reqSpell = tonumber(sub(f, 2))
+		elseif lead == "X" then
+			-- Spells that bar taking it (#5921: competing weapon masteries): X<spell>,<spell>...
+			rec.exclSpells = numbers(sub(f, 2))
 		elseif f == "t" then
 			-- The kill objective before it is a beast to tame (Taming the Beast).
 			local o = rec.objectives[#rec.objectives]
@@ -608,9 +620,9 @@ local function decodeInstance(group, id, s)
 		-- The main door's optional height follows the Alliance triplet when present.
 		local z = tonumber(e[e[8] and 9 or 6])
 		rec.entrance = { map = tonumber(e[1]), x = tonumber(e[2]) / 10, y = tonumber(e[3]) / 10, f = e[4] ~= "" and e[4] or nil, approx = e[5] == "a" or nil, z = z }
-		-- The Alliance's own way in (the City of Dalaran): an Alliance character's entrance.
-		if e[8] and ns.Compat.GetPlayerFaction() == "Alliance" then
-			rec.entrance = { map = tonumber(e[6]), x = tonumber(e[7]) / 10, y = tonumber(e[8]) / 10 }
+		-- Cache both doors. The player may pick up or lose the key after decoding.
+		if e[8] then
+			rec.allianceEntrance = { map = tonumber(e[6]), x = tonumber(e[7]) / 10, y = tonumber(e[8]) / 10 }
 		end
 	end
 	if t[6] and t[6] ~= "" then rec.levels = numbers(t[6]) end
@@ -859,7 +871,14 @@ end
 
 function Codex.Instance(key)
 	if key == nil or not ready() then return nil end
-	return get("instance", key)
+	local rec = get("instance", key)
+	if rec and rec.allianceEntrance and ns.Compat.UseAllianceEntrance(key) then
+		local view = {}
+		for k, v in pairs(rec) do view[k] = v end
+		view.entrance = rec.allianceEntrance
+		return view
+	end
+	return rec
 end
 
 function Codex.Zone(id)

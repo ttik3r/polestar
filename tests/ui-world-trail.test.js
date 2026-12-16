@@ -229,3 +229,51 @@ test('the Look row names the look in use, lists every look and applies one in a 
 	assert.deepEqual(out.reset, ['Stardust', 1.4, 'gold', true], 'right-click puts the default look back and leaves the switch');
 	assert.equal(out.search, true, 'a look is found by its name in the settings search');
 });
+
+test('a saved look identical to a named preset is omitted from the Look dropdown until customized', () => {
+	const [out] = run(`
+		UI.ShowOptions("groundtrail")
+		local c = O.Controls("groundtrail", "Trail")
+		c["nav.worldTrail"]:Click()
+		c = O.Controls("groundtrail", "Trail")
+		local look = c["Look"]
+		local function offered(name)
+			look.Button:Click()
+			local found = false
+			for _, r in ipairs(PolestarMenu.rows) do
+				if r:IsShown() and r.Text:GetText() == name then found = true end
+			end
+			Polestar.Widgets.HideMenu()
+			return found
+		end
+		local function pick(name)
+			look.Button:Click()
+			for _, r in ipairs(PolestarMenu.rows) do
+				if r:IsShown() and r.Text:GetText() == name then r:Click(); return end
+			end
+			error("no such look in the list: " .. name)
+		end
+		pick("Lantern")
+		c["Save custom look"].Button:Click()
+		local sameAsPreset = {
+			saved = next(Polestar.Get("nav.worldTrailCustomLook")) ~= nil,
+			offered = offered("Your saved look"),
+			current = Polestar.WorldTrail.CurrentLook(),
+		}
+		pick("Ribbon")
+		local afterSwitch = offered("Your saved look")
+		stub.RunScript(c["nav.worldTrailSize"].Slider, "OnValueChanged", 23, true)
+		c["Save custom look"].Button:Click()
+		local distinct = {
+			offered = offered("Your saved look"),
+			current = Polestar.WorldTrail.CurrentLook(),
+		}
+		pick("Lantern")
+		pick("Your saved look")
+		local roundTrip = Polestar.WorldTrail.CurrentLook()
+		emit({ sameAsPreset = sameAsPreset, afterSwitch = afterSwitch, distinct = distinct, roundTrip = roundTrip })`);
+	assert.deepEqual(out.sameAsPreset, { saved: true, offered: false, current: 'lantern' });
+	assert.equal(out.afterSwitch, false, 'switching away still hides a redundant preset copy');
+	assert.deepEqual(out.distinct, { offered: true, current: 'mine' });
+	assert.equal(out.roundTrip, 'mine');
+});

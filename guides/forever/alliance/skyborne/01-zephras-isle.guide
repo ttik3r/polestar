@@ -389,7 +389,7 @@ step Fendaal Windstone
 step Valanaar, the turncoat
   tip Speak to Alvarion by the inn on the west side, then cross town to Lotheluum and Ealaane.
   accept 92679                                -- Alvarion Windfield
-  talk 252448 quest 92679.2 "Listen to Alvarion Windfield's story"
+  talk 252448 quest 92679.2 "Listen to Alvarion Windfield's story" optional
   accept 94484                                -- Lotheluum Starbreeze
   accept 94896                                -- Ealaane Nimbuswalker
   accept 94897

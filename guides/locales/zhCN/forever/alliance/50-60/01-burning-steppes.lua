@@ -8,30 +8,30 @@
 return {
 	-- Guide
 	-- {zone:1455} Ironforge · {zone:1419} Blasted Lands · {zone:1428} Burning Steppes
-	["{zone:1455}, the {zone:1419}, and the {zone:1428} in one Eastern Kingdoms sweep before the Plaguelands."] = "",
+	["{zone:1455}, the {zone:1419}, and the {zone:1428} in one Eastern Kingdoms sweep before the Plaguelands."] = "前往瘟疫之地前，先在东部王国依次跑完{zone:1455}、{zone:1419}和{zone:1428}。",
 
 	-- Step 1: To Ironforge
 	-- {zone:1455} Ironforge
 	["To {zone:1455}"] = "前往{zone:1455}",
 	-- {zone:1455} Ironforge · {zone:1425} Hinterlands · {zone:1457} Darnassus
 	-- was: ["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn from Un'Goro."] = "炉石已绑定在{zone:1455}(按{zone:1425}指南绑定)。在安戈洛环形山用炉石回旅店。"
-	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn from {zone:1457}."] = "",
+	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn from {zone:1457}."] = "按{zone:1425}篇的路线，炉石已绑定在{zone:1455}。从{zone:1457}用炉石回旅店。",
 	-- {zone:1455} Ironforge
 	["{zone:1455} inn"] = "{zone:1455}旅店",
 
 	-- Step 2: Tymor
 	-- {npc:8507} Tymor · {object:32362} Mystic Ward
-	["Hand Arcane Runes' follow-up to {npc:8507} in the {object:32362}."] = "",
+	["Hand Arcane Runes' follow-up to {npc:8507} in the {object:32362}."] = "到{object:32362}找{npc:8507}交“奥术符文”的后续任务。",
 
 	-- Step 3: Laris Geardawdle
 	-- {zone:1448} Felwood · {npc:9616} Laris Geardawdle · {object:32356} Hall of Explorers
-	["Hand the filled {zone:1448} ooze jars to {npc:9616} in the {object:32356}."] = "",
+	["Hand the filled {zone:1448} ooze jars to {npc:9616} in the {object:32356}."] = "把在{zone:1448}装满的软泥怪采样瓶交给{object:32356}的{npc:9616}。",
 	-- {npc:9616} Laris Geardawdle
-	["{npc:9616}' next task fills his jars in Un'Goro: skip it."] = "",
+	["{npc:9616}' next task fills his jars in Un'Goro: skip it."] = "{npc:9616}的后续任务要去安戈洛环形山装满采样瓶，跳过不接。",
 
 	-- Step 5: Royal Historian Archesonus
 	-- {object:171709} High Seat · {quest:3701} The Smoldering Ruins of Thaurissan · {area:251} Flame Crest
-	["Archesonus stands beside King Magni in the {object:171709}: take {quest:3701} for the southern ruins below {area:251} (now at level 54-55)."] = "",
+	["Archesonus stands beside King Magni in the {object:171709}: take {quest:3701} for the southern ruins below {area:251} (now at level 54-55)."] = "阿克瑟努斯就在{object:171709}的麦格尼国王身旁。接取“{quest:3701}”，目标在{area:251}下方的废墟南部（此时为54-55级）。",
 	-- {zone:1428} Burning Steppes
 	["The relics are in the {zone:1428}: keep it"] = "圣物在{zone:1428}：留着",
 
@@ -75,7 +75,7 @@ return {
 
 	-- Step 18: Lieutenant Connar: Into the Darkness
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {area:1440} Serpent's Coil
-	["{npc:266524} stands inside {area:1438}: his follow-up sends you into {area:1440} just south of the keep."] = "",
+	["{npc:266524} stands inside {area:1438}: his follow-up sends you into {area:1440} just south of the keep."] = "{npc:266524}就在{area:1438}内。他的后续任务要你进入要塞正南方的{area:1440}。",
 
 	-- Step 19: Swamp of Sorrows
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:10996} Fallen Hero · {area:75} Stonard
@@ -83,7 +83,7 @@ return {
 
 	-- Step 20: Fallen Hero of the Horde
 	-- was: ["Listen to his tale, then ride back south to Kum'isha."] = "听完他的故事后，向南骑回库米沙处。"
-	["Listen to his tale, then ride back south to the bloodmages."] = "",
+	["Listen to his tale, then ride back south to the bloodmages."] = "听完他的故事，再向南返回血法师处。",
 
 	-- Step 21: Back to the Blasted Lands
 	-- {zone:1419} Blasted Lands
@@ -91,7 +91,7 @@ return {
 
 	-- Step 22: Bloodmage Lynnore: The Burning Beast
 	-- {quest:81917} Chains That Bind
-	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "",
+	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "{quest:81917}：东边营地的魔誓祭司",
 
 	-- Step 24: Blasted Lands: kill these as you meet them
 	-- {zone:1419} Blasted Lands
@@ -103,28 +103,28 @@ return {
 	["{item:8244}, a rare drop"] = "{item:8244}，低概率掉落",
 	-- {item:280181} Redstone Basilisk Scale
 	-- plural, as words: Redstone Basilisks = {npc:5990} Redstone Basilisk
-	["{item:280181}, from the Redstone Basilisks south-west of the keep"] = "",
+	["{item:280181}, from the Redstone Basilisks south-west of the keep"] = "{item:280181}，由要塞西南方的红石蜥蜴掉落",
 
 	-- Step 25: Shadowsworn Cultists: Chains That Bind
 	-- {quest:81917} Chains That Bind
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
-	["Shadowsworn Cultists: {quest:81917}"] = "",
+	["Shadowsworn Cultists: {quest:81917}"] = "魔誓祭司：{quest:81917}",
 	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
-	["The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south-east of the basilisks."] = "",
+	["The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south-east of the basilisks."] = "魔誓祭司、魔誓暴徒和魔誓专家（51-53级）扎营在东部山丘上，就在红石蜥蜴的东南方。",
 
 	-- Step 26: Serpent's Coil: Sergeant Danneth
 	-- {area:1440} Serpent's Coil · {area:1438} Nethergarde Keep · {npc:266508} Sergeant Danneth · {npc:7666} Archmage Allistarj
-	["Ride into the {area:1440} caverns just south-east of {area:1438} to find {npc:266508} and escort him safely back out.\nCareful: {npc:7666} (58, elite) guards the deeper western cavern away from Danneth's ledge — stay along the entry passage to Danneth."] = "",
+	["Ride into the {area:1440} caverns just south-east of {area:1438} to find {npc:266508} and escort him safely back out.\nCareful: {npc:7666} (58, elite) guards the deeper western cavern away from Danneth's ledge — stay along the entry passage to Danneth."] = "前往{area:1438}东南方不远处的{area:1440}，进洞找到{npc:266508}，护送他安全出洞。\n小心，{npc:7666}（58级精英）守在西侧洞穴深处，离丹内斯所在的岩台较远。沿入口通道去找丹内斯，别往深处走。",
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
-	["{npc:266508}, inside {area:1440}"] = "",
+	["{npc:266508}, inside {area:1440}"] = "{npc:266508}，在{area:1440}内",
 	-- {quest:96811} Escaping the Shadows · {area:1438} Nethergarde Keep
-	["{quest:96811}: escort Danneth out back to {area:1438}"] = "",
+	["{quest:96811}: escort Danneth out back to {area:1438}"] = "{quest:96811}：护送丹内斯出洞，返回{area:1438}",
 	-- {npc:266508} Sergeant Danneth · {area:1440} Serpent's Coil
-	["Escort {npc:266508} out of {area:1440}"] = "",
+	["Escort {npc:266508} out of {area:1440}"] = "护送{npc:266508}离开{area:1440}",
 
 	-- Step 27: Kum'isha the Collector
 	-- {item:10593} Imperfect Draenethyst Fragment · {area:2517} Rise of the Defiler · {npc:7664} Razelikh the Defiler · {npc:247015} Vek'zol
-	["Optional: if an {item:10593} dropped from the beasts you hunted, Kum'isha waits at the {area:2517} south-west of the keep. Approach straight from the keep along the road and leave the same way.\nCareful: Felcular, {npc:7664} and Ilifar are all level 60 elites, and {npc:247015} (55, elite) patrols near Kum'isha's hill (about 50,35): slip in from the keep road and leave without pulling the Dreadmaul or Shadowsworn camps around it."] = "",
+	["Optional: if an {item:10593} dropped from the beasts you hunted, Kum'isha waits at the {area:2517} south-west of the keep. Approach straight from the keep along the road and leave the same way.\nCareful: Felcular, {npc:7664} and Ilifar are all level 60 elites, and {npc:247015} (55, elite) patrols near Kum'isha's hill (about 50,35): slip in from the keep road and leave without pulling the Dreadmaul or Shadowsworn camps around it."] = "可选：如果猎杀野兽时打到了{item:10593}，可去要塞西南方的{area:2517}找库米沙。从要塞沿路直达，原路返回。\n小心，费尔库拉、{npc:7664}和伊利法尔都是60级精英，{npc:247015}（55级精英）也会在库米沙所在的山丘附近（约50,35）巡逻。沿要塞那条路悄悄进出，别引到周围巨槌和魔誓营地里的怪。",
 	-- {npc:7363} Kum'isha the Collector
 	["{npc:7363} walks around here: look inside the circle on the map"] = "{npc:7363}在附近巡逻，请在地图标示的圆圈内寻找",
 
@@ -132,22 +132,22 @@ return {
 	["The bloodmages"] = "血法师",
 	-- {zone:1419} Blasted Lands
 	-- was: ["Ride north to the bloodmages' camp beside the road into the {zone:1419}."] = "向北骑到通往{zone:1419}的道路旁的血法师营地。"
-	["Ride north-west to the bloodmages' camp beside the road into the {zone:1419}."] = "",
+	["Ride north-west to the bloodmages' camp beside the road into the {zone:1419}."] = "向西北前往血法师营地，营地就在通往{zone:1419}的路旁。",
 	["The bloodmages' second tier pays for the same parts with a buff item and no experience: skip it."] = "血法师的第二阶段用增益物品而不是经验来交换同样的材料：跳过。",
 
 	-- Step 29: Bloodmage Lynnore: Chains That Bind hand-in
 	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind
-	["{npc:7506}: {quest:81917} hand-in"] = "",
+	["{npc:7506}: {quest:81917} hand-in"] = "向{npc:7506}交付{quest:81917}",
 
 	-- Step 30: Nethergarde Keep
 	-- {area:1438} Nethergarde Keep · {npc:3546} Bernie Heisten · {npc:266524} Lieutenant Connar · {area:2418} Morgan's Vigil
-	["Back to {area:1438} to hand {npc:3546} his basilisk scales and finish {npc:266524}'s chain before flying north to {area:2418}."] = "",
+	["Back to {area:1438} to hand {npc:3546} his basilisk scales and finish {npc:266524}'s chain before flying north to {area:2418}."] = "返回{area:1438}，把蜥蜴鳞片交给{npc:3546}，做完{npc:266524}的系列任务，再向北飞往{area:2418}。",
 
 	-- Step 31: Lieutenant Connar: A Heavy Responsibility
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {npc:266593} Sergeant Danneth · {quest:96812} Thicker Than Water · {npc:34365} Orphan Matron Aria · {area:3197} Chillwind Camp
-	["Report back to {npc:266524} inside {area:1438}, then speak with {npc:266593} nearby to take {quest:96812} for {npc:34365} on the way to {area:3197}."] = "",
+	["Report back to {npc:266524} inside {area:1438}, then speak with {npc:266593} nearby to take {quest:96812} for {npc:34365} on the way to {area:3197}."] = "回到{area:1438}内向{npc:266524}复命，再与附近的{npc:266593}交谈，接取“{quest:96812}”。前往{area:3197}途中交给{npc:34365}。",
 	-- {quest:96812} Thicker Than Water · {npc:34365} Orphan Matron Aria
-	["{quest:96812}: handed in to {npc:34365} on 04-western-plaguelands"] = "",
+	["{quest:96812}: handed in to {npc:34365} on 04-western-plaguelands"] = "{quest:96812}：在《西瘟疫之地》中交给{npc:34365}",
 
 	-- Step 32: Fly to Morgan's Vigil
 	-- {area:2418} Morgan's Vigil
@@ -168,44 +168,44 @@ return {
 	-- Step 35: Morgan's Vigil
 	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {quest:4283} FIFTY! YEP! · {npc:9177} Oralius
 	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Blackrock Medallions = {item:11467} Blackrock Medallion
-	["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take {area:249} and {quest:4283} from {npc:9177}: the Ember Worgs and Blackrock orcs you fight across the Steppes drop Blackrock Medallions as you go."] = "",
+	["{area:2418} sits in the south-east of the Steppes, at the top of the pass up from Redridge. Take {area:249} and {quest:4283} from {npc:9177}: the Ember Worgs and Blackrock orcs you fight across the Steppes drop Blackrock Medallions as you go."] = "{area:2418}位于燃烧平原东南部，就在从赤脊山上来的山道顶端。向{npc:9177}接取“{area:249}”和“{quest:4283}”。在燃烧平原沿途击杀灰烬座狼和黑石兽人时，记得拾取黑石奖章。",
 	-- {npc:9177} Oralius · {quest:4283} FIFTY! YEP!
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Ember Worgs = {npc:9690} Ember Worg
-	["{npc:9177}: {quest:4283}, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes"] = "",
+	["{npc:9177}: {quest:4283}, Blackrock Medallions from Ember Worgs and Blackrock orcs across the Steppes"] = "{npc:9177}：接取“{quest:4283}”，燃烧平原各地的灰烬座狼和黑石兽人都会掉落黑石奖章",
 
 	-- Step 36: Dreadmaul Rock
 	-- {area:2418} Morgan's Vigil · {area:249} Dreadmaul Rock · {npc:9602} Hahk'Zor · {npc:9604} Gorgon'och
 	-- plural, as words: Firegut Ogres = {npc:7033} Firegut Ogre · Firegut Brutes = {npc:7035} Firegut Brute · Escaped Core Hounds = {npc:227746} Escaped Core Hound
-	["Ride north from {area:2418} to {area:249}: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.\nCareful: Firegut Brutes (52-53) and the Firegut chiefs {npc:9602} and {npc:9604} (54) hold the east side of {area:249}, and Escaped Core Hounds (level 60) and Volchan (60, rare) roam the Steppes around the rock: pull the ogres on the rock itself."] = "",
+	["Ride north from {area:2418} to {area:249}: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.\nCareful: Firegut Brutes (52-53) and the Firegut chiefs {npc:9602} and {npc:9604} (54) hold the east side of {area:249}, and Escaped Core Hounds (level 60) and Volchan (60, rare) roam the Steppes around the rock: pull the ogres on the rock itself."] = "从{area:2418}向北前往{area:249}。巨岩靠近你的一侧和洞里有火腹食人魔（50级）和火腹食人魔法师（51级），东侧有火腹蛮兵（52-53级）。\n小心，{area:249}东侧有火腹蛮兵（52-53级）和两名火腹首领{npc:9602}、{npc:9604}（54级）。逃脱的熔火恶犬（60级）和沃尔查（60级稀有）在巨岩周围的平原上游荡，只引巨岩上的食人魔。",
 	-- {npc:7034} Firegut Ogre Mage
 	["{npc:7034}, below ground"] = "{npc:7034}：在地下",
 
 	-- Step 37: Morgan's Vigil: Gor'tesh
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {quest:3824} Gor'tesh the Brute Lord
-	["Return south to {npc:9177} at {area:2418} to unlock {quest:3824} before riding west."] = "",
+	["Return south to {npc:9177} at {area:2418} to unlock {quest:3824} before riding west."] = "向南返回{area:2418}找{npc:9177}，解锁{quest:3824}后再往西走。",
 
 	-- Step 38: Gor'tesh the Brute Lord
 	-- {zone:1428} Burning Steppes · {npc:9176} Gor'tesh · {quest:4283} FIFTY! YEP!
 	-- plural, as words: Blackrock Worgs = {npc:7055} Blackrock Worg · Blackrock Medallions = {item:11467} Blackrock Medallion
-	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for {quest:4283} as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "",
+	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for {quest:4283} as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "向西穿过{zone:1428}，前往黑石营地南边的废墟。{npc:9176}（54级）身边有黑石座狼、黑石士兵和黑石巫师（54-55级），清怪时都能打到{quest:4283}所需的黑石奖章。先把附近的黑石杀戮者引过来打，留意在附近山丘巡逻的格鲁克拉什（59级稀有）。",
 
 	-- Step 39: Burning Steppes: FIFTY! YEP!
 	-- {area:2418} Morgan's Vigil · {area:251} Flame Crest
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg · Ember Worgs = {npc:9690} Ember Worg
-	["Optional: Blackrock Medallions drop across the Steppes as you quest. If you want to finish all fifty now rather than keeping the quest for later, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can move straight on to {area:251} at any time."] = "",
+	["Optional: Blackrock Medallions drop across the Steppes as you quest. If you want to finish all fifty now rather than keeping the quest for later, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can move straight on to {area:251} at any time."] = "可选：在燃烧平原做任务时，沿途就能打到黑石奖章。如果想现在就集齐50枚，可以沿这条环线击杀51-54级的座狼。平原中部有流涎的灰烬座狼（53-54级，63.1,54.3至72.4,46.9），{area:2418}以东有灰烬座狼（51-52级，84.1,60.6至89.3,50.7）。避开北边的黑石营地，以及西南方和最东边的黑龙军团幼龙。随时可以把任务留到以后，直接前往{area:251}。",
 	-- {item:11467} Blackrock Medallion
 	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg
-	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "",
+	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "{item:11467}，由燃烧平原南部和东部的灰烬座狼、流涎的灰烬座狼掉落",
 
 	-- Step 40: Flame Crest
 	-- {npc:9176} Gor'tesh · {area:251} Flame Crest
-	["Ride north-east from {npc:9176} to the goblin camp on {area:251}."] = "",
+	["Ride north-east from {npc:9176} to the goblin camp on {area:251}."] = "从{npc:9176}处向东北前往{area:251}的地精营地。",
 	-- {npc:9536} Maxwort Uberglint · {quest:4296} Tablet of the Seven · {area:250} Ruins of Thaurissan
-	["{npc:9536}: {quest:4296}, south-west in the {area:250}"] = "",
+	["{npc:9536}: {quest:4296}, south-west in the {area:250}"] = "向{npc:9536}接取“{quest:4296}”，目标在西南方的{area:250}",
 
 	-- Step 41: Tablet of the Seven
 	-- {area:250} Ruins of Thaurissan · {quest:4296} Tablet of the Seven · {npc:8978} Thauris Balgarr
-	["Ride south-west into the {area:250} to the giant dwarf statue and copy the {quest:4296} at its foot. Watch for {npc:8978} (57, rare) nearby."] = "",
+	["Ride south-west into the {area:250} to the giant dwarf statue and copy the {quest:4296} at its foot. Watch for {npc:8978} (57, rare) nearby."] = "向西南前往{area:250}，找到巨大的矮人雕像，抄下雕像脚边{quest:4296}上的铭文。留意附近的{npc:8978}（57级稀有）。",
 
 	-- Step 42: Ruins of Thaurissan: kill these as you meet them
 	-- {area:250} Ruins of Thaurissan
@@ -216,20 +216,20 @@ return {
 	-- Step 43: Ruins of Thaurissan: Thaurissan Relics
 	-- {area:250} Ruins of Thaurissan
 	-- plural, as words: Thaurissan Relics = {object:153556} Thaurissan Relic
-	["{area:250}: Thaurissan Relics"] = "",
+	["{area:250}: Thaurissan Relics"] = "{area:250}：索瑞森遗物",
 	-- {area:251} Flame Crest · {npc:8978} Thauris Balgarr
 	-- plural, as words: Thaurissan Relics = {object:153556} Thaurissan Relic
-	["Gather twelve Thaurissan Relics along the southern edge of the ruins below {area:251}, well clear of {npc:8978} (57, rare) to the west."] = "",
+	["Gather twelve Thaurissan Relics along the southern edge of the ruins below {area:251}, well clear of {npc:8978} (57, rare) to the west."] = "沿{area:251}下方的废墟南缘搜寻12件索瑞森遗物，远离西边的{npc:8978}（57级稀有）。",
 
 	-- Step 44: Flame Crest
 	-- {quest:4808} Felnok Steelspring · {area:2255} Everlook · {zone:1452} Winterspring · {zone:2482} Mount Hyjal
-	["Ends with {quest:4808} in {area:2255}, {zone:1452} (after {zone:2482}): keep it"] = "",
+	["Ends with {quest:4808} in {area:2255}, {zone:1452} (after {zone:2482}): keep it"] = "先留着，等走完{zone:2482}的路线，再到{zone:1452}的{area:2255}交{quest:4808}，结束这条任务线",
 
 	-- Step 45: Cyrus Therepentous
 	-- {npc:9459} Cyrus Therepentous · {item:10569} Hoard of the Black Dragonflight · {zone:1427} Searing Gorge · {item:10575} Black Dragonflight Molt
 	-- plural, as words: Frenzied Black Drakes = {npc:9461} Frenzied Black Drake
 	-- was: ["Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "打开从{zone:1427}拿到的{item:10569}，取出里面的{item:10575}，再告诉{npc:9459}你带来了功绩的证明。这里不用打幼龙。\n小心，沃尔查(60级稀有火元素)在{npc:9459}的洞穴周围游荡。如果他在附近，等他走过去再行动。"
-	["Approach {npc:9459}'s cave from the north-west slope and slip straight inside without pulling the Frenzied Black Drakes (54, elite) outside. Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "",
+	["Approach {npc:9459}'s cave from the north-west slope and slip straight inside without pulling the Frenzied Black Drakes (54, elite) outside. Open the {item:10569} from {zone:1427} for its {item:10575}, then tell {npc:9459} you bring proof of your deeds: no drake to fight.\nCareful: Volchan (60, a rare fire elemental) roams the hills around {npc:9459}'s cave: if he is about, wait for him to pass."] = "从西北侧山坡靠近{npc:9459}的洞穴，直接溜进洞，洞外有狂乱的黑色幼龙（54级精英），别引到它们。打开在{zone:1427}拿到的{item:10569}，取出{item:10575}，再告诉{npc:9459}你带来了功绩的证明，无需击杀幼龙。\n小心，沃尔查（60级稀有火元素）会在{npc:9459}洞穴周围的山丘上游荡。如果他就在附近，等他走远再行动。",
 	["Below ground"] = "在地下",
 	-- {item:10575} Black Dragonflight Molt
 	["{item:10575}, from the hoard"] = "{item:10575}：从宝藏中获取",
@@ -240,28 +240,28 @@ return {
 
 	-- Step 49: Morgan's Vigil: Ogre Head On A Stick
 	-- {area:2418} Morgan's Vigil
-	["{area:2418}: Ogre Head On A Stick"] = "",
+	["{area:2418}: Ogre Head On A Stick"] = "{area:2418}：枭首示众",
 	-- {area:2418} Morgan's Vigil · {npc:9176} Gor'tesh · {area:249} Dreadmaul Rock
-	["Ride south to {area:2418} to turn in {npc:9176}'s head and take the quick follow-up back atop {area:249}."] = "",
+	["Ride south to {area:2418} to turn in {npc:9176}'s head and take the quick follow-up back atop {area:249}."] = "向南前往{area:2418}，交上{npc:9176}的头颅，再接个很快就能完成的后续任务，返回{area:249}顶部。",
 
 	-- Step 50: Dreadmaul Rock summit
 	-- {area:249} Dreadmaul Rock
-	["{area:249} summit"] = "",
+	["{area:249} summit"] = "{area:249}顶部",
 	-- {object:160840} Soft Dirt Mound · {area:249} Dreadmaul Rock · {area:2418} Morgan's Vigil
-	["The {object:160840} waits at the top of {area:249}, north of {area:2418}."] = "",
+	["The {object:160840} waits at the top of {area:249}, north of {area:2418}."] = "{object:160840}就在{area:2418}以北的{area:249}顶部。",
 
 	-- Step 51: Morgan's Vigil
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {zone:1455} Ironforge
-	["Ride back south to {npc:9177} at {area:2418}, then fly straight north to {zone:1455} for the Plaguelands."] = "",
+	["Ride back south to {npc:9177} at {area:2418}, then fly straight north to {zone:1455} for the Plaguelands."] = "向南返回{area:2418}找{npc:9177}，再向北直飞{zone:1455}，准备前往瘟疫之地。",
 
 	-- Step 52: Morgan's Vigil: FIFTY! YEP!
 	-- {npc:9177} Oralius
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion
-	["Hand your fifty Blackrock Medallions to {npc:9177} before flying north."] = "",
+	["Hand your fifty Blackrock Medallions to {npc:9177} before flying north."] = "向北飞之前，把50枚黑石奖章交给{npc:9177}。",
 
 	-- Step 53: Fly to Ironforge
 	-- {area:1537} Ironforge · {zone:1423} Eastern Plaguelands
-	["Fly north to {area:1537} for the Western and {zone:1423}."] = "",
+	["Fly north to {area:1537} for the Western and {zone:1423}."] = "向北飞往{area:1537}，准备前往西瘟疫之地和{zone:1423}。",
 
 	-- Step 54: Royal Historian Archesonus
 	-- {object:171709} High Seat

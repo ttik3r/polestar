@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1449} Un'Goro Crater · {area:976} Gadgetzan · {zone:1448} Felwood · {zone:1447} Azshara
-	["{zone:1449} and {area:976}, staying in Kalimdor for {zone:1448} and {zone:1447}."] = "",
+	["{zone:1449} and {area:976}, staying in Kalimdor for {zone:1448} and {zone:1447}."] = "先去{zone:1449}和{area:976}，然后留在卡利姆多，继续前往{zone:1448}和{zone:1447}。",
 
 	-- Step 2: Into Un'Goro Crater
 	-- {zone:1449} Un'Goro Crater
@@ -32,7 +32,7 @@ return {
 	-- Step 4: Pterrordax
 	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
 	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}（50-52）在环形山东部飞行，从避难所下方的山坡一直分布到南边；它们的翼膜鳞片要交给{npc:9998}，{npc:9997}的木牌要十只。西边的{npc:9167}留到水晶塔路线再打。"
-	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "",
+	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "从避难所下方的山坡往南，环形山东部上空有{npc:9166}（50-52级）和{npc:9165}（48-50级）。击杀它们，给{npc:9998}收集精细的翼手龙鳞片。{npc:9997}的告示还要求击杀10只{npc:9166}。西边的{npc:9167}留到绕行水晶塔时再打。",
 
 	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
@@ -44,7 +44,7 @@ return {
 	["Lashers and Threshers"] = "鞭笞者和猛击者",
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
 	-- was: ["Ride north along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "沿东侧向北骑行。血瓣花鞭笞者和血瓣花猛击者占满了丛林。"
-	["Ride south along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "",
+	["Ride south along the east side. Bloodpetal Lashers and Threshers fill the jungle."] = "沿环形山东侧向南走，丛林里到处都是血瓣花鞭笞者和血瓣花猛击者。",
 
 	-- Step 7: Un'Goro Crater: kill these as you meet them
 	-- {zone:1449} Un'Goro Crater
@@ -53,13 +53,13 @@ return {
 
 	-- Step 8: Muculent Oozes
 	-- plural, as words: Muculent Oozes = {npc:6556} Muculent Ooze
-	["Muculent Oozes"] = "",
+	["Muculent Oozes"] = "胶质软泥怪",
 	-- {npc:10136} Chemist Fuely · {object:174848} Testing Equipment · {zone:1458} Undercity
 	-- plural, as words: Muculent Oozes = {npc:6556} Muculent Ooze · Un'Goro Slime Samples = {item:12235} Un'Goro Slime Sample
-	["Right around the eastern jungle ponds: kill Muculent Oozes (48-49) for fifteen Un'Goro Slime Samples so {npc:10136}'s {object:174848} in {zone:1458} yields five pure samples cleanly."] = "",
+	["Right around the eastern jungle ponds: kill Muculent Oozes (48-49) for fifteen Un'Goro Slime Samples so {npc:10136}'s {object:174848} in {zone:1458} yields five pure samples cleanly."] = "在东部丛林的池塘边击杀胶质软泥怪（48-49级），收集15份安戈洛泥浆怪样本。之后在{zone:1458}用{npc:10136}的{object:174848}取得5份纯净的安戈洛样本。",
 	-- {item:12235} Un'Goro Slime Sample
 	-- plural, as words: Muculent Oozes = {npc:6556} Muculent Ooze
-	["{item:12235}, from Muculent Oozes"] = "",
+	["{item:12235}, from Muculent Oozes"] = "{item:12235}，由胶质软泥怪掉落",
 
 	-- Step 9: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -100,19 +100,19 @@ return {
 
 	-- Step 18: The Slithering Scar: Scent Gland
 	-- {area:540} The Slithering Scar
-	["{area:540}: Scent Gland"] = "",
+	["{area:540}: Scent Gland"] = "{area:540}：格里什信息素",
 	-- {area:540} The Slithering Scar
 	-- plural, as words: Gorishi Wasps = {npc:6551} Gorishi Wasp · Gorishi Workers = {npc:6552} Gorishi Worker
-	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "",
+	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "沿{area:540}北侧外围击杀格里什异种蝎，避开虫群密集的巢穴中心。小心，格里什工蝎的生命值低于45%时，可能会向25码内的同伴求援。",
 
 	-- Step 19: Research Equipment
 	["The expedition's lost equipment lies in the south-west jungle."] = "考察队丢失的研究设备在西南丛林里。",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
-	["Western jungle and hot springs: kill these as you meet them"] = "",
+	["Western jungle and hot springs: kill these as you meet them"] = "西部丛林和温泉：沿途击杀以下目标",
 	-- {area:537} Fire Plume Ridge · {area:543} Golakka Hot Springs · {npc:9998} Shizzle
 	-- plural, as words: Bloodpetal Flayers = {npc:6510} Bloodpetal Flayer · Dinosaur Bones = {item:11114} Dinosaur Bone · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Ride north-west past {area:537} and {area:543}. Bloodpetal Flayers grow around the ridge; Dinosaur Bones lie on the ground among the Stegodons and drop from the smaller Diemetradons (51-52), which also carry {npc:9998}'s scales. Careful: the Stegodons are elites (52-53), Elder Diemetradons are 53-55, and Gruff is a level 57 Stegodon: stick to the smaller Diemetradons."] = "",
+	["Ride north-west past {area:537} and {area:543}. Bloodpetal Flayers grow around the ridge; Dinosaur Bones lie on the ground among the Stegodons and drop from the smaller Diemetradons (51-52), which also carry {npc:9998}'s scales. Careful: the Stegodons are elites (52-53), Elder Diemetradons are 53-55, and Gruff is a level 57 Stegodon: stick to the smaller Diemetradons."] = "向西北走，经过{area:537}和{area:543}。山脊周围长着血瓣花掠夺者。剑龙出没的地方，地上散落着恐龙骨头，体型较小的双帆龙（51-52级）也会掉落恐龙骨头和{npc:9998}要的鳞片。小心，剑龙是52-53级精英，老双帆龙有53-55级，格鲁夫更是57级的剑龙。只打体型较小的双帆龙。",
 
 	-- Step 21: Marshal's Refuge
 	-- {npc:9998} Shizzle
@@ -122,12 +122,12 @@ return {
 	-- {npc:9997} Spraggle Frock · {npc:9999} Ringo
 	["{npc:9997}, beside the flight master: {npc:9999} is found at the end of this loop"] = "{npc:9997}在飞行管理员旁边，本次环线走到最后会遇到{npc:9999}",
 	-- {npc:8737} Linken
-	["Keep {npc:8737}'s letter for later guides."] = "",
+	["Keep {npc:8737}'s letter for later guides."] = "留着{npc:8737}的信，后面的指南会用到。",
 
 	-- Step 22: Lakkari Tar Pits
 	-- {item:11834} Super Sticky Tar
 	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Tar Lurkers = {npc:6518} Tar Lurker · Tar Lords = {npc:6519} Tar Lord
-	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "",
+	["South-east of the refuge, work the Tar Beasts (50-51) on the southern edge of the tar pits for {item:11834}, keeping clear of the higher-level Tar Lurkers and Tar Lords further north."] = "前往避难所东南方，在焦油池南缘击杀焦油兽（50-51级），收集{item:11834}。避开北边等级较高的焦油潜伏者和焦油兽王。",
 
 	-- Step 23: Northern Pylon
 	["Northern Pylon"] = "北部水晶塔",
@@ -140,22 +140,22 @@ return {
 	-- {npc:9623} A-Me 01
 	["{npc:9623}, the robot on the plateau; below ground"] = "{npc:9623}，高地上的机器人；位于地下",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {skill:202} Engineering
-	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "",
+	["{npc:9623} then wants a {item:10561}, an {skill:202} item: with one in your bags, the next step takes it."] = "接下来{npc:9623}需要一个{item:10561}，可用{skill:202}制作。背包里有的话，下一步就能交给她。",
 
 	-- Step 25: A-Me 01
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
-	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "{npc:9623}收下你的{item:10561}后，会请你护送她回{area:541}找{npc:9618}。",
 
 	-- Step 26: Escort A-Me 01
 	-- {npc:9623} A-Me 01
-	["Escort {npc:9623}"] = "",
+	["Escort {npc:9623}"] = "护送{npc:9623}",
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
-	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "护送{npc:9623}下山去{area:541}时要紧跟着她。高原上的猩猩和环形山里的野兽沿途都会攻击她。",
 
 	-- Step 27: Un'Goro Crater: Un'Goro Soil
 	-- {quest:3761} Un'Goro Soil · {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze
-	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "",
+	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "沿环形山东部绕行时，翻找沿途的土堆，补齐{quest:3761}。远离{area:537}的有生烈焰和南边的暴掠龙。",
 
 	-- Step 28: Eastern Pylon
 	["Eastern Pylon"] = "东部水晶塔",
@@ -176,14 +176,14 @@ return {
 	-- {npc:9167} Frenzied Pterrordax
 	["{npc:9167}: kill these as you meet them"] = "{npc:9167}：遇到就击杀",
 	-- {npc:9167} Frenzied Pterrordax · {npc:6584} King Mosh
-	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and {npc:6584} (60, rare) roams the western floor below."] = "",
+	["The {npc:9167} fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and {npc:6584} (60, rare) roams the western floor below."] = "{npc:9167}在水晶塔以北的西侧峭壁上空飞行。小心，最大的有54级，沿怪物较少的北坡一只只引。下方西侧的谷底还有{npc:6584}（60级稀有）游荡。",
 
 	-- Step 34: Bloodpetal Trappers
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper
-	["Bloodpetal Trappers"] = "",
+	["Bloodpetal Trappers"] = "血瓣花捕兽者",
 	-- {npc:6584} King Mosh
 	-- plural, as words: Bloodpetal Trappers = {npc:6512} Bloodpetal Trapper · Elder Diemetradons = {npc:9164} Elder Diemetradon
-	["Along the western ridge north of the pylon, finish the Bloodpetal Trappers (52-53) clear of Elder Diemetradons and {npc:6584}."] = "",
+	["Along the western ridge north of the pylon, finish the Bloodpetal Trappers (52-53) clear of Elder Diemetradons and {npc:6584}."] = "沿水晶塔以北的西侧山脊，杀够剩下的血瓣花捕兽者（52-53级），避开老双帆龙和{npc:6584}。",
 
 	-- Step 35: Krakle
 	-- {npc:10302} Krakle · {area:543} Golakka Hot Springs
@@ -193,7 +193,7 @@ return {
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Living Blazes = {npc:6521} Living Blaze · Scorching Elementals = {npc:6520} Scorching Elemental
 	-- was: ["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the path up has the fewest."] = "有生烈焰（54-55级）和灼热元素（53-54级）在 {area:537} 的山坡上游荡，上山的小路上怪物最少。"
-	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the northern rim of the peak has the fewest."] = "",
+	["Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of {area:537}, and the northern rim of the peak has the fewest."] = "有生烈焰（54-55级）和灼热元素（53-54级）在{area:537}的山坡上游荡，山顶北缘的怪最少。",
 
 	-- Step 37: Krakle
 	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
@@ -207,16 +207,16 @@ return {
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "护送{npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen · {area:537} Fire Plume Ridge
-	["{npc:9999} faints along the road north to {area:541}, and {item:11804} wakes him. Follow the northern road clear of {area:537}'s elementals."] = "",
+	["{npc:9999} faints along the road north to {area:541}, and {item:11804} wakes him. Follow the northern road clear of {area:537}'s elementals."] = "沿路向北前往{area:541}时，{npc:9999}会晕倒，用{item:11804}把他唤醒。走北边的路，避开{area:537}的元素怪。",
 
 	-- Step 40: J.D. Collie
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock · {npc:9118} Larion · {npc:9117} J.D. Collie
-	["{area:541}: {npc:9997} beside the flight master, {npc:9118} by the entrance, {npc:9117} below ground."] = "",
+	["{area:541}: {npc:9997} beside the flight master, {npc:9118} by the entrance, {npc:9117} below ground."] = "{area:541}：{npc:9997}在飞行管理员旁，{npc:9118}在入口处，{npc:9117}在地下。",
 	-- {npc:9997} Spraggle Frock
 	["{npc:9997}, beside the flight master"] = "{npc:9997}，在飞行管理员旁",
 	["Below ground"] = "在地下",
 	-- {npc:9118} Larion · {quest:4147} Marvon's Workshop · {area:392} Ratchet
-	["Keep {npc:9118}'s {quest:4147} for {area:392}."] = "",
+	["Keep {npc:9118}'s {quest:4147} for {area:392}."] = "先留着{npc:9118}给的“{quest:4147}”，到{area:392}再交。",
 
 	-- Step 41: To Gadgetzan
 	-- {area:976} Gadgetzan
@@ -238,7 +238,7 @@ return {
 	-- {area:1637} Orgrimmar
 	["Fly to {area:1637}"] = "飞往{area:1637}",
 	-- {area:976} Gadgetzan
-	["{area:976} flight master"] = "",
+	["{area:976} flight master"] = "{area:976}飞行管理员",
 
 	-- Step 47: Class trainer
 	["Class trainer"] = "职业训练师",

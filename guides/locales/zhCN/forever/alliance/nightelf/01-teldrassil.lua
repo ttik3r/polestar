@@ -19,14 +19,14 @@ return {
 	["{area:188}: kill these as you meet them"] = "{area:188}：沿途击杀以下目标",
 	-- {area:256} Aldrassil
 	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Grells = {npc:1988} Grell
-	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: kill them first before heading west into the Grells."] = "",
+	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: kill them first before heading west into the Grells."] = "夜刃豹幼崽和草刺野猪幼崽（1至2级）在{area:256}周围游荡。先击杀它们，再往西去打小劣魔。",
 
 	-- Step 3: The grells west of the tree
 	["The grells west of the tree"] = "巨树西边的小劣魔",
 	-- {item:3297} Fel Moss · {npc:1989} Grellkin
 	-- plural, as words: Grells = {npc:1988} Grell · Gnarlpine Totems = {item:279082} Gnarlpine Totem
 	-- was: ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "小劣魔（2-3级）在巨树西边的树林里、图腾旁携带{item:3297}。更北边的{npc:1989}是3-4级：图腾旁的小劣魔就足够了。"
-	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "",
+	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "巨树西边的树林里，瘤背图腾旁的小劣魔（2至3级）会掉落{item:3297}。更北边的{npc:1989}有3至4级，只打图腾旁的小劣魔就够了。",
 
 	-- Step 4: Back at Aldrassil
 	-- {area:256} Aldrassil
@@ -275,7 +275,7 @@ return {
 
 	-- Step 43: Dolanaar
 	-- {area:186} Dolanaar · {area:262} Ban'ethil Barrow Den · {npc:3567} Tallonkai Swiftroot
-	["Back west to {area:186} before heading into {area:262}: hand {npc:3567} the jewel on the way."] = "",
+	["Back west to {area:186} before heading into {area:262}: hand {npc:3567} the jewel on the way."] = "进入{area:262}前，先向西返回{area:186}，顺路把宝石交给{npc:3567}。",
 
 	-- Step 44: Fel Rock's mouth
 	-- {area:258} Fel Rock
@@ -359,7 +359,7 @@ return {
 
 	-- Step 57: Dolanaar
 	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade
-	["{npc:2151} patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her. Train your level 10 spells before heading north-west to the {area:264}."] = "",
+	["{npc:2151} patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her. Train your level 10 spells before heading north-west to the {area:264}."] = "{npc:2151}在村子西边的路上巡逻。如果箭头所指的位置没有她，就沿路走，直到遇见她。先学会10级法术，再向西北前往{area:264}。",
 
 	-- Step 58: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {quest:932} Twisted Hatred · {npc:272116} Xethorr the Wicked · {area:264} Oracle Glade
@@ -406,7 +406,7 @@ return {
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress
 	["{npc:272034} and {npc:272044}"] = "{npc:272034}和{npc:272044}",
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress · {object:6752} Strange Fronded Plant · {npc:7319} Lady Sathrah · {npc:272046} Witchmother Arysa · {area:186} Dolanaar
-	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell, and the {object:6752} grows at the glade's north end. {npc:7319} and {npc:272046} (level 12) wait until you are level 11, after {area:186} and Ursal."] = "",
+	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell, and the {object:6752} grows at the glade's north end. {npc:7319} and {npc:272046} (level 12) wait until you are level 11, after {area:186} and Ursal."] = "{npc:272034}和{npc:272044}（10级）在月亮井西边不远处盘旋，{object:6752}长在林地北端。先办完{area:186}的事，击杀大槌乌萨尔，等升到11级再打{npc:7319}和{npc:272046}（12级）。",
 
 	-- Step 65: Sentinel Shayla Nightbreeze
 	-- {area:186} Dolanaar
@@ -414,7 +414,7 @@ return {
 
 	-- Step 66: Dolanaar
 	-- {area:186} Dolanaar
-	["South from the glade to the road, then east to {area:186}."] = "",
+	["South from the glade to the road, then east to {area:186}."] = "从林地向南走到大路上，再向东前往{area:186}。",
 	-- {npc:6094} Byancie
 	["{npc:6094}, inside"] = "{npc:6094}：在屋内",
 	-- {item:3371} Empty Vial · {npc:3614} Narret Shadowgrove · {npc:6094} Byancie
@@ -437,14 +437,14 @@ return {
 	-- Step 68: Lake Al'Ameth
 	-- {npc:2080} Denalan
 	-- plural, as words: Sprouted Fronds = {object:7510} Sprouted Frond · Lasher Sproutlings = {npc:275703} Lasher Sproutling
-	["South-east of Dolanaar, to {npc:2080}: hand in both plants and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore."] = "",
+	["South-east of Dolanaar, to {npc:2080}: hand in both plants and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore."] = "去多兰纳尔东南方找{npc:2080}，交上两种植物，再采集他身旁发芽的树叶。鞭笞者幼苗在他附近的岸边游荡。",
 
 	-- Step 69: Dolanaar again
 	-- {area:186} Dolanaar
 	["{area:186} again"] = "再次回到{area:186}",
 	-- {area:259} Lake Al'Ameth · {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
 	-- was: ["{npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "除树叶和药瓶外，{npc:6094}还需要一个{item:159}。如果之前喝掉了，请在交任务前向本旅店的{npc:6736}再买一个。"
-	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "",
+	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "从{area:259}向西北返回{area:186}。除了叶片和空瓶，{npc:6094}还要一瓶{item:159}。如果已经喝掉了，交任务前先在这家旅店找{npc:6736}再买一瓶。",
 
 	-- Step 70: Taming the Beast
 	-- {item:15921} Taming Rod · {area:186} Dolanaar
@@ -462,19 +462,19 @@ return {
 	-- Step 71: Ursal the Mauler
 	-- {area:186} Dolanaar · {area:478} Pools of Arlithrien
 	-- was: ["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "从{area:259}向西南，经过{area:478}：大槌乌萨尔在岛屿最南端活动。\n小心：营地中有许多约9-11级的瘤背熊怪，站位密集，容易一次引到多只。挑战大槌乌萨尔前，先逐个清理它们。"
-	["South-west from {area:186}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "",
+	["South-west from {area:186}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "从{area:186}向西南走，经过{area:478}。大槌乌萨尔在岛的最南端游荡。\n小心，营地里的瘤背熊怪大约有9至11级，站得很密，很容易一次引到好几只。先逐只清掉，再打大槌乌萨尔。",
 
 	-- Step 72: Dolanaar
 	-- {area:186} Dolanaar · {zone:1457} Darnassus
-	["North-east from Ursal's den back to {area:186}: hand in Ursal before heading west toward {zone:1457}."] = "",
+	["North-east from Ursal's den back to {area:186}: hand in Ursal before heading west toward {zone:1457}."] = "从大槌乌萨尔的巢穴向东北返回{area:186}，先交还大槌乌萨尔的任务，再向西前往{zone:1457}。",
 
 	-- Step 73: Sentinel Eralya Leafshadow
 	-- {area:186} Dolanaar · {area:264} Oracle Glade
-	["Take the road north-west from {area:186}; she still lies beside it, where the path turns north to the {area:264}."] = "",
+	["Take the road north-west from {area:186}; she still lies beside it, where the path turns north to the {area:264}."] = "从{area:186}沿大路向西北走。她还躺在路旁，就在通往{area:264}的小路向北拐弯的地方。",
 
 	-- Step 74: Lady Sathrah
 	-- {area:264} Oracle Glade · {area:266} Wellspring Lake · {npc:7319} Lady Sathrah
-	["North from Eralya back past the {area:264} along the island's northern edge by {area:266}, where {npc:7319}, a level 12 spider, lurks."] = "",
+	["North from Eralya back past the {area:264} along the island's northern edge by {area:266}, where {npc:7319}, a level 12 spider, lurks."] = "从埃拉莉亚身边向北折返，经过{area:264}，沿岛屿北缘前往{area:266}附近。12级的蜘蛛{npc:7319}就潜伏在那里。",
 
 	-- Step 75: Witchmother Arysa
 	-- {npc:272046} Witchmother Arysa

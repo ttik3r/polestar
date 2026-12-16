@@ -194,3 +194,53 @@ test('Batch D (#6204): high-order.guide and windshapers.guide compile cleanly wi
 	assert.ok(wsGoals.some(({ goal }) => goal.t === 'talk' && goal.npc === 276171), 'Windshapers references Oura Stormspinner (276171)');
 	assert.ok(wsGoals.some(({ goal }) => goal.t === 'rep' && goal.faction === 2778 && goal.standing === 8), 'Windshapers tracks Exalted (2778)');
 });
+
+test('battleground reputation guides clearly label inside-BG steps and queue cues for Focus Mode (#6411)', () => {
+	const parse = (name) => {
+		const diag = new Diagnostics();
+		const ast = parseGuide(readGuide(name), path.join('guides', 'forever', 'reputation', name), diag);
+		assert.ok(ast, `${name} should parse`);
+		assert.equal(diag.errors.length, 0, `${name}: 0 parse errors`);
+		return ast;
+	};
+
+	const av = parse('alterac-valley.guide');
+	const avBgSteps = av.steps.filter((s) => s.zone?.name === 'Alterac Valley');
+	assert.equal(avBgSteps.length, 8, 'Alterac Valley has 8 inside-BG steps across Alliance and Horde');
+	for (const step of avBgSteps) {
+		assert.match(step.title, /Alterac Valley battleground/i, `step "${step.title}" names the battleground`);
+		for (const g of step.goals) {
+			if (g.verb === 'accept' || g.verb === 'turnin') {
+				assert.match(g.note || '', /Inside the Alterac Valley battleground/i, `AV goal ${g.verb} ${g.quest} tells Focus Mode it is inside the battleground`);
+			}
+		}
+	}
+	for (const qid of [8375, 8369]) {
+		const g = av.steps.flatMap((s) => s.goals).find((x) => x.verb === 'collect' && x.quest === qid);
+		assert.match(g?.note || '', /Queue for the Alterac Valley battleground/i, `AV marks collect ${qid} includes queue cue`);
+	}
+
+	const ab = parse('arathi-basin.guide');
+	const abBgSteps = ab.steps.filter((s) => s.zone?.name === 'Arathi Basin');
+	assert.equal(abBgSteps.length, 2, 'Arathi Basin has 2 inside-BG steps (Alliance and Horde)');
+	for (const step of abBgSteps) {
+		assert.match(step.title, /battleground/i, `step "${step.title}" names battleground`);
+		assert.ok(step.goals.some((g) => g.verb === 'note' && /Queue for the Arathi Basin battleground/i.test(g.text || '')), `step "${step.title}" has a visible queue note`);
+	}
+	for (const qid of [8114, 8115, 8121, 8122]) {
+		const g = ab.steps.flatMap((s) => s.goals).find((x) => x.verb === 'complete' && x.quest === qid);
+		assert.match(g?.note || '', /Inside the Arathi Basin battleground/i, `AB complete ${qid} names the battleground`);
+	}
+
+	const wsg = parse('warsong-gulch.guide');
+	for (const qid of [7873, 8402, 7876, 8429]) {
+		const g = wsg.steps.flatMap((s) => s.goals).find((x) => x.verb === 'collect' && x.quest === qid);
+		assert.match(g?.note || '', /Queue for the Warsong Gulch battleground/i, `WSG collect ${qid} includes queue cue`);
+	}
+
+	const dsi = parse('darkspear-islands.guide');
+	for (const qid of [98887, 98889, 98891, 98893, 98895, 98897, 98899, 98901]) {
+		const g = dsi.steps.flatMap((s) => s.goals).find((x) => x.verb === 'collect' && x.quest === qid);
+		assert.match(g?.note || '', /Queue for the Darkspear Islands battleground/i, `Darkspear Islands collect ${qid} includes queue cue`);
+	}
+});

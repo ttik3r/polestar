@@ -221,3 +221,316 @@ emit({ afterHitch = afterHitch, afterFinal = drawn[fs] })`,
 	assert.equal(out.afterHitch, '', 'during the 1.1s first-frame hitch the font is not ready yet');
 	assert.equal(out.afterFinal, 'Defias Trappers and Smugglers', 'a later settle pass after the hitch re-sets the string and draws');
 });
+
+test('Fonts.ready tracks (path, size, flags) separately and hidden strings do not poison readiness', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `
+local T = Polestar.Theme
+local FONT = "Interface\\\\AddOns\\\\Polestar\\\\Media\\\\Fonts\\\\OpenSans-Bold.ttf"
+local firstVisible, drawn = {}, {}
+local function keyOf(fs)
+	local p, s, f = fs:GetFont()
+	return tostring(p) .. ":" .. tostring(s) .. ":" .. tostring(f or "")
+end
+local function watch(fs)
+	local setText = fs.SetText
+	fs.SetText = function(self, text, ...)
+		local prev = self:GetText()
+		setText(self, text, ...)
+		if prev == text then return end
+		local k = keyOf(self)
+		if self:IsVisible() and text and text ~= "" then
+			if firstVisible[k] == nil then firstVisible[k] = stub.now end
+			drawn[self] = (stub.now > firstVisible[k]) and text or ""
+		else
+			drawn[self] = ""
+		end
+	end
+end
+
+stub.fire("PLAYER_LOGIN")
+stub.fire("PLAYER_ENTERING_WORLD", true, false)
+stub.fire("LOADING_SCREEN_DISABLED")
+stub.advance(0.1)
+
+-- Warm up OpenSans-Bold at 13px (heading, like GuideFrame at login).
+local heading = UIParent:CreateFontString()
+watch(heading)
+T.SetFace(heading, FONT, 13, "")
+heading:SetText("Choose your mode")
+stub.advance(3.5)
+
+-- A hidden FontString taking 26px must NOT mark 26px ready before anything draws.
+local hiddenFrame = CreateFrame("Frame", nil, UIParent)
+hiddenFrame:Hide()
+local hiddenHero = hiddenFrame:CreateFontString()
+watch(hiddenHero)
+T.SetFace(hiddenHero, FONT, 26, "")
+hiddenHero:SetText("Hidden hero")
+stub.advance(0.2)
+
+-- Now a visible FontString takes OpenSans-Bold at 26px (hero) for the first time.
+local hero = UIParent:CreateFontString()
+watch(hero)
+T.SetFace(hero, FONT, 26, "")
+hero:SetText("What's new in Polestar 0.5.0")
+local atFirstPaint = drawn[hero]
+stub.advance(0.1)
+
+emit({
+	heading = drawn[heading],
+	atFirstPaint = atFirstPaint,
+	heroAfter = drawn[hero],
+})`,
+	}).emitted;
+	assert.equal(out.heading, 'Choose your mode', '13px heading draws after its first frame');
+	assert.equal(out.atFirstPaint, '', 'brand-new 26px face starts blank on its first frame');
+	assert.equal(out.heroAfter, "What's new in Polestar 0.5.0", '26px hero is queued separately from 13px and draws on the next frame');
+});
+
+test('WhatsNew Tab 1, hero, footer and switched tabs re-set strings on a cold start after login settle has passed', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: ['Polestar', 'Polestar_Skins'],
+		login: false,
+		script: `
+uistub.install()
+stub.login()
+Polestar.Set("ui.skin", "celestial")
+stub.fire("LOADING_SCREEN_DISABLED")
+-- Warm OpenSans-Regular (12px) and OpenSans-Bold (13px) like GuideFrame at login,
+-- then advance well past Fonts.SETTLE_FINAL (3s).
+local warm1 = Polestar.UIParent:CreateFontString()
+Polestar.Theme.Font(warm1, "label")
+warm1:SetText("Guide step")
+local warm2 = Polestar.UIParent:CreateFontString()
+Polestar.Theme.Font(warm2, "heading")
+warm2:SetText("Guide heading")
+stub.advance(4.0)
+
+local hooked = {}
+local function modelColdWindow(frame)
+	local shownAt = stub.now
+	local function visit(obj)
+		if obj.GetRegions then
+			for _, r in ipairs({ obj:GetRegions() }) do
+				if r.GetObjectType and r:GetObjectType() == "FontString" and not hooked[r] then
+					hooked[r] = true
+					r.psBlank = true
+					local setText = r.SetText
+					r.SetText = function(self, text, ...)
+						local prev = self:GetText()
+						setText(self, text, ...)
+						-- Forever ignores identical SetText and only draws once text changes in a later frame.
+						if prev ~= text and stub.now > shownAt then
+							self.psBlank = nil
+						end
+					end
+				end
+			end
+		end
+		if obj.GetChildren then
+			for _, c in ipairs({ obj:GetChildren() }) do visit(c) end
+		end
+	end
+	visit(frame)
+end
+
+local function visibleText(fs)
+	if not (fs and fs:IsVisible()) then return nil end
+	return fs.psBlank and "" or (fs:GetText() or "")
+end
+
+Polestar.UI.WhatsNew.Show()
+local F = PolestarWhatsNew
+modelColdWindow(F)
+
+stub.advance(0.3)
+
+local card1 = F.ModePicker.Cards[1]
+local card2 = F.ModePicker.Cards[2]
+local tab1 = {
+	hero = visibleText(F.Hero.Title),
+	tab = visibleText(F.Tabs[1].Label),
+	head = visibleText(F.ModeSection.Head),
+	sub = visibleText(F.ModeSection.Sub),
+	fullTitle = visibleText(card1.Title),
+	fullChip = visibleText(card1.Chip.Text),
+	fullTagline = visibleText(card1.Tagline),
+	fullRow1 = visibleText(card1.Rows[1].text),
+	fullRow6 = visibleText(card1.Rows[6].text),
+	liteTitle = visibleText(card2.Title),
+	liteRow6 = visibleText(card2.Rows[6].text),
+	site = visibleText(F.Site),
+	gotIt = visibleText(F.GotIt.Label),
+	nextBtn = visibleText(F.Next.Label),
+}
+
+-- Switch to Tab 2 (2. Looks) where F.SkinSection was built hidden.
+Polestar.UI.WhatsNew.SetTab("skins")
+modelColdWindow(F.SkinSection)
+stub.advance(0.1)
+local tab2 = {
+	head = visibleText(F.SkinSection.Head),
+	sub = visibleText(F.SkinSection.Sub),
+	upgrade = visibleText(F.SkinSection.Upgrade),
+}
+
+-- Switch to Tab 3 (3. What's new) and back to Tab 1.
+Polestar.UI.WhatsNew.SetTab("highlights")
+modelColdWindow(F.Body)
+stub.advance(0.1)
+local tab3 = {
+	noteHead = visibleText(F.Body.Notes[1].Head),
+	noteText = visibleText(F.Body.Notes[1].Text),
+}
+
+emit({ tab1 = tab1, tab2 = tab2, tab3 = tab3 })`,
+	}).emitted;
+	for (const [k, v] of Object.entries(out.tab1)) {
+		assert.ok(typeof v === 'string' && v.length > 0, `Tab 1 ${k} must not be blank (got ${JSON.stringify(v)})`);
+	}
+	assert.match(out.tab1.hero, /Polestar 0\.5\.0/);
+	assert.match(out.tab1.site, /polestar\.guide/);
+	assert.equal(out.tab1.fullTitle, 'Full Mode');
+	assert.equal(out.tab1.liteTitle, 'Lite Mode');
+	for (const [k, v] of Object.entries(out.tab2)) {
+		assert.ok(typeof v === 'string' && v.length > 0, `Tab 2 ${k} must not be blank (got ${JSON.stringify(v)})`);
+	}
+	for (const [k, v] of Object.entries(out.tab3)) {
+		assert.ok(typeof v === 'string' && v.length > 0, `Tab 3 ${k} must not be blank (got ${JSON.stringify(v)})`);
+	}
+});
+
+test('Whole-class: Theme.Skin(frame, "window") re-sets strings on Show even after SetScript("OnShow") and skips redundant Show', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `
+local T, W = Polestar.Theme, Polestar.Widgets
+stub.fire("PLAYER_LOGIN")
+stub.fire("PLAYER_ENTERING_WORLD", true, false)
+stub.fire("LOADING_SCREEN_DISABLED")
+stub.advance(4.0)
+
+local f = CreateFrame("Frame", "PolestarTestLazyWin", Polestar.UIParent)
+f.psNoShadow = true
+f:Hide()
+T.Skin(f, "window")
+local label = W.Text(f, "note", "text")
+label:SetText("Lazy window text")
+-- Overwrite OnShow after Theme.Skin, just like WhatsNew, Welcome, Report, RouteChoice, etc.
+local onShowRan = 0
+f:SetScript("OnShow", function() onShowRan = onShowRan + 1 end)
+
+local sets = 0
+local origSetText = label.SetText
+label.SetText = function(self, text, ...)
+	sets = sets + 1
+	return origSetText(self, text, ...)
+end
+
+f:Show()
+stub.advance(0.1)
+local afterFirstFrame = sets
+stub.advance(0.3)
+local afterFirstSettle = sets
+
+-- Calling Show again while already shown must not spam extra retexts.
+f:Show()
+stub.advance(0.3)
+local afterRedundantShow = sets
+
+-- Once settled after loading with all faces ready, hiding and showing again does zero extra work.
+f:Hide()
+f:Show()
+stub.advance(0.1)
+local afterReopenSettled = sets
+
+-- If a new unready face is queued before reopen, Show retexts cleanly again.
+T.SetFace(label, "Interface\\\\AddOns\\\\Polestar\\\\Media\\\\Fonts\\\\OpenSans-Bold.ttf", 22, "")
+f:Hide()
+f:Show()
+stub.advance(0.1)
+local afterReopenPending = sets
+
+emit({
+	onShowRan = onShowRan,
+	afterFirstFrame = afterFirstFrame,
+	afterFirstSettle = afterFirstSettle,
+	afterRedundantShow = afterRedundantShow,
+	afterReopenSettled = afterReopenSettled,
+	afterReopenPending = afterReopenPending,
+})`,
+	}).emitted;
+	assert.equal(out.onShowRan, 3, 'frame own OnShow still runs on every open');
+	assert.ok(out.afterFirstFrame >= 2, 'first Show re-sets visible strings on the next frame');
+	assert.ok(out.afterFirstSettle >= out.afterFirstFrame, 'first Show settle completes cleanly');
+	assert.equal(out.afterRedundantShow, out.afterFirstSettle, 'redundant Show while already shown does not retext again');
+	assert.equal(out.afterReopenSettled, out.afterRedundantShow, 'settled reopen with ready faces does zero extra retext work');
+	assert.ok(out.afterReopenPending > out.afterReopenSettled, 'reopen with a newly queued unready face triggers a fresh next-frame retext');
+});
+
+test('Whole-class: Install (Welcome) and its Mode page re-set strings on Show and page switches', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: ['Polestar', 'Polestar_Skins'],
+		login: false,
+		script: `
+uistub.install()
+stub.login()
+Polestar.Set("ui.skin", "celestial")
+stub.fire("LOADING_SCREEN_DISABLED")
+stub.advance(4.0)
+
+local hooked = {}
+local function watchTree(frame)
+	local shownAt = stub.now
+	local function visit(obj)
+		if obj.GetRegions then
+			for _, r in ipairs({ obj:GetRegions() }) do
+				if r.GetObjectType and r:GetObjectType() == "FontString" and not hooked[r] then
+					hooked[r] = true
+					r.psBlank = true
+					local setText = r.SetText
+					r.SetText = function(self, text, ...)
+						local prev = self:GetText()
+						setText(self, text, ...)
+						if prev ~= text and stub.now > shownAt then
+							self.psBlank = nil
+						end
+					end
+				end
+			end
+		end
+		if obj.GetChildren then
+			for _, c in ipairs({ obj:GetChildren() }) do visit(c) end
+		end
+	end
+	visit(frame)
+end
+
+Polestar.UI.Welcome.Show("welcome")
+local F = PolestarWelcome
+watchTree(F)
+stub.advance(0.1)
+local stepBefore = F.Step.psBlank and "" or (F.Step:GetText() or "")
+
+-- Switch to the Mode page while Install is already open.
+Polestar.UI.Welcome.Show("mode")
+local modePage = F.pages and F.pages.mode
+watchTree(modePage)
+stub.advance(0.1)
+local card = modePage and modePage.Body and modePage.Body.Picker and modePage.Body.Picker.Cards[1]
+emit({
+	stepBefore = stepBefore,
+	modeTitle = card and (card.Title.psBlank and "" or (card.Title:GetText() or "")) or nil,
+	modeRow1 = card and (card.Rows[1].text.psBlank and "" or (card.Rows[1].text:GetText() or "")) or nil,
+})`,
+	}).emitted;
+	assert.ok(out.stepBefore && out.stepBefore.length > 0, 'Install footer step string draws after first Show');
+	assert.equal(out.modeTitle, 'Full Mode', 'Install Mode page card title draws after page switch');
+	assert.ok(out.modeRow1 && out.modeRow1.length > 0, 'Install Mode page checklist row draws after page switch');
+});

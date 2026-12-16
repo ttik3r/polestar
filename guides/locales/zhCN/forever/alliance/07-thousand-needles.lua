@@ -79,13 +79,13 @@ return {
 	["{area:492}: kill these as you meet them"] = "{area:492}：沿途击杀以下目标",
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
-	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "",
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "瘟疫食尸鬼在{area:492}北半部游荡。到北部墓区和墓穴边缘击杀骷髅看守、骷髅袭击者和骷髅医师。尽量靠北，远离{npc:522}（35级精英）在南部的巡逻路线，也要避开{npc:771}（32级稀有）。\n小心，地下墓穴里的骷髅挤得很密，在北侧边缘一次只引一只。",
 	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
-	["{npc:785} (northern graves, away from {npc:522})"] = "",
+	["{npc:785} (northern graves, away from {npc:522})"] = "{npc:785}（北部墓区，避开{npc:522}）",
 	-- {npc:1110} Skeletal Raider
-	["{npc:1110} (northern graves)"] = "",
+	["{npc:1110} (northern graves)"] = "{npc:1110}（北部墓区）",
 	-- {npc:787} Skeletal Healer
-	["{npc:787} (northern graves)"] = "",
+	["{npc:787} (northern graves)"] = "{npc:787}（北部墓区）",
 	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
 	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "仅当{npc:272291}掉落了{quest:79362}时：右键点击它",
 	-- {item:281146} Grant's Mace

@@ -209,3 +209,35 @@ emit({ ids = ids, tip = card.psTipLines and card.psTipLines[1] or "" })`,
 	assert.equal(thirdParty.tip, 'Deep shade.\nFrom the addon Polestar_Skin_Umbra');
 });
 
+test('resizable Shell lifts scrollbar bottom above the resize grip when no footer is shown', () => {
+	const [noFootBottom, withFootBottom, downAboveGrip] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: ['Polestar', 'Polestar_Skins'],
+		login: false,
+		script: `uistub.install({ noNav = true })
+stub.login()
+Polestar.Set("ui.skin", "forever")
+Polestar.UI.LoadOptions()
+local W = Polestar.Widgets
+local f = W.Shell("PolestarTestGripShell", {
+	width = 600, height = 400, title = "Test",
+	resizable = { minW = 400, minH = 300 },
+})
+W.ShellFooter(f, nil)
+W.SetScrollContent(f.Scroll, 1200, f.psViewH)
+local noFoot = f.Scroll.Bar.psBottom
+local _, _, _, _, barY = f.Scroll.Bar:GetPoint(2)
+local gripH = f.Grip:GetHeight()
+-- Scroll sits 4px above f bottom, Grip sits 2px above f bottom (height 16 -> top at 18); bar bottom must clear Grip.
+local clearsGrip = (4 + (barY or 0)) >= (2 + gripH)
+W.ShellFooter(f, { { label = "Reset", onClick = function() end } })
+local withFoot = f.Scroll.Bar.psBottom
+emit(noFoot)
+emit(withFoot)
+emit(clearsGrip)`,
+	}).emitted;
+	assert.equal(noFootBottom, 18, 'scrollbar bottom lifts above resize grip when footer is hidden');
+	assert.equal(withFootBottom, 0, 'scrollbar bottom resets to 0 when footer is shown');
+	assert.equal(downAboveGrip, true, 'scrollbar bottom arrow sits clear of the resize grip');
+});
+

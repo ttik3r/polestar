@@ -80,10 +80,10 @@ return {
 	-- Step 17: Blackfathom Deeps
 	-- {area:2797} Blackfathom Deeps · {npc:4787} Argent Guard Thaelrid · {zone:1457} Darnassus
 	-- plural, as words: Corrupted Brain Stems = {item:5952} Corrupted Brain Stem
-	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. The way in is the sunken ruins at the north end of the strand: go down the stairs into the pit, swim through the tunnels under the wall, past the blue crystals, to the portal.\nInside: the naga and the satyrs drop the Corrupted Brain Stems for Gershala. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, has a quest for {zone:1457}, which this route leaves to the Dungeons page."] = "{area:2797}是适合22-30级左右五人小队的地下城，完整打一次约需一小时。入口在海滩北端的沉没废墟：沿台阶下到坑里，游过城墙下的隧道，经过蓝色水晶，到达传送门。\n副本内：纳迦和萨特掉落葛沙拉要的腐化的脑干。{npc:4787}在加摩拉房间旁一个水下侧室的营火边，有一个交往{zone:1457}的任务，本路线将其留给地下城页面。",
+	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. The way in is the sunken ruins at the north end of the strand: go down the stairs into the pit, swim through the tunnels under the wall, past the blue crystals, to the portal.\nInside: the naga and the satyrs drop the Corrupted Brain Stems for Gershala. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, has a quest for {zone:1457}, which this route leaves to the Dungeons page."] = "{area:2797}是适合22-30级左右五人小队的地下城，完整打一次约需一小时。入口在海滩北端的沉没废墟：沿台阶下到坑里，游过城墙下的隧道，经过蓝色水晶，到达传送门。\n副本内：纳迦和萨特掉落戈沙拉·夜语要的堕落者的脑干。{npc:4787}在加摩拉房间旁一个水下侧室的营火边，有一个交往{zone:1457}的任务，本路线将其留给地下城页面。",
 	-- {quest:1275} Researching the Corruption
 	-- plural, as words: Corrupted Brain Stems = {item:5952} Corrupted Brain Stem
-	["{quest:1275}: Corrupted Brain Stems"] = "{quest:1275}：腐化的脑干",
+	["{quest:1275}: Corrupted Brain Stems"] = "{quest:1275}：堕落者的脑干",
 
 	-- Step 19: Astranaar
 	-- {area:415} Astranaar · {area:414} Zoram Strand · {npc:3845} Shindrell Swiftfire · {npc:3691} Raene Wolfrunner · {npc:3894} Pelturas Whitemoon
@@ -141,7 +141,7 @@ return {
 	-- {area:467} Stonetalon Peak · {npc:3994} Keeper Albagorm · {npc:16458} Innkeeper Faralia
 	["North along the road to {area:467}: {npc:3994} stands by the flight master, {npc:16458} in the inn just west of them."] = "沿路向北前往{area:467}。{npc:3994}在飞行管理员身边，{npc:16458}在西边不远的旅店里。",
 	-- {quest:1057} Reclaiming the Charred Vale · {zone:1443} Desolace
-	["{quest:1057}: cleared on the {zone:1443} guide's pass through the vale"] = "",
+	["{quest:1057}: cleared on the {zone:1443} guide's pass through the vale"] = "先接取{quest:1057}，按{zone:1443}指南经过焦炭谷时再完成",
 	-- {npc:16458} Innkeeper Faralia
 	["{npc:16458}, in the inn"] = "{npc:16458}在旅店里",
 

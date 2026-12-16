@@ -14,19 +14,21 @@
 --                                     ("missing", "disabled", "combat", ...), "nodata" (pack built without Dungeons)
 --   Dungeons.IsEnabled() ; Dungeons.Meta()
 --   Dungeons.List() -> { { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax,
---       map, zone, zoneName, entrance = { map, x, y, f, z? } | nil, quests = { A = n, H = n }, bosses = n,
+--       map, zone, zoneName, entrance = { map, x, y, f, z? } | nil, entranceNote, quests = { A = n, H = n }, bosses = n,
 --       attune = { A = n, H = n } } }   -- level order, no page decoded
 --       (name and zoneName in the client's language when it has them; map: the instance's Map id;
 --       floor: the level its run in the route starts at, the Codex's (its range's bottom or players'
 --       recorded entries, whichever is higher), minLevel without one; playersMax: the largest wing's
 --       group size where the wings differ, Upper Blackrock Spire's 10)
---   Dungeons.Get(key) -> { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax, map, zone, zoneName, entrance } | nil
+--   Dungeons.Get(key) -> { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax, map, zone, zoneName, entrance, entranceNote } | nil
 --   Dungeons.ForMap(mapID) -> key | nil   -- the dungeon or raid whose instance map that is (Compat.GetInstanceMapID)
---   Dungeons.Entrance(key[, wings]) -> map, x, y, f | nil   -- this character's way in: where the instance has other doors
+--   Dungeons.Entrance(key[, wings[, openOnly]]) -> map, x, y, f | nil   -- this character's way in: where the instance has other doors
 --       open to both sides (Blackrock Mountain's), the one nearest the player (Get's and GuideTo's entrance too);
 --       wings (a wing, or a set { [wing] = true }): the door of that wing where its doors carry one (Dire Maul's
---       East, West and North portals), the nearest of theirs when several; no door of theirs: as without
---   Dungeons.EntranceFor(key[, wings]) -> entrance { map, x, y, f, z? } | nil   -- the same point, as a table
+--       East, West and North portals), the nearest of theirs when several; no door of theirs: as without;
+--       openOnly: skip wing doors locked by a key the character lacks (Stratholme's Service Entrance without Key to
+--       the City, #6129), falling back to open doors (default: true when `wings` is nil)
+--   Dungeons.EntranceFor(key[, wings[, openOnly]]) -> entrance { map, x, y, f, z? } | nil   -- the same point, as a table
 --   Dungeons.WingOf(kind, id) -> wing | nil   -- kind "npc" | "object": the wing of its instance it is in (the Codex's)
 --   Dungeons.QuestWings(key, quest) -> { [wing] = true } | nil   -- the wings a page quest is done in: its
 --       objectives' NPCs and objects, the droppers of its items and the page's bosses tied to it, where known
@@ -109,6 +111,7 @@ local sources = {} -- key -> page source (string)
 local openKey, openPage
 local attunementCache = {} -- the one decoded page
 local bestAt = {} -- key -> level | false (Dungeons.BestAt)
+local attuneFacts = {} -- key -> its page's attunements, names as the data has them (Dungeons.AttunementFacts)
 
 ---------------------------------------------------------------------------
 -- Registration and loading
@@ -120,7 +123,7 @@ function Dungeons.Register(group, a, b)
 	elseif group == "dungeon" then
 		if type(a) == "table" then for k, v in pairs(a) do summaries[k] = v end end
 		if type(b) == "table" then for k, v in pairs(b) do sources[k] = v end end
-		openKey, openPage, bestAt = nil, nil, {}
+		openKey, openPage, bestAt, attuneFacts = nil, nil, {}, {}
 	elseif group == "marks" then
 		-- The dungeon marks per side, as the Codex build wrote them (Dungeons/Mark.lua reads them).
 		if type(a) == "table" then Dungeons.marks = a end
@@ -251,7 +254,7 @@ end)
 -- The instance's name and its zone's in the client's language (Names: the
 -- names pack's Map.csv name, the client's map name), else the data's English.
 -- The entrance for this character: the Alliance's own way in (`A`, the
--- City of Dalaran) for an Alliance character, else the one way in; where the
+-- City of Dalaran) unless carrying the key to the shared grate; where the
 -- instance has other doors open to both sides (`doors`: Blackrock Mountain's
 -- Searing Gorge and Burning Steppes doors), the one nearest the player on
 -- their continent (#3348: a player in Burning Steppes was walked through the
@@ -265,31 +268,51 @@ local function ofWings(d, wings)
 	return w ~= nil and (w == wings or (type(wings) == "table" and wings[w] == true))
 end
 
-local function entranceOf(s, wings)
+-- Wing doors locked by a key item until the character holds it (#6129:
+-- Stratholme's Service Entrance / Eastwall Gate needs Key to the City,
+-- which drops inside from Magistrate Barthilas, reached through the Main Gate).
+local WING_KEY = {
+	stratholme = { undead = 12382 },
+}
+
+local function doorLocked(key, d)
+	local map = key and d and d.wing and WING_KEY[key]
+	local item = map and map[d.wing]
+	return item ~= nil and (tonumber(ns.Compat.GetItemCount(item, true)) or 0) <= 0
+end
+
+local function entranceOf(key, s, wings, openOnly)
 	local e = s.entrance
-	if e and e.A and ns.Compat.GetPlayerFaction() == "Alliance" then return e.A end
+	if e and e.A and ns.Compat.UseAllianceEntrance(key) then return e.A end
 	if not (e and type(e.doors) == "table" and e.doors[1]) then return e end
-	local only = wings ~= nil and ofWings(e, wings)
-	if wings ~= nil and not only then
-		for _, d in ipairs(e.doors) do
-			if ofWings(d, wings) then only = true break end
-		end
-	end
+	if openOnly == nil then openOnly = wings == nil end
 	local C = ns.Compat
 	local pc, px, py = C.GetPlayerWorldPosition()
-	local first, best, bestD = nil, nil, nil
-	local function try(d)
-		if only and not ofWings(d, wings) then return end
-		first = first or d
-		if not pc then return end
-		local c, wx, wy = C.MapToWorld(d.map, d.x, d.y, d.f)
-		if c ~= pc then return end
-		local dd = (wx - px) * (wx - px) + (wy - py) * (wy - py)
-		if not bestD or dd < bestD then best, bestD = d, dd end
+	local function pick(filterWings, skipLocked)
+		local only = filterWings ~= nil and ofWings(e, filterWings)
+		if filterWings ~= nil and not only then
+			for _, d in ipairs(e.doors) do
+				if ofWings(d, filterWings) then only = true break end
+			end
+		end
+		local first, best, bestD = nil, nil, nil
+		local function try(d)
+			if only and not ofWings(d, filterWings) then return end
+			if skipLocked and doorLocked(key, d) then return end
+			first = first or d
+			if not pc then return end
+			local c, wx, wy = C.MapToWorld(d.map, d.x, d.y, d.f)
+			if c ~= pc then return end
+			local dd = (wx - px) * (wx - px) + (wy - py) * (wy - py)
+			if not bestD or dd < bestD then best, bestD = d, dd end
+		end
+		try(e)
+		for _, d in ipairs(e.doors) do try(d) end
+		return best or first
 	end
-	try(e)
-	for _, d in ipairs(e.doors) do try(d) end
-	return best or first
+	return pick(wings, openOnly)
+		or (openOnly and wings ~= nil and pick(nil, true))
+		or pick(wings, false)
 end
 
 -- Instances whose way in lies in one faction's land (Fitz, 2026-11-07): the
@@ -322,16 +345,25 @@ function Dungeons.EnemyCapital(key, side)
 	return nil
 end
 
+local function entranceNote(key, s, e)
+	if key ~= "city-of-dalaran" or not e then return nil end
+	if e == s.entrance then
+		return L["Open the Sewer Grate with the Dalaran Sewer Key, then follow the pipe to the portal. One key opens it for the group."]
+	end
+	return L["Go down to the Underbelly and follow the sewer pipe in Cantrips & Crows to the portal."]
+end
+
 local function summary(key, s)
 	local N = ns.Names
 	local localised = N and N.Localised and N.Localised()
+	local entrance = entranceOf(key, s)
 	local zoneName = s.zoneName
 	if localised and s.zone then zoneName = ns.Compat.MapName(s.zone) or zoneName end
 	return {
 		key = key, name = (localised and s.map and N.Instance(s.map)) or s.name or key, kind = s.kind or "dungeon", forever = s.forever and true or false,
 		minLevel = s.minLevel, maxLevel = s.maxLevel, floor = s.floor or s.minLevel, players = s.players, playersMax = s.playersMax,
 		map = s.map, zone = s.zone, zoneName = zoneName,
-		entrance = entranceOf(s),
+		entrance = entrance, entranceNote = entranceNote(key, s, entrance),
 		quests = { A = s.quests and s.quests.A or 0, H = s.quests and s.quests.H or 0 }, bosses = s.bosses or 0,
 		attune = { A = s.attune and s.attune.A or 0, H = s.attune and s.attune.H or 0 },
 	}
@@ -426,13 +458,13 @@ function Dungeons.BestAt(key)
 	return v or nil
 end
 
-function Dungeons.EntranceFor(key, wings)
+function Dungeons.EntranceFor(key, wings, openOnly)
 	local s = key ~= nil and ready() and summaries[key]
-	return s and entranceOf(s, wings) or nil
+	return s and entranceOf(key, s, wings, openOnly) or nil
 end
 
-function Dungeons.Entrance(key, wings)
-	local e = Dungeons.EntranceFor(key, wings)
+function Dungeons.Entrance(key, wings, openOnly)
+	local e = Dungeons.EntranceFor(key, wings, openOnly)
 	if not e then return nil end
 	return e.map, e.x, e.y, e.f
 end
@@ -586,6 +618,24 @@ function Dungeons.Attunements(key, faction)
 		if not p then return {} end
 		list = p.attunement
 		attunementCache[key] = list
+	end
+	local out = {}
+	for _, a in ipairs(list) do
+		if not faction or not a.faction or a.faction == faction then out[#out + 1] = a end
+	end
+	return out
+end
+
+-- The same for a caller that shows no name (Alts/Snapshot.lua counts them for every dungeon at each write): kept per
+-- dungeon until the dungeons are registered again, not emptied with the cache above when a name is learned (that
+-- made the next write compile every page again: 13 pages, about 4 MB); names are not in the client's language.
+function Dungeons.AttunementFacts(key, faction)
+	if key == nil or not ready() then return {} end
+	local list = attuneFacts[key]
+	if not list then
+		local p = pageFacts(key)
+		list = p and p.attunement or {}
+		attuneFacts[key] = list
 	end
 	local out = {}
 	for _, a in ipairs(list) do

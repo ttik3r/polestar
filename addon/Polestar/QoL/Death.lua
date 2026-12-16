@@ -169,7 +169,7 @@ end
 
 -- The entrance of the dungeon or raid with instance map `map` (the Codex's
 -- instance record, Lookup's pack: read only while it is loaded or Lookup is
--- on): map, x, y, name; nil when unknown. Found once per instance.
+-- on): map, x, y, name, z; nil when unknown. Found once per instance.
 local entrances = {}
 function Death.EntranceOf(map)
 	if not map then return nil end
@@ -187,7 +187,7 @@ function Death.EntranceOf(map)
 	end
 	if not hit then return nil end
 	local e = hit.entrance
-	return e.map, e.x, e.y, hit.name
+	return e.map, e.x, e.y, hit.name, type(e.z) == "number" and e.z or nil
 end
 
 -- Where the character died, when in a dungeon or raid (QoL.State().diedIn =
@@ -233,6 +233,7 @@ local heldNpc          -- that NPC: its note is not said again for its next goal
 local heldX, heldY     -- the Spirit Healer it holds (world yards): a nearer one the advice names moves it (#3610)
 local ticker
 local noted = false
+local settled = false  -- true after one tick if corpse was still nil outside an instance (#6253)
 
 -- Pure decision, for tests and the tick: choice, corpseSeconds, healerSeconds, sickness.
 -- `seen` as for Death.Sickness.
@@ -395,13 +396,13 @@ function Death.Update()
 	local cc, cwx, cwy, cmap, cx, cy = corpse()
 	-- Released outside the dungeon or raid the character died in: its
 	-- entrance stands for the corpse; with none known, the run back into it.
-	local died, via = QoL.State().diedIn, nil
+	local died, via, ez = QoL.State().diedIn, nil, nil
 	if not cc and type(died) == "table" and not C.IsInInstance() then
-		local em, ex, ey, name = Death.EntranceOf(died.map)
+		local em, ex, ey, name, entranceZ = Death.EntranceOf(died.map)
 		local ec, ewx, ewy
 		if em then ec, ewx, ewy = C.MapToWorld(em, ex, ey) end
 		if not ec then return insideAdvice(died.name or name or L["the dungeon"]) end
-		cc, cwx, cwy, cmap, cx, cy, via = ec, ewx, ewy, em, ex, ey, name or L["the dungeon"]
+		cc, cwx, cwy, cmap, cx, cy, via, ez = ec, ewx, ewy, em, ex, ey, name or L["the dungeon"], entranceZ
 	end
 	local corpseYards
 	if cc == pc then corpseYards = sqrt((cwx - px) ^ 2 + (cwy - py) ^ 2) end
@@ -418,7 +419,7 @@ function Death.Update()
 	advice.healerYards, advice.healerSeconds = healerYards, hs
 	advice.corpseC, advice.corpseWX, advice.corpseWY = corpseYards and cc, cwx, cwy
 	advice.corpseMap, advice.corpseX, advice.corpseY, advice.via = cmap, cx, cy, via
-	advice.corpseZ = not via and cc and corpseFloor(cc, cwx, cwy) or nil
+	advice.corpseZ = ez or (not via and cc and corpseFloor(cc, cwx, cwy)) or nil
 	advice.healerC, advice.healerWX, advice.healerWY = hc, hwx, hwy
 	advice.healerMap, advice.healerEX, advice.healerEY = hmap, hx, hy
 	advice.ghost, advice.ghostKey = ghostGoal(pc)
@@ -429,6 +430,14 @@ function Death.Update()
 	local changed = npc ~= heldNpc or (not npc and choice ~= current)
 	point(advice)
 	pins(advice)
+	-- On PLAYER_ALIVE right after clicking Release Spirit, GetCorpseMapPosition can still
+	-- read nil while the player is still at their death spot (#6253). Wait one tick before
+	-- printing a Spirit-Healer-only distance measured from the corpse.
+	if not settled and not noted and not corpseYards and not via and not npc and not C.IsInInstance() then
+		settled = true
+		return advice
+	end
+	settled = true
 	if not noted or changed then
 		noted = true
 		ns.Print(advice.note)
@@ -450,7 +459,7 @@ local function release()
 	-- What the arrow guided to underneath (the guide's step, or a point picked
 	-- before dying on the same step) shows again.
 	if mine and Nav and Nav.Unhold then Nav.Unhold() end
-	mine, current, noted, heldX, heldY, heldGhost, heldNpc = nil, nil, false, nil, nil, nil, nil
+	mine, current, noted, settled, heldX, heldY, heldGhost, heldNpc = nil, nil, false, false, nil, nil, nil, nil
 	if ns.Pins and ns.Pins.ClearLayer then ns.Pins.ClearLayer(LAYER) end
 	pinned.choice, pinned.hx, pinned.cx = nil, nil, nil
 end

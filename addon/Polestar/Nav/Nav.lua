@@ -31,6 +31,21 @@ Nav.DEFAULT_RADIUS = 8 -- yards, matches the guide format's goto default
 -- than a slope gives within arrival range.
 local FLOOR_GAP = 8
 
+-- Battleground UI maps (Enum.UIMapType.Orphan = 6): Alterac Valley, Warsong Gulch,
+-- Arathi Basin and Darkspear Islands. Players enter them by queueing rather than
+-- travelling to another continent, so outside an instance the arrow hides cleanly
+-- instead of showing "On another continent" with no dial (#6411).
+local BATTLEGROUND_MAPS = {
+	[1459] = true, -- Alterac Valley
+	[1460] = true, -- Warsong Gulch
+	[1461] = true, -- Arathi Basin
+	[2524] = true, -- Darkspear Islands
+}
+
+function Nav.IsBattlegroundMap(map)
+	return map ~= nil and BATTLEGROUND_MAPS[map] == true
+end
+
 ns.RegisterDefaults("nav", {
 	arrow = true,
 	arrowScale = 1,
@@ -802,6 +817,7 @@ local function sample(ux, uy, uc, pf)
 	local C = ns.Compat
 	if not C then return "unknown" end
 	if C.IsInInstance and C.IsInInstance() then return "instance" end
+	if Nav.IsBattlegroundMap(target.map) then return "instance" end
 	if C.IsOnTaxi and C.IsOnTaxi() then return "taxi" end
 	if not tC then
 		resolve()

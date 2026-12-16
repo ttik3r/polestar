@@ -76,7 +76,7 @@ emit({
 	assert.equal(result.goOk, true);
 	assert.equal(result.goX, 55);
 	assert.equal(result.cmdX, 55);
-	assert.match(result.usage, /\| stable \| transmog \| riding \| battlemaster$/);
+	assert.match(result.usage, /\| stable \| transmog \| riding \| battlemaster \| anvil$/);
 	assert.equal(result.buttonLabel, 'Battlemaster');
 	const stableIdx = result.menuKeys.indexOf('stable');
 	const bmIdx = result.menuKeys.indexOf('battlemaster');

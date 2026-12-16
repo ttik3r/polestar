@@ -47,7 +47,8 @@ return {
 	-- Step 6: Horde Warbringer (30-39)
 	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {area:321} Hammerfall · {zone:1459} Alterac Valley · {zone:2524} Darkspear Islands
 	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. You can carry at most 30 {zone:2524} marks."] = "",
-	["Darkspear Islands Marks of Honor: play games"] = "暗矛群島榮譽徽記：打戰場",
+	-- {zone:2524} Darkspear Islands
+	["Queue for the {zone:2524} battleground: earn 3 Darkspear Islands Marks of Honor"] = "",
 
 	-- Step 7: Horde Warbringer (40-49)
 	-- {npc:15350} Horde Warbringer · {quest:98889} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
@@ -189,6 +190,7 @@ return {
 	["{npc:263569}: Exalted rewards"] = "{npc:263569}：崇拜獎勵",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Darkspear Islands Marks of Honor: play games"] = "暗矛群島榮譽徽記：打戰場",
 	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275273} (200) and a new first mark quest (150)."] = "中立到友善需要3000聲望。Forever 沒有說明單場戰場本身給多少；確定的部分是准將每3枚徽記給的100點（相當於一勝），所以即使不算戰場本身的聲望，從中立起也最多30勝。每個新的等級段（40、50、60）都會帶來一次新的首勝（{npc:275273}，200點）和一次新的首枚徽記任務（150點）。",
 	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275276} (200) and a new first mark quest (150)."] = "中立到友善需要3000聲望。Forever 沒有說明單場戰場本身給多少；確定的部分是戰爭使者每3枚徽記給的100點（相當於一勝），所以即使不算戰場本身的聲望，從中立起也最多30勝。每個新的等級段（40、50、60）都會帶來一次新的首勝（{npc:275276}，200點）和一次新的首枚徽記任務（150點）。",
 	-- ["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:2524} marks: hand in or spend them before you reach that."] = "{npc:15350} 首次收取 3 枚暗矛群島榮譽獎章，獎勵 150 點聲望（{quest:98887}），之後每 3 枚獎勵 100 點。這裡的 {area:391} 傳送門旁就有一位；其他幾位位於 {zone:1413} 北部的摩爾沙、{zone:1454}、{zone:1456}、{zone:1458}、{area:321} 及 {zone:1459} 大門旁。無限的 PvP 裝備除了榮譽，還要消耗榮譽獎章：交還前先想好要買什麼。{zone:2524} 的獎章最多隻能攜帶 30 枚：達到上限前及時交還或花掉。",

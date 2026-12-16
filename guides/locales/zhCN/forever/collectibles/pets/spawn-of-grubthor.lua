@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Grubthor
 	-- {npc:14477} Grubthor · {zone:1451} Silithus · {area:2744} Hive'Regal
-	["{npc:14477} is a rare level 58 sandworm in southern {zone:1451}, patrolling the sands near {area:2744} where level 59-60 elite silithids roam. Watch your pulls around the hive. In Classic data {npc:14477} takes many hours to come back after a kill, so check the spot whenever you pass through southern {zone:1451} rather than camping."] = "",
+	["{npc:14477} is a rare level 58 sandworm in southern {zone:1451}, patrolling the sands near {area:2744} where level 59-60 elite silithids roam. Watch your pulls around the hive. In Classic data {npc:14477} takes many hours to come back after a kill, so check the spot whenever you pass through southern {zone:1451} rather than camping."] = "{npc:14477}是{zone:1451}南部的58级稀有沙虫，在{area:2744}附近的沙地上巡逻。那里还有59-60级的精英异种虫出没，在虫巢附近引怪时要小心。按经典旧世的数据，{npc:14477}被击杀后要过好几个小时才会刷新。每次经过{zone:1451}南部时顺路看看就好，不必蹲守。",
 	-- {npc:14477} Grubthor · {zone:1451} Silithus
-	["{npc:14477}, south {zone:1451}"] = "",
+	["{npc:14477}, south {zone:1451}"] = "{zone:1451}南部的{npc:14477}",
 }

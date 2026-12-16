@@ -675,6 +675,16 @@
 		],
 		"note": "Escape Through Force (Darkshore; Volcor gives it) is an escort: you protect Volcor until he reaches the road. Its text never says escort, so the guide compiler's escort rule misses it; CMaNGOS scripts it as an escort with a waypoint path, and QuestieDB flags it PARTY_ACCEPT like the other escorts."
 	},
+	"995": {
+		"set": {
+			"escort": true
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "classic_npc_volcor (3692), OnQuestAccept calls StartEscort for both 994 and 995"
+		},
+		"note": "Escape Through Stealth starts Volcor on his way just as Escape Through Force does. The event credits the group when Volcor leaves the cave."
+	},
 	"996": {
 		"set": {
 			"start": {
@@ -1310,6 +1320,16 @@
 			}
 		],
 		"note": "Questioning Reethe (Dustwallow Marsh; Ogron gives it) is an escort: Ogron walks to Reethe with the player who took it and must survive the fight there. Its text says \"Go with Ogron\", never escort, so the guide compiler's escort rule missed it and the guide window showed no escort line under its accept (#2881)."
+	},
+	"1288": {
+		"set": {
+			"races": 4294967373
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Quest 1288 starts at Captain Garran Vimes (4944) and ends at Lady Jaina Proudmoore (4968). Its return trip, 1289, has race mask 77."
+		},
+		"note": "Vimes's Report has no race limit in the quest record, but both ends of the delivery in Theramore require the Alliance."
 	},
 	"1301": {
 		"set": {
@@ -2214,6 +2234,22 @@
 		],
 		"note": "Corrupted Windblossom: starts with Corrupted Windblossom (object 174603) and ends with Corrupted Windblossom (object 174603); as its giver the merged data also listed Corrupted Windblossom (object 174600); as its ender the merged data also listed Corrupted Windblossom (object 174600)."
 	},
+	"4322": {
+		"set": {
+			"escort": true
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5767 (imp, Blackrock Depths)"
+			},
+			{
+				"kind": "tdb",
+				"ref": "classic_npc_marshal_windsor (9023), OnQuestAccept starts the escort for quest 4322"
+			}
+		],
+		"note": "Jail Break! starts Marshal Windsor's escort on acceptance. The objective asks the party to help him get his gear and free his friends without using the word escort."
+	},
 	"4343": {
 		"set": {
 			"start": {
@@ -2644,6 +2680,48 @@
 		],
 		"note": "The Art of the Armorsmith for the Horde (Okothos Ironrager, Orgrimmar) is every Horde blacksmith's at Blacksmithing 200 and level 40; the merged data limited it to Warriors and Paladins, so the Armorsmith steps of the Blacksmithing guide hid its accept from every other class."
 	},
+	"5305": {
+		"set": {
+			"reqSpell": 9787,
+			"exclSpells": [
+				17039,
+				17041
+			]
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' recordings (#5921): Kilram refuses the sibling weapon mastery quest Snakestone of the Shadow Huntress (5306) without Weaponsmith (9787) or with another weapon mastery"
+		},
+		"note": "Sweet Serenity (5305, Master Hammersmith) requires Weaponsmith (spell 9787) and no competing weapon mastery (Master Swordsmith 17039 or Master Axesmith 17041), not only Blacksmithing 250 (#5921)."
+	},
+	"5306": {
+		"set": {
+			"reqSpell": 9787,
+			"exclSpells": [
+				17039,
+				17040
+			]
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (#5921): Kilram (11192) refuses Snakestone of the Shadow Huntress (5306) for 10 players (8 established) without Weaponsmith (9787) or with another weapon mastery"
+		},
+		"note": "Snakestone of the Shadow Huntress (5306, Master Axesmith) requires Weaponsmith (spell 9787) and no competing weapon mastery (Master Swordsmith 17039 or Master Hammersmith 17040), not only Blacksmithing 250 (#5921)."
+	},
+	"5307": {
+		"set": {
+			"reqSpell": 9787,
+			"exclSpells": [
+				17040,
+				17041
+			]
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' recordings (#5921): Kilram refuses the sibling weapon mastery quest Snakestone of the Shadow Huntress (5306) without Weaponsmith (9787) or with another weapon mastery"
+		},
+		"note": "Corruption (5307, Master Swordsmith) requires Weaponsmith (spell 9787) and no competing weapon mastery (Master Hammersmith 17040 or Master Axesmith 17041), not only Blacksmithing 250 (#5921)."
+	},
 	"5321": {
 		"set": {
 			"objectives": [
@@ -2989,6 +3067,16 @@
 		],
 		"note": "The Ashenvale Hunt has no prerequisite on Forever: Senani Thunderheart at Splintertree Post offers it to any Horde player from level 20. The merged data listed Thork's breadcrumb (6382) as a prerequisite beside the two breadcrumbs it already marked, so a player who never took the breadcrumb was told to fetch it first, and Ursangous, Sharptalon and Shadumbra drop their trophies only once 6383 is handed in (#1531)."
 	},
+	"6403": {
+		"set": {
+			"escort": true
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "quest_template 6403, LogDescription and Flags 66 (includes PARTY_ACCEPT)"
+		},
+		"note": "The Great Masquerade asks the player to follow and protect Reginald Windsor through Stormwind. The march is an escort even though the objective does not use that word."
+	},
 	"6564": {
 		"set": {
 			"pre": [],
@@ -3005,6 +3093,16 @@
 			}
 		],
 		"note": "Allegiance to the Old Gods (6564) starts from the Damp Note and needs no earlier quest: anyone holding the note can take it. The merged data made it wait for Trouble in the Deeps (6562)."
+	},
+	"6606": {
+		"set": {
+			"races": 8589934770
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Quest 6606, AllowableRaces 178. Forever’s quest data also lists the Horde."
+		},
+		"note": "A Little Luck is the Horde lead-in to Witch Doctor Mau'ari in Everlook. Both sides can speak to her."
 	},
 	"6622": {
 		"set": {
@@ -3312,6 +3410,16 @@
 			"ref": "quest_objectives 7302: Description"
 		},
 		"note": "Fallen Sky Lords (7302): the quest log's words for its objectives, \"Guse's Location Discovered\", \"Jeztor's Location Discovered\", \"Mulverick's Location Discovered\", as the game's quest objectives give them. They credit the invisible marker NPCs 14026 (\"Trigger Guse\"), 14028 (\"Trigger Jeztor\"), 14027 (\"Trigger Mulverick\"), whose names no player should read (#2614); the data build makes them events in these words. Without this record a build that lacks the game's quest objectives (the public one) names only the marker."
+	},
+	"7402": {
+		"set": {
+			"races": 4294967373
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Quest 7402, AllowableRaces 77, turned in to Corporal Noreg Stormpike (13447)."
+		},
+		"note": "Wanted: ORCS! starts at a notice, so the giver alone cannot identify the Alliance quest."
 	},
 	"7562": {
 		"set": {
@@ -3854,6 +3962,26 @@
 		},
 		"note": "Cenarion Aid: starts with Brother Joshua (npc 5489), Ur'kyo (npc 6018) and High Priest Rohan (npc 11406); as its giver the merged data also listed Malakai Cross (npc 3045)."
 	},
+	"8266": {
+		"set": {
+			"races": 4294967373
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Quest 8266, AllowableRaces 77, Silverwing Sentinels reward (890), starts and ends at Sentinel Farsong (14733)."
+		},
+		"note": "The two lower-level Ribbons of Sacrifice quests had their race masks crossed. This is the Silverwing Grove turn-in."
+	},
+	"8268": {
+		"set": {
+			"races": 8589934770
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Quest 8268, AllowableRaces 178, Warsong Outriders reward (889), starts and ends at Captain Shatterskull (14781)."
+		},
+		"note": "This Ribbons of Sacrifice turn-in belongs to the Horde at the Mor’shan Base Camp."
+	},
 	"8286": {
 		"set": {
 			"objectives": [
@@ -3882,6 +4010,16 @@
 			}
 		],
 		"note": "What Tomorrow Brings: Anachronos is found and spoken to in the Caverns of Time, not killed."
+	},
+	"8296": {
+		"set": {
+			"races": 4294967373
+		},
+		"source": {
+			"kind": "tdb",
+			"ref": "Quest 8296, creature_queststarter and creature_questender both name Sentinel Farsong (14733), as does Forever’s quest data."
+		},
+		"note": "Mark of Honor has no race requirement in the world database. Its only giver and recipient is the Alliance sentinel in Silverwing Grove, so Horde players cannot use this turn-in."
 	},
 	"8417": {
 		"set": {
@@ -4575,6 +4713,16 @@
 	"97180": { "set": {"preAny": [97179]},
 		"source": [{"kind": "factoruide", "ref": "Factoruide (QuestieDB and EG Link rows): 97180 Ott's Finest Work comes after 97179 Collection of Goods (pre_any [97179])"}],
 		"note": "Ott's Finest Work 97180, in the Horde Paladin's charger chain, comes after Collection of Goods (97179); without it the Lookup guides read it as open from the start (#4169)." },
+	"97183": {
+		"set": {
+			"races": 8589934770
+		},
+		"source": {
+			"kind": "eg",
+			"ref": "Forever’s quest data for Blessed Arcanite Barding, Horde race mask 8589934770 and Danitha Morr (246378)."
+		},
+		"note": "The Horde paladin quest ends at Bandarion Keep. There is no starter NPC to supply the faction."
+	},
 	"97184": { "set": {"preAny": [97183]},
 		"source": [{"kind": "factoruide", "ref": "Factoruide (QuestieDB and EG Link rows): 97184 The Divination Scryer comes after 97183 Blessed Arcanite Barding (pre_any [97183])"}, {"kind": "tdb", "ref": "Forever server data (world database dump 2026-10-14): the Alliance's The Divination Scryer (7646) follows Blessed Arcanite Barding (7644), the same step of the chain"}],
 		"note": "The Divination Scryer 97184, in the Horde Paladin's charger chain at Danitha Morr, comes after Blessed Arcanite Barding (97183); without it the Lookup guides read it as open from the start (#4169)." },
@@ -5044,7 +5192,8 @@
 				],
 				"object": [],
 				"item": []
-			}
+			},
+			"races": 4294967373
 		},
 		"source": [
 			{
@@ -5054,9 +5203,13 @@
 			{
 				"kind": "in-game-check",
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			},
+			{
+				"kind": "recording",
+				"ref": "Forever’s quest data lists the Alliance librarian for quest 79091. Players recorded the hand-in at Garion Wendell (211033)."
 			}
 		],
-		"note": "Archmage Antonidas: The Unabridged Autobiography is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Library Book (object 386691) only gives the book (item 203754), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "The book gives an item. The librarian offers the quest and takes it back at once (#4593). Both librarians appear in the starter list, but this title belongs to the Alliance librarian, Garion Wendell (211033)."
 	},
 	"79092": {
 		"set": {
@@ -5113,6 +5266,13 @@
 				],
 				"object": [],
 				"item": []
+			},
+			"end": {
+				"npc": [
+					211022,
+					211033
+				],
+				"object": []
 			}
 		},
 		"source": [
@@ -5123,9 +5283,13 @@
 			{
 				"kind": "in-game-check",
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
+			},
+			{
+				"kind": "recording",
+				"ref": "The Lessons of Ta'zo (79094). Players recorded turn-ins to Owen Thadd (211022) on Horde and Garion Wendell (211033) on Alliance. Both librarians are listed as recipients in the quest data."
 			}
 		],
-		"note": "The Lessons of Ta'zo is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Mural of Ta'zo (object 405149) only gives the book (item 207972), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "The mural gives the book. Each librarian offers the quest and takes the book back at once (#4593). The hand-in list had lost the Alliance librarian."
 	},
 	"79095": {
 		"set": {
@@ -6281,6 +6445,46 @@
 		],
 		"note": "An Earnest Proposition 84162 is the Warrior's version (the Bracers of Valor of 8920) for Mokvar in Orgrimmar, before A Supernatural Device (8923). The data had no class for it, so every Horde class could be sent to take it (#4025)."
 	},
+	"84319": {
+		"set": {
+			"classes": 2,
+			"minLevel": 54,
+			"pre": [],
+			"preAny": [
+				84318
+			]
+		},
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "84319 (Oh No Ye Don't!): Paladin (classes 2), min_level 54, prereq 84318 (Oi!)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5298"
+			}
+		],
+		"note": "Oh No Ye Don't! (84319) is the Paladin follow-up to Oi! (84318) at Orthas (228619). The merged quest data lacked its class and prerequisite, so Lookup dropped the start of the chain (#5298)."
+	},
+	"84330": {
+		"set": {
+			"pre": [],
+			"preAny": [
+				84319
+			]
+		},
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "84330 (A Wee Bit O' Necromancy): prereq 84319 (Oh No Ye Don't!)"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#5298"
+			}
+		],
+		"note": "A Wee Bit O' Necromancy (84330) follows Oh No Ye Don't! (84319) in Orthas's Paladin chain. The merged quest data lacked its prerequisite, so Lookup opened 84330 as a single step without the earlier chain (#5298)."
+	},
 	"84395": {
 		"set": {
 			"start": {
@@ -6711,6 +6915,16 @@
 			}
 		],
 		"note": "The Lumina Windsinger chain (Undead Paladins): Into Fenris Keep (91861), from the Charred Remains, follows A Grim Fate (91860), handed in to them. The merged data had no prerequisite."
+	},
+	"91882": {
+		"set": {
+			"races": 4294967373
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "The Grand Alliance, quest 91882. Four established players handed it in to Sefira Everbright (244517). Twenty established Horde players saw her as hostile."
+		},
+		"note": "The giver has no faction tag. Only Alliance players can reach the hand-in with a friendly recipient."
 	},
 	"91899": {
 		"set": {
@@ -7553,6 +7767,23 @@
 			}
 		],
 		"note": "Blood of My Blood (Karana, the Harborage): slay 10 Lost Ones in the Fallow Sanctuary. The data had no objective, so the guide's line for it could not count; any of the sanctuary's Lost Ones counts."
+	},
+	"93459": {
+		"set": {
+			"rewards": {
+				"rep": [
+					{
+						"faction": 2758,
+						"count": 200
+					}
+				]
+			}
+		},
+		"source": {
+			"kind": "in-game-check",
+			"ref": "#6408 (Hevlon, 0.5.0): level 15 Skyborne Druid handing in More Al'Aketh Ears received 200 Nightclaw Druids reputation per 5 Al'Aketh Cultist's Ears"
+		},
+		"note": "More Al'Aketh Ears (93459), Vayn Moongaze's repeatable turn-in of five Al'Aketh Cultist's Ears, pays 200 Nightclaw Druids (2758) reputation, not 1000. Only the initial one-time quest Mercy Falls on Deaf Ears (93165, five ears) pays 1000 (#6408)."
 	},
 	"93461": {
 		"set": {
@@ -13308,6 +13539,16 @@
 			}
 		],
 		"note": "The Magram's Valley of Bones has no race limit: Forever's server sets none (players' caches), as for the rest of the Magram chain. QuestieDB has it for the Alliance races only, which closed it to the Horde."
+	},
+	"92842": {
+		"set": {
+			"races": 4294967373
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "A Cousin Abroad, quest 92842. Alliance players handed it in to Quintus Wainworth (266803). Horde players saw him as hostile."
+		},
+		"note": "Argent Officer Pureheart offers this trip to Mount Hyjal for an Alliance hand-in."
 	},
 	"92844": {
 		"set": {
@@ -23784,11 +24025,14 @@
 	"86797": {
 		"set": {
 			"pre": [
-				86777
+				86777,
+				86792
 			],
-			"preAny": [
-				86777
-			]
+			"preAll": [
+				86777,
+				86792
+			],
+			"preAny": []
 		},
 		"source": [
 			{
@@ -23798,9 +24042,13 @@
 			{
 				"kind": "factoruide",
 				"ref": "pre_any 86777"
+			},
+			{
+				"kind": "client",
+				"ref": "forever-db quest_prereq.jsonl (mode all, matching reporter's #5998 in-game observation at Korsa with Thinning Their Forces at 0/3): Return to Rageroar (86797) is not offered until Thinning Their Forces (86792) as well as Master Feardred (86777) is handed in"
 			}
 		],
-		"note": "The Blackmaw chain (Ursolan, Azshara): Return to Rageroar (86797) follows Master Feardred (86777). The merged data had no prerequisite for any quest of the chain."
+		"note": "The Blackmaw chain (Ursolan, Azshara): Return to Rageroar (86797) requires both Master Feardred (86777) and Thinning Their Forces (86792) (#5998; forever-db quest_prereq.jsonl mode all). Setting preAny to 86777 alone dropped Thinning Their Forces in Lookup."
 	},
 	"86798": {
 		"set": {
@@ -24025,6 +24273,7 @@
 	},
 	"86796": {
 		"set": {
+			"minRep": { "faction": 576, "value": 0 },
 			"objectives": [
 				{
 					"type": "event",
@@ -24037,14 +24286,18 @@
 		"source": [
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (to 2026-11-20; excluded contributors left out): 1 person's quest log listed one event line 'Help Graal break out of Legashi Stronghold' at the accept"
+				"ref": "players' in-game recordings (to 2026-11-20; excluded contributors left out): 1 person's quest log listed one event line 'Help Graal break out of Legashi Stronghold' at the accept; every recorded character below Neutral met the Blackmaw furbolgs hostile"
 			},
 			{
 				"kind": "factoruide",
 				"ref": "requirements: Help Graal break out of Legashi Stronghold"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#6383"
 			}
 		],
-		"note": "The Blackmaw chain (Ursolan, Azshara), quest 86796: Its objective is 'Help Graal break out of Legashi Stronghold' x1, a line the game counts (not a kill of a named NPC); the merged data had none."
+		"note": "The Blackmaw chain (Ursolan, Azshara), quest 86796: Its objective is 'Help Graal break out of Legashi Stronghold' x1, a line the game counts (not a kill of a named NPC); the merged data had none. Graal and the Blackmaw furbolgs require Neutral with Timbermaw Hold."
 	},
 	"81730": { "set": {"unseen": true},
 		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): nobody ever met Field Captain Palandar (221471); 81730, 81786, 81852, 81855, 81874 and 82068: 0 runs"}, {"kind": "tdb", "ref": "Forever server data (world database dump 2026-11-10): neither this quest nor Field Captain Palandar (221471)"}],
@@ -24393,5 +24646,15 @@
 		"note": "A Donation of Runecloth (99199, Windshapers at Oura Stormspinner in Mulgore) is a Horde one-talk cloth donation for 60 Runecloth leading to Additional Runecloth (99200). The merged data had Alliance races (4294967373), Alliance follow-up 99195, and no item count or direct flag." },
 	"99200": { "set": {"races": 8589934770, "objectives": [{"type": "item", "id": 14047, "count": 20, "text": "Runecloth"}], "direct": true},
 		"source": [{"kind": "eg", "ref": "EG Link live client data (Factoruide): quest 99200 races 8589934770 (Horde), item 14047 x20, at Oura Stormspinner (npc 276171)"}, {"kind": "factoruide", "ref": "Factoruide: Windshapers repeatable Runecloth donation 99200 (Horde, faction 2778)"}],
-		"note": "Additional Runecloth (99200, Windshapers at Oura Stormspinner in Mulgore) is a Horde repeatable one-talk cloth donation for 20 Runecloth. The merged data had Alliance races (4294967373) and no item count or direct flag." }
+		"note": "Additional Runecloth (99200, Windshapers at Oura Stormspinner in Mulgore) is a Horde repeatable one-talk cloth donation for 20 Runecloth. The merged data had Alliance races (4294967373) and no item count or direct flag." },
+	"86799": {
+		"set": {
+			"minRep": { "faction": 576, "value": 0 }
+		},
+		"source": [
+			{ "kind": "in-game-check", "ref": "#6383" },
+			{ "kind": "recording", "ref": "players' in-game recordings: every character below Neutral with Timbermaw Hold met the Blackmaw furbolgs at Ursolan hostile; only Neutral characters were offered Encroaching Corruption by Furze" }
+		],
+		"note": "Furze at Ursolan offers Encroaching Corruption (86799) only once the character has reached Neutral with Timbermaw Hold (#6383)."
+	}
 }

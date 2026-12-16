@@ -3755,7 +3755,9 @@ describe('horde-40-60 route rework', () => {
 
 		const f7 = goals('forever/horde/50-60/07-felwood.guide');
 		assert.ok(!f7.some(({ goal }) => goal.t === 'level'), 'no closing grind in 07-felwood');
-		assert.ok(f7.some(({ goal }) => is('turnin', 92859)(goal)), 'adds Shroud of the Winter Wilds (92859)');
+		// #5664 / #6368: Shroud of the Winter Wilds (92859) moved from 07-felwood (after Mount Hyjal) to 05-epl (before Mount Hyjal) so players carry its shrouding potions into Darkwhisper Gorge.
+		assert.ok(epl.some(({ goal }) => is('turnin', 92859)(goal)), 'completes Shroud of the Winter Wilds (92859) on 05-epl before Mount Hyjal');
+		assert.ok(!f7.some(({ goal }) => is('turnin', 92859)(goal)), 'does not leave Shroud of the Winter Wilds (92859) after Mount Hyjal in 07-felwood');
 	});
 });
 
@@ -3778,4 +3780,33 @@ test("forever/horde/30-40/04-dustwallow-marsh.guide: Fitz's report: the Invader 
 		rec && rec.at && close(rec.at, entrance, 0.01) && rec.at.frame === 'live',
 		'data/places.json must keep the Horde 1147.3 hive entrance record (1441 @66.22,86.18 live)',
 	);
+});
+
+// #5824: Gahz'ridian (3161) mounds reveal the next one nearby when dug. Assert both faction tip overrides in
+// data/guide-fixes.json state this without adding imperative verbs.
+test('data/guide-fixes.json: Gahz\'ridian (3161) tips note that digging one mound reveals the next (#5824)', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	for (const id of ['5824-gahzridian-mound-chain-horde', '5824-gahzridian-mound-chain-alliance']) {
+		const rec = fixes.find((f) => f.id === id);
+		assert.ok(rec, `missing ${id}`);
+		assert.equal(rec.at && rec.at.quest, 3161);
+		assert.match(rec.tip || '', /next appears nearby/i);
+		assert.doesNotMatch(rec.tip || '', /(?:^|[.!?]\s+)(dig|pick|equip|use|click)\b/i, `${id} keeps tip declarative`);
+	}
+});
+
+// #6328 (jerge, 0.4.5.2 Beta): Shadow Hold bosses (A Final Blow 5242, Rakaiah 5204) wait inside the Shadow Hold
+// cave in Jaedenar (Felwood), so steps entering from outside lead to the cave mouth (35.12,60.09) first.
+test('Shadow Hold cave steps lead to the Shadow Hold entrance first (#6328)', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	for (const [faction, quest, guide] of [
+		['Horde', 5242, 'forever/horde/50-60/05-eastern-plaguelands'],
+		['Horde', 5204, 'forever/horde/50-60/05-eastern-plaguelands'],
+		['Horde', 5204, 'forever/horde/50-60/07-felwood'],
+		['Alliance', 5204, 'forever/alliance/50-60/04-western-plaguelands'],
+	]) {
+		const row = fixes.find((f) => f.faction === faction && f.at && f.at.quest === quest && f.at.goal === 'objective' && f.at.objective === 1 && f.at.guide === guide && f.rows);
+		assert.ok(row, `${faction} ${guide} quest ${quest}: cave mouth rows record exists`);
+		assert.deepEqual(row.rows.before, ['goto 35.12,60.09 map 1448 "Shadow Hold"']);
+	}
 });

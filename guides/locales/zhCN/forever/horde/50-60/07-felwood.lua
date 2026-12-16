@@ -8,12 +8,12 @@
 return {
 	-- Guide
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {zone:1448} Felwood · {zone:1452} Winterspring · {area:1769} Timbermaw Hold · {zone:1451} Silithus
-	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "",
+	["Right out of {zone:2482} in {area:2255}: {zone:1448}, {zone:1452} and {area:1769} before flying south to {zone:1451}."] = "从{zone:2482}回到{area:2255}后，先去{zone:1448}、{zone:1452}和{area:1769}，再向南飞往{zone:1451}。",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie · {zone:1452} Winterspring
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "",
+	["Back from {zone:2482} in {area:2255}: {npc:11118} inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's {zone:1452} loop."] = "从{zone:2482}回到{area:2255}后，进旅店找{npc:11118}接任务。这次还要从镇东南边的冰蓟雪人身上找回信件，等本篇指南走到{zone:1452}这一段时再收集。",
 
 	-- Step 2: Fly to Bloodvenom Post
 	-- {area:1997} Bloodvenom Post
@@ -22,11 +22,11 @@ return {
 
 	-- Step 3: Rakaiah
 	-- {npc:11019} Jessir Moonbow · {npc:9518} Rakaiah · {item:13140} Blood Red Key · {area:1763} Jaedenar · {area:1770} Shadow Hold · {npc:11020} Remains of Trey Lightforge
-	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "",
+	["Only if {npc:11019} sent you after {npc:9518} (the {item:13140}'s chain): ride south to {area:1763} and enter {area:1770}, the cave at the back of the camp. Kill {npc:9518} (56) first, then the {npc:11020} take her quest and give the next for {npc:11019}."] = "仅在{npc:11019}派你去对付{npc:9518}时才做这一步（{item:13140}系列任务）。向南前往{area:1763}，进入营地后方的洞穴{area:1770}。先击杀{npc:9518}（56级），再点击{npc:11020}交任务，接下要交给{npc:11019}的后续任务。",
 
 	-- Step 5: Trull Failbane
 	-- {area:1997} Bloodvenom Post
-	["Back north to {area:1997}."] = "",
+	["Back north to {area:1997}."] = "向北返回{area:1997}。",
 
 	-- Step 6: Bloodvenom Post
 	-- {npc:10306} Trull Failbane · {quest:4721} Wild Guardians · {area:2255} Everlook · {zone:1452} Winterspring
@@ -43,12 +43,12 @@ return {
 
 	-- Step 10: Donova Snowden
 	-- {zone:1452} Winterspring · {npc:9298} Donova Snowden
-	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "",
+	["Through the Timbermaw tunnel to its {zone:1452} exit; {npc:9298} camps by the hot springs just outside."] = "穿过木喉要塞的隧道，从通往{zone:1452}的出口出去。{npc:9298}就在洞口外的温泉旁扎营。",
 	["From Krakle in Un'Goro, if you didn't bring it to her earlier"] = "任务来自安戈洛环形山的克拉兰克。如果之前没交给多诺瓦，现在交。",
 
 	-- Step 11: Donova Snowden: Strange Sources
 	-- {quest:4842} Strange Sources · {area:2256} Darkwhisper Gorge
-	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "",
+	["{quest:4842}: {area:2256}, on this guide's Frostwhisper pass"] = "接取“{quest:4842}”，本篇指南途经霜语峡谷时再去{area:2256}做",
 
 	-- Step 12: Winterfall Runners
 	-- {area:1769} Timbermaw Hold · {area:2244} Winterfall Village · {npc:9298} Donova Snowden · {spell:5384} Feign Death
@@ -70,9 +70,8 @@ return {
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558}在附近巡逻，请在地图标示的圆圈内寻找",
 
 	-- Step 16: Witch Doctor Mau'ari
-	-- {area:2255} Everlook · {npc:11755} Harlo Wigglesworth · {npc:10307} Witch Doctor Mau'ari · {area:2249} Frostwhisper Gorge · {npc:11188} Evie Whirlbrew
-	-- was: ["Ride east along the road to {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in the town, on the way to {area:2249}."] = "沿道路向东骑往{area:2255}。{npc:11755}会让你找镇上的{npc:10307}，去{area:2249}的路上顺路过去。"
-	["Ride east along the road to {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in the town, on the way to {area:2249}; {npc:11188} inside town wants Chimaera Fur and Owl Feathers."] = "",
+	-- {area:2255} Everlook · {npc:11755} Harlo Wigglesworth · {npc:10307} Witch Doctor Mau'ari · {area:2249} Frostwhisper Gorge
+	["Ride east along the road to {area:2255}: {npc:11755} sends you to {npc:10307}, who stands in the town, on the way to {area:2249}."] = "沿道路向东骑往{area:2255}。{npc:11755}会让你找镇上的{npc:10307}，去{area:2249}的路上顺路过去。",
 
 	-- Step 18: Darkwhisper Gorge
 	-- {area:2249} Frostwhisper Gorge · {area:2256} Darkwhisper Gorge
@@ -83,50 +82,44 @@ return {
 	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
 	["The shards lie on the ground along the west side of {area:2249}, among the Frostmaul Giants and Preservers. Careful: the giants are elites of 59-60: pick up the shards that lie clear of them, wait for a patrol to pass, and leave {npc:10198} (60, east side) alone."] = "碎片散落在{area:2249}西侧的地上，周围有霜槌巨人和霜槌保卫者。小心，这些巨人是59-60级精英。等巡逻怪走过，捡离它们较远的碎片，避开{npc:10198}（60级，在东侧）。",
 
-	-- Step 20: Shroud of the Winter Wilds
-	-- {area:2255} Everlook · {npc:11188} Evie Whirlbrew
-	-- plural, as words: Chillwind Chimaeras = {npc:7448} Chillwind Chimaera · Winterspring Owls = {npc:7455} Winterspring Owl
-	["On the ride north toward {area:2255}, Chillwind Chimaeras and Winterspring Owls roam the snowfields west and south of town for {npc:11188}'s fur and feathers."] = "",
-
-	-- Step 21: Ice Thistle yetis
+	-- Step 20: Ice Thistle yetis
 	["Ice Thistle yetis"] = "冰蓟雪人",
 	-- {area:2255} Everlook · {item:258323} Missing Mail
 	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
 	["On the ride north to {area:2255}, the Ice Thistle Yetis (55-56) in the hills south-east of the town carry Vizzie's {item:258323}: four pieces."] = "向北骑往{area:2255}的路上，到镇东南的山丘打冰蓟雪人（55-56级），收集四封维兹奇要的{item:258323}。",
 
-	-- Step 22: Are We There, Yeti?
+	-- Step 21: Are We There, Yeti?
 	-- {npc:10978} Legacki · {area:2255} Everlook
-	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "",
+	["Only if you carry Umi's third prank: {npc:10978} stands in {area:2255}, to the north."] = "仅限已接乌米“雪怪计划！”第三步的玩家。{npc:10978}在北边的{area:2255}。",
 	-- {npc:10978} Legacki · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:10978} with {item:12928}"] = "用{item:12928}吓唬{npc:10978}",
 
-	-- Step 23: Innkeeper Vizzie
+	-- Step 22: Innkeeper Vizzie
 	-- {npc:11118} Innkeeper Vizzie · {quest:93406} Unfrozen Deliveries
 	["{npc:11118}, in the inn: {quest:93406}"] = "在旅店找{npc:11118}交{quest:93406}",
 
-	-- Step 26: Winterfall Village
+	-- Step 24: Winterfall Village
 	-- {area:2255} Everlook · {quest:5121} High Chief Winterfall
 	["The furbolg village fills the valley north-east of {area:2255}. Kill Shamans first; they heal. {quest:5121} (59, elite) and Xandivious (62) are in the cave at the back: stay out."] = "熊怪村庄坐落在{area:2255}东北的山谷里。先打冬泉萨满祭司，他们会治疗。{quest:5121}（59级精英）和沙迪维尔斯（62级）在村子后方的洞里，别进洞。",
 
-	-- Step 27: Berserk Owlbeasts
+	-- Step 25: Berserk Owlbeasts
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
 	["Berserk Owlbeasts"] = "狂暴枭兽",
 	-- {area:2241} Frostsaber Rock · {area:2255} Everlook · {item:12558} Blue-feathered Necklace · {quest:4882} Guarding Secrets
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
 	["The Berserk Owlbeasts (58-59) roam the slopes of {area:2241}, north of {area:2255} and west of the furbolg valley. Now and then an owlbeast drops a {item:12558}: use it to start {quest:4882}."] = "狂暴枭兽（58-59级）在{area:2241}的山坡上游荡，位置在{area:2255}以北、熊怪山谷以西。枭兽偶尔会掉落{item:12558}，使用它可开启{quest:4882}。",
 
-	-- Step 28: Donova Snowden
+	-- Step 26: Donova Snowden
 	-- {area:2246} Frostfire Hot Springs
 	["Ride back west along the road to {area:2246}."] = "沿道路向西骑回{area:2246}。",
 
-	-- Step 29: Donova Snowden: turn in Strange Sources
+	-- Step 27: Donova Snowden: turn in Strange Sources
 	-- {npc:9298} Donova Snowden · {quest:4842} Strange Sources
-	["{npc:9298}: turn in {quest:4842}"] = "",
+	["{npc:9298}: turn in {quest:4842}"] = "找{npc:9298}交“{quest:4842}”",
 
-	-- Step 30: High Chief Winterfall
+	-- Step 28: High Chief Winterfall
 	-- {npc:9298} Donova Snowden · {quest:5121} High Chief Winterfall · {area:2244} Winterfall Village · {area:2255} Everlook · {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
-	-- was: ["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}, this guide's last stop."] = "组队可做。{npc:9298}让你击杀{quest:5121}（59级精英，身边有守卫）。他在{area:2244}后方的洞穴里，往东折返，经过{area:2255}就能到。沙迪维尔斯（62级）也在洞里，别打他。酋长身上有一本日志，带回给{npc:9298}。她给的后续任务要找{npc:10920}，他在本指南的最后一站{area:2479}。"
-	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "",
+	["A group choice: {npc:9298} sends you after {quest:5121} (59, elite, with his guards) in the cave at the back of {area:2244}, back east past {area:2255}; Xandivious (62) shares the cave: leave him. The High Chief carries a log for {npc:9298}, and her next errand goes to {npc:10920} at the {area:2479}."] = "组队可做。{npc:9298}让你去击杀{quest:5121}（59级精英，身边有守卫）。往东折返，经过{area:2255}，就能到达{area:2244}后方的洞穴。酋长和沙迪维尔斯（62级）都在洞里，别招惹沙迪维尔斯。从酋长身上拾取日志，带回给{npc:9298}。她的后续任务要去{area:2479}找{npc:10920}。",
 	-- {quest:5121} High Chief Winterfall
 	["{quest:5121}, in the cave"] = "{quest:5121}在洞里",
 	["the log he carries"] = "他携带的日志",
@@ -135,33 +128,33 @@ return {
 	-- {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
 	["for {npc:10920} at the {area:2479}"] = "交给{npc:10920}，他在{area:2479}",
 
-	-- Step 31: Salfa
+	-- Step 29: Salfa
 	-- {zone:1452} Winterspring
 	["North of Donova, at the tunnel's {zone:1452} exit."] = "在多诺瓦北边，隧道的{zone:1452}出口处。",
 
-	-- Step 32: Beads for Salfa
+	-- Step 30: Beads for Salfa
 	-- {item:21383} Winterfall Spirit Beads · {npc:11556} Salfa
-	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "",
+	["Optional repeatable Timbermaw turn-in: if you looted five {item:21383} from the furbolgs, hand them in to {npc:11556} now."] = "木喉要塞的可重复任务（可选）：如果已从熊怪身上拾取5串{item:21383}，现在就交给{npc:11556}。",
 
-	-- Step 34: Trull Failbane
+	-- Step 32: Trull Failbane
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post
 	["Back through the Timbermaw tunnel and south down the {zone:1448} road to {area:1997}."] = "穿过木喉隧道返回，沿{zone:1448}的道路向南到{area:1997}。",
 
-	-- Step 35: Trull Failbane
+	-- Step 33: Trull Failbane
 	-- {quest:4882} Guarding Secrets · {item:12558} Blue-feathered Necklace
 	["{quest:4882}, from the {item:12558}"] = "{quest:4882}由{item:12558}开启",
 	-- {quest:4882} Guarding Secrets · {npc:5770} Nara Wildmane · {zone:1456} Thunder Bluff
 	["{quest:4882} goes on to {npc:5770} in {zone:1456}, off this route: leave it."] = "{quest:4882}的后续要去找{npc:5770}，地点在{zone:1456}。这趟要绕路，跳过。",
 
-	-- Step 36: Jessir Moonbow
+	-- Step 34: Jessir Moonbow
 	-- {area:2479} Emerald Sanctuary · {npc:11019} Jessir Moonbow
 	["South along the road to the {area:2479}: {npc:11019}, at its east side, takes Trey Lightforge's remains."] = "沿道路向南前往{area:2479}，把特雷·莱弗治的残骸交给东侧的{npc:11019}。",
 
-	-- Step 37: Kelek Skykeeper
+	-- Step 35: Kelek Skykeeper
 	-- {npc:10920} Kelek Skykeeper · {area:2479} Emerald Sanctuary
 	["{npc:10920}, at the {area:2479}, takes the High Chief's words."] = "{npc:10920}在{area:2479}，把熊怪酋长的话转告给他。",
 
-	-- Step 38: Fly to Gadgetzan
+	-- Step 36: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
 	["Fly to {area:976}"] = "飞往{area:976}",
 	-- {area:1997} Bloodvenom Post

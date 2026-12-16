@@ -104,8 +104,8 @@ return {
 	["West to the wyverns' cliffs at {area:482}. Every wyvern there can drop a venom sac."] = "Batıya, {area:482}'teki wyvern uçurumlarına git. Oradaki her wyvern zehir kesesi düşürebilir.",
 
 	-- Step 18: Falfindel Waywarder
-	-- {npc:4048} Falfindel Waywarder · {npc:11826} Kristy Grant · {area:482} Highperch · {zone:1444} Feralas · {area:489} Thalanaar · {area:1717} Razorfen Kraul
-	["{npc:4048} and {npc:11826} camp together north of {area:482}, just over the border into {zone:1444} at {area:489}: hand {npc:4048} the journal (leave his {area:1717} follow-up) and take {npc:11826}'s Pesterhide pelt hunt."] = "",
+	-- {npc:4048} Falfindel Waywarder · {npc:11826} Kristy Grant · {npc:4319} Thyssiana · {area:482} Highperch · {zone:1444} Feralas · {area:489} Thalanaar · {area:1717} Razorfen Kraul
+	["{npc:4048}, {npc:11826} and {npc:4319} the hippogryph master camp together north of {area:482}, just over the border into {zone:1444} at {area:489}: learn the flight path, hand {npc:4048} the journal (leave his {area:1717} follow-up) and take {npc:11826}'s Pesterhide pelt hunt."] = "",
 
 	-- Step 19: Pesterhide Snarlers
 	-- plural, as words: Pesterhide Snarlers = {npc:4249} Pesterhide Snarler
@@ -138,7 +138,7 @@ return {
 	["{object:19868} lies all over the flats. Scorpid Reavers, Salt Flats Scavengers and Saltstone Basilisks (30-31) roam the north half, Sparkleshell Tortoises (30-31) and Saltstone Crystalhides (32-33) the middle, and Saltstone Gazers (34-35) the southern flats.\nCareful: {npc:5935} (37, rare) roams the south-east of the flats, around 83-88,71-84: leave it be."] = "",
 	-- {item:5795} Hardened Tortoise Shell
 	-- plural, as words: Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise
-	["{item:5795}, from the Sparkleshell Tortoises"] = "{item:5795}, Sparkleshell Tortoise'lardan",
+	["{item:5795}, from the Sparkleshell Tortoises (Snappers and Borers drop them too)"] = "",
 	-- {npc:4078} Collin Mauren · {zone:1453} Stormwind
 	-- plural, as words: Saltstone Basilisks = {npc:4147} Saltstone Basilisk
 	["Crystalized Scale, from the Saltstone Basilisks: eight for {npc:4078} in {zone:1453}"] = "Crystalized Scale, Saltstone Basilisk'lerden: {zone:1453}'deki {npc:4078} için sekiz tane",
@@ -180,7 +180,13 @@ return {
 	-- {quest:1111} Wharfmaster Dizzywig · {quest:1112} Parts for Kravel · {area:2240} Mirage Raceway
 	["{quest:1111}: {quest:1112}, for {area:2240} at the start of 40-50/01 (keep it)"] = "",
 
-	-- Step 31: To Ashenvale
+	-- Step 31: Fly to Talrendis Point
+	-- {area:3137} Talrendis Point
+	["Fly to {area:3137}"] = "",
+	-- {area:3137} Talrendis Point · {area:392} Ratchet · {zone:1447} Azshara · {area:2358} Forest Song · {zone:1413} Barrens
+	["You have the {area:3137} flight path: fly straight north from {area:392} to {zone:1447}'s border, just east of {area:2358}, instead of walking through the {zone:1413}."] = "",
+
+	-- Step 32: To Ashenvale
 	-- {zone:1440} Ashenvale
 	["To {zone:1440}"] = "",
 	-- {area:392} Ratchet · {zone:1413} Barrens · {zone:1440} Ashenvale · {area:2358} Forest Song · {zone:1443} Desolace
@@ -192,6 +198,7 @@ return {
 	-- ["Boat to {area:35}"] = "{area:35}'e giden gemi",
 	-- ["Dizzywig's next errand goes back to the {area:2240}, which the route next visits at 45: leave it."] = "Dizzywig'in bir sonraki işi seni {area:2240}'e geri gönderiyor; rota oraya bir dahaki sefere 45. seviyede uğruyor: bu görevi alma.",
 	-- ["For {npc:1416} in {zone:1453}, after Stranglethorn"] = "Stranglethorn'dan sonra {zone:1453}'deki {npc:1416} için",
+	-- ["{item:5795}, from the Sparkleshell Tortoises"] = "{item:5795}, Sparkleshell Tortoise'lardan",
 	-- ["{npc:4048} camps north of {area:482}, just over the border into {zone:1444} on the path up to {area:489}: hand him the journal. His next quest is inside {area:1717}: leave it."] = "{npc:4048}, {area:482}'ün kuzeyinde, sınırı geçip {zone:1444}'a girer girmez, {area:489}'a çıkan patikada kamp kurmuş: günlüğü ona teslim et. Bir sonraki görevi {area:1717}'un içinde: o görevi alma.",
 	-- ["{object:19868} lies all over the flats. Scorpid Reavers and Salt Flats Scavengers roam the north half, Sparkleshell Tortoises (30-31) the middle of the flats: hunt them for the shells. Careful: Sparkleshell Snappers (34-35) wander the whole flats, and the Saltstone Gazers (34-35) and Scorpid Terrors (33-34) hold the far south: leave them and keep to the north half.\nCareful: {npc:5935} (37, rare) roams the south-east of the flats, around 83-88,71-84: leave it be."] = "{object:19868} düzlüğün her yerine dağılmış. Kuzey yarıda Scorpid Reavers ve Salt Flats Scavengers, düzlüğün ortasında Sparkleshell Tortoises (30-31) dolaşır: kabuklar için onları avla. Dikkat: Sparkleshell Snappers (34-35) bütün düzlükte dolaşır, en güneyi de Saltstone Gazers (34-35) ve Scorpid Terrors (33-34) tutuyor: onlara bulaşma ve kuzey yarıda kal.\nDikkat: {npc:5935} (37, nadir) düzlüğün güneydoğusunda, 83-88,71-84 civarında dolaşıyor: ona bulaşma.",
 	-- ["{quest:1111}: for {npc:3945} in {area:35}, where the boat lands"] = "{quest:1111}: geminin yanaştığı {area:35}'deki {npc:3945} için",

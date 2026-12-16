@@ -7,7 +7,7 @@
 -- Portions Copyright (C) 2026 Cillian Berragan (Shortest Path Forever, GPL-3.0-or-later); adapted for Polestar, 2026-10-15.
 --
 --   /polestar near <kind> [profession]   kinds: trainer, class, riding, repair, reagents, vendor,
---                                        innkeeper, bank, mailbox, auction, flight, stable, battlemaster, transmog;
+--                                        innkeeper, bank, mailbox, anvil, auction, flight, stable, battlemaster, transmog;
 --                                        `/polestar near mining` = trainer mining
 --   Nearby.Find(kind, line) -> place, seconds, rank | nil, reason, rank
 --       reason "kind" | "combat" | "none" | "rank" (no trainer on the player's side teaches the
@@ -114,6 +114,7 @@ local KINDS = {
 	{ key = "innkeeper", role = "innkeeper", label = L["Innkeeper"], stop = "innkeeper" },
 	{ key = "bank", role = "banker", label = L["Bank"] },
 	{ key = "mailbox", object = "mailbox", label = L["Mailbox"] },
+	{ key = "anvil", object = "anvil", label = L["Anvil"] },
 	{ key = "auction", role = "auctioneer", label = L["Auction house"] },
 	{ key = "auction-friendly", role = "auctioneer", side = "own", under = "auction", label = L["Friendly auction house"], page = L["Friendly"] },
 	{ key = "auction-neutral", role = "auctioneer", side = "both", under = "auction", label = L["Neutral auction house"], page = L["Neutral"] },
@@ -309,6 +310,20 @@ local function friendly(faction, code)
 	return faction == nil or faction == "AH" or (code ~= nil and faction:find(code, 1, true) ~= nil)
 end
 
+-- A shared service (a vendor or mailbox marked "AH") on the
+-- other side's ground is no place to send the player: one in the other side's
+-- capital (the spawn's map), or, with the ground data loaded (Nav.danger), in
+-- one of its towns or guard posts (#5445: an Alliance paladin at Talrendis
+-- Point was sent to a mailbox in Orgrimmar, #6073: a Horde player was
+-- sent to sell at Refuge Pointe).
+local CAPITAL_SIDE = { [1453] = "A", [1455] = "A", [1457] = "A", [1454] = "H", [1456] = "H", [1458] = "H" }
+local function enemyGround(s, c, wx, wy, info, code)
+	local own = CAPITAL_SIDE[s.map]
+	if own and own ~= code then return true end
+	local D = Nav.danger
+	return (D and D.NearEnemyGround and info and D.NearEnemyGround(c, wx, wy, info.faction)) and true or false
+end
+
 -- The spawns of the Codex NPCs with `role` on the player's side, outside
 -- instances. A class's own flight master (Nav.TaxiNpcClass: Nighthaven's fly
 -- Druids only, from their gossip) is a flight master for that class alone,
@@ -325,6 +340,8 @@ end
 -- NPC on a player's side a rare (#2929), only a rare spawn (#4388: Pexmit).
 local WANDER = 100
 local function wanders(npc, C)
+	-- Desolace's Gizelton Caravan vendors (Vendor-Tron 1000, Super-Seller 680) travel and despawn (#5213).
+	if npc.id == 12245 or npc.id == 12246 then return true end
 	if not (npc.rare or npc.rareSpawn) then return false end
 	local c0, pts = nil, {}
 	local sx, sy = 0, 0
@@ -363,7 +380,7 @@ local function rolePlaces(role)
 			and not (flies and flies ~= 3 and flies ~= mask) and not wanders(npc, C) then
 			for _, s in ipairs(npc.spawns or {}) do
 				local c, wx, wy = C.MapToWorld(s.map, s.x, s.y, s.f)
-				if c then
+				if c and not (npc.faction == "AH" and enemyGround(s, c, wx, wy, info, code)) then
 					list[#list + 1] = { id = id, name = npc.name, sub = npc.subName, faction = npc.faction, map = s.map, x = s.x, y = s.y, f = s.f, z = s.z, c = c, wx = wx, wy = wy }
 				end
 			end
@@ -371,19 +388,6 @@ local function rolePlaces(role)
 	end
 	index[role] = list
 	return list
-end
-
--- A neutral object (Forever's mailboxes are "AH": anyone may use them) on the
--- other side's ground is no place to send the player: one in the other side's
--- capital (the spawn's map), or, with the ground data loaded (Nav.danger), in
--- one of its towns or guard posts (#5445: an Alliance paladin at Talrendis
--- Point was sent to a mailbox in Orgrimmar).
-local CAPITAL_SIDE = { [1453] = "A", [1455] = "A", [1457] = "A", [1454] = "H", [1456] = "H", [1458] = "H" }
-local function enemyGround(s, c, wx, wy, info, code)
-	local own = CAPITAL_SIDE[s.map]
-	if own and own ~= code then return true end
-	local D = Nav.danger
-	return (D and D.NearEnemyGround and info and D.NearEnemyGround(c, wx, wy, info.faction)) and true or false
 end
 
 -- The spawns of the Codex objects carrying `flag` (the mailbox) on the
@@ -415,13 +419,43 @@ local function objectPlaces(flag)
 	return list
 end
 
--- Places carry the NPC's name as read: drop them when the names pack lands
--- late, or when an NPC's learned name changes.
+-- Places depend on faction and names. Drop them when either changes.
+ns.On("PLAYER_FACTION_CHANGED", function() index = {} end)
 ns.On("NAMES_LOADED", function() index = {} end)
 ns.On("NAME_LEARNED", function(kind) if kind == "npc" then index = {} end end)
 
+-- The Blacksmithing guide already groups usable anvils by town and side.
+-- Read one station step without opening the guide or retaining its steps.
+function Nearby.Anvils()
+	if index.anvil then return index.anvil end
+	local G, C = ns.Guides, ns.Compat
+	local def = G.Get("forever/professions/blacksmithing")
+	if not def then return {} end
+	local code = FACTION[C.GetPlayerInfo().faction]
+	local list = {}
+	for _, step in ipairs(G.ReadSteps(def) or {}) do
+		for _, g in ipairs(step.goals or {}) do
+			if g.t == "goto" and g.text == "Anvil" and g.candidates then
+				for _, s in ipairs(g.candidates) do
+					if friendly(s.faction, code) then
+						local c, wx, wy = C.MapToWorld(s.map, s.x, s.y, s.f)
+						if c then
+							list[#list + 1] = { kind = "object", id = "anvil:" .. s.map .. ":" .. s.x .. ":" .. s.y, bySpot = true, name = L["Anvil"],
+								map = s.map, x = s.x, y = s.y, f = s.f, z = s.z, c = c, wx = wx, wy = wy }
+						end
+					end
+				end
+				index.anvil = list
+				return list
+			end
+		end
+	end
+	return list
+end
+
 -- The candidate places of a kind: list | nil, reason.
 local function candidates(kind, line)
+	if kind.key == "anvil" then return Nearby.Anvils() end
 	if kind.key == "riding" then
 		local C, Q, N = ns.Compat, ns.QoL, ns.Names
 		local info = C.GetPlayerInfo and C.GetPlayerInfo()
@@ -661,7 +695,7 @@ function Nearby.Go(key, line)
 	if not place then
 		local why = seconds
 		if why == "kind" then
-			ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster")
+			ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster | anvil")
 		elseif why == "combat" then
 			ns.Print(L["Nearby services can be looked up after combat."])
 		elseif why == "missing" then
@@ -725,7 +759,7 @@ function Nearby.Command(rest)
 	local text = lower((rest or ""):match("^%s*(.-)%s*$"))
 	local word, more = text:match("^(%S+)%s*(.-)$")
 	if not word then
-		ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster")
+		ns.Print(L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] .. " | transmog | riding | battlemaster | anvil")
 		return
 	end
 	local key = ALIAS[word] or word
@@ -792,7 +826,7 @@ Nearby.AddMenu = addMenu
 -- profession trainer when it has none), then the rest. Each entry is
 -- { key, line, label, icon }, for Nearby.Go(key, line); the vendor and the
 -- weapon master are pages of their own (`page`, `weapons`).
-local BUTTON_ORDER = { "vendor", "repair", "innkeeper", "flight", "class", "trainer", "riding", "weapon", "-", "reagents", "bank", "mailbox", "auction", "stable", "battlemaster", "transmogrifier" }
+local BUTTON_ORDER = { "vendor", "repair", "innkeeper", "flight", "class", "trainer", "riding", "weapon", "-", "reagents", "bank", "mailbox", "anvil", "auction", "stable", "battlemaster", "transmogrifier" }
 local ICONS = { vendor = "icon-vendor", repair = "icon-buy", innkeeper = "icon-sethome", flight = "icon-fly",
 	class = "icon-train", trainer = "icon-skill", riding = "icon-train", weapon = "icon-train" }
 
@@ -909,4 +943,4 @@ ns.OnLogin(function()
 end)
 
 ns.RegisterCommand("near", Nearby.Command,
-	L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"], true)
+	L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] .. " | " .. L["Anvil"], true)

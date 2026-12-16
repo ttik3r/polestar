@@ -1417,3 +1417,64 @@ emit({ text = text })`);
 	assert.ok(out.text.includes('·'), 'the farm line has its separators');
 	assert.ok(!/ ·/.test(out.text.replaceAll(' ', '#')), 'no ordinary space sits before a dot');
 });
+
+test('a mid-section catch-up material goal keeps its full count until its own craft stretch advances (#6292)', () => {
+	const CATCHUP = `{ id = "test/lw-catchup", pack = "test", title = "Leatherworking 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		sections = { { skill = "Leatherworking", skillLine = 165, from = 150, to = 175 } },
+		steps = {
+			{ title = "Get 15 Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 15 } },
+				goals = { { t = "auction", item = 4235, itemName = "Heavy Hide", count = 15 } } },
+			{ title = "Craft 15 Cured Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 15 } },
+				goals = { { t = "craft", spell = 3818, spellName = "Cured Heavy Hide", item = 4236, itemName = "Cured Heavy Hide", count = 15,
+					reagents = { { item = 4235, count = 1 }, { item = 4289, count = 3 } } } } },
+			{ title = "Craft 15 Barbaric Shoulders until 165", section = 1,
+				goals = { { t = "craft", spell = 7151, spellName = "Barbaric Shoulders", skillLine = 165, untilSkill = 165, yellow = 165, grey = 185,
+					reagents = { { item = 4236, count = 1 } } } } },
+			{ title = "Get 10 Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 10 } },
+				goals = { { t = "auction", item = 4235, itemName = "Heavy Hide", count = 10 } } },
+			{ title = "Buy 30 Salt", section = 1, when = { { k = "has", neg = true, item = 4236, n = 10 } },
+				goals = { { t = "buy", item = 4289, itemName = "Salt", count = 30 } } },
+			{ title = "Craft 10 Cured Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 10 } },
+				goals = { { t = "craft", spell = 3818, spellName = "Cured Heavy Hide", item = 4236, itemName = "Cured Heavy Hide", count = 10,
+					reagents = { { item = 4235, count = 1 }, { item = 4289, count = 3 } } } } },
+			{ title = "Craft 10 Guardian Gloves until 175", section = 1,
+				goals = { { t = "craft", spell = 7156, spellName = "Guardian Gloves", skillLine = 165, untilSkill = 175, yellow = 175, grey = 195,
+					reagents = { { item = 4236, count = 1 } } } } },
+		} }`;
+	const out = run(`
+w.items = {}
+local skill = 165
+C.GetSkillRank = function(line) if line == 165 or line == "Leatherworking" then return skill, 225 end return nil end
+C.GetSkillLineName = function(line) return line == 165 and "Leatherworking" or nil end
+local itemName = C.GetItemName
+C.GetItemName = function(id)
+	return ({ [4235] = "Heavy Hide", [4236] = "Cured Heavy Hide", [4289] = "Salt" })[id] or itemName(id)
+end
+`, `
+local view = E.GetStepView(4)
+local getAt165 = E.KindModel("get", view, "profession")
+local shopAt165 = E.KindModel("shopping", view, "profession")
+local rowsAt165 = E.MaterialRows()[1]
+skill = 170
+stub.fire("SKILL_LINES_CHANGED"); stub.advance(0.5)
+view = E.GetStepView(4)
+local getAt170 = E.KindModel("get", view, "profession")
+emit({
+	hides165 = getAt165 and getAt165.items[1] and getAt165.items[1].need or 0,
+	shop165 = shopAt165 and shopAt165.rows or {},
+	rows165 = rowsAt165 and rowsAt165.items or {},
+	hides170 = getAt170 and getAt170.items[1] and getAt170.items[1].need or 0,
+})`, CATCHUP, 'test/lw-catchup');
+	assert.equal(out.hides165, 10, 'at 165, Get 10 Heavy Hides keeps its full 10 instead of subtracting Barbaric Shoulders');
+	assert.deepEqual(
+		out.shop165.map((r) => [r.item, r.need]).sort((a, b) => a[0] - b[0]),
+		[[4235, 10], [4289, 30]],
+		'shopping list asks for 10 Heavy Hides and 30 Salt at 165',
+	);
+	assert.deepEqual(
+		out.rows165.map((r) => [r.item, r.need]).sort((a, b) => a[0] - b[0]),
+		[[4235, 10]],
+		'Engine.MaterialRows asks for 10 Heavy Hides at 165 (MaterialRows tracks auction and gather materials)',
+	);
+	assert.equal(out.hides170, 5, 'at 170, halfway through Guardian Gloves drops need to 5');
+});

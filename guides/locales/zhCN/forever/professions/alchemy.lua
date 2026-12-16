@@ -26,7 +26,7 @@ return {
 
 	-- Step 5: Buy 45 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 45 Empty Vials"] = "",
+	["Buy 45 Empty Vials"] = "购买空瓶 ×45",
 	["For 45 Elixirs of Minor Defense."] = "用于制作 45 瓶初级防御药剂。",
 
 	-- Step 6: Get 45 Silverleaf
@@ -74,7 +74,7 @@ return {
 
 	-- Step 16: Buy 28 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 28 Empty Vials"] = "",
+	["Buy 28 Empty Vials"] = "购买空瓶 ×28",
 	["For 28 Elixirs of Minor Fortitude."] = "用于制作 28 瓶初级坚韧药剂。",
 
 	-- Step 17: Get 28 Peacebloom
@@ -94,7 +94,7 @@ return {
 
 	-- Step 21: Buy 30 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 30 Empty Vials"] = "",
+	["Buy 30 Empty Vials"] = "购买空瓶 ×30",
 	["For 30 Elixirs of Wisdom."] = "用于制作 30 瓶智慧药剂。",
 
 	-- Step 22: Get 30 Mageroyal
@@ -114,7 +114,7 @@ return {
 
 	-- Step 26: Buy 10 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 10 Empty Vials"] = "",
+	["Buy 10 Empty Vials"] = "购买空瓶 ×10",
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
 	["For 10 Lesser Mana Potions."] = "用于制作 10 瓶次级法力药水。",
 
@@ -132,7 +132,7 @@ return {
 
 	-- Step 31: Buy 20 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 20 Empty Vials"] = "",
+	["Buy 20 Empty Vials"] = "购买空瓶 ×20",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["For 20 Fire Oils."] = "用于制作 20 次火焰之油。",
 
@@ -169,28 +169,28 @@ return {
 
 	-- Step 39: Get 30 Firefin Snapper
 	-- {item:6359} Firefin Snapper
-	["Get 30 {item:6359}"] = "",
+	["Get 30 {item:6359}"] = "获取{item:6359} ×30",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["For 15 Fire Oils, if yours are gone."] = "",
+	["For 15 Fire Oils, if yours are gone."] = "如果之前做的已用完，用这些材料再制作火焰之油 ×15。",
 
 	-- Step 40: Buy 15 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 15 Empty Vials"] = "",
+	["Buy 15 Empty Vials"] = "购买空瓶 ×15",
 
 	-- Step 41: Learn Fire Oil
-	["Taught at 130, earlier in the guide."] = "",
+	["Taught at 130, earlier in the guide."] = "指南前面已安排在 130 点时学习。",
 
 	-- Step 42: Craft 15 Fire Oils
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
-	["Craft 15 Fire Oils"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 15 Fire Oils"] = "制作火焰之油 ×15",
+	["Only if the ones made earlier are gone."] = "之前做的用完了才需要再做。",
 
 	-- Step 43: Craft 15 Elixirs of Fire Power until 165
 	["Craft 15 Elixirs of Fire Power until 165"] = "制作 15 瓶火力药剂 至 165",
 
 	-- Step 44: Buy 36 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 36 Leaded Vials"] = "",
+	["Buy 36 Leaded Vials"] = "购买铅瓶 ×36",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions."] = "用于制作 36 瓶法力药水。",
 
@@ -270,7 +270,7 @@ return {
 
 	-- Step 65: Buy 15 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 15 Crystal Vials"] = "",
+	["Buy 15 Crystal Vials"] = "购买水晶瓶 ×15",
 	["For 15 Elixirs of Greater Intellect."] = "用于制作 15 瓶强效聪颖药剂。",
 
 	-- Step 66: Get 15 Khadgar's Whisker
@@ -290,7 +290,7 @@ return {
 
 	-- Step 70: Buy 47 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 47 Leaded Vials"] = "",
+	["Buy 47 Leaded Vials"] = "购买铅瓶 ×47",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["For 47 Stonescale Oils."] = "用于制作 47 次石鳞鱼油。",
 
@@ -308,7 +308,7 @@ return {
 
 	-- Step 74: Buy 10 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 10 Crystal Vials"] = "",
+	["Buy 10 Crystal Vials"] = "购买水晶瓶 ×10",
 	["For 10 Elixirs of Greater Intellect."] = "用于制作 10 瓶强效聪颖药剂。",
 
 	-- Step 75: Get 10 Khadgar's Whisker
@@ -327,7 +327,7 @@ return {
 
 	-- Step 79: Buy 44 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 44 Crystal Vials"] = "",
+	["Buy 44 Crystal Vials"] = "购买水晶瓶 ×44",
 	["For 44 Elixirs of Greater Defense."] = "用于制作 44 瓶强效防御药剂。",
 
 	-- Step 80: Get 44 Sungrass
@@ -336,20 +336,20 @@ return {
 
 	-- Step 81: Get 44 Stonescale Eel
 	-- {item:13422} Stonescale Eel
-	["Get 44 {item:13422}"] = "",
+	["Get 44 {item:13422}"] = "获取{item:13422} ×44",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["For 44 Stonescale Oils, if yours are gone."] = "",
+	["For 44 Stonescale Oils, if yours are gone."] = "如果之前做的已用完，用这些材料再制作石鳞鱼油 ×44。",
 
 	-- Step 82: Buy 44 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 44 Leaded Vials"] = "",
+	["Buy 44 Leaded Vials"] = "购买铅瓶 ×44",
 
 	-- Step 83: Learn Stonescale Oil
 	["Taught at 250, earlier in the guide."] = "指南前面已安排在 250 点时学习。",
 
 	-- Step 84: Craft 44 Stonescale Oils
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
-	["Craft 44 Stonescale Oils"] = "",
+	["Craft 44 Stonescale Oils"] = "制作石鳞鱼油 ×44",
 
 	-- Step 85: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:5178} Soolie Berryfizz

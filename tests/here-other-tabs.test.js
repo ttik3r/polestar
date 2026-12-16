@@ -112,3 +112,57 @@ emit({ idle = n, line = lines() })`);
 	assert.equal(off.line.length, 0);
 	assert.equal(on.idle, off.idle, '20 idle polls: the same bag reads as with the setting off');
 });
+
+test('items the active tab already collects on an open step are not duplicated as another-tab suggestions (#6222)', () => {
+	const out = run(`
+Polestar.RegisterGuide({ id = "test/active-collect", pack = "test", title = "Active Collect 1-10", category = "Leveling", minLevel = 1, maxLevel = 10,
+	steps = {
+		{ goals = { { t = "goto", map = 1429, x = 80, y = 50, r = 5 } } },
+		{ goals = { { t = "collect", item = 769, itemName = "Chunk of Boar Meat", count = 5, map = 1429, x = 50, y = 50 } } },
+	} })
+E.OpenTab("test/active-collect", true)
+stub.advance(0.6); stub.advance(0.6)
+walk(53)
+emit({ tab = lines() })`);
+	assert.deepEqual(out.tab, []);
+});
+
+test('a seen dropping creature holds an other-tab line steady across polls without dropping and re-chiming (#6222)', () => {
+	const out = run(`
+w.units.target = w.npcGUID(113)
+stub.fire("PLAYER_TARGET_CHANGED")
+at(80)
+stub.advance(0.6); stub.advance(1.1); stub.advance(1.1)
+local first = E.GetWhileHereList()[1]
+local firstSerial = first and first.appeared or false
+local changes = 0
+Polestar.On("WHILE_HERE_CHANGED", function() changes = changes + 1 end)
+for _ = 1, 5 do stub.advance(1.1) end
+local after = E.GetWhileHereList()[1]
+emit({ firstSerial = firstSerial, afterSerial = after and after.appeared or false, changes = changes })`);
+	assert.equal(typeof out.firstSerial, 'number', 'line appeared via seen nameplate');
+	assert.equal(out.afterSerial, out.firstSerial, 'same appeared serial across polls while creature stays visible');
+	assert.equal(out.changes, 0, 'no drop/re-add WHILE_HERE_CHANGED flapping');
+});
+
+test('an inside-instance collect goal pointing at the entrance stays out of While here (#5844)', () => {
+	const out = run(`
+w.itemInfo[11140] = { name = "Prison Cell Key" }
+w.itemInfo[11141] = { name = "Relic Coffer Key" }
+w.itemInfo[11142] = { name = "Outdoor Charm" }
+Polestar.RegisterGuide({ id = "test/brd", pack = "test", title = "Blackrock Depths: pick up the quests", category = "Lookup", minLevel = 50, maxLevel = 60,
+	steps = { { title = "Prison Cell Key", goals = {
+		{ t = "collect", item = 11140, itemName = "Prison Cell Key", count = 1, map = 1429, x = 80, y = 50, inside = true },
+		{ t = "collect", item = 11141, itemName = "Relic Coffer Key", count = 1, map = 1429, x = 80, y = 50, npc = 9018 },
+		{ t = "collect", item = 11142, itemName = "Outdoor Charm", count = 1, candidates = {
+			{ npc = 9019, npcName = "Outdoor Kobold", map = 1429, x = 80, y = 50, lvl = { min = 5, max = 6 }, rate = 0.5, spawns = 8 } } },
+	} } } })
+Polestar.Codex = Polestar.Codex or {}
+Polestar.Codex.IsLoaded = function() return true end
+Polestar.Codex.Npc = function(id) if id == 9018 then return { id = 9018, name = "Gerstahn", instance = "blackrock-depths" } end end
+E.OpenTab("test/brd", false)
+stub.advance(0.6); stub.advance(0.6)
+walk(80)
+emit({ lines = lines() })`);
+	assert.deepEqual(out.lines, ['Blackrock Depths: pick up the quests: Outdoor Charm 0/1 | Outdoor Kobold drops it']);
+});

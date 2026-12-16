@@ -2994,6 +2994,100 @@ fn a_book_a_later_hand_in_still_asks_for_holds_the_route_behind_later_quest_work
 	assert_eq!(state("MAGE", ""), json!([4, 4]));
 }
 
+// #6552 (Donkeyman, Tirisfal Glades Samuel's Remains): an untied collect feeding a later quest `use` sat behind quest
+// work completed further on (The Scarlet Crusade handed in), so placement treated it as soft, latched it, and advanced
+// to Marla's Grave with the item missing and the arrow pointing at the grave. Like Own.owedToHandIn (#5055), an untied
+// collect owed to an open later quest `use` holds the route and ignores route latches while keeping manual ticks; and
+// if the collect step itself was hidden by an update, the live `use` redirects the arrow to the collector while the
+// item is missing from the bags.
+const USE_ITEM_ROUTE: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/use-route", pack = "test", title = "Marla's Last Wish", category = "Leveling", faction = "Alliance", minLevel = 1, maxLevel = 20, zone = 1420,
+	steps = {
+		{ title = "Back to the church", goals = {
+			{ t = "accept", quest = 6395, title = "Marla's Last Wish", npc = 1661, npcName = "Novice Elreth", map = 1420, x = 30.9, y = 66.1 },
+			{ t = "accept", quest = 381, title = "The Scarlet Crusade", npc = 1570, npcName = "Executor Arren", map = 1420, x = 32.2, y = 66.0 },
+		} },
+		{ title = "The Scarlet farm", goals = {
+			{ t = "collect", quest = 381, title = "The Scarlet Crusade", item = 3266, itemName = "Scarlet Armband", count = 12, oi = 1, map = 1420, x = 35.9, y = 68.6 },
+			{ t = "collect", item = 16333, itemName = "Samuel's Remains", map = 1420, x = 36.7, y = 61.6 },
+		} },
+		{ title = "Marla's Grave", goals = {
+			{ t = "use", quest = 6395, title = "Marla's Last Wish", item = 16333, itemName = "Samuel's Remains", oi = 1, map = 1420, x = 31.2, y = 65.1 },
+		} },
+		{ title = "Executor Arren", goals = {
+			{ t = "turnin", quest = 6395, title = "Marla's Last Wish", npc = 1661, npcName = "Novice Elreth", map = 1420, x = 30.9, y = 66.1 },
+			{ t = "turnin", quest = 381, title = "The Scarlet Crusade", npc = 1570, npcName = "Executor Arren", map = 1420, x = 32.2, y = 66.0 },
+		} },
+		{ goals = { { t = "level", level = 60 } } },
+	},
+})
+"#;
+
+#[test]
+fn an_item_a_later_use_still_needs_holds_the_route_and_aims_back_when_missing_6552() {
+	let run_case = |setup: &str, after: &str| {
+		let guides = format!("{NORTHSHIRE}{USE_ITEM_ROUTE}");
+		let script = format!(
+			r#"
+			local w = stub.world
+			w.complete({{ 381 }})
+			w.onQuest(6395, {{ {{ required = 1, fulfilled = 0 }} }}, "Marla's Last Wish")
+			{setup}
+			E.SetGuide("test/use-route"); flush()
+			local first = E.GetStepIndex()
+			local wp1 = E.GetWaypoint()
+			{after}
+			local second = E.GetStepIndex()
+			local wp2 = E.GetWaypoint()
+			emit({{
+				first = first,
+				wp1 = wp1 and {{ wp1.stepIndex, wp1.goalIndex, wp1.x, wp1.y }} or false,
+				second = second,
+				wp2 = wp2 and {{ wp2.stepIndex, wp2.goalIndex, wp2.x, wp2.y }} or false,
+			}})
+		"#
+		);
+		run1(Run { guides: &guides, full: true, script: &script, ..Default::default() })
+	};
+	// 381 handed in past step 2, 6395 open, no Samuel's Remains: holds on step 2 until looted, then advances to Marla's Grave.
+	let held = run_case("", "w.addItem(16333, 1); flush()");
+	assert_eq!(held["first"], 2, "route holds at The Scarlet farm instead of passing Samuel's Remains: {held}");
+	assert_eq!(held["wp1"], json!([2, 2, 36.7, 61.6]), "arrow points to Samuel Fipps: {held}");
+	assert_eq!(held["second"], 3, "with Samuel's Remains in bags, advances to Marla's Grave: {held}");
+	assert_eq!(held["wp2"], json!([3, 1, 31.2, 65.1]), "arrow points to Marla's Grave: {held}");
+
+	// A saved route latch from an older version (`manual["2:2"] = true`) is ignored while the use is still open.
+	let latched = run_case(r#"Polestar.CharState().manual["test/use-route"] = { ["2:2"] = true }"#, "w.addItem(16333, 1); flush()");
+	assert_eq!(latched["first"], 2, "route latch does not bypass Samuel's Remains while 6395.1 is open: {latched}");
+	assert_eq!(latched["second"], 3, "{latched}");
+
+	// Once the player uses the item and finishes 6395.1 (item consumed), step 2 stays done and the route advances to turn-in.
+	let used = run_case("", "w.progress(6395, 1, 1); flush()");
+	assert_eq!(used["second"], 4, "after using Samuel's Remains, route advances to turn-in without holding step 2: {used}");
+
+	// A player's manual tick (`"tick"`) is still respected.
+	let ticked = run_case(r#"Polestar.CharState().manual["test/use-route"] = { ["2:2"] = "tick" }"#, "");
+	assert_eq!(ticked["first"], 3, "manual tick still advances to step 3: {ticked}");
+
+	// Skipping quest 6395 releases step 2.
+	let skipped = run_case(r#"Polestar.CharState().skippedQuests = { [6395] = true }"#, "");
+	assert_eq!(skipped["first"], 5, "skipped quest does not hold step 2: {skipped}");
+
+	// If an update hid step 2 (`gone`), step 3 is live, but while Samuel's Remains is missing from the bags the arrow
+	// still points back to step 2's collector instead of Marla's Grave; once looted, it points to the grave.
+	let gone = run_case(
+		r#"
+			local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+			Polestar.CharState().gone = { ["test/use-route"] = { [h("collect:381,collect:16333")] = true } }
+		"#,
+		"w.addItem(16333, 1); flush()",
+	);
+	assert_eq!(gone["first"], 3, "step 2 is gone so step 3 is live: {gone}");
+	assert_eq!(gone["wp1"], json!([2, 2, 36.7, 61.6]), "arrow points back to Samuel's Remains while missing from bags: {gone}");
+	assert_eq!(gone["wp2"], json!([3, 1, 31.2, 65.1]), "arrow points to Marla's Grave once Samuel's Remains is in bags: {gone}");
+}
+
 // A repeatable handed in straight from its giver's window (`turnin … direct`: Mortal Champions, one Qiraji Lord's
 // Insignia each time) is handed in again further on: its first round does not collect the next insignia.
 const INSIGNIAS: &str = r#"

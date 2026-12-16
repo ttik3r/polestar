@@ -24,8 +24,18 @@
 -- (coalesced into one write every ten seconds), on resting changes at once,
 -- and at once when the player asks to
 -- leave (PLAYER_CAMPING, PLAYER_QUITING). While the player is resting (an inn
--- or city) those frequent events write at once too, so an instant logout there
--- leaves the entry current. Logout() and Quit() are protected and not hooked.
+-- or city) those frequent events write at once too, so an instant logout or
+-- reload there leaves the entry current. Such a write, and every one the ten
+-- second timer makes, reads the fields that cost much (mats, profs, attunes,
+-- tabs) only when their own event came (new bank or mail counts, a bag change, a guide replaced,
+-- a skill change, the Codex loading or a quest handed in, another tab or step)
+-- or, for mats, profs and attunes, 60 seconds went by; money, level, XP and
+-- zone are read every time. Tabs have no age: they are read after every
+-- change of a tab's guide, step, step counts, completeness or title, which is
+-- all the saved tabs hold. A tab change that leaves those as they were (a
+-- goal ticked) writes nothing. A write made at once for camping, quitting,
+-- resting, the setting or the Characters page reads everything.
+-- Logout() and Quit() are protected and not hooked.
 -- It writes NOTHING read from the client on PLAYER_LEAVING_WORLD or
 -- PLAYER_LOGOUT, only `seen`:
 -- the client answers those reads wrongly while the world goes (resting false,
@@ -71,6 +81,7 @@ local WELL_RESTED_MAX = 5
 local LEARN_MIN_GAIN = 250
 local DEFAULT_MAX_LEVEL = 60
 local DELAY = 10 -- seconds between writes while the frequent events fire
+local SLOW_AGE = 60 -- seconds a field that costs much (mats, profs, attunes) is kept when nothing asked for it
 local LOGIN_DELAY = 5 -- the guide tabs exist by then
 local MAX_TABS = 6
 local RIDING = 762
@@ -193,7 +204,6 @@ local function professions()
 end
 
 local SIDE = { Alliance = "A", Horde = "H" }
-local attunesDirty = true
 
 -- Done and total open attunements/keys for this character's faction, or nil
 -- when Dungeons / Codex is not ready (load: true may load the Codex, used when
@@ -207,11 +217,12 @@ local function attunementSummary(load)
 	end
 	if not Dg.Load() then return nil end
 	local side = SIDE[Compat.GetPlayerFaction() or ""]
+	local attunements = Dg.AttunementFacts or Dg.Attunements
 	local done, total = 0, 0
 	for _, d in ipairs(Dg.List()) do
 		local n = d.attune and (side and d.attune[side] or max(d.attune.A or 0, d.attune.H or 0)) or 0
 		if n > 0 then
-			for _, a in ipairs(Dg.Attunements(d.key, side)) do
+			for _, a in ipairs(attunements(d.key, side)) do
 				local st = Dg.AttunementState(a)
 				if st and (a.open ~= false or st.done) then
 					total = total + 1
@@ -314,8 +325,22 @@ local measured = false
 -- (leaving the world, when the client's answers are wrong), and no entry yet
 -- is not made. silent: no
 -- ALTS_UPDATED (the page asks for a fresh one while it paints). Nothing is
--- written with alts.enabled off.
-function Alts.Write(silent, touch, loadAttunes)
+-- written with alts.enabled off. partial: the fields that cost much are read
+-- only when their trigger came or SLOW_AGE passed (the coalesced writes); any
+-- other call reads them all.
+local stale = { tabs = true, mats = true, profs = true, attunes = true } -- set by the field's own trigger
+local readAt = {} -- field -> GetTime() of its last read
+
+local function wanted(field, partial, at)
+	if partial and not stale[field] and readAt[field] and at - readAt[field] < SLOW_AGE then return false end
+	return true
+end
+
+local function read(field, at)
+	stale[field], readAt[field] = nil, at
+end
+
+function Alts.Write(silent, touch, loadAttunes, partial)
 	if not Alts.Enabled() then return false end
 	local key, name = playerKey()
 	if not key then return false end
@@ -334,6 +359,8 @@ function Alts.Write(silent, touch, loadAttunes)
 		-- Filed under the first name alone before (0.3.3): moved to this key.
 		local old = oldKey(key, info)
 		e = old and type(store[old]) == "table" and store[old] or {}
+		-- A new entry (the realm's name came in mid-session: another key) holds nothing yet: everything is read for it.
+		if next(e) == nil then partial = false end
 		if old then store[old] = nil end
 		store[key] = e
 	end
@@ -351,6 +378,7 @@ function Alts.Write(silent, touch, loadAttunes)
 	end
 	e.seen = Compat.Now()
 	do
+		local at = GetTime and GetTime() or 0
 		local resting = Compat.Readable(IsResting and IsResting())
 		if resting ~= nil then e.resting = resting and true or nil end
 		e.rested = liveRested()
@@ -366,21 +394,32 @@ function Alts.Write(silent, touch, loadAttunes)
 		e.bind = Compat.GetBindLocation() or e.bind
 		local money = number(GetMoney and GetMoney())
 		if money then e.money = money end
-		if Compat.Supports and Compat.Supports("skill") then
+		if Compat.Supports and Compat.Supports("skill") and wanted("profs", partial, at) then
 			local profs = professions()
 			if profs then e.profs = profs end
+			read("profs", at)
 		end
 		-- What the other characters' material counts read (Materials.Have).
 		local M = ns.Materials
-		if M and M.OwnCounts then e.mats = M.OwnCounts() end
-		local tabs, active = tabList()
-		if tabs then e.tabs, e.active = tabs, active end
+		if M and M.OwnCounts and wanted("mats", partial, at) then
+			e.mats = M.OwnCounts()
+			read("mats", at)
+		end
+		-- The tabs change with TABS_CHANGED (tabsChanged below sets stale.tabs), not with the clock.
+		if not partial or stale.tabs then
+			local tabs, active = tabList()
+			if tabs then
+				e.tabs, e.active = tabs, active
+				stale.tabs = nil
+			end
+		end
+		-- The finished levels: plain numbers, only a changed one is copied, so every write reads them.
 		copySplits(e)
-		if loadAttunes or attunesDirty or e.attunes == nil then
+		if loadAttunes or e.attunes == nil or wanted("attunes", partial, at) then
 			local att = attunementSummary(loadAttunes)
 			if att then
 				e.attunes = att
-				attunesDirty = false
+				read("attunes", at)
 			end
 		end
 	end
@@ -402,7 +441,7 @@ local function schedule(delay)
 		ns.After(delay, function()
 			if mine ~= gen or not pending then return end
 			pending = false
-			Alts.Write()
+			Alts.Write(nil, nil, nil, true)
 		end)
 	else
 		Alts.Write()
@@ -415,10 +454,27 @@ local function now()
 	Alts.Write()
 end
 
--- The frequent events: coalesced, except while resting, when an instant
--- logout is possible and nothing else would catch the change.
+-- The frequent events: coalesced, to one write every DELAY seconds, except
+-- while resting, when an instant logout or reload is possible and nothing
+-- else would catch the change (leaving() reads nothing): that write is at
+-- once too, but reads only what changed (partial), so it stays cheap.
+-- Camping and quitting (now) write everything at once.
 local function later()
-	if Compat.Readable(IsResting and IsResting()) then now() else schedule(DELAY) end
+	if Compat.Readable(IsResting and IsResting()) then
+		gen = gen + 1
+		pending = false
+		Alts.Write(nil, nil, nil, true)
+	else
+		schedule(DELAY)
+	end
+end
+
+-- An event that changes a field the coalesced writes keep: it is read again at the next one.
+local function laterFor(field)
+	return function()
+		stale[field] = true
+		later()
+	end
 end
 
 -- The world is going (PLAYER_LEAVING_WORLD, PLAYER_LOGOUT): the client reads
@@ -623,32 +679,72 @@ end
 -- Writing as the character plays
 ---------------------------------------------------------------------------
 
-local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY", "SKILL_LINES_CHANGED" }
-local ATTUNE_EVENTS = { "QUEST_TURNED_IN" }
-local REQUESTS = { "PLAYER_CAMPING", "PLAYER_QUITING" } -- the player asked to leave: still in the world
-local started, tabsHandle, matsHandle, codexHandle = false, nil, nil, nil
-
-local function onAttuneChange()
-	attunesDirty = true
+local EVENTS = { "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "ZONE_CHANGED_NEW_AREA", "PLAYER_MONEY" }
+local EVENTS_FOR = { SKILL_LINES_CHANGED = laterFor("profs"), QUEST_TURNED_IN = laterFor("attunes") }
+local matsLater, codexLater = laterFor("mats"), laterFor("attunes")
+-- A bag change (the materials held, and the keys the attunements count: Dungeons/Attune.lua) and a guide replaced in
+-- place (its materials): read again at the next write, which comes as the other events' do: at once while resting
+-- (the guide evaluation refreshed it there before), else within DELAY.
+local function bagsChanged()
+	stale.mats, stale.attunes = true, true
 	later()
 end
-
-local function onLeaveRequest()
-	attunesDirty = true
-	now()
+local function guideReplaced()
+	stale.mats = true
+	later()
 end
+-- A guide pack registered later, or an imported guide saved again, can track a material already held: counted again at
+-- the next write.
+local function guidesRegistered() stale.mats = true end
+local replacedHandle, registeredHandle, packsHandle
+
+-- TABS_CHANGED comes after every goal tick too (each kill): only a tab opened,
+-- closed, on another step or retitled changes what is saved (tabList), and a
+-- change in the set of guides open changes the materials tracked (mats).
+local tabIds, tabSteps, tabNums, tabTotals, tabDone, tabTitles, tabN, tabActive = {}, {}, {}, {}, {}, {}, 0, nil
+local function tabsChanged(list, active)
+	if type(list) ~= "table" then
+		stale.tabs, stale.mats = true, true
+		return later()
+	end
+	local n = #list
+	local changed, ids = n ~= tabN or active ~= tabActive, n ~= tabN
+	for i = 1, n do
+		local t = list[i]
+		if tabIds[i] ~= t.guideId then ids = true end
+		if ids or tabSteps[i] ~= t.stepIndex or tabNums[i] ~= t.stepNumber or tabTotals[i] ~= t.stepTotal
+			or tabDone[i] ~= t.complete or tabTitles[i] ~= t.title then
+			changed = true
+		end
+		tabIds[i], tabSteps[i], tabNums[i], tabTotals[i], tabDone[i], tabTitles[i] = t.guideId, t.stepIndex, t.stepNumber, t.stepTotal, t.complete, t.title
+	end
+	for i = n + 1, tabN do
+		tabIds[i], tabSteps[i], tabNums[i], tabTotals[i], tabDone[i], tabTitles[i] = nil, nil, nil, nil, nil, nil
+	end
+	tabN, tabActive = n, active
+	if not (changed or ids) then return end
+	stale.tabs = true
+	if ids then stale.mats = true end
+	later()
+end
+local REQUESTS = { "PLAYER_CAMPING", "PLAYER_QUITING" } -- the player asked to leave: still in the world
+local started, tabsHandle, matsHandle, codexHandle = false, nil, nil, nil
 
 -- Listening only while alts.enabled is on.
 local function start()
 	if started then return end
 	started = true
 	for _, ev in ipairs(EVENTS) do ns.RegisterEvent(ev, later) end
-	for _, ev in ipairs(ATTUNE_EVENTS) do ns.RegisterEvent(ev, onAttuneChange) end
-	tabsHandle = ns.On("TABS_CHANGED", later)
-	matsHandle = ns.On("MATERIALS_COUNTS", later)
-	codexHandle = ns.On("CODEX_LOADED", onAttuneChange)
+	for ev, fn in pairs(EVENTS_FOR) do ns.RegisterEvent(ev, fn) end
+	tabsHandle = ns.On("TABS_CHANGED", tabsChanged)
+	matsHandle = ns.On("MATERIALS_COUNTS", matsLater)
+	codexHandle = ns.On("CODEX_LOADED", codexLater)
+	ns.RegisterEvent("BAG_UPDATE_DELAYED", bagsChanged)
+	replacedHandle = ns.On("GUIDE_REPLACED", guideReplaced)
+	registeredHandle = ns.On("GUIDES_REGISTERED", guidesRegistered)
+	packsHandle = ns.On("PACKS_CHANGED", guidesRegistered)
 	ns.RegisterEvent("PLAYER_UPDATE_RESTING", now) -- an inn entered and left within seconds still counts
-	for _, ev in ipairs(REQUESTS) do ns.RegisterEvent(ev, onLeaveRequest) end -- an event this client lacks is skipped
+	for _, ev in ipairs(REQUESTS) do ns.RegisterEvent(ev, now) end -- an event this client lacks is skipped
 	ns.RegisterEvent("PLAYER_LEAVING_WORLD", leaving)
 	ns.RegisterEvent("PLAYER_LOGOUT", leaving)
 end
@@ -658,12 +754,16 @@ local function stop()
 	started = false
 	gen, pending = gen + 1, false
 	for _, ev in ipairs(EVENTS) do ns.UnregisterEvent(ev, later) end
-	for _, ev in ipairs(ATTUNE_EVENTS) do ns.UnregisterEvent(ev, onAttuneChange) end
+	for ev, fn in pairs(EVENTS_FOR) do ns.UnregisterEvent(ev, fn) end
 	ns.Off(tabsHandle)
 	ns.Off(matsHandle)
 	ns.Off(codexHandle)
+	ns.UnregisterEvent("BAG_UPDATE_DELAYED", bagsChanged)
+	ns.Off(replacedHandle)
+	ns.Off(registeredHandle)
+	ns.Off(packsHandle)
 	ns.UnregisterEvent("PLAYER_UPDATE_RESTING", now)
-	for _, ev in ipairs(REQUESTS) do ns.UnregisterEvent(ev, onLeaveRequest) end
+	for _, ev in ipairs(REQUESTS) do ns.UnregisterEvent(ev, now) end
 	ns.UnregisterEvent("PLAYER_LEAVING_WORLD", leaving)
 	ns.UnregisterEvent("PLAYER_LOGOUT", leaving)
 end

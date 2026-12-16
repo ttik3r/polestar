@@ -110,12 +110,19 @@ step The Legashi satyrs
   kill 6201 quest 86746.2 @52.06,19.08 map 1447 -- Legashi Rogue
   kill 6202 quest 86746.3 @50.74,18.41 map 1447 -- Legashi Hellcaller
 
-step Ekkal
-  tip Back south-west to Ekkal by the road: turning in The Legashi Threat opens his note for Gatekeeper Rageroar at Ursolan, just north-west of the satyr hills.
+step Ekkal: The Legashi Threat
+  tip Back south-west to Ekkal by the road to hand in The Legashi Threat.
   turnin 86746
+
+step Ekkal: Report to Rageroar
+  when rep "Timbermaw Hold" Neutral
+  when turnedin 86746
+  zone Azshara
+  tip Once you are Neutral with Timbermaw Hold, Ekkal opens his note for Gatekeeper Rageroar at Ursolan, just north-west of the satyr hills.
   accept 86752                        -- Ekkal: Report to Rageroar
 
 step Ursolan
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride north to the Timbermaw furbolg camp at Ursolan: take Encroaching Corruption from Furze and speak with Elder Bramblesnap and Gatekeeper Rageroar just north-west of him.
   accept 86799                        -- Furze
@@ -125,6 +132,8 @@ step Ursolan
   accept 86791                        -- Gatekeeper Rageroar: Korsa at Legashi Stronghold
 
 step Legashi Encampment
+  when onquest 86804
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride east to the Legashi Cauldron in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather five Satyrweed around the cauldron and the Fel Mote just south-east of the camp.
   tip Careful: Blackmaw Thrall (55-57, elite) patrols west of the camp: gather Satyrweed close around the cauldron clear of him.
@@ -139,6 +148,8 @@ step Legashi Encampment
   accept 86927                        -- Running Firewater: back to Elder Bramblesnap at Ursolan
 
 step Elder Bramblesnap: Tincture and Panacea
+  when onquest 86927
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride west back to Ursolan: test Elder Bramblesnap's tincture on three weakened beasts beside camp and deliver the panacea to Furze before heading to Thalassian Base Camp and Legashi Stronghold at 52+.
   turnin 86927                        -- Elder Bramblesnap
@@ -195,10 +206,12 @@ step Ruins of Eldarath: Some Rune
   collect 13815 quest 5534.1 @47.5,44.5
 
 step Kim'jael
-  tip Back north to Kim'jael with the rune before heading north to Korsa outside Legashi Stronghold.
+  tip Back north to Kim'jael with the rune.
   turnin 5534
 
 step Korsa: Legashi Stronghold
+  when onquest 86791
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride north to Korsa outside Legashi Stronghold for Master Feardred (53) and Thinning Their Forces (53-54).
   tip Careful: Prince Halanox (55, elite) stands deep inside the eastern stronghold around 67,19: pull the Hellraisers and Soulstealers along the western edge away from him.
@@ -210,6 +223,8 @@ step Korsa: Legashi Stronghold
   kill 236867 quest 86792.2 @62.66,16.44 map 1447    -- Legashi Soulstealer
 
 step Legashi Blackguards
+  when onquest 86792
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Work the Legashi Blackguards along the western ridge of the stronghold, staying well clear of Prince Halanox (55, elite) to the east.
   loop
@@ -219,12 +234,16 @@ step Legashi Blackguards
   kill 236876 quest 86792.3           -- Legashi Blackguard
 
 step Graal: Later, Satyr
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Graal is held captive at the north end of Legashi Stronghold: free him and escort him out, then turn all three quests in to Korsa.
   accept 86796                        -- Graal
   complete 86796 @66.58,14.56 map 1447
 
 step Korsa
+  when complete 86777
+  when complete 86792
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   turnin 86777                        -- Korsa
   turnin 86792                        -- Korsa
@@ -232,6 +251,8 @@ step Korsa
   accept 86797                        -- Korsa: Return to Rageroar
 
 step Gatekeeper Rageroar
+  when onquest 86797
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride west back to Ursolan to hand Korsa's report to Gatekeeper Rageroar and take his letter for Gorn One Eye in Timbermaw Hold.
   turnin 86797                        -- Gatekeeper Rageroar

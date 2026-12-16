@@ -21,7 +21,7 @@ return {
 	-- {npc:14724} Bubulo Acerbus
 	["{npc:14724}, the cloth quartermaster"] = "布料军需官{npc:14724}",
 	-- {npc:14724} Bubulo Acerbus · {faction:54} Gnomeregan Exiles · {object:171524} Tinker Town · {zone:1455} Ironforge · {item:14047} Runecloth · {quest:7812} Additional Runecloth · {zone:1426} Dun Morogh · {npc:4077} Gaxim Rustfizzle · {area:132} Coldridge Valley · {area:131} Kharanos · {npc:9616} Laris Geardawdle · {quest:4262} Overmaster Pyron · {area:133} Gnomeregan · {zone:1453} Stormwind · {zone:1457} Darnassus
-	["{npc:14724} takes cloth for the {faction:54}; he stands in {object:171524} in {zone:1455}, by the tram. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, {quest:7812} pays 50 for every 20 {item:14047}, as often as you like. The Auction House in the Commons is the quickest source of cloth. Forever pays low-level quests in full at any level, so {zone:1426} and {npc:4077}'s quests in Stonetalon pay full reputation whenever you do them. After Wool come the optional {zone:1426} hubs, best rate first: {area:132} (about 38 a minute), {area:131} (26) and the quarry (17), then Silk, Mageweave and {item:14047}, {npc:9616}'s ooze quests and {quest:4262} (400), and {quest:7812} to Exalted. Every {area:133} gain also gives a quarter as much to {zone:1453}, {zone:1455} and {zone:1457}, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain."] = "",
+	["{npc:14724} takes cloth for the {faction:54}; he stands in {object:171524} in {zone:1455}, by the tram. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, {quest:7812} pays 50 for every 20 {item:14047}, as often as you like. The Auction House in the Commons is the quickest source of cloth. Forever pays low-level quests in full at any level, so {zone:1426} and {npc:4077}'s quests in Stonetalon pay full reputation whenever you do them. After Wool come the optional {zone:1426} hubs, best rate first: {area:132} (about 38 a minute), {area:131} (26) and the quarry (17), then Silk, Mageweave and {item:14047}, {npc:9616}'s ooze quests and {quest:4262} (400), and {quest:7812} to Exalted. Every {area:133} gain also gives a quarter as much to {zone:1453}, {zone:1455} and {zone:1457}, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain."] = "向{npc:14724}捐布可提升{faction:54}声望。他在{zone:1455}的{object:171524}，靠近地铁。毛料、丝绸、魔纹布和{item:14047}首次各捐60块，每种奖励150点声望。捐过{item:14047}后，可反复交“{quest:7812}”，每20块{item:14047}换50点声望。去平民区的拍卖行买布最快。无限服的低等级任务始终给全额声望，随时可以做{zone:1426}的任务和石爪山脉{npc:4077}的任务。捐完毛料后，可按每分钟声望收益从高到低选做{zone:1426}各地的任务：{area:132}约38点、{area:131}约26点、采石场约17点。接着捐丝绸、魔纹布和{item:14047}，做{npc:9616}的软泥怪任务和“{quest:4262}”（共400点），最后反复交“{quest:7812}”直到崇拜。除1-10级新手区任务外，每次获得{area:133}声望时，{zone:1453}、{zone:1455}和{zone:1457}也各获得相当于本次收益1/4的声望。传承天赋“外交家”最多可使每次声望收益提高10%。",
 	-- {item:2592} Wool Cloth · {zone:1432} Loch Modan · {zone:1437} Wetlands
 	["{item:2592}: troggs, gnolls and kobolds in {zone:1432} and the {zone:1437}"] = "{item:2592}：来自 {zone:1432} 和 {zone:1437} 的穴居人、豺狼人和狗头人。",
 
@@ -113,7 +113,7 @@ return {
 
 	-- Step 19: Tinker Town: Laris Geardawdle
 	-- {npc:9616} Laris Geardawdle · {object:171524} Tinker Town · {area:133} Gnomeregan
-	["{npc:9616} in {object:171524} wants ooze samples for her research: 150 {area:133} reputation for each of her two quests (in full at any level in Forever). She hands you the empty jars."] = "",
+	["{npc:9616} in {object:171524} wants ooze samples for her research: 150 {area:133} reputation for each of her two quests (in full at any level in Forever). She hands you the empty jars."] = "{object:171524}的{npc:9616}需要软泥怪样本做研究，会给你空采样瓶。两个任务各奖励150点{area:133}声望，无限服任何等级都给全额。",
 
 	-- Step 20: Felwood: Cursed and Tainted Oozes
 	-- {zone:1448} Felwood
@@ -142,7 +142,7 @@ return {
 	-- Step 24: Morgan's Vigil: Jalinda Sprig
 	-- {npc:9561} Jalinda Sprig · {area:2418} Morgan's Vigil · {zone:1428} Burning Steppes · {quest:4262} Overmaster Pyron · {area:133} Gnomeregan · {area:1584} Blackrock Depths
 	-- was: ["{npc:9561} at {area:2418}, in the south-east of the {zone:1428}, wants {quest:4262} dead: 100 {area:133} reputation (level 52: in Classic 40 at 60). Her next quest, Incendius!, needs a {area:1584} group: 100 more, in full."] = "{zone:1428} 东南部 {area:2418} 的 {npc:9561} 要求杀死 {quest:4262}：奖励100点 {area:133} 声望（任务等级52；在经典旧世中，60级做时只有40点）。她的后续任务“伊森迪奥斯!”需要 {area:1584} 小队：再给100点，全额获得。"
-	["{npc:9561} at {area:2418}, in the south-east of the {zone:1428}, wants {quest:4262} dead: 100 {area:133} reputation (in full at any level in Forever). Her next quest, Incendius!, needs a {area:1584} group: 100 more, in full."] = "",
+	["{npc:9561} at {area:2418}, in the south-east of the {zone:1428}, wants {quest:4262} dead: 100 {area:133} reputation (in full at any level in Forever). Her next quest, Incendius!, needs a {area:1584} group: 100 more, in full."] = "{zone:1428}东南部{area:2418}的{npc:9561}要你击杀{quest:4262}，奖励100点{area:133}声望。她的后续任务“伊森迪奥斯！”需要组队前往{area:1584}，再奖励100点。无限服任何等级都给全额声望。",
 
 	-- Step 25: Blackrock Mountain: Overmaster Pyron
 	-- {area:254} Blackrock Mountain · {zone:1428} Burning Steppes · {quest:4262} Overmaster Pyron · {area:1584} Blackrock Depths

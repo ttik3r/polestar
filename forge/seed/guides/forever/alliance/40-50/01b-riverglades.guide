@@ -408,6 +408,8 @@ step King of the Wild Plains
 
 step Ombassa
   when group 95986
+  tip Ombassa only appears when called with the Tallstrider Call at the clearing.
+  use 271779 quest 95986.1 @59.6,53.6
   collect 281052 quest 95986.1 @59.6,53.6  -- Ombassa's Hide
 
 step Sleebo Fizzlespout

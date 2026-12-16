@@ -15,7 +15,7 @@ return {
 	["{npc:217588} in {zone:1434}"] = "{zone:1434}的{npc:217588}",
 	-- {item:213565} Entomology Starter Kit
 	-- plural, as words: Arbor Tarantulas = {npc:217588} Arbor Tarantula
-	["The Arbor Tarantulas sit in northern Stranglethorn. Catch one alive with the net from your {item:213565} instead of killing it."] = "",
+	["The Arbor Tarantulas sit in northern Stranglethorn. Catch one alive with the net from your {item:213565} instead of killing it."] = "树栖狼蛛在荆棘谷北部。用{item:213565}里的网活捉一只，别打死它。",
 	-- {item:213562} Bug Catching Net · {npc:217588} Arbor Tarantula
 	["{item:213562}, on an {npc:217588}"] = "{item:213562}，用在{npc:217588}上",
 
@@ -24,7 +24,7 @@ return {
 	["{npc:217589} in {zone:1417}"] = "{zone:1417}的{npc:217589}",
 	-- {zone:1417} Arathi Highlands
 	-- plural, as words: Hay Weevils = {npc:217589} Hay Weevil
-	["The Hay Weevils crawl in the north-west of {zone:1417}; catch one alive."] = "",
+	["The Hay Weevils crawl in the north-west of {zone:1417}; catch one alive."] = "干草象鼻虫出没在{zone:1417}西北部，活捉一只。",
 	-- {item:213562} Bug Catching Net · {npc:217589} Hay Weevil
 	["{item:213562}, on a {npc:217589}"] = "{item:213562}，用在{npc:217589}上",
 
@@ -33,7 +33,7 @@ return {
 	["{npc:217590} in {zone:1443}"] = "{zone:1443}的{npc:217590}",
 	-- {area:596} Kodo Graveyard · {zone:1443} Desolace
 	-- plural, as words: Flesh Pickers = {npc:217590} Flesh Picker
-	["The Flesh Pickers feed in the {area:596} in the middle of southern {zone:1443}; catch one alive."] = "",
+	["The Flesh Pickers feed in the {area:596} in the middle of southern {zone:1443}; catch one alive."] = "剔肉蝎在{zone:1443}南部中央的{area:596}觅食，活捉一只。",
 	-- {item:213562} Bug Catching Net · {npc:217590} Flesh Picker
 	["{item:213562}, on a {npc:217590}"] = "{item:213562}，用在{npc:217590}上",
 

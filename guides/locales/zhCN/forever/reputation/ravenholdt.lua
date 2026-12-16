@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	["Ravenholdt Reputation"] = "拉文霍德声望",
-	["The assassins' guild: Forever's new rogue quests, then Syndicate kills and Heavy Junkboxes to Exalted."] = "刺客公会：先做无限新增的潜行者任务，然后击杀辛迪加成员并上交沉重的垃圾箱，直到崇拜。",
+	["The assassins' guild: Forever's new rogue quests, then Syndicate kills and Heavy Junkboxes to Exalted."] = "刺客公会：先做无限新增的潜行者任务，然后击杀辛迪加成员并上交重垃圾箱，直到崇拜。",
 	-- {faction:349} Ravenholdt
 	["{faction:349} reputation (no vendor or reward in Forever's data)"] = "{faction:349}声望（无限数据中没有商人或奖励）",
 
@@ -97,19 +97,19 @@ return {
 	-- Step 12: A Simple Request, rogues 50+ (Alliance)
 	-- {quest:8233} A Simple Request
 	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼"
-	["{quest:8233}, rogues 50+ (Alliance)"] = "",
+	["{quest:8233}, rogues 50+ (Alliance)"] = "“{quest:8233}”，50级及以上潜行者（联盟）",
 	-- {area:3486} Ravenholdt Manor
-	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "",
+	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "到了50级，职业训练师还有一封信给你，带你到{area:3486}开启一条简短的任务线，总共奖励360点声望。",
 
 	-- Step 13: A Simple Request, rogues 50+ (Horde)
 	-- {quest:8233} A Simple Request
 	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}，50级及以上盗贼"
-	["{quest:8233}, rogues 50+ (Horde)"] = "",
+	["{quest:8233}, rogues 50+ (Horde)"] = "“{quest:8233}”，50级及以上潜行者（部落）",
 
 	-- Step 15: Azshara: Archmage Xylem
 	-- {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman · Forest Oozes = {npc:8766} Forest Ooze
-	["The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} drop from Forest Oozes in {zone:1447} (4 in 5)."] = "",
+	["The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} drop from Forest Oozes in {zone:1447} (4 in 5)."] = "{zone:1447}北部的木喉萨满祭司会掉落{quest:8234}（掉率约1/27，也可以从它们身上偷取）。{zone:1447}的森林软泥怪会掉落{quest:8235}（掉率4/5）。",
 	-- {quest:8234} Sealed Azure Bag
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman
 	["{quest:8234}: Timbermaw Shamans"] = "{quest:8234}：木喉萨满祭司。",
@@ -120,15 +120,15 @@ return {
 
 	-- Step 16: Temple of Atal'Hakkar: the Azure Key
 	-- {area:1477} Temple of Atal'Hakkar · {item:20022} Azure Key
-	["{area:1477}: the {item:20022}"] = "",
+	["{area:1477}: the {item:20022}"] = "{area:1477}：{item:20022}",
 	-- {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
-	["{quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "",
+	["{quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "{quest:8236}由{area:1477}深处的精英幼龙摩弗拉斯掉落。这是5人地下城，组队前往。",
 	-- {item:20022} Azure Key · {area:1477} Temple of Atal'Hakkar
 	["{item:20022}: Morphaz, {area:1477} (group)"] = "{item:20022}：摩弗拉斯，{area:1477}（组队）",
 
 	-- Step 17: Return to Ravenholdt Manor
 	-- {area:3486} Ravenholdt Manor
-	["Return to {area:3486}"] = "",
+	["Return to {area:3486}"] = "返回{area:3486}",
 
 	-- Step 18: Heavy Junkboxes to Exalted
 	["Heavy Junkboxes to Exalted"] = "交还重垃圾箱至崇拜",

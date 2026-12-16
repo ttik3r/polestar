@@ -41,7 +41,7 @@
 local ADDON, ns = ...
 local UI, Theme, W, Anim = ns.UI, ns.Theme, ns.Widgets, ns.Anim
 local L = ns.L
-local floor, format = math.floor, string.format
+local floor, format, max = math.floor, string.format, math.max
 
 local GE = {}
 UI.GuideEnd = GE
@@ -281,10 +281,25 @@ local function layout(m)
 	end
 
 	W.SetButtonText(F.Later, L["Close"])
-	-- The next guide's button, the main action, with Close beside it.
+	-- The next guide's button, the main action, with Close beside it. Fall back
+	-- to "Start guide" when a long guide title leaves no room for Close (#6270).
 	F.Later:ClearAllPoints()
 	if m.next then
+		F.Go.psFixedWidth = nil
+		F.Go.Label:SetWordWrap(true)
+		F.Go.Label:SetWidth(0)
+		local maxGo = WIDTH - PAD * 2 - F.Later:GetWidth() - 8
 		W.SetButtonText(F.Go, format(L["Start %s"], m.next.title or m.next.id))
+		if F.Go:GetWidth() > maxGo then
+			W.SetButtonText(F.Go, L["Start guide"])
+			if F.Go:GetWidth() > maxGo then
+				local pad = Theme.Metric("buttonPad", 16)
+				F.Go.psFixedWidth = maxGo
+				F.Go.Label:SetWordWrap(false)
+				F.Go.Label:SetWidth(max(1, maxGo - 2 * pad))
+				W.SetButtonText(F.Go, L["Start guide"])
+			end
+		end
 		F.Go:Show()
 		F.Later:SetPoint("RIGHT", F.Go, "LEFT", -8, 0)
 	else

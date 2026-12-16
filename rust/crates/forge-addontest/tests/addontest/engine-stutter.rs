@@ -261,7 +261,7 @@ fn the_progress_count_asks_each_goal_and_step_once() {
 		),
 	);
 	// Base: 853 quest-log reads per count.
-	assert_eq!(out, json!({ "done": 6, "total": 30, "d2": 6, "t2": 30, "calls": 258, "calls2": 258, "step": 1 }));
+	assert_eq!(out, json!({ "done": 6, "total": 30, "d2": 6, "t2": 30, "calls": 188, "calls2": 188, "step": 1 }));
 }
 
 // The While-here build (Own.hereBuild, the frame after each evaluation) read the whole quest log (Own.logRoom)

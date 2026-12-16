@@ -14,19 +14,19 @@ return {
 
 	-- Step 2: Elder Rise
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["{npc:4046} stands on {area:1639}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "",
+	["{npc:4046} stands on {area:1639}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "{npc:4046}在{area:1639}上。{npc:3419}在{area:1640}下方的{area:2197}等你。",
 	-- {npc:4046} Magatha Grimtotem · {npc:3419} Apothecary Zamah
-	["{npc:4046}: for {npc:3419} below"] = "",
+	["{npc:4046}: for {npc:3419} below"] = "{npc:4046}：接取后交给下方的{npc:3419}",
 
 	-- Step 3: Elder Rise
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {quest:1064} Forsaken Aid · {npc:3419} Apothecary Zamah
-	["{npc:4046} stands on {area:1639}; take {quest:1064} for {npc:3419} below."] = "",
+	["{npc:4046} stands on {area:1639}; take {quest:1064} for {npc:3419} below."] = "到{area:1639}找{npc:4046}接取{quest:1064}，再交给下方的{npc:3419}。",
 
 	-- Step 4: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {npc:2995} Tal
 	["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419}站在{area:1640}下方洞穴中的{area:2197}，在{npc:2995}西边。",
 	-- {quest:1065} Journey to Tarren Mill
-	["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "",
+	["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "{quest:1065}，在30-40级指南第01篇《希尔斯布莱德丘陵》中交还",
 
 	-- Step 5: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad · {area:461} Windshear Crag
@@ -68,16 +68,16 @@ return {
 	-- Step 11: Field of Giants
 	-- {quest:884} Owatanka · {npc:3387} Jorn Skyseer
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "异种群居蝎守着土堆，会放出许多能打断施法的小怪。荆棘术这类反伤效果一次就能击杀这些小怪。向南走时，如果在雷霆蜥蜴群中遇到{quest:884}（24级），可用它的尾刺接取任务，交给{npc:3387}。",
 	-- {item:5102} Owatanka's Tailspike
-	["{item:5102}, if you meet him"] = "",
+	["{item:5102}, if you meet him"] = "如果遇到它，拾取{item:5102}",
 
 	-- Step 12: Barrens Kodos
 	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo
-	["Barrens Kodos"] = "",
+	["Barrens Kodos"] = "草原科多兽",
 	-- {area:390} Field of Giants · {item:4896} Kodo Liver
 	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo · Greater Barrens Kodos = {npc:3235} Greater Barrens Kodo
-	["Barrens Kodos (19-20) and Greater Barrens Kodos (24-25) graze just east of the {area:390}: kill one or two for the {item:4896}."] = "",
+	["Barrens Kodos (19-20) and Greater Barrens Kodos (24-25) graze just east of the {area:390}: kill one or two for the {item:4896}."] = "草原科多兽（19-20级）和巨型草原科多兽（24-25级）在{area:390}东边不远处吃草。击杀一两头，拾取{item:4896}。",
 
 	-- Step 14: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
@@ -106,9 +106,9 @@ return {
 	-- {area:1701} Blackthorn Ridge · {npc:3436} Kuz · {npc:3434} Nak · {npc:3435} Lok Orcbane · {npc:5859} Hagg Taurenbane · {quest:885} Washte Pawne · {npc:3387} Jorn Skyseer · {spell:1752} Sinister Strike
 	-- plural, as words: Razormane Stalkers = {npc:3457} Razormane Stalker
 	-- was: ["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "加恩·石塔西边的 {area:1701} 被钢鬃野猪人占据。{npc:3436} 在东侧，{npc:3434} 在南边，{npc:3435} 在最西端。洛克·奥克班恩（25 级）和战狂（24-25 级）比你高几级；稀有精英 {npc:5859} 有时会沿山脊巡逻：别招惹它。探路者和钢鬃捕猎者掉落 钢鬃背刺匕首，先知掉落 烧焦的钢鬃魔杖，战狂掉落 钢鬃大盾。{quest:885} 是一条稀有红色风蛇，会在山脊上空飞行：它的羽毛可以开启任务。\n小心：钢鬃捕猎者会潜行移动，并使用 {spell:1752} 攻击，可能毫无预警地加入战斗。"
-	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "",
+	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "钢鬃野猪人占据着加恩·石塔西边的{area:1701}。{npc:3436}在东侧，{npc:3434}在南边，{npc:3435}在最西端。洛克·奥克班恩（25级）和钢鬃战士（24-25级）与你等级相近。稀有精英{npc:5859}有时会沿山脊巡逻，别招惹他。钢鬃探路者和钢鬃捕猎者掉落钢鬃背刺匕首，钢鬃先知掉落烧焦的钢鬃魔杖，钢鬃战士掉落钢鬃大盾。红色风蛇{quest:885}（25级）有时会飞过山脊。如果遇到它，可用它的羽毛接取任务，交给{npc:3387}。\n小心，钢鬃捕猎者会潜行并用{spell:1752}攻击，可能突然加入战斗。",
 	-- {item:5103} Washte Pawne's Feather
-	["{item:5103}, if you meet it"] = "",
+	["{item:5103}, if you meet it"] = "如果遇到它，拾取{item:5103}",
 
 	-- Step 19: Field to Clear
 	-- {npc:3341} Gann Stonespire · {npc:3238} Stormhide
@@ -120,10 +120,10 @@ return {
 	-- Step 20: Chen's Empty Keg: Stormhides and Thunderhawks
 	-- {quest:822} Chen's Empty Keg
 	-- plural, as words: Stormhides = {npc:3238} Stormhide
-	["{quest:822}: Stormhides and Thunderhawks"] = "",
+	["{quest:822}: Stormhides and Thunderhawks"] = "{quest:822}：雷鳞蜥蜴和雷鹰",
 	-- {area:1701} Blackthorn Ridge · {npc:3341} Gann Stonespire · {item:4897} Thunderhawk Saliva Gland
 	-- plural, as words: Stormhides = {npc:3238} Stormhide · Greater Thunderhawks = {npc:3249} Greater Thunderhawk · Lightning Glands = {item:4898} Lightning Gland
-	["Stormhides (22-23) and Greater Thunderhawks (23-24) share the same plain between {area:1701} and {npc:3341}: finish the Lightning Glands and {item:4897} here."] = "",
+	["Stormhides (22-23) and Greater Thunderhawks (23-24) share the same plain between {area:1701} and {npc:3341}: finish the Lightning Glands and {item:4897} here."] = "雷鳞蜥蜴（22-23级）和巨型雷鹰（23-24级）都在{area:1701}与{npc:3341}之间的平原上。在这里收齐闪电腺和{item:4897}。",
 
 	-- Step 21: Bael Modan
 	-- {area:359} Bael Modan · {npc:3392} Prospector Khazgorm
@@ -133,13 +133,13 @@ return {
 
 	-- Step 22: Gann Stonespire
 	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
-	["{npc:14242}, in the tree just east of {npc:3341}"] = "",
+	["{npc:14242}, in the tree just east of {npc:3341}"] = "{npc:14242}，在{npc:3341}正东边的树上",
 
 	-- Step 23: Bael'dun fortress
 	["Bael'dun fortress"] = "巴尔丹城堡",
 	-- {npc:3414} General Twinbraid
 	-- plural, as words: Bael'dun Soldiers = {npc:3376} Bael'dun Soldier
-	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "",
+	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "只在巴尔丹城堡西侧的外墙上打怪。这里的巴尔丹士兵（23-24级）和巴尔丹火枪手（24-25级）会掉落全部三种物品。避开中央大厅和底层，{npc:3414}（30级）和手下的巴尔丹军官就在那里。\n小心，火枪手（24-25级）能在5-30码外射击，附近的火枪手可能从远处加入战斗。",
 
 	-- Step 25: The flying machine
 	["The flying machine"] = "飞行器",
@@ -186,11 +186,11 @@ return {
 
 	-- Step 38: Brewmaster Drohn
 	-- {npc:3292} Brewmaster Drohn · {area:392} Ratchet
-	["{npc:3292} stands beside the inn in {area:392}, a short walk west of the flight master."] = "",
+	["{npc:3292} stands beside the inn in {area:392}, a short walk west of the flight master."] = "{npc:3292}在{area:392}的旅店旁，从飞行管理员处向西走一小段就到。",
 
 	-- Step 39: Mebok Mizzyrix: Deepmoss Spider Eggs
 	-- {npc:3446} Mebok Mizzyrix · {npc:3442} Sputtervalve
-	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "",
+	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "{npc:3446}站在通缉告示旁，离{npc:3442}只有几步路。",
 
 	-- Step 40: Mebok Mizzyrix
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix
@@ -265,9 +265,9 @@ return {
 
 	-- Step 52: Braelyn Firehand: Ordanus
 	-- {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat
-	["{npc:4273} (29) stands at the top of the tower in {area:426} alongside several level 25-27 Cenarion guards that pull together: grouping up is advised. Skip it if you are alone."] = "",
+	["{npc:4273} (29) stands at the top of the tower in {area:426} alongside several level 25-27 Cenarion guards that pull together: grouping up is advised. Skip it if you are alone."] = "{npc:4273}（29级）站在{area:426}的塔顶，身旁有几名25-27级的塞纳里奥守卫，一开打就会一起上。建议组队，单人就跳过。",
 	-- {npc:4198} Braelyn Firehand · {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat · {zone:1440} Ashenvale
-	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "",
+	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "{npc:4198}：下一篇指南去{zone:1440}的{area:426}找{npc:4273}",
 
 	-- Step 53: The Charred Vale: kill these as you meet them
 	-- {area:465} The Charred Vale
@@ -316,20 +316,20 @@ return {
 
 	-- Step 61: Fly to Ratchet
 	-- {area:378} Camp Taurajo · {area:392} Ratchet · {quest:873} Isha Awak
-	["East along the road to the Crossroads (or hearth to {area:378}) and fly to {area:392}: {quest:873} (27) is on-level now."] = "",
+	["East along the road to the Crossroads (or hearth to {area:378}) and fly to {area:392}: {quest:873} (27) is on-level now."] = "沿路向东去十字路口（或用炉石回{area:378}），再飞往{area:392}。现在你的等级正好适合对付{quest:873}（27级）。",
 
 	-- Step 62: Merchant Coast
 	-- {quest:874} Mahren Skyseer · {area:392} Ratchet
-	["{quest:874} camps on the shore south of {area:392}'s flight master."] = "",
+	["{quest:874} camps on the shore south of {area:392}'s flight master."] = "{quest:874}在{area:392}飞行管理员南边的海岸上扎营。",
 
 	-- Step 63: Isha Awak
 	-- {quest:873} Isha Awak · {area:391} Merchant Coast · {npc:3388} Mahren Skyseer
 	-- was: ["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}是一头巨大的鱼龙，在{area:391}外的浅水中游动，位于{npc:3388}东边。"
-	["{quest:873} (level 27), a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "",
+	["{quest:873} (level 27), a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}（27级）是一头巨大的鱼龙，在{npc:3388}东边、{area:391}近岸的浅水中游动。",
 
 	-- Step 64: The Tidus Stair
 	-- {area:2897} Zoram'gar Outpost · {area:392} Ratchet
-	["The next guide flies to {area:2897} from {area:392}'s flight master."] = "",
+	["The next guide flies to {area:2897} from {area:392}'s flight master."] = "下一篇指南开始时，在{area:392}找飞行管理员飞往{area:2897}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A short walk north of {npc:4073}, {quest:1096} (27) stands at the top of the Venture Co. tower on {area:461}: clear the Venture Co. on the way up. His Mechanical Arm is for Ziz."] = "{npc:4073}北边不远处，{quest:1096}（27级）站在{area:461}风险投资公司塔楼的顶上：上去时清掉沿途的风险投资公司成员。他的机械臂是给齐兹的。",

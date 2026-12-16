@@ -725,9 +725,10 @@ end
 
 -- Pause (true) or resume. Paused inside an instance that counts it is
 -- "inside" there, elsewhere "armed" (an armed pause keeps the time it was
--- armed). Paused again as it is, nothing changes; "armed" to "inside", or into another
--- instance, fires POLESTAR_PAUSED again. `why`: what paused or resumed it
--- ("hand", "entered", "left", "expired", "window"), passed on with
+-- armed). Paused again as it is, nothing changes; "armed" to "inside", into
+-- another instance, or back to "armed" on leaving with auto-resume off
+-- ("stayed"), fires POLESTAR_PAUSED again. `why`: what paused or resumed it
+-- ("hand", "entered", "left", "stayed", "expired", "window"), passed on with
 -- POLESTAR_PAUSED for Core/Pause.lua's chat lines.
 function ns.SetPaused(on, why)
 	local new
@@ -735,8 +736,8 @@ function ns.SetPaused(on, why)
 		local inside, map = ns.PauseInside()
 		if inside then
 			new = { state = "inside", map = map, at = pauseState and pauseState.at or ns.Now() }
-		elseif pauseState then
-			new = pauseState -- outside while paused: as it is ("inside" ends only through the watcher, by `on` false)
+		elseif pauseState and why ~= "stayed" then
+			new = pauseState -- outside while paused: as it is ("inside" ends only through the watcher)
 		else
 			new = { state = "armed", at = ns.Now() }
 		end

@@ -53,7 +53,9 @@ local function lookChoices()
 	if not looks() then return out end
 	local T = ns.WorldTrail
 	for i, name in ipairs(T.LOOKS) do out[i] = { value = name, label = T.LOOK_INFO[name].label } end
-	if not noLook() then out[#out + 1] = { value = "mine", label = L["Your saved look"] } end
+	if not noLook() and not (T.SavedLookIsPreset and T.SavedLookIsPreset()) then
+		out[#out + 1] = { value = "mine", label = L["Your saved look"] }
+	end
 	if T.CurrentLook() == "custom" then out[#out + 1] = { value = "custom", label = L["Custom"] } end
 	return out
 end

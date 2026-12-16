@@ -41,6 +41,12 @@ local npcs = {
 		spawns = { { map = 1454, x = 81.7, y = 19.5 } } },
 	[1285] = { id = 1285, name = "Brother Paxton", subName = "Priest", faction = "A", roles = { "vendor" },
 		spawns = { { map = 1429, x = 49.6, y = 40.4 } } },
+	[2879] = { id = 2879, name = "Karrina Mekenda", subName = "Pet Trainer", faction = "A", roles = { "trainer" },
+		spawns = { { map = 1453, x = 61.8, y = 15.0 } } },
+	[10090] = { id = 10090, name = "Belia Thundergranite", subName = "Pet Trainer", faction = "A", roles = { "trainer" },
+		spawns = { { map = 1455, x = 70.6, y = 85.4 } } },
+	[10088] = { id = 10088, name = "Xao'tsu", subName = "Pet Trainer", faction = "H", roles = { "trainer" },
+		spawns = { { map = 1454, x = 66.2, y = 14.8 } } },
 }
 local objects = {
 	[142094] = { id = 142094, name = "Mailbox", mailbox = true, faction = "A", spawns = {
@@ -165,4 +171,37 @@ fn goto_search_works_in_other_interface_languages() {
 	"#);
 	assert_eq!(out[0]["de"], json!([8671]), "localized compound query finds Ironforge auctioneer");
 	assert_eq!(out[0]["dm"], json!([["instance", "deadmines", true]]), "landmark search finds The Deadmines entrance");
+}
+
+#[test]
+fn goto_pet_trainer_and_prefix_with_place_name() {
+	let out = run(r#"
+		-- Pet trainers are searchable in English and by localized prefix (e.g. deDE "Tier" -> "Tierausbilder", #6435).
+		local pets = GoTo.Search("pet")
+		local petIds = {}
+		for _, r in ipairs(pets) do petIds[#petIds + 1] = r.id end
+
+		Polestar.L["Pet trainer"] = "Tierausbilder"
+		Polestar.L["Auction house"] = "Auktionshaus"
+		stub.nav.maps[1455].name = "Eisenschmiede"
+		GoTo.ClearCache()
+
+		local dePrefix = GoTo.Search("Tier")
+		local dePrefixIds = {}
+		for _, r in ipairs(dePrefix) do dePrefixIds[#dePrefixIds + 1] = r.id end
+
+		local deCompound = GoTo.Search("Tier Eisenschmiede")
+		local deCompoundIds = {}
+		for _, r in ipairs(deCompound) do deCompoundIds[#deCompoundIds + 1] = r.id end
+
+		local deAhPrefix = GoTo.Search("Eisenschmiede Aukt")
+		local deAhPrefixIds = {}
+		for _, r in ipairs(deAhPrefix) do deAhPrefixIds[#deAhPrefixIds + 1] = r.id end
+
+		emit({ pets = petIds, dePrefix = dePrefixIds, deCompound = deCompoundIds, deAhPrefix = deAhPrefixIds })
+	"#);
+	assert_eq!(out[0]["pets"], json!([2879, 10090]), "pet lists friendly pet trainers nearest first");
+	assert_eq!(out[0]["dePrefix"], json!([2879, 10090]), "localized prefix matches Pet trainer");
+	assert_eq!(out[0]["deCompound"], json!([10090]), "localized prefix plus place name narrows to that city's pet trainer");
+	assert_eq!(out[0]["deAhPrefix"], json!([8671]), "localized place name plus service prefix narrows to that city's auctioneer");
 }

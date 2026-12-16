@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1444} Feralas · {zone:1446} Tanaris · {zone:1449} Un'Goro Crater
-	["{zone:1454} and {zone:1456} first, then {zone:1444} and {zone:1446} into {zone:1449}."] = "",
+	["{zone:1454} and {zone:1456} first, then {zone:1444} and {zone:1446} into {zone:1449}."] = "先去{zone:1454}和{zone:1456}，再经{zone:1444}和{zone:1446}进入{zone:1449}。",
 
 	-- Step 1: Zeppelin to Orgrimmar
 	-- {zone:1454} Orgrimmar
@@ -28,7 +28,7 @@ return {
 	-- Step 5: Orgrimmar
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag · {quest:4300} Bone-Bladed Weapons · {zone:1456} Thunder Bluff · {zone:1444} Feralas
 	-- was: ["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1447}."] = "{npc:8659}在{object:172959}，就在区里最高的几栋楼之一的楼上。接了{quest:4300}先留着，再找职业训练师，然后前往{zone:1447}。"
-	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1456} and {zone:1444}."] = "",
+	["{npc:8659}, in {object:172959}, upstairs in one of its tallest buildings, has {quest:4300} for later; then your class trainer before you leave for {zone:1456} and {zone:1444}."] = "{object:172959}有几栋楼特别高，{npc:8659}就在其中一栋的楼上。找他接取“{quest:4300}”，先留着。再去找职业训练师，然后出发去{zone:1456}和{zone:1444}。",
 	-- {npc:8659} Jes'rimon · {object:172959} The Drag
 	["{npc:8659}, upstairs in {object:172959}"] = "{npc:8659}在{object:172959}一栋建筑的楼上",
 
@@ -38,7 +38,7 @@ return {
 
 	-- Step 7: Zilzibin Drumlore
 	-- {quest:4494} March of the Silithid · {npc:7010} Zilzibin Drumlore
-	["{quest:4494} needs level 50: {npc:7010}, in the Drag, gives it from then on."] = "",
+	["{quest:4494} needs level 50: {npc:7010}, in the Drag, gives it from then on."] = "达到50级后，才能在暗巷区找{npc:7010}接取“{quest:4494}”。",
 
 	-- Step 8: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
@@ -60,11 +60,11 @@ return {
 
 	-- Step 11: Melor Stonehoof
 	-- {area:1641} Hunter Rise · {item:5811} Frostmaw's Mane · {npc:3441} Melor Stonehoof · {area:1099} Camp Mojache
-	["On {area:1641}: hand {item:5811} to {npc:3441} before flying to {area:1099}."] = "",
+	["On {area:1641}: hand {item:5811} to {npc:3441} before flying to {area:1099}."] = "在{area:1641}把{item:5811}交给{npc:3441}，再飞往{area:1099}。",
 
 	-- Step 12: Melor Stonehoof: Deadmire
 	-- {item:5945} Deadmire's Tooth · {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise
-	["Hand {item:5945} to {npc:3441} on {area:1641}."] = "",
+	["Hand {item:5945} to {npc:3441} on {area:1641}."] = "到{area:1641}把{item:5945}交给{npc:3441}。",
 
 	-- Step 13: Fly to Camp Mojache
 	-- {area:1099} Camp Mojache
@@ -76,7 +76,7 @@ return {
 	-- {npc:8115} Witch Doctor Uzer'i
 	["{npc:8115}, if you don't carry it yet: the materials come on this loop"] = "还没接的话，就找{npc:8115}接。材料会在这趟路上收集",
 	-- {npc:7776} Talo Thornhoof · {zone:1448} Felwood · {area:1099} Camp Mojache
-	["{npc:7776}: the bears and wolves are in {zone:1448} (50-60/02), handed in on 50-60/03's {area:1099} stop"] = "",
+	["{npc:7776}: the bears and wolves are in {zone:1448} (50-60/02), handed in on 50-60/03's {area:1099} stop"] = "找{npc:7776}接任务。按50-60级指南《艾萨拉、费伍德森林与冬泉谷》去{zone:1448}打熊和狼，再按50-60级指南《费伍德森林》到{area:1099}交任务",
 	-- {npc:7776} Talo Thornhoof
 	["{npc:7776}: the Northspring harpies, at the far end of this loop"] = "在{npc:7776}处接，北泉鹰身人在这段路线的尽头",
 

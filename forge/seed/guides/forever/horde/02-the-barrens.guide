@@ -454,6 +454,7 @@ step The Disruption Ends
 step Chol'aruk
   when group 97003
   tip These are elite mobs: grouping up is encouraged, look for people to do it with. Chol'aruk (level 20 elite) needs a group of 3 and sits deep in the cave under Thorn Hill, past the Razormane Flesheaters and Berserkers (18-19, elite). Skip it if you are alone.
+  goto 58.16,25.03 map 1413 "Thorn Hill cave"
   collect 276070 quest 97003.1 @57.7,27.4 group 3
 
 step The Crossroads

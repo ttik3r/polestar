@@ -99,6 +99,23 @@ local function logWords(o)
 	return C.ObjectiveLabel(text, true)
 end
 
+-- A mob's objective the quest has done with an item, not a kill (the Codex's
+-- useItem, from our public mechanics: A Serving of Strength feeds Hearty Stew
+-- to the Rog'mar Trainees, #6232): "Use Hearty Stew on Rog'mar Trainee", else
+-- nil. Hung on Q because Tooltips.lua is near its local limit.
+function Q.UseWords(o)
+	local X = ns.Codex
+	local rec = X and X.Quest and o.q and X.Quest(o.q)
+	if not (rec and rec.objectives) then return nil end
+	for _, c in ipairs(rec.objectives) do
+		if c.id == o.id and type(c.useItem) == "number" then
+			local item = X.Name and X.Name("item", c.useItem)
+			if item then return L["Use %s on %s"]:format(item, o.name) end
+		end
+	end
+	return nil
+end
+
 local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 	if not list then return 0 end
 	local dim, ok = Q.Color("textDim"), Q.Color("success")
@@ -110,7 +127,8 @@ local function addObjectiveLines(tt, list, selfKind, selfID, selfName)
 		local isSelf = o.kind == selfKind and (o.id == selfID or (selfName ~= nil and o.name == selfName))
 		if isSelf and o.kind == 1 and o.name then
 			local words = logWords(o)
-			what = words and (words .. " " .. what) or (L["Kill"] .. " " .. o.name .. " " .. what)
+			local use = not words and Q.UseWords(o)
+			what = words and (words .. " " .. what) or (use or (L["Kill"] .. " " .. o.name)) .. " " .. what
 		elseif isSelf and o.kind == 5 and o.name then
 			what = L["Talk to"] .. " " .. o.name .. " " .. what
 		elseif not isSelf and o.name then

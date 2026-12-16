@@ -537,6 +537,17 @@ test('Valanaar (Alliance): listen to Alvarion before hunting the skyhoppers', { 
 	assert.ok(take < story && story < at(list, 'skyhoppers', is('kill', 93949)));
 });
 
+// #6318 (Maazias): Blood Tithe (92679) completes at Aamelia Windfield without ticking Alvarion Windfield's story
+// line (oi2); players' recordings show nearly half of players hand in 92679 without ticking oi2, so both factions'
+// Zephras Isle guides keep that talk goal optional instead of holding up the step.
+test('Zephras Isle (#6318): Alvarion Windfield story on Blood Tithe (92679) is optional for both factions', { skip }, () => {
+	for (const guide of [ZEPHRAS_ALLIANCE, ZEPHRAS_HORDE]) {
+		const list = goals(guide);
+		const story = list[at(list, `${guide}: Alvarion story`, (g) => g.t === 'talk' && g.quest === 92679 && g.oi === 2)].goal;
+		assert.equal(story.optional, true, `${guide}: talk 252448 quest 92679.2 must be optional`);
+	}
+});
+
 
 // Final route review 0.3.6: the group branch's WANTED: Vulgara the Insatiable (93318) was handed to Danarii Bellowveil
 // after Valanaar's inn, a walk back north-west to Shen'dar and south-east again. It goes to her on the Shen'dar stop
@@ -1497,4 +1508,64 @@ describe('shared-zones: Mount Hyjal and Shen\'dralas', () => {
 		assert.ok(list[collar].goal.optional && !list[t93568].goal.optional, 'chance-based collar collect stays optional; Liranne turnin holds once carried');
 		assert.ok((list[a93568].step.when || []).some((p) => p.k === 'has' && !p.neg && p.item === 259461), 'Liranne shows only while carrying the collar');
 	});
+});
+
+
+// #6298 (Geekmandem, 4.5.2 Beta): Ombassa (King of the Wild Plains, 95986 Alliance / 96105 Horde) must be
+// summoned with Tallstrider Call (271779) at the clearing before Ombassa's Hide can drop.
+test('forever/riverglades: Ombassa adds use 271779 and tip records in data/guide-fixes.json (#6298)', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	for (const [quest, guide] of [
+		[95986, 'forever/alliance/40-50/01b-riverglades'],
+		[96105, 'forever/horde/40-50/01b-riverglades'],
+	]) {
+		const row = fixes.find((f) => f.at && f.at.quest === quest && f.at.goal === 'objective' && f.at.objective === 1 && f.at.guide === guide && f.rows);
+		assert.ok(row, `${quest}: rows record exists in data/guide-fixes.json`);
+		assert.deepEqual(row.rows.before, [`use 271779 quest ${quest}.1 @59.6,53.6`]);
+		const tip = fixes.find((f) => f.at && f.at.quest === quest && f.at.goal === 'objective' && f.at.objective === 1 && f.at.guide === guide && f.tip);
+		assert.ok(tip && /Tallstrider Call/.test(tip.tip), `${quest}: tip record explains Tallstrider Call`);
+	}
+});
+
+// #5664 (Malifax, 0.4.4.2) and #6368 (Roji, 0.4.5.2): Darkwhisper Gorge into Mount Hyjal is lined with level 57-61
+// elite demons. Evie Whirlbrew (11188) in Everlook offers Shroud of the Winter Wilds (92859, minLevel 55; repeatable
+// 98462), rewarding 3x Potion of Winterspring Shrouding (281234, buff Winterspring Shroud 1310655). Both factions'
+// pre-Hyjal routes now finish 92859 in Everlook before Mount Hyjal, Mount Hyjal's entry offers 92859 for players
+// arriving without a potion and prompts players carrying one to use it at the gorge mouth, and Kalimdor 45-60
+// exploration notes Evie Whirlbrew's shroud quest.
+test('Mount Hyjal (#5664, #6368): Shroud of the Winter Wilds prep and Winterspring Shroud prompt before Darkwhisper Gorge', { skip }, () => {
+	const hyjal = goals('forever/50-60/mount-hyjal.guide');
+	const a92859 = at(hyjal, 'accept 92859', is('accept', 92859));
+	const fur = at(hyjal, 'collect 281241 (Chillwind Chimaera Fur)', (g) => g.t === 'collect' && g.item === 281241 && g.quest === 92859);
+	const feather = at(hyjal, 'collect 281242 (Winterspring Owl Feather)', (g) => g.t === 'collect' && g.item === 281242 && g.quest === 92859);
+	const t92859 = at(hyjal, 'turnin 92859', is('turnin', 92859));
+	const mouth = at(hyjal, 'goto mouth of Darkwhisper Gorge', (g) => g.t === 'goto' && Math.abs((g.x || 0) - 60.3) < 0.2 && Math.abs((g.y || 0) - 73.0) < 0.2);
+	const usePot = at(hyjal, 'use 281234 (Potion of Winterspring Shrouding)', (g) => g.t === 'use' && g.item === 281234);
+	const buff = at(hyjal, 'buff 1310655 (Winterspring Shroud)', (g) => g.t === 'buff' && g.spell === 1310655);
+	const enter = at(hyjal, 'enter Mount Hyjal', (g) => g.t === 'enter' && g.location === 'Mount Hyjal');
+
+	assert.ok(a92859 < fur && fur < t92859 && feather < t92859 && t92859 < mouth && mouth < buff && buff < usePot && usePot < enter,
+		'order: accept 92859 -> fur/feathers -> turnin 92859 -> gorge mouth -> buff/use Winterspring Shroud -> enter Mount Hyjal');
+	assert.ok(hyjal[usePot].goal.optional, 'use 281234 is optional so buff 1310655 drives completion');
+	const acceptWhen = hyjal[a92859].step.when || [];
+	assert.ok(acceptWhen.some((p) => p.k === 'has' && p.neg && p.item === 281234), 'accept 92859 skips when already carrying a potion');
+	assert.ok(acceptWhen.some((p) => p.k === 'available' && !p.neg && p.q === 92859), 'accept 92859 requires quest available');
+	const buffWhen = hyjal[buff].step.when || [];
+	assert.ok(buffWhen.some((p) => p.k === 'has' && !p.neg && p.item === 281234), 'shroud prompt shows only when carrying a potion');
+	assert.ok(buffWhen.some((p) => p.k === 'buff' && p.neg && p.spell === 1310655), 'shroud prompt skips once Winterspring Shroud is active');
+	for (const idx of [a92859, fur, t92859, mouth, buff, enter]) {
+		assert.ok((hyjal[idx].step.when || []).some((p) => p.k === 'zone' && p.neg && p.name === 'Mount Hyjal'),
+			`step "${hyjal[idx].step.title}" skips once already in Mount Hyjal`);
+	}
+
+	// Both factions' pre-Hyjal guides finish 92859 before Mount Hyjal, and Horde 07-felwood no longer runs it afterwards.
+	const aWpl = goals('forever/alliance/50-60/04-western-plaguelands.guide');
+	const hEpl = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const hFel = goals('forever/horde/50-60/07-felwood.guide');
+	assert.ok(aWpl.some(({ goal }) => is('turnin', 92859)(goal)), 'Alliance 04-wpl finishes 92859 before Mount Hyjal');
+	assert.ok(hEpl.some(({ goal }) => is('turnin', 92859)(goal)), 'Horde 05-epl finishes 92859 before Mount Hyjal');
+	assert.ok(!hFel.some(({ goal }) => (goal.t === 'accept' || goal.t === 'turnin') && goal.quest === 92859), 'Horde 07-felwood does not repeat 92859 after Mount Hyjal');
+
+	const expl = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/exploration/kalimdor-45-60.guide'), 'utf8');
+	assert.match(expl, /Shroud of the Winter Wilds/, 'Kalimdor 45-60 exploration mentions Shroud of the Winter Wilds for Darkwhisper Gorge');
 });

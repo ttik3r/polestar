@@ -112,21 +112,33 @@ local function same(a, b)
 	return a == b
 end
 
+local function matchesLook(a, b)
+	for _, key in ipairs(W.LOOK_KEYS) do
+		if not same(sanitize(key, a[key]), sanitize(key, b[key])) then return false end
+	end
+	return true
+end
+
+-- Whether the saved custom look is identical to one of the named presets (in
+-- which case CurrentLook reports that preset name, not "mine").
+function W.SavedLookIsPreset()
+	local mine = ns.Get("nav.worldTrailCustomLook")
+	if type(mine) ~= "table" or next(mine) == nil then return false end
+	for _, name in ipairs(W.LOOKS) do
+		if matchesLook(mine, W.PRESETS[name]) then return true end
+	end
+	return false
+end
+
 -- The look the trail has now: a look's name while every value it sets still
 -- holds, "mine" for the saved look, "custom" once any of them has been tuned.
 function W.CurrentLook()
 	local db = W.Settings()
-	local function is(look)
-		for _, key in ipairs(W.LOOK_KEYS) do
-			if not same(sanitize(key, look[key]), db[key]) then return false end
-		end
-		return true
-	end
 	for _, name in ipairs(W.LOOKS) do
-		if is(W.PRESETS[name]) then return name end
+		if matchesLook(W.PRESETS[name], db) then return name end
 	end
 	local mine = ns.Get("nav.worldTrailCustomLook")
-	if type(mine) == "table" and next(mine) ~= nil and is(mine) then return "mine" end
+	if type(mine) == "table" and next(mine) ~= nil and matchesLook(mine, db) then return "mine" end
 	return "custom"
 end
 

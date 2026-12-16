@@ -8,47 +8,47 @@
 return {
 	-- Step 1: Sealed Crate
 	-- {object:1561} Sealed Crate · {npc:294} Marshal Haggard · {area:88} Eastvale Logging Camp
-	["The {object:1561} stands in the Canal District (where you finished the previous Legend of Stalvan clue): take the trail east to {npc:294} at {area:88}."] = "",
+	["The {object:1561} stands in the Canal District (where you finished the previous Legend of Stalvan clue): take the trail east to {npc:294} at {area:88}."] = "{object:1561}就在运河区，也就是上次追查「斯塔文的传说」线索的地方。沿小路向东，到{area:88}找{npc:294}。",
 
 	-- Step 2: Eastvale Logging Camp
 	-- {zone:1453} Stormwind · {area:88} Eastvale Logging Camp · {npc:294} Marshal Haggard
-	["Follow the road east out of {zone:1453} to {area:88}: {npc:294} stands south of the camp, and his chest sits right beside him."] = "",
+	["Follow the road east out of {zone:1453} to {area:88}: {npc:294} stands south of the camp, and his chest sits right beside him."] = "沿路向东离开{zone:1453}，前往{area:88}。{npc:294}在营地南边，箱子就在他身旁。",
 	-- {item:921} A Faded Journal Page · {object:1562} Marshal Haggard's Chest
-	["{item:921}, from {object:1562}"] = "",
+	["{item:921}, from {object:1562}"] = "从{object:1562}中取出{item:921}",
 	-- {npc:273} Tavernkeep Smitts · {area:42} Darkshire
-	["For {npc:273} in {area:42}"] = "",
+	["For {npc:273} in {area:42}"] = "交给{area:42}的{npc:273}",
 
 	-- Step 3: Fly to Darkshire from Lakeshire
 	-- {area:42} Darkshire · {area:69} Lakeshire
-	["Fly to {area:42} from {area:69}"] = "",
+	["Fly to {area:42} from {area:69}"] = "从{area:69}飞往{area:42}",
 	-- {zone:1433} Redridge Mountains · {area:69} Lakeshire · {area:42} Darkshire
-	["Follow the road east into {zone:1433} to {area:69} and fly south-west to {area:42}."] = "",
+	["Follow the road east into {zone:1433} to {area:69} and fly south-west to {area:42}."] = "沿路向东进入{zone:1433}，到{area:69}后向西南飞往{area:42}。",
 	-- {area:69} Lakeshire
-	["{area:69} flight master"] = "",
+	["{area:69} flight master"] = "{area:69}的飞行管理员",
 
 	-- Step 4: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "飞往{area:42}",
 	-- {zone:1453} Stormwind · {area:42} Darkshire · {zone:1434} Stranglethorn Vale
-	["From {zone:1453}, fly to {area:42} and head south into {zone:1434}."] = "",
+	["From {zone:1453}, fly to {area:42} and head south into {zone:1434}."] = "从{zone:1453}飞往{area:42}，再向南进入{zone:1434}。",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453}飞行管理员",
 
 	-- Step 5: Darkshire: The Legend of Stalvan
 	-- {npc:273} Tavernkeep Smitts · {npc:264} Commander Althea Ebonlocke · {npc:267} Clerk Daltry
-	["{npc:273} waits in the Scarlet Raven Tavern, {npc:264} outside the town hall, and {npc:267} inside it."] = "",
+	["{npc:273} waits in the Scarlet Raven Tavern, {npc:264} outside the town hall, and {npc:267} inside it."] = "{npc:273}在血鸦旅店里，{npc:264}在市政厅外，{npc:267}在市政厅内。",
 	-- {npc:315} Stalvan Mistmantle · {area:1098} Manor Mistmantle · {area:42} Darkshire
-	["{npc:315} waits in {area:1098}, just north of {area:42}"] = "",
+	["{npc:315} waits in {area:1098}, just north of {area:42}"] = "{npc:315}在{area:1098}，就在{area:42}北边",
 
 	-- Step 6: Manor Mistmantle
 	-- {area:42} Darkshire · {npc:315} Stalvan Mistmantle
-	["Just north of {area:42}, {npc:315} (32) paces outside the manor on the hill. Approach from the south road and pull him out to you, away from the high-level prowlers north of the manor."] = "",
+	["Just north of {area:42}, {npc:315} (32) paces outside the manor on the hill. Approach from the south road and pull him out to you, away from the high-level prowlers north of the manor."] = "{npc:315}（32级）在{area:42}北边山丘上的庄园外徘徊。从南边的路靠近，把他引到你这边，避开庄园北边的高等级潜伏者。",
 	-- {item:3629} Mistmantle Family Ring · {npc:315} Stalvan Mistmantle
-	["{item:3629}, from {npc:315}"] = "",
+	["{item:3629}, from {npc:315}"] = "击杀{npc:315}，拾取{item:3629}",
 
 	-- Step 7: Madame Eva
 	-- {area:42} Darkshire · {npc:265} Madame Eva · {zone:1434} Stranglethorn Vale
-	["Back south into {area:42} to hand the ring to {npc:265}, then follow the road south into {zone:1434}."] = "",
+	["Back south into {area:42} to hand the ring to {npc:265}, then follow the road south into {zone:1434}."] = "向南返回{area:42}，把戒指交给{npc:265}，再沿路向南进入{zone:1434}。",
 
 	-- Step 8: Stranglethorn Vale
 	-- {zone:1434} Stranglethorn Vale
@@ -58,19 +58,19 @@ return {
 	-- {zone:1431} Duskwood · {area:99} Rebel Camp · {area:101} Kurzen's Compound · {npc:738} Private Thorsen · {quest:215} Jungle Secrets · {quest:200} Bookie Herod
 	-- plural, as words: Kurzen's Agents = {npc:775} Kurzen's Agent
 	-- was: ["Take the road north; the camp sits in the hills to the west.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "沿道路向北；营地在西边的山丘中。\n{npc:738}只有在营地外时才会提供{quest:215}：他大约每半小时沿小路走到大路上，两名库尔森的密探会在那里伏击他。帮他杀掉他们，并在他走回去之前立刻接下任务。他不在？那就算了：指南也会跳过由此引出的{quest:200}。"
-	["Take the road south from {zone:1431}; the {area:99} sits in the hills just west of the road. Take the quests here first, then work Nesingwary's early hunts just south before clearing {area:101}.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "",
+	["Take the road south from {zone:1431}; the {area:99} sits in the hills just west of the road. Take the quests here first, then work Nesingwary's early hunts just south before clearing {area:101}.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well."] = "从{zone:1431}沿路南下，{area:99}就在路西边的山丘上。先在这里接任务，再到南边做奈辛瓦里的前几个狩猎任务，之后再去清理{area:101}。\n{npc:738}只有离开营地时才会给你{quest:215}。他大约每半小时会沿小路走到大路上，遭到两名库尔森的密探伏击。帮他击杀密探，趁他还没往回走立刻接任务。如果没见到他，就跳过这一步，指南也会跳过后续的{quest:200}。",
 	-- {npc:738} Private Thorsen
 	["{npc:738}, at the foot of the path"] = "{npc:738}，在小路下端",
 	-- {npc:469} Lieutenant Doren
 	["{npc:469}, in the hut"] = "{npc:469}，在小屋里",
 	-- {npc:469} Lieutenant Doren · {quest:200} Bookie Herod · {area:101} Kurzen's Compound
 	-- was: ["{npc:469}: {quest:200}'s records lie at the edge of {area:101}, next"] = "{npc:469}：{quest:200}的记录在{area:101}边缘，下一步就去"
-	["{npc:469}: {quest:200}'s records lie at the edge of {area:101}"] = "",
+	["{npc:469}: {quest:200}'s records lie at the edge of {area:101}"] = "向{npc:469}接任务，{quest:200}的档案就在{area:101}边缘",
 	-- {npc:770} Corporal Kaleb · {npc:773} Krazek · {area:35} Booty Bay
-	["{npc:770}: for {npc:773} in {area:35}, on the way south"] = "",
+	["{npc:770}: for {npc:773} in {area:35}, on the way south"] = "向{npc:770}接任务，南下途中交给{area:35}的{npc:773}",
 
 	-- Step 10: Nesingwary's Expedition
-	["South along the road; the hunters' tents stand just west of it."] = "",
+	["South along the road; the hunters' tents stand just west of it."] = "沿路南下，猎人的帐篷就在路西边。",
 
 	-- Step 11: Young tigers and panthers
 	["Young tigers and panthers"] = "荆棘谷猛虎幼崽和猎豹幼崽",
@@ -83,16 +83,16 @@ return {
 
 	-- Step 16: Ajeck Rouack
 	-- {area:35} Booty Bay
-	["The elder tigers come on the loop north from {area:35}"] = "",
+	["The elder tigers come on the loop north from {area:35}"] = "从{area:35}折返向北时再猎杀老年荆棘谷猛虎",
 
 	-- Step 17: Panthers and looted crate
-	["Panthers and looted crate"] = "",
-	["Panthers run in the clearings west of the camp toward the coast; the looted crate lies at the edge of the trees there."] = "",
+	["Panthers and looted crate"] = "黑豹和被洗劫的箱子",
+	["Panthers run in the clearings west of the camp toward the coast; the looted crate lies at the edge of the trees there."] = "从营地往西朝海岸走，沿途的空地上有黑豹。被洗劫的箱子就在那里的树林边。",
 	-- {item:4614} Pendant of Myzrael
 	-- was: ["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: four levels over you, leave him unless you are grouped"] = "戈鲁格尔（37级，稀有）在营地西边海岸，掉落{item:4614}：比你高四级，除非组队否则别惹他"
-	["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: leave him unless you are grouped"] = "",
+	["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: leave him unless you are grouped"] = "营地西边海岸上的戈鲁格尔（37级稀有）会掉落{item:4614}，没组队就别招惹他",
 	-- {object:661516} Thoroughly Scavenged Supplies
-	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "",
+	["{object:661516}, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop"] = "在奈辛瓦里营地西边被洗劫的箱子（{object:661516}）处接任务，留到第二轮荆棘谷路线再做",
 
 	-- Step 18: Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
@@ -100,7 +100,7 @@ return {
 
 	-- Step 19: Booty Bay
 	-- {area:35} Booty Bay · {zone:1443} Desolace
-	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "",
+	["Follow the main road south the length of the jungle to {area:35}. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "沿大路向南穿过整片丛林，前往{area:35}。在旅店绑定炉石，本轮结束时要从丛林北部用炉石回到这里。去过{zone:1443}后，第二轮结束时也要用炉石回来。",
 	-- {npc:2495} Drizzlik
 	["{npc:2495}, by the bank; inside"] = "{npc:2495}，位于银行旁的屋内",
 	-- {npc:2498} Crank Fizzlebub
@@ -110,14 +110,14 @@ return {
 	-- {npc:2832} Nixxrax Fillamug · {object:56910} The Salty Sailor Tavern
 	["{npc:2832}, in the {object:56910}; upstairs"] = "{npc:2832}，位于{object:56910}楼上",
 	-- {npc:773} Krazek · {npc:770} Corporal Kaleb
-	["{npc:773}, upstairs: from {npc:770}"] = "",
+	["{npc:773}, upstairs: from {npc:770}"] = "上楼找{npc:773}，交还从{npc:770}那里接的任务",
 	-- {npc:773} Krazek · {npc:738} Private Thorsen · {area:99} Rebel Camp
-	["{npc:773}: for {npc:738} at the {area:99}, at the end of this loop"] = "",
+	["{npc:773}: for {npc:738} at the {area:99}, at the end of this loop"] = "向{npc:773}接任务，本轮结束时交给{area:99}的{npc:738}",
 	-- {npc:773} Krazek
 	-- was: ["{npc:773}: Nesingwary's camp, on the way"] = "{npc:773}：奈辛瓦里远征队营地，顺路"
-	["{npc:773}: Nesingwary's camp, on the way back north"] = "",
+	["{npc:773}: Nesingwary's camp, on the way back north"] = "向{npc:773}接任务，折返向北时顺路去奈辛瓦里营地调查",
 	-- {npc:737} Kebok
-	["{npc:737}, in the tavern: for the second Stranglethorn loop"] = "",
+	["{npc:737}, in the tavern: for the second Stranglethorn loop"] = "在酒馆里找{npc:737}接任务，留到第二轮荆棘谷路线再做",
 	-- {npc:2496} Baron Revilgaz
 	["{npc:2496}, upstairs in the tavern"] = "{npc:2496}，在旅店楼上",
 	-- {npc:250660} The Baron · {area:37} Lake Nazferiti
@@ -128,16 +128,16 @@ return {
 	-- {zone:1434} Stranglethorn Vale
 	["{zone:1434}: kill these as you meet them"] = "{zone:1434}：沿途击杀以下目标",
 	-- {area:35} Booty Bay
-	["Head north out of {area:35} into the hills south-west of Nesingwary's camp for the elder tigers and raptors.\nCareful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "",
+	["Head north out of {area:35} into the hills south-west of Nesingwary's camp for the elder tigers and raptors.\nCareful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "向北离开{area:35}，到奈辛瓦里营地西南边的山丘上猎杀老年荆棘谷猛虎和荆棘谷迅猛龙。\n注意：猛虎出没的地方紧挨着巨魔营地，拉怪时一不小心就会引来巨魔。\n注意：迅猛龙巢里还有迅猛龙幼崽，攻击成年迅猛龙时，幼崽也会参战。",
 
 	-- Step 21: River crocolisks
 	["River crocolisks"] = "淡水鳄",
 	-- plural, as words: River Crocolisks = {npc:1150} River Crocolisk
-	["River Crocolisks (30-31) swim the river right beside Nesingwary's camp."] = "",
+	["River Crocolisks (30-31) swim the river right beside Nesingwary's camp."] = "奈辛瓦里营地旁的河里就有淡水鳄（30-31级）。",
 
 	-- Step 22: Nesingwary's Expedition
 	-- {npc:773} Krazek · {quest:201} Investigate the Camp · {npc:716} Barnil Stonepot · {item:2755} Green Hills of Stranglethorn
-	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "",
+	["{npc:773}'s {quest:201} only asks you to look around the hunters' tents. {npc:716} collects the {item:2755}: turn pages into chapters as you go."] = "{npc:773}给的{quest:201}只需在猎人的帐篷周围查看一圈。{npc:716}在收集{item:2755}，沿途凑齐一章就把散页合成一章。",
 	-- {quest:201} Investigate the Camp
 	["{quest:201}: just look around the hunters' camp"] = "{quest:201}：在猎人营地四处看看即可",
 	-- {npc:729} Sin'Dall
@@ -152,13 +152,13 @@ return {
 	-- {area:101} Kurzen's Compound · {quest:200} Bookie Herod
 	-- plural, as words: Kurzen Elites = {npc:939} Kurzen Elite
 	-- was: ["The Kurzen rebels hold the camp east of the {area:99}; work its outer edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "库尔森叛军占据{area:99}东边的营地；在外围击杀库尔森丛林战士和库尔森药草师，并拾取帐篷旁的补给箱。{quest:200}所需的记录在营地西侧的小屋内。小心：库尔森精英和库尔森巫医（36级）占据营地东半部、洞穴旁边：待在营地西侧。"
-	["North-east to {area:101}: work its outer west edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "",
+	["North-east to {area:101}: work its outer west edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "向东北前往{area:101}，在营地西侧外围击杀库尔森丛林战士和库尔森药草师，搜查帐篷旁的补给箱。{quest:200}的档案在营地西侧的一间小屋里。注意：营地东半部靠近洞穴的地方有库尔森精英和库尔森巫医（36级），只在西侧活动。",
 	-- {object:287} Bookie Herod's Records
 	["{object:287}, in the hut"] = "{object:287}，在小屋里",
 	-- was: ["The strongbox is deeper in, by the cave: on the northern loop (04b)"] = "保险箱在更深处的洞穴旁，北部环线（04b）会去取"
-	["The strongbox is deeper in, by the cave: on the second loop (04b)"] = "",
+	["The strongbox is deeper in, by the cave: on the second loop (04b)"] = "保险箱在营地深处的洞穴旁，第二次来时再取",
 	-- {item:2633} Jungle Remedy
-	["{item:2633}, from Kurzen Medicine Men on the west edge"] = "",
+	["{item:2633}, from Kurzen Medicine Men on the west edge"] = "在西侧边缘击杀库尔森药草师，拾取{item:2633}",
 	-- {item:2634} Venom Fern Extract · {object:263} Kurzen Supplies
 	["{item:2634}, from a {object:263} crate"] = "{item:2634}，来自{object:263}箱子",
 
@@ -171,7 +171,7 @@ return {
 	-- Step 25: The Savage Coast
 	-- {area:99} Rebel Camp · {area:301} The Savage Coast · {area:310} Crystalvein Mine
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["Follow the northern jungle south-west from {area:99} to the {area:301}: the Crystal Spine Basilisks around the {area:310} drop the shards, and the haunted island lies just off the coast south-west of the mine (just reach its edge). Careful: its Lesser Water Elementals are 36-37: don't stay."] = "",
+	["Follow the northern jungle south-west from {area:99} to the {area:301}: the Crystal Spine Basilisks around the {area:310} drop the shards, and the haunted island lies just off the coast south-west of the mine (just reach its edge). Careful: its Lesser Water Elementals are 36-37: don't stay."] = "从{area:99}向西南穿过丛林北部，前往{area:301}。{area:310}附近的晶背蜥蜴会掉落碎片。闹鬼的小岛就在矿洞西南方的近海，抵达岛边即可。注意：岛上的次级水元素有36-37级，不要逗留。",
 	["The haunted island"] = "闹鬼的小岛",
 
 	-- Step 26: Booty Bay
@@ -181,14 +181,14 @@ return {
 	["{npc:2495}, inside"] = "{npc:2495}：在屋内",
 	-- {npc:2495} Drizzlik
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
-	["{npc:2495}: the Snapjaw Crocolisks, on the second loop"] = "",
+	["{npc:2495}: the Snapjaw Crocolisks, on the second loop"] = "向{npc:2495}接任务，第二轮再猎杀钳嘴鳄鱼",
 	-- {npc:773} Krazek
 	["{npc:773}, upstairs"] = "{npc:773}：在楼上",
 	-- {npc:737} Kebok
 	["{npc:737}'s Bloodscalp ears wait for the second Stranglethorn loop: keep the quest."] = "{npc:737}的血顶耳朵留到第二轮荆棘谷路线：保留任务。",
 	-- {npc:2496} Baron Revilgaz
 	-- was: ["{npc:2496}: the water elementals rise around the haunted island, on the northern loop"] = "{npc:2496}：水元素出没于闹鬼岛屿周围，北部路线会去"
-	["{npc:2496}: the water elementals rise around the haunted island, on the second loop"] = "",
+	["{npc:2496}: the water elementals rise around the haunted island, on the second loop"] = "向{npc:2496}接任务，第二轮再去闹鬼的小岛周围打水元素",
 
 	-- Step 27: Fly to Stormwind
 	-- {zone:1453} Stormwind

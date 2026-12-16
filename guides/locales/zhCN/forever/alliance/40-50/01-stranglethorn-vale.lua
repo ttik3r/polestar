@@ -25,21 +25,21 @@ return {
 
 	-- Step 2: Mirage Raceway: Parts for Kravel
 	-- {area:976} Gadgetzan · {area:439} Shimmering Flats · {npc:4452} Kravel Koalbeard · {area:513} Theramore Isle
-	["Fly south to {area:976} and head just north into the {area:439} to deliver Dizzywig's parts to {npc:4452}, then hearth back to {area:513}."] = "",
+	["Fly south to {area:976} and head just north into the {area:439} to deliver Dizzywig's parts to {npc:4452}, then hearth back to {area:513}."] = "向南飞到{area:976}，再往北走一小段进入{area:439}，把迪兹维格的零件交给{npc:4452}，然后用炉石返回{area:513}。",
 	-- {npc:4454} Fizzle Brassbolts
-	["{npc:4454}, beside him"] = "",
+	["{npc:4454}, beside him"] = "{npc:4454}就在他身旁",
 	-- {npc:4452} Kravel Koalbeard · {npc:773} Krazek · {area:35} Booty Bay
-	["{npc:4452}: for {npc:773} in {area:35}, later in this guide"] = "",
+	["{npc:4452}: for {npc:773} in {area:35}, later in this guide"] = "在{npc:4452}处接取，稍后到{area:35}交给{npc:773}",
 
 	-- Step 3: Mirage Raceway: Delivery to the Gnomes
 	-- {npc:4452} Kravel Koalbeard
-	["{npc:4452}: catch-up if 1112 was handed in before this guide"] = "",
+	["{npc:4452}: catch-up if 1112 was handed in before this guide"] = "如果在开始本篇指南前就交了任务1112，到{npc:4452}处补接",
 
 	-- Step 4: Sentry Point
 	-- {area:513} Theramore Isle · {area:976} Gadgetzan · {area:503} Sentry Point · {quest:1265} The Missing Diplomat · {npc:4967} Archmage Tervosh
 	-- plural, as words: Mudrock Burrowers = {npc:4398} Mudrock Burrower
 	-- was: ["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\nIf {quest:1265} isn't done yet: {npc:4967} waits at the foot of the tower once you have looked around. Hand the quest in to him there, not in Theramore, and take his next errand on the spot."] = "沿道路向西北离开塞拉摩，前往{area:503}的瞭望塔。泥石穴居龟在周围的沼泽里游荡。\n如果还没完成{quest:1265}，四处查看后，{npc:4967}会在塔脚下等你。就在塔下向他交任务并当场接下一个任务，别回塞拉摩交。"
-	["Hearth back to {area:513} if you flew to {area:976}, then follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\nIf {quest:1265} isn't done yet: {npc:4967} waits at the foot of the tower once you have looked around. Hand the quest in to him there, not in Theramore, and take his next errand on the spot."] = "",
+	["Hearth back to {area:513} if you flew to {area:976}, then follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\nIf {quest:1265} isn't done yet: {npc:4967} waits at the foot of the tower once you have looked around. Hand the quest in to him there, not in Theramore, and take his next errand on the spot."] = "如果之前飞去了{area:976}，先用炉石返回{area:513}。沿路向西北出塞拉摩，前往{area:503}的瞭望塔。泥石穴居龟在塔周围的沼泽里游荡。\n如果还没完成{quest:1265}，在附近查看一番后，{npc:4967}会在塔下等你。就在塔下向他交任务并接下后续，别回塞拉摩交。",
 	-- {npc:4967} Archmage Tervosh
 	["{npc:4967}, at the tower"] = "{npc:4967}，在塔旁",
 
@@ -187,9 +187,9 @@ return {
 
 	-- Step 35: Krazek: The Rumormonger
 	-- {npc:773} Krazek · {quest:1115} The Rumormonger · {area:2240} Mirage Raceway
-	["{npc:773}, upstairs: {quest:1115}, from {area:2240}"] = "",
+	["{npc:773}, upstairs: {quest:1115}, from {area:2240}"] = "上楼找{npc:773}交从{area:2240}接来的{quest:1115}",
 	-- {npc:773} Krazek · {quest:1116} Dream Dust in the Swamp · {zone:1435} Swamp of Sorrows
-	["{npc:773}: {quest:1116}, from the whelps in {zone:1435} later in this guide"] = "",
+	["{npc:773}: {quest:1116}, from the whelps in {zone:1435} later in this guide"] = "在{npc:773}处接取“{quest:1116}”，稍后到{zone:1435}击杀幼龙收集任务物品",
 
 	-- Step 36: Booty Bay
 	-- {npc:773} Krazek
@@ -215,9 +215,9 @@ return {
 	-- {npc:2542} Catelyn the Blade
 	["{npc:2542}, upstairs"] = "{npc:2542}：在楼上",
 	-- {npc:2496} Baron Revilgaz · {quest:1181} Goblin Sponsorship · {area:37} Lake Nazferiti
-	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "",
+	["{npc:2496}: {quest:1181}, at {area:37} on the northern loop"] = "在{npc:2496}处接取“{quest:1181}”，走北线时到{area:37}做",
 	-- {npc:2491} Whiskey Slim · {zone:1425} Hinterlands
-	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "",
+	["{npc:2491}, in the inn: his bottles wash up on the {zone:1425} coast on 40-50/05"] = "在旅店里找{npc:2491}接任务，等走到{zone:1425}指南再去海边捡冲上岸的酒瓶",
 	["Upstairs"] = "在楼上",
 
 	-- Step 39: Bloodsail camp
@@ -235,7 +235,7 @@ return {
 
 	-- Step 41: Booty Bay
 	-- {area:35} Booty Bay
-	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "",
+	["You missed this on the route's earlier visit here: take it now. Its gorillas live in the hills above {area:35}, on the way back from the northern loop."] = "上次经过这里时漏接了这个任务，现在补接。任务要找的猩猩就在{area:35}上方的山里，走完北线回来时会路过。",
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "“海狼”马克基雷，位于最顶层",
 
 	-- Step 42: Zul'Mamwe's Mystics and the Shadowmaw Panthers
@@ -243,22 +243,22 @@ return {
 	["Zul'Mamwe's Mystics and the Shadowmaw Panthers"] = "祖玛维的秘法师和深喉猎豹",
 	-- {npc:739} Brother Nimetz · {quest:95384} Partial Mystical Notes · {npc:260873} Dudd Fizzlescroll · {area:35} Booty Bay
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "",
+	["Head north up the road to the ruins of Zul'Mamwe: the Skullsplitter Mystics (39-40) in its northern half carry {npc:739}'s fetishes and can drop {quest:95384} for {npc:260873} in {area:35} (optional: move on once your fetishes are done). Careful: the Witch Doctors, Berserkers and Headhunters (41-44) hold the ruins' southern half: stay north. Then north-west toward the coast: the Shadowmaw Panthers (37-38) prowl the jungle west of the ruins, often stealthed."] = "沿路向北前往祖玛维废墟。北半部的劈颅秘法师（39-40级）会掉落{npc:739}要的神像，还有几率掉落{quest:95384}，可交给{area:35}的{npc:260873}（可选，神像集齐就能走）。小心！废墟南半部有劈颅巫医、狂战士和猎头者（41-44级），只在北边打。然后向西北前往海岸，废墟以西的丛林里有深喉猎豹（37-38级）出没，它们经常潜行。",
 	-- {item:2466} Skullsplitter Fetish
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
 	["{item:2466}, from the Skullsplitter Mystics"] = "{item:2466}，来自劈颅秘法师",
 	-- {quest:95384} Partial Mystical Notes
 	-- plural, as words: Skullsplitter Mystics = {npc:780} Skullsplitter Mystic
-	["{quest:95384}, optional drop from the Skullsplitter Mystics"] = "",
+	["{quest:95384}, optional drop from the Skullsplitter Mystics"] = "{quest:95384}由劈颅秘法师掉落，可选",
 
 	-- Step 43: Gnaz Blunderflame
 	-- {npc:2687} Gnaz Blunderflame · {area:37} Lake Nazferiti · {npc:737} Kebok · {npc:2496} Baron Revilgaz
-	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "",
+	["East of the ruins beside the road, {npc:2687} wants crude oil drums from the Venture Co. camp at {area:37}, where you go for {npc:737}'s crystals and {npc:2496}'s blueprints."] = "{npc:2687}在废墟东边的路旁，他要的原油桶就在{area:37}的风险投资公司营地。去那里帮{npc:737}收集水晶、帮{npc:2496}取蓝图时顺手拿上。",
 
 	-- Step 44: The north-west coast
 	["The north-west coast"] = "西北海岸",
 	-- {npc:2624} Gazban · {item:4034} Stone of the Tides
-	["Go on north-west to the bay on the north-west coast. {npc:2624} swims among the murlocs and drops the {item:4034}."] = "",
+	["Go on north-west to the bay on the north-west coast. {npc:2624} swims among the murlocs and drops the {item:4034}."] = "继续向西北走，前往西北海岸的海湾。{npc:2624}在鱼人群中游动，击杀后可拾取{item:4034}。",
 
 	-- Step 45: Sin'Dall
 	-- {npc:729} Sin'Dall
@@ -269,7 +269,7 @@ return {
 	["Jungle Stalkers"] = "丛林捕猎者",
 	-- plural, as words: Jungle Stalkers = {npc:687} Jungle Stalker
 	-- was: ["The Jungle Stalkers roam the slopes west of the mine."] = "丛林捕猎者在矿洞西侧的山坡上游荡。"
-	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "",
+	["South of Nesingwary's camp, the Jungle Stalkers roam the slopes west of the mine."] = "丛林捕猎者在奈辛瓦里远征队营地以南、矿洞西侧的山坡上游荡。",
 
 	-- Step 47: Hemet Nesingwary
 	-- {npc:718} Sir S. J. Erlgadin
@@ -310,9 +310,9 @@ return {
 	-- Step 55: Lake Nazferiti
 	-- {area:37} Lake Nazferiti · {npc:4723} Foreman Cozzle · {item:5851} Cozzle's Key · {object:20691} Cozzle's Footlocker · {npc:2687} Gnaz Blunderflame
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist · Tumbled Crystals = {item:4106} Tumbled Crystal · Venture Co. Agents = {npc:260429} Venture Co. Agent · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
-	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "",
+	["Head south from the compound to {area:37}. The Venture Co. Geologists in the shore camps carry the Tumbled Crystals; Venture Co. Agents (39) walk among them. Kill {npc:4723} (38) at the base camp on the east side for {item:5851}, loot {object:20691} nearby for the blueprints, and collect four Drums of Crude Oil around the camp for {npc:2687}. Stay on the shore: stealthed Shadowmaw Panthers prowl the jungle south and east of the lake."] = "从库尔森营地向南前往{area:37}。湖岸营地的风险投资公司地质学家会掉落打磨过的水晶，风险投资公司密探（39级）在他们之间巡逻。到东岸的主营地击杀{npc:4723}（38级），拾取{item:5851}，打开附近的{object:20691}拿到蓝图，再为{npc:2687}收集营地周围的4个原油桶。沿湖岸走，湖的南面和东面都有深喉猎豹潜伏在丛林里。",
 	-- {item:5851} Cozzle's Key · {npc:4723} Foreman Cozzle
-	["{item:5851}, from {npc:4723}"] = "",
+	["{item:5851}, from {npc:4723}"] = "击杀{npc:4723}，拾取{item:5851}",
 	-- {item:5852} Fuel Regulator Blueprints · {object:20691} Cozzle's Footlocker
 	["{item:5852}, in {object:20691}"] = "{item:5852}：在{object:20691}里",
 
@@ -339,13 +339,13 @@ return {
 
 	-- Step 64: Gnaz Blunderflame
 	-- {npc:2687} Gnaz Blunderflame
-	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "",
+	["Stop at {npc:2687} east of Zul'Mamwe on your way south."] = "南下途中去祖玛维废墟东边找{npc:2687}。",
 
 	-- Step 65: Gorilla hills
 	["Gorilla hills"] = "猩猩山丘",
 	-- {area:35} Booty Bay
 	-- plural, as words: Elder Mistvale Gorillas = {npc:1557} Elder Mistvale Gorilla
-	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "",
+	["On the way back south toward {area:35}, climb into the Mistvale hills east of the Bloodsail camp: the Elder Mistvale Gorillas (40-41) drop the giblets."] = "向南返回{area:35}途中，爬上血帆海盗营地东边的迷雾谷山坡，击杀老迈的迷雾谷猩猩（40-41级）收集内脏。",
 
 	-- Step 66: Bloodsail pirates: kill these as you meet them
 	["Bloodsail pirates: kill these as you meet them"] = "血帆海盗：沿途击杀以下目标",
@@ -354,16 +354,16 @@ return {
 
 	-- Step 67: Booty Bay
 	-- {area:35} Booty Bay · {npc:2496} Baron Revilgaz · {npc:2488} Deeg · {npc:2493} Dizzy One-Eye
-	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "",
+	["Follow the road south to {area:35}: Shaky stands at the tunnel mouth; {npc:2496}, {npc:2488}, {npc:2493} and MacKinley are upstairs."] = "沿路向南前往{area:35}。“病鬼”菲利普在隧道口，{npc:2496}、{npc:2488}、{npc:2493}和马克基雷都在楼上。",
 	-- {quest:1182} Goblin Sponsorship · {area:439} Shimmering Flats
-	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "",
+	["{quest:1182}: for Pozzik on the {area:439} in 40-50/04, keep it"] = "先留着“{quest:1182}”，按塔纳利斯指南走到{area:439}时再交给普兹克",
 	-- {npc:2486} Fin Fizracket · {npc:1514} Mokk the Savage · {area:35} Booty Bay
 	["{npc:2486}'s Stranglethorn Fever ({npc:1514}) waits for the level-48 {area:35} stop: leave it for now."] = "{npc:2486}的荆棘谷热病（{npc:1514}）留到48级回{area:35}时再做：暂时先放着。",
 	-- {area:35} Booty Bay
 	["MacKinley's Voodoo Dues waits for the level-48 {area:35} stop, with Zanzil's village: leave it for now."] = "「海狼」马克基雷的「讨债行动」暂缓，等48级回{area:35}、去赞吉尔的村子时再做。",
 
 	-- Step 68: Stoley's Debt
-	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "",
+	["\"Sea Wolf\" MacKinley stands right here on the top floor."] = "“海狼”马克基雷就在顶层。",
 	-- {zone:1446} Tanaris
 	["\"Sea Wolf\" MacKinley: for Stoley in {zone:1446}, keep it"] = "从“海狼”马克基雷处接取，先留着，之后交给{zone:1446}的斯杜雷",
 
@@ -450,18 +450,18 @@ return {
 
 	-- Step 90: Darkshire
 	-- {quest:1395} Supplies for Nethergarde · {zone:1435} Swamp of Sorrows · {area:1438} Nethergarde Keep
-	["{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour)."] = "",
+	["{quest:1395} is a 1-hour real-time crate timer: the {zone:1435} loop to {area:1438} takes under 30 minutes, so take it when heading straight through now (leave it if you plan to log off or detour)."] = "{quest:1395}的箱子按现实时间计时，限时1小时。走完{zone:1435}这段路线到达{area:1438}用不了30分钟。现在打算一路过去就接，准备下线或绕路就先别接。",
 	-- {npc:5464} Watchmaster Sorigal
 	["{npc:5464}, by the flight master"] = "{npc:5464}，在飞行管理员旁边",
 	-- {npc:5464} Watchmaster Sorigal · {quest:1395} Supplies for Nethergarde · {npc:5393} Quartermaster Lungertz
-	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "",
+	["{npc:5464}: {quest:1395}, handed in at {npc:5393} after the swamp (1-hour crate)"] = "在{npc:5464}处接取“{quest:1395}”，穿过沼泽后交给{npc:5393}（箱子限时1小时）",
 
 	-- Step 91: Dreaming Whelps
 	-- plural, as words: Dreaming Whelps = {npc:741} Dreaming Whelp
 	["Dreaming Whelps"] = "睡梦雏龙",
 	-- {npc:5476} Watcher Biggs · {npc:773} Krazek
 	-- plural, as words: Adolescent Whelps = {npc:740} Adolescent Whelp · Dreaming Whelps = {npc:741} Dreaming Whelp
-	["Adolescent Whelps (34-35) and Dreaming Whelps (35-36) flutter in the western swamp just south-west of {npc:5476}: gather ten Specks of Dream Dust for {npc:773}."] = "",
+	["Adolescent Whelps (34-35) and Dreaming Whelps (35-36) flutter in the western swamp just south-west of {npc:5476}: gather ten Specks of Dream Dust for {npc:773}."] = "沼泽西部、{npc:5476}西南不远处有翠绿幼龙（34-35级）和睡梦雏龙（35-36级）飞来飞去。击杀它们，为{npc:773}收集10份梦境之尘。",
 
 	-- Step 93: Misty Valley
 	["The scroll lies in the marsh north of Biggs. The Swampwalkers north of it can drop Khadgar's essays."] = "卷轴在比格斯北边的沼泽里。其北边的沼泽漫步者可能掉落卡德加的空间收敛研究笔记。",
@@ -483,7 +483,7 @@ return {
 	-- Step 97: Misty Reed Strand
 	-- {item:6146} Sundried Driftwood
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler · Monstrous Crawlers = {npc:1088} Monstrous Crawler
-	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and {item:6146} washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop."] = "",
+	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and {item:6146} washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop."] = "东海岸北端聚集着许多淤泥蟹（40-41级）。沿北段海滩从83.5,13.8向南走到90.9,27.4，沿途可捡到冲上岸的{item:6146}。\n小心！再往南的海岸上有巨型淤泥蟹（43-44级），等级比你高。留在北端收集蟹腿，再沿北段海滩绕一圈捡流木。",
 	-- {item:5938} Pristine Crawler Leg
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler
 	["{item:5938}, from the Silt Crawlers"] = "{item:5938}，来自淤泥蟹",
@@ -492,7 +492,7 @@ return {
 	-- {area:1438} Nethergarde Keep
 	["for {area:1438}, just south of the swamp"] = "交到{area:1438}，就在沼泽以南不远处",
 	-- {quest:94929} Deliver the Second Shipment · {npc:257558} Demar Brant · {zone:2548} Riverglades
-	["{quest:94929}: for {npc:257558} in {zone:2548} (keep it)"] = "",
+	["{quest:94929}: for {npc:257558} in {zone:2548} (keep it)"] = "先留着“{quest:94929}”，之后交给{zone:2548}的{npc:257558}",
 
 	-- Step 99: Into the Blasted Lands
 	-- {zone:1419} Blasted Lands
@@ -513,24 +513,24 @@ return {
 
 	-- Step 101: Fly to Refuge Pointe
 	-- {area:320} Refuge Pointe
-	["Fly to {area:320}"] = "",
+	["Fly to {area:320}"] = "飞往{area:320}",
 	-- {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {area:327} Faldir's Cove · {area:35} Booty Bay
-	["Fly north to {area:320} in {zone:1417} to sweep {area:327} mounted at level 41, then hearth back to {area:35}."] = "",
+	["Fly north to {area:320} in {zone:1417} to sweep {area:327} mounted at level 41, then hearth back to {area:35}."] = "向北飞到{zone:1417}的{area:320}，41级时骑上坐骑清完{area:327}的任务，再用炉石返回{area:35}。",
 	-- {area:1438} Nethergarde Keep
 	["{area:1438} flight master"] = "{area:1438}的飞行管理员",
 
 	-- Step 102: Faldir's Cove
 	-- {area:320} Refuge Pointe
-	["Head south-west from {area:320} along the coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "",
+	["Head south-west from {area:320} along the coast to the goblins' cove; Lolo keeps watch on the rocks above it."] = "从{area:320}沿海岸向西南前往地精的小海湾。哨兵鲁鲁在海湾上方的岩石上放哨。",
 
 	-- Step 103: Phizzlethorpe
 	["Phizzlethorpe"] = "菲兹索普教授",
-	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "",
+	["Escort the professor up the hill to the cave above the cove and guard him while he works. Two level 40 water elementals ambush him there, and they are immune to frost. Hold them at the cave mouth, away from him: if the fight happens inside the cave, he joins in instead of working and more elementals keep coming."] = "护送教授上山，前往海湾上方的洞穴，在他工作时保护他。两只40级的水元素会在那里伏击他，它们免疫冰霜伤害。把它们拦在洞口，别让它们靠近教授。如果在洞里打，教授就会停工参战，水元素也会不断刷新。",
 
 	-- Step 105: The Drowned Reef: kill these as you meet them
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}：沿途击杀以下目标",
-	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
+	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "两艘沉船在小海湾以西的海域。海图和航海日志在船内，宝石散落在沉船周围的海底。整个海湾都有刺脊纳迦（38-40级）游弋。\n小心！海图和航海日志都在船舱深处，留意呼吸条，搜完一艘先浮上水面换气，再去另一艘。喝瓶水下呼吸饮剂会轻松很多。",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "{npc:2595}：在水下",
 	-- {item:4492} Elven Gem
@@ -548,21 +548,21 @@ return {
 
 	-- Step 106: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
-	["For {npc:2487} in {area:35}, next via Hearthstone"] = "",
+	["For {npc:2487} in {area:35}, next via Hearthstone"] = "交给{area:35}的{npc:2487}，下一步就用炉石回去",
 
 	-- Step 107: Booty Bay: Dream Dust in the Swamp
 	-- {area:35} Booty Bay · {npc:773} Krazek · {item:11176} Dream Dust
-	["Hearth back to {area:35} (your Hearthstone is still bound here) to hand in {npc:773}'s {item:11176}."] = "",
+	["Hearth back to {area:35} (your Hearthstone is still bound here) to hand in {npc:773}'s {item:11176}."] = "用炉石返回{area:35}（炉石还绑在这里），把{item:11176}交给{npc:773}。",
 	-- {npc:773} Krazek · {area:2240} Mirage Raceway
-	["{npc:773}'s next errand returns to {area:2240}: leave it."] = "",
+	["{npc:773}'s next errand returns to {area:2240}: leave it."] = "{npc:773}的后续任务要回{area:2240}，先别接。",
 
 	-- Step 108: Booty Bay: Sunken Treasure
 	-- {area:35} Booty Bay · {quest:669} Sunken Treasure · {zone:1453} Stormwind
-	["Hearth back to {area:35} (your Hearthstone is still bound here) if you have not already, hand in Seahorn's {quest:669} upstairs, then fly to {zone:1453}."] = "",
+	["Hearth back to {area:35} (your Hearthstone is still bound here) if you have not already, hand in Seahorn's {quest:669} upstairs, then fly to {zone:1453}."] = "如果还没回{area:35}，就用炉石回去（炉石还绑在这里）。上楼找卡拉·海角交{quest:669}，然后飞往{zone:1453}。",
 	-- {npc:2487} Fleet Master Seahorn
 	["{npc:2487}, top floor"] = "{npc:2487}，顶楼",
 	-- {npc:2487} Fleet Master Seahorn · {npc:2610} Shakes O'Breen · {area:327} Faldir's Cove
-	["{npc:2487}: back to {npc:2610} in {area:327} (40-50/02-badlands, keep it)"] = "",
+	["{npc:2487}: back to {npc:2610} in {area:327} (40-50/02-badlands, keep it)"] = "在{npc:2487}处接取，按40–50级荒芜之地指南回到{area:327}时再交给{npc:2610}",
 
 	-- Step 109: Stormwind
 	-- {npc:5635} Falstad Wildhammer · {area:348} Aerie Peak
@@ -574,7 +574,7 @@ return {
 
 	-- Step 112: Roetten Stonehammer
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
-	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
+	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "{npc:5637}在{object:32356}旁的寻物公司大厅里。",
 
 	-- Step 114: Ironforge
 	-- {zone:1453} Stormwind

@@ -47,7 +47,8 @@ return {
 	-- Step 6: Horde Warbringer (30-39)
 	-- {npc:15350} Horde Warbringer · {quest:98887} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {area:321} Hammerfall · {zone:1459} Alterac Valley · {zone:2524} Darkspear Islands
 	["The {npc:15350} pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character ({quest:98887}), then 100 for every 3 more. One stands here at the {area:391}, beside the portal; others at Mor'shan in the north of the {zone:1413}, in {zone:1454}, {zone:1456} and the {zone:1458}, at {area:321} and by the {zone:1459} gate. You can carry at most 30 {zone:2524} marks."] = "",
-	["Darkspear Islands Marks of Honor: play games"] = "Ehrenabzeichen der Darkspear-Inseln: spiel Spiele",
+	-- {zone:2524} Darkspear Islands
+	["Queue for the {zone:2524} battleground: earn 3 Darkspear Islands Marks of Honor"] = "",
 
 	-- Step 7: Horde Warbringer (40-49)
 	-- {npc:15350} Horde Warbringer · {quest:98889} Conflict at Darkspear Islands · {area:391} Merchant Coast · {zone:1413} Barrens · {zone:1454} Orgrimmar · {zone:2524} Darkspear Islands
@@ -189,6 +190,7 @@ return {
 	["{npc:263569}: Exalted rewards"] = "{npc:263569}: Belohnungen bei Ehrfürchtig",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Darkspear Islands Marks of Honor: play games"] = "Ehrenabzeichen der Darkspear-Inseln: spiel Spiele",
 	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275273} (200) and a new first mark quest (150)."] = "Von Neutral bis Freundlich sind es 3000 Ruf. Forever hat nicht gesagt, wie viel ein Spiel von sich aus zahlt; sicher sind die 100 des Brigadegeneral für je 3 Abzeichen, was einem Sieg entspricht, also höchstens 30 Siege ab Neutral, noch ohne den eigenen Ruf der Spiele. Jede neue Stufengruppe (40, 50, 60) bringt einen neuen ersten Sieg für {npc:275273} (200) und eine neue erste Abzeichen-Quest (150).",
 	-- ["Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for {npc:275276} (200) and a new first mark quest (150)."] = "Von Neutral bis Freundlich sind es 3000 Ruf. Forever hat nicht gesagt, wie viel ein Spiel von sich aus zahlt; sicher sind die 100 des Kriegshetzer für je 3 Abzeichen, was einem Sieg entspricht, also höchstens 30 Siege ab Neutral, noch ohne den eigenen Ruf der Spiele. Jede neue Stufengruppe (40, 50, 60) bringt einen neuen ersten Sieg für {npc:275276} (200) und eine neue erste Abzeichen-Quest (150).",
 	-- ["Revered to Exalted is 21000 reputation, half the climb. Revered opens the weapons for levels 28, 38, 48 and 58: {item:271924} (two-handed axe), {item:271928} (dagger), {item:271936} and {item:271932} (off-hand), 1g44s to 37g15s."] = "Von Respektvoll bis Ehrfürchtig sind es 21000 Ruf, die Hälfte des Aufstiegs. Respektvoll öffnet die Waffen für die Stufen 28, 38, 48 und 58: {item:271924} (Zweihandaxt), {item:271928} (Dolch), {item:271936} und {item:271932} (Nebenhand), 1g44s bis 37g15s.",

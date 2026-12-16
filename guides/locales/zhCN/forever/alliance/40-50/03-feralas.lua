@@ -31,7 +31,7 @@ return {
 	-- {area:1116} Feathermoon Stronghold · {area:1120} Sardor Isle · {area:1108} Forgotten Coast · {npc:7880} Ginro Hearthkindle
 	["{area:1116} stands on {area:1120}, off the {area:1108}: the boat from the coast's dock crosses to it. {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{area:1116}位于{area:1108}近海的{area:1120}，可从海岸码头乘船前往。{npc:7880}在建筑楼上，从屋内上楼，箭头无法区分楼层。",
 	-- {npc:7941} Mardrack Greenwell
-	["{npc:7941}, by the vendor stall"] = "",
+	["{npc:7941}, by the vendor stall"] = "{npc:7941}在商贩的摊位旁",
 	-- {npc:3936} Shandris Feathermoon
 	["{npc:3936}, beside him"] = "{npc:3936}，在他旁边",
 	-- {npc:7877} Latronicus Moonspear
@@ -65,9 +65,9 @@ return {
 	-- Step 12: Hippogryph nests
 	["Hippogryph nests"] = "角鹰兽巢穴",
 	-- {area:2522} Ruins of Isildien · {item:8564} Hippogryph Egg · {area:976} Gadgetzan
-	["Ride south-east toward the {area:2522}: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one {item:8564} for the Egg-O-Matic in {area:976}; leave the Frayfeather hippogryphs (44-46) alone once you have it."] = "",
+	["Ride south-east toward the {area:2522}: the hippogryph nests sit on the hills around 56.6,75.9. Pick up one {item:8564} for the Egg-O-Matic in {area:976}; leave the Frayfeather hippogryphs (44-46) alone once you have it."] = "向东南前往{area:2522}，角鹰兽的巢就在56.6,75.9附近的山坡上。捡1枚{item:8564}，留给{area:976}的测蛋器。捡完就走，别再招惹乱羽角鹰兽（44-46级）。",
 	-- {item:8564} Hippogryph Egg · {area:976} Gadgetzan
-	["{item:8564}, for the Egg-O-Matic in {area:976}"] = "",
+	["{item:8564}, for the Egg-O-Matic in {area:976}"] = "捡取{item:8564}，留给{area:976}的测蛋器",
 
 	-- Step 13: Gordunni ogres
 	["Gordunni ogres"] = "戈杜尼食人魔",
@@ -80,11 +80,11 @@ return {
 
 	-- Step 15: Feathermoon Stronghold
 	-- {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold · {npc:7900} Angelas Moonbreeze · {npc:7880} Ginro Hearthkindle · {npc:7852} Pratt McGrubben
-	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "",
+	["Ride back to the {area:1108} and take the boat to {area:1116}. {npc:7900} stands beside {npc:7880}'s building; {npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. {npc:7852} is by the flight master, on the way out."] = "返回{area:1108}，乘船前往{area:1116}。{npc:7900}在{npc:7880}所在的楼旁，{npc:7880}本人在楼上。进屋上楼，导航箭头无法区分楼层。离开时会经过飞行管理员，{npc:7852}就在旁边。",
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}：在楼上",
 	-- {npc:7852} Pratt McGrubben · {npc:5296} Rage Scar Yeti
-	["{npc:7852}: {npc:5296} hides wait for the end of this guide, at 46+"] = "",
+	["{npc:7852}: {npc:5296} hides wait for the end of this guide, at 46+"] = "在{npc:7852}处接任务，等到本篇指南末尾、升到46级或以上再收集{npc:5296}的毛皮",
 
 	-- Step 16: Fly to Thalanaar
 	-- {area:489} Thalanaar
@@ -123,7 +123,7 @@ return {
 
 	-- Step 23: Thalanaar
 	-- {area:489} Thalanaar · {zone:1441} Thousand Needles · {zone:2652} Shen'dralas
-	["Ride north-east to {area:489} on the {zone:1441} border to hand in the parcel and learn the flight path if you arrived from {zone:2652}."] = "",
+	["Ride north-east to {area:489} on the {zone:1441} border to hand in the parcel and learn the flight path if you arrived from {zone:2652}."] = "向东北前往{zone:1441}交界处的{area:489}，交付包裹。如果你是从{zone:2652}过来的，记得开通这里的飞行点。",
 	-- {npc:4048} Falfindel Waywarder · {area:489} Thalanaar
 	["{npc:4048} walks around {area:489}: look inside the circle on the map"] = "{npc:4048}在{area:489}巡逻，请在地图标示的圆圈内寻找",
 
@@ -143,13 +143,13 @@ return {
 	["The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}, where the boat to Feathermoon leaves; its reward waits with {npc:7406} in {area:35}, on the {zone:1425} guide's {area:35} stop.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock."] = "机器人在{area:1105}北侧的小洞穴里，就在废墟西北不远处。护送它到{area:1108}的码头，去羽月要塞的船从那里出发。奖励找{npc:7406}领取，他在{area:35}，跟着{zone:1425}指南到{area:35}这一站时去找他。\n护送途中有三次伏击，机器人每次都会提前提醒。第一波是3只雪人，机器人刚出洞往上爬向大路时出现。第二波是3只猩猩，在沿悬崖的小路上出现。第三波约有4只豺狼人，其中一个会施法，在路线拐向码头处出现。",
 
 	-- Step 28: Fly to Feathermoon
-	["Fly to Feathermoon"] = "",
+	["Fly to Feathermoon"] = "飞往羽月要塞",
 
 	-- Step 29: Feathermoon Stronghold
 	-- {npc:7880} Ginro Hearthkindle
 	["{npc:7880} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:7880}在建筑楼上，从屋内上楼，箭头无法区分楼层。",
 	-- {npc:3936} Shandris Feathermoon · {quest:4267} Rise of the Silithid · {zone:1457} Darnassus
-	["{npc:3936}: {quest:4267}, for Tyrande in {zone:1457}"] = "",
+	["{npc:3936}: {quest:4267}, for Tyrande in {zone:1457}"] = "在{npc:3936}处接取“{quest:4267}”，到{zone:1457}交给泰兰德",
 
 	-- Step 30: Angelas Moonbreeze
 	-- {npc:7900} Angelas Moonbreeze · {area:1116} Feathermoon Stronghold · {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {zone:1446} Tanaris
@@ -161,13 +161,13 @@ return {
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "飞往{area:702}",
 	-- {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["Fly north to {area:702} and {zone:1457} for {npc:7764}' answer and Tyrande's hand-ins, then hearth straight back to {area:1116}."] = "",
+	["Fly north to {area:702} and {zone:1457} for {npc:7764}' answer and Tyrande's hand-ins, then hearth straight back to {area:1116}."] = "向北飞到{area:702}，为{npc:7764}寻找答案，再前往{zone:1457}向泰兰德交任务，然后直接用炉石返回{area:1116}。",
 
 	-- Step 32: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "飞往{area:442}",
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7764} Troyas Moonbreeze · {area:1116} Feathermoon Stronghold
-	["Fly north to {area:442} for the boat to {area:702} and {zone:1457} ({npc:7764}' answer and Tyrande's hand-ins), then hearth straight back to {area:1116}."] = "",
+	["Fly north to {area:442} for the boat to {area:702} and {zone:1457} ({npc:7764}' answer and Tyrande's hand-ins), then hearth straight back to {area:1116}."] = "向北飞到{area:442}，乘船前往{area:702}，为{npc:7764}寻找答案。再去{zone:1457}向泰兰德交任务，然后直接用炉石返回{area:1116}。",
 
 	-- Step 33: Teldrassil
 	-- {area:442} Auberdine · {area:702} Rut'theran Village · {npc:3838} Vesprystus
@@ -177,12 +177,12 @@ return {
 
 	-- Step 34: Rut'theran Village
 	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky
-	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "",
+	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart."] = "{npc:7907}就在{npc:7916}楼上。进屋上楼，导航箭头无法区分楼层。",
 	-- {npc:7916} Erelas Ambersky · {zone:1425} Hinterlands
-	["{npc:7916}: the feathers lie in the {zone:1425}, later"] = "",
+	["{npc:7916}: the feathers lie in the {zone:1425}, later"] = "在{npc:7916}处接任务，稍后到{zone:1425}收集羽毛",
 	["the book on her table"] = "她桌上的书",
 	-- {npc:7763} Curgle Cranklehop · {area:976} Gadgetzan
-	["{npc:7763} in {area:976}: keep it"] = "",
+	["{npc:7763} in {area:976}: keep it"] = "先留着，之后交给{area:976}的{npc:7763}",
 
 	-- Step 36: Temple of the Moon
 	["Temple of the Moon"] = "月神殿",
@@ -191,7 +191,7 @@ return {
 
 	-- Step 37: Sentinel Dalia Sunblade
 	-- {npc:8396} Sentinel Dalia Sunblade · {npc:239822} Commander Truesong · {area:3137} Talrendis Point · {zone:1447} Azshara
-	["{npc:8396} stands in the Temple of the Moon: her delivery goes to {npc:239822} at {area:3137} in {zone:1447}, on the next guide."] = "",
+	["{npc:8396} stands in the Temple of the Moon: her delivery goes to {npc:239822} at {area:3137} in {zone:1447}, on the next guide."] = "{npc:8396}在月神殿里。下一篇指南会带你去{zone:1447}的{area:3137}，到时再把她托你送的东西交给{npc:239822}。",
 
 	-- Step 41: Cenarion Enclave
 	-- {npc:3516} Arch Druid Fandral Staghelm
@@ -202,37 +202,37 @@ return {
 
 	-- Step 43: Cenarion Enclave
 	-- {zone:1449} Un'Goro Crater
-	["the soil comes from {zone:1449}, later"] = "",
+	["the soil comes from {zone:1449}, later"] = "稍后到{zone:1449}收集泥土",
 
 	-- Step 44: To Feathermoon Stronghold
 	-- {area:1116} Feathermoon Stronghold
-	["To {area:1116}"] = "",
+	["To {area:1116}"] = "前往{area:1116}",
 	-- {area:1116} Feathermoon Stronghold · {area:1121} Isle of Dread · {area:489} Thalanaar · {zone:1446} Tanaris
-	["Your Hearthstone is set at {area:1116}: hearth back to the inn for the {area:1121}, then fly east to {area:489} and {zone:1446}."] = "",
+	["Your Hearthstone is set at {area:1116}: hearth back to the inn for the {area:1121}, then fly east to {area:489} and {zone:1446}."] = "炉石已绑定在{area:1116}。先用炉石回旅店，去{area:1121}做任务，之后再向东飞往{area:489}和{zone:1446}。",
 
 	-- Step 45: Isle of Dread
 	-- {area:1120} Sardor Isle · {area:1121} Isle of Dread · {npc:8136} Lord Shalzaru
 	-- plural, as words: Hatecrest Serpent Guards = {npc:5333} Hatecrest Serpent Guard
 	-- was: ["Swim south from the island to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "从岛上向南游到{area:1121}。{npc:5333}和憎世巫师占据着那里；{npc:8136}（47级）在南端的洞穴里等候。先拉他的卫兵。"
-	["Swim south from {area:1120} to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "",
+	["Swim south from {area:1120} to the {area:1121}. Hatecrest Serpent Guards and Sorceresses hold it; {npc:8136} (level 47) waits in the cave at its south end. Pull his guards first."] = "从{area:1120}向南游到{area:1121}。岛上有憎世毒蛇守卫和憎世巫师把守，{npc:8136}（47级）在岛南端的洞穴里。先把他的守卫引出来打。",
 	-- {item:9248} Mysterious Relic
 	["{item:9248}; below ground"] = "{item:9248}：在地下",
 
 	-- Step 46: Feathermoon Stronghold
 	-- {area:1120} Sardor Isle · {npc:7877} Latronicus Moonspear · {npc:7878} Vestia Moonspear
-	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "",
+	["Swim back north to {area:1120}: {npc:7877} and {npc:7878} stand near the entrance."] = "向北游回{area:1120}，{npc:7877}和{npc:7878}就在入口附近。",
 
 	-- Step 47: Boat to Forgotten Coast
 	-- {area:1108} Forgotten Coast · {area:1115} Rage Scar Hold · {npc:7852} Pratt McGrubben
-	["Take the boat back to the {area:1108} and ride north-east to the outer western ridge of {area:1115} for {npc:7852}'s hides."] = "",
+	["Take the boat back to the {area:1108} and ride north-east to the outer western ridge of {area:1115} for {npc:7852}'s hides."] = "乘船返回{area:1108}，再向东北前往{area:1115}西侧外围的山脊，为{npc:7852}收集毛皮。",
 
 	-- Step 48: Rage Scar Hold
 	-- plural, as words: Rage Scar Yetis = {npc:5296} Rage Scar Yeti · Elder Rage Scars = {npc:5297} Elder Rage Scar
-	["Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell."] = "",
+	["Hunt the Rage Scar Yetis (46-47) on the outer western ridge around 52.4,29.7. Stay out of the deep eastern cave, where the Elder Rage Scars (48-49) dwell."] = "到西侧外围的山脊上，在52.4,29.7附近猎杀狂暴的怒痕雪人（46-47级）。别进东边的深洞，里面有老年怒痕雪人（48-49级）。",
 
 	-- Step 50: Pratt McGrubben
 	-- {npc:7852} Pratt McGrubben · {area:1120} Sardor Isle
-	["{npc:7852} stands right beside the flight master on {area:1120}."] = "",
+	["{npc:7852} stands right beside the flight master on {area:1120}."] = "{npc:7852}就在{area:1120}的飞行管理员身旁。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Boat to the {area:1108} and ride east across {zone:1444} to the Grimtotem camp north of the road. {npc:7956} waits outside it; free the Sprite Darters from the pen in the middle and keep {npc:7956} and at least six of them alive."] = "乘船前往{area:1108}，向东骑过{zone:1444}，到道路北边的恐怖图腾营地。{npc:7956}在营地外等候；解救中间围栏里的{npc:5278}，保证{npc:7956}和至少六只精灵龙存活。",

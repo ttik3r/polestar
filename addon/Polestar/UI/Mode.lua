@@ -1,4 +1,4 @@
--- Mode comparison cards (Full Mode vs Lite Mode): shared by first-launch
+-- Mode choice cards (Full Mode vs Lite Mode): shared by first-launch
 -- Install (UI/Welcome.lua) and Settings (Setup > General, Polestar_Options).
 -- Two side-by-side interactive cards (stacked on narrow widths) with a
 -- night-sky miniature art stage, radio indicator, status chip, tagline and a
@@ -28,7 +28,7 @@ Mode.SPECS = {
 			{ on = true, text = L["Quest automation and action/target buttons"] },
 			{ on = true, text = L["Spell rank, trainer, riding and rare alerts"] },
 			{ on = true, text = L["Gear advice, reward scoring and bag helpers"] },
-			{ on = true, text = L["Dynamic Questing, Lookup and Group Finder"] },
+			{ on = true, text = L["Lookup, Group Finder and Free mode"] },
 		},
 	},
 	{
@@ -39,7 +39,7 @@ Mode.SPECS = {
 		items = {
 			{ on = true, text = L["Routes, guide window and step list"] },
 			{ on = true, text = L["Arrow, real terrain pathing and map lines"] },
-			{ on = true, text = L["Dungeons, Attunements and guide map pins"] },
+			{ on = true, text = L["Dynamic Questing, Dungeons and Attunements"] },
 			{ on = false, text = L["No quest automation or action buttons"] },
 			{ on = false, text = L["No spell rank, trainer, riding or rare alerts"] },
 			{ on = false, text = L["No QoL, gear advice, Lookup or extras"] },
@@ -461,6 +461,9 @@ function Mode.Create(parent, opts)
 		return y
 	end
 
+	host:SetScript("OnShow", function(self)
+		if Theme.RetextOnce then Theme.RetextOnce(self) end
+	end)
 	W.Painter(host, function(self) self:Refresh() end)
 	return host
 end

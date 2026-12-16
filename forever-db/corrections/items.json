@@ -1162,5 +1162,23 @@
 			}
 		],
 		"note": "Rune Thread is sold by tailoring and leatherworking suppliers on Forever. The other vendors on its list (Edna Mullby, Helenia Olden and 23 more) never list it in players' recorded merchant windows, and Forever's world data has no such sale. The merged data still had these sales, which sent the Tailoring and Leatherworking guides' shopping steps to them (#4040)."
+	},
+	"769": {
+		"addDrops": {
+			"npc": [
+				255851
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recorded loot windows of Mature Paletusk (255851): 578 windows, 56 drops of Chunk of Boar Meat (769), trusted at 50% drop chance; Young Paletusk (258331) and Juvenile Paletusk (266862) have zero recorded drops of item 769"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#6241 (bron, 0.4.5.2): Paletusk Harvesting (95162) in Riverglades drops Chunk of Boar Meat (769) from Mature Paletusk (255851)"
+			}
+		],
+		"note": "Chunk of Boar Meat (769) also drops from Mature Paletusk (255851) in Riverglades for Paletusk Harvesting (95162). Without this drop in the source table, the step's target list fell back to global Chunk of Boar Meat droppers (Dire Mottled Boar, Longsnout, Mountain Boar) (#6241)."
 	}
 }

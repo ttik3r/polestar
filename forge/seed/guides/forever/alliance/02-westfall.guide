@@ -457,7 +457,8 @@ step Tram to Ironforge
 step Shaman training
   only Shaman
   zone Ironforge
-  tip Head to Stormwind. It has no shaman trainer: take the Deeprun Tram from the Dwarven District to Ironforge, train with Eldrun Stormbreaker, then ride the tram back for the boat.
+  tip Head to Stormwind. It has no shaman trainer: take the Deeprun Tram from the Dwarven District to Ironforge, learn the Ironforge flight path from Gryth Thurden in the Great Forge, train with Eldrun Stormbreaker, then ride the tram back for the boat.
+  getfp "Ironforge" npc 1573                  -- Gryth Thurden, in the Great Forge
   train class
 
 step Tram to Ironforge
@@ -472,7 +473,8 @@ step Thom Filch and Afadra Dunwall
   when dungeon "The Hall of Thanes"
   when level>=14.7
   zone Ironforge
-  tip For your Hall of Thanes run: Thom Filch and Afadra Dunwall stand a few steps apart on the city's west side, west of the High Seat. The hall's door is a short walk further west.
+  tip For your Hall of Thanes run: learn the Ironforge flight path from Gryth Thurden in the Great Forge on the way across town. Thom Filch and Afadra Dunwall stand a few steps apart on the city's west side, west of the High Seat. The hall's door is a short walk further west.
+  getfp "Ironforge" npc 1573                  -- Gryth Thurden, in the Great Forge
   accept 96403                        -- Thom Filch
   accept 96394                        -- Afadra Dunwall
 

@@ -390,7 +390,7 @@ step A Watchful Eye
   accept 248
 
 step Looking Further
-  tip West to the intact watch tower beside Stonewatch Keep: climb it and leave the Glyph in the empty jar at the top.
+  tip West to the intact watch tower beside Stonewatch Keep to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully.
   turnin 248
 
 step Stonewatch Keep

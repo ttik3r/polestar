@@ -314,9 +314,11 @@ end)
 -- The profession guides' materials and those of the guides in the tabs (their steps are in), worked out again when
 -- either changes.
 local tracked
+local tabSet, tabN, unsettled = {}, -1, false -- the guides open in the tabs when `tracked` was made; a tab's guide had no steps yet
 function Materials.Tracked()
 	if tracked then return tracked end
 	tracked = {}
+	unsettled = false
 	local G, E = ns.Guides, ns.Engine
 	local tabs = E and E.TabIds and E.TabIds() or {}
 	for _, h in ipairs(G and G.List and G.List() or {}) do
@@ -324,12 +326,33 @@ function Materials.Tracked()
 		local steps = def and rawget(def, "steps")
 		if steps then
 			for item in pairs(itemsOf(steps)) do tracked[item] = true end
+		elseif def and tabs[h.id] then
+			unsettled = true
 		end
 	end
 	return tracked
 end
 ns.On("GUIDES_REGISTERED", function() tracked = nil end)
-ns.On("TABS_CHANGED", function() tracked = nil end)
+-- TABS_CHANGED comes after every goal tick too (each kill): only a change in which guides are open (their tab
+-- sequence does not matter) changes what is tracked (walking every registered guide for it cost ~12 ms a call). A tab
+-- guide whose steps were not there yet is looked at again at the next one. A guide replaced in place (new steps:
+-- Guides.Replace, GUIDE_REPLACED) is worked out again whether it is open or not.
+ns.On("TABS_CHANGED", function(list)
+	local n = type(list) == "table" and #list or 0
+	local same = not unsettled and n == tabN
+	if same then
+		for i = 1, n do
+			if not tabSet[list[i].guideId] then same = false break end
+		end
+	end
+	if same then return end
+	tracked, tabN = nil, n
+	for id in pairs(tabSet) do tabSet[id] = nil end
+	for i = 1, n do tabSet[list[i].guideId] = true end
+end)
+ns.On("GUIDE_REPLACED", function() tracked = nil end)
+-- An imported guide saved again under its id (Import.Save): new steps, the same tabs.
+ns.On("PACKS_CHANGED", function() tracked = nil end)
 
 local bankOpen = false
 
@@ -675,15 +698,25 @@ end
 -- The running guide's materials to buy, the earliest section first: { { guide, guideTitle, section, item, name,
 -- toBuy, need, have, price, info } }, from Engine.MaterialRows: each still to get whose way is Buy.
 function Materials.BuyRows()
-	local out = {}
+	local out, byItem = {}, {}
 	local E = ns.Engine
 	local g = E and E.GetGuide and E.GetGuide()
 	if not (g and E.MaterialRows) or Materials.SelfFound() then return out end
 	for _, sec in ipairs(E.MaterialRows()) do
 		for _, row in ipairs(sec.items) do
 			if row.way == "buy" and row.toGet > 0 then
-				out[#out + 1] = { guide = g.id, guideTitle = g.title, section = sec.title, item = row.item, name = row.name, toBuy = row.toGet,
-					need = row.need, have = row.held, price = row.price, info = row.info }
+				-- MaterialRows already divides held stock among sections. Search once for
+				-- the whole shortage, priced against the available stacks in order.
+				local e = byItem[row.item]
+				if e then
+					e.section = e.section .. ", " .. sec.title
+					e.toBuy, e.need, e.have = e.toBuy + row.toGet, e.need + row.need, e.have + row.held
+					e.price, e.info = Materials.Price(row.item, e.toBuy)
+				else
+					e = { guide = g.id, guideTitle = g.title, section = sec.title, item = row.item, name = row.name, toBuy = row.toGet,
+						need = row.need, have = row.held, price = row.price, info = row.info }
+					out[#out + 1], byItem[row.item] = e, e
+				end
 			end
 		end
 	end
@@ -904,7 +937,7 @@ function send(item, count, resent)
 	token = token + 1
 	local mine = token
 	failed[item] = nil
-	searching[item] = count
+	searching = { [item] = count }
 	pending = { item = item, count = count, resent = resent, browse = ns.GamepadUI(), token = mine }
 	ns.After(Materials.SEARCH_TIMEOUT, function()
 		if not (pending and pending.token == mine) then return end
@@ -934,30 +967,32 @@ end
 
 -- The listings of our search's item came.
 local function answered(item)
+	-- Claim the count before settle can send a second search for this very item.
+	local want, mine = searching[item], token
+	if want then searching[item] = nil end
 	if pending and not pending.browse and pending.item == item then settle() end
+	return want, mine
 end
 
 -- A stackable's listings (COMMODITY_SEARCH_RESULTS_UPDATED): priced per unit, cheapest first; then the count to buy
 -- of a search Polestar opened, through the window's own quantity event (its buy panel and its list both take it).
 ns.RegisterEvent("COMMODITY_SEARCH_RESULTS_UPDATED", function(_, item)
 	item = Compat.Readable(item)
-	answered(item)
+	local want, mine = answered(item)
 	local AH = C_AuctionHouse
-	if type(item) ~= "number" or not AH or not (searching[item] or Materials.Tracked()[item]) then return end
+	if type(item) ~= "number" or not AH or not (want or Materials.Tracked()[item]) then return end
 	local rows = {}
 	for i = 1, Compat.Readable(AH.GetNumCommoditySearchResults(item)) or 0 do
 		local r = AH.GetCommoditySearchResultInfo(item, i)
 		if type(r) == "table" then rows[#rows + 1] = { price = r.unitPrice, quantity = r.quantity } end
 	end
 	Materials.NoteSearch(item, rows)
-	local want = searching[item]
 	if not want then return end
-	searching[item] = nil
 	local F, M = AuctionHouseFrame, AuctionHouseFrameMixin
 	local event = M and M.Event and M.Event.CommoditiesQuantitySelectionChanged
 	if event and F and F.TriggerEvent then
 		ns.After(0, function()
-			if not ns.GamepadUI() and nativeSearch() then F:TriggerEvent(event, want) end
+			if mine == token and not ns.GamepadUI() and nativeSearch() then F:TriggerEvent(event, want) end
 		end)
 	end
 end)
@@ -965,10 +1000,9 @@ end)
 -- Another item's listings (ITEM_SEARCH_RESULTS_UPDATED: a pattern, gear): each listing's buyout over its count.
 ns.RegisterEvent("ITEM_SEARCH_RESULTS_UPDATED", function(_, key)
 	local item = type(key) == "table" and Compat.Readable(key.itemID) or nil
-	answered(item)
+	local want = answered(item)
 	local AH = C_AuctionHouse
-	if type(item) ~= "number" or not AH or not (searching[item] or Materials.Tracked()[item]) then return end
-	searching[item] = nil
+	if type(item) ~= "number" or not AH or not (want or Materials.Tracked()[item]) then return end
 	local rows = {}
 	for i = 1, Compat.Readable(AH.GetNumItemSearchResults(key)) or 0 do
 		local r = AH.GetItemSearchResultInfo(key, i)
@@ -1015,6 +1049,7 @@ ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_SYSTEM_READY", function()
 end)
 
 ns.RegisterEvent("AUCTION_HOUSE_CLOSED", function()
+	token = token + 1
 	searching, keyWait, pending, waiting, failed = {}, nil, nil, nil, {}
 	changed()
 end)

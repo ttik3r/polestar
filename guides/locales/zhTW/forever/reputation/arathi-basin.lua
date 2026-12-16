@@ -21,9 +21,13 @@ return {
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "{npc:15351}：三枚徽記，100",
 
-	-- Step 2: Arathi Basin
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
 	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:14984}，三枚交給准將。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "突襲礦洞旗幟",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "突襲{area:3422}旗幟",
@@ -48,7 +52,8 @@ return {
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "60級且友善時，{npc:14983}要求你的隊伍同時佔領四座基地：200聲望，僅一次。它會解鎖崇拜階段的{quest:8115}。",
-	["four bases held at once"] = "同時佔領四座基地",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "阿拉索聯軍到尊敬",
@@ -80,7 +85,8 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "崇拜時，{npc:14983}要求你的隊伍同時佔領全部五座基地。獎勵200聲望和{item:20132}，這是獲得它的唯一途徑。",
-	["all five bases held at once"] = "同時佔領全部五座基地",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
@@ -90,7 +96,7 @@ return {
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "{npc:15350}：三枚徽記，100",
 
-	-- Step 12: Arathi Basin
+	-- Step 12: Arathi Basin (battleground)
 	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
 	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:15022}，三枚交給戰爭使者。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。",
 	["Assault the Stables banner"] = "突襲獸欄旗幟",
@@ -151,6 +157,8 @@ return {
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15350} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "繼續打{zone:1461}。在「作戰召集：{zone:1461}」週末，各主城的{npc:15350}會收取三枚阿拉希盆地榮譽獎章，換取額外聲望。",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15351} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "繼續打{zone:1461}。在「作戰召集：{zone:1461}」週末，各主城的{npc:15351}會收取三枚阿拉希盆地榮譽獎章，換取額外聲望。",
 	-- ["Keep playing {zone:1461}; wins with many bases held pay the most."] = "繼續打{zone:1461}；佔領很多基地的勝利給的聲望最多。",
+	-- ["all five bases held at once"] = "同時佔領全部五座基地",
+	-- ["four bases held at once"] = "同時佔領四座基地",
 	-- ["{faction:509} fights for {zone:1461} from {area:320}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:509}從{area:320}為{zone:1461}而戰。他們的聲望來自戰場：你的隊伍收集的資源會給每個人聲望，所以佔領越多基地、越久，聲望就越多。在任何戰場軍官處排隊。Forever的傳承外交官天賦可提高聲望獲取。",
 	-- ["{faction:510} fight for {zone:1461} from {area:321}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:510}從{area:321}為{zone:1461}而戰。他們的聲望來自戰場：你的隊伍收集的資源會給每個人聲望，所以佔領越多基地、越久，聲望就越多。在任何戰場軍官處排隊。Forever的傳承外交官天賦可提高聲望獲取。",
 	-- ["{npc:14983}'s The Battle for {zone:1461}! (assault every base) and Control Four Bases / Control Five Bases are one-time quests; {npc:14984} beside him takes Arathi Resource Crates."] = "{npc:14983}的「{zone:1461}之戰！」（突襲每座基地）以及「控制四座基地」/「控制五座基地」是一次性任務；他旁邊的{npc:14984}收取阿拉希資源箱。",

@@ -12,11 +12,11 @@ return {
 
 	-- Step 1: Prerequisite: The Horn of Xelthos
 	-- {quest:78307} The Horn of Xelthos
-	["Prerequisite: {quest:78307}"] = "",
+	["Prerequisite: {quest:78307}"] = "前置任务：“{quest:78307}”",
 	-- {quest:78307} The Horn of Xelthos · {object:410369} Dead Drop · {area:204} Pyrewood Village
-	["C's second job only unlocks after you finish {quest:78307} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78307}\" class guide first."] = "",
+	["C's second job only unlocks after you finish {quest:78307} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78307}\" class guide first."] = "完成“{quest:78307}”并在{area:204}附近的{object:410369}交还报酬任务后，才能接到“C”的第二份委托。请先打开“{quest:78307}”职业指南。",
 	-- {quest:78307} The Horn of Xelthos
-	["Finish {quest:78307} first"] = "",
+	["Finish {quest:78307} first"] = "先完成“{quest:78307}”",
 
 	-- Step 2: C's dead drop
 	["C's dead drop"] = "C的秘密投递点",

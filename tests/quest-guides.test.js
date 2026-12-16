@@ -373,3 +373,42 @@ emit({
 	assert.match(out.reapplied[2], sapphire, 'detail title mark re-applied when setting turns back on');
 	assert.equal(out.hoverShownOn, true, 'detail title hover frame shows again when setting turns back on');
 });
+
+test('enabling qol.questGuides after login installs hooks, builds the index, and redraws quest log marks and tooltips (#6423)', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua', 'stub_questlog.lua'],
+		saved: { Polestar: 'PolestarDB = { schema = 1, settings = { qol = { questGuides = false } } }' },
+		before: `
+local ql = stub.questlog
+ql.quests[100] = { title = "Pre-quest", level = 10 }
+ql.log = { 100 }`,
+		addons: [{ name: 'Polestar', files: FILES }],
+		script: `${GUIDES}
+stub.login()
+local ql = stub.questlog
+-- Quest log rendered while qol.questGuides was off at login.
+QuestLogQuests_Update()
+local btn
+for b in QuestScrollFrame.titleFramePool:EnumerateActive() do btn = b end
+btn.Text:SetWidth(800) -- stub GetNumLines measures raw escape length
+local before = btn and btn.Text:GetText() or ""
+
+-- Turn qol.questGuides on after login: hooks install, index builds asynchronously, and marks redraw.
+Polestar.Set("qol.questGuides", true)
+for _ = 1, 10 do stub.advance(0.05) end
+local after = btn and btn.Text:GetText() or ""
+
+-- Hovering the quest log row now adds the guide-membership tooltip lines.
+GameTooltip:SetOwner(btn, "ANCHOR_RIGHT")
+GameTooltip:SetText("Pre-quest")
+QuestMapLogTitleButton_OnEnter(btn)
+local tipLines = {}
+for i, l in ipairs(GameTooltip.lines or {}) do tipLines[i] = l end
+
+emit({ before = before, after = after, tipLines = tipLines })`,
+	}).emitted;
+
+	assert.doesNotMatch(out.before, /\|T/, 'no mark while qol.questGuides is off');
+	assert.match(out.after, /\|T[^|]*guides/, 'quest log row redraws with book mark once enabled and indexed');
+	assert.ok(out.tipLines.some((l) => /Early Zone/.test(l)), `quest log tooltip lists the guide: ${JSON.stringify(out.tipLines)}`);
+});

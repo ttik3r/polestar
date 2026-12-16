@@ -181,7 +181,7 @@ return {
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop · Adult Plainstriders = {npc:2956} Adult Plainstrider · Elder Plainstriders = {npc:2957} Elder Plainstrider · Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
 	["Prairie Wolves, Wiry Swoops and Adult Plainstriders roam the plains around the village; the plains just south of it, toward the well, hold them without the Elder Plainstriders (8-9) and Prairie Wolf Alphas (9-10) that roam farther out."] = "草原狼、{npc:2969}和{npc:2956}在村子周围的平原上游荡；村子正南边通往水井的平原上也有它们，且没有外围游荡的{npc:2957}（8-9级）和{npc:2960}（9-10级）。",
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop
-	["Wiry Swoops south-east of the village"] = "",
+	["Wiry Swoops south-east of the village"] = "消瘦的猛鹫，在村子东南边",
 	-- {object:2910} Well Stone
 	["{object:2910}, 170 yd east"] = "{object:2910}，东边170码",
 
@@ -216,13 +216,13 @@ return {
 	-- Step 41: Dwarven Digging
 	-- {area:222} Bloodhoof Village · {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["Head west from {area:222} to the {area:404}: the dwarves (level 7-9) carry the Prospector's Picks."] = "",
+	["Head west from {area:222} to the {area:404}: the dwarves (level 7-9) carry the Prospector's Picks."] = "从{area:222}向西前往{area:404}，那里的矮人（7-9级）会掉落勘察员的锄头。",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703}，在挖掘场的熔炉旁",
 
 	-- Step 42: Sharing the Land
 	-- {area:818} Palemane Rock · {npc:272203} Perith Stormhoof
-	["South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out."] = "",
+	["South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out."] = "白鬃豺狼人（5-8级）占据着挖掘场南边的{area:818}。{npc:272203}被关在他们的营地里，带他出来。",
 	-- {npc:2950} Palemane Skinner · {area:16677} Bristleback Retreat
 	["{npc:2950} walks around {area:16677}: look inside the circle on the map"] = "{npc:2950}在{area:16677}附近巡逻，请在地图标出的圆圈内寻找",
 	-- {npc:2951} Palemane Poacher
@@ -294,7 +294,7 @@ return {
 	-- {npc:2995} Tal · {npc:3057} Cairne Bloodhoof
 	["Ride a lift up to the mesas. {npc:2995} keeps the wind riders on the central rise; {npc:3057} stands in the great tent there."] = "乘升降梯上到台地。{npc:2995}在中央台地照看双足飞龙；{npc:3057}站在那里的大帐篷里。",
 	-- {npc:3057} Cairne Bloodhoof · {npc:3058} Arra'chea · {zone:1456} Thunder Bluff
-	["{npc:3057}: {npc:3058} roams the plains east of {zone:1456}"] = "",
+	["{npc:3057}: {npc:3058} roams the plains east of {zone:1456}"] = "{npc:3057}：{npc:3058}在{zone:1456}东边的平原上游荡",
 
 	-- Step 58: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
@@ -347,7 +347,7 @@ return {
 
 	-- Step 73: Arra'chea
 	-- {npc:3058} Arra'chea · {zone:1456} Thunder Bluff · {area:225} Red Rocks
-	["{npc:3058} (level 11), a black kodo, roams the plains east of {zone:1456} between {area:225} and the cliffs: kill him for his horn before heading back up the lift."] = "",
+	["{npc:3058} (level 11), a black kodo, roams the plains east of {zone:1456} between {area:225} and the cliffs: kill him for his horn before heading back up the lift."] = "{npc:3058}（11级）是一头黑色科多兽，在{zone:1456}东边、{area:225}与悬崖之间的平原上游荡。先击杀它取角，再乘升降梯上去。",
 
 	-- Step 74: Clarice Foster
 	-- {npc:5543} Clarice Foster · {area:2197} Pools of Vision · {area:1640} Spirit Rise
@@ -357,7 +357,7 @@ return {
 
 	-- Step 75: Eyahn Eagletalon
 	-- {npc:3057} Cairne Bloodhoof
-	["{npc:3057}, in the great tent nearby"] = "",
+	["{npc:3057}, in the great tent nearby"] = "{npc:3057}，在附近的大帐篷里",
 
 	-- Step 76: Elder Rise
 	-- {npc:5769} Arch Druid Hamuul Runetotem · {npc:3448} Tonga Runetotem

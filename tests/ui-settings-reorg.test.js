@@ -135,6 +135,8 @@ const REFS = [
 	'trackers > Travel > Journey: nav.journeySteps',
 	'trackers > Party panel > Party panel: party.panel',
 	'qualityoflife > Travel > Hearth and travel: nav.nearbyMenu',
+	'qualityoflife > Travel > Flights: qol.flightHighlight',
+	'qualityoflife > Travel > Flights: qol.flightAutoTake',
 	'guide > Automation > Guides: behavior.trainReminder',
 	'alerts > Heads-up card > Card: dungeons.headsUp',
 ];
@@ -155,6 +157,7 @@ const DROPPED = [
 	'about >  > Install: update.card',
 ];
 const SEARCHED = {
+	'openmap flightmap': 'qol.flightHighlight',
 	'who it targets': 'qol.targetPlate',
 	'flash taskbar': 'nav.alertFlash',
 	'hide with guide': 'nav.hideArrowWithGuide',

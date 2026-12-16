@@ -2333,6 +2333,53 @@ fn a_click_that_needs_an_item_the_bags_lack_is_no_line_until_the_item_is_there_1
 	assert_eq!(run_remains(false), vec![all.clone(), all.clone(), all]);
 }
 
+// #6458 (Donkeyman, Marla's Last Wish): when a step has a `use` goal before an `interact` goal on the same quest
+// objective (use Samuel's Remains before clicking Marla's Grave), While you're here must hold back the click until the
+// item is in the bags, even though `use` puts the item in `idx.uses[q]`.
+#[test]
+fn a_click_after_a_use_on_the_same_objective_waits_for_the_item_6458() {
+	let guide = r#"
+Polestar.RegisterGuide({
+	id = "test/marla", pack = "test", title = "Marla", minLevel = 1, maxLevel = 10,
+	steps = {
+		{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 60, y = 60 } } },
+		{ title = "The farm", goals = { { t = "collect", item = 90001, itemName = "Samuel's Remains", map = 1429, x = 70, y = 70 } } },
+		{ title = "Marla's Grave", goals = {
+			{ t = "use", quest = 9100, title = "A Last Wish", item = 90001, itemName = "Samuel's Remains", oi = 1, map = 1429, x = 47.6, y = 45.5 },
+			{ t = "interact", quest = 9100, title = "A Last Wish", object = 90002, objName = "Marla's Grave", oi = 1, map = 1429, x = 47.6, y = 45.5 },
+		} },
+		{ title = "The clam", goals = {
+			{ t = "interact", quest = 9102, title = "A Clam", object = 90004, objName = "A Clam Bed", oi = 1, map = 1429, x = 47.5, y = 45.3 },
+			{ t = "use", quest = 9102, title = "A Clam", item = 90005, itemName = "A Clam", oi = 1, map = 1429, x = 47.5, y = 45.3 },
+		} },
+	},
+})
+"#;
+	let db = format!("{}{REMAINS_DB}", forge_addontest::questdb::ADD_RECORDS_LUA);
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}{REMAINS_WORLD}"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Quests/QuestDB.lua"])],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/marla" }"#.into())],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			guide,
+			HELPERS,
+			&db,
+			"stub.login()",
+			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
+			r#"Polestar.Set("behavior.whileHereRadius", 60); stub.advance(0.6)"#,
+			REMAINS_SCRIPT,
+		]
+		.join("\n"),
+		..Default::default()
+	});
+	// Without Samuel's Remains: only the clam bed shows (interact before use still works); Marla's Grave waits.
+	// With Samuel's Remains: Marla's Grave's click goal (3:2) shows; removing the item hides it again.
+	assert_eq!(out, vec![json!("4:1:work:1"), json!("3:2:work:1 4:1:work:1"), json!("4:1:work:1")]);
+}
+
 // #2330 (HumiD, Goblin Sponsorship): Cozzle's footlocker opens only with Cozzle's Key, which the same step takes from
 // Foreman Cozzle first; While you're here offered the footlocker's blueprints on their own. The step collects the key
 // for no quest, and the quest database names it among the items the quest uses without asking for them: the step
@@ -2389,6 +2436,40 @@ fn a_chest_s_loot_whose_quest_needs_a_key_the_bags_lack_is_no_line_until_the_key
 		..Default::default()
 	});
 	assert_eq!(out, vec![json!("3:2:work:1"), json!("2:2:work:1 3:2:work:1")], "the blueprints wait for the key; the Tricksters never wait");
+}
+
+// #6466 (Meta): While you're here must not suggest collecting the filled item when the same step's earlier
+// non-optional `use` goal is unfinished / missing its item.
+#[test]
+fn a_collect_after_an_unfinished_use_goal_on_the_same_step_waits_for_the_use_6466() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}w.onQuest(9105, {{ 1 }}, \"The Sacred Flame\")\n"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/phial" }"#.into())],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			r#"Polestar.RegisterGuide({
+				id = "test/phial", pack = "test", title = "Phial", minLevel = 1, maxLevel = 60,
+				steps = {
+					{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 60, y = 60 } } },
+					{ title = "Ashenvale Moonwell", goals = {
+						{ t = "use", item = 90011, itemName = "Etched Phial", quest = 9105, oi = 1, map = 1429, x = 47.6, y = 45.1 },
+						{ t = "collect", item = 90012, itemName = "Filled Etched Phial", quest = 9105, count = 1, map = 1429, x = 47.6, y = 45.1 },
+					} },
+				},
+			})"#,
+			HELPERS,
+			"stub.login()",
+			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
+			r#"Polestar.Set("behavior.whileHereRadius", 60); stub.advance(0.6)"#,
+			"emit(cands())\nw.addItem(90011, 1); flush()\nemit(cands())",
+		]
+		.join("\n"),
+		..Default::default()
+	});
+	assert_eq!(out, vec![json!(""), json!("2:1:work:1")]);
 }
 
 // An objective that ticks (#2537): the evaluation's frame holds the evaluation and what it announces; the While-here

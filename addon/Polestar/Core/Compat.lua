@@ -9,6 +9,14 @@ local ADDON, ns = ...
 local Compat = {}
 ns.Compat = Compat
 
+-- Which kinds of fact something has asked for so far: money, faction
+-- (reputation), explored, achievement, and xp (the Engine's own reads). The
+-- Engine weighs the guide again after a frequent event (PLAYER_MONEY,
+-- UPDATE_FACTION, ...) only once a fact of its kind has been read: before
+-- that nothing stands on it, and the first read finds it as it is.
+local reads = {}
+Compat.reads = reads
+
 -- Era map frames, filled by Polestar.RegisterMapFrames (Core/Guides.lua).
 ns.MapFrames = ns.MapFrames or { era = {} }
 
@@ -201,6 +209,7 @@ end
 
 -- The character's money in copper (0 when the client cannot say).
 function Compat.GetMoney()
+	reads.money = true
 	return readable(GetMoney and GetMoney()) or 0
 end
 
@@ -1015,6 +1024,13 @@ function Compat.GetItemCount(itemID, includeBank)
 	return n
 end
 
+-- Dalaran's western grate opens for either faction with the Dalaran Sewer Key
+-- (Heart of Disruption). A key in the bank cannot open it. Both the Codex
+-- and dungeon guides choose the door when asked, as the key can come and go.
+function Compat.UseAllianceEntrance(key)
+	return Compat.GetPlayerFaction() == "Alliance" and (key ~= "city-of-dalaran" or Compat.GetItemCount(277507) == 0)
+end
+
 -- Whether any answer read so far (above) reads differently now; each one is
 -- kept as it reads now. Asked once for each bag change (BAG_UPDATE_DELAYED).
 function Compat.ItemsChanged()
@@ -1794,6 +1810,7 @@ end
 -- standingID (1 Hated .. 8 Exalted), value, barMin, barMax, name; nil for a
 -- faction the character has no data for.
 function Compat.GetFactionStanding(factionID)
+	reads.faction = true
 	if not factionID then return nil end
 	if C_Reputation and C_Reputation.GetFactionDataByID then
 		local d = C_Reputation.GetFactionDataByID(factionID)
@@ -1810,6 +1827,7 @@ end
 
 -- Whether the map area at (x, y) in live-frame percent is discovered.
 function Compat.IsAreaExploredAt(uiMapID, x, y)
+	reads.explored = true
 	local M = C_MapExplorationInfo
 	if not (M and M.GetExploredAreaIDsAtPosition and uiMapID and x and y) then return nil end
 	local ids = M.GetExploredAreaIDsAtPosition(uiMapID, vec(x / 100, y / 100))
@@ -1834,6 +1852,7 @@ end
 -- Achievements, including Forever's Legacy Challenges (achievements under
 -- the hood, read the same way by Blizzard_LegacySystem).
 function Compat.GetAchievement(id)
+	reads.achievement = true
 	if not (id and GetAchievementInfo) then return nil end
 	-- Completed counts only when this character earned it (the 13th return),
 	-- as Forever's Legacy UI does; account-wide completion is not enough.

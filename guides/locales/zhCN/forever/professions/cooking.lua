@@ -23,7 +23,7 @@ return {
 	-- {item:2678} Mild Spices
 	["Buy 55 {item:2678}"] = "购买 55 份{item:2678}",
 	-- plural, as words: Herb Baked Eggs = {item:6888} Herb Baked Egg
-	["For 55 Herb Baked Eggs."] = "用于制作 55 份香草烤蛋。",
+	["For 55 Herb Baked Eggs."] = "用于制作 55 份草药烘蛋。",
 
 	-- Step 4: Get 55 Chunks of Boar Meat
 	["Get 55 Chunks of Boar Meat"] = "获取 55 块野猪肉",
@@ -44,11 +44,11 @@ return {
 	-- {item:2672} Stringy Wolf Meat
 	["Get 55 {item:2672}"] = "获取 55 块{item:2672}",
 	-- plural, as words: Charred Wolf Meats = {spell:2538} Charred Wolf Meat
-	["For 55 Charred Wolf Meats."] = "用于制作 55 份焦狼肉。",
+	["For 55 Charred Wolf Meats."] = "用于制作 55 份烧烤狼肉。",
 
 	-- Step 9: Cook 55 Charred Wolf Meats until 50
 	-- plural, as words: Charred Wolf Meats = {spell:2538} Charred Wolf Meat
-	["Cook 55 Charred Wolf Meats until 50"] = "制作 55 份焦狼肉至 50",
+	["Cook 55 Charred Wolf Meats until 50"] = "制作 55 份烧烤狼肉至 50",
 	["Tirisfal's darkhounds drop the meat."] = "提瑞斯法林地的暗色猎犬会掉落这种肉。",
 
 	-- Step 11: Get 55 Small Eggs
@@ -57,7 +57,7 @@ return {
 
 	-- Step 13: Cook 55 Herb Baked Eggs until 50
 	-- plural, as words: Herb Baked Eggs = {item:6888} Herb Baked Egg
-	["Cook 55 Herb Baked Eggs until 50"] = "制作 55 份香草烤蛋至 50",
+	["Cook 55 Herb Baked Eggs until 50"] = "制作 55 份草药烘蛋至 50",
 	-- {zone:1438} Teldrassil
 	["{zone:1438}'s owls drop the eggs."] = "{zone:1438}的猫头鹰会掉落这种蛋。",
 
@@ -99,25 +99,25 @@ return {
 	-- {item:2692} Hot Spices
 	["Buy 20 {item:2692}"] = "购买 20 份{item:2692}",
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
-	["For 20 Big Bear Steaks."] = "用于制作 20 份大熊排。",
+	["For 20 Big Bear Steaks."] = "用于制作 20 份大块的熊排。",
 
 	-- Step 23: Buy 55 Shiny Red Apples
 	-- plural, as words: Shiny Red Apples = {item:4536} Shiny Red Apple
-	["Buy 55 Shiny Red Apples"] = "购买 55 个红苹果",
+	["Buy 55 Shiny Red Apples"] = "购买 55 个新鲜的红苹果",
 	-- plural, as words: Strider Stews = {item:5477} Strider Stew
-	["For 55 Strider Stews."] = "用于制作 55 份陆行鸟炖肉。",
+	["For 55 Strider Stews."] = "用于制作 55 份炖陆行鸟。",
 
 	-- Step 24: Buy 55 Hot Spices
 	-- {item:2692} Hot Spices
 	["Buy 55 {item:2692}"] = "购买 55 份{item:2692}",
 	-- plural, as words: Crispy Lizard Tails = {item:5479} Crispy Lizard Tail
-	["For 55 Crispy Lizard Tails."] = "用于制作 55 份香脆蜥蜴尾。",
+	["For 55 Crispy Lizard Tails."] = "用于制作 55 份脆炸蜥蜴尾。",
 
 	-- Step 25: Get 55 Coyote Meat
 	-- {item:2673} Coyote Meat
 	["Get 55 {item:2673}"] = "获取 55 块{item:2673}",
 	-- plural, as words: Coyote Steaks = {spell:2541} Coyote Steak
-	["For 55 Coyote Steaks."] = "用于制作 55 份郊狼肉排。",
+	["For 55 Coyote Steaks."] = "用于制作 55 份山狗肉排。",
 
 	-- Step 26: Learn Coyote Steak
 	-- {spell:2541} Coyote Steak
@@ -125,7 +125,7 @@ return {
 
 	-- Step 28: Cook 55 Coyote Steaks until 100
 	-- plural, as words: Coyote Steaks = {spell:2541} Coyote Steak
-	["Cook 55 Coyote Steaks until 100"] = "制作 55 份郊狼肉排至 100",
+	["Cook 55 Coyote Steaks until 100"] = "制作 55 份山狗肉排至 100",
 	-- {zone:1436} Westfall
 	["{zone:1436}'s coyotes drop the meat."] = "{zone:1436}的郊狼会掉落这种肉。",
 
@@ -147,9 +147,9 @@ return {
 	-- {item:3730} Big Bear Meat
 	["Get 20 {item:3730}"] = "获取 20 块{item:3730}",
 
-	-- Step 36: Buy Recipe: Big Bear Steak · Ulthaan or Super-Seller 680
-	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan · {npc:12246} Super-Seller 680
-	["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "购买{item:3734} · {npc:3960} 或{npc:12246}",
+	-- Step 36: Buy Recipe: Big Bear Steak · Ulthaan
+	-- {item:3734} Recipe: Big Bear Steak · {npc:3960} Ulthaan
+	["Buy {item:3734} · {npc:3960}"] = "",
 
 	-- Step 37: Use Recipe: Big Bear Steak
 	-- {item:3734} Recipe: Big Bear Steak
@@ -159,7 +159,7 @@ return {
 
 	-- Step 39: Cook 20 Big Bear Steaks until 150
 	-- plural, as words: Big Bear Steaks = {spell:3397} Big Bear Steak
-	["Cook 20 Big Bear Steaks until 150"] = "制作 20 份大熊排至 150",
+	["Cook 20 Big Bear Steaks until 150"] = "制作 20 份大块的熊排至 150",
 	-- {zone:1440} Ashenvale
 	["{zone:1440}'s bears drop the meat."] = "{zone:1440}的熊会掉落这种肉。",
 
@@ -179,13 +179,13 @@ return {
 
 	-- Step 45: Cook 55 Strider Stews until 100
 	-- plural, as words: Strider Stews = {item:5477} Strider Stew
-	["Cook 55 Strider Stews until 100"] = "制作 55 份陆行鸟炖肉至 100",
+	["Cook 55 Strider Stews until 100"] = "制作 55 份炖陆行鸟至 100",
 	-- {zone:1413} The Barrens
 	["{zone:1413}' plainstriders drop the meat."] = "{zone:1413}的平原陆行鸟会掉落这种肉。",
 
 	-- Step 47: Get 55 Thunder Lizard Tails
 	-- plural, as words: Thunder Lizard Tails = {item:5470} Thunder Lizard Tail
-	["Get 55 Thunder Lizard Tails"] = "获取 55 条雷霆蜥蜴尾巴",
+	["Get 55 Thunder Lizard Tails"] = "获取 55 条雷霆蜥蜴的尾巴",
 
 	-- Step 48: Buy Recipe: Crispy Lizard Tail · Tari'qa
 	-- {item:5488} Recipe: Crispy Lizard Tail · {npc:3482} Tari'qa
@@ -199,7 +199,7 @@ return {
 
 	-- Step 51: Cook 55 Crispy Lizard Tails until 150
 	-- plural, as words: Crispy Lizard Tails = {item:5479} Crispy Lizard Tail
-	["Cook 55 Crispy Lizard Tails until 150"] = "制作 55 份香脆蜥蜴尾至 150",
+	["Cook 55 Crispy Lizard Tails until 150"] = "制作 55 份脆炸蜥蜴尾至 150",
 	-- {zone:1413} The Barrens
 	["{zone:1413}' thunder lizards drop the tails."] = "{zone:1413}的雷霆蜥蜴会掉落尾巴。",
 
@@ -269,12 +269,12 @@ return {
 	-- {item:2692} Hot Spices
 	["Buy 83 {item:2692}"] = "购买 83 份{item:2692}",
 	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet · Roast Raptors = {item:12210} Roast Raptor
-	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "用于制作 28 份美味煎蛋卷和 55 份烤迅猛龙。",
+	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "用于制作 28 份美味煎蛋卷和 55 份烤迅猛龙肉。",
 
 	-- Step 68: Buy 83 Hot Spices
 	-- {spell:3398} Hot Lion Chops
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 28 {spell:3398} and 55 Roast Raptors."] = "用于制作 28 份{spell:3398} 和 55 份烤迅猛龙。",
+	["For 28 {spell:3398} and 55 Roast Raptors."] = "用于制作 28 份{spell:3398} 和 55 份烤迅猛龙肉。",
 
 	-- Step 69: Get 28 Raptor Eggs
 	-- plural, as words: Raptor Eggs = {item:3685} Raptor Egg
@@ -300,7 +300,7 @@ return {
 
 	-- Step 74: Buy 28 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 28 {item:2692}"] = "",
+	["Buy 28 {item:2692}"] = "购买{item:2692} ×28",
 	-- {spell:3398} Hot Lion Chops
 	["For 28 {spell:3398}."] = "用于制作 28 份{spell:3398}。",
 
@@ -308,9 +308,9 @@ return {
 	-- {item:3731} Lion Meat
 	["Get 28 {item:3731}"] = "获取 28 块{item:3731}",
 
-	-- Step 76: Buy Recipe: Hot Lion Chops · Zargh or Vendor-Tron 1000
-	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh · {npc:12245} Vendor-Tron 1000
-	["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "购买{item:3735} · {npc:3489} 或{npc:12245}",
+	-- Step 76: Buy Recipe: Hot Lion Chops · Zargh
+	-- {item:3735} Recipe: Hot Lion Chops · {npc:3489} Zargh
+	["Buy {item:3735} · {npc:3489}"] = "",
 
 	-- Step 77: Use Recipe: Hot Lion Chops
 	-- {item:3735} Recipe: Hot Lion Chops
@@ -331,13 +331,13 @@ return {
 	-- Step 81: Get 55 Raptor Fleshes
 	["Get 55 Raptor Fleshes"] = "获取 55 份迅猛龙肉",
 
-	-- Step 82: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
-	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "购买{item:12228} · {npc:2810}、{npc:4897}、{npc:734} 或{npc:12245}",
+	-- Step 82: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
+	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth
+	["Buy {item:12228} · {npc:2810}, {npc:4897} or {npc:734}"] = "",
 
-	-- Step 83: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
-	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "购买{item:12228} · {npc:2821}、{npc:4879}、{npc:1148} 或{npc:12245}",
+	-- Step 83: Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist
+	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist
+	["Buy {item:12228} · {npc:2821}, {npc:4879} or {npc:1148}"] = "",
 
 	-- Step 84: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
@@ -402,7 +402,7 @@ return {
 	-- {item:3713} Soothing Spices
 	["Buy 227 {item:3713}"] = "购买 227 份{item:3713}",
 	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak · Monster Omelets = {item:12218} Monster Omelet
-	["For 55 Tender Wolf Steaks and 86 Monster Omelets."] = "用于制作 55 份嫩狼肉排和 86 份怪物煎蛋卷。",
+	["For 55 Tender Wolf Steaks and 86 Monster Omelets."] = "用于制作 55 份嫩狼肉排和 86 份超级煎蛋卷。",
 
 	-- Step 106: Get 55 Tender Wolf Meat
 	-- {item:12208} Tender Wolf Meat
@@ -432,13 +432,13 @@ return {
 
 	-- Step 112: Buy 172 Soothing Spices
 	-- {item:3713} Soothing Spices
-	["Buy 172 {item:3713}"] = "",
+	["Buy 172 {item:3713}"] = "购买{item:3713} ×172",
 	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
-	["For 86 Monster Omelets."] = "用于制作 86 份怪物煎蛋卷。",
+	["For 86 Monster Omelets."] = "用于制作 86 份超级煎蛋卷。",
 
 	-- Step 113: Get 86 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 86 Giant Eggs"] = "获取 86 个巨型蛋",
+	["Get 86 Giant Eggs"] = "获取 86 个巨蛋",
 
 	-- Step 114: Buy Recipe: Monster Omelet · Malygen or Himmik
 	-- {item:16110} Recipe: Monster Omelet · {npc:2803} Malygen · {npc:11187} Himmik
@@ -456,7 +456,7 @@ return {
 
 	-- Step 118: Cook 86 Monster Omelets until 300
 	-- plural, as words: Monster Omelets = {item:12218} Monster Omelet
-	["Cook 86 Monster Omelets until 300"] = "制作 86 份怪物煎蛋卷 至 300",
+	["Cook 86 Monster Omelets until 300"] = "制作 86 份超级煎蛋卷 至 300",
 	-- {zone:1425} Hinterlands
 	["{zone:1425} owlbeasts and rocs drop the eggs."] = "{zone:1425}的枭兽和大鹏会掉落这种蛋。",
 
@@ -512,6 +512,10 @@ return {
 	-- ["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "专家级{skill:185}由{area:976}（{zone:1446}）的{npc:8125}教授。{zone:1454}的烹饪训练师会指引你前往；需要技能225和等级35级。",
 	-- ["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "专家级{skill:185}由{area:976}（{zone:1446}）的{npc:8125}教授。{zone:1455}的烹饪训练师会指引你前往；需要技能225和等级35级。",
 	-- ["Buy and read {item:16072} (Expert {skill:185})"] = "购买并阅读{item:16072}（高级{skill:185}）",
+	-- ["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "购买{item:12228} · {npc:2810}、{npc:4897}、{npc:734} 或{npc:12245}",
+	-- ["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "购买{item:12228} · {npc:2821}、{npc:4879}、{npc:1148} 或{npc:12245}",
+	-- ["Buy {item:3734} · {npc:3960} or {npc:12246}"] = "购买{item:3734} · {npc:3960} 或{npc:12246}",
+	-- ["Buy {item:3735} · {npc:3489} or {npc:12245}"] = "购买{item:3735} · {npc:3489} 或{npc:12245}",
 	-- ["Catch about 50 {item:6291} here by fishing (see the {skill:356} guide)."] = "在这里钓约50条{item:6291}（参见{skill:356}指南）。",
 	-- ["Catch about 68 {item:6361} here by fishing (see the {skill:356} guide)."] = "在这里钓约68条{item:6361}（参见{skill:356}指南）。",
 	-- ["Coyote (54%), {npc:833} (51%) in {zone:1436}, or wherever the arrow points"] = "{zone:1436}的山狗（54%）、{npc:833}（51%），或箭头指向的其他地点",

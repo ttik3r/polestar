@@ -181,16 +181,18 @@ function Maps.BuildTravelPins(o)
 	end
 	local bind = o.bind and lower(o.bind)
 	for _, inn in ipairs(data.inns or {}) do
-		local bound = false
-		if bind then
-			for _, n in ipairs(inn.names or {}) do
-				if lower(n) == bind then bound = true end
+		if Maps.Allowed(inn.faction, faction) then
+			local bound = false
+			if bind then
+				for _, n in ipairs(inn.names or {}) do
+					if lower(n) == bind then bound = true end
+				end
 			end
+			-- The inn the Hearthstone is bound to: larger, in the success colour, circled.
+			local p = pinAt(inn, "map:inn", bound and 16 or 12, color(bound and "success" or "npc"), innTooltip(inn, bound), bound and 2 or 0)
+			p.ring, p.bound = bound and color("success") or nil, bound
+			inns[#inns + 1] = p
 		end
-		-- The inn the Hearthstone is bound to: larger, in the success colour, circled.
-		local p = pinAt(inn, "map:inn", bound and 16 or 12, color(bound and "success" or "npc"), innTooltip(inn, bound), bound and 2 or 0)
-		p.ring, p.bound = bound and color("success") or nil, bound
-		inns[#inns + 1] = p
 	end
 	return taxi, docks, inns
 end
@@ -272,6 +274,8 @@ local function wornChanged()
 	end
 	return moved
 end
+
+ns.On("PLAYER_FACTION_CHANGED", queue)
 
 ns.OnLogin(function()
 	local T = ns.Theme

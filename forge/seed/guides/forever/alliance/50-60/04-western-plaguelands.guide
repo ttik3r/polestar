@@ -746,7 +746,7 @@ step Felnok Steelspring: Chillwind Horns
 
 step Everlook: Shroud of the Winter Wilds
   zone Winterspring
-  tip Bind your Hearthstone at Innkeeper Vizzie for the Everlook and Mount Hyjal sweeps ahead, and take Shroud of the Winter Wilds from Evie Whirlbrew before heading east and south.
+  tip Bind your Hearthstone at Innkeeper Vizzie for the Everlook and Mount Hyjal sweeps ahead, and take Shroud of the Winter Wilds from Evie Whirlbrew before heading east and south — it rewards three Potions of Winterspring Shrouding to get past the elite demons in Darkwhisper Gorge on your way into Mount Hyjal.
   sethome "Everlook" npc 11118        -- Innkeeper Vizzie
   accept 92859 "Shroud of the Winter Wilds" -- Evie Whirlbrew
 
@@ -820,6 +820,7 @@ step Winterspring Owls
 
 step Everlook hand-ins
   zone Winterspring
+  tip Keep the Potions of Winterspring Shrouding Evie Whirlbrew gives you — you will drink one at the mouth of Darkwhisper Gorge to ride past the elite demons into Mount Hyjal.
   turnin 92859 "Shroud of the Winter Wilds" -- Evie Whirlbrew
 
 step Felnok Steelspring: Chillwind Horns hand-in
@@ -899,6 +900,7 @@ step Kernda: Winterfall totem
 
 step Gorn One Eye: Timbermaw Reinforcements
   when onquest 86798
+  when rep "Timbermaw Hold" Neutral
   zone Felwood
   tip Step into Timbermaw Hold from Winterspring: hand Rageroar's letter to Gorn One Eye and pick up Chieftain Bloodmaw for Felpaw Village just outside the Felwood mouth.
   turnin 86798                        -- Gorn One Eye
@@ -907,15 +909,22 @@ step Gorn One Eye: Timbermaw Reinforcements
 step Gorn One Eye: Chieftain Bloodmaw
   when turnedin 86798
   when available 87346
+  when rep "Timbermaw Hold" Neutral
   zone Felwood
   accept 87346                        -- Gorn One Eye: catch-up if 86798 was handed in before this guide
 
-step Deadwood Cauldron and Chieftain Bloodmaw
-  when onquest 5084,87346
+step Deadwood Cauldron
+  when onquest 5084
   zone Felwood
-  tip Step out into Felpaw Village: touch the Deadwood Cauldron for Mystery Goo and slay Chieftain Bloodmaw (55-56) at the north end of the village, then hand his basher back to Gorn One Eye.
+  tip Step out into Felpaw Village and touch the Deadwood Cauldron for Mystery Goo.
   turnin 5084                         -- Deadwood Cauldron
   accept 5085                         -- Mystery Goo: right back through the tunnel to Donova
+
+step Chieftain Bloodmaw
+  when onquest 87346
+  when rep "Timbermaw Hold" Neutral
+  zone Felwood
+  tip Slay Chieftain Bloodmaw (55-56) at the north end of Felpaw Village, then hand his basher back to Gorn One Eye inside Timbermaw Hold.
   collect 236631 quest 87346.1 @62.75,7.74 map 1448 -- Bloodmaw's Basher
   turnin 87346                        -- Gorn One Eye, inside Timbermaw Hold
 
@@ -957,6 +966,7 @@ step Shadow Hold: Rakaiah
   when onquest 5204
   zone Felwood
   tip Ride back through Timbermaw Hold into Felwood and south into Shadow Hold: kill Rakaiah (56) beside Trey Lightforge's remains before continuing into the deepest chamber. Clear nearby cultists first.
+  goto 35.12,60.09 map 1448 "Shadow Hold"
   kill 9518 quest 5204.1 @38.3,50.5 map 1448 -- Rakaiah, below ground
   turnin 5204                         -- Remains of Trey Lightforge, below ground
   accept 5385

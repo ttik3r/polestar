@@ -15,7 +15,7 @@ return {
 	["What the chain asks, so you can plan: about 30 quests from {zone:1446} to {area:254}. The first part is solo ({area:976}, the {zone:1428}, {zone:1451}, {zone:1452}, the {zone:1423}). Then come runs of {area:2279}, {area:2577}, {area:1584}, Lower and Upper Blackrock Spire and {area:2057}, {npc:270451} in the {zone:1428}, two bosses your class's brazier calls, {npc:16042}, and elites in the open world: that part needs a group, and the guide asks before each quest of it. {npc:230319} stands in the {object:171709}, King Magni's throne room."] = "任务链概览，便于你规划：从 {zone:1446} 到 {area:254}，约30个任务。第一部分可单人完成（{area:976}、{zone:1428}、{zone:1451}、{zone:1452}、{zone:1423}）。之后要刷 {area:2279}、{area:2577}、{area:1584}、黑石塔下层和上层以及 {area:2057}，在 {zone:1428} 击败 {npc:270451}，打两个由你职业火盆召唤的首领、{npc:16042}，以及野外的精英：这部分需要小队，指南会在其中每个任务前询问你。{npc:230319} 位于 {object:171709}，即麦格尼国王的王座大厅。",
 	-- {item:16006} Delicate Arcanite Converter · {item:16203} Greater Eternal Essence · {item:13423} Stonescale Oil · {item:9061} Goblin Rocket Fuel · {item:12810} Enchanted Leather · {item:14342} Mooncloth · {item:13512} Flask of Supreme Power · {item:21939} Fel Elemental Rod · {item:22014} Hallowed Brazier · {faction:529} Argent Dawn
 	-- plural, as words: Dark Iron Bars = {item:11371} Dark Iron Bar · Cured Rugged Hides = {item:15407} Cured Rugged Hide · Dark Runes = {item:20520} Dark Rune · Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Before you start, gather what can be bought or crafted, so you never ride back for it: a {item:16006} (engineers make it), 4 {item:16203}, 10 {item:13423} (alchemists make it), a stack of {item:9061}, 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342}, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a {item:13512}. Gold: 20, then 40, then 40 for the {item:21939}, and about 120-133 for the {item:22014}, which needs Honored with the {faction:529}."] = "开始之前，先备齐能买到或制作的材料，免得来回跑：1个{item:16006}（工程师制作）、4个{item:16203}、10个{item:13423}（炼金师制作）、一组{item:9061}、3块黑铁锭、20个{item:12810}、3个{item:14342}、4张熟化硬甲皮、4个黑暗符文、8个大块闪光碎片和1个{item:13512}。金币：先20，再40，{item:21939}需要40，{item:22014}约需120-133，且要求{faction:529}声望达到尊敬。",
+	["Before you start, gather what can be bought or crafted, so you never ride back for it: a {item:16006} (engineers make it), 4 {item:16203}, 10 {item:13423} (alchemists make it), a stack of {item:9061}, 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342}, 4 Cured Rugged Hides, 4 Dark Runes, 8 Large Brilliant Shards and a {item:13512}. Gold: 20, then 40, then 40 for the {item:21939}, and about 120-133 for the {item:22014}, which needs Honored with the {faction:529}."] = "开始之前，先备齐能买到或制作的材料，免得来回跑：1个{item:16006}（工程师制作）、4个{item:16203}、10个{item:13423}（炼金师制作）、一组{item:9061}、3块黑铁锭、20张{item:12810}、3块{item:14342}、4块熟化毛皮、4个黑暗符文、8个大块魔光碎片和1个{item:13512}。金币：先20，再40，{item:21939}需要40，{item:22014}约需120-133，且要求{faction:529}声望达到尊敬。",
 	["Your eight Beaststalker Armor pieces are handed in along the way (bracers first, then belt and gloves, then boots, legs and shoulders, then helm and chest): bank spares, a hand-in takes the one in your bags. Where a hand-in offers a choice of pieces, each is cut for a different spec: take the one you play."] = "你的八件野兽追猎者护甲会在途中陆续交出（先是护腕，然后腰带和手套，再是靴子、腿甲和护肩，最后头盔和胸甲）：备用的存进银行，交任务时会拿走背包里的那件。若交还时可从几件中选择，每件针对不同专精：选你所玩的那件。",
 
 	-- Step 2: Mokvar
@@ -24,14 +24,14 @@ return {
 
 	-- Step 3: Winterspring Blood Samples
 	-- plural, as words: Winterspring Blood Samples = {item:21928} Winterspring Blood Sample
-	["Winterspring Blood Samples"] = "冬泉谷血液样本",
+	["Winterspring Blood Samples"] = "冬泉谷血样",
 	-- {zone:1452} Winterspring · {area:2255} Everlook
 	-- plural, as words: Frostsaber Stalkers = {npc:7432} Frostsaber Stalker · Rabid Shardtooths = {npc:7446} Rabid Shardtooth
 	["The Frostsabers and Shardtooth bears of northern {zone:1452}, north of {area:2255}, drop the samples (level 53-60, not elite: at 58 leave the level 60 Frostsaber Stalkers, Pride Watchers and Rabid Shardtooths alone). Fly to {area:2255}."] = "{zone:1452} 北部、{area:2255} 以北的霜刃豹和碎齿熊会掉落样本（53-60级，非精英：58级时别惹60级的霜刃捕食者、狮群守望者和疯狂的碎齿熊）。飞往 {area:2255}。",
 
 	-- Step 4: Silithus Venom Samples
 	-- plural, as words: Silithus Venom Samples = {item:22381} Silithus Venom Sample
-	["Silithus Venom Samples"] = "希利苏斯毒液样本",
+	["Silithus Venom Samples"] = "希利苏斯毒液样品",
 	-- {area:3425} Cenarion Hold
 	-- plural, as words: Sand Skitterers = {npc:11738} Sand Skitterer · Rock Stalkers = {npc:11739} Rock Stalker
 	["The Stonelash scorpids, Sand Skitterers and Rock Stalkers of Silithus drop the samples (level 54-59, not elite). Fly to {area:3425}."] = "希利苏斯的石鞭蝎、掠沙蜘蛛和石行蜘蛛会掉落样本（54-59级，非精英）。飞往 {area:3425}。",
@@ -113,14 +113,16 @@ return {
 	["{npc:16031}, in the Baron's room"] = "{npc:16031}，在男爵的房间",
 	["she gives you her locket"] = "她会把她的项链盒交给你",
 
-	-- Step 21: Lhara
+	-- Step 21: Enchanted Leather
 	-- {quest:8947} Anthion's Strange Request · {item:12810} Enchanted Leather · {npc:14846} Lhara · {zone:1429} Elwynn Forest · {zone:1412} Mulgore
 	["{quest:8947} takes 20 {item:12810}. Enchanters make it and the auction house has it; {npc:14846} sells it at the Darkmoon Faire, which stands in {zone:1429} or {zone:1412} in turn: go to the one where it is now."] = "{quest:8947}需要20个{item:12810}。附魔师可以制作，拍卖行也有；暗月马戏团的{npc:14846}出售它，马戏团轮流驻扎在{zone:1429}和{zone:1412}：去它现在所在的地方。",
+	-- {item:12810} Enchanted Leather · {npc:14846} Lhara
+	["{item:12810} ({npc:14846}, Darkmoon Faire)"] = "",
 
 	-- Step 23: Anthion Harmon: Anthion's Strange Request
 	-- {item:12810} Enchanted Leather · {item:14342} Mooncloth · {npc:14846} Lhara
 	-- plural, as words: Dark Iron Bars = {item:11371} Dark Iron Bar · Cured Rugged Hides = {item:15407} Cured Rugged Hide
-	["Back at the bridge (Ghost Revealer again). His Strange Request is the cloth and leather on your shopping list: 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342} and 4 Cured Rugged Hides; {npc:14846} at the Darkmoon Faire sells {item:12810}."] = "回到桥边（再次使用幽灵显形器）。他的“奇怪的请求”就是你购物清单上的布料和皮革：3块黑铁锭、20个{item:12810}、3个{item:14342}和4张熟化硬甲皮；暗月马戏团的{npc:14846}出售{item:12810}。",
+	["Back at the bridge (Ghost Revealer again). His Strange Request is the cloth and leather on your shopping list: 3 Dark Iron Bars, 20 {item:12810}, 3 {item:14342} and 4 Cured Rugged Hides; {npc:14846} at the Darkmoon Faire sells {item:12810}."] = "回到桥边（再次使用幽灵显形器）。他的“奇怪的请求”就是你购物清单上的布料和皮革：3块黑铁锭、20张{item:12810}、3块{item:14342}和4块熟化毛皮；暗月马戏团的{npc:14846}出售{item:12810}。",
 
 	-- Step 24: Anthion's Old Friend
 	-- {npc:16016} Anthion Harmon · {item:21986} Banner of Provocation · {npc:16032} Falrin Treeshaper
@@ -141,7 +143,7 @@ return {
 	-- Step 28: The Instigator's Enchantment
 	-- {npc:16032} Falrin Treeshaper · {item:22224} Jeering Spectre's Essence · {npc:11496} Immol'thar · {area:2057} Scholomance · {item:13704} Skeleton Key
 	-- plural, as words: Eldreth Seethers = {npc:11469} Eldreth Seether · Dark Runes = {item:20520} Dark Rune · Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["{npc:16032} wants a {item:22224} (the Eldreth ghosts of Dire Maul West, best the Eldreth Seethers, and the invisible spectres around {npc:11496}'s prison), 4 Dark Runes (the necromancers and summoners of {area:2057}, whose gate opens to a {item:13704}: one in the group is enough; or the auction house) and 8 Large Brilliant Shards (enchanters, or the auction house)."] = "{npc:16032} 需要一个 {item:22224}（厄运之槌西区的艾德雷斯幽灵掉落，最好打艾德雷斯怨魂，以及 {npc:11496} 牢笼周围的隐形幽灵），4 个黑暗符文（{area:2057} 的通灵师和召唤师掉落，其大门需用 {item:13704} 打开：小队中有一人持有即可；或去拍卖行买）和 8 个大块闪光碎片（找附魔师，或去拍卖行买）。",
+	["{npc:16032} wants a {item:22224} (the Eldreth ghosts of Dire Maul West, best the Eldreth Seethers, and the invisible spectres around {npc:11496}'s prison), 4 Dark Runes (the necromancers and summoners of {area:2057}, whose gate opens to a {item:13704}: one in the group is enough; or the auction house) and 8 Large Brilliant Shards (enchanters, or the auction house)."] = "{npc:16032} 需要一个 {item:22224}（厄运之槌西区的艾德雷斯幽灵掉落，最好打艾德雷斯怨魂，以及 {npc:11496} 牢笼周围的隐形幽灵），4 个黑暗符文（{area:2057} 的通灵师和召唤师掉落，其大门需用 {item:13704} 打开：小队中有一人持有即可；或去拍卖行买）和 8 个大块魔光碎片（找附魔师，或去拍卖行买）。",
 
 	-- Step 29: The Challenge
 	-- {npc:16032} Falrin Treeshaper · {item:21986} Banner of Provocation · {area:1584} Blackrock Depths

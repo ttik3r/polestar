@@ -2998,22 +2998,6 @@
    ]
   },
   {
-   "id": "qol.trainerPanel",
-   "kind": "toggle",
-   "label": "Class trainer panel",
-   "at": [
-    "Quality of Life > Leveling > Trainers"
-   ]
-  },
-  {
-   "id": "qol.trainerSaveRiding",
-   "kind": "toggle",
-   "label": "Set aside gold for riding",
-   "at": [
-    "Quality of Life > Leveling > Trainers"
-   ]
-  },
-  {
    "id": "trackers.dungeon.style",
    "kind": "dropdown",
    "label": "Style",

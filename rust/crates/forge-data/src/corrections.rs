@@ -527,7 +527,7 @@ pub const KINDS: [&str; 14] = [
 	"other",
 ];
 
-const QUEST_FIELDS: [&str; 35] = [
+const QUEST_FIELDS: [&str; 37] = [
 	"title",
 	"level",
 	"minLevel",
@@ -547,9 +547,12 @@ const QUEST_FIELDS: [&str; 35] = [
 	"objectiveText",
 	"zone",
 	"xp",
+	// The skill line and rank it needs (the Codex's `l<line>,<rank>`: Lookup's pick-up guides check it, #2752).
 	"skill",
-	// The profession rank it needs (the Codex's `l<line>,<rank>`: Lookup's pick-up guides check it, #2752).
 	"skillLevel",
+	// The spell it needs (Weaponsmith 9787 for 5305-5307) and spells that bar taking it (competing masteries, #5921).
+	"reqSpell",
+	"exclSpells",
 	"minRep",
 	"event",
 	"escort",
@@ -874,9 +877,14 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 		for (k, v) in set.entries() {
 			let a = format!("{at}.set.{k}");
 			match &*k {
-				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "event" | "limit" | "area" => {
+				"races" | "classes" | "xp" | "level" | "minLevel" | "zone" | "skill" | "skillLevel" | "reqSpell" | "event" | "limit" | "area" => {
 					if !(v.is_nullish() || v.as_num().is_some_and(|n| n >= 0.0 && n.fract() == 0.0)) {
 						ck.err(&a, format!("{} must be a whole number or null", show(&v)));
+					}
+				}
+				"exclSpells" => {
+					if !(v.is_nullish() || (v.is_arr() && v.items().iter().all(|x| x.as_num().is_some_and(|n| n > 0.0 && n.fract() == 0.0)))) {
+						ck.err(&a, "exclSpells is a list of whole spell IDs or null");
 					}
 				}
 				"kind" => {
@@ -2458,6 +2466,14 @@ mod tests {
 		let src = r#""source": { "kind": "tdb", "ref": "quest_template_addon" }, "note": "the lower rank""#;
 		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "skillLevel": 200 }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
 		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "skillLevel": "200" }}, {src} }}, "11": {{ "set": {{ "skillLevel": 2.5 }}, {src} }} }} }}"#)), None, None);
+		assert_eq!(bad.len(), 2, "{bad:?}");
+	}
+
+	#[test]
+	fn quest_spell_gates_are_whole_numbers_5921() {
+		let src = r#""source": { "kind": "recording", "ref": "players' recordings" }, "note": "weaponsmith gate""#;
+		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "reqSpell": 9787, "exclSpells": [17039, 17040] }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
+		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "reqSpell": "9787", "exclSpells": [0, 2.5] }}, {src} }} }} }}"#)), None, None);
 		assert_eq!(bad.len(), 2, "{bad:?}");
 	}
 

@@ -710,13 +710,20 @@ step Kim'jael and Legashi satyrs
   kill 6201 quest 86746.2 @52.1,19.1 map 1447
   kill 6202 quest 86746.3 @51.3,17.5 map 1447
 
-step Ekkal: Report to Rageroar
+step Ekkal: The Legashi Threat
   zone Azshara
-  tip Back south-west to Ekkal to hand in his satyrs and pick up Report to Rageroar for Ursolan.
+  tip Back south-west to Ekkal to hand in his satyrs.
   turnin 86746
+
+step Ekkal: Report to Rageroar
+  when rep "Timbermaw Hold" Neutral
+  when turnedin 86746
+  zone Azshara
+  tip Once you are Neutral with Timbermaw Hold, Ekkal offers Report to Rageroar for Ursolan.
   accept 86752                        -- Ekkal
 
 step Ursolan
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride north-east up the road to the furbolg camp at Ursolan: take Encroaching Corruption from Furze and speak with Elder Bramblesnap just north-west of him.
   accept 86799                        -- Furze
@@ -725,12 +732,14 @@ step Ursolan
 
 step Gatekeeper Rageroar
   when onquest 86752
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   turnin 86752                        -- Gatekeeper Rageroar, beside Elder Bramblesnap
   accept 86791                        -- Gatekeeper Rageroar: Korsa at Legashi Stronghold
 
 step Legashi Encampment
   when onquest 86804
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride east to the Legashi Cauldron in the satyr camp: kill nearby Legashi satyrs (51-54) for the Firewater Recipe, then gather a Fel Mote beside the cauldron.
   turnin 86804                        -- Legashi Cauldron
@@ -742,6 +751,7 @@ step Legashi Encampment
 
 step Legashi Encampment: Satyrweed
   when onquest 86926
+  when rep "Timbermaw Hold" Neutral
   loop
   zone Azshara
   tip Gather five Satyrweed along the northern and eastern side of the camp, well clear of the Blackmaw Thrall (55-57, elite) patrolling to the west.
@@ -752,12 +762,14 @@ step Legashi Encampment: Satyrweed
 
 step Legashi Cauldron: Running Firewater
   when complete 86926
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   turnin 86926                        -- Legashi Cauldron
   accept 86927                        -- Running Firewater: back to Elder Bramblesnap at Ursolan
 
 step Korsa: Legashi Stronghold
   when onquest 86791
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Step east to Korsa outside Legashi Stronghold for Master Feardred (53) and Thinning Their Forces (53-54).
   turnin 86791                        -- Korsa
@@ -769,6 +781,7 @@ step Korsa: Legashi Stronghold
 
 step Legashi Stronghold: Blackguards
   when onquest 86792
+  when rep "Timbermaw Hold" Neutral
   loop
   zone Azshara
   tip Kill Legashi Blackguards along the northern rim of the stronghold, well clear of Prince Halanox (55, elite) deeper inside.
@@ -778,6 +791,7 @@ step Legashi Stronghold: Blackguards
   kill 236876 quest 86792.3           -- Legashi Blackguard
 
 step Graal: Later, Satyr
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Find Graal caged along the northern edge of Legashi Stronghold and escort him back to Korsa outside the camp.
   accept 86796                        -- Graal
@@ -786,6 +800,7 @@ step Graal: Later, Satyr
 step Korsa: hand-in
   when complete 86777
   when complete 86792
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   turnin 86777                        -- Korsa
   turnin 86792                        -- Korsa
@@ -794,6 +809,7 @@ step Korsa: hand-in
 
 step Elder Bramblesnap and Rageroar
   when onquest 86927
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   tip Ride west back to Ursolan: test Elder Bramblesnap's tincture and panacea on the beasts beside camp, and report back to Gatekeeper Rageroar for Gorn One Eye in Timbermaw Hold.
   turnin 86927                        -- Elder Bramblesnap
@@ -808,6 +824,7 @@ step Elder Bramblesnap and Rageroar
 
 step Gatekeeper Rageroar: Timbermaw Reinforcements
   when onquest 86797
+  when rep "Timbermaw Hold" Neutral
   zone Azshara
   turnin 86797                        -- Gatekeeper Rageroar
   accept 86798                        -- For Gorn One Eye in Timbermaw Hold, ahead on this guide: keep it
@@ -1015,6 +1032,7 @@ step Kernda
 
 step Gorn One Eye: Timbermaw Reinforcements
   when onquest 86798
+  when rep "Timbermaw Hold" Neutral
   zone Felwood
   tip Hand Rageroar's letter to Gorn One Eye inside Timbermaw Hold and hold Chieftain Bloodmaw for your return pass at 56+.
   turnin 86798                        -- Gorn One Eye

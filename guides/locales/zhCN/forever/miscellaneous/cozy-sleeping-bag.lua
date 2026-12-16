@@ -43,11 +43,11 @@ return {
 
 	-- Step 6: North into Ashenvale
 	-- {zone:1440} Ashenvale
-	["North into {zone:1440}"] = "",
+	["North into {zone:1440}"] = "向北进入{zone:1440}",
 	-- {area:458} Gold Road · {zone:1413} Barrens · {zone:1440} Ashenvale · {area:1276} Talondeep Path · {area:1702} Honor's Stand · {area:1703} Mor'shan Rampart
-	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}.\nCareful: at the border the road runs through the {area:1703}, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into {zone:1440} there."] = "",
+	["Follow the {area:458} north out of the {zone:1413} into {zone:1440}; the {area:1276} is a walk west from there. Don't take the pass west into Stonetalon: it runs through {area:1702}.\nCareful: at the border the road runs through the {area:1703}, whose level 40 guards attack Alliance. Leave the road before the rampart, pass well east of it and cross into {zone:1440} there."] = "沿{area:458}向北离开{zone:1413}，进入{zone:1440}，再往西走一段就到{area:1276}。别走向西通往石爪山脉的山口，那条路会经过{area:1702}。\n小心，边界处的大路穿过{area:1703}，那里的40级卫兵会攻击联盟玩家。在到达壁垒前离开大路，往东绕远些，从那里进入{zone:1440}。",
 	-- {zone:1440} Ashenvale
-	["The road into {zone:1440}"] = "",
+	["The road into {zone:1440}"] = "通往{zone:1440}的道路",
 
 	-- Step 7: Stonetalon from the north
 	["Stonetalon from the north"] = "从北边进入石爪山脉",

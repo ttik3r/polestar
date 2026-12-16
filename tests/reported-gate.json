@@ -1,14 +1,30 @@
 {
 	"about": "The reported-problems gate (npm run test:reported, tools/reported-gate.js): every player-reported problem that was fixed (closed, or labelled fix-merged, with the confirmed label) and the tests that fail if it comes back. The gate runs these tests with the whole of tests/guides-reported-*.test.js, the judge's player-report seeds (forge judge seed-tests) and the danger-at-the-spot gate (#1575). A fix for a report adds its issue here with the test that pins it; a report with nothing left to check says why (uncheckable). tests/reported-gate.test.js checks that every test named here exists. seedDrift: the judge's seeds that still assert an earlier form of a guides-reported case that has changed since and passes; the gate lists them and fails only on other seeds, until each is brought up to its case.",
 	"issues": {
+		"5655": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "an_upgrade_keeps_a_carried_hand_in_when_one_step_splits_into_faction_alternatives" }
+		] },
+		"6312": { "tests": [
+			{ "node": "tests/group-finder.test.js", "test": "after a chat slot opens, Test and Find a group can join the finder channel again (#6312)" }
+		] },
 		"4164": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-sides.rs", "test": "every_class_at_58_and_60_sees_each_dungeon_pick_up_quest_once_and_only_its_own_class_copy" }
+		] },
+		"6427": { "tests": [
+			{ "node": "tests/free-mode-stops.test.js", "test": "Free mode keeps a placed objective when the giver has no known location (#6427)" }
 		] },
 		"4167": { "tests": [
 			{ "node": "tests/class-quest-alerts.test.js", "test": "per class: the chains alerted for and the optional ones, every Class guide in one of them" }
 		] },
+		"6315": { "tests": [
+			{ "node": "tests/guides-reported-professions-class.test.js", "test": "#6315: Dungeon Set 2 points missing armor pieces to their dungeon and finished exchanges to the quest giver" }
+		] },
 		"4242": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-headsup-card.rs", "test": "under_a_skin_s_cards_above_the_window_the_card_never_lands_on_the_window_4212" }
+		] },
+		"6317": { "tests": [
+			{ "node": "tests/guides-reported-misc.test.js", "test": "single-pet vendor guides wait for the pet purchase at its seller (#6317)" },
+			{ "node": "tests/guides-reported-misc.test.js", "test": "the White Kitten guide stays at an out-of-stock vendor and finishes on acquisition (#6317)" }
 		] },
 		"4259": { "tests": [
 			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_heights.rs", "test": "spawn_spots_get_the_z_of_a_spawn_within_15_yards_else_within_their_own_radius_4352_a_collects_by_its_sources" }
@@ -79,8 +95,7 @@
 			{ "node": "tests/data-corrections.test.js", "test": "Warlord's Command starts from the orders Warlord Goretooth hands over, opened from the bags (#5342)" }
 		] },
 		"5075": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_plan_lists_visit_spells_next_visits_warning_and_riding_savings" },
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_panel_opens_beside_class_trainer_and_closes_with_it" }
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "class_trainer_panel_is_removed" }
 		] },
 		"5076": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-upgrades.rs", "test": "route_upgrades_empty_without_flbis_and_lists_upcoming_flbis_upgrades_when_installed_5076" }
@@ -174,6 +189,9 @@
 		] },
 		"4874": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "changed_steps_after_the_last_kept_one_that_no_release_lists_never_pass_mining_0431" }
+		] },
+		"4875": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-upgrade.rs", "test": "mining_keeps_the_matching_rank_after_an_update_and_migrates_an_unchanged_save_in_place" }
 		] },
 		"5106": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup-guides.rs", "test": "held_ankh_lookup_waits_for_a_purchase_at_keldric_boucher" }
@@ -2189,6 +2207,9 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/lookup-codex.rs", "test": "rek_s_report_krol_dok_s_ogre_miners_goal_stands_on_the_mine_s_floor_4752" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-e2e.rs", "test": "krol_dok_s_ogre_miners_goal_on_a_miner_is_walked_to_through_the_mine_s_mouth_not_over_the_hill_4752" }
 		] },
+		"5890": { "tests": [
+			{ "cargo": "forge-writer", "target": "guide_fixes", "file": "rust/crates/forge-writer/tests/guide_fixes.rs", "test": "scaring_shaky_loops_reach_the_northern_mistvale_spawns_5890" }
+		] },
 		"5753": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_rows_and_the_mark_take_the_buttons_page_look_and_a_skin_s_action_button_hook" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-target-list.rs", "test": "target_list_preview_rows_and_their_models_keep_the_page_s_opacity_with_the_buttons_at_0_5753" }
@@ -2238,7 +2259,7 @@
 			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/theme.rs", "test": "russian_korean_or_chinese_shown_on_another_client_draws_in_the_game_font_for_that_language"}
 		] },
 		"5883": { "tests": [
-			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_plan_hiding_already_known_filter_never_suggests_trained_spells_5883"}
+			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "class_trainer_panel_is_removed"}
 		] },
 		"5901": { "tests": [
 			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-disenchant.rs", "test": "turning_off_disenchant_tooltip_hides_the_block"}
@@ -2255,7 +2276,7 @@
 			{"node": "tests/guide-kind-craft.test.js", "test": "super compact: the skill is a plain line with its bar right over the get step, which is the pill alone"}
 		] },
 		"6069": { "tests": [
-			{"node": "tests/audit-class-guides.test.js", "test": "P1-4 & P1-6: All 9 Dungeon Set 2 guides hold at level 59 for 84147, stay monotonic (59->60), and mark group summon uses + consumed 22046 optional"}
+			{"node": "tests/audit-class-guides.test.js", "test": "P1-4 & P1-6 & #6345: All 9 Dungeon Set 2 guides start at level 58 for solo pre-Bokk steps, stay monotonic (58->59->60), and mark group summon uses + consumed 22046 optional"}
 		] },
 		"6090": { "tests": [
 			{"cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-thanks.rs", "test": "rank_numbers_fit_past_99_in_all_three_columns_and_shrink_back"}

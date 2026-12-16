@@ -81,28 +81,28 @@ step Horde Warbringer (30-39)
   only Horde
   when onquest 98887
   tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens, in Orgrimmar, Thunder Bluff and the Undercity, at Hammerfall and by the Alterac Valley gate. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98887.1 @65.0,34.9  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98887.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98887
 
 step Horde Warbringer (40-49)
   only Horde
   when onquest 98889
   tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98889.1 @65.0,34.9  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98889.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98889
 
 step Horde Warbringer (50-59)
   only Horde
   when onquest 98891
   tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98891.1 @65.0,34.9  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98891.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98891
 
 step Horde Warbringer (60)
   only Horde
   when onquest 98893
   tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98893.1 @65.0,34.9  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98893.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98893
 
 step Darkspear Raiders to Friendly
@@ -186,7 +186,7 @@ step Alliance Brigadier General (30-39)
   zone The Barrens
   when onquest 98895
   tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale, at Refuge Pointe in the Arathi Highlands and at both gates of Alterac Valley. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98895.1 map 1413 @63.3,58.8 live  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98895.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98895
 
 step Alliance Brigadier General (40-49)
@@ -194,7 +194,7 @@ step Alliance Brigadier General (40-49)
   zone The Barrens
   when onquest 98897
   tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98897.1 map 1413 @63.3,58.8 live  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98897.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98897
 
 step Alliance Brigadier General (50-59)
@@ -202,7 +202,7 @@ step Alliance Brigadier General (50-59)
   zone The Barrens
   when onquest 98899
   tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98899.1 map 1413 @63.3,58.8 live  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98899.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98899
 
 step Alliance Brigadier General (60)
@@ -210,7 +210,7 @@ step Alliance Brigadier General (60)
   zone The Barrens
   when onquest 98901
   tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. You can carry at most 30 Darkspear Islands marks.
-  collect 274895 x3 quest 98901.1 map 1413 @63.3,58.8 live  -- Darkspear Islands Marks of Honor: play games
+  collect 274895 x3 quest 98901.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98901
 
 step Theramore Expeditionary Force to Friendly

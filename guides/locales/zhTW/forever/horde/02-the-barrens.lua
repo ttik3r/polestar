@@ -208,6 +208,8 @@ return {
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill
 	-- plural, as words: Razormane Flesheaters = {npc:267308} Razormane Flesheater
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:267307} (level 20 elite) needs a group of 3 and sits deep in the cave under {area:1699}, past the Razormane Flesheaters and Berserkers (18-19, elite). Skip it if you are alone."] = "這些是精英怪物：建議組隊，找人一起打。{npc:267307}（20級精英）需要3人隊伍，位於{area:1699}下方的洞穴深處，要先經過鋼鬃食肉者和狂戰士（18-19級，精英）。如果你是獨自一人就跳過。",
+	-- {area:1699} Thorn Hill
+	["{area:1699} cave"] = "",
 
 	-- Step 45: The Crossroads
 	-- {npc:3338} Sergra Darkthorn · {npc:3429} Thork · {npc:3449} Darsok Swiftdagger · {npc:3432} Mankrik · {npc:3448} Tonga Runetotem · {npc:3395} Verog the Dervish · {area:388} Stagnant Oasis · {area:383} Dry Hills · {quest:853} Apothecary Zamah · {zone:1456} Thunder Bluff

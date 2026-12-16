@@ -10,7 +10,7 @@ return {
 	-- {zone:1455} Ironforge
 	["To {zone:1455}"] = "前往{zone:1455}",
 	-- {zone:1455} Ironforge · {zone:1425} Hinterlands · {area:144} Thelsamar
-	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn for the short gryphon flight to {area:144}."] = "",
+	["Your Hearthstone is set at {zone:1455} (the {zone:1425} guide binds it there): hearth back to the inn for the short gryphon flight to {area:144}."] = "按{zone:1425}指南走时，你已将炉石绑定在{zone:1455}。用炉石回到旅店，再乘狮鹫飞一小段就到{area:144}。",
 	-- {zone:1455} Ironforge
 	["{zone:1455} inn"] = "{zone:1455}旅店",
 
@@ -32,14 +32,14 @@ return {
 
 	-- Step 6: The Grimesilt outhouse
 	-- {quest:4450} Ledger from Tanaris · {item:11727} Goodsteel Ledger
-	["{quest:4450}: {item:11727} right beside the outhouse"] = "",
+	["{quest:4450}: {item:11727} right beside the outhouse"] = "{quest:4450}：{item:11727}就在厕所旁边",
 
 	-- Step 7: Glassweb Spiders
 	-- plural, as words: Glassweb Spiders = {npc:5856} Glassweb Spider
-	["Glassweb Spiders"] = "",
+	["Glassweb Spiders"] = "晶网蜘蛛",
 	-- {area:247} Grimesilt Dig Site
 	-- plural, as words: Glassweb Spiders = {npc:5856} Glassweb Spider · Solid Crystal Leg Shafts = {item:11725} Solid Crystal Leg Shaft
-	["Sweep the south-eastern hills just outside the {area:247} for Glassweb Spiders (43-45) until you have 20 Solid Crystal Leg Shafts."] = "",
+	["Sweep the south-eastern hills just outside the {area:247} for Glassweb Spiders (43-45) until you have 20 Solid Crystal Leg Shafts."] = "在{area:247}外东南边的山丘上击杀晶网蜘蛛（43-45级），直到收集到20条水晶蜘蛛腿。",
 
 	-- Step 8: Dorius Stonetender
 	-- {area:247} Grimesilt Dig Site · {area:1959} Dustfire Valley · {object:175704} Singed Letter
@@ -70,33 +70,33 @@ return {
 
 	-- Step 18: Heavy War Golems: Cauldron rim
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["Heavy War Golems: Cauldron rim"] = "",
+	["Heavy War Golems: Cauldron rim"] = "大熔炉边缘的重型作战傀儡",
 	-- {npc:8479} Velarok Windblade · {item:10511} Golem Oil · {npc:8283} Slave Master Blackheart
 	-- plural, as words: Heavy War Golems = {npc:5854} Heavy War Golem
-	["Heavy War Golems patrol the upper Cauldron rim below {npc:8479} along this four-point loop and drop {item:10511} too — pull the level 49 golems one at a time and watch for {npc:8283} (rare, 50) patrolling the rim. If the rim is contested, you can optionally ride down the Cauldron ramp for extra golems on the floor, staying clear of Dark Iron Sentries and Scald (rare, 49)."] = "",
+	["Heavy War Golems patrol the upper Cauldron rim below {npc:8479} along this four-point loop and drop {item:10511} too — pull the level 49 golems one at a time and watch for {npc:8283} (rare, 50) patrolling the rim. If the rim is contested, you can optionally ride down the Cauldron ramp for extra golems on the floor, staying clear of Dark Iron Sentries and Scald (rare, 49)."] = "沿这四个点绕一圈，在{npc:8479}下方的大熔炉上沿找巡逻的重型作战傀儡，它们也掉落{item:10511}。这些傀儡有49级，一次只引一个，留意同样在边缘巡逻的{npc:8283}（50级稀有）。如果上面有人抢怪，也可以沿大熔炉的斜坡下到底部多打几个，避开黑铁斥候和斯卡尔德（49级稀有）。",
 
 	-- Step 19: Magma and Blazing Elementals
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental
-	["Magma and Blazing Elementals"] = "",
+	["Magma and Blazing Elementals"] = "熔岩元素和炽热元素",
 	-- {area:1443} Slag Pit
 	-- plural, as words: Blazing Elementals = {npc:5850} Blazing Elemental · Infernus Siege Giants = {npc:228722} Infernus Siege Giant
-	["Magma and Blazing Elementals roam the open lava floor east of the Cauldron along this loop and drop Hearts of Flame, staying away from the {area:1443} elites and patrolling Infernus Siege Giants."] = "",
+	["Magma and Blazing Elementals roam the open lava floor east of the Cauldron along this loop and drop Hearts of Flame, staying away from the {area:1443} elites and patrolling Infernus Siege Giants."] = "沿这条路线在大熔炉东边开阔的熔岩地带绕一圈，击杀游荡的熔岩元素和炽热元素，收集烈焰之心。避开{area:1443}的精英怪和巡逻的炼狱攻城巨人。",
 
 	-- Step 21: Dark Iron Taskmasters
 	-- plural, as words: Dark Iron Taskmasters = {npc:5846} Dark Iron Taskmaster
 	["Dark Iron Taskmasters"] = "黑铁工头",
 	-- {area:1443} Slag Pit
-	["Pull Taskmasters (46-47) singly on the open ledges around the Cauldron first; if you still need a few, take the lift (the scaffold cars) down into the {area:1443} below, where four more stand."] = "",
+	["Pull Taskmasters (46-47) singly on the open ledges around the Cauldron first; if you still need a few, take the lift (the scaffold cars) down into the {area:1443} below, where four more stand."] = "先在大熔炉周围开阔的岩架上逐个引出黑铁工头（46-47级）击杀。还差几个的话，就乘脚手架上的升降梯下到{area:1443}，下面还有四个。",
 
 	-- Step 22: Dark Iron Slavers
 	-- plural, as words: Dark Iron Slavers = {npc:5844} Dark Iron Slaver
 	["Dark Iron Slavers"] = "黑铁奴隶贩子",
-	["Careful: Slavers (44-45) can net you and call allies within 15 yards. A Taskmaster or Steamsmith may stand beside one: wait for a clean solo pull from the outer edges."] = "",
+	["Careful: Slavers (44-45) can net you and call allies within 15 yards. A Taskmaster or Steamsmith may stand beside one: wait for a clean solo pull from the outer edges."] = "小心！黑铁奴隶贩子（44-45级）会撒网困住你，还会呼叫15码内的同伴。旁边可能有黑铁工头或黑铁锻造师，等能从外围单独引出一个时再动手。",
 
 	-- Step 23: The furnaces and southern ridges
 	["The furnaces and southern ridges"] = "熔炉与南侧山脊",
 	-- {item:18959} Smithing Tuyere · {item:11818} Grimesilt Outhouse Key
-	["The Steamsmiths at the furnaces carry the {item:18959}; the Lookouts on the south-eastern ridge around 52.5,58.4 carry the Spyglass (keep clear of the level 48 elite Dark Iron Sentries by the four sentry towers and any patrolling siege giant). Keep the {item:11818} if a dwarf drops it."] = "",
+	["The Steamsmiths at the furnaces carry the {item:18959}; the Lookouts on the south-eastern ridge around 52.5,58.4 carry the Spyglass (keep clear of the level 48 elite Dark Iron Sentries by the four sentry towers and any patrolling siege giant). Keep the {item:11818} if a dwarf drops it."] = "熔炉旁的黑铁锻造师掉落{item:18959}，东南方山脊（52.5,58.4）附近的黑铁哨兵掉落侦查员的望远镜。避开四座哨塔旁的48级精英黑铁斥候，以及所有巡逻的攻城巨人。矮人要是掉了{item:11818}，记得留着。",
 
 	-- Step 24: Thorium Plated Daggers
 	-- plural, as words: Thorium Plated Daggers = {item:10551} Thorium Plated Dagger
@@ -109,12 +109,12 @@ return {
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
 	["Searing Lava Spiders"] = "巨型熔岩蜘蛛",
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
-	["Ride south-west onto the lava plateaus for the Searing Lava Spiders (47-49). Pull them one at a time, staying along this western stretch away from the Anvilrage elites to the east and Smoldar (rare, 50) to the north-east."] = "",
+	["Ride south-west onto the lava plateaus for the Searing Lava Spiders (47-49). Pull them one at a time, staying along this western stretch away from the Anvilrage elites to the east and Smoldar (rare, 50) to the north-east."] = "向西南前往熔岩高地，击杀灼热熔岩蜘蛛（47-49级，指南中也称巨型熔岩蜘蛛）。只在西边这一带打，一次引一只，避开东边的铁怒精英怪和东北边的斯莫达尔（50级稀有）。",
 
 	-- Step 27: Weathered Etching
 	-- {object:441061} Weathered Etching (no name in this language: may be words) · {npc:7506} Bloodmage Lynnore · {area:1438} Nethergarde Keep · {npc:8282} Highlord Mastrogonde · {area:1442} Firewatch Ridge
 	-- plural, as words: Twilight Geomancers = {npc:5862} Twilight Geomancer
-	["Just west of the lava plateaus, examine the {object:441061} on the western slope: its note hands in to {npc:7506} on the road out of {area:1438} at the end of this guide.\nCareful: Twilight Geomancers (49-50, elite) and {npc:8282} (51, rare elite) hold {area:1442} just north-east of the etching: approach from the lava slope and pull back west if a patrol nears."] = "",
+	["Just west of the lava plateaus, examine the {object:441061} on the western slope: its note hands in to {npc:7506} on the road out of {area:1438} at the end of this guide.\nCareful: Twilight Geomancers (49-50, elite) and {npc:8282} (51, rare elite) hold {area:1442} just north-east of the etching: approach from the lava slope and pull back west if a patrol nears."] = "往熔岩高地西边走一小段，在西坡上查看风蚀雕刻。本篇指南快结束时，把上面的字条交给{npc:7506}，她就在离开{area:1438}的路边。\n小心！刻文东北边不远处的{area:1442}有暮光地占师（49-50级精英）和{npc:8282}（51级稀有精英）把守。从熔岩斜坡靠近，若有巡逻怪接近就往西撤。",
 
 	-- Step 30: Searing Gorge: kill these as you meet them
 	-- {zone:1427} Searing Gorge
@@ -168,7 +168,7 @@ return {
 
 	-- Step 44: Hall of Explorers
 	-- {npc:8256} Curator Thorius · {quest:3371} Dwarven Justice · {npc:8417} Dying Archaeologist · {area:1443} Slag Pit
-	["{npc:8256}: {quest:3371}, for the {npc:8417} in the {area:1443}"] = "",
+	["{npc:8256}: {quest:3371}, for the {npc:8417} in the {area:1443}"] = "{npc:8256}：接取“{quest:3371}”，交给{area:1443}的{npc:8417}",
 	-- {npc:9616} Laris Geardawdle · {zone:1448} Felwood
 	["{npc:9616}: the oozes are in {zone:1448}, keep it"] = "{npc:9616}：软泥怪在{zone:1448}，留着它",
 
@@ -178,7 +178,7 @@ return {
 
 	-- Step 46: Mystic Ward: Azshara class errands
 	-- {object:32362} Mystic Ward · {zone:1447} Azshara
-	["{object:32362}: {zone:1447} class errands"] = "",
+	["{object:32362}: {zone:1447} class errands"] = "{object:32362}：前往{zone:1447}的职业任务",
 	-- {npc:11406} High Priest Rohan · {zone:1447} Azshara
 	["{npc:11406}: for Ogtinc in {zone:1447}, keep it"] = "{npc:11406}：交给{zone:1447}的奥汀克，留着",
 	-- {npc:7312} Dink · {npc:8395} Sanath Lim-yo · {zone:1447} Azshara
@@ -193,48 +193,48 @@ return {
 
 	-- Step 49: Fly to Thorium Point
 	-- {area:1446} Thorium Point
-	["Fly to {area:1446}"] = "",
+	["Fly to {area:1446}"] = "飞往{area:1446}",
 	-- {area:1446} Thorium Point · {npc:8417} Dying Archaeologist · {area:1443} Slag Pit · {area:1438} Nethergarde Keep
-	["Fly back to {area:1446} for the quick hand-in to the {npc:8417} in the {area:1443} before heading south to {area:1438}."] = "",
+	["Fly back to {area:1446} for the quick hand-in to the {npc:8417} in the {area:1443} before heading south to {area:1438}."] = "飞回{area:1446}，先去{area:1443}找{npc:8417}交个任务，再往南去{area:1438}。",
 	-- {zone:1455} Ironforge
 	-- was: ["{zone:1455} flight master"] = "{zone:1455}飞行管理员"
-	["{zone:1455} flight master"] = "",
+	["{zone:1455} flight master"] = "{zone:1455}飞行管理员",
 
 	-- Step 50: Dying Archaeologist
 	-- {area:1443} Slag Pit · {npc:8417} Dying Archaeologist
-	["Drop into the northern {area:1443} entrance and speak with the {npc:8417} at 41.0,25.7 (skip his group follow-up Release Them)."] = "",
+	["Drop into the northern {area:1443} entrance and speak with the {npc:8417} at 41.0,25.7 (skip his group follow-up Release Them)."] = "从{area:1443}北边的入口跳下去，在（41.0,25.7）与{npc:8417}交谈。跳过他的后续组队任务“释放他们”。",
 	-- {npc:8417} Dying Archaeologist
-	["{npc:8417}, below ground"] = "",
+	["{npc:8417}, below ground"] = "{npc:8417}，在地下",
 
 	-- Step 51: Fly to Nethergarde Keep
 	-- {area:1438} Nethergarde Keep
 	["Fly to {area:1438}"] = "飞往{area:1438}",
 	-- {area:1438} Nethergarde Keep · {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows
-	["Fly down to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "",
+	["Fly down to {area:1438} for the {zone:1419} hand-ins and {zone:1435} on your way to Kalimdor."] = "向南飞往{area:1438}，交掉{zone:1419}的任务，再经{zone:1435}前往卡利姆多。",
 
 	-- Step 52: Lieutenant Connar
 	-- {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep · {area:1440} Serpent's Coil · {zone:1419} Blasted Lands
-	["{npc:266524} stands inside {area:1438} where the gryphon lands (leave his {area:1440} follow-up for the later {zone:1419} pass at 55+)."] = "",
+	["{npc:266524} stands inside {area:1438} where the gryphon lands (leave his {area:1440} follow-up for the later {zone:1419} pass at 55+)."] = "{npc:266524}就在{area:1438}内的狮鹫降落点。他让你去{area:1440}的后续任务，留到55级以上再来{zone:1419}时做。",
 
 	-- Step 53: Bloodmage Lynnore
 	-- {area:1438} Nethergarde Keep · {zone:1435} Swamp of Sorrows · {npc:7506} Bloodmage Lynnore · {zone:1419} Blasted Lands
-	["On the ride north out of {area:1438} toward the {zone:1435}, stop by {npc:7506} at the camp beside the northern road (leave Chains That Bind for the later {zone:1419} pass)."] = "",
+	["On the ride north out of {area:1438} toward the {zone:1435}, stop by {npc:7506} at the camp beside the northern road (leave Chains That Bind for the later {zone:1419} pass)."] = "从{area:1438}向北出发，前往{zone:1435}，途中顺道去北边路旁的营地找{npc:7506}。“囚缚链环”留到下次来{zone:1419}时再做。",
 
 	-- Step 54: Jarquia
 	-- {zone:1419} Blasted Lands · {zone:1435} Swamp of Sorrows · {npc:9916} Jarquia · {item:11723} Goodsteel's Balanced Flameberge
-	["Ride north out of {zone:1419} and east to the {zone:1435} coast around 91.2,65.4: kill {npc:9916} (level 46) for {item:11723}."] = "",
+	["Ride north out of {zone:1419} and east to the {zone:1435} coast around 91.2,65.4: kill {npc:9916} (level 46) for {item:11723}."] = "向北离开{zone:1419}，再向东前往{zone:1435}海岸（91.2,65.4）附近，击杀{npc:9916}（46级），拾取{item:11723}。",
 
 	-- Step 55: A Soggy Scroll
 	-- {zone:1435} Swamp of Sorrows · {object:2553} A Soggy Scroll
-	["Ride west across the {zone:1435} to the bridge at the western border (22.7,48.1): {object:2553} sits under the bridge."] = "",
+	["Ride west across the {zone:1435} to the bridge at the western border (22.7,48.1): {object:2553} sits under the bridge."] = "向西穿过{zone:1435}，前往西部边界的桥（22.7,48.1）。{object:2553}就在桥下。",
 
 	-- Step 56: A Soggy Scroll
 	-- {quest:624} Cortello's Riddle · {object:2555} Musty Scroll · {zone:1445} Dustwallow Marsh
-	["{quest:624}: {object:2555} in {zone:1445}, next guide"] = "",
+	["{quest:624}: {object:2555} in {zone:1445}, next guide"] = "{quest:624}：{object:2555}在{zone:1445}，下一篇指南再去找",
 
 	-- Step 57: Darkshire
 	-- {zone:1430} Deadwind Pass · {area:42} Darkshire · {area:150} Menethil Harbor
-	["Ride west through {zone:1430} to {area:42} for the flight to {area:150}."] = "",
+	["Ride west through {zone:1430} to {area:42} for the flight to {area:150}."] = "向西穿过{zone:1430}，前往{area:42}，再飞往{area:150}。",
 	-- {area:42} Darkshire
 	["{area:42} flight master"] = "{area:42}的飞行管理员",
 

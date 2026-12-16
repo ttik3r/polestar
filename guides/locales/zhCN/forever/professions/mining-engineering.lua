@@ -115,23 +115,23 @@ return {
 	-- {item:2835} Rough Stone
 	["Get 56 {item:2835}"] = "获取{item:2835} ×56",
 	-- {spell:3918} Rough Blasting Powder
-	["For 56 {spell:3918}, if yours are gone."] = "",
+	["For 56 {spell:3918}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{spell:3918} ×56。",
 
 	-- Step 26: Craft 56 Rough Blasting Powder
 	-- {spell:3918} Rough Blasting Powder
-	["Craft 56 {spell:3918}"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 56 {spell:3918}"] = "制作{spell:3918} ×56",
+	["Only if the ones made earlier are gone."] = "之前做的用完了才需要再做。",
 
 	-- Step 27: Get 28 Copper Bars
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
 	["Get 28 Copper Bars"] = "获取铜锭 ×28",
-	["For 28 Handfuls of Copper Bolts, if yours are gone."] = "",
+	["For 28 Handfuls of Copper Bolts, if yours are gone."] = "如果之前做的已用完，用这些材料再制作一把螺栓 ×28。",
 
 	-- Step 28: Learn Handful of Copper Bolts
-	["Taught at 35, earlier in the guide."] = "",
+	["Taught at 35, earlier in the guide."] = "指南前面已安排在 35 点时学习。",
 
 	-- Step 30: Craft 28 Handfuls of Copper Bolts
-	["Craft 28 Handfuls of Copper Bolts"] = "",
+	["Craft 28 Handfuls of Copper Bolts"] = "制作一把螺栓 ×28",
 
 	-- Step 32: Craft 28 Rough Copper Bombs until 75
 	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
@@ -194,14 +194,14 @@ return {
 	-- {item:2836} Coarse Stone
 	["Get 51 {item:2836}"] = "获取{item:2836} ×51",
 	-- {spell:3929} Coarse Blasting Powder
-	["For 51 {spell:3929}, if yours are gone."] = "",
+	["For 51 {spell:3929}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{spell:3929} ×51。",
 
 	-- Step 45: Learn Coarse Blasting Powder
 	["Taught at 75, earlier in the guide."] = "指南前面已安排在 75 时学习。",
 
 	-- Step 46: Craft 51 Coarse Blasting Powder
 	-- {spell:3929} Coarse Blasting Powder
-	["Craft 51 {spell:3929}"] = "",
+	["Craft 51 {spell:3929}"] = "制作{spell:3929} ×51",
 
 	-- Step 48: Craft 17 Coarse Dynamites until 100
 	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
@@ -263,18 +263,18 @@ return {
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Get 20 Bronze Bars"] = "获取青铜锭 ×20",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
-	["For 10 Bronze Tubes, if yours are gone."] = "",
+	["For 10 Bronze Tubes, if yours are gone."] = "如果之前做的已用完，用这些材料再制作青铜管 ×10。",
 
 	-- Step 65: Buy 10 Weak Flux
 	-- {item:2880} Weak Flux
-	["Buy 10 {item:2880}"] = "",
+	["Buy 10 {item:2880}"] = "购买{item:2880} ×10",
 
 	-- Step 66: Learn Bronze Tube
-	["Taught at 105, earlier in the guide."] = "",
+	["Taught at 105, earlier in the guide."] = "指南前面已安排在 105 点时学习。",
 
 	-- Step 68: Craft 10 Bronze Tubes
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
-	["Craft 10 Bronze Tubes"] = "",
+	["Craft 10 Bronze Tubes"] = "制作青铜管 ×10",
 
 	-- Step 69: Learn Standard Scope
 	-- {spell:3978} Standard Scope
@@ -379,17 +379,17 @@ return {
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Get 30 Bronze Bars"] = "获取青铜锭 ×30",
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["For 15 Whirring Bronze Gizmos, if yours are gone."] = "",
+	["For 15 Whirring Bronze Gizmos, if yours are gone."] = "如果之前做的已用完，用这些材料再制作高速青铜齿轮 ×15。",
 
 	-- Step 107: Craft 15 Whirring Bronze Gizmos
 	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
-	["Craft 15 Whirring Bronze Gizmos"] = "",
+	["Craft 15 Whirring Bronze Gizmos"] = "制作高速青铜齿轮 ×15",
 
 	-- Step 108: Get 30 Heavy Stone
 	-- {item:2838} Heavy Stone
 	["Get 30 {item:2838}"] = "获取{item:2838} ×30",
 	-- {spell:3945} Heavy Blasting Powder
-	["For 30 {spell:3945}, if yours are gone."] = "",
+	["For 30 {spell:3945}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{spell:3945} ×30。",
 
 	-- Step 110: Craft 30 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
@@ -397,14 +397,14 @@ return {
 
 	-- Step 111: Get 30 Bronze Bars
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["For 15 Bronze Frameworks, if yours are gone."] = "",
+	["For 15 Bronze Frameworks, if yours are gone."] = "如果之前做的已用完，用这些材料再制作青铜框架 ×15。",
 
 	-- Step 114: Learn Bronze Framework
 	["Taught at 150, earlier in the guide."] = "指南前面已安排在 150 时学习。",
 
 	-- Step 115: Craft 15 Bronze Frameworks
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
-	["Craft 15 Bronze Frameworks"] = "",
+	["Craft 15 Bronze Frameworks"] = "制作青铜框架 ×15",
 
 	-- Step 118: Craft 15 Explosive Sheeps until 175
 	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
@@ -513,13 +513,13 @@ return {
 
 	-- Step 144: Get 3 Heavy Stone
 	-- {item:2838} Heavy Stone
-	["Get 3 {item:2838}"] = "",
+	["Get 3 {item:2838}"] = "获取{item:2838} ×3",
 	-- {spell:3945} Heavy Blasting Powder
-	["For 3 {spell:3945}, if yours are gone."] = "",
+	["For 3 {spell:3945}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{spell:3945} ×3。",
 
 	-- Step 146: Craft 3 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
-	["Craft 3 {spell:3945}"] = "",
+	["Craft 3 {spell:3945}"] = "制作{spell:3945} ×3",
 
 	-- Step 149: Craft 3 Iron Grenades until 195
 	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
@@ -875,13 +875,13 @@ return {
 
 	-- Step 254: Get 42 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 42 {item:7912}"] = "",
+	["Get 42 {item:7912}"] = "获取{item:7912} ×42",
 	-- {item:10505} Solid Blasting Powder
-	["For 21 {item:10505}, if yours are gone."] = "",
+	["For 21 {item:10505}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{item:10505} ×21。",
 
 	-- Step 256: Craft 21 Solid Blasting Powder
 	-- {item:10505} Solid Blasting Powder
-	["Craft 21 {item:10505}"] = "",
+	["Craft 21 {item:10505}"] = "制作{item:10505} ×21",
 
 	-- Step 258: Craft 21 Unstable Triggers · keep 20 for the bombs at 238
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
@@ -916,53 +916,53 @@ return {
 
 	-- Step 267: Get 20 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 20 Mithril Bars"] = "",
+	["Get 20 Mithril Bars"] = "获取秘银锭 ×20",
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
-	["For 20 Unstable Triggers, if yours are gone."] = "",
+	["For 20 Unstable Triggers, if yours are gone."] = "如果之前做的已用完，用这些材料再制作不牢固的扳机 ×20。",
 
 	-- Step 268: Get 20 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
-	["Get 20 {item:4338}"] = "",
+	["Get 20 {item:4338}"] = "获取{item:4338} ×20",
 
 	-- Step 269: Get 40 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 40 {item:7912}"] = "",
+	["Get 40 {item:7912}"] = "获取{item:7912} ×40",
 	-- {item:10505} Solid Blasting Powder
-	["For 20 {item:10505}, if yours are gone."] = "",
+	["For 20 {item:10505}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{item:10505} ×20。",
 
 	-- Step 271: Craft 20 Solid Blasting Powder
 	-- {item:10505} Solid Blasting Powder
-	["Craft 20 {item:10505}"] = "",
+	["Craft 20 {item:10505}"] = "制作{item:10505} ×20",
 
 	-- Step 272: Learn Unstable Trigger
 	["Taught at 200, earlier in the guide."] = "指南前面已安排在 200 点时学习。",
 
 	-- Step 274: Craft 20 Unstable Triggers
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
-	["Craft 20 Unstable Triggers"] = "",
+	["Craft 20 Unstable Triggers"] = "制作不牢固的扳机 ×20",
 
 	-- Step 275: Get 120 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 120 Mithril Bars"] = "获取秘银锭 ×120",
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
-	["For 40 Mithril Casings, if yours are gone."] = "",
+	["For 40 Mithril Casings, if yours are gone."] = "如果之前做的已用完，用这些材料再制作秘银外壳 ×40。",
 
 	-- Step 276: Learn Mithril Casing
-	["Taught at 215, earlier in the guide."] = "",
+	["Taught at 215, earlier in the guide."] = "指南前面已安排在 215 点时学习。",
 
 	-- Step 278: Craft 40 Mithril Casings
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
-	["Craft 40 Mithril Casings"] = "",
+	["Craft 40 Mithril Casings"] = "制作秘银外壳 ×40",
 
 	-- Step 279: Get 80 Solid Stone
 	-- {item:7912} Solid Stone
-	["Get 80 {item:7912}"] = "",
+	["Get 80 {item:7912}"] = "获取{item:7912} ×80",
 	-- {item:10505} Solid Blasting Powder
-	["For 40 {item:10505}, if yours are gone."] = "",
+	["For 40 {item:10505}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{item:10505} ×40。",
 
 	-- Step 281: Craft 40 Solid Blasting Powder
 	-- {item:10505} Solid Blasting Powder
-	["Craft 40 {item:10505}"] = "",
+	["Craft 40 {item:10505}"] = "制作{item:10505} ×40",
 
 	-- Step 282: Learn Hi-Explosive Bomb
 	-- {spell:12619} Hi-Explosive Bomb
@@ -1061,16 +1061,16 @@ return {
 
 	-- Step 307: Get 28 Dense Stone
 	-- {item:12365} Dense Stone
-	["Get 28 {item:12365}"] = "",
+	["Get 28 {item:12365}"] = "获取{item:12365} ×28",
 	-- {item:15992} Dense Blasting Powder
-	["For 14 {item:15992}, if yours are gone."] = "",
+	["For 14 {item:15992}, if yours are gone."] = "如果之前做的已用完，用这些材料再制作{item:15992} ×14。",
 
 	-- Step 308: Learn Dense Blasting Powder
 	["Taught at 250, earlier in the guide."] = "指南前面已安排在 250 点时学习。",
 
 	-- Step 309: Craft 14 Dense Blasting Powder
 	-- {item:15992} Dense Blasting Powder
-	["Craft 14 {item:15992}"] = "",
+	["Craft 14 {item:15992}"] = "制作{item:15992} ×14",
 
 	-- Step 311: Craft 14 Thorium Shells until 300
 	-- {item:15997} Thorium Shells

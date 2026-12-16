@@ -164,6 +164,8 @@ step The lions
 
 step Ombassa
   when group 96105
+  tip Ombassa only appears when called with the Tallstrider Call at the clearing.
+  use 271779 quest 96105.1 @59.6,53.6
   collect 281052 quest 96105.1 @59.6,53.6  -- Ombassa's Hide
 
 step Neza Bloodsnout

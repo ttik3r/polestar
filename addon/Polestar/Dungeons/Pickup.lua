@@ -260,7 +260,7 @@ end
 
 -- Lookup.QuestEnd's { npc|object, name, spawn } -> a point.
 local function endPoint(e)
-	if not (e and e.spawn) then return nil end
+	if not (e and not e.hostile and e.spawn) then return nil end
 	local s = e.spawn
 	return { kind = e.npc and "npc" or "object", id = e.npc or e.object, name = e.name, map = s.map, x = s.x, y = s.y, f = s.f }
 end
@@ -324,8 +324,7 @@ function Dungeons.Ender(pq, from, rec)
 	if page and sideOK(page, p) then return page end
 	rec = rec or (ns.Codex and ns.Codex.Quest(pq.id))
 	local e = rec and Lk.QuestEnd(rec["end"], from, p)
-	if e and not e.hostile then return endPoint(e) end
-	return page or endPoint(e)
+	return endPoint(e)
 end
 
 -- The item that starts a page quest -> item id | nil.
@@ -424,10 +423,10 @@ local function hasClass(list, class)
 	return false
 end
 
--- Profession: a quest for a profession the character has not learned (The
--- Demon Forge, Sweet Serenity: blacksmiths; The Spectral Chalice: miners)
--- is offered only to one who has it (Lookup.QuestBlock, as #2118's follow-ups).
-local NOT_YOURS = { faction = true, race = true, class = true, profession = true }
+-- Profession / spell: a quest for a profession or specialization the character
+-- lacks (The Demon Forge, Sweet Serenity: blacksmiths / Weaponsmith; The
+-- Spectral Chalice: miners) is offered only to one who holds it.
+local NOT_YOURS = { faction = true, race = true, class = true, profession = true, spell = true }
 
 -- Whether a chain quest is an errand: nothing to do but talk (no
 -- objectives, and any standing it names already held), given (not by an
@@ -521,8 +520,9 @@ local function startable(r, before, from, p)
 	local Lk = LK()
 	local st = r.start
 	local g = Lk.QuestEnd(st, from, p)
+	if g and g.hostile then g = nil end
 	local e = Lk.QuestEnd(r["end"], g and g.spawn or from, p)
-	if not (e and e.spawn) then return false end
+	if not (e and not e.hostile and e.spawn) then return false end
 	if g and g.spawn then return true end
 	local item = st and st.item and st.item[1]
 	if not item then return false end
@@ -802,7 +802,7 @@ local function dropDetours(plan, from, p)
 		add(t.quest.id, t.rec or C.Quest(t.quest.id), t.giver)
 		for _, q in ipairs(t.pre) do
 			local g = Lk.QuestEnd(q.start, from, p)
-			add(q.id, q, g and g.spawn)
+			add(q.id, q, g and not g.hostile and g.spawn)
 		end
 	end
 	table.sort(ids)
@@ -833,7 +833,7 @@ local function dropDetours(plan, from, p)
 		if not crumbs[id] then
 			stop(at[id])
 			local e = Lk.QuestEnd(recs[id]["end"], at[id] or from, p)
-			stop(e and e.spawn)
+			stop(e and not e.hostile and e.spawn)
 		end
 	end
 	-- A breadcrumb with a prerequisite of its own in the plan opens only once
@@ -849,7 +849,7 @@ local function dropDetours(plan, from, p)
 			for _, pid in ipairs(r[k] or {}) do
 				if recs[pid] then
 					local e = Lk.QuestEnd(recs[pid]["end"], at[pid] or from, p)
-					if e and located(e.spawn) then
+					if e and not e.hostile and located(e.spawn) then
 						list = list or {}
 						list[#list + 1] = e.spawn
 					end
@@ -1239,7 +1239,7 @@ function Dungeons.PickupPlan(key, offer)
 	end
 	for _, t in ipairs(plan.take) do addWings(t.quest) end
 	for _, pq in ipairs(plan.carried) do addWings(pq) end
-	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance end
+	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings, true) or plan.dungeon.entrance end
 	-- A quest in the log whose items come from objects at its giver, missing
 	-- from the bags, still takes the guide to that giver (#4042: Blueleaf
 	-- Tubers carried, and the crate, manual and stick left in Ratchet). Not
@@ -3124,6 +3124,7 @@ local function route(key, plan, outside, open, start)
 		end
 	end
 	for _, step in ipairs(steps) do
+		LK().InsertRevealGoals(step.goals)
 		for _, g in ipairs(step.goals) do
 			if g.quest and prereq[g.quest] then
 				pre.n = pre.n + 1
@@ -3263,7 +3264,7 @@ function Dungeons.PickupGuide(key)
 	-- once first, and the route is planned from the door.
 	local e = d.entrance
 	local visit = located(e) and Dungeons.VisitFirst(plan, key) or nil
-	local door = visit and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	local door = visit and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, z = type(e.z) == "number" and e.z or nil } or nil
 	local steps, pre = route(key, plan, outside, nil, door)
 	if #steps == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local last = { title = d.name, goals = {} }
@@ -3297,11 +3298,12 @@ function Dungeons.PickupGuide(key)
 		end
 	end
 	if located(e) then
+		if d.entranceNote then notes[#notes + 1] = d.entranceNote end
 		-- A way in through the other faction's land says so on the step.
 		local enemy = Dungeons.EnemyEntrance and Dungeons.EnemyEntrance(key)
 		if enemy then table.insert(notes, 1, enemy) end
 		-- `run`: out of the dungeon before the run is over, the way leads back in (Dungeons.Run.BackIn, #4869).
-		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, entrance = true, run = key }
+		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, z = type(e.z) == "number" and e.z or nil, entrance = true, run = key }
 	end
 	if #notes > 0 then last.note = table.concat(notes, " ") end
 	-- The hand-in half (Dungeons/Handin.lua) is built after the run, from the
@@ -3333,7 +3335,7 @@ function Dungeons.PickupGuide(key)
 	end
 	if visit then
 		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
-			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
+			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, z = door.z, entrance = true, visit = key,
 				note = type(visit.howAccept) == "string" and visit.howAccept ~= "" and L[visit.howAccept]
 					or type(visit.how) == "string" and visit.how ~= "" and L[visit.how] or nil },
 		} })
@@ -3396,6 +3398,36 @@ function Dungeons.PruneOrders(field, kind, keep)
 	end
 end
 
+-- Estimate from the finished route, in display order. Assume each listed
+-- accept succeeds, including optional and item starts. A quest is unseen
+-- (nil), in the log (true) or handed in (false), even across shared chains.
+function Dungeons.PickupLogEstimate(steps)
+	local C = ns.Compat
+	local cap, log = C.GetLogCap(), C.GetLogQuests()
+	local held = {}
+	for _, id in ipairs(log) do held[id] = true end
+	local count, peak, over = #log, #log, nil
+	for i, step in ipairs(steps) do
+		for _, g in ipairs(step.goals) do
+			local id = g.quest
+			if id and g.t == "accept" and held[id] == nil then
+				held[id] = true
+				count = count + 1
+				peak = max(peak, count)
+				if count > cap and not over then over = i end
+			elseif id and g.t == "turnin" then
+				if held[id] then count = count - 1 end
+				held[id] = false
+			end
+		end
+	end
+	local text = format(L["Quest log at start: %d/%d, estimated peak %d."], #log, cap, peak)
+	if over then
+		text = text .. " " .. format(L["You may need more room at step %d (%s)."], over, steps[over].title or L["Quest giver"])
+	end
+	return text
+end
+
 --   Dungeons.PickupsGuide(id) -> def | nil, reason   -- id: "a,b,c" (Dungeons.PickupKeys)
 --       every dungeon's PickupPlan (its takes, carried items to fetch, breadcrumbs and closing quests, and its
 --       OutsideWork), as one plan: a quest two pages list is taken once, and a giver or prerequisite two
@@ -3404,14 +3436,16 @@ end
 --       dungeon to run first). Each dungeon's own lines (the quests in the log already, those that wait for a
 --       level, those left out because the player skipped them, a key or attunement still missing, an item the
 --       run uses) are notes on the last step, named by the dungeon; a missing key's steps stay on its page (its
---       own guide). The first goal says when the quests are more than the log has room for.
+--       own guide). The first goal estimates peak quest log use and the first stop over capacity. A dungeon whose giver
+--       offers a quest only after a first visit (Dungeons.VisitFirst) is gone into once first, as in its own
+--       pick-up guide, and the route is planned from its door (#6109).
 --       "nothing" when no dungeon has anything to take, fetch or do out in the world.
 function Dungeons.PickupsGuide(id)
 	local keys = Dungeons.PickupKeys(id)
 	if #keys == 0 then return nil, "unknown" end
 	local side = LK().PlayerInfo().code
 	local merged = { take = {}, fetch = {}, carried = {}, waiting = {}, skipped = {}, closedBy = {} }
-	local outside, names, tail = {}, {}, {}
+	local outside, names, tail, visits = {}, {}, {}, {}
 	local seenTake, seenFetch, seenWork = {}, {}, {}
 	local work = 0
 	local function note(text, accent) tail[#tail + 1] = { t = "note", text = text, accent = accent or nil } end
@@ -3421,6 +3455,11 @@ function Dungeons.PickupsGuide(id)
 		names[#names + 1] = name
 		local plan = Dungeons.PickupPlan(key)
 		if plan then
+			-- A giver who offers a quest only after a first visit inside (Dungeons.VisitFirst), as the pick-up
+			-- guide's: the guide goes in once first, and the route is planned from the door (#6109).
+			local e = d and d.entrance
+			local visit = located(e) and Dungeons.VisitFirst(plan, key) or nil
+			if visit then visits[#visits + 1] = { key = key, name = name, e = e, how = visit.how } end
 			for _, t in ipairs(plan.take) do
 				if not seenTake[t.quest.id] then
 					seenTake[t.quest.id] = true
@@ -3470,20 +3509,26 @@ function Dungeons.PickupsGuide(id)
 	end
 	if #merged.take == 0 and #merged.fetch == 0 and work == 0 then return nil, "nothing" end
 	local kept = table.concat(keys, ",")
-	local steps, pre = route(kept, merged, outside, true)
+	local v = visits[#visits]
+	local door = v and { map = v.e.map, x = v.e.x, y = v.e.y, f = v.e.f == "e" and "e" or nil } or nil
+	local steps, pre = route(kept, merged, outside, true, door)
 	Dungeons.PruneOrders("dungeonPickups", MULTI, kept)
 	if #steps == 0 then return nil, "nothing" end
+	for i, vi in ipairs(visits) do
+		table.insert(steps, i, { title = format(L["%s: go inside once"], vi.name), goals = {
+			{ t = "goto", text = vi.name, map = vi.e.map, x = vi.e.x, y = vi.e.y, f = vi.e.f == "e" and "e" or nil,
+				entrance = true, visit = vi.key, note = type(vi.how) == "string" and vi.how ~= "" and vi.how or nil },
+		} })
+	end
 	local last = steps[#steps]
 	for _, g in ipairs(tail) do last.goals[#last.goals + 1] = g end
 	last.goals[#last.goals + 1] = { t = "note", text = L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] }
-	-- The first goal: the prerequisites and their time, as the pick-up guide's, and a log too small for the takes.
+	-- The first goal: the prerequisites and their time, as the pick-up guide's, and the estimated log use.
 	local first = steps[1] and steps[1].goals and steps[1].goals[1]
 	if first then
 		-- The dungeons it is for, by name: its title and tab say only how many.
 		local head = { format(L["Dungeons: %s."], table.concat(names, ", ")) }
-		local C = ns.Compat
-		local room = (C.GetLogCap and C.GetLogCap() or 20) - #(C.GetLogQuests and C.GetLogQuests() or {})
-		if #merged.take > room then head[#head + 1] = format(L["These are %d quests; your quest log has room for %d."], #merged.take, math.max(room, 0)) end
+		head[#head + 1] = Dungeons.PickupLogEstimate(steps)
 		if pre.n > 0 then head[#head + 1] = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds)) end
 		if #head > 0 then
 			local text = table.concat(head, " ")

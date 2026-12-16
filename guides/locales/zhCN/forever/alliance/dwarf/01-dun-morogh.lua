@@ -191,7 +191,7 @@ return {
 	-- {npc:6806} Tannok Frosthammer
 	["{npc:6806}, inside"] = "{npc:6806}：在屋内",
 	-- {npc:1247} Innkeeper Belm
-	["{npc:1247}, upstairs"] = "",
+	["{npc:1247}, upstairs"] = "{npc:1247}，在楼上",
 	-- {npc:1226} Maxan Anvol
 	["{npc:1226}, upstairs"] = "{npc:1226}：在楼上",
 	-- {npc:1226} Maxan Anvol · {npc:12427} Mountaineer Dolf · {area:131} Kharanos
@@ -248,7 +248,7 @@ return {
 	["Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to {area:131} and the depot: kill them on the walk back."] = "{npc:1125}和{npc:1128}在从隆布沙特的营地往东北到{area:131}和补给站之间的田野里游荡：回程路上击杀它们。",
 	-- {item:2886} Crag Boar Rib · {area:131} Kharanos
 	-- plural, as words: Crag Boars = {npc:1125} Crag Boar · Large Crag Boars = {npc:1126} Large Crag Boar
-	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "",
+	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "{item:2886}，击杀{area:131}西北方的峭壁野猪和大峭壁野猪获得",
 
 	-- Step 40: Mountaineer Dolf
 	-- {npc:12427} Mountaineer Dolf · {area:131} Kharanos · {spell:613} Lesser Heal · {spell:1243} Power Word: Fortitude
@@ -492,7 +492,7 @@ return {
 	["{item:3173}: Elder Black Bears"] = "{item:3173}：老黑熊掉落",
 	-- {item:3174} Spider Ichor · {area:144} Thelsamar
 	-- plural, as words: Forest Lurkers = {npc:1195} Forest Lurker
-	["{item:3174}: Forest Lurkers west of {area:144}"] = "",
+	["{item:3174}: Forest Lurkers west of {area:144}"] = "{item:3174}，击杀{area:144}西边的森林潜伏者获得",
 	-- {npc:5413} Furen Longbeard · {zone:1453} Stormwind
 	["{npc:5413} in {zone:1453} takes it"] = "交给 {zone:1453} 的 {npc:5413}",
 

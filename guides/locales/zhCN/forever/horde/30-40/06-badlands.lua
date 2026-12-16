@@ -51,46 +51,46 @@ return {
 	-- {area:340} Kargath · {quest:1418} Neeka Bloodscar
 	["{area:340} is the Horde fortress built into the cliffs at the zone's western edge. {quest:1418} stands on {area:340}'s upper level, high above the flight master: take the ramps up, the arrow cannot tell the levels apart."] = "{area:340}是建在地区西缘悬崖中的部落要塞。{quest:1418}站在{area:340}的上层，远高于飞行管理员：沿坡道上去，箭头无法区分上下层。",
 	-- {quest:1418} Neeka Bloodscar · {area:75} Stonard
-	["{quest:1418}: from Helgrum in {area:75}"] = "",
+	["{quest:1418}: from Helgrum in {area:75}"] = "交还在{area:75}找赫格拉姆接的“{quest:1418}”",
 	-- {area:75} Stonard
 	["for Helgrum in {area:75}, around level 42"] = "交给{area:75}的赫格拉姆，约42级",
 	-- {npc:6868} Jarkal Mossmeld
 	["{npc:6868}, inside"] = "{npc:6868}：在屋内",
 	-- {npc:269647} Mus'hale · {area:345} Agmond's End
-	["{npc:269647}: Dustbelcher ogres east of {area:345}"] = "",
+	["{npc:269647}: Dustbelcher ogres east of {area:345}"] = "{npc:269647}：目标是{area:345}东边的火烟食人魔",
 
 	-- Step 9: Lesser Rock Elementals
 	-- plural, as words: Lesser Rock Elementals = {npc:2735} Lesser Rock Elemental
 	["Lesser Rock Elementals"] = "次级石元素",
 	-- {area:340} Kargath · {npc:2921} Lotwil Veriatus · {npc:6868} Jarkal Mossmeld
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Rock Elemental Shards = {item:7848} Rock Elemental Shard
-	["The small elementals (37-38) drift across the western flats between {area:340} and {npc:2921}'s camp (15.1,37.6 to 17.5,38.8), clear of the bigger Rock Elementals further east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "",
+	["The small elementals (37-38) drift across the western flats between {area:340} and {npc:2921}'s camp (15.1,37.6 to 17.5,38.8), clear of the bigger Rock Elementals further east. Every rock elemental in the zone can drop {npc:6868}'s Rock Elemental Shards."] = "次级石元素（37-38级）在{area:340}与{npc:2921}营地之间的西部平地上游荡（15.1,37.6 至 17.5,38.8）。避开更东边体型较大的石元素。全区的石元素都有可能掉落{npc:6868}要的“石元素的碎片”。",
 
 	-- Step 11: Badlands: kill these as you meet them
 	-- {zone:1418} Badlands
 	["{zone:1418}: kill these as you meet them"] = "{zone:1418}：沿途击杀以下目标",
 	-- {area:1878} The Dustbowl · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	-- plural, as words: Crag Coyotes = {npc:2727} Crag Coyote · Starving Buzzards = {npc:2829} Starving Buzzard · Malevolent Mirages = {npc:269756} Malevolent Mirage
-	["Crag Coyotes (35-36) and Starving Buzzards (35-39) roam the central plains south-east of the {area:1878} and the eastern hills north-east of the {area:1877}. Coyotes drop both jawbones and fangs; Buzzards drop gizzards and wings. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "",
+	["Crag Coyotes (35-36) and Starving Buzzards (35-39) roam the central plains south-east of the {area:1878} and the eastern hills north-east of the {area:1877}. Coyotes drop both jawbones and fangs; Buzzards drop gizzards and wings. Careful: Malevolent Mirages (42, elite) and Zaricotl (55, rare buzzard) roam further across the {zone:1418}: keep away if you see them."] = "峭壁山狗（35-36级）和饥饿的秃鹫（35-39级）出没在{area:1878}东南方的中部平原，以及{area:1877}东北方的东部丘陵。山狗掉落颚骨和牙齿，秃鹫掉落胃囊和翅膀。小心！恶毒魅影（42级精英）和扎里科特（55级稀有秃鹫）也在{zone:1418}各处游荡，遇到就绕远些。",
 
 	-- Step 12: Supplies and Studies
 	-- {area:1877} Valley of Fangs · {item:278515} Mus'hale's Stolen Supplies
 	-- plural, as words: Dustbelcher Ogres = {npc:2701} Dustbelcher Ogre
-	["South-east of the {area:1877}, Dustbelcher Ogres (38-39) camp in the canyon: kill them for {item:278515} and take rubbings from the stone etchings nearby."] = "",
+	["South-east of the {area:1877}, Dustbelcher Ogres (38-39) camp in the canyon: kill them for {item:278515} and take rubbings from the stone etchings nearby."] = "火烟食人魔（38-39级）在{area:1877}东南边的峡谷里扎营。击杀它们取得{item:278515}，再拓印附近的石刻。",
 
 	-- Step 13: Valley of Fangs: Barbecued Buzzard Wings
 	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:340} Kargath
 	-- plural, as words: Buzzard Wings = {item:3404} Buzzard Wing
-	["Stop at {npc:2817} in the {area:1877} to hand in his Buzzard Wings before turning in at {area:340}."] = "",
+	["Stop at {npc:2817} in the {area:1877} to hand in his Buzzard Wings before turning in at {area:340}."] = "先去{area:1877}把秃鹫的翅膀交给{npc:2817}，再去{area:340}交任务。",
 
 	-- Step 14: Kargath: coyotes and ogres
 	-- {area:340} Kargath
-	["{area:340}: coyotes and ogres"] = "",
+	["{area:340}: coyotes and ogres"] = "{area:340}：山狗和食人魔",
 	-- {area:340} Kargath · {npc:5394} Neeka Bloodscar · {npc:6868} Jarkal Mossmeld · {npc:269647} Mus'hale
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
-	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} so you reach level 38+ before tackling the Rock Elementals and Stonevault troggs."] = "",
+	["Head west back to {area:340} for {npc:5394} (upstairs on {area:340}'s upper level), {npc:6868} and {npc:269647} so you reach level 38+ before tackling the Rock Elementals and Stonevault troggs."] = "向西返回{area:340}，找{npc:5394}、{npc:6868}和{npc:269647}交任务。第一位在{area:340}上层的楼上。先升到38级以上，再去对付石元素和石窟穴居人。",
 	-- {npc:5394} Neeka Bloodscar
-	["{npc:5394}, upstairs"] = "",
+	["{npc:5394}, upstairs"] = "{npc:5394}在楼上",
 
 	-- Step 15: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental
@@ -98,7 +98,7 @@ return {
 	-- {area:345} Agmond's End
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental · Malevolent Mirages = {npc:269756} Malevolent Mirage
 	-- was: ["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Every rock elemental can drop {npc:6868}'s Rock Elemental Shards. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "向东南穿过盆地，较大的石元素（39级）在{area:345}西边的斜坡上，每只都会掉落一块石板。所有石元素都可能掉落{npc:6868}需要的石元素的碎片。小心：恶毒魅影（42级，精英）也会飘过这些斜坡。"
-	["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "",
+	["South-east across the basin, the bigger Rock Elementals (39) stand on the slopes west of {area:345}; each one drops a slab. Careful: Malevolent Mirages (42, elite) drift across these slopes too."] = "向东南穿过盆地，体型较大的石元素（39级）就在{area:345}西边的山坡上，每只都掉落一块大石片。小心！恶毒魅影（42级精英）也在这些山坡上游荡。",
 
 	-- Step 16: Agmond's End
 	-- {area:345} Agmond's End · {area:1517} Uldaman
@@ -108,11 +108,11 @@ return {
 	["Stonevault troggs"] = "石窟穴居人",
 	-- {area:345} Agmond's End
 	-- plural, as words: Stonevault Bonesnappers = {npc:2893} Stonevault Bonesnapper
-	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare)."] = "",
+	["The Stonevault Bonesnappers (39-40) dig along the southern canyon north of {area:345}, clear of Anathemus (45, rare)."] = "在南部峡谷中，石窟断骨者（39-40级）沿着{area:345}以北的地段挖掘。避开稀有怪安纳塞姆斯（45级）。",
 
 	-- Step 18: Valley of Fangs
 	-- {area:1877} Valley of Fangs · {npc:4618} Martek the Exiled
-	["Back north to the {area:1877} for {npc:4618}."] = "",
+	["Back north to the {area:1877} for {npc:4618}."] = "向北返回{area:1877}找{npc:4618}。",
 	-- {area:2240} Mirage Raceway · {area:484} Freewind Post · {zone:1446} Tanaris
 	["for Fizzle at the {area:2240}, on the way from {area:484} to {zone:1446} around level 43"] = "交给{area:2240}的菲兹尔·铜栓，约43级从{area:484}前往{zone:1446}时会路过",
 
@@ -128,11 +128,11 @@ return {
 
 	-- Step 21: The Dustbowl
 	-- {npc:2921} Lotwil Veriatus · {quest:711} Study of the Elements: Rock · {area:340} Kargath · {object:3202} Grom'gol
-	["North-west across the basin to {npc:2921}'s camp for {quest:711}, then head west back to {area:340}: the next guide flies from {area:340} to {object:3202}."] = "",
+	["North-west across the basin to {npc:2921}'s camp for {quest:711}, then head west back to {area:340}: the next guide flies from {area:340} to {object:3202}."] = "向西北穿过盆地，到{npc:2921}的营地交“{quest:711}”，再向西返回{area:340}。下一篇指南从{area:340}飞往{object:3202}。",
 	-- {npc:2921} Lotwil Veriatus · {area:340} Kargath · {object:3202} Grom'gol
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	-- was: ["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it."] = "{npc:2921}接下来的研究需要西南沟壑中的巨型石元素（42-44级）掉落的护腕，等级远高于当前：先别接。"
-	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it. The next guide flies from {area:340} to {object:3202}."] = "",
+	["{npc:2921}'s next study wants bracers from the Greater Rock Elementals (42-44) in the south-western gulches, well above you: leave it. The next guide flies from {area:340} to {object:3202}."] = "{npc:2921}的下一项研究需要巨型石元素（42-44级）掉落的护腕。它们在西南部的沟壑里，等级比你高得多，先别接这个任务。下一篇指南从{area:340}飞往{object:3202}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Every rock elemental in the {zone:1418} drops {npc:6868}'s shards: the Lesser Rock Elementals (37) on the flats west of {npc:2921}'s camp are the safe ones, about one kill in five. Only the Greater Rock Elementals (42-44, well above you) in the south-western gulches drop {npc:2921}'s bracers, also about one kill in five: pull one at a time and rest between fights, or leave them. Keep killing coyotes and buzzards you still need on the way."] = "{zone:1418} 的所有石元素都会掉落 {npc:6868} 所需的碎片：{npc:2921} 营地西侧平地上的次级石元素（37 级）较为安全，掉落概率约为五分之一。只有西南部峡谷中的巨型石元素（42-44 级，远高于你当前等级）会掉落 {npc:2921} 所需的护腕，概率也约为五分之一：逐个拉怪，每次战斗后休息，或暂时不打。沿途继续击杀你还需要的土狼和秃鹫。",

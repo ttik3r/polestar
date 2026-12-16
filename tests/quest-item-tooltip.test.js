@@ -101,3 +101,46 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 		[902],
 	]);
 });
+
+// A mob's objective the quest has done with an item reads "Use <item> on <mob>", not "Kill <mob>" (#6232: A
+// Serving of Strength feeds the Rog'mar Trainees with Hearty Stew). The quest log's own words still win, and a
+// mob with no use item in the Codex stays "Kill".
+test('a mob the quest has you use an item on reads as a use, not a kill (#6232)', () => {
+	const out = runAddon({
+		before: 'C_QuestLog = {}',
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Core/LuaChunks.lua', 'Core/BagSlots.lua', 'Quests/QuestDB.lua', 'Quests/Tooltips.lua'] }],
+		script: `
+		local Q = Polestar.QuestDB
+		Q.IsRunning = function() return true end
+		Q.Color = function(name) return { r = 0, g = 0, b = 0, name = name } end
+		Q.ProgressText = function(o) return o.cur .. "/" .. o.max end
+		Q.ObjectivesForTalk = function() return nil end
+		Polestar.Set("qol.questTooltips", true)
+		Polestar.Compat = {
+			GetPlayerLevel = function() return 43 end, GetQuestLevel = function() return nil end,
+			IsSecret = function() return false end, ObjectiveLabel = function(t) return (t:gsub(":%s*%d+/%d+$", "")) end,
+		}
+		Polestar.Codex = {
+			Quest = function(id)
+				if id == 94481 then return { objectives = { { id = 256749, useItem = 265066 } } } end
+			end,
+			Name = function(kind, id) if kind == "item" and id == 265066 then return "Hearty Stew" end end,
+		}
+		local lines
+		Polestar.Hooks = { AddLine = function(_, l) lines[#lines + 1] = l end }
+		local function hover(q, npc, name, logText)
+			Q.ObjectivesForNpc = function() return { { q = q, kind = 1, id = npc, name = name, cur = 3, max = 8, logText = logText, entry = { title = "A Serving of Strength" } } } end
+			lines = {}
+			Q.AddUnitLines({}, npc)
+			return lines[2]
+		end
+		emit(hover(94481, 256749, "Rog'mar Trainee", "Rog'mar Trainee fed: 3/8"))
+		emit(hover(94481, 256749, "Rog'mar Trainee", "Trainees fed: 3/8"))
+		emit(hover(9001, 55, "Kobold Vermin", nil))
+	` }).emitted;
+	assert.deepEqual(out, [
+		"  Use Hearty Stew on Rog'mar Trainee 3/8",
+		'  Trainees fed 3/8',
+		'  Kill Kobold Vermin 3/8',
+	]);
+});

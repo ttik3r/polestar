@@ -8,11 +8,11 @@
 return {
 	-- Guide
 	-- {npc:271866} Night Watch Guard · {zone:1431} Duskwood · {item:280612} Night Watchman's Torch
-	["Find the fallen {npc:271866} in {zone:1431} at night to claim the {item:280612}."] = "",
+	["Find the fallen {npc:271866} in {zone:1431} at night to claim the {item:280612}."] = "夜间在{zone:1431}找到阵亡的{npc:271866}，领取{item:280612}。",
 
 	-- Step 1: The fallen Night Watch Guard
 	-- {npc:271866} Night Watch Guard
-	["The fallen {npc:271866}"] = "",
+	["The fallen {npc:271866}"] = "阵亡的{npc:271866}",
 	-- {npc:271866} Night Watch Guard · {zone:1431} Duskwood
-	["The fallen {npc:271866} appears in {zone:1431} only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch."] = "",
+	["The fallen {npc:271866} appears in {zone:1431} only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch."] = "阵亡的{npc:271866}只在夜间出现在{zone:1431}，每次只在9个地点中的一处刷新。沿环线寻找他的遗体，找到后当场交还任务，领取火炬。",
 }

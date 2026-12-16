@@ -1268,7 +1268,7 @@ GF.Part(function(GF)
 		end
 		r.psSubAway = away
 		if warn then
-			local open = goal.pinOpen == "along" and L["Its objectives are still open."]
+			local open = (goal.pinOpen == "along" or goal.pinOpen == "open") and L["Its objectives are still open."]
 				or goal.pinOpen == "ticked" and L["Ticked by you, but the game still counts its objectives open: finish them first."]
 				or goal.pinOpen == "skipped" and L["You skipped its objectives, and they are still open: finish them first, or skip this too."]
 				or L["Pinned: its objectives are still open."]
@@ -3860,6 +3860,10 @@ GF.Part(function(GF)
 				model.offRoute = P and P.OffRoute and P.OffRoute() or false
 			end
 			local off = model.offRoute
+			model.offRouteSig = GF.OffRouteSig(off)
+			if GF.offRouteClosed and (not off or #off < GF.offRouteClosed) then
+				GF.offRouteClosed = (off and #off >= GF.OFF_ROUTE_NUDGE) and #off or nil
+			end
 			if off and #off >= GF.OFF_ROUTE_NUDGE and #off > (GF.offRouteClosed or 0) then
 				local l = addLine("offRoute", "cross", "textMuted", string.format(L["%d quests aren't part of your route"], #off), nil, L["Clean up quest log (%d)"]:format(#off), false)
 				l.psRoom = off
@@ -4813,7 +4817,13 @@ GF.Part(function(GF)
 		foot.Pct:SetPoint("RIGHT", foot, "RIGHT", -PAD, 0)
 		foot:SetScript("OnEnter", function(self)
 			if self.psTotal and self.psTotal > 0 then
-				W.Tooltip(self, tooltipAnchor(), L["Guide progress"], { string.format(L["%d of %d steps done"], self.psDone or 0, self.psTotal) })
+				local lines = {}
+				if nav.psCountPlain and nav.Steps.Count:GetText() ~= "" and GF.catchingUp ~= "guides" then
+					lines[#lines + 1] = string.format(L["Step %s"], nav.psCountPlain)
+				end
+				lines[#lines + 1] = string.format(L["%d of %d steps done"], self.psDone or 0, self.psTotal)
+				lines[#lines + 1] = L["Progress includes skipped steps and steps completed out of order."]
+				W.Tooltip(self, tooltipAnchor(), L["Guide progress"], lines)
 			end
 			GF.HoverIn()
 		end)
@@ -5044,10 +5054,36 @@ GF.Part(function(GF)
 		ns.On("PARTY_PROGRESS", whenReady(GF.Update))
 		-- The finished quests to hand in elsewhere changed off the step (RoutePlan, #3568): the row follows.
 		ns.On("CARRIED_CHANGED", whenReady(GF.Update))
-		-- A finished guide's card counts the quests in the log (GF.EndQuestLines):
-		-- one taken, handed in or abandoned paints it afresh. Only on that card.
+		-- A finished guide's card counts the quests in the log (GF.EndQuestLines),
+		-- and a step's off-route line counts them via RoutePlan.OffRoute: one
+		-- taken, handed in or abandoned clears the cached list and paints it
+		-- afresh.
+		function GF.OffRouteSig(off)
+			if not off or #off == 0 then return "" end
+			local ids = {}
+			for i = 1, #off do ids[i] = tostring(off[i].quest or "") end
+			return table.concat(ids, ",")
+		end
+		-- Quest progress also fires QUEST_LOG_UPDATE. Only a change of
+		-- membership needs another walk over the log for the off-route line.
+		local logChanged = false
+		local function membershipChanged() logChanged = true end
+		for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN" }) do
+			ns.RegisterEvent(event, membershipChanged)
+		end
 		ns.On("QUEST_LOG_REFRESH", function()
-			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() then GF.Render() end
+			local changed = logChanged
+			logChanged = false
+			if changed then model.offRoute = nil end
+			if not (F and F:IsShown() and ns.IsLoggedIn()) then return end
+			if state == "complete" then
+				GF.Render()
+			elseif changed and state == "steps" and GF.live and GF.On("leftOut") and GF.On("questLogNotices") then
+				local P = ns.RoutePlan
+				local cur = P and P.OffRoute and P.OffRoute() or false
+				model.offRoute = cur
+				if GF.OffRouteSig(cur) ~= model.offRouteSig then GF.Refill() end
+			end
 		end)
 		-- Into or out of the zone of the guide the complete page offers next: its heading follows ("You're in
 		-- Mount Hyjal", #4836). Only on that page, and only when the answer changed.

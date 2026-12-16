@@ -10,13 +10,13 @@ return {
 	-- {area:144} Thelsamar
 	["Fly to {area:144}"] = "飞往{area:144}",
 	-- {area:144} Thelsamar · {zone:1432} Loch Modan
-	["Fly to {area:144} in {zone:1432}."] = "",
+	["Fly to {area:144} in {zone:1432}."] = "飞往{zone:1432}的{area:144}。",
 
 	-- Step 2: To Thelsamar
 	-- {area:144} Thelsamar
 	["To {area:144}"] = "前往{area:144}",
 	-- {zone:1426} Dun Morogh · {zone:1432} Loch Modan · {area:144} Thelsamar
-	["Follow the road east through {zone:1426} and the tunnel into {zone:1432} to {area:144}."] = "",
+	["Follow the road east through {zone:1426} and the tunnel into {zone:1432} to {area:144}."] = "沿路向东穿过{zone:1426}，走隧道进入{zone:1432}，前往{area:144}。",
 
 	-- Step 3: Thelsamar
 	-- {npc:1470} Ghak Healtouch
@@ -24,9 +24,9 @@ return {
 
 	-- Step 4: Prospector Ironband
 	-- {zone:1418} Badlands
-	["South-east along the loch to Ironband's dig site, right on the way to the {zone:1418} pass."] = "",
+	["South-east along the loch to Ironband's dig site, right on the way to the {zone:1418} pass."] = "沿湖向东南前往铁环挖掘场。去往{zone:1418}山口的路上正好经过这里。",
 	-- {npc:1344} Prospector Ironband · {zone:1455} Ironforge
-	["{npc:1344}, from {zone:1455}"] = "",
+	["{npc:1344}, from {zone:1455}"] = "向{npc:1344}交还在{zone:1455}接的任务",
 
 	-- Step 5: Into Badlands
 	-- {zone:1418} Badlands
@@ -67,20 +67,20 @@ return {
 	-- {npc:4618} Martek the Exiled · {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {zone:1418} Badlands
 	["{npc:4618} and {npc:2817} camp together in the {area:1877}, in the middle of the {zone:1418}."] = "{npc:4618}和{npc:2817}一起在{zone:1418}中部的{area:1877}扎营。",
 	-- {area:345} Agmond's End · {zone:1418} Badlands
-	["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "",
+	["Keep it: {area:345}'s Stonevault troggs (39-41) wait for the 40-50 {zone:1418} visit"] = "先留着，等40-50级再来{zone:1418}时，到{area:345}打石窟穴居人（39-41级）",
 
 	-- Step 13: Agmond's End
 	-- {area:345} Agmond's End · {quest:738} Find Agmond · {quest:739} Murdaloc · {zone:1418} Badlands
-	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "",
+	["The battered skeleton lies at the outer edge of {area:345}: turn in {quest:738} and take {quest:739} for the 40-50 {zone:1418} visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south."] = "残破的矮人骸骨就在{area:345}外围。在骸骨处交还“{quest:738}”，接取“{quest:739}”，留到40-50级再来{zone:1418}时做。别引到营地深处的石窟穴居人（39-41级）。塞尔杜林坐在更南边的营地废墟旁。",
 	-- {quest:739} Murdaloc · {zone:1418} Badlands
-	["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "",
+	["Keep it: {quest:739} and the Bonesnappers wait for the 40-50 {zone:1418} visit"] = "先留着，等40-50级重返{zone:1418}时再打{quest:739}和石窟断骨者",
 
 	-- Step 14: Buzzards east of Agmond's End
 	-- {area:345} Agmond's End
-	["Buzzards east of {area:345}"] = "",
+	["Buzzards east of {area:345}"] = "{area:345}以东的秃鹫",
 	-- {area:345} Agmond's End · {spell:5242} Battle Shout · {spell:1160} Demoralizing Shout · {area:340} Kargath
 	-- plural, as words: Dustbelcher Maulers = {npc:2717} Dustbelcher Mauler · Dustbelcher Lords = {npc:2719} Dustbelcher Lord
-	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "",
+	["Buzzards circle the plain east of {area:345}. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.\nCareful: Dustbelcher Lords are level 44-45. They use {spell:5242} and {spell:1160}, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of {area:340}."] = "秃鹫在{area:345}以东的平原上空盘旋。注意：火烟虐待者、火烟萨满祭司和火烟猎龙者（40-43级）驻扎在西南方很远的地方，别去招惹它们。\n注意：火烟领主有44-45级，会使用{spell:5242}和{spell:1160}，生命值低于50%时会向15码内的同伴求援。{area:340}以南约750码处有7个火烟领主。",
 	-- {item:7847} Buzzard Gizzard · {area:345} Agmond's End
 	["{item:7847}, if you still need one: the Buzzards east of {area:345} drop it only rarely"] = "{item:7847}，如果还需要的话：{area:345}以东的秃鹫掉率很低",
 
@@ -113,7 +113,7 @@ return {
 
 	-- Step 20: Valley of Fangs
 	-- {npc:2817} Rigglefuzz · {area:1877} Valley of Fangs · {area:1517} Uldaman · {area:345} Agmond's End
-	["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "",
+	["{npc:2817} camps in the {area:1877}, on the road between {area:1517} and {area:345}."] = "{npc:2817}在{area:1877}扎营，就在{area:1517}与{area:345}之间的路旁。",
 
 	-- Step 21: Sigrun Ironhew
 	-- {area:1877} Valley of Fangs · {area:346} Hammertoe's Digsite · {npc:2860} Sigrun Ironhew
@@ -123,7 +123,7 @@ return {
 	-- {area:345} Agmond's End
 	["Head south to {area:345}."] = "向南前往{area:345}。",
 	-- {quest:727} To Ironforge for Yagyin's Digest · {npc:2786} Gerrig Bonegrip · {zone:1455} Ironforge
-	["{quest:727}: for {npc:2786} in {zone:1455}, keep it"] = "",
+	["{quest:727}: for {npc:2786} in {zone:1455}, keep it"] = "先留着“{quest:727}”，之后交给{zone:1455}的{npc:2786}",
 
 	-- Step 23: Rock Elementals
 	-- plural, as words: Rock Elementals = {npc:92} Rock Elemental

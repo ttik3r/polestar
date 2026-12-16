@@ -565,6 +565,7 @@ step Jediga: Andron's Payment
 step A Final Blow
   zone Felwood
   tip Ride west out of Azshara into Felwood and north to Jaedenar's Shadow Hold. Moora, Salia and Shadow Lord Fel'dan (57) wait at the back of Shadow Hold, the cave in Jaedenar's north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The Shadow Hold cultists also occasionally drop the Blood Red Key (about once in thirty kills, optional) for Arko'narin's rescue on the way out: do not farm for it if it does not drop. The cultists drop Corrupted Soul Shards only while you carry a Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done: without one, the shards are not there to get.
+  goto 35.12,60.09 map 1448 "Shadow Hold"
   kill 9861 quest 5242.1              -- Below ground
   kill 9860 quest 5242.2              -- Below ground
   collect 13207 quest 5242.3          -- Below ground
@@ -605,6 +606,7 @@ step Rakaiah
   when onquest 5204
   zone Felwood
   tip Ride north back into Jaedenar and Shadow Hold for Rakaiah (56), then turn in at the Remains of Trey Lightforge right beside her and take the follow-up for Jessir.
+  goto 35.12,60.09 map 1448 "Shadow Hold"
   kill 9518 quest 5204.1              -- Rakaiah
   turnin 5204                         -- Remains of Trey Lightforge
   accept 5385
@@ -626,15 +628,17 @@ step Fly to Everlook
 
 step Felnok Steelspring
   zone Winterspring
-  tip In Everlook, Felnok Steelspring takes Tinkee's letter and sends you for Chillwind Horns beside Lake Kel'Theril.
+  tip In Everlook, Felnok Steelspring takes Tinkee's letter and sends you for Chillwind Horns beside Lake Kel'Theril. Also take Shroud of the Winter Wilds from Evie Whirlbrew right in town — it rewards three Potions of Winterspring Shrouding so you can ride past the elite demons in Darkwhisper Gorge into Mount Hyjal next.
   turnin 4808                         -- Felnok Steelspring
   accept 4809
+  accept 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
 
 step Chillwind chimaeras
-  when onquest 4809
+  when onquest 4809,92859
   zone Winterspring
-  tip The Fledgling Chillwinds (53-55) roam the hills beside Lake Kel'Theril, just east of Donova. Stay clear of Mazthoril's cave: its blue dragonkin are elite.
+  tip The Fledgling Chillwinds (53-55) roam the hills beside Lake Kel'Theril, just east of Donova, and drop both Felnok's Chillwind Horns and Evie's Chillwind Chimaera Fur. Stay clear of Mazthoril's cave: its blue dragonkin are elite.
   collect 12444 quest 4809 npc 7447 @33.8,44.6 map 1452
+  collect 281241 x5 quest 92859.1 npc 7447 @33.8,44.6 map 1452 -- Chillwind Chimaera Fur
 
 step Rilan Howard
   zone Winterspring
@@ -656,8 +660,16 @@ step Pristine Yeti Horns
   tip Ride south past Everlook to the yeti hills south-east of town for Umi's horns. Only Matriarchs and Patriarchs drop horns, and the Patriarchs reach 58: pull them one at a time.
   collect 12367 quest 977             -- Below ground
 
+step Winterspring Owls
+  when onquest 92859
+  zone Winterspring
+  tip On the ride back north toward Everlook, kill Winterspring Owls west of town for Evie Whirlbrew's five Winterspring Owl Feathers.
+  collect 281242 x5 quest 92859.2 @57.2,37.6 map 1452 -- Winterspring Owl Feather
+
 step Everlook
   zone Winterspring
+  tip Keep the Potions of Winterspring Shrouding Evie Whirlbrew gives you — you will drink one at the mouth of Darkwhisper Gorge to ride past the elite demons into Mount Hyjal next.
   turnin 4809                         -- Felnok Steelspring
   turnin 977                          -- Umi Rumplesnicker
+  turnin 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
   note Mount Hyjal is next (its road starts right here in Everlook), followed by the Felwood and Winterspring sweep (including Donova's Strange Sources) and Silithus.

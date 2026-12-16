@@ -614,6 +614,23 @@
 			"issue": 3529
 		},
 		{
+			"id": "5890-mistvale-gorilla-loop",
+			"faction": "Horde",
+			"at": { "quest": 571, "goal": "collect", "item": 3862, "guide": "forever/horde/40-50/01-stranglethorn-vale" },
+			"rows": {
+				"before": [
+					"goto 32.01,59.82 map 1434 era r 22",
+					"goto 33.60,62.23 map 1434 era r 22"
+				]
+			},
+			"note": "The Mistvale gorilla loop serves both the sinew and giblets quests. The northern clusters of Elder Mistvale Gorillas also drop the giblets for Scaring Shaky.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5890" },
+				{ "kind": "client", "ref": "forever-db/data/spawn.jsonl: Elder Mistvale Gorilla (1557), map 0, spawns 22 and 19" }
+			],
+			"issue": 5890
+		},
+		{
 			"id": "3339-stv-drizzlik-hand-in",
 			"faction": "Horde",
 			"at": {
@@ -1522,6 +1539,28 @@
 			"issue": 3529
 		},
 		{
+			"id": "5824-gahzridian-mound-chain-horde",
+			"faction": "Horde",
+			"at": { "quest": 3161, "goal": "objective", "objective": 1, "guide": "forever/horde/40-50/04-tanaris" },
+			"tip": "Gahz'ridian mounds lie around the Broken Pillar and north of the Dunemaul Compound: when one mound is dug, the next appears nearby, with Quinn's Desert Debris along the desert floor to the west.",
+			"note": "#5824 (0.4.5 Beta): players digging Gahz'ridian Ornaments (8443) for Marvon Rivetseeker (3161) asked for the tip to note that digging one mound reveals the next nearby.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5824 (Tanaris, Gahz'ridian 3161): digging one sand mound spawns the next mound nearby" }
+			],
+			"issue": 5824
+		},
+		{
+			"id": "5824-gahzridian-mound-chain-alliance",
+			"faction": "Alliance",
+			"at": { "quest": 3161, "goal": "objective", "objective": 1, "guide": "forever/alliance/40-50/04-tanaris" },
+			"tip": "The dig camp is at the Broken Pillar, to the south. Marvon's detector helm reveals the Gahz'ridian mounds around the camp and south-west toward the ogres: when one mound is dug, the next appears nearby.",
+			"note": "#5824: matching Horde 04-tanaris so Alliance players digging Gahz'ridian Ornaments (3161) also know that digging one mound spawns the next nearby.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#5824 (Tanaris, Gahz'ridian 3161): digging one sand mound spawns the next mound nearby" }
+			],
+			"issue": 5824
+		},
+		{
 			"id": "0430-carried-hand-in-3520-04-tanaris",
 			"faction": "Horde",
 			"at": {
@@ -2290,6 +2329,98 @@
 			"issue": 3347
 		},
 		{
+			"id": "use-row-95986-1-01b-riverglades",
+			"faction": "Alliance",
+			"at": {
+				"quest": 95986,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01b-riverglades"
+			},
+			"rows": {
+				"before": [
+					"use 271779 quest 95986.1 @59.6,53.6"
+				]
+			},
+			"note": "#6298: Ombassa (263315) is called by using Tallstrider Call (271779) at the clearing (59.6, 53.6); the step had only the hide collect row, so the step and quest item button never offered the item.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/data/item.jsonl: Tallstrider Call (271779, quest_item) beside Intact Tallstrider Beak (271778) from prerequisite Song of the Strider (95984)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6298"
+				}
+			],
+			"issue": 6298
+		},
+		{
+			"id": "6298-ombassa-summon-tip-alliance",
+			"faction": "Alliance",
+			"at": {
+				"quest": 95986,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/40-50/01b-riverglades"
+			},
+			"tip": "Ombassa only appears when called with the Tallstrider Call at the clearing.",
+			"note": "#6298: explains why the Tallstrider Call row precedes Ombassa's Hide.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6298"
+				}
+			],
+			"issue": 6298
+		},
+		{
+			"id": "use-row-96105-1-01b-riverglades",
+			"faction": "Horde",
+			"at": {
+				"quest": 96105,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/40-50/01b-riverglades"
+			},
+			"rows": {
+				"before": [
+					"use 271779 quest 96105.1 @59.6,53.6"
+				]
+			},
+			"note": "#6298: Horde counterpart of King of the Wild Plains (96105); Ombassa (263315) is called with Tallstrider Call (271779) at 59.6, 53.6.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/data/item.jsonl: Tallstrider Call (271779, quest_item) beside Intact Tallstrider Beak (271778) from prerequisite Song of the Strider (96104)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6298"
+				}
+			],
+			"issue": 6298
+		},
+		{
+			"id": "6298-ombassa-summon-tip-horde",
+			"faction": "Horde",
+			"at": {
+				"quest": 96105,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/40-50/01b-riverglades"
+			},
+			"tip": "Ombassa only appears when called with the Tallstrider Call at the clearing.",
+			"note": "#6298: explains why the Tallstrider Call row precedes Ombassa's Hide for the Horde guide.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6298"
+				}
+			],
+			"issue": 6298
+		},
+		{
 			"id": "3036-threshadon-summon-tip-alliance",
 			"faction": "Alliance",
 			"at": {
@@ -2880,6 +3011,46 @@
 				{ "kind": "recording", "ref": "rec index 2026-11-11: 4 people died within 60 yd of Echo Ridge Mine's goal (21.1) at about level 4; foe 248362 recorded as elite" }
 			],
 			"issue": 1575
+		},
+		{
+			"id": "report-to-goldshire-after-echo-ridge-hand-in",
+			"faction": "Alliance",
+			"at": {
+				"quest": 54,
+				"goal": "accept",
+				"guide": "forever/alliance/human/01-elwynn-forest"
+			},
+			"follows": {
+				"quest": 21,
+				"goal": "turnin"
+			},
+			"note": "Northshire Abbey, the stop after Echo Ridge Mine: Marshal McBride (197) takes Skirmish at Echo Ridge (21) and gives both of its follow-ups, Report to Goldshire (54) and The Adventurer (96627). Brother Paxton's optional hand-in of the Nibbled-On Book (91741) sat between the hand-in and the two accepts, and Paxton (951) stands about 37 yd from McBride: McBride, Paxton, McBride for a player carrying the book. Report to Goldshire goes right after McBride's hand-in (the-adventurer-after-report-to-goldshire moves the other), so Paxton comes after McBride is done. The Abbey's two earlier hand-ins of the book stay where they are.",
+			"source": [
+				{
+					"kind": "pfquest",
+					"ref": "quests.json 21 Skirmish at Echo Ridge ends at Marshal McBride (197); 54 and 96627 start at him, both pre 21; 91741 ends at Brother Paxton (951); npcs.json 197 at Elwynn 48.92,41.61, 951 at 49.61,40.41"
+				}
+			]
+		},
+		{
+			"id": "the-adventurer-after-report-to-goldshire",
+			"faction": "Alliance",
+			"at": {
+				"quest": 96627,
+				"goal": "accept",
+				"guide": "forever/alliance/human/01-elwynn-forest"
+			},
+			"follows": {
+				"quest": 54,
+				"goal": "accept"
+			},
+			"note": "See report-to-goldshire-after-echo-ridge-hand-in: The Adventurer (96627), McBride's second follow-up, goes right after Report to Goldshire (54), ahead of Brother Paxton's optional hand-in.",
+			"source": [
+				{
+					"kind": "pfquest",
+					"ref": "quests.json 21 Skirmish at Echo Ridge ends at Marshal McBride (197); 54 and 96627 start at him, both pre 21; 91741 ends at Brother Paxton (951); npcs.json 197 at Elwynn 48.92,41.61, 951 at 49.61,40.41"
+				}
+			]
 		},
 		{
 			"id": "a-fix-elwynn-narf-from-5",
@@ -9513,6 +9684,28 @@
 				}
 			],
 			"issue": 4935
+		},
+		{
+			"id": "6021-looking-further-tower-elites",
+			"faction": "Alliance",
+			"at": {
+				"quest": 248,
+				"goal": "turnin",
+				"guide": "forever/alliance/04-redridge-mountains"
+			},
+			"tip": "West to the intact watch tower beside Stonewatch Keep to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully.",
+			"note": "#6021: Looking Further (248, type 1 group quest in quest.jsonl) enters Stonewatch Keep's watch tower, which is guarded outside and inside by level 24-27 elites; the tip only told the player to climb the tower with no elite warning.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6021: NightElf Druid level 27 died at Stonewatch Keep watchtower (58.23, 49.57)"
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db/data/quest.jsonl: quest 248 Looking Further has type 1"
+				}
+			],
+			"issue": 6021
 		},
 		{
 			"id": "tome-of-divinity-redridge-when",
@@ -23148,6 +23341,32 @@
 			]
 		},
 		{
+			"id": "use-row-1045-turnin-06-wetlands",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1045,
+				"goal": "turnin",
+				"guide": "forever/alliance/06-wetlands"
+			},
+			"rows": {
+				"before": [
+					"use 5462 @50.8,75.0 map 1440"
+				]
+			},
+			"note": "Raene's Cleansing (1045, 1046): Krolg only speaks to a furbolg, and the form from Dartol's Rod of Transformation runs out while Ran Bloodtooth and his guards are killed, so the second Krolg visit (hand in 1045, take 1046) needs the rod again, as the first one does for 1030. The step had no use row, so the item button did not come back.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6105: a level 31 Alliance rogue at the second Krolg step still had Dartol's Rod of Transformation in the bags, and Krolg was hostile until the rod was used"
+				},
+				{
+					"kind": "client",
+					"ref": "the client's item tables (ItemEffect; 1.60.1.70888): item 5462's use is spell 6405 (Furbolg Form)"
+				}
+			],
+			"issue": 6105
+		},
+		{
 			"id": "use-row-98216-1-06-wetlands",
 			"faction": "Alliance",
 			"at": {
@@ -24263,6 +24482,29 @@
 			"issue": 4436
 		},
 		{
+			"id": "6217-hardened-tortoise-shell-droppers",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1105,
+				"goal": "collect",
+				"item": 5795,
+				"guide": "forever/alliance/30-40/03-ashenvale"
+			},
+			"goalNote": "Hardened Tortoise Shell, from the Sparkleshell Tortoises (Snappers and Borers drop them too)",
+			"note": "#6217: the Alliance Shimmering Flats collect line named only Sparkleshell Tortoises (4142), while forever-db item_source.jsonl and players' recordings show Sparkleshell Snappers (4143) and Sparkleshell Borers (4144) drop Hardened Tortoise Shell (5795) at the same ~23-25% rate.",
+			"source": [
+				{
+					"kind": "recording",
+					"ref": "data/codex/recorded.json: item 5795 on 4142 (91 voters, 22.72%), 4143 (92 voters, 25.35%) and 4144 (47 voters, 24.61%), all trusted"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6217"
+				}
+			],
+			"issue": 6217
+		},
+		{
 			"id": "item-start-row-lonebrows-journal",
 			"faction": "Alliance",
 			"at": { "quest": 1100, "goal": "accept", "guide": "forever/alliance/30-40/03-ashenvale" },
@@ -24463,6 +24705,152 @@
 				{ "kind": "in-game-check", "ref": "#3917, and a player on Discord (2026-12-10): 100+ Scourge kills on Sorrow Hill without the Commission worn, no Scourgestone" }
 			],
 			"issue": 3917
+		},
+		{
+			"id": "6368-hyjal-shroud-of-the-winter-wilds",
+			"at": { "quest": 92859, "goal": "turnin", "guide": "forever/50-60/mount-hyjal" },
+			"tip": "Darkwhisper Gorge is lined with level 57-61 elite demons. Evie Whirlbrew in Everlook offers Shroud of the Winter Wilds (92859, repeatable 98462) rewarding three Potions of Winterspring Shrouding (281234, buff Winterspring Shroud 1310655), which shrink detection range for 10 minutes in Winterspring while mounted (pets do not get the shroud and must be dismissed).",
+			"note": "#5664, #6368: Mount Hyjal's entry previously sent players straight from Everlook through Darkwhisper Gorge's level 57-61 elite demons with no shrouding steps, and Horde's 50-60 route ran Shroud of the Winter Wilds (92859) only after Mount Hyjal in 07-felwood. Moved Horde's 92859 to 05-eastern-plaguelands' Everlook stop before Hyjal, added keep-potion reminders on both factions' pre-Hyjal turn-ins, added conditional 92859 pickup/collect/turn-in steps and a mouth-of-gorge Drink Potion of Winterspring Shrouding step (use 281234 optional + buff 1310655) to mount-hyjal.guide, and noted Evie Whirlbrew's shroud quest in Kalimdor 45-60 exploration.",
+			"source": [
+				{ "kind": "client", "ref": "Forever quest data: quest 92859 (minLevel 55, repeatable 98462) from Evie Whirlbrew (11188) rewards 3x Potion of Winterspring Shrouding (281234), ItemEffect SpellID 1310655 (Winterspring Shroud, aura 152)" },
+				{ "kind": "recording", "ref": "players' recordings: 4 of 6 early Alliance Mount Hyjal guide users died crossing Darkwhisper Gorge without shrouding; 76 recorded players took quest 92859" }
+			],
+			"issue": 6368
+		},
+		{
+			"id": "6328-shadow-hold-final-blow-cave-mouth",
+			"faction": "Horde",
+			"at": {
+				"quest": 5242,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/50-60/05-eastern-plaguelands"
+			},
+			"rows": {
+				"before": [
+					"goto 35.12,60.09 map 1448 \"Shadow Hold\""
+				]
+			},
+			"note": "A Final Blow's targets Moora (9861), Salia (9860) and Shadow Lord Fel'dan wait at the back of Shadow Hold (z 247.1) and the Horde step follows Jediga: Andron's Payment in Azshara with no travel step before it, so a goto to the Shadow Hold cave mouth (35.12,60.09) goes before kill 9861.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6328 (jerge, 0.4.5.2 Beta): arrow directed above Shadow Hold; cave mouth at 35.12,60.09 live, read with /polestar where"
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db spawn.jsonl: Moora (9861) on map 1 at 5336.5,-590 z 247.1 and Salia (9860) at 5343,-589 z 247.1; escort 5203 complete outside mouth at 35.5,59.1"
+				}
+			],
+			"issue": 6328
+		},
+		{
+			"id": "6328-shadow-hold-rakaiah-horde-05-cave-mouth",
+			"faction": "Horde",
+			"at": {
+				"quest": 5204,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/50-60/05-eastern-plaguelands"
+			},
+			"rows": {
+				"before": [
+					"goto 35.12,60.09 map 1448 \"Shadow Hold\""
+				]
+			},
+			"note": "Rakaiah (9518) stands inside Shadow Hold (z 287.2) and the step enters from Emerald Sanctuary with no cave-mouth goto before kill 9518.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6328 (jerge, 0.4.5.2 Beta): Shadow Hold cave mouth at 35.12,60.09 live"
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db spawn.jsonl: Rakaiah (9518) on map 1 at 5197,-560.5 z 287.2"
+				}
+			],
+			"issue": 6328
+		},
+		{
+			"id": "6328-shadow-hold-rakaiah-horde-07-cave-mouth",
+			"faction": "Horde",
+			"at": {
+				"quest": 5204,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/50-60/07-felwood"
+			},
+			"rows": {
+				"before": [
+					"goto 35.12,60.09 map 1448 \"Shadow Hold\""
+				]
+			},
+			"note": "Rakaiah (9518) stands inside Shadow Hold (z 287.2) and the step enters from Bloodvenom Post with no cave-mouth goto before kill 9518.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6328 (jerge, 0.4.5.2 Beta): Shadow Hold cave mouth at 35.12,60.09 live"
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db spawn.jsonl: Rakaiah (9518) on map 1 at 5197,-560.5 z 287.2"
+				}
+			],
+			"issue": 6328
+		},
+		{
+			"id": "6328-shadow-hold-rakaiah-alliance-cave-mouth",
+			"faction": "Alliance",
+			"at": {
+				"quest": 5204,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/alliance/50-60/04-western-plaguelands"
+			},
+			"rows": {
+				"before": [
+					"goto 35.12,60.09 map 1448 \"Shadow Hold\""
+				]
+			},
+			"note": "Shadow Hold: Rakaiah (9518, inside Shadow Hold at z 287.2) enters from Timbermaw Hold with no cave-mouth goto before kill 9518.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6328 (jerge, 0.4.5.2 Beta): Shadow Hold cave mouth at 35.12,60.09 live"
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db spawn.jsonl: Rakaiah (9518) on map 1 at 5197,-560.5 z 287.2"
+				}
+			],
+			"issue": 6328
+		},
+		{
+			"id": "6375-cholaruk-cave-mouth",
+			"faction": "Horde",
+			"at": {
+				"quest": 97003,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/02-the-barrens"
+			},
+			"rows": {
+				"before": [
+					"goto 58.16,25.03 map 1413 \"Thorn Hill cave\""
+				]
+			},
+			"note": "Chol'aruk sits deep inside the Thorn Hill cave (spawn at 57.53,27.06 in The Barrens) and step 44 follows step 43 (The Disruption Ends) at the Razormane camp with no travel step between them, so a goto to the Thorn Hill cave mouth (58.16,25.03) goes before collect 276070.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6375 (Endecs, 0.5.0 Beta): the arrow pointed onto Thorn Hill above the cave (57.60,26.59 live, z 160); cave mouth at 58.16,25.03 live, read with /polestar where"
+				},
+				{
+					"kind": "client",
+					"ref": "forever-db spawn.jsonl: Chol'aruk (267307) on map 1 at -215.5,-3207 (The Barrens 57.53,27.06)"
+				}
+			],
+			"issue": 6375
 		}
 	]
 }

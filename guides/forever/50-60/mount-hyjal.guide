@@ -50,24 +50,70 @@ next forever/alliance/50-60/06-silithus
 # pile in the recording, before Amalgamated Marrow was taken, so that step warns everyone. Ghansurok (elite 61)
 # prowls around Kaylaena's workshop (the data's spawns and the recording's sightings).
 # Not in the first recording, from the quest data alone: Venom Maws (96833) and One Person's Trash (94479).
-# The ride in (0.4.3): Frostmaul Giants and Preservers (elite, 59-60) stand on both sides of the road through
-# Frostwhisper Gorge, and Hederine Slayers, Initiates and Manastalkers (elite, 57-58) line Darkwhisper Gorge from its
-# mouth (about 59.5,75) to the zone line, with Lady Hederine (61) on its east side. Thirteen recorded crossings took
-# the same line, which the step's waypoints follow; nobody killed one of the elites, and four of the six Alliance
-# players who followed this guide died on the way in (levels 55.5 to 58.4).
+# The ride in (0.4.3, updated for #5664 / #6368): Frostmaul Giants and Preservers (elite, 59-60) stand on both sides of
+# the road through Frostwhisper Gorge, and Hederine Slayers, Initiates and Manastalkers (elite, 57-58) line Darkwhisper
+# Gorge from its mouth (about 59.5,75) to the zone line, with Lady Hederine (61) on its east side. Thirteen recorded
+# crossings took the same line, which the waypoints follow; nobody killed one of the elites, and four of the six Alliance
+# players who followed this guide without shrouding died on the way in (levels 55.5 to 58.4). Evie Whirlbrew (11188) in
+# Everlook offers Shroud of the Winter Wilds (92859, min level 55; repeatable 98462), rewarding three Potions of
+# Winterspring Shrouding (281234, buff Winterspring Shroud 1310655, 10 min in Winterspring, works mounted, shrinks
+# detection range without full invisibility; pets do not get the shroud). Both leveling routes now finish 92859 in
+# Everlook before Mount Hyjal; the opening steps here also offer 92859 for players arriving without a potion and prompt
+# players carrying one to drink it at the mouth of Darkwhisper Gorge.
 # Kits and Cats (93615): each of Shalla'kal's kittens counts as you walk up to her, so each is a `talk` goal (93615.1-3).
 
-step Into Mount Hyjal
+step Everlook
   when !zone "Mount Hyjal"
   tip New in Forever: this guide follows what players did on Mount Hyjal. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.
-  tip Mount Hyjal lies south of Winterspring. Fly to Everlook (both routes already end there), bind your Hearthstone at the inn (partway through this guide Ketharas sends you to Moonglade, and the way there starts in Everlook), then ride south down the road through Frostwhisper Gorge and on through Darkwhisper Gorge, which leads up into Mount Hyjal.
-  tip Careful: elites stand along the whole way in. Frostmaul Giants and Preservers (59-60) flank the road through Frostwhisper Gorge, and Hederine Slayers, Initiates and Manastalkers (57-58) line Darkwhisper Gorge from its mouth to the zone line, with Lady Hederine (61) on its east side. Follow the arrows' line at full speed, never stop or fight on the way, and don't turn off it.
+  tip Mount Hyjal lies south of Winterspring, reached through Darkwhisper Gorge. Fly to Everlook (both routes end here) and bind your Hearthstone at Innkeeper Vizzie — partway through this guide Ketharas sends you to Moonglade, and the way there starts in Everlook.
   fly "Everlook" only Alliance
   fly "Everlook" only Horde
   zone Winterspring
   sethome "Everlook" npc 11118          -- Innkeeper Vizzie
+
+step Shroud of the Winter Wilds
+  when !zone "Mount Hyjal"
+  when !has 281234
+  when available 92859
+  zone Winterspring
+  tip Darkwhisper Gorge is lined with level 57-61 elite demons. Take Shroud of the Winter Wilds from Evie Whirlbrew in Everlook — it rewards three Potions of Winterspring Shrouding, which shrink enemies' detection range in Winterspring while mounted so you can cross into Mount Hyjal safely (skip this step if you plan to stealth or take a summon).
+  accept 92859                          -- Evie Whirlbrew: Shroud of the Winter Wilds
+
+step Chimaera Fur and Owl Feathers
+  when !zone "Mount Hyjal"
+  when onquest 92859
+  zone Winterspring
+  tip Collect five Chillwind Chimaera Fur from Chillwind Chimaeras around Everlook and five Winterspring Owl Feathers from Winterspring Owls just west of town.
+  collect 281241 x5 quest 92859.1 @59.67,41.96 map 1452 -- Chillwind Chimaera Fur
+  collect 281242 x5 quest 92859.2 @57.2,37.6 map 1452 -- Winterspring Owl Feather
+
+step Evie Whirlbrew: Shroud of the Winter Wilds
+  when !zone "Mount Hyjal"
+  when onquest 92859
+  zone Winterspring
+  tip Hand the fur and feathers to Evie Whirlbrew in Everlook for three Potions of Winterspring Shrouding. Save them for the mouth of Darkwhisper Gorge next.
+  turnin 92859                          -- Evie Whirlbrew: rewards 3x Potion of Winterspring Shrouding (281234)
+
+step Ride to Darkwhisper Gorge
+  when !zone "Mount Hyjal"
+  zone Winterspring
+  tip Ride south down the road through Frostwhisper Gorge to the mouth of Darkwhisper Gorge. Frostmaul Giants and Preservers (59-60, elite) flank the road through Frostwhisper Gorge: stay on the road and keep moving.
   goto 62.3,67.0 "The road through Frostwhisper Gorge"
   goto 60.3,73.0 "The mouth of Darkwhisper Gorge"
+
+step Winterspring Shroud
+  when !zone "Mount Hyjal"
+  when has 281234
+  when !buff 1310655
+  zone Winterspring
+  tip Best timed right here at the mouth of Darkwhisper Gorge: the shroud lasts 10 minutes in Winterspring and works while mounted, shrinking enemies' detection range rather than giving full invisibility. Dismiss your pet first (pets do not get the shroud and will pull the elites), and still steer clear of patrols.
+  buff 1310655 "Winterspring Shroud"
+  use 281234 optional anywhere          -- Potion of Winterspring Shrouding
+
+step Into Mount Hyjal
+  when !zone "Mount Hyjal"
+  zone Winterspring
+  tip Careful: Hederine Slayers, Initiates and Manastalkers (57-58, elite) line Darkwhisper Gorge from its mouth to the zone line, with Lady Hederine (61) on its east side. With Winterspring Shroud active (or stealth), follow the arrows' line straight through the western tunnel into Mount Hyjal and give patrols room. If you already spent all three potions, Evie Whirlbrew in Everlook offers a repeatable turn-in of Shroud of the Winter Wilds for more.
   goto 59.2,76.5
   goto 61.2,79.5
   goto 61.1,81.5
