@@ -5941,7 +5941,7 @@ L["In compact mode the party line stays under the step. Off, it shows only while
 L["In compact mode"] = "간략 모드에서"
 L["Journey in compact mode"] = "간략 모드의 여정"
 L["Compact mode leaves this part out; on, it shows there too."] = "간략 모드에서는 이 부분이 빠집니다. 켜면 거기서도 표시됩니다."
-L["Then: line in compact mode"] = "간략 모드의 그다음: 줄"
+L["Then: line"] = "그다음: 줄"
 L["In compact mode the line naming who comes next (Then:) stays under the step."] = "간략 모드에서 다음 대상을 알려 주는 줄(그다음:)이 단계 아래에 계속 표시됩니다."
 
 -- UI/OptionsLoader.lua

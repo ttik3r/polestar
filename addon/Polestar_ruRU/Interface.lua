@@ -5925,7 +5925,7 @@ L["In compact mode the party line stays under the step. Off, it shows only while
 L["In compact mode"] = "В компактном режиме"
 L["Journey in compact mode"] = "Путь в компактном режиме"
 L["Compact mode leaves this part out; on, it shows there too."] = "Компактный режим скрывает эту часть; если включено, она показывается и там."
-L["Then: line in compact mode"] = "Строка «Затем:» в компактном режиме"
+L["Then: line"] = "Строка «Затем:»"
 L["In compact mode the line naming who comes next (Then:) stays under the step."] = "В компактном режиме строка о том, кто следующий («Затем:»), остается под шагом."
 
 -- UI/OptionsLoader.lua

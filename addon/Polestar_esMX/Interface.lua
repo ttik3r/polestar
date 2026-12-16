@@ -5824,7 +5824,7 @@ L["Auto turn-in guide quests"] = "Entregar misiones de la guía automáticamente
 L["In compact mode"] = "En modo compacto"
 L["Journey in compact mode"] = "Trayecto en modo compacto"
 L["Compact mode leaves this part out; on, it shows there too."] = "El modo compacto omite esta parte; activado, también se muestra allí."
-L["Then: line in compact mode"] = "Línea Después: en modo compacto"
+L["Then: line"] = "Línea Después:"
 L["In compact mode the line naming who comes next (Then:) stays under the step."] = "En modo compacto, la línea que dice quién va después (Después:) se queda bajo el paso."
 
 -- UI/OptionsLoader.lua

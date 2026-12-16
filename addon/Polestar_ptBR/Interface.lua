@@ -5860,7 +5860,7 @@ L["In compact mode the party line stays under the step. Off, it shows only while
 L["In compact mode"] = "No modo compacto"
 L["Journey in compact mode"] = "Viagem no modo compacto"
 L["Compact mode leaves this part out; on, it shows there too."] = "O modo compacto deixa esta parte de fora; ligado, ela aparece lá também."
-L["Then: line in compact mode"] = "Linha Depois: no modo compacto"
+L["Then: line"] = "Linha Depois:"
 L["In compact mode the line naming who comes next (Then:) stays under the step."] = "No modo compacto, a linha que diz quem vem depois (Depois:) fica sob a etapa."
 
 -- UI/OptionsLoader.lua

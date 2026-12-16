@@ -5681,7 +5681,7 @@ L["In compact mode the party line stays under the step. Off, it shows only while
 L["In compact mode"] = "Im Kompaktmodus"
 L["Journey in compact mode"] = "Reise im Kompaktmodus"
 L["Compact mode leaves this part out; on, it shows there too."] = "Der Kompaktmodus lässt diesen Teil weg; an, erscheint er auch dort."
-L["Then: line in compact mode"] = "Danach:-Zeile im Kompaktmodus"
+L["Then: line"] = "Danach:-Zeile"
 L["In compact mode the line naming who comes next (Then:) stays under the step."] = "Im Kompaktmodus bleibt die Zeile, die nennt, wer als Nächstes kommt (Danach:), unter dem Schritt."
 L["Auto-accept guide quests"] = "Guide-Quests automatisch annehmen"
 L["Auto turn-in guide quests"] = "Guide-Quests automatisch abgeben"
