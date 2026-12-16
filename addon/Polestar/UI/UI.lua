@@ -419,13 +419,8 @@ local PICKER_ONLY = { Favorites = true, Lookup = true }
 -- dungeon's do (their `dungeon` field: UI.CategoryIcon).
 local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin", pickups = "icon-dungeon", handins = "icon-dungeon" }
 
--- A guide's own glyph (on its tab and in the window's header), or nil: a
--- guide id, a guide, or none for the guide in the window.
+-- A guide's own glyph on its tab, or nil: a guide id or a guide.
 function UI.GuideGlyph(guide)
-	if guide == nil then
-		local E = ns.Engine
-		guide = E and E.GetGuide and E.GetGuide()
-	end
 	local id = type(guide) == "table" and guide.id or guide
 	local Lk = ns.Lookup
 	local kind = Lk and Lk.ParseGuideId and Lk.ParseGuideId(id)

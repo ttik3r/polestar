@@ -931,7 +931,7 @@ emit({ off = off, offQuests = offQuests, reach = reach, focused = focused, tip =
 }
 
 #[test]
-fn the_free_mode_tab_and_header_wear_the_running_figure_the_hand_in_tab_its_question_mark_a_leveling_tab_its_chevrons() {
+fn the_free_mode_tab_wears_the_running_figure_the_hand_in_tab_its_question_mark_a_leveling_tab_its_chevrons() {
 	let out = run(r#"
 route()
 take(7001)
@@ -947,12 +947,11 @@ for i, t in ipairs(E.GetTabs()) do
 	local b = GF.tabs[i]
 	icons[#icons + 1] = { t.guideId, b and b.psIcon or false }
 end
-emit({ icons = icons, header = UI.GuideGlyph() or false, leveling = UI.GuideGlyph("test/route") or false })
+emit({ icons = icons, leveling = UI.GuideGlyph("test/route") or false })
 "#);
 	let o = &out[0];
 	assert_eq!(o["icons"], json!([["test/route", "icon-level"], ["lookup/carried/log", "icon-turnin"], ["lookup/free/log", "icon-freemode"]]));
-	assert_eq!(text(&o["header"]), "icon-freemode", "the window's header glyph while Free mode is in front (Atlas's emblem spot)");
-	assert_eq!(o["leveling"], false, "a leveling guide keeps the emblem");
+	assert_eq!(o["leveling"], false, "a leveling guide has no glyph of its own");
 }
 
 #[test]

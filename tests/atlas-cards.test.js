@@ -299,3 +299,19 @@ emit({ first = first, later = later, reopened = along:IsVisible(), stripAfter = 
 	assert.equal(out.reopened, true, 'a click on the strip opens it');
 	assert.equal(out.stripAfter, false);
 });
+
+// The header's mark is the Polestar emblem for every guide; Free mode's running figure is its tab's (#6666).
+test('Free mode in front keeps the Polestar emblem in the header', () => {
+	const out = run(`
+local guide = E.GetGuide()
+E.GetGuide = function() return { id = "lookup/free/log", title = "Free mode", steps = guide.steps } end
+GF.Layout()
+local marks = {}
+for _, t in ipairs({ parts.nav.Menu:GetRegions() }) do
+	if t:GetObjectType() == "Texture" and t:IsShown() then marks[#marks + 1] = tostring(t:GetTexture()) end
+end
+emit({ glyph = Polestar.UI.GuideGlyph("lookup/free/log"), marks = marks })`);
+	assert.equal(out.glyph, 'icon-freemode', 'the tab still wears the running figure');
+	assert.ok(out.marks.some((m) => /emblem$/.test(m)), `the emblem: ${JSON.stringify(out.marks)}`);
+	assert.ok(!out.marks.some((m) => /icon-freemode$/.test(m)), `no running figure in the header: ${JSON.stringify(out.marks)}`);
+});

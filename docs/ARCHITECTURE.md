@@ -10415,9 +10415,9 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   goes back to); with no guide
   open, the empty card's "Or follow your own quests: Free mode".
   Starting Free mode shows no banner: its tab and the step's "Why first:" line
-  say it. Free mode's tab and, in Atlas, the window's header glyph are the
-  running figure (`icon-freemode`, `UI.GuideGlyph`); the hand-in route's tab
-  wears the "?" (`icon-turnin`). A quest line's right-click has Pin to the top
+  say it. Free mode's tab wears the running figure (`icon-freemode`,
+  `UI.GuideGlyph`), the hand-in route's tab the "?" (`icon-turnin`); the
+  window's header keeps the Polestar emblem for every guide. A quest line's right-click has Pin to the top
   / Unpin and Leave out of Free mode in place of Skip this quest. Settings:
   Questing > Quests > Free mode (Open, which shows the section's Main page;
   `free.pick`, `free.hints`, `free.details`) and Questing > Group > Group
