@@ -118,7 +118,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- one column. Elsewhere (no guide, the guide's end, the step list) the full size, in a row of its own (gearRow).
 	local MINI_BTN = 24
 	-- Its middle BADGE_IN in from the card's corner point, on both bars: it covers the rounded corner (GF.PILL_R).
-	local BADGE, BADGE_GLYPH, BADGE_IN = 25, 19, 5
+	local BADGE, BADGE_GLYPH, BADGE_IN = 25, 19, 3
 	function GF.StarInRow() return GF.Minimal() and GF.State() == "steps" end
 
 	-- Measure and place the card's parts; the goals area's own height is left

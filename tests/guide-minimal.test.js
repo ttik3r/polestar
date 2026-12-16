@@ -512,8 +512,8 @@ Polestar.Set("ui.minimalPill", false)
 res.back = pills()
 emit(res)`) }).emitted.at(-1);
 	const { slim, pill, back } = out;
-	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtCorner, slim.fullW], [true, true, false, true, 5, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star on its corner');
-	assert.deepEqual([pill.menuAtCorner, pill.tickEdge, pill.fullW], [5, true, true], "the menu button on the pill's corner, the tick box at the right edge, the goal full width");
+	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtCorner, slim.fullW], [true, true, false, true, 3, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star on its corner');
+	assert.deepEqual([pill.menuAtCorner, pill.tickEdge, pill.fullW], [3, true, true], "the menu button on the pill's corner, the tick box at the right edge, the goal full width");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
 	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 19], 'the star on its disc on both bars');
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
