@@ -2120,3 +2120,69 @@ emit(g.channels.PSGroupFinder or false)
 	assert.equal(before, false);
 	assert.equal(after, 2, 'joins a second after General, not at the next 2 s poll');
 });
+
+// A login the harness doesn't make: the channels arrive after PLAYER_ENTERING_WORLD, as on a heavy login or a
+// character switch.
+function login(script) {
+	return runAddon({
+		stubs: ['stub_world.lua', 'stub_party.lua', 'stub_groupfinder.lua'],
+		addons: ['Polestar'],
+		script: `
+w, g = stub.world, stub.groupfinder
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1429, 48.5, 42.5)
+g.channels = {}
+function arrives(name, slot)
+	g.channels[name] = slot
+	stub.fire("CHAT_MSG_CHANNEL_NOTICE", "YOU_CHANGED", "", "", slot .. ". " .. name)
+end
+${script}`,
+	}).emitted;
+}
+
+test('#6447: on a login, another of the game\'s channels arriving first does not let the finder take /1', () => {
+	const [early, slot] = login(`
+stub.fire("PLAYER_LOGIN")
+stub.fire("PLAYER_ENTERING_WORLD", true, false)
+stub.advance(7)
+arrives("LocalDefense", 4)
+stub.advance(3)
+emit(g.channels.PSGroupFinder or false)
+arrives("General", 1)
+stub.advance(2)
+emit(g.channels.PSGroupFinder or false)
+`);
+	assert.equal(early, false, 'waits while /1 is still free');
+	assert.equal(slot, 2, 'joins after General, which keeps /1');
+});
+
+test('#6447: a loading screen longer than the wait does not let the finder take /1 before the game\'s channels', () => {
+	const [loading, afterLoad, slot] = login(`
+stub.fire("PLAYER_LOGIN")
+stub.advance(40) -- the loading screen of a character switch
+emit(g.channels.PSGroupFinder or false)
+stub.fire("PLAYER_ENTERING_WORLD", true, false)
+stub.advance(3)
+emit(g.channels.PSGroupFinder or false)
+arrives("General", 1)
+stub.advance(2)
+emit(g.channels.PSGroupFinder or false)
+`);
+	assert.equal(loading, false, 'nothing joined during the loading screen');
+	assert.equal(afterLoad, false, 'nor right after it: the wait starts on entering the world');
+	assert.equal(slot, 2, 'joins after General');
+});
+
+test('#6447: on a login with no General at all, the finder joins 30 s after entering the world', () => {
+	const [at20, at32] = login(`
+stub.fire("PLAYER_LOGIN")
+stub.advance(10)
+stub.fire("PLAYER_ENTERING_WORLD", true, false)
+stub.advance(20)
+emit(g.channels.PSGroupFinder or false)
+stub.advance(12)
+emit(g.channels.PSGroupFinder or false)
+`);
+	assert.equal(at20, false);
+	assert.equal(at32, 1);
+});
