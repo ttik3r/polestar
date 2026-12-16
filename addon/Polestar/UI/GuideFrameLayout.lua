@@ -223,16 +223,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		GF.cardPillLit = grouped
 		local pill = GF.PillOn() and not GF.cardPill
 		local pillRows = pill or grouped
-		-- Super compact: the star's badge stands on the card's top-left corner (placeMini); the glyph of what comes
-		-- first in the card (the step header, or the first goal or line) would sit under it, so it goes.
-		local badge = GF.StarInRow()
-		local function underBadge(owner, on)
-			if on or owner.psUnderBadge then
-				owner.Icon:SetShown(not on)
-				owner.psUnderBadge = on or nil
-			end
-		end
-		underBadge(person, badge and y == 0 and person:IsShown())
 		if person:IsShown() then
 			local nameW = cw - ICON - 10
 			person.Name:SetWidth(nameW)
@@ -270,10 +260,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		goals.Child:SetWidth(width)
 		local prev = goals.Child
 		-- The pill bar (UI/GuideFramePill.lua): each goal on its pill, PILL_GAP apart, its glyph a size up.
-		local goalsTop = badge and y == 0
 		for i = 1, area.n do
 			local f = area.items[i]
-			underBadge(f, goalsTop and i == 1)
 			local h
 			if f.psLine then
 				f.Text:SetWidth(max(40, width - TEXT_X - PAD - 18))

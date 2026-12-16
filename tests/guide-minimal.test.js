@@ -486,7 +486,7 @@ local function pills()
 		textW = px(r.Text:GetWidth()), clear = px(checkLeft - 4 - (m.textX + r.Text:GetWidth())), hereRows = hereRows, herePills = herePills,
 		panel = select(4, P.here.Panel:GetVertexColor()), ring = P.here.psRing and P.here.psRing:IsShown() or false,
 		mark = r.Mark:IsShown() and select(4, r.Mark:GetPoint(1)) .. "/" .. select(5, r.Mark:GetPoint(1)) or false,
-		starSize = b.Icon:GetWidth(), glyph = r.Icon:IsShown(),
+		starSize = b.Icon:GetWidth(),
 		mid = select(3, r.Icon:GetPoint(1)) .. "/" .. select(3, r.Check:GetPoint(1)) }
 end
 Polestar.Set("ui.minimal", true)
@@ -495,7 +495,6 @@ local res = { slim = pills() }
 Polestar.Set("ui.minimal", false)
 GF.Layout()
 res.fullMark = GF.rows[1].Mark:IsShown() and select(4, GF.rows[1].Mark:GetPoint(1)) .. "/" .. select(5, GF.rows[1].Mark:GetPoint(1)) or false
-res.fullGlyph = GF.rows[1].Icon:IsShown()
 GF.rows[1].Alt:Show()
 GF.Layout()
 res.fullAlt = select(1, GF.rows[1].Alt:GetPoint(1))
@@ -519,7 +518,6 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
 	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 19], 'the star on its disc on both bars');
-	assert.deepEqual([slim.glyph, pill.glyph, out.fullGlyph], [false, false, true], "the first goal's glyph off under the badge, back in the full window");
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
 	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
 	for (const [bar, g] of [['slim', slim], ['pill', pill]]) {
@@ -637,7 +635,8 @@ emit(out)` }).emitted;
 });
 
 // One quest, two kinds to kill (#6660): super compact shows the one in front of you; with All objectives
-// (ui.minimalGoals) every open one, all on one lit pill (the card's), none on its own; a finished one leaves.
+// (ui.minimalGoals) every open one but the step's notes, all on one lit pill (the card's), none on its own; a
+// finished one leaves.
 test('super compact with All objectives lists every open goal of the step on one pill', () => {
 	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
 w = stub.world
@@ -649,6 +648,7 @@ w.onQuest(900, { { required = 20, fulfilled = 4 }, { required = 20, fulfilled = 
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.RegisterGuide({ id = "test/both", pack = "test", title = "Both", minLevel = 1, maxLevel = 10, steps = {
 	{ title = "Two kinds", goals = {
+		{ t = "note", text = "Kill wolves and kobolds for their pelts" },
 		{ t = "kill", target = "Young Wolf", npc = 299, count = 20, quest = 900, oi = 1, map = 1429, x = 60, y = 60 },
 		{ t = "kill", target = "Kobold Vermin", npc = 6, count = 20, quest = 900, oi = 2, map = 1429, x = 47.6, y = 35.1 },
 	} },
@@ -691,11 +691,12 @@ stub.advance(1)
 out.oneLeft = rows()
 emit(out)` }).emitted;
 	const names = (r) => r.texts.join(' | ');
-	assert.equal(out.full.texts.length, 2, `the full window lists both (${names(out.full)})`);
+	assert.equal(out.full.texts.length, 3, `the full window lists the note and both (${names(out.full)})`);
 	assert.equal(out.mini.texts.length, 1, `super compact, off by default: one goal (${names(out.mini)})`);
 	assert.equal(out.all.texts.length, 2, `All objectives: both kinds (${names(out.all)})`);
 	assert.match(names(out.all), /Young Wolf/);
 	assert.match(names(out.all), /Kobold Vermin/);
+	assert.doesNotMatch(names(out.all), /pelts/, 'no note line');
 	assert.deepEqual([out.all.pills, out.all.card, out.all.cardLit, out.all.covers], [0, true, true, true], 'one lit pill round both, none of their own');
 	assert.deepEqual([out.mini.pills, out.mini.lit, out.mini.card], [1, 1, false], 'one goal: its own lit pill');
 	assert.deepEqual([out.oneLeft.pills, out.oneLeft.lit, out.oneLeft.card], [1, 1, false], 'one left: back on its own pill');

@@ -3482,13 +3482,14 @@ GF.Part(function(GF)
 		-- `rec`: the goal's fold, while it folds.
 		-- Super compact: one goal, the one in front of the player (the current goal); when the current goal has no
 		-- row here (a class card's accept, a goal a skin takes), the first goal shown (miniFirst, added after).
-		-- All objectives (ui.minimalGoals, #6660): every open goal of the focus, each on its pill, the current one lit.
+		-- All objectives (ui.minimalGoals, #6660): every open goal of the focus but its notes (a guide pack's "Kill
+		-- Timberlings. Loot them for their Seeds" over the collect goals), on one pill, the current one lit.
 		local mini = minimal()
 		local miniAll = mini and ns.Get("ui.minimalGoals") and true or false
 		local miniFirst, miniAny
 		local function addRow(goal, who, aside, rec)
 			if mini then
-				local open = miniAll and goal.status ~= "done" and goal.status ~= "skipped"
+				local open = miniAll and goal.t ~= "note" and goal.status ~= "done" and goal.status ~= "skipped"
 				if n > 0 and not open then return end
 				if not open and not miniAny and view.current and goal.index ~= view.current then
 					miniFirst = miniFirst or { goal = goal, who = who, aside = aside, rec = rec }
