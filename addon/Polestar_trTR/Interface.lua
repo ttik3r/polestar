@@ -5009,6 +5009,13 @@ L["Auto-accept guide quests"] = "Rehber görevlerini otomatik kabul et"
 L["Auto turn-in guide quests"] = "Rehber görevlerini otomatik teslim et"
 -- L["Party line"] = ""
 -- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
+L["Party line in compact mode"] = "Kompakt modda grup satırı"
+L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "Kompakt modda grup satırı adımın altında kalır. Kapalıyken yalnızca grubun adımı beklettiği sürece görünür."
+L["In compact mode"] = "Kompakt modda"
+L["Journey in compact mode"] = "Kompakt modda yolculuk"
+L["Compact mode leaves this part out; on, it shows there too."] = "Kompakt mod bu bölümü gizler; açıkken orada da görünür."
+L["Then: line in compact mode"] = "Kompakt modda Sonra: satırı"
+L["In compact mode the line naming who comes next (Then:) stays under the step."] = "Kompakt modda sıradakini söyleyen satır (Sonra:) adımın altında kalır."
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar'ın ayarları savaş bitince açılır."

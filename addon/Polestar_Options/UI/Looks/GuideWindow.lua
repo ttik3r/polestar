@@ -57,6 +57,13 @@ local function GF() return UI.GuideFrame end
 local function transparent() return ns.Get("ui.style") == "transparent" end
 local function notTransparent() return not transparent() end
 local function look(key) return ns.Get("guideWindow." .. key) end
+-- A part's "In compact mode" child (ui.compactTip and the rest): compact mode leaves the part out unless it is
+-- on (UI/GuideFrame.lua compactKeeps); its parent still turns the part off everywhere. `label`: its own words
+-- where another part's child shares the card (Journey style, under Up next).
+local function inCompact(key, search, label)
+	return { kind = "toggle", key = key, label = label or L["In compact mode"], new = "0.5.1",
+		help = L["Compact mode leaves this part out; on, it shows there too."], search = "compact, compact mode, " .. search }
+end
 
 ---------------------------------------------------------------------------
 -- The preview
@@ -354,7 +361,7 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalGoals"] = window, ["ui.minimalPanels"] = window, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.compactThen"] = { P.after }, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalGoals"] = window, ["ui.minimalPanels"] = window, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
@@ -368,14 +375,14 @@ function UI.GuideWindowScene(band)
 			["guideWindow.lookupButton"] = { nav.Lookup }, ["guideWindow.settingsButton"] = { nav.Settings },
 			["guideWindow.quickSettingsButton"] = { nav.QuickSettings }, ["guideWindow.handInButton"] = { nav.HandIn },
 			["guideWindow.chooseGuideButton"] = { nav.ChooseGuide }, ["nav.nearbyButton"] = { nav.Nearby },
-			["guideWindow.titleSize"] = { person.Name }, ["guideWindow.lastSteps"] = { person, P.last }, ["guideWindow.goalSize"] = texts, ["guideWindow.detailSize"] = details,
+			["guideWindow.titleSize"] = { person.Name }, ["guideWindow.lastSteps"] = { person, P.last }, ["ui.compactBefore"] = { P.last }, ["guideWindow.goalSize"] = texts, ["guideWindow.detailSize"] = details,
 			["guideWindow.glyphSize"] = icons, ["guideWindow.rowSpacing"] = rows, ["guideWindow.lineSpacing"] = spacing,
 			["guideWindow.checkSize"] = checks, ["guideWindow.targetBar"] = marks, ["guideWindow.targetBarWidth"] = marks,
-			["guideWindow.targetBarColor"] = marks, ["guideWindow.noteSize"] = { P.tip }, ["ui.showNotes"] = { P.tip },
-			["ui.upcoming"] = { up }, ["guideWindow.upSize"] = { up }, ["guideWindow.progress"] = { foot },
-			["guideWindow.journeyStyle"] = { journey }, ["nav.journeySteps"] = { journey },
+			["guideWindow.targetBarColor"] = marks, ["guideWindow.noteSize"] = { P.tip }, ["ui.showNotes"] = { P.tip }, ["ui.compactTip"] = { P.tip },
+			["ui.upcoming"] = { up }, ["ui.compactUpNext"] = { up }, ["guideWindow.upSize"] = { up }, ["guideWindow.progress"] = { foot },
+			["guideWindow.journeyStyle"] = { journey }, ["nav.journeySteps"] = { journey }, ["ui.compactJourney"] = { journey },
 			["guideWindow.progressHeight"] = { foot }, ["guideWindow.progressColor"] = { foot.Line }, ["guideWindow.progressPct"] = { foot.Pct },
-			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
+			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["ui.compactXp"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
 			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
 			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = details, ["ui.notesOpen"] = { P.tip },
@@ -383,7 +390,7 @@ function UI.GuideWindowScene(band)
 			-- The cards stand round the window: the window lights.
 			["guideWindow.cardsPlace"] = window,
 			-- The parts Panels & cards switches (Default's panels, Atlas's cards): the window lights.
-			["guideWindow.whileHere"] = window, ["guideWindow.optional"] = window, ["guideWindow.alongTheWay"] = { P.along },
+			["guideWindow.whileHere"] = window, ["guideWindow.optional"] = window, ["guideWindow.alongTheWay"] = { P.along }, ["ui.compactAlong"] = { P.along },
 			["guideWindow.party"] = window,
 		}) do
 			light(key, parts)
@@ -553,6 +560,9 @@ local SPECS = {
 		{ kind = "toggle", key = "ui.compactParty", label = L["Party line"], new = "0.4.5",
 			help = L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."],
 			search = "party, group, sync, wait, go on without them, compact mode, party line" },
+		{ kind = "toggle", key = "ui.compactThen", label = L["Then: line in compact mode"], new = "0.5.1",
+			help = L["In compact mode the line naming who comes next (Then:) stays under the step."],
+			search = "then, next person, next step, who comes next, compact mode, then line" },
 	} },
 	{ page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = {
 		{ kind = "toggle", key = "ui.minimal", label = L["Super compact window"], new = "0.4.5",
@@ -778,7 +788,9 @@ local SPECS = {
 			search = "fold, done goals, finished goals, completed objectives, compact, collapse, hide done, atlas" },
 		{ kind = "slider", key = "guideWindow.lastSteps", label = L["Steps before"], min = 0, max = 5, step = 1, format = "%d", new = NEW,
 			help = L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."],
-			search = "steps before, last step, previous steps, step before, done steps, history, back" },
+			search = "steps before, last step, previous steps, step before, done steps, history, back",
+			open = function() return (tonumber(ns.Get("guideWindow.lastSteps")) or 0) > 0 end,
+			children = { inCompact("ui.compactBefore", "steps before, previous steps, history") } },
 		textSize("titleSize", L["Name size"], L["The name of the person to talk to now, or the step's place, at the top of the card."],
 			"title, step title, name, header, npc name, person"),
 		textSize("goalSize", L["Goal size"], L["The goal lines of the step and of While you're here."], "goal, goals, objectives, step text, lines, text size"),
@@ -825,6 +837,7 @@ local SPECS = {
 					search = "tip, tips, note, notes, author" .. TEXT_SEARCH },
 				{ kind = "toggle", key = "ui.notesOpen", label = L["Expand step tips"], help = L["Start each step with its tip in full instead of one line."],
 					search = "tips, expand, open, full, one line" },
+				inCompact("ui.compactTip", "tips, notes, author, step tips"),
 			} },
 	} },
 	{ page = PAGE, tab = L["Parts"], section = L["Up next"], controls = {
@@ -833,7 +846,9 @@ local SPECS = {
 			more = {
 				{ kind = "toggle", key = "ui.upcomingOpen", label = L["Expand Up next"], help = L["Start with the upcoming steps listed instead of collapsed."],
 					search = "up next, upcoming, expand, collapsed, listed" },
-			} },
+			},
+			open = function() return (tonumber(ns.Get("ui.upcoming")) or 0) > 0 end,
+			children = { inCompact("ui.compactUpNext", "up next, upcoming, later steps") } },
 		textSize("upSize", L["Up next size"], L["Up next and Along the way: their rows and their headers; the rows grow with the text."],
 			"up next, upcoming, along the way, later steps, list, rows"),
 		{ kind = "dropdown", key = "guideWindow.journeyStyle", label = L["Journey style"], new = "0.4.0",
@@ -853,7 +868,9 @@ local SPECS = {
 				{ value = "folded", label = L["Under the window, folded"] },
 				{ value = "rail", label = L["On the timeline"] },
 				{ value = "foot", label = L["In the foot"] },
-			} },
+			},
+			open = function() return ns.Get("nav.journeySteps") and true or false end,
+			children = { inCompact("ui.compactJourney", "journey, travel, route", L["Journey in compact mode"]) } },
 	} },
 	-- The panels and cards round the step (Default's panels, Atlas's cards),
 	-- each with its switch, and where Atlas stands its cards.
@@ -874,7 +891,8 @@ local SPECS = {
 			search = "optional, optional goals, bonus, card, hide optional, popups" },
 		{ kind = "toggle", key = "guideWindow.alongTheWay", label = L["Along the way"], new = "0.4.5",
 			help = L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."],
-			search = "along the way, on the way, later steps, pick up, hand in, card, hide along the way, popups" },
+			search = "along the way, on the way, later steps, pick up, hand in, card, hide along the way, popups",
+			children = { inCompact("ui.compactAlong", "along the way, on the way, later steps") } },
 		{ kind = "toggle", key = "guideWindow.party", label = L["Party"], new = "0.4.5",
 			help = L["Your group's progress on the step's quests, under the step (Atlas: their card)."],
 			search = "party, group, party progress, members, card, hide party, popups" },
@@ -926,7 +944,8 @@ local SPECS = {
 			} },
 		{ kind = "toggle", key = "guideWindow.xpLine", label = L["XP line"], new = "0.4.3",
 			help = L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."],
-			search = "xp line, xp per hour, xp/h, experience, time to level, hide xp" },
+			search = "xp line, xp per hour, xp/h, experience, time to level, hide xp",
+			children = { inCompact("ui.compactXp", "xp line, xp per hour, experience") } },
 		{ kind = "toggle", key = "guideWindow.pace", label = L["Pace line"], new = "0.4.1",
 			help = L["The line above the progress bar: on pace for a level by a step, or how far behind the route you are."],
 			search = "pace, on pace, behind, level by step, xp line, progress text, hide pace" },

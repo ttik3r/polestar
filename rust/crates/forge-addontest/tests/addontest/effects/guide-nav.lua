@@ -112,6 +112,11 @@ return {
 		end },
 		-- The journey panel under the window: the route's steps.
 		["nav.journeySteps"] = function() target(); return JP.Route() ~= nil end,
+		-- In compact mode the panel shows only with its "In compact mode" switch (GF.CompactKeeps).
+		["ui.compactJourney"] = { with = { ["ui.compact"] = true }, probe = function()
+			target(); Polestar.UI.GuideFrame.Layout()
+			return JP.frame ~= nil and JP.frame:IsShown()
+		end },
 		-- A route whose last walk goes round a hostile town (its leg's hubs.avoided, as ui-journey.rs's route has it):
 		-- the journey panel's lines under each step.
 		["nav.detourCaption"] = function()

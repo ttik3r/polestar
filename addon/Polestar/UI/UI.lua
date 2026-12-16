@@ -23,6 +23,14 @@ ns.RegisterDefaults("ui", {
 	barsBottom = false, -- with growUp: tabs and navigator at the bottom, by the pinned edge
 	compact = false,
 	compactParty = false, -- compact mode: the party line always shows (off: only while the group holds the step)
+	-- Compact mode: the parts it leaves out, each back with its "In compact mode" switch on the Parts tab (GF.CompactKeeps)
+	compactTip = false,
+	compactUpNext = false,
+	compactBefore = false,
+	compactJourney = false,
+	compactAlong = false,
+	compactXp = false,
+	compactThen = false, -- the Then: line (who comes next), on the Compact tab: it has no Parts row
 	minimal = false, -- super compact: the step's goal and a gear in one slim bar, no tabs, navigator or progress bar
 	minimalPill = false, -- super compact: the goal's ground over the world rounded into a pill, else square (UI/GuideFramePill.lua)
 	minimalDetailTip = false, -- super compact: the dim line under each goal moved into its tooltip (GuideFrame paint)

@@ -5922,6 +5922,13 @@ L["Auto-accept guide quests"] = "Автопринятие заданий гай�
 L["Auto turn-in guide quests"] = "Автосдача заданий гайда"
 -- L["Party line"] = ""
 -- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
+L["Party line in compact mode"] = "Строка группы в компактном режиме"
+L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "В компактном режиме строка группы остается под шагом. Если выключено, она видна, только пока у вашей группы есть этот шаг."
+L["In compact mode"] = "В компактном режиме"
+L["Journey in compact mode"] = "Путь в компактном режиме"
+L["Compact mode leaves this part out; on, it shows there too."] = "Компактный режим скрывает эту часть; если включено, она показывается и там."
+L["Then: line in compact mode"] = "Строка «Затем:» в компактном режиме"
+L["In compact mode the line naming who comes next (Then:) stays under the step."] = "В компактном режиме строка о том, кто следующий («Затем:»), остается под шагом."
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Настройки Polestar откроются после боя."

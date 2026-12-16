@@ -62,13 +62,13 @@ ns.UI.GuideFrame.Part(function(GF)
 	---------------------------------------------------------------------------
 
 	-- The tab strip: only in the underline style (GF.TabStyle). In compact
-	-- mode, with that style, slim (GF.StripH) and only while two guides or
-	-- more are open; one open guide the navigator names. Another style keeps
-	-- its own tabs in compact mode, as out of it.
+	-- mode, with that style, slim (GF.StripH), even with one guide open:
+	-- compact keeps its tabs (Parts > Tabs turns them off). Another style
+	-- keeps its own tabs in compact mode, as out of it.
 	local function stripShown()
 		if GF.Minimal() or not (strip.psHasTabs and GF.On("tabs")) then return false end
 		local style = GF.TabStyle()
-		if compact() then return style == nil and (strip.psTabN or 0) >= 2 end
+		if compact() then return style == nil end
 		return style == "underline"
 	end
 
@@ -361,9 +361,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The guide kind's regions after the step's own rows (GF.REGIONS' "step").
 		y = GF.LayoutRegionsAfter(width, y, below)
-		-- Its room under the last row: none in super compact, where the rows (or a guide kind's regions) are the bar
-		-- (their own 4px over the text and 6px under it are its padding).
-		return y + ((GF.Minimal() and (area.n > 0 or GF.RegionsInCard())) and 0 or 6)
+		-- Its room under the last row: none in compact and super compact, where the rows (or a guide kind's regions)
+		-- end the card (their own 4px over the text and 6px under it are its padding).
+		return y + ((compact() and (area.n > 0 or GF.RegionsInCard())) and 0 or 6)
 	end
 
 	-- "Then: <next step's person>": a long name wraps to a second line, the
@@ -581,7 +581,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.CapHeight = function() return F and capHeight() or nil end
 
 	-- The journey (UI/JourneyPanel.lua) right under the focus it leads to;
-	-- not in compact mode unless the skin keeps it (GF.Shows "journey"). A
+	-- in compact mode only with its "In compact mode" switch
+	-- (ui.compactJourney) or the skin keeping it (GF.Shows "journey"). A
 	-- copy (the settings preview) shows a sample route (JP.Sample) while
 	-- nav.journeySteps is on. A skin may place it itself (guidePlace
 	-- "journey"). Returns the new y.
@@ -601,7 +602,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local s = GF.journeySample
 			if not s then return y end
 			journeyPart(s.frame)
-			if ns.Get("nav.journeySteps") and GF.Shows("journey", not compact() or GF.Minimal()) then
+			if ns.Get("nav.journeySteps") and GF.Shows("journey", GF.CompactKeeps("ui.compactJourney") or GF.Minimal()) then
 				s.frame:Show()
 				y = place("journey", s.frame, y, s.Layout(width), width)
 				GF.Pill(s.frame, GF.PanelPill(), false)
@@ -613,17 +614,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		local jf = JP and JP.frame
 		if not jf then return y end
 		journeyPart(jf)
-		-- Super compact: plain lines as While you're here's, its rule gone (a repaint brings it back after); on the
-		-- goal's ground with ui.minimalPanels (GF.PanelPill).
+		-- Compact and super compact: plain lines as While you're here's, its rule gone (a repaint brings it back after); in
+		-- super compact on the goal's ground with ui.minimalPanels (GF.PanelPill).
 		local mini = GF.Minimal()
-		if mini then
+		if compact() then
 			jf.Head.Rule:Hide()
 			jf.psRuleHid = true
 		elseif jf.psRuleHid then
 			jf.psRuleHid = nil
 			jf.Head.Rule:Show()
 		end
-		if jf.psHas and GF.Shows("journey", not compact() or mini) then
+		if jf.psHas and GF.Shows("journey", GF.CompactKeeps("ui.compactJourney") or mini) then
 			jf:Show()
 			y = place("journey", jf, y, JP.Layout(width), width)
 			GF.Pill(jf, GF.PanelPill(), false)
@@ -1067,8 +1068,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			GF.party:Hide()
 		end
-		-- Not in compact mode unless the skin keeps it (GF.Shows "xp").
-		if GF.xp.psHas and GF.Shows("xp", not isCompact) and state == "steps" and not list then
+		-- In compact mode only with its "In compact mode" switch (ui.compactXp), or the skin keeping it (GF.Shows "xp").
+		if GF.xp.psHas and GF.Shows("xp", GF.CompactKeeps("ui.compactXp")) and state == "steps" and not list then
 			GF.xp:Show()
 			-- Its line on two when the width can't hold it (GF.XPHeight).
 			local xh = GF.XPHeight and GF.XPHeight(width) or GF.xp:GetHeight()

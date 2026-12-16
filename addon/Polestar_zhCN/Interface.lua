@@ -5810,6 +5810,13 @@ L["Auto-accept guide quests"] = "自动接受指南任务"
 L["Auto turn-in guide quests"] = "自动交还指南任务"
 -- L["Party line"] = ""
 -- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
+L["Party line in compact mode"] = "紧凑模式下显示小队状态"
+L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "开启后，紧凑模式会在步骤下方显示小队状态。关闭后，仅在需要等待队友时显示。"
+L["In compact mode"] = "紧凑模式下"
+L["Journey in compact mode"] = "紧凑模式下的行程"
+L["Compact mode leaves this part out; on, it shows there too."] = "紧凑模式会隐藏这一部分；开启后，紧凑模式下也会显示。"
+L["Then: line in compact mode"] = "紧凑模式下的“然后”行"
+L["In compact mode the line naming who comes next (Then:) stays under the step."] = "紧凑模式下，提示下一位目标的一行（然后在）会保留在步骤下方。"
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 的设置将在战斗结束后打开。"

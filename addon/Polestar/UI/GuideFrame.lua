@@ -312,6 +312,10 @@ GF.Part(function(GF)
 	-- slim bar (GuideFrameLayout.lua placeMini); every compact mode trim holds in it too, so it counts as compact.
 	local function minimal() return ns.Get("ui.minimal") and true or false end
 	local function compact() return (ns.Get("ui.compact") or minimal()) and true or false end
+	-- A part compact mode leaves out unless its "In compact mode" switch under its row on the Parts tab
+	-- (ui.compactTip, ui.compactJourney, ...) brings it back; super compact keeps to its own parts.
+	-- -> whether the window shows the part
+	local function compactKeeps(key) return not compact() or (not minimal() and ns.Get(key) and true or false) end
 	-- Super compact on a dungeon's step, or with "Hide details" (ui.minimalDetailTip): the goal alone on its
 	-- line, the detail under it in its tooltip (paintRow, goalTooltip). A layout adding lines under the goal
 	-- (Atlas: the objective's quest) leaves them out too.
@@ -1068,9 +1072,9 @@ GF.Part(function(GF)
 		end
 		r.Alt:Hide()
 		r:SetScript("OnClick", ns.Hook("click GuideFrame r", rowClick))
-		-- Super compact: the goal's row is the window, so a press and drag on it moves the window (the click skipped).
+		-- Compact and super compact: a press and drag on a goal's row moves the window (the click skipped).
 		if GF.live then
-			ns.DragWindow(r, F, { locked = function() return ns.Get("ui.locked") or not minimal() end,
+			ns.DragWindow(r, F, { locked = function() return ns.Get("ui.locked") or not compact() end,
 				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
 		end
 		r:SetScript("OnEnter", ns.Hook("enter GuideFrame r", rowEnter))
@@ -2975,7 +2979,7 @@ GF.Part(function(GF)
 
 	function GF.FillLast(E, index)
 		local last = card.Last
-		local want = compact() and 0 or floor(tonumber(ns.Get("guideWindow.lastSteps")) or 0)
+		local want = compactKeeps("ui.compactBefore") and floor(tonumber(ns.Get("guideWindow.lastSteps")) or 0) or 0
 		want = max(0, min(5, want))
 		-- The steps, newest first, then drawn oldest first.
 		local found, views = {}, {}
@@ -3018,7 +3022,7 @@ GF.Part(function(GF)
 
 	local function fillUpcoming(E, index)
 		for i = 1, #upRows do upRows[i]:Hide() end
-		local want = compact() and 0 or (ns.Get("ui.upcoming") or 0)
+		local want = compactKeeps("ui.compactUpNext") and (ns.Get("ui.upcoming") or 0) or 0
 		-- Without its heading (GF.Shows "upnextHead"), Up next's rows always show.
 		local rowsShown = upcomingOpen() or not GF.Shows("upnextHead", true)
 		local n, count = 0, E.GetStepCount and E.GetStepCount() or 0
@@ -3139,7 +3143,7 @@ GF.Part(function(GF)
 			if r.Close then r.Close:Hide() end
 			r.psPadLabel, r.psPadXLabel, r.psPadX = nil, nil, nil
 		end
-		if not GF.Shows("along", not compact()) or not E.GetAlong then
+		if not GF.Shows("along", compactKeeps("ui.compactAlong")) or not E.GetAlong then
 			along:Hide()
 			return
 		end
@@ -3242,7 +3246,7 @@ GF.Part(function(GF)
 	-- the whole step" it names the next person of this step too, and "Person 2
 	-- of 8" counts them.
 	local function fillAfter(E, index, groups, focus)
-		if compact() then
+		if not compactKeeps("ui.compactThen") then
 			after:Hide()
 			return
 		end
@@ -3968,6 +3972,18 @@ GF.Part(function(GF)
 		end
 		-- Super compact: only what to do now, the goals; the header stays on a step with none.
 		if minimal() and (n > 0 or m > 0) then person:Hide() end
+		-- Compact: a field step's header that only repeats one of its goals (the step has no title of its own,
+		-- UI.GroupName) goes; the place it named moves into that goal's tooltip.
+		if compact() and not minimal() and not person.psPerson and person:IsShown() then
+			for i = 1, n do
+				local r = rows[i]
+				if r.psGoal and UI.PlainGoalText(r.psGoal) == person.psLabel then
+					if person.Where:IsShown() and not r.psWhereTip then r.psWhereTip = person.Where:GetText() end
+					person:Hide()
+					break
+				end
+			end
+		end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end
 		for i = n + 1, #rows do
 			local r = rows[i]
@@ -3980,7 +3996,7 @@ GF.Part(function(GF)
 			area.items[i] = nil
 			i = i + 1
 		end
-		local shown = ns.Get("ui.showNotes") and GF.Shows("tip", not compact()) or false
+		local shown = ns.Get("ui.showNotes") and GF.Shows("tip", compactKeeps("ui.compactTip")) or false
 		local note = shown and view.note or nil
 		-- A folded train step's "Needs level 10." is its row's to say (above), and nothing once trained.
 		if note and foldedTrain then note = note:gsub("^Needs level %d+%.%s*", "") end
@@ -4857,8 +4873,8 @@ GF.Part(function(GF)
 		GF.grip = grip
 		chrome[#chrome + 1] = grip
 		-- Super compact (ui.minimal, placed by GuideFrameLayout.lua placeMini): no bars, so the window's menu sits behind
-		-- Polestar's star (in the accent, a size over the gear's glyph) right of the step's goal and its tick box; the
-		-- window itself moves the window then, with no bar left to drag.
+		-- Polestar's star (in the accent, a size over the gear's glyph) right of the step's goal and its tick box. In
+		-- compact and super compact the window itself moves the window too: a press and drag anywhere on it.
 		local mini = CreateFrame("Frame", nil, F)
 		mini:SetAllPoints(F)
 		mini:SetFrameLevel(F:GetFrameLevel() + 10)
@@ -4870,7 +4886,7 @@ GF.Part(function(GF)
 		GF.mini = mini
 		chrome[#chrome + 1] = mini
 		if GF.live then
-			ns.DragWindow(F, F, { locked = function() return ns.Get("ui.locked") or not minimal() end,
+			ns.DragWindow(F, F, { locked = function() return ns.Get("ui.locked") or not compact() end,
 				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
 		end
 
@@ -5160,6 +5176,7 @@ GF.Part(function(GF)
 	-- For the other GuideFrame*.lua files, which take these as their own locals
 	-- when they load (GF.Bind hands over the parts and sizes).
 	GF.Engine, GF.Derived, GF.Compact, GF.Minimal, GF.Transparent, GF.PlaceCheck = Engine, Derived, compact, minimal, transparent, placeCheck
+	GF.CompactKeeps = compactKeeps
 	GF.TwoLines, GF.MeasureRow, GF.UpcomingOpen = twoLines, measureRow, upcomingOpen
 	GF.ContentHeight, GF.FitGoals, GF.SizeWindow, GF.ResetModel = contentHeight, fitGoals, sizeWindow, resetModel
 	GF.AnchorSkip, GF.WhenReady = anchorSkip, whenReady

@@ -5938,6 +5938,13 @@ L["Auto-accept guide quests"] = "Aceptar misiones de la guía automáticamente"
 L["Auto turn-in guide quests"] = "Entregar misiones de la guía automáticamente"
 -- L["Party line"] = ""
 -- L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."] = ""
+L["Party line in compact mode"] = "Línea de grupo en modo compacto"
+L["In compact mode the party line stays under the step. Off, it shows only while your group holds the step."] = "En modo compacto, la línea de grupo se queda bajo el paso. Desactivado, solo se muestra mientras tu grupo tiene el paso."
+L["In compact mode"] = "En modo compacto"
+L["Journey in compact mode"] = "Trayecto en modo compacto"
+L["Compact mode leaves this part out; on, it shows there too."] = "El modo compacto omite esta parte; activado, también se muestra allí."
+L["Then: line in compact mode"] = "Línea Después: en modo compacto"
+L["In compact mode the line naming who comes next (Then:) stays under the step."] = "En modo compacto, la línea que dice quién va después (Después:) se queda bajo el paso."
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Los ajustes de Polestar se abrirán cuando termine el combate."

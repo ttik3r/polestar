@@ -182,6 +182,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.locked"] = function() GF.ApplyLock() end,
 		["ui.compact"] = function() GF.ApplyCompact() end,
 		["ui.compactParty"] = function() GF.Layout() end,
+		-- A part compact mode leaves out comes back or goes (GF.CompactKeeps): drawn again, then laid out.
+		["ui.compactTip"] = function() GF.ApplyCompact() end,
+		["ui.compactUpNext"] = function() GF.ApplyCompact() end,
+		["ui.compactBefore"] = function() GF.ApplyCompact() end,
+		["ui.compactJourney"] = function() GF.ApplyCompact() end,
+		["ui.compactAlong"] = function() GF.ApplyCompact() end,
+		["ui.compactXp"] = function() GF.ApplyCompact() end,
+		["ui.compactThen"] = function() GF.ApplyCompact() end,
 		-- The bars and the band go or come back (ApplyStyle), the grip with them (ApplyLock).
 		["ui.minimal"] = function() GF.ApplyStyle(); GF.ApplyLock(); GF.ApplyCompact() end,
 		["ui.minimalPill"] = function() GF.ApplyStyle(); GF.ApplyCompact() end,
