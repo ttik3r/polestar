@@ -34,6 +34,10 @@ local MAX_CHANNELS = 10    -- joined-channel cap when the client doesn't say (Fo
 local SAID_EVERY = 10      -- seconds: the same notice (about the same player) is said once
 local prefixReady = false
 local waitingLogin, loginDeadline, loginToken = false, 0, 0
+-- In the world yet (the first PLAYER_ENTERING_WORLD), and a login, not a /reload, whose join is still to
+-- come: then the game's own channels are still arriving, and /1 must stay free for General (#6447).
+local entered, freshLogin = false, false
+local tryLoginJoin
 local lastRepair = -math.huge
 -- The game refuses the finder's channel to this character (NOT_ALLOWED_IN_CHANNEL, or a greyed-out
 -- channel it won't let go of, #6576): said once, cleared when the channel works again.
@@ -109,6 +113,15 @@ local function hasOtherChannel()
 	if not GetChannelList then return true end
 	local _, other = scanChannels(GetChannelList())
 	return other
+end
+-- The game's first slot is held by another channel (General, as a rule).
+local function slotOneTaken()
+	if not GetChannelList then return true end
+	local list = { GetChannelList() }
+	for i = 1, #list - 1 do
+		if list[i] == 1 and type(list[i + 1]) == "string" then return list[i + 1] ~= Channels.NAME end
+	end
+	return false
 end
 -- Forever's client: Constants.ChatFrameConstants.MaxChatChannels (20); MAX_WOW_CHAT_CHANNELS is its
 -- deprecated alias.
@@ -295,12 +308,7 @@ function Channels.OnNotice(event, kind, who, ...)
 			waitingLogin = false
 			loginToken = loginToken + 1
 			local tok = loginToken
-			ns.After(1, function()
-				if tok == loginToken and ns.Get("enabled") then
-					loginJoin = nil
-					Channels.Join()
-				end
-			end)
+			ns.After(1, function() tryLoginJoin(tok) end)
 		elseif joined and Channels.Names(who, ...) and Channels.ChannelId() then
 			locked = false
 			if next(pending) then resumeRequests() end
@@ -451,17 +459,31 @@ function Channels.Report(verbose)
 	ns.Fire("CHANNELS")
 end
 
-local function tryLoginJoin(tok)
+-- Joins once the game's channels are in: on a login, General in /1 (or MAX_LOGIN_WAIT after entering
+-- the world, for a player who left it); otherwise any channel of the player's.
+function tryLoginJoin(tok)
 	if tok ~= loginToken or not ns.Get("enabled") then return end
-	if Channels.ChannelId() or hasOtherChannel() or ns.Now() >= loginDeadline then
-		waitingLogin = false
-		loginJoin = nil
+	local ready = Channels.ChannelId()
+	if not ready and entered then
+		if freshLogin then ready = slotOneTaken() else ready = hasOtherChannel() end
+		ready = ready or ns.Now() >= loginDeadline
+	end
+	if ready then
+		waitingLogin, freshLogin, loginJoin = false, false, nil
 		Channels.Join()
 		return
 	end
 	waitingLogin = true
 	ns.After(LOGIN_POLL, function() tryLoginJoin(tok) end)
 end
+
+-- A loading screen can outlast MAX_LOGIN_WAIT, and the game's channels come after it: the wait starts
+-- here (a character switch, #6447).
+ns.RegisterEvent("PLAYER_ENTERING_WORLD", function(_, isLogin)
+	if entered then return end
+	entered, freshLogin = true, isLogin and true or false
+	loginDeadline = ns.Now() + MAX_LOGIN_WAIT
+end)
 
 ns.On("ENABLED", function(on)
 	loginToken = loginToken + 1
