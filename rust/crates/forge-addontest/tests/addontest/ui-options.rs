@@ -3020,8 +3020,15 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 			["Profession guides"] = true,
 			-- Setup > General > Language (#3643): the one setting players look for under that name.
 			["Language"] = true,
+			-- Guide window > Compact: Both modes' Party line, and Compact's own line (Then:), each a section of its
+			-- own beside Super compact's.
+			["Both modes"] = true,
+			["Compact"] = true,
 			-- Theme > Colour > Accent: the accent and Class colour, above the scheme's cards (the skins went to Skin).
 			["Accent"] = true }
+		-- Tabs whose rows are all off at defaults: Guide window > Compact, each mode's extras (the mode itself is picked
+		-- on the Layout tab's mode cards).
+		local ALL_OFF = { ["Guide window > Compact"] = true }
 		local bad, seen = {}, 0
 		for _, p in ipairs(O.Pages()) do
 			do
@@ -3067,7 +3074,7 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 						for _ in pairs(s and per[s] or {}) do lines = lines + 1 end
 						if s and lines < 2 and not cardsOnly[s] and p.key ~= "integrations" and not ONE_ROW[s.name] then bad[#bad + 1] = where .. ": section \"" .. tostring(s.name) .. "\" has " .. lines .. " row" end
 					end
-					if rows > 0 and on == 0 then bad[#bad + 1] = where .. ": every row is off at defaults" end
+					if rows > 0 and on == 0 and not ALL_OFF[where] then bad[#bad + 1] = where .. ": every row is off at defaults" end
 				end
 			end
 		end

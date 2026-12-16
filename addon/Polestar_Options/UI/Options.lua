@@ -5099,10 +5099,20 @@ function O.Jump(c)
 end
 
 -- Open the window on setting `key`'s row (its home control, O.ControlByKey),
--- scrolled into view and lit (a mover's menu, What's New). -> the row, or nil
+-- scrolled into view and lit (a mover's menu, What's New); a setting with no
+-- row of its own (the window's mode, ui.compact and ui.minimal), on the cards
+-- row that sets it (O.PresetCards' watch). -> the row, or nil
 function O.JumpTo(key)
 	UI.ShowOptions()
 	local c = key and O.ControlByKey(key)
+	if not c and key then
+		for _, x in ipairs(O.AllControls()) do
+			if x.kind == "cards" and x.watch and x.watch[key] and available(x) then
+				c = x
+				break
+			end
+		end
+	end
 	return c and O.Jump(c) or nil
 end
 

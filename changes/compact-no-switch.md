@@ -2,8 +2,8 @@
 section: players
 ---
 
-- Settings > Guide window > Compact: the Compact window and Super compact
-  window switches moved out of the section headers into plain rows, and the
-  rows under them no longer grey out while their mode is off. The Party line
-  setting, now for compact and super compact alike, sits in a General section
-  with Compact window.
+- Settings > Guide window > Compact: the Compact mode and Super compact
+  window switches are gone from the tab; pick the mode on the Layout tab's
+  mode cards or in the window's menu. The tab holds a section per mode, then
+  Both modes with the Party line, now for compact and super compact alike.
+  Pill bar, Hide details and Order stay usable whichever mode is on.
