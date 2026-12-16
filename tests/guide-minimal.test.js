@@ -247,6 +247,64 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([back.jpill, back.hpill], [false, false], 'out of super compact the setting does nothing');
 });
 
+// Journey and While you're here on a bar (ui.minimalPanels, #6661) in every skin, the registry read at run time: both
+// on the goal's ground, the theme's window colour, on either bar; none in the Transparent style.
+test('super compact puts the Journey and While you are here on the theme\'s ground in every skin', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script: SCRIPT.replace('emit(out)', `
+local Theme = Polestar.Theme
+Theme._testShowHidden = true
+Theme.LoadInstalledSkins()
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200, from = { c = 0, wx = 0, wy = 0 }, to = { c = 0, wx = 200, wy = 0 } },
+	{ kind = "boat", label = "Take the boat", rideLabel = "Riding", seconds = 60, wait = 30, ride = 30, rest = 0, yards = 1000,
+		transport = { id = "b1" }, side = "a", from = { c = 0, wx = 200, wy = 0 }, to = { c = 1, wx = -200, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+Polestar.Nav.travel.Active = function() return true end
+Polestar.Fire("ROUTE_CHANGED", route)
+local function rgba(t) local r, g, b, a = t:GetVertexColor(); return string.format("%.3f %.3f %.3f %.3f", r, g, b, a or 1) end
+local function grounds()
+	GF.Layout(); stub.advance(1)
+	local jp, hp = rawget(Polestar.UI.JourneyPanel.frame, "psPill"), rawget(GF.here, "psPill")
+	local r, g, b = Theme.Color("bg")
+	return { journey = jp and jp.ground.top:IsShown() or false, here = hp and hp.ground.top:IsShown() or false,
+		jColor = jp and rgba(jp.ground.c.TOPRIGHT) or "", hColor = hp and rgba(hp.ground.c.TOPRIGHT) or "",
+		bg = string.format("%.3f %.3f %.3f %.3f", r, g, b, Theme.GroundAlpha()) }
+end
+Polestar.Set("ui.minimal", true)
+Polestar.Set("ui.minimalPanels", true)
+local res = { skins = {}, cases = {} }
+for _, id in ipairs(Theme.SKIN_ORDER) do
+	res.skins[#res.skins + 1] = id
+	Polestar.Set("ui.skin", id)
+	stub.advance(0.5)
+	for _, pill in ipairs({ false, true }) do
+		Polestar.Set("ui.minimalPill", pill)
+		for _, style in ipairs({ "standard", "transparent" }) do
+			Polestar.Set("ui.style", style)
+			local c = grounds()
+			c.id, c.pill, c.style = id, pill, style
+			res.cases[#res.cases + 1] = c
+		end
+		Polestar.Set("ui.style", "standard")
+	end
+end
+emit(res)`) }).emitted.at(-1);
+	assert.ok(out.skins.length >= 20, `the registry lists the skins (${out.skins.length})`);
+	const broken = [];
+	for (const c of out.cases) {
+		const at = `${c.id}/${c.pill ? 'pill' : 'slim'}/${c.style}`;
+		if (c.style === 'transparent') {
+			if (c.journey || c.here) broken.push(`${at}: a ground in the Transparent style`);
+		} else if (!c.journey || !c.here) {
+			broken.push(`${at}: no ground (journey ${c.journey}, here ${c.here})`);
+		} else if (c.jColor !== c.bg || c.hColor !== c.bg) {
+			broken.push(`${at}: ground ${c.jColor} / ${c.hColor}, the theme's ${c.bg}`);
+		}
+	}
+	assert.deepEqual(broken, [], 'every skin, both bars, both styles');
+});
+
 // Settings > Super compact > Order (ui.minimalOrder): the parts around the goal in the player's order, all of them
 // over the goal while the window grows upward, those under it mirrored. The other tab's card is plain text there.
 test('super compact stacks the other tab, the notice, While you are here and the journey in the Order setting, mirrored growing upward', () => {
