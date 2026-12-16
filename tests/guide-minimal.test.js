@@ -203,7 +203,8 @@ local function look()
 		fill = B.Fill:IsShown(), y = select(5, B:GetPoint(1)), cardY = select(5, P.card:GetPoint(1)),
 		journey = jf:IsShown(), journeyY = jf:IsShown() and select(5, jf:GetPoint(1)) or false, rule = jf.Head.Rule:IsShown(),
 		hereY = GF.here:IsShown() and select(5, GF.here:GetPoint(1)) or false,
-		jpill = jp and jp.rim.top:IsShown() or false, jlit = jp and jp.lit or false, hpill = hp and hp.rim.top:IsShown() or false }
+		jpill = jp and jp.rim.top:IsShown() or false, jlit = jp and jp.lit or false, hpill = hp and hp.rim.top:IsShown() or false,
+		jbar = Polestar.UI.JourneyPanel.rows[1].Bar:IsShown() }
 end
 Polestar.Fire("TAB_CLOSED", "test/gone")
 local res = { full = look() }
@@ -242,8 +243,9 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([back.act, back.jump, back.wrap, back.h, back.journey, back.rule], [false, true, true, full.h, true, true], 'back in the full window: as it was');
 	assert.deepEqual([slim.jpill, slim.hpill, pill.jpill, pill.hpill], [false, false, false, false], 'off by default: the journey and While you are here are plain text');
 	assert.deepEqual([panels.jpill, panels.jlit, panels.hpill], [true, false, true], 'Journey and While you are here on a bar: both on the ground, unlit');
-	assert.equal(panels.journeyY, pill.journeyY, 'the journey keeps its place');
-	assert.deepEqual([clear.jpill, clear.hpill], [false, false], 'the Transparent style draws no ground');
+	assert.deepEqual([pill.jbar, panels.jbar, back.jbar], [true, false, true], 'the live leg\'s edge bar: none on the ground, where it would stand on the rim');
+	assert.deepEqual([panels.hereY, panels.journeyY], [pill.hereY - 4, pill.journeyY - 8], 'each on its ground a pill gap (4 px) off the part over it, as two goals');
+	assert.deepEqual([clear.jpill, clear.hpill, clear.jbar, clear.journeyY], [false, false, true, pill.journeyY], 'the Transparent style draws no ground: plain lines as without the setting');
 	assert.deepEqual([back.jpill, back.hpill], [false, false], 'out of super compact the setting does nothing');
 });
 

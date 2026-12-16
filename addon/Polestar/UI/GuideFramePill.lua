@@ -14,8 +14,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.PillOn() return GF.Minimal() end
 	-- The goal's ground rounded (ui.minimalPill), else square.
 	function GF.PillRound() return GF.PillOn() and ns.Get("ui.minimalPill") and true or false end
-	-- The Journey and While you're here on a ground of their own (ui.minimalPanels), else plain text on the world.
-	function GF.PanelPill() return GF.PillOn() and ns.Get("ui.minimalPanels") and true or false end
+	-- The Journey and While you're here on a ground of their own (ui.minimalPanels), else plain text on the world, as
+	-- in the Transparent style, which draws no ground.
+	function GF.PanelPill() return GF.PillOn() and ns.Get("ui.minimalPanels") and not GF.Transparent() and true or false end
 	-- The window draws no ground of its own while the pills stand on the world: a step's goals. The other states
 	-- (no guide, the guide's end, the step list) keep the window's ground.
 	function GF.PillBare()

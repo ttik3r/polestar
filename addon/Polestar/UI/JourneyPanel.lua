@@ -589,7 +589,8 @@ local function fillStructure(legs, ci)
 			r.Icon:SetTexCoord(0, 1, 0, 1)
 		end
 		r.Text:SetText(JP.StepText(leg))
-		r.Bar:SetShown(current)
+		-- On super compact's ground (F.psOnPill, GuideFrameLayout's stackJourney) the leg has no edge bar.
+		r.Bar:SetShown(current and not F.psOnPill)
 		-- A real icon keeps its own colours (out of the theme's repaints); a glyph takes the palette.
 		r.psIcon = icon ~= nil
 		if icon then
