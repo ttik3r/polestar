@@ -223,7 +223,7 @@ test('Grow upward, Step slide, Tabs, Target bar, Step tips and Progress bar open
 	assert.deepEqual(out['guideWindow.stepAnim'], ['guideWindow.animSpeed']);
 	assert.deepEqual(out['guideWindow.tabs'], ['guideWindow.tabHeight']);
 	assert.deepEqual(out['guideWindow.targetBar'], ['guideWindow.targetBarWidth', 'guideWindow.targetBarColor']);
-	assert.deepEqual(out['ui.showNotes'], ['guideWindow.noteSize', 'ui.notesOpen']);
+	assert.deepEqual(out['ui.showNotes'], ['guideWindow.noteSize', 'ui.notesOpen', 'ui.compactTip']);
 	assert.deepEqual(out['guideWindow.progress'], ['guideWindow.progressHeight', 'guideWindow.progressColor', 'guideWindow.progressPct']);
 });
 
