@@ -153,8 +153,8 @@ GF.Layout(); stub.advance(1)
 local _, mrel = GF.RegionFrame("meter"):GetPoint(1)
 res.full = mrel == GF.parts.card
 emit(res)`);
-	for (const [name, bar, x] of [['slim', out.slim, 1], ['pill', out.pill, 4]]) {
-		assert.equal(bar.star, `CENTER card TOPLEFT ${x}`, `${name}: the star on the card's top-left corner`);
+	for (const [name, bar] of [['slim', out.slim], ['pill', out.pill]]) {
+		assert.equal(bar.star, 'CENTER card TOPLEFT 0', `${name}: the star on the card's top-left corner`);
 		assert.deepEqual(bar.line, [true, true, 'Tailoring', '87', '/150', 'RIGHT TOPRIGHT -14'], `${name}: the skill's line out of the card, right over it, its numbers at the right edge`);
 		assert.deepEqual(bar.bar, ['TOPLEFT', 14, -24, true, true, true], `${name}: under it the bar the whole width, filled to the skill's progress`);
 		assert.equal(new Set(bar.sizes).size, 1, `${name}: the skill's numbers at the count's size (${bar.sizes})`);

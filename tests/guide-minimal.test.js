@@ -379,15 +379,15 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([back.inCard, back.plain, back.wash], [true, false, true], 'back in the full window: as it was');
 });
 
-// The bar: the star a small badge over the card's top-left corner, and no room
+// The bar: the star a badge over the card's top-left corner, and no room
 // under the last row (the card's 6px under it read as the text sitting high).
-test("super compact puts the star on the card's corner, small, and leaves no room under the goals", () => {
+test("super compact puts the star on the card's corner as a badge and leaves no room under the goals", () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
 local function bar()
 	GF.Layout()
 	local r = GF.rows[1]
 	local p, rel, rp = GF.mini.Menu:GetPoint(1)
-	return { corner = rel == P.card and p .. " " .. rp, small = GF.mini.Menu:GetWidth() < 24, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
+	return { corner = rel == P.card and p .. " " .. rp, badge = GF.mini.Menu:GetWidth() == 25, under = math.floor(P.card:GetHeight() - r:GetHeight() + 0.5) }
 end
 Polestar.Set("ui.minimal", true)
 local mini = bar()
@@ -395,8 +395,8 @@ Polestar.Set("ui.guideTextSize", 1.5)
 Polestar.Set("guideWindow.goalSize", 1.4)
 local big = bar()
 emit({ mini = mini, big = big })`) }).emitted.at(-1);
-	assert.deepEqual([out.mini.corner, out.mini.small], ['CENTER TOPLEFT', true], "the star a small badge on the card's corner");
-	assert.deepEqual([out.big.corner, out.big.small], ['CENTER TOPLEFT', true], 'and still there with bigger goals');
+	assert.deepEqual([out.mini.corner, out.mini.badge], ['CENTER TOPLEFT', true], "the star a badge on the card's corner");
+	assert.deepEqual([out.big.corner, out.big.badge], ['CENTER TOPLEFT', true], 'and still there with bigger goals');
 	assert.equal(out.mini.under, 0, 'no room under the last row in super compact');
 });
 
@@ -512,12 +512,12 @@ Polestar.Set("ui.minimalPill", false)
 res.back = pills()
 emit(res)`) }).emitted.at(-1);
 	const { slim, pill, back } = out;
-	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtCorner, slim.fullW], [true, true, false, true, 1, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star at its corner');
+	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtCorner, slim.fullW], [true, true, false, true, 0, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star on its corner');
 	assert.deepEqual([pill.bare, pill.pill, pill.round, pill.lit], [true, true, true, true], 'the pill bar: a bare window, the live goal on a lit pill');
-	assert.deepEqual([pill.menuAtCorner, pill.tickEdge, pill.fullW], [4, true, true], "the menu button on the pill's rounded corner, the tick box at the right edge, the goal full width");
+	assert.deepEqual([pill.menuAtCorner, pill.tickEdge, pill.fullW], [0, true, true], "the menu button on the pill's corner, the tick box at the right edge, the goal full width");
 	assert.deepEqual([slim.icon, pill.icon], ['emblem', 'emblem'], "the menu button is Polestar's star on both bars");
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
-	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 15], 'the star on its disc on both bars, small');
+	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 19], 'the star on its disc on both bars');
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
 	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
 	for (const [bar, g] of [['slim', slim], ['pill', pill]]) {
@@ -726,7 +726,7 @@ emit({ full = full, mini = mini, pill = pill, labelOnBody = rel == P.here.Body, 
 });
 
 // Atlas in super compact: an optional goal stays in the window, under its one-goal rule (no Optional card over
-// it), and on a step with no goal the header's title keeps clear of the pill's star.
+// it), and on a step with no goal the header's title keeps clear of the star's badge on the card's corner.
 test('under Atlas, super compact keeps optional goals in the window and the title clear of the star', () => {
 	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] }], script: `
 w = stub.world
@@ -769,11 +769,12 @@ Polestar.Engine.Goto(2)
 draw()
 local name, star = GF.parts.person.Name, GF.mini.Menu
 out.person = GF.parts.person:IsShown()
--- Offsets in the card: the star right of it (TOPLEFT at its TOPRIGHT), or on the header's right edge (RIGHT).
-local _, _, _, nx = name:GetPoint(1)
-local sp, _, _, sx = star:GetPoint(1)
-local cw = GF.parts.card:GetWidth()
-out.cw, out.nameRight, out.starLeft = cw, nx + name:GetWidth(), cw + sx - (sp:find("LEFT") and 0 or star:GetWidth())
+-- The title's top-left corner, in the card, out of the badge's disc (centred on its point, star:GetPoint).
+local _, _, _, nx, ny = name:GetPoint(1)
+local _, _, _, px, py = GF.parts.person:GetPoint(1)
+local sp, srel, srp, sx, sy = star:GetPoint(1)
+local dx, dy = px + nx - sx, py + ny - sy
+out.cw, out.starAt, out.clear = GF.parts.card:GetWidth(), srel == GF.parts.card and sp .. " " .. srp, math.sqrt(dx * dx + dy * dy) >= star:GetWidth() / 2
 out.failed = Polestar.Theme.LayoutInfo("atlas").failed or false
 out.n, out.rows, out.cards = #out.rows, table.concat(out.rows, " | "), table.concat(out.cards, " | ")
 emit(out)` }).emitted;
@@ -783,7 +784,8 @@ emit(out)` }).emitted;
 	assert.doesNotMatch(out.cards, /side path/i, "no card over the window repeats it");
 	assert.equal(out.person, true, 'a step with no goal shows its header');
 	assert.ok(out.cw > 200, `the card has its width (${out.cw})`);
-	assert.ok(out.nameRight <= out.starLeft, `the title ends before the star (${out.nameRight} <= ${out.starLeft})`);
+	assert.equal(out.starAt, 'CENTER TOPLEFT', "the star's badge on the card's corner");
+	assert.equal(out.clear, true, 'the title clear of the badge');
 });
 
 // Super compact has no tabs, navigator or goal highlight to dress: a game look's art for them (Blizzard's damage meter

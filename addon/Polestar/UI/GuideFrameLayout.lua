@@ -117,9 +117,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- corner of the goal's pill (or of the one pill round them all): the right edge keeps the tick boxes alone, in
 	-- one column. Elsewhere (no guide, the guide's end, the step list) the full size, in a row of its own (gearRow).
 	local MINI_BTN = 24
-	local BADGE, BADGE_GLYPH = 20, 15
-	-- The badge's middle on the rounded corner's arc (GF.PILL_R), so it stands as the corner; on a square one, near it.
-	local BADGE_IN, BADGE_IN_SQUARE = 4, 1
+	-- Centred on the card's corner point: it covers the rounded corner (GF.PILL_R) whole, clear of the goal's glyph.
+	local BADGE, BADGE_GLYPH = 25, 19
 	function GF.StarInRow() return GF.Minimal() and GF.State() == "steps" end
 
 	-- Measure and place the card's parts; the goals area's own height is left
@@ -838,8 +837,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			W.Color(b.Disc, "bg", 1)
 		end
 		if badge then
-			local x = GF.PillRound() and BADGE_IN or BADGE_IN_SQUARE
-			b:SetPoint("CENTER", card, "TOPLEFT", x, -x)
+			b:SetPoint("CENTER", card, "TOPLEFT", 0, 0)
 		elseif card:IsShown() then
 			b:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
 		else
