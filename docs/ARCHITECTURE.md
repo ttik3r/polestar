@@ -8496,9 +8496,18 @@ stay off by default, and chat messages only ever run on a click or a key.
   may not show notices for a channel no chat window lists, the finder prints
   every other one itself (a wrong password, a ban, a kick, a new owner, a
   password set: `Channels.OnNotice`), a failed join prints a line 3 s after
-  it (`Channels.Join`), and if all 10 chat channel slots are already full,
+  it (`Channels.Join`), and if every chat channel slot is already full (the
+  client's `Constants.ChatFrameConstants.MaxChatChannels`, 20 on Forever),
   `Channels.Join` skips joining and prints a clear message instead of
   touching the player's channels.
+- **The game can refuse the channel.** Forever sometimes keeps a custom
+  channel greyed out for one character: it can't be left, and joining it is
+  answered `NOT_ALLOWED_IN_CHANNEL`. A greyed-out finder channel is left and
+  joined again once per 30 s, waiting until the game has dropped it
+  (`rejoin`); a channel it keeps for 5 s, or that notice, marks the channel
+  locked (`Channels.Locked`): one plain line says so, the channel reports
+  "the game does not allow it", and a search that can't go out says so once
+  per 10 s rather than once per click. A working join clears it.
 - **The list** (`Matcher.lua`): players who share a quest, best first (more
   quests in common, the live step's, nearer, not grouped, fresh), filtered by
   the languages searched (`langs.<letter>`, `acceptAll`; the door offers the

@@ -6948,7 +6948,7 @@ L["%s: refused (%s)."] = "%s：已拒絕（%s）。"
 L["%s: not available (%s)."] = "%s：無法使用（%s）。"
 L["Search channel in use: %s."] = "使用中的搜尋頻道：%s。"
 L["No channel answered. Only whisper replies will work."] = "沒有頻道回應。只有密語回覆有效。"
--- L["all 10 chat channels are full"] = ""
+-- L["all %d chat channels are full"] = ""
 -- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua

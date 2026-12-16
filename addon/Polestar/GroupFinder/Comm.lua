@@ -21,6 +21,7 @@ local SEARCH_FOR = 300    -- for at most this long, then it is over
 local REPLY_GAP = 20      -- seconds between two answers to the same player (a searcher's own gap)
 
 local lastSearch = -math.huge
+local lastFailSaid = -math.huge -- a search that could not go out says so once per SEARCH_GAP, not once per click
 local searchStart       -- when the click started the search in progress
 local run = 0           -- the retry loop in force (a new search or Stop ends the old one)
 local pausedRetry       -- `run` id paused while on a flight path, resumed on landing
@@ -65,7 +66,14 @@ function Comm.Search(only, afterJoin)
 	if not afterJoin and Channels.WaitForJoin("search", function() Comm.Search(only, true) end) then return false end
 	local text, count = Protocol.Search(quests)
 	local sentOn = Channels.SendPublic(text)
-	if #sentOn == 0 then ns.Print(L["The finder's channel cannot send right now. Try /polestar finder test."]) return false end
+	if #sentOn == 0 then
+		local now = ns.Now()
+		if now - lastFailSaid >= SEARCH_GAP then
+			lastFailSaid = now
+			if Channels.Locked() then Channels.SayLocked() else ns.Print(L["The finder's channel cannot send right now. Try /polestar finder test."]) end
+		end
+		return false
+	end
 	lastSearch = ns.Now()
 	ns.searchedAt = lastSearch
 	searchStart = lastSearch

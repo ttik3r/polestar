@@ -15,11 +15,15 @@
 local g = { channels = { General = 1 }, invited = {}, left = 0 }
 stub.groupfinder = g
 
-local MAX_CHANNELS = 10
+-- The client's cap: Constants.ChatFrameConstants.MaxChatChannels when a test sets it (Forever's is 20), else 10.
+local function maxChannels()
+	local c = Constants and Constants.ChatFrameConstants and Constants.ChatFrameConstants.MaxChatChannels
+	return c or 10
+end
 local function nextId()
 	local used = {}
 	for _, id in pairs(g.channels) do used[id] = true end
-	for i = 1, MAX_CHANNELS do
+	for i = 1, maxChannels() do
 		if not used[i] then return i end
 	end
 	return nil

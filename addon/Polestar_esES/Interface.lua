@@ -6948,7 +6948,7 @@ L["%s: refused (%s)."] = "%s: rechazado (%s)."
 L["%s: not available (%s)."] = "%s: no disponible (%s)."
 L["Search channel in use: %s."] = "Canal de búsqueda en uso: %s."
 L["No channel answered. Only whisper replies will work."] = "Ningún canal ha respondido. Solo funcionarán las respuestas por susurro."
--- L["all 10 chat channels are full"] = ""
+-- L["all %d chat channels are full"] = ""
 -- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua

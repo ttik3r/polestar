@@ -6027,7 +6027,7 @@ L["%s: refused (%s)."] = "%s: reddedildi (%s)."
 L["%s: not available (%s)."] = "%s: kullanılamıyor (%s)."
 L["Search channel in use: %s."] = "Kullanılan arama kanalı: %s."
 L["No channel answered. Only whisper replies will work."] = "Hiçbir kanal yanıt vermedi. Yalnızca fısıltı yanıtları çalışacak."
--- L["all 10 chat channels are full"] = ""
+-- L["all %d chat channels are full"] = ""
 -- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua

@@ -26,17 +26,25 @@ local PROBE_WAIT = 4       -- seconds to wait for a probe's echo
 local JOIN_DELAY = 6       -- seconds after login before joining (keeps /1, /2 for the game's)
 local LOGIN_POLL = 2       -- seconds between checks for default zone channels on heavy logins
 local MAX_LOGIN_WAIT = 30  -- cap on waiting for default channels (in case the player left them all)
-local REPAIR_COOLDOWN = 30 -- seconds between automatic leave/rejoin repairs on InvalidChannel
+local REPAIR_COOLDOWN = 30 -- seconds between automatic leave/rejoin repairs (InvalidChannel, a greyed-out channel)
+local LEAVE_POLL = 0.5     -- a repair checks this often whether the game has dropped the channel (leaving takes a moment)
+local LEAVE_WAIT = 5       -- and gives up after this long: the game keeps the channel (locked, #6576)
 local MAX_WHISPERS = 8     -- players told by whisper when a search changes
-local MAX_CHANNELS = 10    -- WoW's joined-channel cap (MAX_WOW_CHAT_CHANNELS)
+local MAX_CHANNELS = 10    -- joined-channel cap when the client doesn't say (Forever's says 20)
+local SAID_EVERY = 10      -- seconds: the same notice (about the same player) is said once
 local prefixReady = false
 local waitingLogin, loginDeadline, loginToken = false, 0, 0
 local lastRepair = -math.huge
+-- The game refuses the finder's channel to this character (NOT_ALLOWED_IN_CHANNEL, or a greyed-out
+-- channel it won't let go of, #6576): said once, cleared when the channel works again.
+local locked = false
+local lockSaid = -math.huge
 
 function Channels.SetStatus(chatType, state, code)
 	local old = Channels.status[chatType]
 	-- An echo is proof: a later "sent" does not take it back.
 	if old and old.state == "ok" and state == "sent" then return end
+	if chatType == "CHANNEL" and state == "ok" then locked = false end
 	Channels.status[chatType] = { state = state, code = code, at = ns.Now() }
 	ns.Fire("CHANNELS")
 end
@@ -97,19 +105,29 @@ function Channels.ChannelId()
 	return (type(id) == "number" and id > 0) and id or nil
 end
 
--- How many chat channels the client currently holds (id, name, disabled triples).
-local function channelCount()
-	if not GetChannelList then return 0 end
-	local count = scanChannels(GetChannelList())
-	return count
-end
 local function hasOtherChannel()
 	if not GetChannelList then return true end
 	local _, other = scanChannels(GetChannelList())
 	return other
 end
+-- Forever's client: Constants.ChatFrameConstants.MaxChatChannels (20); MAX_WOW_CHAT_CHANNELS is its
+-- deprecated alias.
 local function channelLimit()
+	local c = Constants and Constants.ChatFrameConstants and Constants.ChatFrameConstants.MaxChatChannels
+	if type(c) == "number" and c > 0 then return c end
 	return (type(MAX_WOW_CHAT_CHANNELS) == "number" and MAX_WOW_CHAT_CHANNELS > 0) and MAX_WOW_CHAT_CHANNELS or MAX_CHANNELS
+end
+-- Every chat slot is taken by another channel. The finder's own entry, greyed out or not, doesn't
+-- count: rejoining frees it first.
+local function full()
+	if not GetChannelList then return false end
+	local count, _, ourId = scanChannels(GetChannelList())
+	return count - (ourId and 1 or 0) >= channelLimit()
+end
+local function sayFull()
+	local limit = channelLimit()
+	Channels.SetStatus("CHANNEL", "skip", L["all %d chat channels are full"]:format(limit))
+	ns.Print(L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then try Find a group or Test again."], Channels.NAME, limit)
 end
 
 local function hideChannel()
@@ -129,6 +147,47 @@ local function resumeRequests()
 	for _, action in pairs(actions) do action() end
 end
 
+function Channels.Locked() return locked end
+
+-- Says the channel is locked, once per SAID_EVERY (the lock and the click that ran into it).
+function Channels.SayLocked()
+	local now = ns.Now()
+	if now - lockSaid < SAID_EVERY then return end
+	lockSaid = now
+	ns.Print(L["The game does not allow the group finder's channel %s for this character, so searches can't go out. Polestar can't lift this; whisper replies still work."], Channels.NAME)
+end
+
+local function lock()
+	Channels.SetStatus("CHANNEL", "fail", "NotAllowed")
+	if locked then return end
+	locked = true
+	Channels.SayLocked()
+end
+
+-- Leaves the channel, waits until the game has dropped it (leaving is not instant), then joins
+-- again. A channel the game keeps (greyed out, #6576) is locked: said once, not retried in a loop.
+local function rejoin()
+	local attempt, waited = {}, 0
+	joining = attempt
+	if LeaveChannelByName then pcall(LeaveChannelByName, Channels.NAME) end
+	local function check()
+		if joining ~= attempt then return end
+		if not ns.Get("enabled") then joining = nil return end
+		if not rawChannelId() then
+			joining = nil
+			Channels.Join()
+		elseif waited >= LEAVE_WAIT then
+			joining = nil
+			lock()
+			resumeRequests()
+		else
+			waited = waited + LEAVE_POLL
+			ns.After(LEAVE_POLL, check)
+		end
+	end
+	ns.After(LEAVE_POLL, check)
+end
+
 -- Joins the hidden channel. A custom channel belongs to whoever made it
 -- first, who can set a password on it, ban or kick: then the join fails, and
 -- the finder says why (Channels.OnNotice). A moment later, a line says the
@@ -137,6 +196,7 @@ function Channels.Join()
 	waitingLogin = false
 	if joining then return end
 	if Channels.ChannelId() then
+		locked = false
 		hideChannel()
 		resumeRequests()
 		return
@@ -145,19 +205,14 @@ function Channels.Join()
 		local now = ns.Now()
 		if now - lastRepair >= REPAIR_COOLDOWN then
 			lastRepair = now
-			if LeaveChannelByName then pcall(LeaveChannelByName, Channels.NAME) end
-			ns.After(0.5, function()
-				if ns.Get("enabled") and not Channels.ChannelId() then Channels.Join() end
-			end)
+			rejoin()
 		else
 			resumeRequests()
 		end
 		return
 	end
-	local limit = channelLimit()
-	if channelCount() >= limit then
-		Channels.SetStatus("CHANNEL", "skip", L["all 10 chat channels are full"])
-		ns.Print(L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then try Find a group or Test again."], Channels.NAME, limit)
+	if full() then
+		sayFull()
 		resumeRequests()
 		return
 	end
@@ -173,11 +228,11 @@ function Channels.Join()
 		if joining ~= attempt then return end
 		joining = nil
 		if Channels.ChannelId() then
+			locked = false
 			hideChannel()
-		elseif channelCount() >= limit then
-			Channels.SetStatus("CHANNEL", "skip", L["all 10 chat channels are full"])
-			ns.Print(L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then try Find a group or Test again."], Channels.NAME, limit)
-		else
+		elseif full() then
+			sayFull()
+		elseif not locked then
 			ns.Print(L["The group finder could not join its channel %s. If a line above says why (a password, a ban), the finder can't search until that is lifted."], Channels.NAME)
 		end
 		resumeRequests()
@@ -187,7 +242,7 @@ end
 -- Retry membership only for an explicit action. A login join already scheduled
 -- keeps its delay so the game's General and Trade slots still come first.
 function Channels.WaitForJoin(kind, action)
-	if Channels.ChannelId() or channelCount() >= channelLimit() then return false end
+	if Channels.ChannelId() or full() then return false end
 	pending[kind] = action
 	if not loginJoin then Channels.Join() end
 	return true
@@ -221,9 +276,8 @@ local NOTICE = {
 	PLAYER_BANNED = L["a player was banned"],
 	PLAYER_KICKED = L["a player was kicked"],
 	OWNER_CHANGED = L["it has a new owner"],
-	CHANNELS_FULL = L["all 10 chat channels are full"],
+	CHANNELS_FULL = L["all %d chat channels are full"],
 }
-local SAID_EVERY = 10 -- seconds: the same notice about the same player is said once
 local said = {}
 
 -- Every other notice about the channel (a password, a ban, a kick, a new
@@ -235,7 +289,9 @@ function Channels.OnNotice(event, kind, who, ...)
 	if Channels.ROUTINE[kind] then
 		-- A heavy login just finished joining a default zone channel (General/Trade):
 		-- if our login join was waiting so we don't steal /1, join shortly after (#6447).
-		if waitingLogin and kind == "YOU_JOINED" and not Channels.Names(who, ...) then
+		-- Forever's client says YOU_CHANGED for a join.
+		local joined = kind == "YOU_JOINED" or kind == "YOU_CHANGED"
+		if waitingLogin and joined and not Channels.Names(who, ...) then
 			waitingLogin = false
 			loginToken = loginToken + 1
 			local tok = loginToken
@@ -245,17 +301,20 @@ function Channels.OnNotice(event, kind, who, ...)
 					Channels.Join()
 				end
 			end)
-		elseif kind == "YOU_JOINED" and next(pending) and Channels.Names(who, ...) and Channels.ChannelId() then
-			resumeRequests()
+		elseif joined and Channels.Names(who, ...) and Channels.ChannelId() then
+			locked = false
+			if next(pending) then resumeRequests() end
 		end
 		return
 	end
 	if not Channels.Names(who, ...) then return end
+	-- "That operation is not permitted in this channel": the game's rule, not the channel owner's.
+	if kind == "NOT_ALLOWED_IN_CHANNEL" then lock() return end
 	local player = event == "CHAT_MSG_CHANNEL_NOTICE_USER" and type(who) == "string" and who ~= "" and who or nil
 	local key, now = kind .. "|" .. (player or ""), ns.Now()
 	if said[key] and now - said[key] < SAID_EVERY then return end
 	said[key] = now
-	local what = NOTICE[kind] or kind:lower():gsub("_", " ")
+	local what = kind == "CHANNELS_FULL" and NOTICE.CHANNELS_FULL:format(channelLimit()) or NOTICE[kind] or kind:lower():gsub("_", " ")
 	if player then what = what .. " (" .. player .. ")" end
 	ns.Print(L["The group finder's channel %s: %s."], Channels.NAME, what)
 end
@@ -270,12 +329,9 @@ end
 -- stuck disabled or invalidated in a slot after login, #6447).
 local function repairInvalidChannel()
 	local now = ns.Now()
-	if not ns.Get("enabled") or now - lastRepair < REPAIR_COOLDOWN then return end
+	if not ns.Get("enabled") or joining or now - lastRepair < REPAIR_COOLDOWN then return end
 	lastRepair = now
-	if LeaveChannelByName then pcall(LeaveChannelByName, Channels.NAME) end
-	ns.After(0.5, function()
-		if ns.Get("enabled") then Channels.Join() end
-	end)
+	rejoin()
 end
 
 ---------------------------------------------------------------------------
@@ -287,7 +343,8 @@ local function targetFor(chatType)
 	if chatType == "CHANNEL" then
 		local id = Channels.ChannelId()
 		if not id then
-			if channelCount() >= channelLimit() then return nil, L["all 10 chat channels are full"] end
+			if locked then return nil, L["the game does not allow it"] end
+			if full() then return nil, L["all %d chat channels are full"]:format(channelLimit()) end
 			return nil, L["channel not joined"]
 		end
 		return id
@@ -419,7 +476,7 @@ ns.On("ENABLED", function(on)
 			if loginJoin == scheduled then tryLoginJoin(tok) end
 		end)
 	else
-		loginJoin, joining, pending = nil, nil, {}
+		loginJoin, joining, pending, locked = nil, nil, {}, false
 		Channels.Leave()
 		wipe(Channels.status)
 		ns.Fire("CHANNELS")

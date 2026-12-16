@@ -6831,7 +6831,7 @@ L["Same zone only"] = "Solo misma zona"
 -- L["%s: not available (%s)."] = ""
 -- L["Search channel in use: %s."] = ""
 -- L["No channel answered. Only whisper replies will work."] = ""
--- L["all 10 chat channels are full"] = ""
+-- L["all %d chat channels are full"] = ""
 -- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
 
 -- Comm.lua
