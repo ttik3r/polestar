@@ -222,9 +222,20 @@ ns.UI.GuideFrame.Part(function(GF)
 		y = GF.LayoutRegions(width, y)
 		-- The pill bar (UI/GuideFramePill.lua): a step with no goals shows its header, on a pill with the gear. A
 		-- step with a guide kind's region in the card (a profession's skill line) is one pill, the card's (Layout),
-		-- its rows on none.
-		GF.cardPill = GF.PillOn() and GF.RegionsInCard()
+		-- its rows on none. So is a step's open goals with All objectives (ui.minimalGoals, #6660), more than one of
+		-- them: one lit pill round them all (GF.cardPillLit), their glyphs a size up as on a goal's own pill.
+		local grouped = false
+		if GF.PillOn() and ns.Get("ui.minimalGoals") and not GF.RegionsInCard() then
+			local goalRows = 0
+			for i = 1, area.n do
+				if not area.items[i].psLine then goalRows = goalRows + 1 end
+			end
+			grouped = goalRows > 1
+		end
+		GF.cardPill = GF.PillOn() and (grouped or GF.RegionsInCard())
+		GF.cardPillLit = grouped
 		local pill = GF.PillOn() and not GF.cardPill
+		local pillRows = pill or grouped
 		if person:IsShown() then
 			local nameW = cw - ICON - 10 - (GF.StarInRow() and (4 + MINI_BTN + 6) or 0)
 			person.Name:SetWidth(nameW)
@@ -278,7 +289,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				f.psMiniRoom = starRoom and not starAt and starRoom or nil
 				if f.psMiniRoom then starAt = f end
 				f.psCheckMid = GF.Minimal() or nil
-				if pill then
+				if pillRows then
 					f.Icon:SetSize(ICON + 4, ICON + 4)
 					f.psPillIcon = true
 				elseif f.psPillIcon then
@@ -297,9 +308,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			local goal = f.psGoal
 			GF.Pill(f, pill, f.psCurrent and goal and goal.status ~= "done")
 			local hover = rawget(f, "Hover")
-			if hover and (pill or f.psPillHover) then
-				hover:SetAlpha(pill and 0 or 1)
-				f.psPillHover = pill or nil
+			if hover and (pillRows or f.psPillHover) then
+				hover:SetAlpha(pillRows and 0 or 1)
+				f.psPillHover = pillRows or nil
 			end
 			prev = f
 		end
@@ -1147,7 +1158,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		placeBars(showFoot, dock)
 		GF.PlaceGrip()
 		if mini then placeMini() end
-		GF.Pill(card, GF.cardPill and GF.PillBare() and card:IsShown() or false, false)
+		GF.Pill(card, GF.cardPill and GF.PillBare() and card:IsShown() or false, GF.cardPillLit)
 		band:SetHeight(stripH + NAV_H)
 		local x0, x1, y0, y1 = Theme.BandCoords(width - 2, stripH + NAV_H, 30)
 		if barsBottom() then y0, y1 = y1, y0 end

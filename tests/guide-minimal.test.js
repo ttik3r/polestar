@@ -637,8 +637,8 @@ emit(out)` }).emitted;
 });
 
 // One quest, two kinds to kill (#6660): super compact shows the one in front of you; with All objectives
-// (ui.minimalGoals) every open one on its own bar, the current one lit; a finished one leaves.
-test('super compact with All objectives lists every open goal of the step, each on its bar', () => {
+// (ui.minimalGoals) every open one, all on one lit pill (the card's), none on its own; a finished one leaves.
+test('super compact with All objectives lists every open goal of the step on one pill', () => {
 	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -663,16 +663,20 @@ Polestar.Set("ui.shown", true)
 local GF = Polestar.UI.GuideFrame
 local function rows()
 	GF.Render(); GF.Layout(); stub.advance(1)
-	local t, lit, pills = {}, 0, 0
+	local t, lit, pills, rowsH = {}, 0, 0, 0
 	for _, r in ipairs(GF.rows) do
 		if r:IsShown() and r.psGoal then
 			t[#t + 1] = r.Text:GetText()
+			rowsH = rowsH + r:GetHeight()
 			local p = rawget(r, "psPill")
 			if p and p.rim.top:IsShown() then pills = pills + 1 end
-			if p and p.lit then lit = lit + 1 end
+			if p and p.rim.top:IsShown() and p.lit then lit = lit + 1 end
 		end
 	end
-	return { texts = t, lit = lit, pills = pills }
+	local card = GF.parts.card
+	local cp = rawget(card, "psPill")
+	return { texts = t, lit = lit, pills = pills, card = cp and cp.rim.top:IsShown() or false, cardLit = cp and cp.lit or false,
+		covers = card:GetHeight() + 0.5 >= rowsH }
 end
 local out = { full = rows() }
 Polestar.Set("ui.minimal", true)
@@ -692,7 +696,9 @@ emit(out)` }).emitted;
 	assert.equal(out.all.texts.length, 2, `All objectives: both kinds (${names(out.all)})`);
 	assert.match(names(out.all), /Young Wolf/);
 	assert.match(names(out.all), /Kobold Vermin/);
-	assert.deepEqual([out.all.pills, out.all.lit], [2, 1], 'each on its own ground, only the current one lit');
+	assert.deepEqual([out.all.pills, out.all.card, out.all.cardLit, out.all.covers], [0, true, true, true], 'one lit pill round both, none of their own');
+	assert.deepEqual([out.mini.pills, out.mini.lit, out.mini.card], [1, 1, false], 'one goal: its own lit pill');
+	assert.deepEqual([out.oneLeft.pills, out.oneLeft.lit, out.oneLeft.card], [1, 1, false], 'one left: back on its own pill');
 	assert.equal(out.oneLeft.texts.length, 1, `a finished kind leaves (${names(out.oneLeft)})`);
 	assert.match(names(out.oneLeft), /Young Wolf/);
 	assert.equal(out.back.texts.length, out.full.texts.length, 'out of super compact the setting does nothing');

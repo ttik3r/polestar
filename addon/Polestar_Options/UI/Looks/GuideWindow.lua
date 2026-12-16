@@ -567,7 +567,7 @@ local SPECS = {
 			help = L["In super compact the dim line under the goal (the quest it starts or is for, where its item drops, its drop chance, the guide's note) moves into the goal's tooltip, so the bar holds the goal alone. Warnings stay on the bar."],
 			search = "details, detail line, second line, sub line, subline, note, hover, tooltip, hide, clean, super compact" },
 		{ kind = "toggle", key = "ui.minimalGoals", label = L["All objectives"], new = "0.4.5",
-			help = L["In super compact every objective you can work on now shows, each on its own bar, for example both mobs of a quest that needs two kinds killed. Off, only the one in front of you."],
+			help = L["In super compact every objective you can work on now shows, together on the goal's bar, for example both mobs of a quest that needs two kinds killed. Off, only the one in front of you."],
 			search = "all objectives, every goal, all goals, multiple, several, both, kill, objectives, super compact" },
 		{ kind = "toggle", key = "ui.minimalPanels", label = L["Journey and While you're here on a bar"], new = "0.4.5",
 			help = L["In super compact the Journey and While you're here get the goal's background in your theme, so they read over the world. Off, they are plain text. The Transparent style draws no background."],
