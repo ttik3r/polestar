@@ -325,6 +325,34 @@ test('a row\'s Undo link stands after its (i), not on it', () => {
 	assert.equal(out.after, true, 'anchored after the (i)');
 });
 
+test('a row\'s Undo link keeps to its label\'s column: whole, its arrow, or in the gutter', () => {
+	const [out] = run(`
+		Polestar.UI.ShowOptions()
+		Polestar.Set("nav.upcomingPins", true)
+		O.Select("mappins", L["Pins"])
+		Polestar.Set("nav.stepFadeTo", 0.6)
+		O.ResetPage(O.page)
+		local w
+		for c, row in pairs(O.view.cache) do
+			if type(c) == "table" and c.key == "nav.stepFadeTo" then w = row end
+		end
+		local seen, over = {}, {}
+		for n = 1, 60 do
+			w.Label:SetText(string.rep("x", n))
+			W.LayoutCompact(w, w:GetWidth())
+			O.UndoAnchor(O.frame)
+			local b = w.UndoB
+			local _, rel, _, x = b:GetPoint(1)
+			if rel == w.Info then x = select(4, w.Info:GetPoint(1)) + w.Info:GetWidth() + 6 end
+			local kind = x < 0 and "gutter" or b.Label:IsShown() and "whole" or "arrow"
+			seen[kind] = true
+			if b:IsShown() and x >= 0 and x + b:GetWidth() > w.psLabelCol then over[#over + 1] = n end
+		end
+		emit({ seen = seen, over = table.concat(over, ",") })`);
+	assert.deepEqual(out.seen, { whole: true, arrow: true, gutter: true });
+	assert.equal(out.over, '', 'never past the label column into the control');
+});
+
 test('the current page keeps its footer and builds no ···', () => {
 	const [out] = run(`
 		Polestar.UI.ShowOptions("guide")
