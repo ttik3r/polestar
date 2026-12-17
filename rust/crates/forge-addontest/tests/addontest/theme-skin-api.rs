@@ -817,7 +817,7 @@ fn every_hook_of_the_example_skin_runs_on_its_live_surface_and_its_pieces_go_wit
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
-		addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skin_Example")],
+		addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins"), Addon::name("Polestar_Skin_Example")],
 		script: [
 			TEST_PACK,
 			TEST_SOURCE,
@@ -899,6 +899,20 @@ Polestar.Nav.GetRoute = function() return route, 1 end
 travel.Active, travel.Progress = function() return true end, function() return 25, 180 end
 Polestar.Fire("ROUTE_CHANGED", route)
 stub.advance(1)
+GF.Render(); GF.Layout()
+stub.advance(0.5)
+-- Super compact, its goals on pills (guidePill), under the Atlas layout (Polestar_Skins) with the Journey folded:
+-- its line paints a bar of the route (guideBar). Then Polestar's own layout and the window as before.
+Polestar.Set("nav.journeyOpen", false)
+Polestar.Set("ui.minimal", true)
+T.SetLayout("atlas")
+stub.advance(0.5)
+GF.Render(); GF.Layout()
+stub.advance(0.5)
+T.SetLayout(nil)
+Polestar.Set("ui.minimal", false)
+Polestar.Set("nav.journeyOpen", true)
+stub.advance(0.5)
 GF.Render(); GF.Layout()
 stub.advance(0.5)
 -- (and back, for what follows)

@@ -3365,8 +3365,9 @@ end
 -- 26 px or taller (a thin edge below, as the skins' window rule) wears opts.corner's corners (opts.cornerSize, 12)
 -- and opts.edgeH / opts.edgeV rails (opts.edge thick, 3), slim, on opts.grain tiled at opts.grainAlpha (0.30), in
 -- place of the rim; lit at full strength. -> the hook's answer: true while it draws the frame.
-local PILL_TC = { TOPLEFT = { 0, 1, 0, 1 }, TOPRIGHT = { 1, 0, 0, 1 }, BOTTOMLEFT = { 0, 1, 1, 0 }, BOTTOMRIGHT = { 1, 0, 1, 0 } }
-local PILL_SIDES = { "top", "bot", "left", "right" }
+-- PILL.tc: each corner's texcoords (the art is the top-left corner); PILL.sides: the rails.
+local PILL = { tc = { TOPLEFT = { 0, 1, 0, 1 }, TOPRIGHT = { 1, 0, 0, 1 }, BOTTOMLEFT = { 0, 1, 1, 0 }, BOTTOMRIGHT = { 1, 0, 1, 0 } },
+	sides = { "top", "bot", "left", "right" } }
 local function kitPillFrame(frame, info, o)
 	local own = skinStore(frame)
 	local set = own.pillFrame
@@ -3379,12 +3380,12 @@ local function kitPillFrame(frame, info, o)
 	end
 	if not set then
 		set = {}
-		for corner, tc in pairs(PILL_TC) do
+		for corner, tc in pairs(PILL.tc) do
 			local c = frame:CreateTexture(nil, "BORDER", nil, 6)
 			c:SetTexCoord(tc[1], tc[2], tc[3], tc[4])
 			set[corner] = c
 		end
-		for _, side in ipairs(PILL_SIDES) do set[side] = frame:CreateTexture(nil, "BORDER", nil, 5) end
+		for _, side in ipairs(PILL.sides) do set[side] = frame:CreateTexture(nil, "BORDER", nil, 5) end
 		set.bot:SetTexCoord(0, 1, 1, 0)
 		set.right:SetTexCoord(1, 0, 0, 1)
 		local g = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
@@ -3395,7 +3396,7 @@ local function kitPillFrame(frame, info, o)
 	end
 	local cs, et = o.cornerSize or 12, o.edge or 3
 	local a = info.lit and 1 or 0.7
-	for corner in pairs(PILL_TC) do
+	for corner in pairs(PILL.tc) do
 		local c = set[corner]
 		c:SetTexture(o.corner)
 		c:ClearAllPoints()
@@ -3425,7 +3426,7 @@ local function kitPillFrame(frame, info, o)
 	set.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, cs)
 	set.right:SetWidth(et)
 	local rails = o.edgeH ~= nil and o.edgeV ~= nil
-	for _, side in ipairs(PILL_SIDES) do
+	for _, side in ipairs(PILL.sides) do
 		set[side]:SetVertexColor(1, 1, 1, a)
 		set[side]:SetShown(rails)
 	end
@@ -3441,17 +3442,6 @@ local function kitPillFrame(frame, info, o)
 	return true
 end
 
--- kit.progressBar: a layout's thin progress bar (hooks.guideBar's info: track, fill, icon) as the skin's own
--- progress: the track in opts.groove ({ r, g, b, a }), the fill opts.fill's art (untinted), the glyph opts.glyph.
-local function kitProgressBar(info, o)
-	if info.track and o.groove then info.track:SetVertexColor(o.groove[1], o.groove[2], o.groove[3], o.groove[4] or 1) end
-	if info.fill and o.fill then
-		info.fill:SetTexture(o.fill)
-		info.fill:SetVertexColor(1, 1, 1, 1)
-	end
-	if info.icon and o.glyph then info.icon:SetVertexColor(o.glyph[1], o.glyph[2], o.glyph[3], 1) end
-end
-
 local KIT = {
 	fill = fill, hoverWash = hoverWash, hideBorder = hideBorder, store = skinStore,
 	-- (frame, from, to, layer, sub, orient): from is the top (vertical) or the left ("HORIZONTAL").
@@ -3462,7 +3452,17 @@ local KIT = {
 		hideAll(skinStore(f))
 	end,
 	glow = kitGlow, gameArt = kitGameArt, crossfade = kitCrossfade, tintArt = kitTintArt,
-	color = kitColor, pillFrame = kitPillFrame, progressBar = kitProgressBar,
+	color = kitColor, pillFrame = kitPillFrame,
+	-- kit.progressBar: a layout's thin progress bar (hooks.guideBar's info: track, fill, icon) as the skin's own
+	-- progress: the track in opts.groove ({ r, g, b, a }), the fill opts.fill's art (untinted), the glyph opts.glyph.
+	progressBar = function(info, o)
+		if info.track and o.groove then info.track:SetVertexColor(o.groove[1], o.groove[2], o.groove[3], o.groove[4] or 1) end
+		if info.fill and o.fill then
+			info.fill:SetTexture(o.fill)
+			info.fill:SetVertexColor(1, 1, 1, 1)
+		end
+		if info.icon and o.glyph then info.icon:SetVertexColor(o.glyph[1], o.glyph[2], o.glyph[3], 1) end
+	end,
 }
 Theme.SkinKit = KIT
 

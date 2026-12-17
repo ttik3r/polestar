@@ -331,5 +331,25 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		trackerPlace = Theme.HasCapability("surfaces.trackerPlace") and function(name, frame, width, height)
 			if name == "loot" then moonline(frame, "moon") end
 		end or nil,
+		-- Super compact's pills (a goal, the step's card, the step's header,
+		-- the Journey, While you're here) and the star's badge, each time one
+		-- is laid out: info.edge = { r, g, b } colours the house rim and
+		-- info.wide = true makes it 2 px. The live goal's rim in moonlight.
+		-- Newer hooks (0.5.1), offered only where Polestar has them.
+		guidePill = Theme.HasCapability("surfaces.guidePill") and function(frame, info)
+			if info.on and info.lit then
+				local r, g, b = Theme.Color("accent2")
+				info.edge, info.wide = { r, g, b }, true
+			end
+		end or nil,
+		-- A layout's thin progress bar (Atlas's folded Journey line), once
+		-- painted: info.track, info.fill (white, in the accent), info.icon (or
+		-- nil), info.frac. Restyled in place: the layout paints it again before
+		-- each call. The fill and the glyph in moonlight.
+		guideBar = Theme.HasCapability("surfaces.guideBar") and function(owner, info)
+			local r, g, b = Theme.Color("accent2")
+			info.fill:SetVertexColor(r, g, b)
+			if info.icon then info.icon:SetVertexColor(r, g, b) end
+		end or nil,
 	},
 }))
