@@ -1628,6 +1628,58 @@ emit(out)
 	);
 }
 
+// Overlay addons (DoesItDiePlus) hang invisible StatusBars on Blizzard's base
+// plate: a damage marker the bar's size and a clipping kill-icon window riding a
+// 10000 px bar. They are not a replacement plate: while Blizzard's bar shows the
+// icon stays on it, and a clipping frame never holds the icon (it would be cut
+// off), with or without a replacement plate.
+#[test]
+fn nameplate_icons_ignore_other_addons_overlay_bars_on_the_plate() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Polestar.Set("qol.nameplateIcons", true)
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", type = "monster", required = 10 } })
+stub.advance(0.3)
+local function frame(kind, parent, label, wd, ht)
+	local f = CreateFrame(kind, nil, parent)
+	f.label = label
+	if wd then f:SetSize(wd, ht) end
+	return f
+end
+local function blizzard(plate)
+	plate.label = "base"
+	plate.UnitFrame = frame("Frame", plate, "unitframe")
+	plate.UnitFrame.healthBar = frame("StatusBar", plate.UnitFrame, "blizzard bar", 120, 8)
+end
+local function overlays(plate)
+	frame("StatusBar", plate, "marker", 120, 8)
+	local window = frame("Frame", plate, "kill window", 16, 16)
+	window:SetClipsChildren(true)
+	frame("StatusBar", window, "kill bar", 10000, 16)
+end
+local function where(unit)
+	local f = Q.NameplateIcon(unit)
+	local point, rel, relPoint = f:GetPoint(1)
+	return point .. " " .. (rel.label or "?") .. " " .. relPoint .. " in " .. (f:GetParent().label or "?")
+end
+sq.addPlate("nameplate1", 6, false, function(plate) blizzard(plate); overlays(plate) end)
+sq.addPlate("nameplate2", 6, false, function(plate) -- an addon this code does not know
+	blizzard(plate)
+	plate.UnitFrame:Hide()
+	overlays(plate)
+	local holder = frame("Frame", plate, "generic")
+	frame("StatusBar", holder, "generic bar", 100, 18)
+end)
+stub.runTimers()
+emit({ where("nameplate1"), where("nameplate2") })
+"#,
+		"w.complete({ 783 })",
+	);
+	assert_eq!(out[0], json!(["RIGHT blizzard bar LEFT in base", "RIGHT generic bar LEFT in generic"]));
+}
+
 // #995: another addon's quest icon sits at the left end of the bar, on top of
 // ours; qol.nameplateIconSide moves the skull and its count right of the bar
 // (past Blizzard's level badge) or above the name, and a change moves the
