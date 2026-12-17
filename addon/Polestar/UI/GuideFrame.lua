@@ -4893,8 +4893,6 @@ GF.Part(function(GF)
 		-- Super compact (ui.minimal, placed and sized by GuideFrameLayout.lua placeMini): no bars, so the window's menu
 		-- sits behind Polestar's star (in the accent), on a step a small badge over the card's corner on its disc (Ring,
 		-- Disc). In compact and super compact the window itself moves the window too: a press and drag anywhere on it.
-		-- The ring stands under the card (a frame at the body's level): the goal's pill covers its arc inside the pill,
-		-- the disc the pill's rim inside the disc, so badge and pill share one outline.
 		local mini = CreateFrame("Frame", nil, F)
 		mini:SetAllPoints(F)
 		mini:SetFrameLevel(F:GetFrameLevel() + 10)
@@ -4902,12 +4900,9 @@ GF.Part(function(GF)
 		W.SetIconState(mini.Menu, true)
 		mini.Menu.Icon:SetSize(20, 20)
 		if W.SeasonalHat then mini.Menu.Hat = W.SeasonalHat(mini.Menu, mini.Menu.Icon, 20) end
-		local under = CreateFrame("Frame", nil, mini)
-		under:SetAllPoints(mini.Menu)
-		under:SetFrameLevel(F:GetFrameLevel() + 1)
-		local ring = under:CreateTexture(nil, "ARTWORK")
+		local ring = mini.Menu:CreateTexture(nil, "BACKGROUND", nil, 1)
 		ring:SetTexture(Theme.Media("disc-32"))
-		ring:SetAllPoints(under)
+		ring:SetAllPoints(mini.Menu)
 		ring:Hide()
 		local disc = mini.Menu:CreateTexture(nil, "BACKGROUND", nil, 2)
 		disc:SetTexture(Theme.Media("disc-32"))

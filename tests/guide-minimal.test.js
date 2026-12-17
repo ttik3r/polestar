@@ -501,10 +501,9 @@ local function pills()
 	local m = GF.Metrics()
 	local checkX = select(4, r.Check:GetPoint(1))
 	local checkLeft = F:GetWidth() + checkX - m.check
-	-- The badge: on the Pill bar a disc in the theme's ground ringed in the accent, the ring under the card (the goal's
-	-- pill covers its arc inside the pill); off it the star alone. Its glyph small.
+	-- The badge: a disc in the theme's ground ringed in the accent, its glyph small.
 	local b = GF.mini.Menu
-	local badgeDrawn = tostring(b.Ring:IsShown()) .. "/" .. tostring(b.Disc:IsShown())
+	local badgeDrawn = b.Ring:IsShown() and b.Disc:IsShown()
 	r.Alt:Show()
 	GF.Layout()
 	local alt, _, _, altX = r.Alt:GetPoint(1)
@@ -550,7 +549,7 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([pill.tickEdge, pill.fullW], [true, true], 'the tick box at the right edge, the goal full width');
 	for (const g of [slim, pill]) assert.ok(g.menuAtCorner >= 0 && g.menuAtCorner <= 3, `the star on the card's corner, at most 3 px in (${g.menuAtCorner})`);
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
-	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], ['false/false', 'true/true', 19], 'the star on its ringed disc on the Pill bar, floating alone off it');
+	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 19], 'the star on its disc on both bars');
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
 	assert.deepEqual([slim.drawn, pill.drawn], [0, 0], 'no hairline by the star on either bar');
 	for (const [bar, g] of [['slim', slim], ['pill', pill]]) {

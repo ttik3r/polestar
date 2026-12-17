@@ -819,11 +819,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- Super compact (ui.minimal): the menu button (Polestar's star); on a step, a small badge over the card's top-left
-	-- corner (GF.StarInRow): on the Pill bar on a disc of the pill's ground ringed in the accent or the skin's metal,
-	-- the ring under the pill (one outline with it); off it the star alone, floating on the corner; none on
-	-- Transparent. With no step card (no guide, the guide's end, the step list) it stands full size in a row of its
-	-- own over the body (gearRow), clear of a banner's × and the list. miniRoom: its room off the card's width (0, and
-	-- hidden, out of the mode); placeMini places it once the card stands.
+	-- corner (GF.StarInRow), on a disc of the pill's ground ringed in the accent (none on Transparent). With no step
+	-- card (no guide, the guide's end, the step list) it stands full size in a row of its own over the body (gearRow),
+	-- clear of a banner's × and the list. miniRoom: its room off the card's width (0, and hidden, out of the mode);
+	-- placeMini places it once the card stands.
 	local function miniRoom(on)
 		local m = GF.mini
 		if not on then
@@ -845,7 +844,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Icon:SetSize(glyph, glyph)
 			if W.SeasonalHat then b.Hat = W.SeasonalHat(b, b.Icon, glyph, rawget(b, "Hat")) end
 		end
-		local ground = badge and not GF.Transparent() and GF.PillRound()
+		local ground = badge and not GF.Transparent()
 		-- The skin's say on the badge (GF.PillDress): its ring's colour and width, or a ring of its own.
 		local edge, drawn, rim
 		if ground or rawget(b, "psPillInfo") then edge, drawn, rim = GF.PillDress(b, ground, false, true, size, true) end
