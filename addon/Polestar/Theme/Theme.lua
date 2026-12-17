@@ -3360,6 +3360,98 @@ local function kitTintArt(f, o)
 	if d.kitFill and d.bg then each(d.bg, 0) end
 end
 
+-- kit.pillFrame: a skin's guidePill answer from its window frame's art (hooks.guidePill, UI/GuideFramePill.lua).
+-- The rim and the star's badge ring 2 px of opts.metal ({ r, g, b }). Off the Pill bar (info.round false) a pill
+-- 26 px or taller (a thin edge below, as the skins' window rule) wears opts.corner's corners (opts.cornerSize, 12)
+-- and opts.edgeH / opts.edgeV rails (opts.edge thick, 3), slim, on opts.grain tiled at opts.grainAlpha (0.30), in
+-- place of the rim; lit at full strength. -> the hook's answer: true while it draws the frame.
+local PILL_TC = { TOPLEFT = { 0, 1, 0, 1 }, TOPRIGHT = { 1, 0, 0, 1 }, BOTTOMLEFT = { 0, 1, 1, 0 }, BOTTOMRIGHT = { 1, 0, 1, 0 } }
+local PILL_SIDES = { "top", "bot", "left", "right" }
+local function kitPillFrame(frame, info, o)
+	local own = skinStore(frame)
+	local set = own.pillFrame
+	info.edge, info.wide = o.metal, true
+	if not info.on or info.badge or info.round or (tonumber(info.height) or 0) < 26 or not o.corner then
+		if set then
+			for _, t in pairs(set) do t:Hide() end
+		end
+		return false
+	end
+	if not set then
+		set = {}
+		for corner, tc in pairs(PILL_TC) do
+			local c = frame:CreateTexture(nil, "BORDER", nil, 6)
+			c:SetTexCoord(tc[1], tc[2], tc[3], tc[4])
+			set[corner] = c
+		end
+		for _, side in ipairs(PILL_SIDES) do set[side] = frame:CreateTexture(nil, "BORDER", nil, 5) end
+		set.bot:SetTexCoord(0, 1, 1, 0)
+		set.right:SetTexCoord(1, 0, 0, 1)
+		local g = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
+		if g.SetHorizTile then g:SetHorizTile(true) end
+		if g.SetVertTile then g:SetVertTile(true) end
+		set.grain = g
+		own.pillFrame = set
+	end
+	local cs, et = o.cornerSize or 12, o.edge or 3
+	local a = info.lit and 1 or 0.7
+	for corner in pairs(PILL_TC) do
+		local c = set[corner]
+		c:SetTexture(o.corner)
+		c:ClearAllPoints()
+		c:SetPoint(corner, frame, corner, 0, 0)
+		c:SetSize(cs, cs)
+		c:SetVertexColor(1, 1, 1, a)
+		c:Show()
+	end
+	set.top:SetTexture(o.edgeH)
+	set.bot:SetTexture(o.edgeH)
+	set.left:SetTexture(o.edgeV)
+	set.right:SetTexture(o.edgeV)
+	set.top:ClearAllPoints()
+	set.top:SetPoint("TOPLEFT", frame, "TOPLEFT", cs, 0)
+	set.top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -cs, 0)
+	set.top:SetHeight(et)
+	set.bot:ClearAllPoints()
+	set.bot:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", cs, 0)
+	set.bot:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -cs, 0)
+	set.bot:SetHeight(et)
+	set.left:ClearAllPoints()
+	set.left:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -cs)
+	set.left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, cs)
+	set.left:SetWidth(et)
+	set.right:ClearAllPoints()
+	set.right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, -cs)
+	set.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, cs)
+	set.right:SetWidth(et)
+	local rails = o.edgeH ~= nil and o.edgeV ~= nil
+	for _, side in ipairs(PILL_SIDES) do
+		set[side]:SetVertexColor(1, 1, 1, a)
+		set[side]:SetShown(rails)
+	end
+	local g = set.grain
+	if o.grain then
+		g:SetTexture(o.grain, "REPEAT", "REPEAT")
+		g:ClearAllPoints()
+		g:SetPoint("TOPLEFT", frame, "TOPLEFT", et, -et)
+		g:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -et, et)
+		g:SetVertexColor(1, 1, 1, (o.grainAlpha or 0.30) * math.min(1, Theme.GroundAlpha()))
+	end
+	g:SetShown(o.grain ~= nil)
+	return true
+end
+
+-- kit.progressBar: a layout's thin progress bar (hooks.guideBar's info: track, fill, icon) as the skin's own
+-- progress: the track in opts.groove ({ r, g, b, a }), the fill opts.fill's art (untinted), the glyph opts.glyph.
+local function kitProgressBar(info, o)
+	if info.track and o.groove then info.track:SetVertexColor(o.groove[1], o.groove[2], o.groove[3], o.groove[4] or 1) end
+	if info.fill and o.fill then
+		info.fill:SetTexture(o.fill)
+		info.fill:SetVertexColor(1, 1, 1, 1)
+	end
+	if info.icon and o.glyph then info.icon:SetVertexColor(o.glyph[1], o.glyph[2], o.glyph[3], 1) end
+end
+
 local KIT = {
 	fill = fill, hoverWash = hoverWash, hideBorder = hideBorder, store = skinStore,
 	-- (frame, from, to, layer, sub, orient): from is the top (vertical) or the left ("HORIZONTAL").
@@ -3370,7 +3462,7 @@ local KIT = {
 		hideAll(skinStore(f))
 	end,
 	glow = kitGlow, gameArt = kitGameArt, crossfade = kitCrossfade, tintArt = kitTintArt,
-	color = kitColor,
+	color = kitColor, pillFrame = kitPillFrame, progressBar = kitProgressBar,
 }
 Theme.SkinKit = KIT
 

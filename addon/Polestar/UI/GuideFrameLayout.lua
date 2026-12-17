@@ -819,10 +819,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- Super compact (ui.minimal): the menu button (Polestar's star); on a step, a small badge over the card's top-left
-	-- corner (GF.StarInRow), on a disc of the pill's ground ringed in the accent (none on Transparent). With no step
-	-- card (no guide, the guide's end, the step list) it stands full size in a row of its own over the body (gearRow),
-	-- clear of a banner's × and the list. miniRoom: its room off the card's width (0, and hidden, out of the mode);
-	-- placeMini places it once the card stands.
+	-- corner (GF.StarInRow): on the Pill bar on a disc of the pill's ground ringed in the accent or the skin's metal,
+	-- the ring under the pill (one outline with it); off it the star alone, floating on the corner; none on
+	-- Transparent. With no step card (no guide, the guide's end, the step list) it stands full size in a row of its
+	-- own over the body (gearRow), clear of a banner's × and the list. miniRoom: its room off the card's width (0, and
+	-- hidden, out of the mode); placeMini places it once the card stands.
 	local function miniRoom(on)
 		local m = GF.mini
 		if not on then
@@ -844,7 +845,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Icon:SetSize(glyph, glyph)
 			if W.SeasonalHat then b.Hat = W.SeasonalHat(b, b.Icon, glyph, rawget(b, "Hat")) end
 		end
-		local ground = badge and not GF.Transparent()
+		local ground = badge and not GF.Transparent() and GF.PillRound()
 		-- The skin's say on the badge (GF.PillDress): its ring's colour and width, or a ring of its own.
 		local edge, drawn, rim
 		if ground or rawget(b, "psPillInfo") then edge, drawn, rim = GF.PillDress(b, ground, false, true, size, true) end
@@ -1034,16 +1035,18 @@ ns.UI.GuideFrame.Part(function(GF)
 			if k == "here" and GF.here:IsShown() then return place("here", GF.here, at, GF.LayoutHere(width), width) end
 			return at
 		end
-		-- Every part stands PILL_GAP off the goal and the part beyond it, as two goals' pills do (plain text too:
-		-- flush, it crowds the goal's ground): over the goal the gap follows them, under it it comes first. The
-		-- Transparent style draws no ground: its lines sit flush.
+		-- The parts stand PILL_GAP off the goal, as two goals' pills do (plain text flush crowds the goal's ground),
+		-- and flush with each other (Jandro: a gap between While you're here and the Journey looked odd): under the
+		-- goal the gap goes before the first part shown (put's `below`, until one stands), over it after the last
+		-- line. The Transparent style draws no ground: its lines sit flush.
+		local gap = not GF.Transparent() and GF.PILL_GAP or 0
 		local function put(k, at, below)
-			local gap = not GF.Transparent() and GF.PILL_GAP or 0
-			if gap == 0 then return putPart(k, at) end
-			local from = below and at + gap or at
+			if not below then return putPart(k, at) end
+			local from = at + gap
 			local to = putPart(k, from)
 			if to == from then return at end
-			return below and to or to + gap
+			gap = 0
+			return to
 		end
 		fit.n = 0
 		local content = 0
@@ -1068,6 +1071,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = stack(list, y, UI.StepList.Layout(width, min(kept, limit) - outer - y))
 			end
 		elseif state == "steps" then
+			local over0 = y
 			for _, k in ipairs(over) do y = put(k, y) end
 			local cx = inset("card")
 			card:SetWidth(width - cx - room)
@@ -1080,8 +1084,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = stack(f, y, f:GetHeight())
 				if cx > 0 then f:SetPoint("TOPLEFT", body, "TOPLEFT", cx, -(y - f:GetHeight())) end
 			end
-			-- The lifted lines are plain text too: a pill gap off the goal's ground.
-			if lifted.n > 0 and not GF.Transparent() then y = y + GF.PILL_GAP end
+			-- The parts and lifted lines over the goal: a pill gap off its ground.
+			if y > over0 then y = y + gap end
 			fit.top = y
 			-- The card animates its own offset; keep its anchor's base in step.
 			if Anim.IsRunning(card, "offset") then

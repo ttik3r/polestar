@@ -93,6 +93,18 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			if here.psRing then here.psRing:SetShown(plain) end
 		end
+		-- The skin's metal (its guidePill edge, GF.PillDress) on the ring and the rows' glyphs in super compact, as on
+		-- the goal's rim and the badge; else their dim colours.
+		local metal = plain and GF.PillDress(here, false, false, GF.PillRound(), 0) or nil
+		local function tint(t, token)
+			if metal then
+				W.Uncolor(t)
+				t:SetVertexColor(metal[1], metal[2], metal[3], 1)
+			else
+				W.Color(t, token)
+			end
+		end
+		if here.psRing then tint(here.psRing, "textMuted") end
 		here.Label:ClearAllPoints()
 		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", plain and TEXT_X or PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
@@ -107,6 +119,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				local closeW = r.Close:GetWidth()
 				local right = PAD - 4 + closeW + 4 + floor(r.Dist:GetStringWidth() + 1) + 8
 				r.Icon:ClearAllPoints()
+				tint(r.Icon, "textDim")
 				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -16)
 				r.Close:ClearAllPoints()
 				r.Close:SetPoint("CENTER", r, "TOPRIGHT", -(PAD - 4 + closeW / 2), -16)

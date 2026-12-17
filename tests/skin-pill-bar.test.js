@@ -95,11 +95,35 @@ test('the Pill bar keeps its pill shape and its own ground in every skin, with n
 	assert.ok(list(out.slim.chrome).length > list(base.standard.chrome).length, "off the Pill bar the skin's own live-goal dress stays (Celestial)");
 });
 
-// The top three looks dress super compact like their window (hooks.guidePill): a 2 px rim of their metal and the
+// The looks built on window frame art (Celestial, Obsidian, Folio, the Polestar Looks and the class looks) and their
+// metal (Theme.SkinKit.pillFrame's opts.metal).
+const METAL = {
+	celestial: '0.76 0.60 0.32',
+	obsidian: '0.68 0.74 0.84',
+	folio: '0.74 0.56 0.28',
+	ember: '0.74 0.50 0.30',
+	forest: '0.56 0.44 0.28',
+	halo_craft: '0.76 0.62 0.34',
+	class_hunter: '0.58 0.46 0.30',
+	class_mage: '0.48 0.56 0.74',
+	mocha: '0.66 0.64 0.80',
+	nord: '0.56 0.66 0.76',
+	class_paladin: '0.76 0.66 0.42',
+	class_priest: '0.74 0.72 0.68',
+	class_rogue: '0.48 0.48 0.54',
+	rose_pine: '0.74 0.54 0.50',
+	class_shaman: '0.52 0.44 0.34',
+	tactical: '0.62 0.66 0.74',
+	class_warlock: '0.54 0.44 0.62',
+	class_warrior: '0.56 0.46 0.38'
+};
+
+// Those looks dress super compact like their window (hooks.guidePill): a 2 px rim of their metal and the
 // star's badge ringed the same. The Pill bar keeps its round rim; off it, a tall pill (All objectives' card) wears
 // the window frame's corners and rails in place of the rim, on a touch of its grain. Polestar's own keeps the house
 // 1 px rim and accent. The Transparent style and a switch to a look without the hook take the frame off and give
 // the rim back.
+const lua = ids => '{ ' + [...ids, 'polestar'].map(i => `"${i}"`).join(', ') + ' }';
 const DRESS = `
 local w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -150,7 +174,7 @@ local function snap()
 		disc = disc or 0, row = row and { h = row:GetHeight(), rim = rp.rim.top:IsShown(), right = rgb(rp.rim.c.TOPRIGHT), corners = corners(row) } or false }
 end
 local out = {}
-for _, id in ipairs({ "celestial", "obsidian", "folio", "polestar" }) do
+for _, id in ipairs(${lua(Object.keys(METAL))}) do
 	Polestar.Set("ui.minimal", false)
 	Polestar.Set("ui.style", "standard")
 	Polestar.Set("ui.skin", id)
@@ -181,10 +205,9 @@ out.left = snap()
 emit(out)
 `;
 
-test('Celestial, Obsidian and Folio dress the super compact pills and badge like their window', () => {
+test('the looks on window frame art dress the super compact pills and badge like their window', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script: DRESS }).emitted.at(-1);
-	const metal = { celestial: '0.76 0.60 0.32', obsidian: '0.68 0.74 0.84', folio: '0.74 0.56 0.28' };
-	for (const [id, rgb] of Object.entries(metal)) {
+	for (const [id, rgb] of Object.entries(METAL)) {
 		const o = out[id];
 		assert.ok(o.pill.cardH >= 26, `${id}: All objectives' card is a tall pill (${o.pill.cardH})`);
 		assert.deepEqual([o.pill.cardRound, o.pill.cardRim, o.pill.cardCorners, o.pill.cardRight, o.pill.cardInset], [true, true, 0, rgb, 2],
@@ -206,4 +229,38 @@ test('Celestial, Obsidian and Folio dress the super compact pills and badge like
 	assert.equal(own.one.row.right, own.muted, "Polestar's own: the rim fades to the muted text colour");
 	assert.deepEqual([out.transparent.cardGround, out.transparent.cardRim, out.transparent.cardCorners, out.transparent.ring], [false, false, 0, 'hidden'], 'Transparent: no ground, rim, frame or ring');
 	assert.deepEqual([out.left.cardRim, out.left.cardCorners], [true, 0], 'leaving Celestial takes its frame off and gives the rim back');
+});
+
+// A goal's pill holds its text GF.PILL_PAD (2 px) further off each rim than a plain row (Jandro: with Hide details
+// the one-line pill was too tight), on either bar, at the same wrap; back in the window, the plain row again.
+test('a goal on its pill has 2 px more room over and under its text than a plain row', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script: DRESS.split('local function rgb')[0] + `
+local function goal()
+	GF.Render(); GF.Layout(); stub.advance(1); GF.Layout()
+	for _, r in ipairs(GF.rows) do
+		if r:IsShown() and r.psGoal then
+			local _, _, _, _, y = r.Text:GetPoint(1)
+			local pp = rawget(r, "psPill")
+			return { h = r:GetHeight(), y = y, lines = r.Text:GetNumLines(), pill = pp and pp.ground.top:IsShown() or false }
+		end
+	end
+end
+Polestar.Set("ui.skin", "polestar")
+Polestar.Set("ui.compact", true)
+local out = { compact = goal() }
+Polestar.Set("ui.minimal", true)
+Polestar.Set("ui.minimalDetailTip", true)
+Polestar.Set("ui.minimalPill", true)
+out.pill = goal()
+Polestar.Set("ui.minimalPill", false)
+out.slim = goal()
+Polestar.Set("ui.minimal", false)
+out.back = goal()
+emit(out)
+` }).emitted.at(-1);
+	const { compact, pill, slim, back } = out;
+	for (const [name, o] of [['Pill bar', pill], ['slim bar', slim]]) {
+		assert.deepEqual([o.pill, o.lines, o.h, o.y], [true, compact.lines, compact.h + 4, compact.y - 2], `${name}: the pill 4 px taller, its text 2 px lower`);
+	}
+	assert.deepEqual([back.pill, back.h, back.y], [false, compact.h, compact.y], 'back in the window: the plain row');
 });

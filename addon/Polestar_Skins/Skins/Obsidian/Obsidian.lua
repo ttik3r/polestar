@@ -819,89 +819,14 @@ local function syncGuideWindow(parts)
 	end
 end
 
--- Super compact's pills (hooks.guidePill): the rim 2 px of titanium, and the star's badge ringed the same, so it
--- sits on the rim like a clasp. Off the Pill bar (square corners) a pill 26 px or taller wears the window frame's
--- titanium corners and rails, slim, on a touch of its slate grain, in place of the rim (under 26 px the frame's own rule is
--- a thin edge alone); the Pill bar keeps its round rim. Lit (the live goal) at full strength.
-local PILL_METAL = { 0.68, 0.74, 0.84 }
-local PILL_CORNER, PILL_EDGE = 12, 3
-local function pillTrim(frame, info)
-	local own = Theme.SkinKit.store(frame)
-	local set = own.pillTrim
-	info.edge, info.wide = PILL_METAL, true
-	if not info.on or info.badge or info.round or (tonumber(info.height) or 0) < 26 then
-		if set then
-			for _, t in pairs(set) do t:Hide() end
-		end
-		return false
-	end
-	if not set then
-		set = {}
-		for corner, tc in pairs(CORNER_TC) do
-			local c = frame:CreateTexture(nil, "BORDER", nil, 6)
-			c:SetTexture(CHROME .. "corner")
-			c:SetTexCoord(tc[1], tc[2], tc[3], tc[4])
-			set[corner] = c
-		end
-		for _, side in ipairs({ "top", "bot", "left", "right" }) do
-			local t = frame:CreateTexture(nil, "BORDER", nil, 5)
-			t:SetTexture(CHROME .. ((side == "top" or side == "bot") and "edge-h" or "edge-v"))
-			set[side] = t
-		end
-		set.bot:SetTexCoord(0, 1, 1, 0)
-		set.right:SetTexCoord(1, 0, 0, 1)
-		local g = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
-		g:SetTexture(CHROME .. "slate-tile", "REPEAT", "REPEAT")
-		if g.SetHorizTile then g:SetHorizTile(true) end
-		if g.SetVertTile then g:SetVertTile(true) end
-		set.grain = g
-		own.pillTrim = set
-	end
-	local cs, et = PILL_CORNER, PILL_EDGE
-	local a = info.lit and 1 or 0.7
-	for corner in pairs(CORNER_TC) do
-		local c = set[corner]
-		c:ClearAllPoints()
-		c:SetPoint(corner, frame, corner, 0, 0)
-		c:SetSize(cs, cs)
-		c:SetVertexColor(1, 1, 1, a)
-	end
-	set.top:ClearAllPoints()
-	set.top:SetPoint("TOPLEFT", frame, "TOPLEFT", cs, 0)
-	set.top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -cs, 0)
-	set.top:SetHeight(et)
-	set.bot:ClearAllPoints()
-	set.bot:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", cs, 0)
-	set.bot:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -cs, 0)
-	set.bot:SetHeight(et)
-	set.left:ClearAllPoints()
-	set.left:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -cs)
-	set.left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, cs)
-	set.left:SetWidth(et)
-	set.right:ClearAllPoints()
-	set.right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, -cs)
-	set.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, cs)
-	set.right:SetWidth(et)
-	for _, side in ipairs({ "top", "bot", "left", "right" }) do set[side]:SetVertexColor(1, 1, 1, a) end
-	local g = set.grain
-	g:ClearAllPoints()
-	g:SetPoint("TOPLEFT", frame, "TOPLEFT", et, -et)
-	g:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -et, et)
-	g:SetVertexColor(1, 1, 1, 0.22 * min(1, Theme.GroundAlpha()))
-	for _, t in pairs(set) do t:Show() end
-	return true
-end
-
--- A layout's thin progress bar (hooks.guideBar: Atlas's folded Journey line) as the window's own progress: the
--- titanium groove, the window's fill and a gilt glyph.
-local function barTrim(owner, info)
-	if info.track then info.track:SetVertexColor(0.68, 0.74, 0.84, 0.34) end
-	if info.fill then
-		info.fill:SetTexture(CHROME .. "bar-fill")
-		info.fill:SetVertexColor(1, 1, 1, 1)
-	end
-	if info.icon then info.icon:SetVertexColor(0.94, 0.80, 0.44, 1) end
-end
+-- Super compact's pills and Atlas's folded Journey bar as the window (Theme.SkinKit.pillFrame, kit.progressBar):
+-- the rim and the star's badge ring 2 px of titanium; off the Pill bar a pill 26 px or taller wears the frame's
+-- corners and rails, slim, on a touch of its grain; the bar is the window's progress, the glyph in its metal.
+local PILL = { metal = { 0.68, 0.74, 0.84 }, corner = CHROME .. "corner", edgeH = CHROME .. "edge-h", edgeV = CHROME .. "edge-v",
+	grain = CHROME .. "slate-tile", grainAlpha = 0.22 }
+local BAR = { groove = { 0.68, 0.74, 0.84, 0.34 }, fill = CHROME .. "bar-fill", glyph = { 0.94, 0.80, 0.44 } }
+local function pillTrim(frame, info) return Theme.SkinKit.pillFrame(frame, info, PILL) end
+local function barTrim(_, info) Theme.SkinKit.progressBar(info, BAR) end
 
 local HOOKS = {
 	guidePill = pillTrim,

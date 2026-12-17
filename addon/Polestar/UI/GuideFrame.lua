@@ -1424,9 +1424,11 @@ GF.Part(function(GF)
 
 	-- Measure a row at a width; returns its height.
 	local function measureRow(r, width)
-		-- The pill bar (r.psPillIcon, GuideFrameLayout): the glyph on the pill's middle, not its first line; back on
-		-- the first line when it goes. Super compact (r.psCheckMid, either bar): the tick box on the row's middle too.
+		-- The pill bar (r.psPillIcon, GuideFrameLayout): the glyph on the pill's middle, not its first line, and
+		-- PILL_PAD more room over and under the text, so it clears the rims; all back when it goes. Super compact
+		-- (r.psCheckMid, either bar): the tick box on the row's middle too.
 		local mid = r.psPillIcon
+		local pad = mid and GF.PILL_PAD or 0
 		if mid or r.psPillMid then
 			r.Icon:ClearAllPoints()
 			if mid then
@@ -1434,6 +1436,7 @@ GF.Part(function(GF)
 			else
 				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
 			end
+			r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X, -4 - ROW_PAD - pad)
 			r.psPillMid = mid
 		end
 		local checkMid = mid or r.psCheckMid
@@ -1527,7 +1530,7 @@ GF.Part(function(GF)
 			r.Sub:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3 - (above == r.Text and extra or 0))
 			h = h + 3 + r.Sub:GetStringHeight()
 		end
-		return max(ROW_MIN, floor(h + 6 + ROW_PAD * 2 + 0.5))
+		return max(ROW_MIN, floor(h + 6 + ROW_PAD * 2 + 0.5)) + pad * 2
 	end
 
 	---------------------------------------------------------------------------
@@ -4890,6 +4893,8 @@ GF.Part(function(GF)
 		-- Super compact (ui.minimal, placed and sized by GuideFrameLayout.lua placeMini): no bars, so the window's menu
 		-- sits behind Polestar's star (in the accent), on a step a small badge over the card's corner on its disc (Ring,
 		-- Disc). In compact and super compact the window itself moves the window too: a press and drag anywhere on it.
+		-- The ring stands under the card (a frame at the body's level): the goal's pill covers its arc inside the pill,
+		-- the disc the pill's rim inside the disc, so badge and pill share one outline.
 		local mini = CreateFrame("Frame", nil, F)
 		mini:SetAllPoints(F)
 		mini:SetFrameLevel(F:GetFrameLevel() + 10)
@@ -4897,9 +4902,12 @@ GF.Part(function(GF)
 		W.SetIconState(mini.Menu, true)
 		mini.Menu.Icon:SetSize(20, 20)
 		if W.SeasonalHat then mini.Menu.Hat = W.SeasonalHat(mini.Menu, mini.Menu.Icon, 20) end
-		local ring = mini.Menu:CreateTexture(nil, "BACKGROUND", nil, 1)
+		local under = CreateFrame("Frame", nil, mini)
+		under:SetAllPoints(mini.Menu)
+		under:SetFrameLevel(F:GetFrameLevel() + 1)
+		local ring = under:CreateTexture(nil, "ARTWORK")
 		ring:SetTexture(Theme.Media("disc-32"))
-		ring:SetAllPoints(mini.Menu)
+		ring:SetAllPoints(under)
 		ring:Hide()
 		local disc = mini.Menu:CreateTexture(nil, "BACKGROUND", nil, 2)
 		disc:SetTexture(Theme.Media("disc-32"))

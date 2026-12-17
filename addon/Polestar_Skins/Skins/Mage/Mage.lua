@@ -667,7 +667,18 @@ local function syncGuideWindow(parts)
 	end
 end
 
+-- Super compact's pills and Atlas's folded Journey bar as the window (Theme.SkinKit.pillFrame, kit.progressBar):
+-- the rim and the star's badge ring 2 px of sapphire steel; off the Pill bar a pill 26 px or taller wears the frame's
+-- corners and rails, slim, on a touch of its grain; the bar is the window's progress, the glyph in its metal.
+local PILL = { metal = { 0.48, 0.56, 0.74 }, corner = CHROME .. "corner", edgeH = CHROME .. "edge-h", edgeV = CHROME .. "edge-v",
+	grain = CHROME .. "slate-tile", grainAlpha = 0.3 }
+local BAR = { groove = { 0.48, 0.56, 0.74, 0.44 }, fill = CHROME .. "bar-fill", glyph = { 0.48, 0.72, 0.96 } }
+local function pillTrim(frame, info) return Theme.SkinKit.pillFrame(frame, info, PILL) end
+local function barTrim(_, info) Theme.SkinKit.progressBar(info, BAR) end
+
 local HOOKS = {
+	guidePill = pillTrim,
+	guideBar = barTrim,
 	guideTitle = function(nav, parts)
 		local own = Theme.SkinKit.store(nav)
 		if isTransparent() or isAtlas() then

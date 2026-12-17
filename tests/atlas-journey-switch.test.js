@@ -162,7 +162,10 @@ test('Atlas keeps progress at the visible foot through Journey and XP changes', 
 // The folded Journey line's bar and glyph are handed to the skin (hooks.guideBar): Celestial, Obsidian and Folio
 // give it their progress bar (fill art, metal groove, metal glyph), in the window and in super compact; a skin
 // without the hook keeps Atlas's accent bar, and a switch back to one repaints it so.
-test('Atlas hands the folded Journey bar to the skin: Celestial, Obsidian and Folio dress it as their progress', () => {
+// The looks on window frame art: their progress bar's fill art and the glyph's metal (Theme.SkinKit.progressBar).
+const BAR_LOOK = {celestial: ['bar-gold','0.96 0.78 0.36'], obsidian: ['bar-fill','0.94 0.80 0.44'], folio: ['bar-fill','0.94 0.74 0.32'], ember: ['bar-fill','0.86 0.58 0.30'], forest: ['bar-fill','0.48 0.82 0.48'], halo_craft: ['bar-fill','0.96 0.80 0.42'], class_hunter: ['bar-fill','0.78 0.68 0.38'], class_mage: ['bar-fill','0.48 0.72 0.96'], mocha: ['bar-fill','0.72 0.75 0.98'], nord: ['bar-fill','0.54 0.76 0.82'], class_paladin: ['bar-fill','0.90 0.78 0.48'], class_priest: ['bar-fill','0.88 0.83 0.66'], class_rogue: ['bar-fill','0.86 0.70 0.36'], rose_pine: ['bar-fill','0.90 0.66 0.64'], class_shaman: ['bar-fill','0.38 0.74 0.78'], tactical: ['bar-fill','0.96 0.77 0.28'], class_warlock: ['bar-fill','0.72 0.54 0.88'], class_warrior: ['bar-fill','0.84 0.56 0.36']};
+
+test('Atlas hands the folded Journey bar to the skin: the looks on window frame art dress it as their progress', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', 'stub_ui.lua'],
 		addons: ['Polestar', 'Polestar_Skins'],
@@ -195,7 +198,7 @@ test('Atlas hands the folded Journey bar to the skin: Celestial, Obsidian and Fo
 					icon = icon and rgb(icon) or false }
 			end
 			local res = {}
-			for _, id in ipairs({ "celestial", "obsidian", "folio", "polestar" }) do
+			for _, id in ipairs({ ${Object.keys(BAR_LOOK).map(i => `"${i}"`).join(', ')}, "polestar" }) do
 				Polestar.Set("ui.minimal", false)
 				Polestar.Set("ui.skin", id)
 				stub.advance(0.3)
@@ -205,8 +208,7 @@ test('Atlas hands the folded Journey bar to the skin: Celestial, Obsidian and Fo
 			end
 			emit(res)`,
 	}).emitted;
-	const want = { celestial: ['bar-gold', '0.96 0.78 0.36'], obsidian: ['bar-fill', '0.94 0.80 0.44'], folio: ['bar-fill', '0.94 0.74 0.32'] };
-	for (const [id, [art, glyph]] of Object.entries(want)) {
+	for (const [id, [art, glyph]] of Object.entries(BAR_LOOK)) {
 		for (const where of ['win', 'mini']) {
 			const o = out[id][where];
 			assert.equal(o.label, 'Walk to pier', `${id} ${where}: the folded line`);

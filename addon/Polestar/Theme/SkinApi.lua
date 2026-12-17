@@ -111,7 +111,7 @@ for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontS
 	"media.bandStars", "media.medallion", "arrow.style", "mapIcons", "events", "preview", "preset", "lightSchemes", "guideParts",
 	-- Skin API 2
 	"variants", "resolve", "shadow", "artTint", "media.dart", "media.arrow3d", "media.arrowParticle", "arrowFx", "tokens.accent2", "tokens.glow", "tokens.pins",
-	"kit.glow", "kit.gameArt", "kit.crossfade", "kit.tintArt", "kit.gradient.horizontal", "kit.color",
+	"kit.glow", "kit.gameArt", "kit.crossfade", "kit.tintArt", "kit.gradient.horizontal", "kit.color", "kit.pillFrame", "kit.progressBar",
 	"media.pins", "arrow.parts", "pin.parts", "skins.installed", "theme.functions", "layouts", "layouts.preset", "guideReach",
 	"guideParts.kind", "guideParts.journey" }) do CAPABILITIES[c] = true end
 for kind in pairs(PAINT_KINDS) do CAPABILITIES["surfaces." .. kind] = true end

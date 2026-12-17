@@ -12,6 +12,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local QUARTER = { TOPLEFT = { 0, 0.5, 0, 0.5 }, TOPRIGHT = { 0.5, 1, 0, 0.5 }, BOTTOMLEFT = { 0, 0.5, 0.5, 1 }, BOTTOMRIGHT = { 0.5, 1, 0.5, 1 } }
 	GF.PILL_R = 12 -- the corners' radius: a one-line goal (24 px) is a whole pill
 	GF.PILL_GAP = 4 -- between two pills
+	GF.PILL_PAD = 2 -- a goal's pill: this much more room over and under its text than a plain row
 
 	function GF.PillOn() return GF.Minimal() end
 	-- The goal's ground rounded (ui.minimalPill), else square.
