@@ -3482,15 +3482,33 @@ GF.Part(function(GF)
 		-- `rec`: the goal's fold, while it folds.
 		-- Super compact: one goal, the one in front of the player (the current goal); when the current goal has no
 		-- row here (a class card's accept, a goal a skin takes), the first goal shown (miniFirst, added after).
-		-- All objectives (ui.minimalGoals, #6660): every open goal of the focus but its notes (a guide pack's "Kill
-		-- Timberlings. Loot them for their Seeds" over the collect goals), on one pill, the current one lit.
+		-- All objectives (ui.minimalGoals, #6660): every open objective of the focus, its notes and Go to waypoints
+		-- left out (a guide pack's "Kill Timberlings. Loot them for their Seeds" over the collect goals), on one pill,
+		-- the current one lit. With no open objective, the one goal in front of the player as without it.
 		local mini = minimal()
-		local miniAll = mini and ns.Get("ui.minimalGoals") and true or false
+		local function objective(goal)
+			return goal.t ~= "note" and goal.t ~= "goto" and goal.status ~= "done" and goal.status ~= "skipped" and goal.status ~= "na"
+		end
+		local miniObj = false
+		if mini and ns.Get("ui.minimalGoals") then
+			for _, goal in ipairs(view.goals or {}) do
+				if objective(goal) and not goal.folded and (not focus or goal.group == focus) then
+					miniObj = true
+					break
+				end
+			end
+		end
 		local miniFirst, miniAny
 		local function addRow(goal, who, aside, rec)
 			if mini then
-				local open = miniAll and goal.t ~= "note" and goal.status ~= "done" and goal.status ~= "skipped"
-				if n > 0 and not open then return end
+				local open = miniObj and objective(goal)
+				-- Left out; the current goal kept as the fallback should no objective get a row (a skin takes it).
+				if not miniAny and (miniObj or n > 0) and not open then
+					if miniObj and goal.index == view.current then
+						miniFirst = miniFirst or { goal = goal, who = who, aside = aside, rec = rec }
+					end
+					return
+				end
 				if not open and not miniAny and view.current and goal.index ~= view.current then
 					miniFirst = miniFirst or { goal = goal, who = who, aside = aside, rec = rec }
 					return

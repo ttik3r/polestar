@@ -287,13 +287,28 @@ ns.UI.GuideFrame.Part(function(GF)
 			f:SetPoint("TOPLEFT", prev, edge .. "LEFT", 0, -gap)
 			f:SetPoint("TOPRIGHT", prev, edge .. "RIGHT", 0, -gap)
 			local goal = f.psGoal
-			GF.Pill(f, pill, f.psCurrent and goal and goal.status ~= "done")
+			-- Lit: the current goal; in super compact the goal shown is the one in front of the player even when the
+			-- current one has no row (All objectives leaves a Go to out).
+			GF.Pill(f, pill, (f.psCurrent or GF.Minimal()) and goal and goal.status ~= "done")
 			local hover = rawget(f, "Hover")
 			if hover and (pillRows or f.psPillHover) then
 				hover:SetAlpha(pillRows and 0 or 1)
 				f.psPillHover = pillRows or nil
 			end
 			prev = f
+		end
+		-- The star's badge (placeMini): BADGE_IN in from the card's corner, out toward the corner point as far as the
+		-- first goal's glyph needs to stay clear of its disc (a one-line goal's glyph stands higher than a two-line one's).
+		GF.badgeIn = BADGE_IN
+		local first = y == 0 and area.n > 0 and area.items[1]
+		if GF.StarInRow() and first and not first.psLine and first.Icon:IsShown() then
+			local half = first.Icon:GetWidth() * 0.4 -- the glyph's art, inside its texture's margin
+			local gx = PAD + ICON / 2 - half
+			local gy = (first.psPillMid and first:GetHeight() / 2 or GF.GlyphY()) - half
+			local clear = BADGE / 2 + 1.5
+			local d = BADGE_IN
+			while d > 0 and (gx - d) ^ 2 + (gy - d) ^ 2 < clear * clear do d = d - 0.5 end
+			GF.badgeIn = d
 		end
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
@@ -837,7 +852,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			W.Color(b.Disc, "bg", 1)
 		end
 		if badge then
-			b:SetPoint("CENTER", card, "TOPLEFT", BADGE_IN, -BADGE_IN)
+			local d = GF.badgeIn or BADGE_IN
+			b:SetPoint("CENTER", card, "TOPLEFT", d, -d)
 		elseif card:IsShown() then
 			b:SetPoint("TOPLEFT", card, "TOPRIGHT", 4, 0)
 		else

@@ -512,8 +512,9 @@ Polestar.Set("ui.minimalPill", false)
 res.back = pills()
 emit(res)`) }).emitted.at(-1);
 	const { slim, pill, back } = out;
-	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.menuAtCorner, slim.fullW], [true, true, false, true, 3, true], 'the slim bar: a bare window, the live goal on a lit square ground, the star on its corner');
-	assert.deepEqual([pill.menuAtCorner, pill.tickEdge, pill.fullW], [3, true, true], "the menu button on the pill's corner, the tick box at the right edge, the goal full width");
+	assert.deepEqual([slim.bare, slim.pill, slim.round, slim.lit, slim.fullW], [true, true, false, true, true], 'the slim bar: a bare window, the live goal on a lit square ground');
+	assert.deepEqual([pill.tickEdge, pill.fullW], [true, true], 'the tick box at the right edge, the goal full width');
+	for (const g of [slim, pill]) assert.ok(g.menuAtCorner >= 0 && g.menuAtCorner <= 3, `the star on the card's corner, at most 3 px in (${g.menuAtCorner})`);
 	assert.deepEqual([slim.mid, pill.mid, back.mid], ['LEFT/RIGHT', 'LEFT/RIGHT', 'LEFT/RIGHT'], "the glyph and the tick box on the goal's middle on both bars");
 	assert.deepEqual([slim.badgeDrawn, pill.badgeDrawn, slim.starSize], [true, true, 19], 'the star on its disc on both bars');
 	assert.deepEqual([slim.alt, pill.alt, out.fullAlt], ['RIGHT', 'RIGHT', 'TOPRIGHT'], "the row's other buttons on the goal's middle with the tick box in super compact, on the first line in the full window");
@@ -647,6 +648,7 @@ Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title 
 Polestar.RegisterGuide({ id = "test/both", pack = "test", title = "Both", minLevel = 1, maxLevel = 10, steps = {
 	{ title = "Two kinds", goals = {
 		{ t = "note", text = "Kill wolves and kobolds for their pelts" },
+		{ t = "goto", map = 1429, x = 40, y = 40, text = "The kobold camp" },
 		{ t = "kill", target = "Young Wolf", npc = 299, count = 20, quest = 900, oi = 1, map = 1429, x = 60, y = 60 },
 		{ t = "kill", target = "Kobold Vermin", npc = 6, count = 20, quest = 900, oi = 2, map = 1429, x = 47.6, y = 35.1 },
 	} },
@@ -689,12 +691,12 @@ stub.advance(1)
 out.oneLeft = rows()
 emit(out)` }).emitted;
 	const names = (r) => r.texts.join(' | ');
-	assert.equal(out.full.texts.length, 3, `the full window lists the note and both (${names(out.full)})`);
+	assert.equal(out.full.texts.length, 4, `the full window lists the note, the waypoint and both (${names(out.full)})`);
 	assert.equal(out.mini.texts.length, 1, `super compact, off by default: one goal (${names(out.mini)})`);
 	assert.equal(out.all.texts.length, 2, `All objectives: both kinds (${names(out.all)})`);
 	assert.match(names(out.all), /Young Wolf/);
 	assert.match(names(out.all), /Kobold Vermin/);
-	assert.doesNotMatch(names(out.all), /pelts/, 'no note line');
+	assert.doesNotMatch(names(out.all), /pelts|kobold camp/, 'no note or Go to line');
 	assert.deepEqual([out.all.pills, out.all.card, out.all.cardLit, out.all.covers], [0, true, true, true], 'one lit pill round both, none of their own');
 	assert.deepEqual([out.mini.pills, out.mini.lit, out.mini.card], [1, 1, false], 'one goal: its own lit pill');
 	assert.deepEqual([out.oneLeft.pills, out.oneLeft.lit, out.oneLeft.card], [1, 1, false], 'one left: back on its own pill');
