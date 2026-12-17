@@ -61,12 +61,16 @@ local tKit = toast.psSkin and toast.psSkin.kit or {}
 local function ground()
 	local cr, cg, cb, a = F.psSkin.bg:GetVertexColor()
 	local _, _, rowFlags = r.Text:GetFont()
+	local tKit = GF.tabs[1] and GF.tabs[1].psSkin and GF.tabs[1].psSkin.kit or {}
 	return {
 		fill = F.psSkin.bg:IsShown(),
 		rgb = { cr, cg, cb },
 		alpha = a,
+		inset = F.psSkin.kitInset or 0,
 		edge = fKit.edge and fKit.edge:IsShown() and fKit.slim[1]:IsShown() or false,
 		edgeTex = fKit.slim and fKit.slim[1]:GetTexture() or "",
+		tabFill = tKit.tabFill and tKit.tabFill:IsShown() or false,
+		tabArt = tKit.tabArt and tKit.tabArt[1] and tKit.tabArt[1]:IsShown() and tKit.tabArt[1]:GetTexture() or "",
 		outlined = rowFlags and rowFlags:find("OUTLINE") ~= nil or false,
 	}
 end
@@ -95,6 +99,7 @@ emit(out)`,
 	assert.deepEqual(out.opaque.rgb, [0, 0, 0], "the Settings panel's black");
 	assert.ok(near(out.opaque.alpha, 0.96), `the ground at 0.96 (got ${out.opaque.alpha})`);
 	assert.equal(out.opaque.edge, true, 'Transparent off: the bronze line round the window');
+	assert.equal(out.opaque.inset, 3, 'Transparent off: black ground inset 3 inside the bronze frame (#6728)');
 	assert.match(out.opaque.edgeTex, /UI-HUD-ActionBar-Frame/, "the line is the micro menu box's");
 	assert.equal(out.opaque.outlined, false, 'Transparent off: no outline on the text');
 	assert.equal(out.strip, 30, 'the tab strip 30 high, the tab outlines clear of the edge');
@@ -108,6 +113,8 @@ emit(out)`,
 	assert.ok(near(out.thinned.alpha, 0.96 * 0.47 / 0.94), `the window's opacity thins the ground (got ${out.thinned.alpha})`);
 	assert.equal(out.transparent.fill, false, 'Transparent on: no ground');
 	assert.equal(out.transparent.edge, false, 'Transparent on: no bronze line');
+	assert.equal(out.transparent.tabFill, false, 'Transparent on: no black tab fill (#6728)');
+	assert.equal(out.transparent.tabArt, '', 'Transparent on: no tab outline border (#6728)');
 	assert.equal(out.transparent.outlined, true, 'Transparent on: the text outlined');
 	assert.deepEqual(out.back, out.opaque, 'Transparent off again: as before');
 });

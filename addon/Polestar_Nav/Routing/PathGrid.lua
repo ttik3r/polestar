@@ -2361,8 +2361,15 @@ local function Rest(release, limit)
 		end
 	end
 	trimGraphs(math.min(Path.graphRestKB or Path.graphKB, Path.graphKB))
-	if limit == false then return false end
-	return trimRegions(Path.restRegions or 6, limit)
+	local more = false
+	if limit ~= false then
+		more = trimRegions(Path.restRegions or 6, limit) and true or false
+		local B = ns.Backend
+		if B and B.OnRest and B.OnRest(release, limit) then
+			more = true
+		end
+	end
+	return more
 end
 
 -- Rested Path.restSeconds with no search (PathJobs.lua): drop decoded grids (but the one Path.SurfacesAt reads: the
@@ -2384,7 +2391,12 @@ local function Idle(limit)
 	end
 	Rest(nil, false)
 	for i = 1, #regionState.clearers do regionState.clearers[i]() end
-	return trimRegions(0, limit)
+	local more = trimRegions(0, limit) and true or false
+	local B = ns.Backend
+	if B and B.OnIdle and B.OnIdle(limit) then
+		more = true
+	end
+	return more
 end
 
 local function Reset()
@@ -2401,6 +2413,10 @@ local function Reset()
 	decodedKB, decodedCount, graphKB, spare = 0, 0, 0, nil
 	trimRegions(0)
 	for i = 1, #regionState.clearers do regionState.clearers[i]() end
+	local B = ns.Backend
+	if B and B.OnReset then
+		B.OnReset()
+	end
 end
 
 ---@param map number
@@ -2419,12 +2435,26 @@ function Path.Resident(map)
 	if not D then
 		return false
 	end
-	return not D.part or D.partReady == true or (type(D.packed) == "table" and type(D.packed.grid) == "table" and next(D.packed.grid) ~= nil)
+	if not D.part or D.partReady == true then
+		return true
+	end
+	if type(D.packed) ~= "table" then
+		return false
+	end
+	local t = D.format == 6 and D.packed.chunks or D.packed.grid
+	return type(t) == "table" and next(t) ~= nil
 end
 
 ---@param map number
 ---@return boolean
 function Path.IsLoaded(map)
+	local B = ns.Backend
+	if B and B.IsNav3D(map) then
+		local nb = B.ForMap(map)
+		if nb and nb.IsLoaded then
+			return nb.IsLoaded(map)
+		end
+	end
 	local data = Data(map)
 	local state = states[map]
 	return (state ~= nil and (state.decoded > 0 or next(state.graphUsed) ~= nil))
@@ -2438,6 +2468,8 @@ ns.PathGrid = {
 	Deadline = Deadline,
 	Expansions = Expansions,
 	State = State,
+	Whole = Whole,
+	EnsurePart = EnsurePart,
 	Classed = Classed,
 	surface = surface,
 	zOf = zOf,

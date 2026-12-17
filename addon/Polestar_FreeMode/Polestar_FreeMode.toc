@@ -26,7 +26,7 @@
 ## LoadOnDemand: 1
 ## Dependencies: Polestar
 ## X-License: GPL-3.0-only
-## X-Website: https://github.com/fitzforge/polestar
+## X-Website: https://github.com/Polestar-Guides/polestar
 
 Route.lua
 Handins.lua

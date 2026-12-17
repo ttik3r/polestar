@@ -194,3 +194,48 @@ emit({ worst = worst, highlights = highlights })`);
 	assert.ok(out.worst < 0.0002, JSON.stringify(out));
 	assert.equal(out.highlights, true);
 });
+
+test('calm arrow turning eases world bearing smoothly and filters sub-2-degree walking jitter without lagging player facing', () => {
+	const out = run(`
+local drawn
+local blend = N.ArrowBlend
+N.ArrowBlend = function(a, ...) drawn = a return blend(a, ...) end
+Polestar.Set("nav.arrowStyle", "3d")
+Polestar.Set("nav.arrowTurn", "smooth")
+w.facing = 0.25
+stub.advance(2, 1/60)
+local a0 = drawn
+-- Tiny 0.02 rad (< 0.035 rad deadband) aim jitter while walking on the same route: arrow holds steady.
+local baseSample = N.Sample
+local jitterDelta = 0
+N.Sample = function(...)
+	local st, dist, ang, a, b, measured = baseSample(...)
+	if ang and jitterDelta ~= 0 then
+		ang = ang + jitterDelta
+	end
+	return st, dist, ang, a, b, measured
+end
+jitterDelta = 0.02
+w.moveTo(1429, 48.01, 42, 12)
+stub.fire("PLAYER_STARTED_MOVING")
+stub.advance(0.2, 1/60)
+local afterSmallJitter = drawn
+-- Large 1.0 rad aim swing: critically damped smooth turn (omega = 9) eases calmly (~0.23 rad in 0.1 s, well under half the old omega = 20 jump).
+jitterDelta = 1.0
+w.moveTo(1429, 48.02, 42, 12)
+stub.fire("PLAYER_STARTED_MOVING")
+stub.advance(0.1, 1/60)
+local afterBigSwing = drawn
+local function angDiff(a, b)
+	return math.abs((a - b + math.pi) % (2 * math.pi) - math.pi)
+end
+emit({
+	turns = A.Turns,
+	smallMove = angDiff(afterSmallJitter, a0),
+	bigStep = angDiff(afterBigSwing, a0),
+})
+`);
+	assert.deepEqual(out.turns, { snappy: 24, smooth: 9, gentle: 5 });
+	assert.ok(out.smallMove < 0.005, `sub-2-degree jitter should be filtered, moved ${out.smallMove} rad`);
+	assert.ok(out.bigStep > 0.05 && out.bigStep <= 0.30, `calm swing over 0.1 s expected in (0.05, 0.30] rad, got ${out.bigStep}`);
+});

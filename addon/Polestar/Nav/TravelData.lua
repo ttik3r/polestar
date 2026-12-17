@@ -1329,7 +1329,7 @@ N.RegisterCrossings({
 		{ id = "carbonite-the-hinterlands--western-plaguelands", a = { map = 1425, c = 0, wx = 293.4, wy = -2535.2, r = 30 }, b = { map = 1422, c = 0, wx = 825.7, wy = -2399, r = 30 } },
 		{ id = "carbonite-alterac-mountains--western-plaguelands", a = { map = 1416, c = 0, wx = 820.2, wy = -1475.1, r = 30 }, b = { map = 1422, c = 0, wx = 895.9, wy = -1477.5, r = 30 } },
 		{ id = "carbonite-tirisfal-glades--western-plaguelands", a = { map = 1420, c = 0, wx = 1714, wy = -766.5, r = 30 }, b = { map = 1422, c = 0, wx = 1719.5, wy = -814, r = 30 } },
-		{ id = "carbonite-eastern-plaguelands--western-plaguelands", a = { map = 1423, c = 0, wx = 2090.7, wy = -2526.8, r = 30 }, b = { map = 1422, c = 0, wx = 1926.5, wy = -2579.1, r = 30 } },
+		{ id = "carbonite-eastern-plaguelands--western-plaguelands", a = { map = 1423, c = 0, wx = 1925, wy = -2673.1, r = 30 }, b = { map = 1422, c = 0, wx = 1926.5, wy = -2579.1, r = 30 } },
 		{ id = "carbonite-silverpine-forest--hillsbrad-foothills", a = { map = 1421, c = 0, wx = -567.7, wy = 662.9, r = 30 }, b = { map = 1424, c = 0, wx = -585.6, wy = 607.5, r = 30 } },
 		{ id = "carbonite-silverpine-forest--tirisfal-glades", a = { map = 1421, c = 0, wx = 1514.1, wy = 612.5, r = 30 }, b = { map = 1420, c = 0, wx = 1554.9, wy = 586.9, r = 30 } },
 		{ id = "carbonite-orgrimmar--the-barrens", a = { map = 1454, c = 1, wx = 1708.6, wy = -3933.1, r = 30 }, b = { map = 1413, c = 1, wx = 1612.5, wy = -3850.3, r = 30 } },

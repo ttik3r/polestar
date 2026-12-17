@@ -917,7 +917,7 @@ function W.Button(parent, text, onClick, opts)
 			self.Label:SetTextColor(Theme.Color("onAccent"))
 			if icon then icon:SetVertexColor(Theme.Color("onAccent")) end
 			-- The house primary: one lit line inside its top edge.
-			if Theme.SkinKey() == "polestar" and not self.psGhost then
+			if Theme.SkinId() == "polestar" and not self.psGhost then
 				if not hi then
 					hi = self:CreateTexture(nil, "ARTWORK", nil, 7)
 					hi:SetTexture(WHITE)

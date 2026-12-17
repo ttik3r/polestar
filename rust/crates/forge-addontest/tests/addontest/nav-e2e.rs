@@ -12,7 +12,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
 use forge_addontest::locale::data_dir;
-use forge_addontest::run::{addons_dir, toc_files};
+use forge_addontest::run::{addons_dir, nav_addons_dir, toc_files};
 use forge_addontest::tmp::TempDir;
 use forge_addontest::{emitted, lua_string, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use regex::Regex;
@@ -23,7 +23,7 @@ fn skip_reason() -> Option<String> {
 	if let Some(why) = forge_addontest::locale::needs(&["map-frames.json", "zones.json"]) {
 		return Some(why);
 	}
-	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+	if !nav_addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
 		return Some("addon/Polestar_Nav has no walking maps (forge nav pack)".into());
 	}
 	if !addons_dir().join("Polestar_Guides/MapFrames.lua").exists() {
@@ -830,7 +830,7 @@ fn the_route_line_draws_the_walks_sketch_while_its_search_is_still_out() {
 #[test]
 fn a_journey_to_the_other_continent_loads_only_the_players_continents_walking_maps_the_other_part_on_arrival() {
 	skip_unless_ready!();
-	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+	if !nav_addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
 		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
 		return;
 	}
@@ -1334,7 +1334,7 @@ fn k1_a_walk_into_a_cave_is_split_at_its_mouth_from_polestar_navs_chokepoints_lu
 
 // Missing or damaged map bytes must not turn a pending walking route into a direct bearing.
 fn nav_dir() -> PathBuf {
-	addons_dir().join("Polestar_Nav/Nav")
+	nav_addons_dir().join("Polestar_Nav/Nav")
 }
 
 #[test]
@@ -1374,7 +1374,7 @@ fn the_walking_maps_load_on_demand_only_with_walk_real_paths_on_nav_navrouting_o
 
 // Map 0's part files: in its part addon (maps format 5: Polestar_Nav_EK) or in Polestar_Nav/Nav.
 fn parts_dir() -> PathBuf {
-	forge_nav::pack::part_of(0).map(|p| addons_dir().join(p)).filter(|d| d.is_dir()).unwrap_or_else(nav_dir)
+	forge_nav::pack::part_of(0).map(|p| nav_addons_dir().join(p)).filter(|d| d.is_dir()).unwrap_or_else(nav_dir)
 }
 
 // The part file holding the cluster (ADT tile) of a world point on map 0, and that cluster's index.
@@ -6233,7 +6233,7 @@ fn sapphires_of_aku_mai_from_the_zoram_strand_the_route_goes_down_the_sunken_rui
 #[test]
 fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_the_return_trip_not_the_cliffs_4457() {
 	skip_unless_ready!();
-	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+	if !nav_addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
 		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
 		return;
 	}
@@ -6277,7 +6277,7 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 #[test]
 fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_teleport_5358() {
 	skip_unless_ready!();
-	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+	if !nav_addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
 		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
 		return;
 	}
@@ -6321,7 +6321,7 @@ fn azshara_by_sanath_lim_yo_s_camp_the_route_to_archmage_xylem_keeps_his_telepor
 #[test]
 fn felwood_and_thousand_needles_walk_directly_instead_of_flying_loop_when_target_fp_unknown() {
 	skip_unless_ready!();
-	if !addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
+	if !nav_addons_dir().join("Polestar_Nav_Kalimdor").is_dir() {
 		eprintln!("skipped: no continent parts (the walking maps are not Leffe's)");
 		return;
 	}

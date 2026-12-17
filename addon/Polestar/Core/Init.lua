@@ -50,7 +50,7 @@ end
 -- The Polestar Discord's invite: where players report problems (UI/Report.lua).
 ns.DiscordURL = "https://discord.gg/polestar"
 -- A new issue on Polestar's GitHub: the report window fills one in (UI/Report.lua).
-ns.IssueURL = "https://github.com/fitzforge/polestar/issues/new"
+ns.IssueURL = "https://github.com/Polestar-Guides/polestar/issues/new"
 
 local pcall, type, pairs, select, tostring = pcall, type, pairs, select, tostring
 
@@ -205,7 +205,7 @@ end
 -- The interface's translations made with AI (rust/crates/forge-guide/src/locales.rs,
 -- status "ai"; the forge-i18n test the_lua_list_of_ai_made_locales_is_locales_rs
 -- keeps the two lists equal).
-ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
+ns.AI_LOCALES = { koKR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
 
 -- True when Polestar shows an AI-made translation: the language it shows
 -- (Polestar.Names.Language) is one of AI_LOCALES and its file filled L.

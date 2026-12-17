@@ -2720,3 +2720,85 @@ fn target_list_and_button_target_mobs_that_raise_a_talk_objective_6586() {
 	assert_eq!(out[0]["gKill"], json!(true));
 	assert_eq!(out[0]["noDbNames"], json!(["Cannibal Ghoul", "Gibbering Ghoul"]), "even without QuestDB, optional kills for the same quest lead");
 }
+
+#[test]
+fn target_list_prefers_required_and_aimed_goal_progress_over_optional_collect() {
+	let out = run(r#"
+		set("targetRows", 6)
+		local function rowMap()
+			local out = {}
+			for _, r in ipairs(B.rows) do
+				if r:IsShown() then
+					out[r.Name:GetText()] = { note = r.Note:GetText(), count = r.Count:GetText() }
+				end
+			end
+			return out
+		end
+
+		-- Optional collect (0/5) listed before a required kill (5/6) on the same mob.
+		local killCount = 5
+		local killGoal = { t = "kill", target = "Deadwood Pathfinder", npc = 7155, quest = 8460, oi = 2,
+			progress = { cur = killCount, max = 6, kind = "count" } }
+		q.step({
+			{ t = "collect", item = 21377, itemName = "Deadwood Headdress Feather", optional = true,
+				progress = { cur = 0, max = 5, kind = "count" },
+				fromNpcs = {
+					{ npc = 7153, npcName = "Deadwood Warrior" },
+					{ npc = 7155, npcName = "Deadwood Pathfinder" },
+				} },
+			killGoal,
+		})
+		local optFirst = rowMap()
+
+		-- Fast count refresh continues tracking the required kill goal (5/6 -> 4/6).
+		q.engine.view.goals[2].progress.cur = 4
+		stub.fire("QUEST_LOG_UPDATE")
+		stub.runTimers()
+		local refreshed = rowMap()
+
+		-- When the arrow aims at an optional or later goal on a shared mob, its progress leads.
+		q.Engine.GetWaypoint = function() return { stepIndex = q.engine.step, goalIndex = 2 } end
+		q.step({
+			{ t = "kill", target = "Deadwood Pathfinder", npc = 7155, quest = 8460, oi = 2,
+				progress = { cur = 5, max = 6, kind = "count" } },
+			{ t = "collect", item = 21377, itemName = "Deadwood Headdress Feather", optional = true,
+				progress = { cur = 2, max = 5, kind = "count" },
+				fromNpcs = { { npc = 7155, npcName = "Deadwood Pathfinder" } } },
+		})
+		local aimedLater = rowMap()
+
+		emit({ optFirst = optFirst, refreshed = refreshed, aimedLater = aimedLater })
+	"#);
+	assert_eq!(out[0]["optFirst"]["Deadwood Pathfinder"], json!({ "note": "×2 · Deadwood Headdress Feather", "count": "5/6" }));
+	assert_eq!(out[0]["optFirst"]["Deadwood Warrior"], json!({ "note": "Deadwood Headdress Feather", "count": "0/5" }));
+	assert_eq!(out[0]["refreshed"]["Deadwood Pathfinder"]["count"], json!("4/6"));
+	assert_eq!(out[0]["aimedLater"]["Deadwood Pathfinder"]["count"], json!("2/5"));
+}
+
+#[test]
+fn target_and_action_buttons_follow_theme_window_border_and_reset_mark_icon_6377() {
+	let out = run(r#"
+		local T = Polestar.Theme
+		local function edge(f) local r, g, b, a = f.psBorder[1]:GetVertexColor(); return { r, g, b, a } end
+		kobolds()
+		local r, a = B.rows[1], B.anchor
+		Polestar.Set("ui.borderColor", { 0.25, 0.5, 0.75 })
+		local rowEdge = edge(r)
+		local markEdge = edge(a)
+		local btnEdge = edge(t)
+		-- Switching away from a skin that replaced the mark's icon restores Polestar's logo.
+		a.Icon:SetTexture("Interface\\AddOns\\CustomSkin\\emblem")
+		T.Refresh()
+		local restored = tostring(a.Icon:GetTexture() or ""):find("logo", 1, true) ~= nil
+		emit({ rowEdge = rowEdge, markEdge = markEdge, btnEdge = btnEdge, restored = restored })
+	"#);
+	assert_eq!(
+		out[0],
+		json!({
+			"rowEdge": [0.25, 0.5, 0.75, 1],
+			"markEdge": [0.25, 0.5, 0.75, 1],
+			"btnEdge": [0.25, 0.5, 0.75, 1],
+			"restored": true,
+		})
+	);
+}

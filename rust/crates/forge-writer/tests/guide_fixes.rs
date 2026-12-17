@@ -204,3 +204,42 @@ fn northshire_abbey_takes_mcbrides_follow_ups_before_brother_paxton() {
 	assert_eq!(first_two(after), first_two(&before), "the two earlier Abbey hand-ins stay where they are");
 	assert_eq!(after.lines().count(), before.lines().count(), "lines move, none is added or dropped");
 }
+
+// BigEasy (#6517): Supplies and Studies (97663) pointed at the Dustbelcher camp in the east of the Badlands
+// (62.0,70.2), which has the ogres but neither Etched Stone. The quest asks for ogres in the Dustbowl, where
+// both stones stand beside the ogre camp (players' recordings: 30.21,58.25, 31.68,60.9 and 28.85,60.4).
+#[test]
+fn supplies_and_studies_is_done_in_the_dustbowl_6517() {
+	let file = "forever/horde/30-40/06-badlands.guide";
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let before = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap().replace("\r\n", "\n");
+	let of = |doc: &str, key: &str| {
+		let all = document(doc);
+		json!({ key: all[key].as_array().unwrap().iter().filter(|r| r["issue"] == 6517).collect::<Vec<_>>() })
+	};
+	let (places, fixes) = (of("data/places.json", "places"), of("data/guide-fixes.json", "fixes"));
+	let mut tree = BTreeMap::from([(file.to_string(), before.clone())]);
+	let write = |tree: &mut BTreeMap<String, String>| apply(tree, &[file.into()], &HashSet::from([97663]), Some("Horde"), Records { places: Some(&places), guide_fixes: Some(&fixes) }, None);
+	let rows = write(&mut tree);
+	assert!(!rows.is_empty() && rows.iter().all(|r| r.state == "applied" || r.state == "redundant"), "{rows:?}");
+	let after = tree[file].clone();
+	let step = after.split("\nstep ").find(|s| s.lines().any(|l| l.trim_start().starts_with("complete 97663"))).unwrap();
+	// The arrow: within the Dustbowl's ogre camp and stones (map 1418, x 28-32, y 56-61), not the eastern camp.
+	let goal = step.lines().find(|l| l.trim_start().starts_with("complete 97663")).unwrap();
+	let point: Vec<f64> = goal.split('@').nth(1).and_then(|p| p.split_whitespace().next()).unwrap_or("").split(',').filter_map(|n| n.parse().ok()).collect();
+	assert!(point.len() == 2 && (28.0..=32.0).contains(&point[0]) && (56.0..=61.0).contains(&point[1]) && goal.contains(" map 1418"), "{goal}");
+	let tip = step.lines().find_map(|l| l.trim_start().strip_prefix("tip ")).unwrap_or("");
+	assert!(tip.contains("Dustbowl") && tip.contains("Etched Stones") && !tip.contains("Valley of Fangs"), "{tip}");
+	let accept = after.lines().find(|l| l.trim_start().starts_with("accept 97663")).unwrap();
+	assert!(accept.contains("Dustbowl") && !accept.contains("Agmond's End"), "{accept}");
+	// Nothing else moves: the same goals in the same order, and a second write changes nothing.
+	let goals = |text: &str| {
+		text.lines()
+			.filter(|l| l.starts_with("  ") && !l.trim_start().starts_with("tip "))
+			.map(|l| l.split("--").next().unwrap().split(" @").next().unwrap().trim_end().to_string())
+			.collect::<Vec<_>>()
+	};
+	assert_eq!(goals(&before), goals(&after));
+	write(&mut tree);
+	assert_eq!(tree[file], after);
+}

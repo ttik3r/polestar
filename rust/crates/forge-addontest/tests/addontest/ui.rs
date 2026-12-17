@@ -3941,7 +3941,7 @@ fn floating_button_hover_is_a_quarter_strong_accent_disc_even_with_its_regions_a
 		r.repainted = strength()
 		emit(r)"#);
 	let r = &out[0];
-	assert!(r["file"].as_str().unwrap().ends_with("Polestar\\Media\\UI\\circle"));
+	assert!(r["file"].as_str().unwrap().ends_with("Polestar\\Media\\UI\\disc-32"));
 	assert_eq!(r["layer"], "HIGHLIGHT");
 	for k in ["rest", "full", "repainted"] {
 		assert!((r[k].as_f64().unwrap() - 0.25).abs() < 1e-6, "{k}: {}", r[k]);

@@ -24896,6 +24896,140 @@
 				}
 			],
 			"issue": 6585
+		},
+		{
+			"id": "6517-supplies-and-studies-dustbowl-tip",
+			"faction": "Horde",
+			"at": {
+				"quest": 97663,
+				"goal": "complete"
+			},
+			"tip": "Dustbelcher Ogres and Brutes (38-39) camp in the Dustbowl, south of Lotwil's camp: kill them for Mus'hale's Stolen Supplies, then use the supplies to take rubbings of the two Etched Stones a short walk south of the ogre camp, one to the south-east and one to the south-west.",
+			"note": "#6517: the tip sent players to the canyon south-east of the Valley of Fangs, where the ogres' eastern camp has no Etched Stone. Both stones and the ogres that drop the supplies are in the Dustbowl.",
+			"source": [
+				{
+					"kind": "recording",
+					"ref": "data/recorded/quests.json, quest 97663: the supplies were looted around 30.21,58.25 and the two stones used at 31.68,60.9 and 28.85,60.4 on map 1418 (3 to 4 recorded players)"
+				},
+				{
+					"kind": "questie",
+					"ref": "quests.json objectives of 97663: item 278515 from Dustbelcher Ogres and Brutes (2701, 2715), objects 668003 and 668004 (Etched Stone), which stand only in the Dustbowl"
+				}
+			],
+			"issue": 6517
+		},
+		{
+			"id": "6517-supplies-and-studies-accept-note",
+			"faction": "Horde",
+			"at": {
+				"quest": 97663,
+				"goal": "accept"
+			},
+			"goalNote": "Mus'hale: Dustbelcher ogres in the Dustbowl",
+			"note": "#6517: the accept line named the ogres east of Agmond's End, the camp without the quest's Etched Stones.",
+			"source": [
+				{
+					"kind": "recording",
+					"ref": "data/recorded/quests.json, quest 97663: the supplies were looted around 30.21,58.25 and the two stones used at 31.68,60.9 and 28.85,60.4 on map 1418 (3 to 4 recorded players)"
+				},
+				{
+					"kind": "questie",
+					"ref": "quests.json objectives of 97663: item 278515 from Dustbelcher Ogres and Brutes (2701, 2715), objects 668003 and 668004 (Etched Stone), which stand only in the Dustbowl"
+				}
+			],
+			"issue": 6517
+		},
+		{
+			"id": "6589-felsteed-4488-when",
+			"faction": "Alliance",
+			"at": {
+				"quest": 4488,
+				"goal": "accept",
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"when": "!knows 5784",
+			"note": "#6589: a Warlock who already knows Summon Felsteed (5784) no longer needs Demisette Cloyce's Summon Felsteed breadcrumb (4488).",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6589 (A.J. Fasano, 0.5.0.2 Beta): level 41 Human Warlock who already had the Felsteed was still sent to Demisette Cloyce for quest 4488"
+				}
+			],
+			"issue": 6589
+		},
+		{
+			"id": "6589-felsteed-4488-way",
+			"faction": "Alliance",
+			"at": {
+				"quest": 4488,
+				"goal": "accept",
+				"guide": "forever/alliance/40-50/01-stranglethorn-vale"
+			},
+			"way": {
+				"when": "!knows 5784"
+			},
+			"note": "#6589: hold the walk to Demisette Cloyce on the same !knows 5784 condition so a Warlock who already has Summon Felsteed skips the Slaughtered Lamb visit too.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6589: step Stormwind City leads straight into step Warlock: Summon Felsteed (accept 4488)"
+				}
+			],
+			"issue": 6589
+		},
+		{
+			"id": "6589-felsteed-3631-split",
+			"faction": "Horde",
+			"at": {
+				"quest": 3631,
+				"goal": "accept",
+				"guide": "forever/horde/40-50/02-feralas"
+			},
+			"split": {
+				"title": "Orgrimmar: Summon Felsteed"
+			},
+			"note": "#6589: split Zevrost's Summon Felsteed (3631) off step Orgrimmar so gating it on !knows 5784 leaves the Hunter and Shaman class training untouched.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6589: step Orgrimmar in forever/horde/40-50/02-feralas holds both train class (Hunter, Shaman) and accept 3631 (Warlock)"
+				}
+			],
+			"issue": 6589
+		},
+		{
+			"id": "6589-felsteed-3631-when",
+			"faction": "Horde",
+			"at": {
+				"quest": 3631,
+				"goal": "accept",
+				"guide": "forever/horde/40-50/02-feralas"
+			},
+			"when": "!knows 5784",
+			"note": "#6589: hide Zevrost's Summon Felsteed breadcrumb (3631) when the Warlock already knows Summon Felsteed (5784).",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6589: same condition on the Horde Felsteed breadcrumb in 02-feralas"
+				}
+			],
+			"issue": 6589
+		},
+		{
+			"id": "6589-felsteed-4490-when",
+			"at": {
+				"quest": 4490,
+				"goal": "accept"
+			},
+			"when": "!knows 5784",
+			"note": "#6589: hide Strahad Farsan's Summon Felsteed step (4490) in Ratchet when the Warlock already knows Summon Felsteed (5784).",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6589: avoid sending a Warlock who already knows Summon Felsteed (5784) to Ratchet"
+				}
+			],
+			"issue": 6589
 		}
 	]
 }

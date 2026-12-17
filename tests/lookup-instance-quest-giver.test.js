@@ -176,3 +176,39 @@ emit({
 	assert.ok(out.guideItemSteps >= 2, `item guide built (${out.guideItemSteps} steps, err=${out.errI})`);
 	assert.equal(out.guideNpcSteps, 1, `npc guide built (${out.guideNpcSteps} steps, err=${out.errN})`);
 });
+
+test('a quest step for an NPC inside one wing of an instance names the wing (#6628)', () => {
+	const out = run(`
+local function noteOf(guide)
+	local lines = {}
+	for _, s in ipairs(guide and guide.steps or {}) do
+		if s.note then lines[#lines + 1] = s.note end
+	end
+	return table.concat(lines, " | ")
+end
+local guide, err = Lk.BuildGuide("quest", 8948)
+local turnin
+for _, s in ipairs(guide and guide.steps or {}) do
+	for _, g in ipairs(s.goals) do
+		if g.t == "turnin" and g.quest == 8948 then turnin = g end
+	end
+end
+local west = noteOf(guide)
+-- No wing known for the NPC: the instance's name alone, as before.
+falrin.wing = nil
+local plain = noteOf((Lk.BuildGuide("quest", 8948)))
+emit({
+	err = err or false,
+	west = west,
+	plain = plain,
+	turnin = turnin and { map = turnin.map, x = turnin.x, y = turnin.y, group = turnin.group and turnin.group.name } or false,
+})`);
+
+	assert.equal(out.err, false);
+	// The arrow already leads to the West portal; the step's note now says which wing that is.
+	assert.deepEqual([out.turnin.map, out.turnin.x, out.turnin.y], [1444, 60.3, 30.1]);
+	assert.match(out.west, /Falrin Treeshaper: inside Dire Maul \(West\)\./);
+	assert.match(out.plain, /Falrin Treeshaper: inside Dire Maul\./);
+	// The group line keeps the instance's own name (the Group Finder's).
+	assert.equal(out.turnin.group, 'Dire Maul');
+});

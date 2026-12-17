@@ -112,6 +112,7 @@ local openKey, openPage
 local attunementCache = {} -- the one decoded page
 local bestAt = {} -- key -> level | false (Dungeons.BestAt)
 local attuneFacts = {} -- key -> its page's attunements, names as the data has them (Dungeons.AttunementFacts)
+local questPages -- [questId] = { [key] = true }: dungeons whose page lists the quest (Dungeons.OnOtherPage)
 
 ---------------------------------------------------------------------------
 -- Registration and loading
@@ -123,7 +124,7 @@ function Dungeons.Register(group, a, b)
 	elseif group == "dungeon" then
 		if type(a) == "table" then for k, v in pairs(a) do summaries[k] = v end end
 		if type(b) == "table" then for k, v in pairs(b) do sources[k] = v end end
-		openKey, openPage, bestAt, attuneFacts = nil, nil, {}, {}
+		openKey, openPage, bestAt, attuneFacts, questPages = nil, nil, {}, {}, nil
 	elseif group == "marks" then
 		-- The dungeon marks per side, as the Codex build wrote them (Dungeons/Mark.lua reads them).
 		if type(a) == "table" then Dungeons.marks = a end
@@ -477,6 +478,16 @@ function Dungeons.WingOf(kind, id)
 	return rec and rec.wing or nil
 end
 
+-- A wing's name as players read it, for "inside Dire Maul (West)" (#6628); nil for a wing with no name here.
+local wingLabels
+function Dungeons.WingLabel(wing)
+	wingLabels = wingLabels or {
+		east = L["East"], west = L["West"], north = L["North"],
+		graveyard = L["Graveyard"], library = L["Library"], armory = L["Armory"], cathedral = L["Cathedral"],
+	}
+	return wing and wingLabels[wing] or nil
+end
+
 function Dungeons.Quests(key, faction)
 	local p = page(key)
 	if not p then return {} end
@@ -492,6 +503,31 @@ function Dungeons.Quest(key, id)
 	if not (p and id) then return nil end
 	for _, q in ipairs(p.quests) do if q.id == id then return q end end
 	return p.chain[id]
+end
+
+-- Whether quest id belongs to another dungeon's journal page (outside `key`):
+-- follow-ups in another dungeon's pickup guide cannot take it on the way (#6704).
+function Dungeons.OnOtherPage(key, id)
+	if not (id and ready()) then return false end
+	if not questPages then
+		questPages = {}
+		for k in pairs(sources) do
+			local p = pageFacts(k)
+			for _, q in ipairs(p and p.quests or {}) do
+				if q.id then
+					local set = questPages[q.id]
+					if not set then set = {}; questPages[q.id] = set end
+					set[k] = true
+				end
+			end
+		end
+	end
+	local set = questPages[id]
+	if not set then return false end
+	for k in pairs(set) do
+		if k ~= key then return true end
+	end
+	return false
 end
 
 local WHO_WHY = { class = true, race = true }

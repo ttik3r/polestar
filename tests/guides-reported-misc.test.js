@@ -1059,3 +1059,20 @@ test('the White Kitten guide stays at an out-of-stock vendor and finishes on acq
 		assert.equal(known.live, false, `${faction}: a player who already knows the pet`);
 	}
 });
+
+// Alan's report (#6652): Deathstalker Mortis offers no Cut Arathor Supply Lines, and Sergeant Maclear, the Alliance
+// counterpart, no Arathi Basin Resources!: players' recordings show none of them offered in any bracket, while
+// Dwire and Oslight beside them offer theirs.
+test('no guide sends anyone to Mortis or Maclear for a one-mark quest; Arathi Basin keeps the other two (#6652)', { skip }, () => {
+	const list = goals('forever/reputation/arathi-basin.guide');
+	for (const quest of [8123, 8080]) {
+		assert.deepEqual(list.filter(({ goal }) => goal.quest === quest).map(({ goal }) => goal.t), [], `quest ${quest}`);
+	}
+	for (const quest of [8105, 8395, 8120, 8438]) {
+		for (const t of ['accept', 'turnin']) assert.ok(list.some(({ goal }) => goal.t === t && goal.quest === quest), `${t} ${quest}`);
+	}
+	const never = /^\s*(accept|turnin) (8080|8154|8155|8156|8297|8123|8160|8161|8162|8299)\b/m;
+	for (const guide of allGuides()) {
+		assert.doesNotMatch(fs.readFileSync(path.join(OFFICIAL_DIR, guide), 'utf8'), never, guide);
+	}
+});

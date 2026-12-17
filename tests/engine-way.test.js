@@ -135,3 +135,46 @@ test('an apparently finished guide resumes on picking a way from its last shared
 	`, COOKING);
 	assert.deepEqual(result, { finished: true, choice: 1, meat: 3 });
 });
+
+test('skipping the way choice and finishing the last shared step keeps the guide open as SkippedOut (#6706)', () => {
+	const guide = [
+		'category Professions',
+		'kind profession',
+		'step Choose how you get your ingredients',
+		'  way meat "Cook what you kill" item 769 either',
+		'  way fish "Fish / Auction House" either',
+		'step Hand in Clamlette Surprise',
+		'  task "Shared"',
+		...band('meat', 225, 275),
+		...band('fish', 225, 285),
+	];
+	const [out] = playGuide(guide, `
+		local completed = 0
+		Polestar.On("GUIDE_COMPLETED", function() completed = completed + 1 end)
+		E.Skip()
+		E.ToggleGoal(2, 1)
+		local skipOut = E.SkippedOut()
+		local before = {
+			live = E.GetLiveStep() or false,
+			completed = completed,
+			state = E.GetGuideState("${SAVED_ID}"),
+			skipStep = skipOut and skipOut.step or false,
+			skipWay = skipOut and skipOut.way or false,
+			why = E.GetStepView(3) and E.GetStepView(3).why or false,
+		}
+		E.Unskip(1)
+		local unskipped = E.GetLiveStep()
+		E.ToggleGoal(1, 1)
+		emit({ before = before, unskipped = unskipped, meat = E.GetLiveStep() })
+	`, `${COOKING}\n${skill(225)}`);
+	assert.deepEqual(out.before, {
+		live: false,
+		completed: 0,
+		state: 'started',
+		skipStep: 1,
+		skipWay: true,
+		why: 'Only if you pick “Cook what you kill”',
+	});
+	assert.equal(out.unskipped, 1);
+	assert.equal(out.meat, 3);
+});

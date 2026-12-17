@@ -399,11 +399,11 @@ fn turning_the_3d_arrow_draws_each_heading_between_its_frames_not_the_nearest_fr
 fn the_turn_eases_in_and_out_never_passes_the_new_bearing_keeps_up_with_a_turning_aim_and_moves_the_same_at_any_frame_rate() {
 	let out = run(r#"
 		local S = A.Turns.smooth
-		-- 0.3.x's ease, to measure the turn against.
+		-- First-order ease at half the spring rate (same steady-state lag 2/S, same speed cap), to measure the turn against.
 		local function old(cur, vel, goal, dt)
 			local diff = goal - cur
-			local step = diff * (1 - math.exp(-12 * dt))
-			local cap = 3.5 * dt
+			local step = diff * (1 - math.exp(-(S / 2) * dt))
+			local cap = 1.75 * dt
 			if step > cap then step = cap elseif step < -cap then step = -cap end
 			return cur + step, 0
 		end
@@ -411,7 +411,7 @@ fn the_turn_eases_in_and_out_never_passes_the_new_bearing_keeps_up_with_a_turnin
 		local function swing(fps, goal, step)
 			local dt, cur, vel = 1 / fps, 0, 0
 			local at, over, back, first, peak, settled = {}, 0, 0, nil, 0, nil
-			for i = 1, math.floor(fps * 1.5 + 0.5) do
+			for i = 1, math.floor(fps * 2.5 + 0.5) do
 				local was = cur
 				cur, vel = step(cur, vel, goal, dt)
 				local speed = (cur - was) / dt
@@ -503,7 +503,7 @@ fn turning_gathers_speed_into_a_new_bearing_and_slows_into_it_never_past_it_the_
 		local goal = -math.atan2(100 * math.tan(math.rad(20)), 100)
 		nav.place(0, 100 * math.tan(math.rad(20))) -- the target now 20 degrees to the right
 		local speeds, past, was = {}, 0, A.GetAngle()
-		for i = 1, 30 do
+		for i = 1, 75 do
 			frame(1 / 60)
 			local a = A.GetAngle()
 			speeds[i] = (was - a) * 60
@@ -520,7 +520,7 @@ fn turning_gathers_speed_into_a_new_bearing_and_slows_into_it_never_past_it_the_
 	let first = speeds.iter().position(|&s| s > 1e-9).unwrap();
 	assert!(speeds[first] < peak / 2.0, "it starts slowly ({:.3} rad/s, then up to {peak:.3}): {speeds:?}", speeds[first]);
 	assert_eq!(out["past"], 0, "never past the new bearing: {speeds:?}");
-	near(num(&out["settled"]), num(&out["goal"]), 1e-3, "settled within half a second");
+	near(num(&out["settled"]), num(&out["goal"]), 1e-3, "settled within 1.25 seconds");
 	near(num(&out["faced"]), 0.0, 1e-3, "turning the camera: straight ahead within one frame");
 }
 

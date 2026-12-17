@@ -26,7 +26,7 @@
 ## LoadOnDemand: 1
 ## Dependencies: Polestar
 ## X-License: GPL-3.0-only
-## X-Website: https://github.com/fitzforge/polestar
+## X-Website: https://github.com/Polestar-Guides/polestar
 ## X-Polestar-Skin: celestial, obsidian, folio, tactical, halo_craft, rose_pine, nord, ember, mocha, forest, class_warrior, class_paladin, class_hunter, class_rogue, class_priest, class_shaman, class_mage, class_warlock, vellum, lumen, beacon, aurora, hairline, umbra, waymark, lanterns, sheen, atlas
 ## X-Polestar-Layout: atlas
 ## X-Polestar-Layout-Preset: atlas = Atlas

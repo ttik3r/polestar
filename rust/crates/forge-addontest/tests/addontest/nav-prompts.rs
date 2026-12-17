@@ -635,10 +635,13 @@ fn alerts_a_notice_wraps_its_line_grows_the_banner_and_goes_on_hide_a_transport_
 		A.ShowNotice("Polestar is hidden here", line, 12)
 		A.HideNotice()
 		local hidden = not b:IsShown()
-		A.ShowBanner("Boat to Farland Pier", "Arrives in %s", 30)
+		A.ShowBanner("Boat to Farland Pier", "Arrives in %s", 30, "boat")
 		A.HideNotice()
+		local boatTex = b.Glyph:GetTexture()
+		A.ShowBanner("Zeppelin to Orgrimmar", "Arrives in %s", 30, "zeppelin")
+		local zepTex = b.Glyph:GetTexture()
 		emit({ notice = notice, still = still, gone = gone, hidden = hidden, transit = { shown = b:IsShown(), height = b:GetHeight(),
-			wraps = b.When:GetWordWrap(), when = b.When:GetText(), boat = b.Glyph:GetTexture():match("icon%-boat$") ~= nil, hot = b.Hot:IsShown() } })
+			wraps = b.When:GetWordWrap(), when = b.When:GetText(), boat = boatTex:match("travel%-boat$") ~= nil, zeppelin = zepTex:match("travel%-zeppelin$") ~= nil, hot = b.Hot:IsShown() } })
 	"#,
 	);
 	assert_eq!(
@@ -652,8 +655,8 @@ fn alerts_a_notice_wraps_its_line_grows_the_banner_and_goes_on_hide_a_transport_
 	assert_eq!(out[0]["hidden"], true);
 	assert_eq!(
 		out[0]["transit"],
-		json!({ "shown": true, "height": 56, "wraps": false, "when": "Arrives in 0:30", "boat": true, "hot": false }),
-		"HideNotice leaves a countdown up, the boat without the emblem's hot centre"
+		json!({ "shown": true, "height": 56, "wraps": false, "when": "Arrives in 0:30", "boat": true, "zeppelin": true, "hot": false }),
+		"HideNotice leaves a countdown up, with per-transport glyph and without the emblem's hot centre"
 	);
 }
 

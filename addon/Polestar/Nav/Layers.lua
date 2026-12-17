@@ -150,20 +150,25 @@ local function updateRoute(world)
 	end
 	local pins = {}
 	for i = ci, #legs - 1 do
-		local to, nextLeg, choke = legs[i].to, legs[i + 1], legs[i].choke
+		local leg, to, nextLeg, choke = legs[i], legs[i].to, legs[i + 1], legs[i].choke
 		local icon = type(choke) == "table" and CHOKE_ICON[choke.kind] or nil
-		local place = icon and choke.name
-		local step = format(L["Travel route, step %s"], i .. "/" .. #legs)
-		pins[#pins + 1] = {
-			c = to.c, wx = to.wx, wy = to.wy, color = color("arrow"), priority = 50,
-			icon = icon or "map:stop", size = not icon and 15 or nil,
-			label = nextLeg.label, step = i,
-			tooltip = function(tip)
-				tip:SetText(nextLeg.label or "")
-				if place then tip:AddLine(place, 1, 1, 1) end
-				tip:AddLine(step, 0.7, 0.7, 0.7)
-			end,
-		}
+		-- Skip cluttered intermediate stop pins on seamless walk-to-walk approach chains
+		-- (keep pins on crossings, lifts, caves, tunnels, passes, docks, flight masters, portals, hearth, and the goal).
+		local quiet = leg.kind == "walk" and nextLeg.kind == "walk" and not icon and leg.step == "chain"
+		if not quiet then
+			local place = icon and choke.name
+			local step = format(L["Travel route, step %s"], i .. "/" .. #legs)
+			pins[#pins + 1] = {
+				c = to.c, wx = to.wx, wy = to.wy, color = color("arrow"), priority = 50,
+				icon = icon or "map:stop", size = not icon and 15 or nil,
+				label = nextLeg.label, step = i,
+				tooltip = function(tip)
+					tip:SetText(nextLeg.label or "")
+					if place then tip:AddLine(place, 1, 1, 1) end
+					tip:AddLine(step, 0.7, 0.7, 0.7)
+				end,
+			}
+		end
 	end
 	Pins.SetLayer(ROUTE, pins, { world = true, minimap = false, scale = 0.9 })
 end

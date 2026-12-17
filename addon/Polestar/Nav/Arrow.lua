@@ -69,13 +69,10 @@ local MAX_TURN = 3.5         -- radians a second the bearing may swing (about 20
 -- (1/s, higher is quicker), solved exactly over each frame, so it moves the
 -- same at any frame rate (turnStep). Its speed carries over: when the aim
 -- moves (20 times a second while walking) the arrow gathers speed into the
--- new direction and slows into it, never past it from rest, where the
--- first-order ease before it (0.3.x: 24, 12, 6) jumped to full speed at every
--- move. Each rate is twice the old one, so the arrow trails a turning aim by
--- the same 1/12 s (Smooth) and takes a new direction sooner: 90% of the way in
--- 0.16 s against 0.19. On test walks along real routes, at 60 frames a
--- second, the swing's angular acceleration fell 40% (RMS) and its jerk 65%.
-local TURN = { snappy = 48, smooth = 24, gentle = 12 }
+-- new direction and slows into it, never past it from rest. Calmed rates
+-- glide serenely (~0.40 s for default Smooth) and absorb brief aim jolts,
+-- while player facing is subtracted every frame so camera turns stay instant.
+local TURN = { snappy = 24, smooth = 9, gentle = 5 }
 local CLOSE_RANGE = 250      -- yards over which the colour shifts toward success (nav.arrowNearRange)
 local DIAL = 64
 
@@ -1318,6 +1315,7 @@ local function setMode(m)
 	mode = m
 	if m == "travel" then D.near = nil end -- repaint after a mode or theme change
 	turnVel = 0 -- a speed from before an arrival or an instruction does not carry into the next walk
+	still.goalFresh = true
 	if roamWide and not ownLines(m) then roamWidth(false) end
 	local travel, done, act, idle = m == "travel", m == "arrived" or m == "arrived-underwater" or m == "search" or ownLines(m), m == "instruction", m == "idle"
 	-- Waiting for a walking route, the arrow points straight at what the walk will lead to.
@@ -1677,13 +1675,20 @@ local function sample(elapsed, fromStill)
 		local f
 		if useRead then f = still.f else f = facing() end
 		local bearing = f and wrap(angle + f) or angle
+		local curVer = T and T.version or nil
+		local curLeg = T and T.CurrentLeg and T.CurrentLeg() or nil
 		if not hasAngle or byBearing ~= (f ~= nil) then
 			byBearing = f ~= nil
 			curBearing, hasAngle, turnVel = bearing, true, 0
 			curAngle = angle
+			goalAngle = bearing
+			still.goalFresh, still.goalVer, still.goalLeg = nil, curVer, curLeg
 			setRotation(curAngle)
+		elseif still.goalFresh or curVer ~= still.goalVer or curLeg ~= still.goalLeg
+			or abs(wrap(bearing - goalAngle)) >= 0.035 then
+			goalAngle = bearing
+			still.goalFresh, still.goalVer, still.goalLeg = nil, curVer, curLeg
 		end
-		goalAngle = bearing
 	end
 	-- The caption stays "Finding a walking route" until the walk is in.
 	if routing then return true end

@@ -18452,7 +18452,7 @@ do
 					goals = {
 						{ t = "kill", quest = 287, title = "Frostmane Hold", target = "Frostmane Headhunter", npc = 1123, count = 5, oi = 1, map = 1426, x = 25.5, y = 50.86, z = 391.6, f = "e", spotsPacked = "25.8,51.5,381.4,40,3;23.8,51,399.2,40,5;23.9,53.3,386,40,1;21.7,51.1,384.1,40,4;21.9,54.6,389.5,40,2;40.9,43.8,441.1,40,1,1;39.3,35.9,428.5,40,1,1", lvl = 9, note = "{npc:1123}, below ground" },
 						{ t = "goto", text = "{area:135}", area = 135, map = 1426, x = 21.3, y = 54.2, z = 400, f = "e" },
-						{ t = "complete", quest = 287, title = "Frostmane Hold", objs = { { text = "Frostmane Headhunter", count = 5 }, { text = "Fully explore Frostmane Hold", count = 1 } } },
+						{ t = "complete", quest = 287, title = "Frostmane Hold", map = 1426, x = 21.3, y = 54.2, z = 400, f = "e", note = "walk to the back of the cave", objs = { { text = "Frostmane Headhunter", count = 5 }, { text = "Fully explore Frostmane Hold", count = 1 } } },
 					},
 				},
 				{
@@ -19798,7 +19798,7 @@ do
 					goals = {
 						{ t = "kill", quest = 287, title = "Frostmane Hold", target = "Frostmane Headhunter", npc = 1123, count = 5, oi = 1, map = 1426, x = 25.5, y = 50.86, z = 391.6, f = "e", spotsPacked = "25.8,51.5,381.4,40,3;23.8,51,399.2,40,5;23.9,53.3,386,40,1;21.7,51.1,384.1,40,4;21.9,54.6,389.5,40,2;40.9,43.8,441.1,40,1,1;39.3,35.9,428.5,40,1,1", lvl = 9, note = "{npc:1123}, below ground" },
 						{ t = "goto", text = "{area:135}", area = 135, map = 1426, x = 21.3, y = 54.2, z = 400, f = "e" },
-						{ t = "complete", quest = 287, title = "Frostmane Hold", objs = { { text = "Frostmane Headhunter", count = 5 }, { text = "Fully explore Frostmane Hold", count = 1 } } },
+						{ t = "complete", quest = 287, title = "Frostmane Hold", map = 1426, x = 21.3, y = 54.2, z = 400, f = "e", note = "walk to the back of the cave", objs = { { text = "Frostmane Headhunter", count = 5 }, { text = "Fully explore Frostmane Hold", count = 1 } } },
 					},
 				},
 				{

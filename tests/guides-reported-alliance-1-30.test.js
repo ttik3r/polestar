@@ -4010,3 +4010,17 @@ test('Elwynn Forest (Human): McBride\'s follow-ups come before the optional walk
 	const pairs = read('route-fixes.json').deliberate.pairs.filter((p) => `${p.b}` === 'turnin,91741');
 	assert.deepEqual(pairs, [], 'no route pair on the book\'s hand-in: its first hand-in is two Abbey stops earlier');
 });
+
+// #6683: Frostmane Hold (287) had a bare `complete 287` after `goto 21.3,54.2`, so once the goto ticked done
+// the arrow fell back to the Headhunter camp outside instead of leading to the back of the cave.
+test('Dun Morogh (#6683): Frostmane Hold complete 287 carries explicit cave-interior coordinates', () => {
+	for (const rel of DUN_MOROGHS) {
+		const text = fs.readFileSync(path.join(OFFICIAL_DIR, rel), 'utf8');
+		assert.match(text, /complete 287 @21\.3,54\.2/, `${rel} should pin complete 287 to @21.3,54.2`);
+	}
+	const seedText = fs.readFileSync(
+		path.join(__dirname, '..', 'forge', 'seed', 'guides', 'forever', 'alliance', 'dwarf-gnome', '01-dun-morogh.guide'),
+		'utf8',
+	);
+	assert.match(seedText, /complete 287 @21\.3,54\.2/, 'seed 01-dun-morogh.guide should pin complete 287 to @21.3,54.2');
+});

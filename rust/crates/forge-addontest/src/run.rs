@@ -2,9 +2,15 @@
 
 use serde_json::Value;
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
-use std::sync::LazyLock;
+use std::sync::{LazyLock, Mutex};
+
+/// Optional environment variable pointing at a staged nav-pack parent directory (holding `Polestar_Nav/`,
+/// `Polestar_Nav_EK/`, `Polestar_Nav_Kalimdor/`) or directly at a `Polestar_Nav` folder. When set, all
+/// nav addon loads redirect there without modifying committed `addon/Polestar_Nav*`.
+pub const NAV_ADDON_OVERRIDE_ENV: &str = "POLESTAR_NAV_ADDON_OVERRIDE_DIR";
 
 /// The repository root: the checkout the tests run in (cargo test runs them from the crate's folder), found when
 /// they run, not when they are built, so a target folder shared by two checkouts never tests the other one's addon.
@@ -24,6 +30,51 @@ fn checkout_root(from: &Path) -> Option<PathBuf> {
 /// addon/: the addons tests load by name.
 pub fn addons_dir() -> PathBuf {
 	root().join("addon")
+}
+
+/// Whether `name` is `Polestar_Nav` or one of its load-on-demand continent part addons.
+pub fn is_nav_addon(name: &str) -> bool {
+	name == "Polestar_Nav" || forge_nav::pack::PARTS.iter().any(|(_, p)| *p == name)
+}
+
+fn resolve_nav_override(raw: Option<std::ffi::OsString>) -> Option<PathBuf> {
+	let raw = raw.filter(|v| !v.is_empty())?;
+	let p = PathBuf::from(raw);
+	if p.file_name().is_some_and(|n| n == "Polestar_Nav") && !p.join("Polestar_Nav").is_dir() {
+		if let Some(parent) = p.parent() {
+			return Some(parent.to_path_buf());
+		}
+	}
+	Some(p)
+}
+
+fn nav_override_dir() -> Option<PathBuf> {
+	resolve_nav_override(std::env::var_os(NAV_ADDON_OVERRIDE_ENV))
+}
+
+/// Parent directory holding `Polestar_Nav`, `Polestar_Nav_EK` and `Polestar_Nav_Kalimdor`:
+/// `$POLESTAR_NAV_ADDON_OVERRIDE_DIR` when set (accepting either the parent addons folder or a `Polestar_Nav`
+/// folder directly), else [`addons_dir()`].
+pub fn nav_addons_dir() -> PathBuf {
+	nav_override_dir().unwrap_or_else(addons_dir)
+}
+
+/// Folder of addon `name`: under [`nav_addons_dir()`] for `Polestar_Nav` and its continent parts, else
+/// under [`addons_dir()`].
+pub fn addon_dir(name: &str) -> PathBuf {
+	if is_nav_addon(name) {
+		nav_addons_dir().join(name)
+	} else {
+		addons_dir().join(name)
+	}
+}
+
+fn redirected_nav_dir(dir: &Path) -> Option<PathBuf> {
+	let ov = nav_override_dir()?;
+	let addons = addons_dir();
+	let rel = dir.strip_prefix(&addons).ok()?;
+	let name = rel.to_str()?;
+	is_nav_addon(name).then(|| ov.join(name))
 }
 
 /// tests/lua: the client stub and the other stubs.
@@ -132,10 +183,26 @@ pub fn xml_files(xml: &Path) -> Result<Vec<PathBuf>, String> {
 	Ok(out)
 }
 
-fn expand(addon_dir: &Path, entries: &[String]) -> Result<Vec<PathBuf>, String> {
+fn expand_with_fallback(addon_dir: &Path, fallback: Option<&Path>, entries: &[String]) -> Result<Vec<PathBuf>, String> {
 	let mut out = Vec::new();
 	for rel in entries {
-		let target = if Path::new(rel).is_absolute() { PathBuf::from(rel) } else { join(addon_dir, rel) };
+		let target = if Path::new(rel).is_absolute() {
+			PathBuf::from(rel)
+		} else {
+			let primary = join(addon_dir, rel);
+			if primary.exists() {
+				primary
+			} else if let Some(fb) = fallback {
+				let alt = join(fb, rel);
+				if alt.exists() {
+					alt
+				} else {
+					primary
+				}
+			} else {
+				primary
+			}
+		};
 		if !target.exists() {
 			return Err(format!("{}: missing {rel}", shown(addon_dir)));
 		}
@@ -148,21 +215,47 @@ fn expand(addon_dir: &Path, entries: &[String]) -> Result<Vec<PathBuf>, String> 
 	Ok(out)
 }
 
-/// The TOC's file list (lines that are not blank, comments or `##` metadata).
-pub fn toc_entries(addon_dir: &Path) -> Result<Vec<String>, String> {
+fn expand(addon_dir: &Path, entries: &[String]) -> Result<Vec<PathBuf>, String> {
+	expand_with_fallback(addon_dir, None, entries)
+}
+
+fn toc_entries_raw(addon_dir: &Path) -> Result<Vec<String>, String> {
 	let name = addon_dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
 	let toc = addon_dir.join(format!("{name}.toc"));
 	let text = std::fs::read_to_string(&toc).map_err(|_| format!("no TOC at {}", shown(&toc)))?;
 	Ok(text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(String::from).collect())
 }
 
-/// The files an addon folder's TOC loads, in order (the folder may be anywhere).
-pub fn dir_files(dir: &Path) -> Result<Vec<PathBuf>, String> {
-	expand(dir, &toc_entries(dir)?)
+/// The TOC's file list (lines that are not blank, comments or `##` metadata).
+pub fn toc_entries(addon_dir: &Path) -> Result<Vec<String>, String> {
+	if let Some(ov) = redirected_nav_dir(addon_dir) {
+		let name = ov.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+		if ov.join(format!("{name}.toc")).is_file() {
+			return toc_entries_raw(&ov);
+		}
+	}
+	toc_entries_raw(addon_dir)
 }
 
-/// The files addon/<name>'s TOC loads, in order.
+/// The files an addon folder's TOC loads, in order (the folder may be anywhere).
+pub fn dir_files(dir: &Path) -> Result<Vec<PathBuf>, String> {
+	if let Some(ov) = redirected_nav_dir(dir) {
+		let name = ov.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+		let toc_dir = if ov.join(format!("{name}.toc")).is_file() { ov.as_path() } else { dir };
+		return expand_with_fallback(&ov, Some(dir), &toc_entries_raw(toc_dir)?);
+	}
+	expand(dir, &toc_entries_raw(dir)?)
+}
+
+/// The files addon/<name>'s TOC loads, in order (respecting `$POLESTAR_NAV_ADDON_OVERRIDE_DIR` for
+/// `Polestar_Nav` and its continent parts).
 pub fn toc_files(name: &str) -> Result<Vec<PathBuf>, String> {
+	if is_nav_addon(name) && nav_override_dir().is_some() {
+		let primary = addon_dir(name);
+		let fallback = addons_dir().join(name);
+		let toc_dir = if primary.join(format!("{name}.toc")).is_file() { primary.as_path() } else { fallback.as_path() };
+		return expand_with_fallback(&primary, Some(&fallback), &toc_entries_raw(toc_dir)?);
+	}
 	dir_files(&addons_dir().join(name))
 }
 
@@ -207,17 +300,24 @@ end"
 	// Theme/SkinApi.lua, when one of them is wanted), Freedoom Arcade (Polestar_Arcade: Maps/Arcade.lua, the
 	// first Play), the quest-log modes (Polestar_FreeMode: Lookup/Free.lua or Lookup/Handins.lua, when one opens) and the
 	// ground trail (Polestar_GroundTrail: Nav/WorldTrail.lua, when it is turned on or its introduction opens).
-	static PART_FILES: LazyLock<Result<Vec<(String, String)>, String>> = LazyLock::new(|| {
-		let names = forge_nav::pack::PARTS.iter().map(|(_, p)| *p).chain(LOAD_ON_DEMAND.iter().copied());
-		Ok(names
-			.filter_map(|name| {
-				let files = toc_files(name).ok()?;
-				let paths: Vec<_> = files.iter().map(|p| path_str(p)).collect();
-				Some((name.to_owned(), format!("[{}] = {{ {} }}", lua_string(name), paths.join(", "))))
+	static PART_FILES: LazyLock<Mutex<HashMap<PathBuf, Vec<(String, String)>>>> = LazyLock::new(Default::default);
+	let cached_parts: Vec<(String, String)> = {
+		let mut cache = PART_FILES.lock().unwrap_or_else(|e| e.into_inner());
+		cache
+			.entry(nav_addons_dir())
+			.or_insert_with(|| {
+				let names = forge_nav::pack::PARTS.iter().map(|(_, p)| *p).chain(LOAD_ON_DEMAND.iter().copied());
+				names
+					.filter_map(|name| {
+						let files = toc_files(name).ok()?;
+						let paths: Vec<_> = files.iter().map(|p| path_str(p)).collect();
+						Some((name.to_owned(), format!("[{}] = {{ {} }}", lua_string(name), paths.join(", "))))
+					})
+					.collect()
 			})
-			.collect())
-	});
-	let parts: Vec<_> = PART_FILES.as_ref().map_err(Clone::clone)?.iter().filter(|(name, _)| !opts.addons.iter().any(|a| a.addon_name() == name)).map(|(_, entry)| entry.as_str()).collect();
+			.clone()
+	};
+	let parts: Vec<&str> = cached_parts.iter().filter(|(name, _)| !opts.addons.iter().any(|a| a.addon_name() == name)).map(|(_, entry)| entry.as_str()).collect();
 	if !parts.is_empty() {
 		lines.push(format!(
 			"do
@@ -239,7 +339,13 @@ end",
 		let name = entry.addon_name();
 		let files = match entry {
 			Addon::Name(n) => toc_files(n)?,
-			Addon::Files(n, files) => expand(&addons_dir().join(n), files)?,
+			Addon::Files(n, files) => {
+				if is_nav_addon(n) && nav_override_dir().is_some() {
+					expand_with_fallback(&addon_dir(n), Some(&addons_dir().join(n)), files)?
+				} else {
+					expand(&addons_dir().join(n), files)?
+				}
+			}
 			Addon::Dir(_, dir) => dir_files(dir)?,
 		};
 		let saved = opts.saved.iter().find(|(n, _)| n == name).map_or_else(|| "nil".to_string(), |(_, lua)| format!("function() {lua} end"));
@@ -445,5 +551,22 @@ mod tests {
 		}
 		hits.sort();
 		assert!(hits.is_empty(), "read the checkout through run::root(), not the build-time manifest folder: {hits:?}");
+	}
+
+	#[test]
+	fn nav_override_dir_accepts_parent_or_polestar_nav_dir_and_leaves_other_addons_alone() {
+		let tmp = TempDir::new("polestar-nav-override-");
+		let parent = tmp.path();
+		let nav = parent.join("Polestar_Nav");
+		std::fs::create_dir_all(&nav).unwrap();
+		assert_eq!(super::resolve_nav_override(None), None);
+		assert_eq!(super::resolve_nav_override(Some("".into())), None);
+		assert_eq!(super::resolve_nav_override(Some(parent.as_os_str().to_os_string())), Some(parent.to_path_buf()));
+		assert_eq!(super::resolve_nav_override(Some(nav.as_os_str().to_os_string())), Some(parent.to_path_buf()));
+		assert!(super::is_nav_addon("Polestar_Nav"));
+		assert!(super::is_nav_addon("Polestar_Nav_EK"));
+		assert!(super::is_nav_addon("Polestar_Nav_Kalimdor"));
+		assert!(!super::is_nav_addon("Polestar"));
+		assert!(!super::is_nav_addon("Polestar_Guides"));
 	}
 }

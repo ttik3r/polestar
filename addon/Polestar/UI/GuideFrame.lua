@@ -2703,7 +2703,9 @@ GF.Part(function(GF)
 				empty.Text:SetText(reward.title .. "\n" .. reward.text)
 			else
 				empty.Title:SetText(L["The rest of this guide follows from a skipped step"])
-				empty.Text:SetText(string.format(L["You skipped %s, and the steps after it need its quests. Undo the skip to carry on, or do that step yourself: the guide picks up from there."],
+				empty.Text:SetText(string.format(
+					skipped.way and L["You skipped %s, and the steps after it wait on that choice. Undo the skip to pick a way."]
+						or L["You skipped %s, and the steps after it need its quests. Undo the skip to carry on, or do that step yourself: the guide picks up from there."],
 					"|c" .. Theme.Hex("text") .. (skipped.title or "") .. "|r"))
 			end
 			local fix = reward and reward.fix

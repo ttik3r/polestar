@@ -42,6 +42,10 @@ local cache, cached, cacheMap = {}, 0, nil
 local here  -- the player's accepted tile: { map, E, D, kx, ky, live, allow, at, x, y }
 local cand  -- a tile the player has stepped into: { kx, ky, since }
 
+local function isFormat6(D)
+	return type(D) == "table" and D.format == 6
+end
+
 local function data(map)
 	local E = _G.Polestar_NavEngine
 	if type(E) ~= "table" or type(E.SurfacesAt) ~= "function" then return nil end
@@ -51,7 +55,8 @@ local function data(map)
 	end
 	local all = _G.PolestarPathData
 	local D = type(all) == "table" and all[map] or nil
-	if type(D) ~= "table" or not (D.cx0 and D.cy0 and D.nx and D.ny and D.cells) then return nil end
+	if type(D) ~= "table" then return nil end
+	if D.format ~= 6 and not (D.cx0 and D.cy0 and D.nx and D.ny and D.cells) then return nil end
 	return E, D
 end
 
@@ -68,6 +73,7 @@ end
 -- A tile the maps hold nothing for (its read would drop Polestar's tile): its
 -- packed grid string is missing. Unpacked (loose) data is taken as present.
 local function noData(D, kx, ky)
+	if isFormat6(D) then return false end
 	local key = kx * D.ny + ky + 1
 	local packed = type(D.packed) == "table" and D.packed.grid or nil
 	if type(packed) ~= "table" then return false end
@@ -92,13 +98,22 @@ function Terrain.Begin(map, px, py, now, allowRead)
 	local E, D = data(map)
 	if not E then here, cand = nil, nil return false end
 	if cacheMap ~= map then cache, cached, cacheMap, here, cand = {}, 0, map, nil, nil end
-	local gx, gy, kx, ky = cellOf(D, px, py)
-	if not gx then
-		if here then here.allow = false end
-		return here ~= nil
+	local fmt6 = isFormat6(D)
+	local gx, gy, kx, ky
+	if fmt6 then
+		local ts = D.tileSize or (160 / 3)
+		kx = floor((py - (D.origWy or 0)) / ts)
+		ky = floor((px - (D.origWx or 0)) / ts)
+		gx, gy = floor(px * 0.5), floor(py * 0.5)
+	else
+		gx, gy, kx, ky = cellOf(D, px, py)
+		if not gx then
+			if here then here.allow = false end
+			return here ~= nil
+		end
 	end
 	if not here then
-		here = { map = map, kx = kx, ky = ky, live = false, at = -huge }
+		here = { map = map, kx = kx, ky = ky, live = false, at = -huge, fmt6 = fmt6 }
 	elseif here.kx ~= kx or here.ky ~= ky then
 		if not (cand and cand.kx == kx and cand.ky == ky) then cand = { kx = kx, ky = ky, since = now } end
 		if now - cand.since >= SETTLE then
@@ -107,7 +122,7 @@ function Terrain.Begin(map, px, py, now, allowRead)
 	else
 		cand = nil
 	end
-	here.E, here.D = E, D
+	here.E, here.D, here.fmt6 = E, D, fmt6
 	here.allow = allowRead and here.kx == kx and here.ky == ky and not noData(D, kx, ky) or false
 	if not here.allow then
 		here.live = false
@@ -118,8 +133,14 @@ function Terrain.Begin(map, px, py, now, allowRead)
 		here.at, here.x, here.y = now, px, py
 		local ok, n = pcall(E.SurfacesAt, map, px, py, surf)
 		here.live = ok and n ~= nil or false
+		if not here.live and fmt6 and type(E.SurfacesLoaded) == "function" then
+			local lok, ln = pcall(E.SurfacesLoaded, map, px, py, surf)
+			if lok and ln ~= nil then
+				here.live, n = true, ln
+			end
+		end
 		if here.live then
-			local key = gx * 65536 + gy
+			local key = fmt6 and ((gx + 32768) * 65536 + (gy + 32768)) or (gx * 65536 + gy)
 			if cache[key] == nil then store(key, n) end
 		end
 	end
@@ -131,12 +152,35 @@ end
 function Terrain.Cell(x, y)
 	local h = here
 	if not (h and h.D) then return nil end
+	if h.fmt6 then
+		local gx, gy = floor(x * 0.5), floor(y * 0.5)
+		local key = (gx + 32768) * 65536 + (gy + 32768)
+		local cell = cache[key]
+		if cell ~= nil then return cell, key end
+		if type(h.E.SurfacesLoaded) == "function" then
+			local ok, n = pcall(h.E.SurfacesLoaded, h.map, x, y, surf)
+			if ok and n ~= nil then return store(key, n), key end
+			return nil
+		end
+		if not (h.allow and h.live) then return nil end
+		local ok, n = pcall(h.E.SurfacesAt, h.map, x, y, surf)
+		if not ok or n == nil then return nil end
+		return store(key, n), key
+	end
 	local gx, gy, kx, ky = cellOf(h.D, x, y)
 	if not gx then return nil end
 	local key = gx * 65536 + gy
 	local cell = cache[key]
 	if cell ~= nil then return cell, key end
-	if not (h.allow and h.live) or kx ~= h.kx or ky ~= h.ky then return nil end
+	if not (h.allow and h.live) or kx ~= h.kx or ky ~= h.ky then
+		local D = h.D
+		local hasGrid = (type(D.packed) == "table" and type(D.packed.grid) == "table") or type(D.grid) == "table"
+		if not hasGrid and type(h.E.SurfacesLoaded) == "function" then
+			local ok, n = pcall(h.E.SurfacesLoaded, h.map, x, y, surf)
+			if ok and n ~= nil then return store(key, n), key end
+		end
+		return nil
+	end
 	local ok, n = pcall(h.E.SurfacesAt, h.map, x, y, surf)
 	if not ok then return nil end
 	if n == nil then h.live = false return nil end -- evicted since the probe: stop reading
@@ -268,16 +312,68 @@ local function bilinearFrom(x, y, z0, marks0, wet, cachedOnly)
 	return wsum > 0 and (sum / wsum) or z0
 end
 
+-- Read-only exact continuous 3D surface height for format-6 maps (zero grid peeking).
+-- Returns z, flags, loaded (loaded == false when the tile is not decoded in cache).
+local function fmt6Height(h, x, y, refZ, wet)
+	local E = h.E
+	if type(E.SurfaceHeight) == "function" then
+		local ok, z, flags, loaded = pcall(E.SurfaceHeight, h.map, x, y, refZ)
+		if not ok or not loaded then return nil, nil, false end
+		if type(z) ~= "number" then return nil, nil, true end
+		if wet == false and water(flags) then return nil, flags, true end
+		return z, flags, true
+	end
+	if type(E.SurfacesLoaded) == "function" then
+		local ok, n = pcall(E.SurfacesLoaded, h.map, x, y, surf)
+		if not ok or n == nil then return nil, nil, false end
+		if n == 0 then return nil, nil, true end
+		local z0, marks0
+		if refZ ~= nil then
+			local filter = false
+			if wet ~= nil then
+				for i = 1, n do
+					if type(surf[i]) == "number" and water(surf[-i]) == wet then filter = true break end
+				end
+			end
+			local gap
+			for i = 1, n do
+				local z = surf[i]
+				if type(z) == "number" and (not filter or water(surf[-i]) == wet) and (not gap or abs(z - refZ) < gap) then
+					z0, gap, marks0 = z, abs(z - refZ), surf[-i]
+				end
+			end
+		elseif n == 1 then
+			z0, marks0 = surf[1], surf[-1]
+		elseif wet ~= nil then
+			local nKind = 0
+			for i = 1, n do
+				if type(surf[i]) == "number" and water(surf[-i]) == wet then
+					nKind, z0, marks0 = nKind + 1, surf[i], surf[-i]
+				end
+			end
+			if nKind ~= 1 then z0, marks0 = nil, nil end
+		end
+		if type(z0) ~= "number" or (wet == false and water(marks0)) then return nil, marks0, true end
+		return z0, marks0, true
+	end
+	return nil, nil, false
+end
+
 -- Smooth bilinear surface height at (x, y) continuous with refZ (or the unique surface when refZ is nil).
 -- Returns interpolated height and the primary cell's raw surface height, or nil when unknown/ambiguous.
 function Terrain.HeightBilinear(x, y, refZ, swimming, cachedOnly)
 	local h = here
 	if not (h and h.D) then return nil end
+	local wet = wantWater(swimming)
+	if h.fmt6 then
+		local z, _, loaded = fmt6Height(h, x, y, refZ, wet)
+		if not loaded or not z then return nil end
+		return z, z
+	end
 	local gx, gy = cellOf(h.D, x, y)
 	if not gx then return nil end
 	local cell = cellAt(gx, gy, cachedOnly)
 	if not cell then return nil end
-	local wet = wantWater(swimming)
 	local z0, marks0
 	if refZ ~= nil then
 		z0, marks0 = closest(cell, refZ, wet)
@@ -369,8 +465,14 @@ function Terrain.PlaceLift(map, px, py, now, allowRead, toward, away, feet, gues
 		local flat2 = away * away - lift * lift
 		flat = flat2 > 1 and sqrt(flat2) or 1
 		if flat < PLACE_NEAR then return nil end
-		local cell = Terrain.Cell(px + flat * math.cos(toward), py + flat * math.sin(toward))
-		local z = cell and closest(cell, feet + lift, wet)
+		local tx, ty = px + flat * math.cos(toward), py + flat * math.sin(toward)
+		local z
+		if here and here.fmt6 then
+			z = fmt6Height(here, tx, ty, feet + lift, wet)
+		else
+			local cell = Terrain.Cell(tx, ty)
+			z = cell and closest(cell, feet + lift, wet)
+		end
 		if not z then return nil end
 		if abs(z - feet - lift) < 0.01 then break end
 		lift = z - feet
@@ -543,32 +645,43 @@ local function sampleStrip(route, c, first, last, seed, back, over, wet)
 	local unread = false
 	-- The last height taken, the cell it was taken in and where along the strip that was.
 	local ref, cellOfRef, refAt = seed, nil, seed and back or nil
+	local h = here
+	local fmt6 = h and h.fmt6 or false
 	for k = 0, floor(last - first) do
 		local x, y = Trail.PointAt(route, first + k)
-		local cell, key = Terrain.Cell(x, y)
-		if cell == nil then unread = true break end
-		local z, marks
-		if cell then
-			if ref then
-				z, marks = closest(cell, ref, wet)
-			elseif cell.n == 1 then
-				z, marks = cell[1], cell[-1]
-			elseif wet ~= nil then
-				-- One surface of the player's kind (e.g. a dock deck over bay water): unambiguous without a seed.
-				local nKind = 0
-				for i = 1, cell.n do
-					if type(cell[i]) == "number" and water(cell[-i]) == wet then
-						nKind, z, marks = nKind + 1, cell[i], cell[-i]
-					end
-				end
-				if nKind ~= 1 then z, marks = nil, nil end
-			end
-			-- A dry walker crossing a narrow water-only gap (a pier edge or smoothed corner over bay
-			-- water, #5887) has no dry ground here: bridge it with STRIP_GAP instead of plunging to
-			-- water level or ending the strip against STRIP_RISE.
-			if z and wet == false and water(marks) then z = nil end
-			-- Another cell's surface too far from the last height for the cells between: another floor.
+		local z, marks, key
+		if fmt6 then
+			local loaded
+			z, marks, loaded = fmt6Height(h, x, y, ref, wet)
+			if not loaded then unread = true break end
+			key = floor(x * 0.5) * 65536 + floor(y * 0.5)
 			if z and ref and key ~= cellOfRef and abs(z - ref) > STRIP_RISE * (1 + max(0, abs(k - refAt) - 1) / CELL) then break end
+		else
+			local cell
+			cell, key = Terrain.Cell(x, y)
+			if cell == nil then unread = true break end
+			if cell then
+				if ref then
+					z, marks = closest(cell, ref, wet)
+				elseif cell.n == 1 then
+					z, marks = cell[1], cell[-1]
+				elseif wet ~= nil then
+					-- One surface of the player's kind (e.g. a dock deck over bay water): unambiguous without a seed.
+					local nKind = 0
+					for i = 1, cell.n do
+						if type(cell[i]) == "number" and water(cell[-i]) == wet then
+							nKind, z, marks = nKind + 1, cell[i], cell[-i]
+						end
+					end
+					if nKind ~= 1 then z, marks = nil, nil end
+				end
+				-- A dry walker crossing a narrow water-only gap (a pier edge or smoothed corner over bay
+				-- water, #5887) has no dry ground here: bridge it with STRIP_GAP instead of plunging to
+				-- water level or ending the strip against STRIP_RISE.
+				if z and wet == false and water(marks) then z = nil end
+				-- Another cell's surface too far from the last height for the cells between: another floor.
+				if z and ref and key ~= cellOfRef and abs(z - ref) > STRIP_RISE * (1 + max(0, abs(k - refAt) - 1) / CELL) then break end
+			end
 		end
 		if not z and m + 1 - known > STRIP_GAP then break end
 		m = m + 1
@@ -583,29 +696,34 @@ local function sampleStrip(route, c, first, last, seed, back, over, wet)
 	end
 	if known < 2 then return nil end
 	for i = known + 1, m do xs[i], ys[i], cum[i], zs[i] = nil, nil, nil, nil end
-	-- Smooth each ground sample bilinearly across its 4 surrounding cells (cliff/bridge/water safe)
-	-- before evening out 2 yd quantization plateaus along the strip.
-	local h = here
-	if h and h.D then
-		for i = 1, known do
-			local gx, gy = cellOf(h.D, xs[i], ys[i])
-			local cell = gx and cache[gx * 65536 + gy]
-			if cell then
-				local z0, marks0 = closest(cell, zs[i], wet)
-				if z0 and not (wet == false and water(marks0)) and abs(z0 - zs[i]) <= BILINEAR_GAP then
-					zs[i] = bilinearFrom(xs[i], ys[i], z0, marks0, wet, unread and i > known - 4)
+	local even
+	if fmt6 then
+		-- Format-6 3D navmesh surfaces are exact continuous planes: no bilinear grid hack or plateau evening.
+		even = zs
+	else
+		-- Smooth each ground sample bilinearly across its 4 surrounding cells (cliff/bridge/water safe)
+		-- before evening out 2 yd quantization plateaus along the strip.
+		if h and h.D then
+			for i = 1, known do
+				local gx, gy = cellOf(h.D, xs[i], ys[i])
+				local cell = gx and cache[gx * 65536 + gy]
+				if cell then
+					local z0, marks0 = closest(cell, zs[i], wet)
+					if z0 and not (wet == false and water(marks0)) and abs(z0 - zs[i]) <= BILINEAR_GAP then
+						zs[i] = bilinearFrom(xs[i], ys[i], z0, marks0, wet, unread and i > known - 4)
+					end
 				end
 			end
 		end
-	end
-	local even = {}
-	for i = 1, known do
-		local sum, weight = 0, 0
-		for j = max(1, i - STRIP_EVEN), min(known, i + STRIP_EVEN) do
-			local w = STRIP_EVEN + 1 - abs(j - i)
-			sum, weight = sum + zs[j] * w, weight + w
+		even = {}
+		for i = 1, known do
+			local sum, weight = 0, 0
+			for j = max(1, i - STRIP_EVEN), min(known, i + STRIP_EVEN) do
+				local w = STRIP_EVEN + 1 - abs(j - i)
+				sum, weight = sum + zs[j] * w, weight + w
+			end
+			even[i] = sum / weight
 		end
-		even[i] = sum / weight
 	end
 	-- Ended at a cell that cannot be read yet (the next map tile is read only once the player is in it):
 	-- the strip carries on at the slope it had, for `over` yards at most. Until that tile is read it is a
@@ -623,7 +741,7 @@ local function sampleStrip(route, c, first, last, seed, back, over, wet)
 		local spread = n * sxx - sx * sx
 		local slope = n >= 6 and spread > 0 and (n * sxy - sx * sy) / spread or 0
 		if slope > 1 then slope = 1 elseif slope < -1 then slope = -1 end
-		local whole = max(1, known - STRIP_EVEN)
+		local whole = fmt6 and known or max(1, known - STRIP_EVEN)
 		for i = whole + 1, known + floor(over) do
 			if i > known then
 				-- Sample i lies i - 1 yards on from `first`: the samples are a yard apart from the strip's first.

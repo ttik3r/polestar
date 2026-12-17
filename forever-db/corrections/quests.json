@@ -3440,6 +3440,30 @@
 		},
 		"note": "Mor'zul Bloodbringer: starts with Spackle Thornberry (npc 5520), Martha Strain (npc 5753), Kurgul (npc 5815) and Jubahl Corpseseeker (npc 6382); as its giver the merged data also listed Greshka (npc 12807)."
 	},
+	"7641": {
+		"set": {
+			"pre": [
+				7638,
+				7670
+			],
+			"preAny": [
+				7638,
+				7670
+			],
+			"preAll": []
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5184 (bosse-forever, 0.4.4.2): quest log has Lord Grayson Shadowbreaker (7638) turned in at 19:19:56, Emphasis on Sacrifice (7637) accepted at 19:20:03, and The Work of Grimand Elmore (7641) accepted at 19:20:07 (30 Nov 2026 UTC), before Exorcising Terrordale (7640) was started"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#6690 (anthonypillot, 0.5.0.3): C_QuestLog check shows 7637, 7641, 7642 and 7648 turned in while neither To Show Due Judgment (7639) nor Exorcising Terrordale (7640) is completed or in the quest log"
+			}
+		],
+		"note": "The Work of Grimand Elmore (7641, Lord Grayson Shadowbreaker) opens alongside Emphasis on Sacrifice (7637) once Lord Grayson Shadowbreaker (7638 Human / 7670 Dwarf) is handed in; it does not require Exorcising Terrordale (7640). Having 7640 as its prerequisite caused the engine to mark Exorcising Terrordale as closed once a player took or finished 7641 (#6690, #5184)."
+	},
 	"7643": {
 		"set": {
 			"pre": [
@@ -22932,6 +22956,32 @@
 		},
 		"note": "The Goddess Provides counts two casts, Elune's Light and Shadowmeld; the merged data had no objective, so the guide's accept and hand-in at Shanda stood with nothing between them. The game credits the casts by script, so they are event lines."
 	},
+	"89228": {
+		"set": {
+			"skill": 356,
+			"skillLevel": 1
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#6722 (TadusPro, 0.5.0.3): Alliance twin of Horde Winter Frontier Fishery (91610) at Berdun Cliffbrew (240482) in Talrendis Point (same title, level 48 / min 45, prereqs 89001 & 91488, 10x Winter Squid)"
+			}
+		],
+		"note": "Winter Frontier Fishery (89228, Berdun Cliffbrew in Talrendis Point) is the Alliance twin of 91610 and likewise requires Apprentice Fishing (skill 356, rank 1). The quest data lacked a skill gate, so QuestDB and Lookup treated the quest as open to characters without Fishing (#6722)."
+	},
+	"91610": {
+		"set": {
+			"skill": 356,
+			"skillLevel": 1
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#6722 (TadusPro, 0.5.0.3): on a level 45+ Horde character with Home on the Range (91488) completed and without Fishing, Kurll (3621) in Valormok did not offer Winter Frontier Fishery (91610)"
+			}
+		],
+		"note": "Winter Frontier Fishery (91610, Kurll in Valormok) requires Apprentice Fishing (skill 356, rank 1). The quest data lacked a skill gate, so QuestDB and Lookup treated the quest as open to characters without Fishing (#6722)."
+	},
 	"91697": {
 		"set": {
 			"objectives": [
@@ -24679,6 +24729,36 @@
 		],
 		"note": "Furze at Ursolan offers Encroaching Corruption (86799) only once the character has reached Neutral with Timbermaw Hold (#6383)."
 	},
+	"8162": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8162, or any other bracket of Cut Arathor Supply Lines, from Deathstalker Mortis; beside them Deathmaster Dwire's The Battle for Arathi Basin! (8170) was offered to 39 people"}],
+		"note": "Cut Arathor Supply Lines (Horde, from level 20), from Deathstalker Mortis in Hammerfall: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8161": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8161, or any other bracket of Cut Arathor Supply Lines, from Deathstalker Mortis; beside them Deathmaster Dwire's The Battle for Arathi Basin! (8170) was offered to 39 people"}],
+		"note": "Cut Arathor Supply Lines (Horde, from level 30), from Deathstalker Mortis in Hammerfall: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8160": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8160, or any other bracket of Cut Arathor Supply Lines, from Deathstalker Mortis; beside them Deathmaster Dwire's The Battle for Arathi Basin! (8170) was offered to 39 people"}],
+		"note": "Cut Arathor Supply Lines (Horde, from level 40), from Deathstalker Mortis in Hammerfall: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8123": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8123, or any other bracket of Cut Arathor Supply Lines, from Deathstalker Mortis; beside them Deathmaster Dwire's The Battle for Arathi Basin! (8170) was offered to 39 people"},{"kind": "in-game-check", "ref": "#6652: Deathstalker Mortis did not offer Cut Arathor Supply Lines to a level 60 Undead Warlock standing by them"}],
+		"note": "Cut Arathor Supply Lines (Horde, from level 50), from Deathstalker Mortis in Hammerfall: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8299": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8299, or any other bracket of Cut Arathor Supply Lines, from Deathstalker Mortis; beside them Deathmaster Dwire's The Battle for Arathi Basin! (8170) was offered to 39 people"}],
+		"note": "Cut Arathor Supply Lines (Horde, from level 60), from Deathstalker Mortis in Hammerfall: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8155": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8155, or any other bracket of Arathi Basin Resources!, from Sergeant Maclear; beside them Field Marshal Oslight's The Battle for Arathi Basin! (8167) was offered to 38 people"}],
+		"note": "Arathi Basin Resources! (Alliance, from level 20), from Sergeant Maclear in Refuge Pointe: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8156": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8156, or any other bracket of Arathi Basin Resources!, from Sergeant Maclear; beside them Field Marshal Oslight's The Battle for Arathi Basin! (8167) was offered to 38 people"}],
+		"note": "Arathi Basin Resources! (Alliance, from level 30), from Sergeant Maclear in Refuge Pointe: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8154": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8154, or any other bracket of Arathi Basin Resources!, from Sergeant Maclear; beside them Field Marshal Oslight's The Battle for Arathi Basin! (8167) was offered to 38 people"}],
+		"note": "Arathi Basin Resources! (Alliance, from level 40), from Sergeant Maclear in Refuge Pointe: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8080": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8080, or any other bracket of Arathi Basin Resources!, from Sergeant Maclear; beside them Field Marshal Oslight's The Battle for Arathi Basin! (8167) was offered to 38 people"}],
+		"note": "Arathi Basin Resources! (Alliance, from level 50), from Sergeant Maclear in Refuge Pointe: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
+	"8297": { "set": {"unseen": true},
+		"source": [{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-20; data/recorded/seen.json): nobody was offered or accepted 8297, or any other bracket of Arathi Basin Resources!, from Sergeant Maclear; beside them Field Marshal Oslight's The Battle for Arathi Basin! (8167) was offered to 38 people"}],
+		"note": "Arathi Basin Resources! (Alliance, from level 60), from Sergeant Maclear in Refuge Pointe: no recording or report shows it offered on Forever. The quest stays in the data, marked \"Not seen on Forever yet\" until a recording shows it; the Arathi Basin reputation guide leaves it out (#6652)." },
 	"96246": {
 		"set": {
 			"objectives": [{ "type": "item", "id": 273050, "count": 5, "text": "Blackmaw Pouch" }],
@@ -24688,5 +24768,45 @@
 			{ "kind": "eg", "ref": "EG Link live client data, build 1.60.1.71427: the server's quest record for 96246 has questType 0 and one objective, item 273050 x5" }
 		],
 		"note": "The second Blackmaw Pouches (96246, Ekkal at the Ruins of Eldarath in Azshara, after 97327) is handed in at one talk for 5 more Blackmaw Pouches and never enters the log. The merged data had no count (read as 1) and no direct flag, so Blackmaw Hold's hand-in guide had players accept it with the pouches 97327 had just taken (#6631)."
+	},
+	"3631": {
+		"set": {
+			"breadcrumbFor": 4490
+		},
+		"source": [
+			{ "kind": "tdb", "ref": "forever-db/data/quest_prereq.jsonl: quest 4490 marks 3631 with breadcrumb=true" },
+			{ "kind": "in-game-check", "ref": "#6589: a Warlock who already had the Felsteed was still sent to pick up the breadcrumb quest" }
+		],
+		"note": "Zevrost's Summon Felsteed (3631) is a breadcrumb to Strahad Farsan's Summon Felsteed (4490) in Ratchet (#6589)."
+	},
+	"4487": {
+		"set": {
+			"breadcrumbFor": 4490
+		},
+		"source": [
+			{ "kind": "tdb", "ref": "forever-db/data/quest_prereq.jsonl: quest 4490 marks 4487 with breadcrumb=true" },
+			{ "kind": "in-game-check", "ref": "#6589: a Warlock who already had the Felsteed was still sent to pick up the breadcrumb quest" }
+		],
+		"note": "Briarthorn's Summon Felsteed (4487) is a breadcrumb to Strahad Farsan's Summon Felsteed (4490) in Ratchet (#6589)."
+	},
+	"4488": {
+		"set": {
+			"breadcrumbFor": 4490
+		},
+		"source": [
+			{ "kind": "tdb", "ref": "forever-db/data/quest_prereq.jsonl: quest 4490 marks 4488 with breadcrumb=true" },
+			{ "kind": "in-game-check", "ref": "#6589 (A.J. Fasano, 0.5.0.2 Beta): a level 41 Human Warlock who already had the Felsteed was still pointed to Accept Summon Felsteed (4488)" }
+		],
+		"note": "Demisette Cloyce's Summon Felsteed (4488) is a breadcrumb to Strahad Farsan's Summon Felsteed (4490) in Ratchet (#6589)."
+	},
+	"4489": {
+		"set": {
+			"breadcrumbFor": 4490
+		},
+		"source": [
+			{ "kind": "tdb", "ref": "forever-db/data/quest_prereq.jsonl: quest 4490 marks 4489 with breadcrumb=true" },
+			{ "kind": "in-game-check", "ref": "#6589: a Warlock who already had the Felsteed was still sent to pick up the breadcrumb quest" }
+		],
+		"note": "Kaal Soulreaper's Summon Felsteed (4489) is a breadcrumb to Strahad Farsan's Summon Felsteed (4490) in Ratchet (#6589)."
 	}
 }

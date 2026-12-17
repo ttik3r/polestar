@@ -4934,3 +4934,51 @@ emit({ summary = summary, skipped = skipped, doneDo = doneDo })"#);
 	let done_do = out["doneDo"].as_str().unwrap();
 	assert!(done_do.contains("accept:1098") && done_do.contains("kill:1011") && done_do.contains("accept:1014"), "doing 1011 keeps 1011, 1014, and 1098: {done_do}");
 }
+
+// #6704: a prerequisite listed on another dungeon's journal page (Shadowfang Keep's The Horn of Xelthos before
+// Scarlet Monastery's The Eye of Bhossca) is not pulled into this dungeon's pick-up guide, even when its
+// item/object has no instance link on the quest record.
+#[test]
+fn prerequisite_on_another_dungeon_page_is_not_picked_up_6704() {
+	let pack = pack_edited(|c, i| {
+		c["npcs"]["1939"] = json!({ "id": 1939, "name": "Scarlet Contact", "level": 35, "levelMax": null, "faction": "H", "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "spawns": [{ "map": 1421, "x": 45, "y": 68, "f": "e" }] });
+		c["quests"]["78261"] = prereq(78261, "The Horn of Xelthos", 1938, 1938);
+		c["quests"]["78676"] = json!({
+			"id": 78676, "title": "The Eye of Bhossca", "level": 35, "minLevel": 25, "faction": "H",
+			"races": null, "classes": null,
+			"start": { "npc": [1939], "object": [], "item": [] }, "end": { "npc": [1939], "object": [] },
+			"objectives": [], "pre": [78261], "zone": 1421, "rewards": [], "choices": [], "preAny": [],
+		});
+		c["instances"]["scarlet-monastery"] = json!({
+			"key": "scarlet-monastery", "name": "Scarlet Monastery", "kind": "dungeon",
+			"forever": false, "areaId": 796, "map": null,
+			"entrance": { "map": 1421, "x": 45, "y": 68, "f": "e" },
+			"levels": [28, 30, 42], "bosses": [],
+		});
+		i["forever"]["quests"]["78261"] = json!({});
+		i["forever"]["quests"]["78676"] = json!({});
+		let d = i["forever"]["dungeons"]["dungeons"].as_array_mut().unwrap();
+		d.push(json!({
+			"key": "scarlet-monastery", "name": "Scarlet Monastery",
+			"levels": { "min": 28, "max": 42 },
+			"quests": [{ "id": 78676, "title": "The Eye of Bhossca", "faction": "Horde", "level": 35, "minLevel": 25, "classes": null, "rewards": { "items": [], "choices": [] }, "chain": [78261] }],
+			"bosses": [],
+		}));
+		d[0]["quests"].as_array_mut().unwrap().push(json!({
+			"id": 78261, "title": "The Horn of Xelthos", "faction": "Horde", "level": 23, "minLevel": 1, "classes": null,
+			"rewards": { "items": [], "choices": [] }, "chain": [],
+		}));
+	});
+	let sm = r#"
+local plan, err = D.PickupPlan("scarlet-monastery")
+assert(plan, "scarlet-monastery plan: " .. tostring(err))
+local take = {}
+for i, t in ipairs(plan.take) do take[i] = t.quest.id end
+emit(take)"#;
+	let before = run(&pack, sm, Opts::default()).remove(0);
+	assert_eq!(before, json!({}), "78676 waits until 78261 on shadowfang-keep's page is done: {before}");
+	let held = run(&pack, sm, Opts { log: vec![78261], ..Default::default() }).remove(0);
+	assert_eq!(held, json!({}), "78261 still in the log waits for shadowfang-keep too: {held}");
+	let after = run(&pack, sm, Opts { done: vec![78261], ..Default::default() }).remove(0);
+	assert_eq!(after, json!([78676]), "once 78261 is turned in, 78676 is offered: {after}");
+}

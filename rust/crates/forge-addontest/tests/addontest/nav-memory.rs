@@ -18,7 +18,7 @@
 //! Horde, then one batch as Walk.Measure asks when a waypoint is set: from the Trade District to 16 places
 //! within 3000 yards.
 
-use forge_addontest::run::addons_dir;
+use forge_addontest::run::nav_addons_dir;
 use forge_addontest::{emitted, Addon, RunAddon};
 
 /// KiB (Lua 5.1, 64-bit), measured on the shipped maps on 2026-10-23 (graph edges read where they lie in the
@@ -196,7 +196,7 @@ emit({{ loadResident = loadResident, loadPeak = loadPeak, live = live, allocated
 
 #[test]
 fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_them_live_and_allocated_and_at_rest() {
-	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+	if !nav_addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
 		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
 		return;
 	}
@@ -227,7 +227,7 @@ fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_
 /// same (every search answered here; the walks' points and the batches' costs byte for byte on a longer session).
 #[test]
 fn walks_and_batches_a_second_apart_reuse_the_grid_trees_given_up() {
-	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+	if !nav_addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
 		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
 		return;
 	}

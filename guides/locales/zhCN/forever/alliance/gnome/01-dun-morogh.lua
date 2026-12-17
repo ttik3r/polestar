@@ -310,6 +310,7 @@ return {
 	["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135}是{area:137}西南边山丘里的巨魔洞穴。先击杀洞口的霜鬃猎头者，再走到洞穴尽头。只有到那里才算完全探索{area:135}，在洞穴上方的山丘上不算。\n小心：要塞里的霜鬃剥皮者是9-10级，两两成对站着。一次引一只，拉回洞口。",
 	-- {npc:1123} Frostmane Headhunter
 	["{npc:1123}, below ground"] = "{npc:1123}：在地下",
+	["walk to the back of the cave"] = "走到洞穴深处。",
 
 	-- Step 52: Tundra MacGrann
 	-- {npc:1266} Tundra MacGrann · {area:801} Chill Breeze Valley · {area:131} Kharanos · {npc:1271} Old Icebeard

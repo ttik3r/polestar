@@ -4365,3 +4365,20 @@ test('forever/alliance/06-wetlands.guide: the second Krolg visit uses the rod ag
 	const first = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes.find((f) => f.id === 'use-row-1030-turnin-06-wetlands');
 	assert.deepEqual(rec.rows, first.rows, 'the same use row as the first Krolg step');
 });
+
+// #6589 (A.J. Fasano, 0.5.0.2 Beta): a level 41 Human Warlock who already had the Felsteed was still sent to
+// Demisette Cloyce for Summon Felsteed (4488): quests 3631/4487/4488/4489 lacked breadcrumbFor 4490 in
+// forever-db/corrections/quests.json, and the leveling guides' Felsteed steps lacked !knows 5784.
+test('Felsteed breadcrumbs close with 4490 and gate on !knows 5784 (#6589)', () => {
+	const corrections = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'forever-db', 'corrections', 'quests.json'), 'utf8'));
+	for (const id of ['3631', '4487', '4488', '4489']) {
+		assert.equal(corrections[id]?.set?.breadcrumbFor, 4490, `quest ${id} is a breadcrumb for 4490`);
+	}
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const byId = new Map(fixes.map((f) => [f.id, f]));
+	assert.equal(byId.get('6589-felsteed-4488-when')?.when, '!knows 5784');
+	assert.equal(byId.get('6589-felsteed-4488-way')?.way?.when, '!knows 5784');
+	assert.equal(byId.get('6589-felsteed-3631-split')?.split?.title, 'Orgrimmar: Summon Felsteed');
+	assert.equal(byId.get('6589-felsteed-3631-when')?.when, '!knows 5784');
+	assert.equal(byId.get('6589-felsteed-4490-when')?.when, '!knows 5784');
+});

@@ -7040,6 +7040,30 @@
 				}
 			],
 			"issue": 6497
+		},
+		{
+			"id": "6517-supplies-and-studies-dustbowl",
+			"faction": "Horde",
+			"quest": 97663,
+			"objective": 1,
+			"at": {
+				"map": 1418,
+				"x": 30.21,
+				"y": 58.25,
+				"frame": "era"
+			},
+			"note": "Supplies and Studies: the quest asks for ogres in the Dustbowl, where both Etched Stones stand a short walk south of the ogre camp. The step pointed at the ogres' other camp at 62.0,70.2 in the east of the zone, which has the ogres but neither stone.",
+			"source": [
+				{
+					"kind": "recording",
+					"ref": "data/recorded/quests.json, quest 97663: the supplies were looted around 30.21,58.25 and the two stones used at 31.68,60.9 and 28.85,60.4 on map 1418 (3 to 4 recorded players)"
+				},
+				{
+					"kind": "questie",
+					"ref": "quests.json objectives of 97663: item 278515 from Dustbelcher Ogres and Brutes (2701, 2715), objects 668003 and 668004 (Etched Stone), which stand only in the Dustbowl"
+				}
+			],
+			"issue": 6517
 		}
 	]
 }

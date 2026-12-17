@@ -3919,3 +3919,17 @@ describe('Horde 30-60 route flow audit', () => {
 		assert.equal(sil[at(sil, 'accept 8318', is('accept', 8318))].s, sil[at(sil, 'accept 8304', is('accept', 8304))].s, '8318 and 8304 taken together on first Cenarion Hold stop');
 	});
 });
+
+// #6517 (BigEasy, 0.5.0 Beta): Supplies and Studies (97663) pointed at the Dustbelcher camp in the east of the
+// Badlands (62.0,70.2), which has the ogres but neither Etched Stone. The quest asks for ogres in the Dustbowl,
+// where both stones stand beside the ogre camp (data/recorded/quests.json: 30.21,58.25, 31.68,60.9, 28.85,60.4).
+test('Badlands (#6517): data/places.json and data/guide-fixes.json send Supplies and Studies (97663) to the Dustbowl', () => {
+	const read = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', file), 'utf8'));
+	const place = read('places.json').places.find((p) => p.quest === 97663 && p.objective === 1);
+	assert.ok(place && place.at, 'the place record exists');
+	assert.equal(place.at.map, 1418);
+	assert.ok(place.at.x >= 28 && place.at.x <= 32 && place.at.y >= 56 && place.at.y <= 61, `in the Dustbowl (${place.at.x},${place.at.y})`);
+	assert.equal(place.issue, 6517);
+	const tip = read('guide-fixes.json').fixes.find((f) => f.at && f.at.quest === 97663 && f.at.goal === 'complete' && f.tip);
+	assert.match((tip && tip.tip) || '', /Dustbowl.*Etched Stones/);
+});

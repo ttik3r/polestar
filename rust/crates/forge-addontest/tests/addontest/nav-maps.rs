@@ -8,14 +8,14 @@
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use forge_addontest::run::{addons_dir, root, toc_entries, xml_files};
+use forge_addontest::run::{addons_dir, nav_addons_dir, root, toc_entries, xml_files};
 use forge_addontest::tmp::TempDir;
 use forge_addontest::{emitted, lua_string, Addon, RunAddon};
 use regex::Regex;
 use serde_json::{json, Value};
 
 fn nav() -> PathBuf {
-	addons_dir().join("Polestar_Nav")
+	nav_addons_dir().join("Polestar_Nav")
 }
 fn read(p: &Path) -> String {
 	std::fs::read_to_string(p).unwrap_or_else(|e| panic!("{}: {e}", p.display()))
@@ -50,10 +50,18 @@ fn the_walking_router_is_polestars_started_from_his_his_three_files_keep_his_cop
 		assert!(!text.contains("ShortestPathForeverPathData"), "{name}: reads only PolestarPathData");
 	}
 	assert!(Regex::new(r"(?m)^-- Copyright \(c\) 2026 The Polestar authors\. GPL-3\.0-or-later").unwrap().is_match(&read(&nav().join("Routing/Costs.lua"))));
-	let license = ws(&read(&nav().join("LICENSE")));
+	let nav_doc = |name: &str| {
+		let p = nav().join(name);
+		if p.exists() {
+			p
+		} else {
+			addons_dir().join("Polestar_Nav").join(name)
+		}
+	};
+	let license = ws(&read(&nav_doc("LICENSE")));
 	assert!(license.contains("Polestar's walking router started from Shortest Path Forever v1.16.0 by Cillian Berragan, with thanks; Polestar maintains it since 2026-10-16"));
 	assert!(Regex::new(r"Routing/PathGrid\.lua, Routing/Path\.lua and Routing/PathJobs\.lua .*Copyright \(C\) 2026 Cillian Berragan").unwrap().is_match(&license));
-	for doc in [nav().join("CREDITS.md"), root().join("LICENSE"), root().join("THIRD_PARTY.md"), root().join("README.md")] {
+	for doc in [nav_doc("CREDITS.md"), root().join("LICENSE"), root().join("THIRD_PARTY.md"), root().join("README.md")] {
 		assert!(
 			ws(&read(&doc)).contains("Polestar's walking router started from Shortest Path Forever v1.16.0 by Cillian Berragan, with thanks; Polestar maintains it since 2026-10-16"),
 			"{}",
@@ -92,9 +100,9 @@ fn the_walking_maps_pack_json_names_the_grid_the_cells_the_format_and_every_file
 		let files: Vec<String> = keys.iter().filter_map(|r| r.strip_prefix(&format!("{part}/")).map(str::to_string)).collect();
 		assert!(files.len() > 10 && files.iter().all(|f| f.starts_with(&format!("Nav{map}_")) || f.starts_with(&format!("Region{map}_"))), "{part}: {files:?}");
 		assert!(names.contains(&format!("Nav{map}.lua")) && !names.iter().any(|n| n.starts_with(&format!("Nav{map}_"))), "map {map}: only its metadata in Polestar_Nav");
-		let toc = read(&addons_dir().join(part).join(format!("{part}.toc")));
+		let toc = read(&nav_addons_dir().join(part).join(format!("{part}.toc")));
 		assert!(toc.lines().any(|l| l == "## LoadOnDemand: 1") && toc.lines().any(|l| l == "## Dependencies: Polestar_Nav"), "{part}: loads on demand after Polestar_Nav");
-		assert_eq!(toc_entries(&addons_dir().join(part)).unwrap(), files, "{part}: its TOC loads its parts in order");
+		assert_eq!(toc_entries(&nav_addons_dir().join(part)).unwrap(), files, "{part}: its TOC loads its parts in order");
 		assert_eq!(p["maps"][map.to_string()]["part"], json!(part));
 	}
 	let scripts: Vec<String> = xml_files(&nav().join("Nav/Nav.xml")).unwrap().iter().map(|f| f.file_name().unwrap().to_string_lossy().into_owned()).collect();
@@ -110,7 +118,7 @@ fn the_walking_maps_pack_json_names_the_grid_the_cells_the_format_and_every_file
 	.unwrap();
 	for k in &keys {
 		let (dir, n) = k.split_once('/').unwrap();
-		let bytes = std::fs::read(if dir == "Nav" { nav().join("Nav").join(n) } else { addons_dir().join(dir).join(n) }).unwrap();
+		let bytes = std::fs::read(if dir == "Nav" { nav().join("Nav").join(n) } else { nav_addons_dir().join(dir).join(n) }).unwrap();
 		let text = String::from_utf8_lossy(&bytes);
 		let header = text.lines().next().unwrap();
 		if let Some(c) = region.captures(n) {
@@ -1138,7 +1146,7 @@ fn graph_fields(map: u32) -> Vec<(usize, Vec<u8>)> {
 	let zlib = read(&nav().join(format!("Nav/Nav{map}.lua"))).lines().any(|l| l == "\tblocks = \"zlib\",");
 	let line = regex::bytes::Regex::new(r#"(?m-u)^data\.packed\.graph\[(\d+)\] = \{(.*)\}$"#).unwrap();
 	let part = Regex::new(&format!(r"^Nav{map}_\d+\.lua$")).unwrap();
-	let dir = forge_nav::pack::part_of(map).map_or_else(|| nav().join("Nav"), |p| addons_dir().join(p));
+	let dir = forge_nav::pack::part_of(map).map_or_else(|| nav().join("Nav"), |p| nav_addons_dir().join(p));
 	let mut out = Vec::new();
 	for e in std::fs::read_dir(dir).unwrap().flatten() {
 		let name = e.file_name().to_string_lossy().into_owned();

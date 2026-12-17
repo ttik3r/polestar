@@ -289,10 +289,12 @@ local function rebuild()
 			end
 		end
 		local last = pts[#pts]
-		if last then
+		if last and not leg.hideMark then
 			marks[markCount * 4 + 1], marks[markCount * 4 + 2], marks[markCount * 4 + 3] = last[1], last[2], last[3]
 			marks[markCount * 4 + 4] = STOP_MARK
 			markCount = markCount + 1
+			goalC, goalX, goalY = last[1], last[2], last[3]
+		elseif last then
 			goalC, goalX, goalY = last[1], last[2], last[3]
 		end
 	end
@@ -328,7 +330,7 @@ end
 -- just past the player's place on the walk): before 0.3.8 the line kept the
 -- start it last had in reach, so it began behind the player while the arrow
 -- pointed back to the walk (12.5% of the moving time on a stray-heavy sample).
-local JOIN_BESIDE = 15 -- Follow.lua's BODY: beside the path, not on it
+local JOIN_BESIDE = 22 -- Follow.lua's BODY: beside the path, not on it
 local function joinPoint(pc, px, py)
 	local W = Nav.walk
 	local first = paths[1]

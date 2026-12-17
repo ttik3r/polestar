@@ -425,7 +425,7 @@ Theme.KitSliced = sliced
 -- Three pieces across host (left, middle, right): the ends `capW` units
 -- wide (their art's aspect kept when capW is nil), the middle stretched.
 -- names: { left, middle, right }, or one name cut at `cut` (a fraction).
-local function three(f, key, kit, names, host, capW, cut, layer, sub)
+local function three(f, key, kit, names, host, capW, cut, layer, sub, mirrorY)
 	local k = store(f)
 	local p = k[key]
 	if not p then
@@ -435,17 +435,18 @@ local function three(f, key, kit, names, host, capW, cut, layer, sub)
 	end
 	local h = host:GetHeight()
 	local wl, hl
+	local top, bottom = mirrorY and 1 or 0, mirrorY and 0 or 1
 	if type(names) == "string" or #names == 1 then
 		local name = type(names) == "string" and names or names[1]
 		cut = cut or 0.15
-		wl, hl = draw(p[1], kit, name, 0, cut, 0, 1)
-		draw(p[2], kit, name, cut, 1 - cut, 0, 1)
-		draw(p[3], kit, name, 1 - cut, 1, 0, 1)
+		wl, hl = draw(p[1], kit, name, 0, cut, top, bottom)
+		draw(p[2], kit, name, cut, 1 - cut, top, bottom)
+		draw(p[3], kit, name, 1 - cut, 1, top, bottom)
 		if wl then wl = wl * cut end
 	else
-		wl, hl = draw(p[1], kit, names[1])
-		draw(p[2], kit, names[2])
-		draw(p[3], kit, names[3])
+		wl, hl = draw(p[1], kit, names[1], 0, 1, top, bottom)
+		draw(p[2], kit, names[2], 0, 1, top, bottom)
+		draw(p[3], kit, names[3], 0, 1, top, bottom)
 	end
 	local cw = capW or ((wl and hl and hl > 0 and h > 0) and wl * h / hl) or 8
 	for i = 1, 3 do p[i]:ClearAllPoints() end
@@ -788,11 +789,11 @@ end
 local GUIDE = {
 	forever = function(f, kit)
 		local topIn, botIn = guideStripInsets(f)
-		local t = body(f, 0, 0, 0, 0.96 * opacity(f))
+		local t = body(f, 0, 0, 0, 0.96 * opacity(f), 3)
 		if topIn > 0 or botIn > 0 then
 			t:ClearAllPoints()
-			t:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -topIn)
-			t:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, botIn)
+			t:SetPoint("TOPLEFT", f, "TOPLEFT", 3, -(3 + topIn))
+			t:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -3, 3 + botIn)
 		end
 		local o = child(f, "edge", 0)
 		o:EnableMouse(false)
@@ -811,7 +812,15 @@ local GUIDE = {
 		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -topIn)
 		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, botIn)
 		if f.psGuide then
-			P.fill(f):Hide()
+			if botIn > 0 then
+				-- The meter art fades at its top. With the navigator at the
+				-- bottom, fill behind that fade inside the inset body.
+				local t = body(f, 0.055, 0.055, 0.055, 0.96 * a)
+				t:ClearAllPoints()
+				t:SetAllPoints(o)
+			else
+				P.fill(f):Hide()
+			end
 			hideKey(f, "toastArt")
 			local p = sliced(f, "meterArt", kit, kit.meter, o, nil, "BACKGROUND", -8, false, 0.75)
 			for i = 1, 9 do p[i]:SetAlpha(0.96 * a) end
@@ -1466,11 +1475,11 @@ end
 -- bottom, the active one 3 higher; the vanilla option tabs in Classic) with
 -- its label on the art: BOTTOM 0,6 when active, 0,4 otherwise. -> true and
 -- how far the middle of the tab's art lies from the tab's middle (0 for art
--- the tab's own height, or none; negative: lower).
--- `flush`: the tab's top lies on the window's edge (the guide window's
--- strip). The Settings tab art is an outline: with its top on that edge
--- its right side stood as a lone line by the rest of the strip (#312). A
--- kit with tabClear stops the outline that far under the edge, so it
+-- the tab's own height, or none; negative: lower, positive: higher).
+-- `flush`: the guide window's strip lies against the border. `joinsAbove`
+-- means the strip sits below the window. The Settings tab art is an outline:
+-- its right side used to stand as a lone line by the strip (#312). A kit
+-- with tabClear stops the outline that far under the edge, so it
 -- rises from the strip's foot and closes as a tab does (Forever); a kit
 -- without one lights the active tab as the Settings list's selected row.
 -- Blizzard's strip is the damage meter's header: the active tab is its
@@ -1480,10 +1489,13 @@ end
 -- tab's art, 3 in from its right side: a tab art that stops under the
 -- strip's top (or rises from its foot) is lower than the strip's middle;
 -- the guide window sets its glyph and title there too.
-function Theme.KitTab(b, active, label, flush, close)
+function Theme.KitTab(b, active, label, flush, close, joinsAbove)
 	local kit = Theme.Kit()
-	if not kit then
+	if not kit or b.psBare or (flush and ns.Get and ns.Get("ui.style") == "transparent") then
 		hideKey(b, "tab")
+		hideKey(b, "tabFill")
+		hideKey(b, "tabArt")
+		hideKey(b, "tabLit")
 		return false
 	end
 	local isFile = kit.source == "file"
@@ -1524,13 +1536,18 @@ function Theme.KitTab(b, active, label, flush, close)
 		hideKey(b, "tabLit")
 		local h = active and (isFile and 28 or 26) or (isFile and 24 or 23)
 		if clear then
-			-- Floating tab pill resting cleanly on the window's top border.
+			-- Keep the short artwork against the edge where the strip meets the window.
 			h = min(h, max(16, b:GetHeight() - clear - (active and 0 or 2)))
+			if joinsAbove then
+				host:ClearAllPoints()
+				host:SetPoint("TOPLEFT", b, "TOPLEFT", gap, 0)
+				host:SetPoint("TOPRIGHT", b, "TOPRIGHT", -gap, 0)
+			end
 			local bg = tex(b, "tabFill", "BACKGROUND", -1, host)
 			file(bg, Theme.Media("white"))
 			bg:ClearAllPoints()
-			bg:SetPoint("TOPLEFT", host, "TOPLEFT", 3, -3)
-			bg:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", -3, 0)
+			bg:SetPoint("TOPLEFT", host, "TOPLEFT", 3, joinsAbove and 0 or -3)
+			bg:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", -3, joinsAbove and 3 or 0)
 			if active then
 				bg:SetVertexColor(0.08, 0.08, 0.09, 0.96)
 			else
@@ -1541,7 +1558,8 @@ function Theme.KitTab(b, active, label, flush, close)
 		end
 		host:SetHeight(h)
 		mid = (h - b:GetHeight()) / 2
-		three(b, "tabArt", kit, active and kit.tabActive or kit.tab, host, isFile and 14 or 7, isFile and 16 / 112 or nil, "BACKGROUND", 0)
+		if clear and joinsAbove then mid = -mid end
+		three(b, "tabArt", kit, active and kit.tabActive or kit.tab, host, isFile and 14 or 7, isFile and 16 / 112 or nil, "BACKGROUND", 0, clear and joinsAbove)
 	end
 	if label then
 		b.psKitLabel = true

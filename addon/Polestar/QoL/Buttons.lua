@@ -388,8 +388,10 @@ local function paintBorder(b, hover)
 	elseif isColor(own) then
 		T.Border(b, own[1], own[2], own[3], own[4] or 1, nil, size)
 	else
-		local r, g, bl, a = T.Color("border")
-		T.Border(b, r, g, bl, (a or 0.08) * 2.5, nil, size)
+		local r, g, bl, a = T.Color("windowBorder")
+		if not r then r, g, bl, a = T.Color("border") end
+		local alpha = (a or 0.08) < 0.2 and (a or 0.08) * 2.5 or a
+		T.Border(b, r, g, bl, alpha, nil, size)
 	end
 end
 
@@ -1689,7 +1691,7 @@ end
 -- target list asks for more).
 
 local function newGoal(verb, s, g)
-	TL.progress, TL.item = nil, nil
+	TL.progress, TL.item, TL.goalOptional, TL.goalAimed = nil, nil, false, false
 	goalCount = goalCount + 1
 	goalNames[goalCount] = wipe(goalNames[goalCount] or {})
 	goalIds[goalCount] = wipe(goalIds[goalCount] or {})
@@ -1718,6 +1720,8 @@ local function addName(n, id, special, chance, side)
 			step = goalStep[goalCount], goal = goalIndex[goalCount],
 			progStep = TL.progress and goalStep[goalCount] or nil,
 			progGoal = TL.progress and goalIndex[goalCount] or nil,
+			progOptional = TL.progress and TL.goalOptional or nil,
+			progAimed = TL.progress and TL.goalAimed or nil,
 			multi = 1, goals = { [gkey] = true },
 		}
 		return
@@ -1727,11 +1731,19 @@ local function addName(n, id, special, chance, side)
 		info.multi = (info.multi or 1) + 1
 	end
 	-- A later source of the same mob fills in what the first one lacked: a
-	-- kill target that also drops the step's item shows the item.
+	-- kill target that also drops the step's item shows the item. Required
+	-- and arrow-aimed goals also take progress priority over optional ones
+	-- naming the same mob earlier in the step (e.g. optional feathers before
+	-- required kills).
 	if not info.npc then info.npc = id end
-	if not info.progress and TL.progress then
+	if TL.progress and (
+		not info.progress
+		or (TL.goalAimed and not info.progAimed)
+		or (not info.progAimed and info.progOptional and not TL.goalOptional)
+	) then
 		info.progress = TL.progress
 		info.progStep, info.progGoal = goalStep[goalCount], goalIndex[goalCount]
+		info.progOptional, info.progAimed = TL.goalOptional, TL.goalAimed
 	end
 	if TL.item then
 		if not info.items then
@@ -1902,10 +1914,13 @@ TL.summonTriggers = {
 -- The mobs of one open kill, collect or use goal (view gv, raw rg) into the
 -- goal newGoal started last. qdb: Polestar.QuestDB when it is loaded.
 local function addGoalNames(gv, rg, qdb)
-	local N = ns.Names
+	local N, E = ns.Names, ns.Engine
+	local wp = E and E.GetWaypoint and E.GetWaypoint()
 	local src = rg.fromNpcs or gv.fromNpcs
 	local p = gv.progress
 	TL.progress = type(p) == "table" and (p.kind == "count" or p.kind == "shared") and p or nil
+	TL.goalOptional = (rg and rg.optional or gv.optional) and true or false
+	TL.goalAimed = type(wp) == "table" and wp.stepIndex == goalStep[goalCount] and wp.goalIndex == goalIndex[goalCount] and true or false
 	if gv.t == "kill" then
 		-- /targetexact needs the name as the client writes it. Elite
 		-- work (compiled `group`) marks the mob; the compiled `npcFaction`
@@ -1962,7 +1977,6 @@ local function addGoalNames(gv, rg, qdb)
 	-- A skinning step's gathering area (Engine.AreaBeasts): the beasts of the area the arrow leads to, which
 	-- stand alone; the goal's sources are the item's (#5297: Heavy Leather's named Dire Maul's elites while
 	-- the step sent the player to Dustwallow Marsh).
-	local E = ns.Engine
 	local beasts = E and E.AreaBeasts and goalStep[goalCount] and E.AreaBeasts(goalStep[goalCount], goalIndex[goalCount])
 	if beasts then
 		local before = #goalNames[goalCount]
@@ -4380,6 +4394,8 @@ do
 			color(r.Note, "textDim")
 			paintTones(r)
 		else
+			r.Icon:SetTexture(media("logo"))
+			r.Icon:SetVertexColor(1, 1, 1, 1)
 			color(r.Label, "textDim")
 		end
 		paintBorder(r, r.psHover)

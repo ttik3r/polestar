@@ -6,7 +6,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-const SCRIPT = `
+const GUIDE_WINDOW = `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.moveTo(1429, 48, 42)
@@ -23,6 +23,9 @@ Polestar.Set("guideWindow.tabs", true)
 local GF = Polestar.UI.GuideFrame
 local function draw() GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1) end
 local F = _G.PolestarGuideFrame
+`;
+
+const SCRIPT = GUIDE_WINDOW + `
 local function state()
 	local top = F.psBorder and F.psBorder[1]
 	local pieces, pieceAlpha = 0, nil
@@ -49,6 +52,109 @@ Polestar.Set("ui.compact", false); draw()
 local stripped = state()
 Polestar.Set("guideWindow.tabStyle", "underline")
 emit({ first = first, edge = edge, underline = underline, compact = compact, strip = stripped })`;
+
+test('WoW Forever tab artwork meets the guide border with bars at the top or bottom (#6388)', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: GUIDE_WINDOW + `
+			Polestar.Set("ui.skin", "forever")
+			Polestar.Set("guideWindow.tabStyle", "underline")
+			Polestar.Set("ui.growUp", true)
+			local function overhang(bottom)
+				Polestar.Set("ui.barsBottom", bottom)
+				draw()
+				local strip = F.psStrip
+				for _, tab in ipairs({ strip:GetChildren() }) do
+					if tab.psActive and tab.Label then
+						local art = tab.psSkin.kit.tab
+						local border = F.psSkin.kit.edge
+						local point, relative, _, _, offset = art:GetPoint(1)
+						assert(relative == tab and art:IsShown(), "expected visible tab artwork")
+						-- Measure from the strip's bottom, using anchors rather than the stub's frame bounds.
+						local artBottom = offset + (point == "TOPLEFT" and tab:GetHeight() - art:GetHeight() or 0)
+						local borderOffset = select(5, border:GetPoint(bottom and 2 or 1))
+						if bottom then return borderOffset - artBottom - art:GetHeight() end
+						return artBottom - strip:GetHeight() - borderOffset
+					end
+				end
+				error("no active tab")
+			end
+			local above = overhang(false)
+			local below = overhang(true)
+			emit({ above = above, below = below, aboveAgain = overhang(false) })`,
+	}).emitted;
+	assert.deepEqual(out, { above: 0, below: 0, aboveAgain: 0 });
+});
+
+for (const [skin, variant] of [['forever', 'forever'], ['blizzard', 'blizzard'], ['umbra', 'forever'], ['umbra', 'blizzard']]) {
+	test(`${skin}/${variant} mirrors the tab artwork and keeps its backdrop inside the guide (#6388)`, () => {
+		const [out] = runAddon({
+			stubs: ['stub_world.lua'],
+			addons: ['Polestar', 'Polestar_Skins'],
+			script: GUIDE_WINDOW + `
+				-- Forever asks the client for these atlas regions at runtime.
+				local getAtlas = C_Texture and C_Texture.GetAtlasInfo
+				C_Texture = C_Texture or {}
+				C_Texture.GetAtlasInfo = function(name)
+					if name:match("^Options_Tab_") then
+						return { file = 1, width = 14, height = 26, leftTexCoord = 0.2,
+							rightTexCoord = 0.3, topTexCoord = 0.1, bottomTexCoord = 0.4 }
+					end
+					if getAtlas then return getAtlas(name) end
+				end
+				Polestar.Set("ui.skinVariants.umbra", "${variant}")
+				Polestar.Set("ui.skin", "${skin}")
+				Polestar.Set("guideWindow.tabStyle", "underline")
+				Polestar.Set("ui.growUp", true)
+				local function read(bottom)
+					Polestar.Set("ui.barsBottom", bottom)
+					draw()
+					local strip, tab = F.psStrip
+					for _, c in ipairs({ strip:GetChildren() }) do if c.psActive and c.Label then tab = c end end
+					local kit = tab.psSkin.kit
+					local r = { slices = {}, fill = { select(5, kit.tabFill:GetPoint(1)), select(5, kit.tabFill:GetPoint(2)) } }
+					for i, tx in ipairs(kit.tabArt) do r.slices[i] = { unpack(tx.texCoord) } end
+					if Polestar.Theme.SkinKey() == "blizzard" then
+						local base = F.psSkin
+						local edge = base.kit.edge
+						local _, topParent = base.bg:GetPoint(1)
+						local _, bottomParent = base.bg:GetPoint(2)
+						local p, rel, q = strip.psSkin.kit.stripHost:GetPoint(1)
+						r.backdrop = base.bg:IsShown() and topParent == edge and bottomParent == edge
+						r.content = select(5, edge:GetPoint(2))
+						r.navigator = rel == strip and (p .. ":" .. q)
+						if "${skin}" == "umbra" then
+							local v = Polestar.Theme.SkinKit.store(F).vignette.bottom
+							r.vignette = select(2, v:GetPoint(1)) == edge
+						end
+					end
+					return r
+				end
+				local top = read(false)
+				local bottom = read(true)
+				emit({ top = top, bottom = bottom, restored = read(false), stripHeight = F.psStrip:GetHeight(),
+					base = Polestar.Theme.SkinKey() })`,
+		}).emitted;
+		assert.equal(out.base, variant);
+		assert.deepEqual(out.top.fill, [-3, 0]);
+		assert.deepEqual(out.bottom.fill, [0, 3]);
+		assert.equal(out.top.slices.length, 3);
+		for (const [i, [left, right, top, bottom]] of out.top.slices.entries()) {
+			assert.ok(top < bottom, 'top bars use the original texture orientation');
+			assert.deepEqual(out.bottom.slices[i], [left, right, bottom, top]);
+		}
+		if (variant === 'blizzard') {
+			assert.equal(out.top.backdrop, false);
+			assert.equal(out.bottom.backdrop, true);
+			assert.equal(out.bottom.content, out.stripHeight);
+			assert.equal(out.bottom.navigator, 'BOTTOMLEFT:TOPLEFT');
+			assert.equal(out.top.navigator, 'TOPLEFT:BOTTOMLEFT');
+			if (skin === 'umbra') assert.equal(out.bottom.vignette, true);
+		}
+		assert.deepEqual(out.restored, out.top);
+	});
+}
 
 test('edge tabs cut the window border under the active tab; another style gives it back whole', () => {
 	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted;

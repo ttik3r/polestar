@@ -1176,6 +1176,14 @@
 			],
 			"note": "Defenders of Darrowshire (5211): the Darrowshire Spirits (11064) it asks you to free are not in the world; each rises where one of the Scourge around Corin's Crossing dies (Cannibal Ghoul 8530, Gibbering Ghoul 8531, Diseased Flayer 8532). The guide's target button looked for the spirits alone. Each kill step's `raises` names the spirit, so the quest database ties the three to the objective and nameplate icons and tooltips mark them (#4745: no mark on the ghouls and flayers). Source: Zack's report (#3309) and its confirmation; the quest's text; gidi_'s report (#4745)."
 		},
+		"3520": {
+			"steps": [
+				{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 5307 }, "raises": { "type": "npc", "id": 8612 }, "fact": "Kill a Vale Screecher in Feralas and use Yeh'kinya's Bramble on its corpse to summon a Screecher Spirit.", "confidence": "high" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 5308 }, "raises": { "type": "npc", "id": 8612 }, "fact": "Rogue Vale Screechers in Feralas summon a Screecher Spirit with Yeh'kinya's Bramble too.", "confidence": "high" },
+				{ "n": 3, "action": "talk", "target": { "type": "npc", "id": 8612 }, "fact": "Talk to each Screecher Spirit to free it (objective 1).", "confidence": "high" }
+			],
+			"note": "Screecher Spirits (3520): Screecher Spirits (8612) do not spawn on their own; you kill Vale Screechers (5307) or Rogue Vale Screechers (5308) and use Yeh'kinya's Bramble (10699) on their corpse. Tying both screechers to 8612 via `raises` marks them on nameplates, tooltips, and target buttons instead of searching for the unspawned spirit (#5709, Sagar)."
+		},
 		"3568": {
 			"kinds": [
 				{

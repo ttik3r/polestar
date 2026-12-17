@@ -198,6 +198,12 @@ end
 function Maps.PaintMinimapButton(b)
 	local size = max(20, min(64, tonumber(ns.Get("maps.minimapButtonSize")) or 32))
 	b:SetSize(size, size)
+	local T = ns.Theme
+	local disc = T and T.SharpMedia and T.SharpMedia("disc", b, size)
+	if disc then
+		if b.Back then b.Back:SetTexture(disc) end
+		if b.Hover then b.Hover:SetTexture(disc) end
+	end
 	local mark = floor(size * 22 / 32 + 0.5)
 	b.Icon:SetSize(mark, mark)
 	paintIcon(b.Icon, ns.Get("maps.minimapButtonIcon"))
@@ -206,12 +212,19 @@ function Maps.PaintMinimapButton(b)
 	end
 end
 
+local function noSnap(t)
+	if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false) end
+	if t.SetTexelSnappingBias then t:SetTexelSnappingBias(0) end
+end
+
 -- The disc, the mark and the hover on a plain Button: the live one (its
 -- mark named iconName) and the settings preview's.
 function Maps.MinimapButtonFace(b, iconName)
 	local W = ns.Widgets
-	local back = W.Tex(b, "BACKGROUND", "circle", "panel")
+	local back = W.Tex(b, "BACKGROUND", nil, "panel")
 	back:SetAllPoints(b)
+	noSnap(back)
+	b.Back = back
 	local logo = b:CreateTexture(iconName, "ARTWORK")
 	logo:SetPoint("CENTER", b, "CENTER", 0, 0)
 	b.Icon = logo
@@ -220,8 +233,9 @@ function Maps.MinimapButtonFace(b, iconName)
 	-- (W.HoldColorAlpha): in the client a texture's SetAlpha sets that same
 	-- alpha, so a button bar showing our regions again at full alpha turned
 	-- it into an opaque disc over the logo.
-	local hover = W.HoldColorAlpha(W.Color(W.Tex(b, "HIGHLIGHT", "circle"), "accent", 0.25))
+	local hover = W.HoldColorAlpha(W.Color(W.Tex(b, "HIGHLIGHT"), "accent", 0.25))
 	hover:SetAllPoints(b)
+	noSnap(hover)
 	b.Hover = hover
 	Maps.PaintMinimapButton(b)
 	return b

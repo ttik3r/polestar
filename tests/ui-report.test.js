@@ -771,7 +771,7 @@ test('the report names the other addons that are loaded; "Open on GitHub" gives 
 	assert.equal(out.step.title, 'Open on GitHub');
 	assert.equal(out.step.focus, true, 'the link is selected for Ctrl+C');
 	const url = new URL(out.step.url);
-	assert.equal(url.origin + url.pathname, 'https://github.com/fitzforge/polestar/issues/new');
+	assert.equal(url.origin + url.pathname, 'https://github.com/Polestar-Guides/polestar/issues/new');
 	const q = Object.fromEntries(url.searchParams);
 	assert.deepEqual(Object.keys(q).sort(), ['addons', 'steps', 'template', 'title', 'version'], 'only the Bug report form\'s fields');
 	assert.equal(q.template, 'bug-report.yml', 'a step on screen, no spot marked: a bug report');
@@ -1594,4 +1594,32 @@ test('the description\'s OnTextChanged repeated every frame with nothing typed l
 	assert.equal(out.placeholder, true, 'nothing typed');
 	for (const f of out.frames) assert.deepEqual(f, out.frames[0], `the window, the note and the button stay where they are: ${JSON.stringify(out.frames)}`);
 	assert.ok(out.layouts <= 1, `laid out at most once over 10 frames (${out.layouts})`);
+});
+
+// #6672: after moving the repository to the Polestar-Guides org, GitHub rejects pre-filled
+// /issues/new links under fitzforge/polestar with "Whoops, something went wrong!".
+test('GitHub report, release, and addon website links point to Polestar-Guides/polestar (#6672)', () => {
+	const [out] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		UI.ShowReport()
+		emit({ url = UI.Report.IssueURL("stuck on step", PolestarReport.details) })`);
+	assert.ok(out.url.startsWith('https://github.com/Polestar-Guides/polestar/issues/new?'), out.url);
+	const fs = require('node:fs');
+	const path = require('node:path');
+	const root = path.join(__dirname, '..', 'addon');
+	const stale = [];
+	const walk = (dir) => {
+		for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+			const full = path.join(dir, ent.name);
+			if (ent.isDirectory()) walk(full);
+			else if (/\.(lua|toc)$/.test(ent.name)) {
+				const rel = path.relative(root, full);
+				if (rel === 'Polestar_Nav/Polestar_Nav.toc') continue; // checksum-pinned in PACK.json until next nav repack
+				const text = fs.readFileSync(full, 'utf8');
+				if (text.includes('github.com/fitzforge/polestar')) stale.push(rel);
+			}
+		}
+	};
+	walk(root);
+	assert.deepEqual(stale, [], 'no addon file references the old fitzforge/polestar URL');
 });

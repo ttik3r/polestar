@@ -112,7 +112,7 @@ local BUILD = {
 		local A = ns.Nav and ns.Nav.alerts or NAV_ALERTS
 		if not (A and A.NewBanner) then return nil end
 		local c = A.NewBanner(parent)
-		A.FillBanner(c, false, format(L["Boat to %s"], L["Menethil Harbor"]), format(L["Arrives in %s"], "0:24"), 0.8)
+		A.FillBanner(c, false, format(L["Boat to %s"], L["Menethil Harbor"]), format(L["Arrives in %s"], "0:24"), 0.8, "boat")
 		return c
 	end,
 	headsup = function(parent)

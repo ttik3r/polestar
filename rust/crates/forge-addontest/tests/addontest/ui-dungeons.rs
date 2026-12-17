@@ -2759,3 +2759,45 @@ fn chosen_dungeons_show_a_bar_from_two_on_in_level_order_kept_per_character_and_
 	assert_eq!(out["cleared"], 0);
 	assert_eq!(out["kept"], 0);
 }
+
+#[test]
+fn dungeon_cards_skin_as_panels_without_pill_borders_in_lanterns_6476() {
+	let p = pack();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		before: p.stub_lua,
+		addons: vec![Addon::files("Polestar", &FILES), Addon::files("Polestar_Skins", &["Skins/Lanterns/Lanterns.lua"])],
+		script: format!(
+			r#"uistub.install()
+stub.login()
+{SETUP}
+Polestar.Set("ui.skin", "lanterns")
+Polestar.Dungeons.Open()
+DS.SetBand("all")
+local out = {{}}
+for _, c in ipairs(DS.cards) do
+	if c:IsShown() then
+		local api = c.psSkin and c.psSkin.kit and c.psSkin.kit.api and c.psSkin.kit.api.lanterns or {{}}
+		out[#out + 1] = {{
+			key = c.psKey,
+			psCard = c.psCard and true or false,
+			ground = api.ground and #api.ground or 0,
+			rim = api.rim and #api.rim or 0,
+			pill = api.pill ~= nil,
+			pillRim = api.pillRim ~= nil,
+		}}
+	end
+end
+emit(out)"#
+		),
+		..Default::default()
+	});
+	let cards = out[0].as_array().unwrap();
+	assert!(!cards.is_empty(), "expected shown dungeon cards");
+	for c in cards {
+		assert_eq!(c["psCard"], true, "dungeon card is marked psCard: {c}");
+		assert!(c["ground"].as_i64().unwrap() > 0 && c["rim"].as_i64().unwrap() > 0, "card paints rounded panel ground and rim: {c}");
+		assert_eq!(c["pill"], false, "card does not paint pill cap fill: {c}");
+		assert_eq!(c["pillRim"], false, "card does not paint pill cap rim: {c}");
+	}
+}

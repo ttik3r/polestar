@@ -169,7 +169,8 @@ local function card(i)
 	local c = cards[i]
 	if c then return c end
 	c = CreateFrame("Button", nil, body)
-	Theme.Skin(c, "button")
+	c.psCard = true
+	Theme.Skin(c, "panel")
 	W.Hover(c)
 	local x = PAD - CARD_X
 	c.Art = UI.ZoneArt.Create(c, 100, ART_H, "panel")

@@ -1171,9 +1171,10 @@ function Dungeons.PickupPlan(key, offer)
 						if not inLog(r.id) and not startable(r, pre, from, p)
 							and not (preDone(r) and Dungeons.DropPoint(key, r, from, r)) then ok = false end
 						-- One done inside an instance (another dungeon's boss, its
-						-- drops) is no pick-up: Kirtonos the Herald before
-						-- Menethil's Gift.
-						if not inLog(r.id) and insideOnly(r) then ok = false end
+						-- drops, or a quest on another dungeon's own page such as
+						-- Shadowfang Keep's The Horn of Xelthos before Scarlet
+						-- Monastery's The Eye of Bhossca, #6704) is no pick-up.
+						if (not inLog(r.id) and insideOnly(r)) or (not onPage[r.id] and Dungeons.OnOtherPage and Dungeons.OnOtherPage(key, r.id)) then ok = false end
 						pre[#pre + 1] = r
 					end
 				end

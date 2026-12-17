@@ -395,6 +395,36 @@ out.opacity = { window = groundAlpha(win), panel = groundAlpha(panel), own = mat
 	assert_eq!(o["panel"], o["own"], "a panel in its own opacity, not the window's: {o}");
 }
 
+// #6430: Lanterns (and other skins built on base = "polestar") must not inherit the house skin's straight
+// 1px white top highlight (`psTopHi`) on primary pill buttons.
+#[test]
+fn lanterns_primary_button_hides_the_house_top_highlight() {
+	let addon = "Lanterns";
+	let out = run(
+		"lanterns",
+		&[],
+		"",
+		r#"
+local b = Polestar.Widgets.Button(UIParent, "Next", function() end, { primary = true })
+local function topHiShown()
+	local hi = rawget(b, "psTopHi")
+	return hi ~= nil and hi:IsShown() or false
+end
+out.onLanterns = topHiShown()
+Polestar.Set("ui.skin", "polestar")
+stub.advance(1)
+out.onPolestar = topHiShown()
+Polestar.Set("ui.skin", "lanterns")
+stub.advance(1)
+out.backOnLanterns = topHiShown()
+"#,
+	);
+	loads_and_paints(&out, addon, &[]);
+	assert_eq!(out["onLanterns"], false, "Lanterns primary button should not show house psTopHi");
+	assert_eq!(out["onPolestar"], true, "Polestar house primary button should show psTopHi");
+	assert_eq!(out["backOnLanterns"], false, "switching back to Lanterns should hide psTopHi");
+}
+
 #[test]
 fn sheen_loads_paints_everything_and_its_pins_take_the_class_colour() {
 	let addon = "Sheen";

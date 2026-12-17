@@ -692,22 +692,40 @@ do
 	local PILL = { W = 64, H = 26, KNOB = 20, IN = 3 }
 	W.LEGEND = LEGEND
 
+	local function noSnap(t)
+		if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false) end
+		if t.SetTexelSnappingBias then t:SetTexelSnappingBias(0) end
+	end
+
 	-- A capsule of three textures (two round ends and the middle) on `layer`,
-	-- `inset` inside f. -> { left, mid, right }
+	-- `inset` inside f, cut from the sharp disc so the caps and the middle
+	-- span share the exact same edge and margin. -> { left, mid, right }
 	local function capsule(f, layer, sub, inset, h)
 		local d = h - 2 * inset
-		local l = W.Tex(f, layer, "circle", nil, sub)
+		local art = Theme.SharpMedia("disc", f, d)
+		local l = W.Tex(f, layer, nil, nil, sub)
+		l:SetTexture(art)
 		l:SetSize(d / 2, d)
 		l:SetPoint("LEFT", f, "LEFT", inset, 0)
 		l:SetTexCoord(0, 0.5, 0, 1)
-		local r = W.Tex(f, layer, "circle", nil, sub)
+		local r = W.Tex(f, layer, nil, nil, sub)
+		r:SetTexture(art)
 		r:SetSize(d / 2, d)
 		r:SetPoint("RIGHT", f, "RIGHT", -inset, 0)
 		r:SetTexCoord(0.5, 1, 0, 1)
 		local m = W.Tex(f, layer, nil, nil, sub)
+		m:SetTexture(art)
 		m:SetPoint("TOPLEFT", l, "TOPRIGHT", 0, 0)
 		m:SetPoint("BOTTOMRIGHT", r, "BOTTOMLEFT", 0, 0)
+		m:SetTexCoord(0.5, 0.5, 0, 1)
+		noSnap(l); noSnap(m); noSnap(r)
 		return { l, m, r }
+	end
+	local function sharpenCapsule(f, parts, d)
+		local art = Theme.SharpMedia("disc", f, d)
+		parts[1]:SetTexture(art); parts[1]:SetTexCoord(0, 0.5, 0, 1)
+		parts[2]:SetTexture(art); parts[2]:SetTexCoord(0.5, 0.5, 0, 1)
+		parts[3]:SetTexture(art); parts[3]:SetTexCoord(0.5, 1, 0, 1)
 	end
 	local function tint(parts, c)
 		for _, t in ipairs(parts) do t:SetVertexColor(c[1], c[2], c[3], c[4] or 1) end
@@ -719,6 +737,10 @@ do
 	-- (Theme.SwitchColors), the knob at the end it points to, its word in the
 	-- other half.
 	local function pillRefresh(self)
+		sharpenCapsule(self, self.Edge, PILL.H)
+		sharpenCapsule(self, self.Fill, PILL.H - 2)
+		self.Knob:SetTexture(Theme.SharpMedia("disc", self, PILL.KNOB))
+		self.Knob:SetTexCoord(0, 1, 0, 1)
 		local on, enabled = pillValue(self), W.Enabled(self)
 		local tone = Theme.SwitchColors(on, self.psHover and enabled or false, enabled)
 		tint(self.Edge, tone.edge)
@@ -749,8 +771,10 @@ do
 		b:SetSize(PILL.W, PILL.H)
 		b.Edge = capsule(b, "BACKGROUND", 1, 0, PILL.H)
 		b.Fill = capsule(b, "BACKGROUND", 2, 1, PILL.H)
-		b.Knob = W.Tex(b, "ARTWORK", "circle")
+		b.Knob = W.Tex(b, "ARTWORK")
+		b.Knob:SetTexture(Theme.SharpMedia("disc", b, PILL.KNOB))
 		b.Knob:SetSize(PILL.KNOB, PILL.KNOB)
+		noSnap(b.Knob)
 		b.Text = W.Text(b, "label", "text")
 		W.Uncolor(b.Text)
 		b.Text:SetJustifyH("CENTER")
