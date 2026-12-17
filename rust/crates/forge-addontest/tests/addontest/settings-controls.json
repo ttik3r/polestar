@@ -10,7 +10,7 @@
   "gear.useBags": { "release": "0.5.0", "why": "0.5.0 removed Polestar's built-in scoring engine and bag-item weapon pairing; ForeverLevelingBiS handles weapon checks directly", "to": "gear.enabled" },
   "label:Adjust weights": { "release": "0.5.0", "why": "0.5.0 removed Polestar's built-in stat weights and weight adjustment editor; install ForeverLevelingBiS for gear upgrade advice", "to": "gear.enabled" },
   "label:Manage custom weights": { "release": "0.5.0", "why": "0.5.0 removed Polestar's built-in Pawn scale importer and custom weights editor; install ForeverLevelingBiS for gear upgrade advice", "to": "gear.enabled" },
-  "ui.compact": { "release": "0.5.1", "why": "0.5.1 took the Compact mode switch out of the Compact tab: the window mode is picked on the Layout tab's mode cards", "to": "ui.compactParty" },
+  "ui.compact": { "release": "0.5.1", "why": "0.5.1 took the Compact mode switch out of the Compact tab: the window mode is picked on the Layout tab's mode cards", "to": "ui.compactBefore" },
   "ui.minimal": { "release": "0.5.1", "why": "0.5.1 took the Super compact window switch out of the Compact tab: the window mode is picked on the Layout tab's mode cards", "to": "ui.compactParty" }
  },
  "0.3.6": [

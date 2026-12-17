@@ -499,8 +499,8 @@ emit(out)
 // A player on Discord (17 Nov, 0.3.7) saw his class guide take over the window: compact mode then hid the tab strip
 // whatever the number of tabs, so the Barrens guide's tab, still open, could not be seen. Every look, built in and
 // bundled (each variant), shows the strip with two guides open, normal and compact, at UI scales 0.64, 1 and 1.5:
-// the strip shown, each tab shown with its guide's title at a readable height. One guide open in compact mode: no
-// strip (the step bar names the guide).
+// the strip shown, each tab shown with its guide's title at a readable height. One guide open in compact mode: the
+// strip stays too (compact keeps its tabs; Parts > Tabs turns them off).
 #[test]
 fn every_look_shows_the_tab_strip_with_two_guides_open_normal_and_compact_at_every_ui_scale() {
 	let skins = SKINS
@@ -579,7 +579,7 @@ emit(out)
 		assert_eq!(titles, [&Value::from("Guide A"), &Value::from("Guide B")], "{key}: both tabs, titled: {l}");
 		assert!(tabs.iter().all(|t| t["h"].as_f64().unwrap() >= 16.0), "{key}: tabs a readable height: {l}");
 	}
-	assert_eq!(out["oneCompact"], false, "one guide in compact mode: no strip");
+	assert_eq!(out["oneCompact"], true, "one guide in compact mode: the strip stays");
 }
 
 // #3881: loading Polestar_Skins builds none of its ten skins; applying Atlas (skin and layout) builds Atlas alone, the

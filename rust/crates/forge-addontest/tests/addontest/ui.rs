@@ -1248,10 +1248,10 @@ fn a_tab_s_right_click_menu_has_choose_guide_it_makes_that_tab_active_and_opens_
 }
 
 // Compact mode hid the tab strip, and nothing else listed the open guides: players could neither see nor switch their
-// other tabs. With two guides or more open, compact mode keeps a slim strip (glyph and title, no levels, each tab's
-// close showing at rest, New tab at the strip's right end); with one guide it shows none, as before.
+// other tabs. Compact mode keeps a slim strip (glyph and title, no levels, each tab's close showing at rest, New tab at
+// the strip's right end), with one guide open too: its tab names the guide, so the navigator does not repeat it.
 #[test]
-fn compact_mode_with_several_tabs_keeps_a_slim_strip_that_lists_and_switches_them_one_tab_shows_none() {
+fn compact_mode_keeps_a_slim_strip_that_lists_and_switches_the_tabs_one_tab_included() {
 	let out = run(r#"
 		Polestar.Set("ui.compact", true)
 		uistub.openTabs(TABS, 1)
@@ -1295,7 +1295,7 @@ fn compact_mode_with_several_tabs_keeps_a_slim_strip_that_lists_and_switches_the
 	assert_eq!(out["switched"], json!(["SelectTab", 2]));
 	assert_eq!(out["picker"], true, "New tab opens the picker for a new tab");
 	assert_eq!(out["closed"], json!(["CloseTab", 3]));
-	assert_eq!(out["one"], json!({ "shown": false, "title": true }), "one tab: no strip, the navigator names the guide");
+	assert_eq!(out["one"], json!({ "shown": true, "title": false }), "one tab: the slim strip stays and names the guide, the navigator does not repeat it");
 }
 
 // Six tabs on the slim strip at the compact window's width: the titles truncate clear of each tab's close, and New
@@ -1913,11 +1913,15 @@ fn guide_lookup_button_follows_toolbar_skin_and_transparent_chrome_1528() {
 		local tip = GameTooltip.lines
 		Polestar.Set("ui.compact", true)
 		local compact = B:IsShown()
+		-- Compact keeps its slim strip with one guide open: the tab names the guide, the navigator's title stays out.
+		local strip = { shown = GF.StripShown(), title = nav.Title:IsShown() }
+		-- The title's room in the navigator, with the strip off (Parts > Tabs).
+		Polestar.Set("guideWindow.tabs", false)
 		Polestar.Set("ui.width", 260)
 		local narrow = { lookup = B:IsShown(), title = nav.Title:IsShown() }
 		Polestar.Set("ui.width", 340)
 		local wide = nav.Title:IsShown()
-		emit({ empty = empty, order = order, sizes = sizes, rest = rest, hover = hover, tip = tip, compact = compact, narrow = narrow, wide = wide })"#)
+		emit({ empty = empty, order = order, sizes = sizes, rest = rest, hover = hover, tip = tip, compact = compact, strip = strip, narrow = narrow, wide = wide })"#)
 	.remove(0);
 	assert_eq!(out["empty"], json!({ "shown": true, "lookup": true, "nearby": true }));
 	assert_eq!(out["order"], json!({ "lookup": true, "report": true, "nearby": true }));
@@ -1927,6 +1931,7 @@ fn guide_lookup_button_follows_toolbar_skin_and_transparent_chrome_1528() {
 	assert_eq!(out["hover"], 1);
 	assert!(has(&out["tip"], "Lookup"));
 	assert_eq!(out["compact"], true);
+	assert_eq!(out["strip"], json!({ "shown": true, "title": false }), "one guide in compact mode: the slim strip names it");
 	assert_eq!(out["narrow"], json!({ "lookup": true, "title": false }), "the narrow compact title cannot overlap the controls");
 	assert_eq!(out["wide"], true, "the guide title returns when it has room");
 }

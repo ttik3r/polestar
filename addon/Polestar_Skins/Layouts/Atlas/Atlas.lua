@@ -571,8 +571,13 @@ on("guideRender", function(view, parts)
 	if own and own.atlas and nav.Skip and nav.Steps and nav.Menu then navRow(nav) end
 end)
 
--- With the foot bar off, room under the window's last part; none in super compact, which ends on its goal.
-on("guideLayout", function() return not Core.setting("ui.minimal") and 8 or nil end)
+-- With the foot bar off, room under the window's last part: with the step card's own 6 under its rows, the 14 the
+-- resize grip takes (gripFits). Compact mode's rows end the card (GuideFrameLayout.lua), so it leaves all 14 here;
+-- none in super compact, which ends on its goal.
+on("guideLayout", function()
+	if Core.setting("ui.minimal") then return nil end
+	return Core.compact() and 14 or 8
+end)
 
 ---------------------------------------------------------------------------
 -- The cards above the window, top down, by how far each is from the step

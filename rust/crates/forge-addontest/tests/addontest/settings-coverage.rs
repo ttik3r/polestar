@@ -88,15 +88,17 @@ local CHROME = {
 		return "no Menu scale in the header"
 	end,
 }
--- A setting, section or tab that only shows in a mode: a choice of one of the window's controls, or the other state
--- of one of its switches, that brings it on (its own page's first: the route lines' style; then any page's: the trail
--- dots on Map pins show while Route lines are off). A row of layout cards (Guide window > Essentials > Layout)
--- switches a layout as a switch would: its cards picked through it, and the settings they write put back after.
+-- A setting, section or tab that only shows in a mode: a choice of one of the window's controls, the other state
+-- of one of its switches, or the far end of one of its sliders (a count whose 0 turns its part off: Up next), that
+-- brings it on (its own page's first: the route lines' style; then any page's: the trail dots on Map pins show while
+-- Route lines are off). A row of layout cards (Guide window > Essentials > Layout) switches a layout as a switch
+-- would: its cards picked through it, and the settings they write put back after.
 -- -> restore() | nil
 local function modeFor(test, page)
 	for pass = 1, 2 do
 		for _, h in ipairs(homes) do
-			if (pass == 1) == (h.page == page) and (h.key or (h.switch and h.set and h.watch)) and (h.kind == "dropdown" or h.kind == "cards" or h.kind == "toggle") then
+			if (pass == 1) == (h.page == page) and (h.key or (h.switch and h.set and h.watch))
+				and (h.kind == "dropdown" or h.kind == "cards" or h.kind == "toggle" or (h.kind == "slider" and h.max)) then
 				local keys = h.key and { [h.key] = true } or h.watch
 				local was = {}
 				for k in pairs(keys) do was[k] = Polestar.Get(k) end
@@ -104,6 +106,8 @@ local function modeFor(test, page)
 				local values = {}
 				if h.kind == "toggle" then
 					values = { not was[h.key] }
+				elseif h.kind == "slider" then
+					values = { (type(was[h.key]) == "number" and math.abs(was[h.key] - h.max) < 1e-9) and (h.min or 0) or h.max }
 				else
 					local list = h.choices
 					if type(list) == "function" then list = list() end
