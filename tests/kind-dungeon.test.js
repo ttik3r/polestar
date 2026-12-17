@@ -364,8 +364,8 @@ emit(ready())
 });
 
 // Super compact (Jandro's "plain over"): the goal alone on its pill; the place and the level warning one plain line
-// right over it, out of the card, "Wailing Caverns  ·  Level 15: come back at 17"; the goal's dim detail in its
-// tooltip. Grow upward keeps the line right over the goal.
+// a pill gap (GF.PILL_GAP) over it, out of the card, "Wailing Caverns  ·  Level 15: come back at 17"; the goal's dim
+// detail in its tooltip. Grow upward keeps the line right over the goal.
 test('super compact: the place and level warning are one plain line right over the goal\'s pill, its detail in the tooltip', () => {
 	const [compact, pill, up, slim, phase] = run(OUTSIDE + `
 Polestar.Set("ui.shown", true)
@@ -396,7 +396,7 @@ local function look()
 	local _, _, _, _, cy = card:GetPoint(1)
 	local row = first()
 	return { line = plain(brief.Line.Text:GetText()), ready = ready:IsShown(), out = rel == body,
-		over = by - brief:GetHeight() == cy, card = pillOn(card), goal = pillOn(row),
+		over = by - brief:GetHeight() - GF.PILL_GAP == cy, card = pillOn(card), goal = pillOn(row),
 		sub = row.Sub:IsShown(), tip = tip(row) }
 end
 Polestar.Set("ui.minimal", true)
@@ -423,7 +423,7 @@ emit(phase)
 	assert.ok(compact.sub !== '', 'Compact: the goal has a detail line');
 	for (const [name, o] of [['pill', pill], ['grow upward', up], ['slim', slim]]) {
 		assert.equal(o.line, 'Wailing Caverns  ·  Level 15: come back at 17', `${name}: the place and the warning on one line`);
-		assert.deepEqual([o.ready, o.out, o.over], [false, true, true], `${name}: no line of the warning's own; the line out of the card, right over it`);
+		assert.deepEqual([o.ready, o.out, o.over], [false, true, true], `${name}: no line of the warning's own; the line out of the card, a pill gap over it`);
 		assert.deepEqual([o.card, o.goal], [false, true], `${name}: the goal on a pill of its own, the line on none`);
 		assert.equal(o.sub, false, `${name}: no detail line under the goal`);
 		assert.ok(o.tip.includes(compact.sub), `${name}: the detail in the goal's tooltip (${o.tip})`);
