@@ -392,7 +392,7 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 			"lightSchemes", "surfaces.guideTitle", "variants", "resolve", "shadow", "artTint", "media.dart", "guideParts",
 			"surfaces.card", "surfaces.actionButton", "surfaces.guideRow", "surfaces.guideLayout", "surfaces.guideRender",
 			"surfaces.guideProgress", "surfaces.guideAnchor", "surfaces.guideTakes", "surfaces.guidePerson", "surfaces.guideInset", "surfaces.guideUpRow", "surfaces.guideShows", "surfaces.guideSpace", "surfaces.guideKindRow", "surfaces.guideMeter", "surfaces.guideJourney", "surfaces.guideHere", "surfaces.cardLayout", "guideParts.journey", "media.pins", "arrow.parts", "pin.parts", "tokens.accent2", "tokens.glow",
-			"tokens.pins", "skins.installed", "theme.functions", "kit.color", "kit.glow", "kit.tintArt", "surfaces.trackerPlace", "surfaces.guidePill" }) do
+			"tokens.pins", "skins.installed", "theme.functions", "kit.color", "kit.glow", "kit.tintArt", "surfaces.trackerPlace", "surfaces.guidePill", "surfaces.guideBar" }) do
 			if not T.HasCapability(c) then caps[#caps + 1] = c end
 		end
 		emit({ v = T.API_VERSION, missing = table.concat(caps, ","), nope = T.HasCapability("surfaces.nope"), odd = T.HasCapability(nil),
@@ -409,6 +409,7 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 			"card",
 			"cardLayout",
 			"guideAnchor",
+			"guideBar",
 			"guideHere",
 			"guideInset",
 			"guideJourney",

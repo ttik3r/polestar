@@ -244,8 +244,9 @@ emit(res)`) }).emitted.at(-1);
 	assert.deepEqual([slim.jpill, slim.hpill, pill.jpill, pill.hpill], [false, false, false, false], 'off by default: the journey and While you are here are plain text');
 	assert.deepEqual([panels.jpill, panels.jlit, panels.hpill], [true, false, true], 'Journey and While you are here on a bar: both on the ground, unlit');
 	assert.deepEqual([pill.jbar, panels.jbar, back.jbar], [true, false, true], 'the live leg\'s edge bar: none on the ground, where it would stand on the rim');
-	assert.deepEqual([panels.hereY, panels.journeyY], [pill.hereY - 4, pill.journeyY - 8], 'each on its ground a pill gap (4 px) off the part over it, as two goals');
-	assert.deepEqual([clear.jpill, clear.hpill, clear.jbar, clear.journeyY], [false, false, true, pill.journeyY], 'the Transparent style draws no ground: plain lines as without the setting');
+	assert.deepEqual([panels.hereY, panels.journeyY], [pill.hereY, pill.journeyY], 'on its ground or plain, each part a pill gap (4 px) off the part over it, as two goals');
+	assert.deepEqual([clear.jpill, clear.hpill, clear.jbar], [false, false, true], 'the Transparent style draws no ground: plain lines as without the setting');
+	assert.equal(clear.journeyY - pill.journeyY, 12, 'the Transparent style stacks flush: no pill gap after the notice, the goal or While you are here');
 	assert.deepEqual([back.jpill, back.hpill], [false, false], 'out of super compact the setting does nothing');
 });
 

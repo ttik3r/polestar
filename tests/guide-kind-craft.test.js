@@ -119,7 +119,7 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 		'away from an Auction House the button leads the arrow there');
 });
 
-// Super compact: the skill is a plain line right over the goal, out of the card, as the journey's: its glyph and
+// Super compact: the skill is a plain line a pill gap over the goal, out of the card, as the journey's: its glyph and
 // name, the value and the cap at the right edge, and under them a bar the whole width. The card holds the get step
 // alone: the star a small badge over its top-left corner. The card is one ground (a pill on the pill bar); the
 // skill's line on none.
@@ -139,7 +139,7 @@ local function bar()
 	local bp, _, _, bx, by = meter.Bar:GetPoint(1)
 	local m = GF.RegionModel("meter")
 	return { star = p .. " " .. (rel == card and "card" or "other") .. " " .. rp .. " " .. x,
-		line = { mrel == body, my - meter:GetHeight() == cy, plain(meter.Name:GetText()), meter.Value:GetText(), meter.Max:GetText(), mp .. " " .. mrp .. " " .. mx },
+		line = { mrel == body, my - meter:GetHeight() - GF.PILL_GAP == cy, plain(meter.Name:GetText()), meter.Value:GetText(), meter.Max:GetText(), mp .. " " .. mrp .. " " .. mx },
 		bar = { bp, bx, by, meter.Bar:IsShown(), meter.Bar:GetWidth() == card:GetWidth() - 2 * bx, math.abs(meter.Bar.Fill:GetWidth() - meter.Bar:GetWidth() * m.frac) < 0.01 },
 		sizes = { size(meter.Value), size(meter.Max), size(row.psCountCol) },
 		card = pillOn(card), meter = pillOn(meter), get = pillOn(get) }
@@ -155,7 +155,7 @@ res.full = mrel == GF.parts.card
 emit(res)`);
 	for (const [name, bar] of [['slim', out.slim], ['pill', out.pill]]) {
 		assert.equal(bar.star, 'CENTER card TOPLEFT 3', `${name}: the star on the card's top-left corner`);
-		assert.deepEqual(bar.line, [true, true, 'Tailoring', '87', '/150', 'RIGHT TOPRIGHT -14'], `${name}: the skill's line out of the card, right over it, its numbers at the right edge`);
+		assert.deepEqual(bar.line, [true, true, 'Tailoring', '87', '/150', 'RIGHT TOPRIGHT -14'], `${name}: the skill's line out of the card, a pill gap over it, its numbers at the right edge`);
 		assert.deepEqual(bar.bar, ['TOPLEFT', 14, -24, true, true, true], `${name}: under it the bar the whole width, filled to the skill's progress`);
 		assert.equal(new Set(bar.sizes).size, 1, `${name}: the skill's numbers at the count's size (${bar.sizes})`);
 	}

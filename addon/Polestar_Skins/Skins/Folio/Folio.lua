@@ -858,8 +858,20 @@ local function pillTrim(frame, info)
 	return true
 end
 
+-- A layout's thin progress bar (hooks.guideBar: Atlas's folded Journey line) as the window's own progress: the
+-- brass groove, the window's fill and a brass glyph.
+local function barTrim(owner, info)
+	if info.track then info.track:SetVertexColor(0.68, 0.50, 0.25, 0.48) end
+	if info.fill then
+		info.fill:SetTexture(CHROME .. "bar-fill")
+		info.fill:SetVertexColor(1, 1, 1, 1)
+	end
+	if info.icon then info.icon:SetVertexColor(0.94, 0.74, 0.32, 1) end
+end
+
 local HOOKS = {
 	guidePill = pillTrim,
+	guideBar = barTrim,
 	guideTitle = function(nav, parts)
 		local kit = Theme.SkinKit
 		local own = kit.store(nav)

@@ -97,9 +97,14 @@ LAYOUT_HOOKS.guideJourney, LAYOUT_HOOKS.guideHere = true, true
 -- skin's alone; this one is its structure, so a layout may set it too.
 HOOKS.cardLayout, LAYOUT_HOOKS.cardLayout = true, true
 -- Super compact's pills and the star's badge over its card (UI/GuideFramePill.lua, GF.PillDress): guidePill(frame,
--- info) each time one is laid out, info on, lit, round, height, badge. info.edge = { r, g, b } colours the house rim;
--- answer true and the house rim goes (the skin drew its own edge). Its look, so the skin's alone.
+-- info) each time one is laid out, info on, lit, round, height, badge. info.edge = { r, g, b } colours the house rim
+-- (bright on the live goal, in place of the accent), info.wide = true makes it 2 px; answer true and the house rim
+-- goes (the skin drew its own edge). Its look, so the skin's alone.
 HOOKS.guidePill = true
+-- A thin progress bar a layout draws (Atlas's folded Journey line) handed over once painted: guideBar(owner, info),
+-- info kind ("journey"), track and fill (textures, the fill white and in the accent), icon (the line's glyph, in the
+-- accent, or nil), frac. A skin restyles them in place; the layout paints them again each time. The skin's alone.
+HOOKS.guideBar = true
 
 local CAPABILITIES = {}
 for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontSizes", "textShadow", "icons", "media.band",

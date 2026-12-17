@@ -1034,10 +1034,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			if k == "here" and GF.here:IsShown() then return place("here", GF.here, at, GF.LayoutHere(width), width) end
 			return at
 		end
-		-- The Journey and While you're here on their own ground (GF.PanelPill) stand PILL_GAP off the goal and the
-		-- part beyond them, as two goals' pills do: over the goal the gap follows them, under it it comes first.
+		-- Every part stands PILL_GAP off the goal and the part beyond it, as two goals' pills do (plain text too:
+		-- flush, it crowds the goal's ground): over the goal the gap follows them, under it it comes first. The
+		-- Transparent style draws no ground: its lines sit flush.
 		local function put(k, at, below)
-			local gap = (k == "here" or k == "journey") and GF.PanelPill() and GF.PILL_GAP or 0
+			local gap = not GF.Transparent() and GF.PILL_GAP or 0
 			if gap == 0 then return putPart(k, at) end
 			local from = below and at + gap or at
 			local to = putPart(k, from)
@@ -1079,6 +1080,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = stack(f, y, f:GetHeight())
 				if cx > 0 then f:SetPoint("TOPLEFT", body, "TOPLEFT", cx, -(y - f:GetHeight())) end
 			end
+			-- The lifted lines are plain text too: a pill gap off the goal's ground.
+			if lifted.n > 0 and not GF.Transparent() then y = y + GF.PILL_GAP end
 			fit.top = y
 			-- The card animates its own offset; keep its anchor's base in step.
 			if Anim.IsRunning(card, "offset") then

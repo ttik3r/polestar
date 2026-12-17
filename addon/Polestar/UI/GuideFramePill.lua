@@ -91,8 +91,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 	end
 	-- The rim: the accent on a lit pill (the live goal), else the muted text colour, fading to the muted colour
-	-- at a third of its strength; a skin's edge colour (p.edge, GF.PillDress) stands in for the muted one. The
-	-- ground: the window's, a touch of the accent at a lit pill's left.
+	-- at a third of its strength. A skin's edge colour (p.edge, GF.PillDress) stands in for both: its metal, bright
+	-- on a lit pill. The ground: the window's, a touch of the accent at a lit pill's left.
 	local function paint(p)
 		local mr, mg, mb = Theme.Color("textMuted")
 		local e = p.edge
@@ -100,9 +100,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		local a = Theme.GroundAlpha()
 		local gr, gg, gb = Theme.Color("bg")
 		if p.lit then
-			local ar, ag, ab = Theme.Accent()
+			local ar, ag, ab = mr, mg, mb
+			if not e then ar, ag, ab = Theme.Accent() end
 			local tr, tg, tb = Theme.AccentGround(0.16)
-			tint(p.rim, { ar, ag, ab, 0.95 }, { mr, mg, mb, 0.35 })
+			tint(p.rim, { ar, ag, ab, 0.95 }, { mr, mg, mb, e and 0.6 or 0.35 })
 			tint(p.ground, { tr, tg, tb, a }, { gr, gg, gb, a })
 		else
 			tint(p.rim, { mr, mg, mb, 0.55 }, { mr, mg, mb, 0.3 })

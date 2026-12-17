@@ -158,3 +158,63 @@ test('Atlas keeps progress at the visible foot through Journey and XP changes', 
 	assert.equal(out.folded.anchor, 'nav', 'folded shows progress on the title bar');
 	assert.equal(out.again.anchor, 'strip', 'switching back restores the strip edge');
 });
+
+// The folded Journey line's bar and glyph are handed to the skin (hooks.guideBar): Celestial, Obsidian and Folio
+// give it their progress bar (fill art, metal groove, metal glyph), in the window and in super compact; a skin
+// without the hook keeps Atlas's accent bar, and a switch back to one repaints it so.
+test('Atlas hands the folded Journey bar to the skin: Celestial, Obsidian and Folio dress it as their progress', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: ['Polestar', 'Polestar_Skins'],
+		script: `uistub.install()
+			stub.login()
+			Polestar.Theme._testShowHidden = true
+			Polestar.Theme.LoadInstalledSkins()
+			Polestar.Theme.SetLayout("atlas")
+			Polestar.Set("nav.journeySteps", true)
+			Polestar.Set("nav.journeyOpen", false)
+			Polestar.Set("guideWindow.journeyStyle", "folded")
+			uistub.setGuide("forever/alliance/human/01-elwynn-forest", 2)
+			${LEGS}
+			Polestar.Fire("ROUTE_CHANGED", LEGS)
+			local GF, JP = Polestar.UI.GuideFrame, Polestar.UI.JourneyPanel
+			local function rgb(t) local r, g, b = t:GetVertexColor(); return string.format("%.2f %.2f %.2f", r, g, b) end
+			-- Atlas's own pieces on the head: the 13 px glyph and the bar's fill (OVERLAY, hung on the 2 px track; the
+			-- stub lays out no width, so the fill is hidden there).
+			local function look()
+				GF.Render(); GF.Layout(); stub.advance(0.2)
+				local icon, fill
+				for _, r in ipairs({ JP.head:GetRegions() }) do
+					if r ~= JP.head.Icon and r:GetObjectType() == "Texture" then
+						if r:IsShown() and r:GetWidth() == 13 and r:GetHeight() == 13 then icon = r end
+						local _, on = r:GetPoint(1)
+						if r:GetDrawLayer() == "OVERLAY" and on and on.GetHeight and on:GetHeight() == 2 then fill = r end
+					end
+				end
+				return { label = JP.head.Label:GetText(), fill = fill and tostring(fill:GetTexture() or "") or false,
+					icon = icon and rgb(icon) or false }
+			end
+			local res = {}
+			for _, id in ipairs({ "celestial", "obsidian", "folio", "polestar" }) do
+				Polestar.Set("ui.minimal", false)
+				Polestar.Set("ui.skin", id)
+				stub.advance(0.3)
+				local win = look()
+				Polestar.Set("ui.minimal", true)
+				res[id] = { win = win, mini = look(), accent = string.format("%.2f %.2f %.2f", Polestar.Theme.Accent()) }
+			end
+			emit(res)`,
+	}).emitted;
+	const want = { celestial: ['bar-gold', '0.96 0.78 0.36'], obsidian: ['bar-fill', '0.94 0.80 0.44'], folio: ['bar-fill', '0.94 0.74 0.32'] };
+	for (const [id, [art, glyph]] of Object.entries(want)) {
+		for (const where of ['win', 'mini']) {
+			const o = out[id][where];
+			assert.equal(o.label, 'Walk to pier', `${id} ${where}: the folded line`);
+			assert.ok(o.fill.endsWith(`Chrome\\${art}`), `${id} ${where}: the skin's fill art (${o.fill})`);
+			assert.equal(o.icon, glyph, `${id} ${where}: the glyph in the skin's metal`);
+		}
+	}
+	const own = out.polestar.mini;
+	assert.ok(!own.fill.includes('Chrome'), `Polestar's own: Atlas's plain bar again (${own.fill})`);
+	assert.equal(own.icon, out.polestar.accent, "Polestar's own: the glyph in the accent");
+});

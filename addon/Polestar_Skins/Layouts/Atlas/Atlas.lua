@@ -691,6 +691,7 @@ end
 
 -- "folded": the collapsed header names the leg you are on, with its glyph,
 -- and a thin bar of how far along the route is; open, "Journey" as ever.
+-- The skin may restyle the bar and the glyph (hooks.guideBar).
 local function foldedHead(on, f)
 	local JP = journeyPanel(f)
 	local head = JP and JP.head
@@ -719,14 +720,13 @@ local function foldedHead(on, f)
 		own.icon:SetSize(13, 13)
 		own.icon:SetPoint("LEFT", head, "LEFT", 14, 0)
 		own.bar = head:CreateTexture(nil, "ARTWORK")
-		own.bar:SetTexture(Theme.Media("white"))
 		own.bar:SetPoint("BOTTOMLEFT", head, "BOTTOMLEFT", 14, 2)
 		own.bar:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", -14, 2)
 		own.bar:SetHeight(2)
 		own.fill = head:CreateTexture(nil, "OVERLAY")
-		own.fill:SetTexture(Theme.Media("white"))
 		own.fill:SetPoint("TOPLEFT", own.bar, "TOPLEFT", 0, 0)
 		own.fill:SetPoint("BOTTOMLEFT", own.bar, "BOTTOMLEFT", 0, 0)
+		own.barInfo = { kind = "journey", track = own.bar, fill = own.fill, icon = own.icon }
 		own.count = head:CreateFontString(nil, "OVERLAY")
 		own.count:SetFontObject(head.Label:GetFontObject() or GameFontNormalSmall)
 	end
@@ -745,12 +745,17 @@ local function foldedHead(on, f)
 	own.count:SetPoint("RIGHT", right, "LEFT", -8, 0)
 	own.count:Show()
 	local r, g, b = Theme.Color("textMuted")
+	own.bar:SetTexture(Theme.Media("white"))
 	own.bar:SetVertexColor(r, g, b, 0.25)
 	own.bar:Show()
 	local w = own.bar:GetWidth() or 0
+	local frac = (k - 0.5) / math.max(1, n)
+	own.fill:SetTexture(Theme.Media("white"))
 	own.fill:SetVertexColor(Theme.Accent())
-	own.fill:SetWidth(math.max(1, w * (k - 0.5) / math.max(1, n)))
+	own.fill:SetWidth(math.max(1, w * frac))
 	own.fill:SetShown(w > 0)
+	own.barInfo.frac = frac
+	if Theme.SkinHook then Theme.SkinHook("guideBar", head, own.barInfo) end
 end
 
 -- "foot": one chip per leg from the one you are on (its glyph and time, the

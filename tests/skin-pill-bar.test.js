@@ -145,7 +145,8 @@ local function snap()
 	local _, _, _, disc = m.Disc:GetPoint(1)
 	return { cardH = card:GetHeight(), cardRim = p and p.rim.top:IsShown() or false, cardGround = p and p.ground.top:IsShown() or false,
 		cardRound = p and p.ground.c.TOPLEFT:GetTexture() ~= p.ground.top:GetTexture() or false, cardInset = inset or 0,
-		cardRight = p and rgb(p.rim.c.TOPRIGHT) or "none", cardCorners = corners(card), ring = m.Ring:IsShown() and rgb(m.Ring) or "hidden",
+		cardRight = p and rgb(p.rim.c.TOPRIGHT) or "none", cardLeft = p and rgb(p.rim.c.TOPLEFT) or "none", cardLit = p and p.lit or false,
+		cardCorners = corners(card), ring = m.Ring:IsShown() and rgb(m.Ring) or "hidden",
 		disc = disc or 0, row = row and { h = row:GetHeight(), rim = rp.rim.top:IsShown(), right = rgb(rp.rim.c.TOPRIGHT), corners = corners(row) } or false }
 end
 local out = {}
@@ -189,6 +190,7 @@ test('Celestial, Obsidian and Folio dress the super compact pills and badge like
 		assert.deepEqual([o.pill.cardRound, o.pill.cardRim, o.pill.cardCorners, o.pill.cardRight, o.pill.cardInset], [true, true, 0, rgb, 2],
 			`${id}: the Pill bar keeps its round rim, 2 px of the metal, no frame corners`);
 		assert.deepEqual([o.pill.ring, o.pill.disc], [rgb, 2], `${id}: the badge rings in the metal, 2 px`);
+		assert.deepEqual([o.pill.cardLit, o.pill.cardLeft], [true, rgb], `${id}: the live goal's rim is the metal end to end, no accent`);
 		assert.deepEqual([o.square.cardGround, o.square.cardRim, o.square.cardCorners], [true, false, 4], `${id}: off the Pill bar the card wears the frame's four corners in place of the rim`);
 		assert.ok(o.one.row, `${id}: one goal on its own pill`);
 		if (o.one.row.h < 26) {
@@ -199,6 +201,7 @@ test('Celestial, Obsidian and Folio dress the super compact pills and badge like
 	}
 	const own = out.polestar;
 	assert.deepEqual([own.pill.cardRim, own.pill.cardCorners, own.pill.ring, own.pill.cardInset, own.pill.disc], [true, 0, own.accent, 1, 1], "Polestar's own: the house 1 px rim and the accent ring");
+	assert.deepEqual([own.pill.cardLit, own.pill.cardLeft], [true, own.accent], "Polestar's own: the live goal's rim starts in the accent");
 	assert.deepEqual([own.square.cardRim, own.square.cardCorners], [true, 0], "Polestar's own: no frame off the Pill bar either");
 	assert.equal(own.one.row.right, own.muted, "Polestar's own: the rim fades to the muted text colour");
 	assert.deepEqual([out.transparent.cardGround, out.transparent.cardRim, out.transparent.cardCorners, out.transparent.ring], [false, false, 0, 'hidden'], 'Transparent: no ground, rim, frame or ring');
