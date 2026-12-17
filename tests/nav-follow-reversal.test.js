@@ -285,3 +285,67 @@ test('beside a folded climb the next reachable turn takes over from a stationary
 	`);
 	assert.ok(x < -4 && y < -1, `keep the visible turn (${x}, ${y})`);
 });
+
+test('out of radius outdoors on a dense path advances 35 yd along the path instead of snapping sideways at the next vertex', () => {
+	const [ax, ay, angle] = follow(`
+		local xs, ys, zs = {}, {}, {}
+		for i = 0, 20 do
+			xs[i + 1], ys[i + 1], zs[i + 1] = i * 5, 0, 0
+		end
+		-- Player 40 yd beside a dense 5-yd-spaced path, right behind vertex (25, 0), with sight blocked.
+		local aim = path(xs, ys, zs, nil, true, nil)
+		local ax, ay = aim(24, 40)
+		local deg = math.deg(math.atan2(40 - ay, ax - 24))
+		emit({ ax, ay, deg })
+	`);
+	assert.ok(ax >= 58 && ax <= 60, `aim should advance ~35 yd along the path to x~59, got (${ax}, ${ay})`);
+	assert.ok(Math.abs(ay) < 0.01, `aim stays on path y=0 (${ay})`);
+	assert.ok(angle < 52, `angle back to path should be ~49 deg, not an 88 deg sideways snap (${angle})`);
+});
+
+test('out of radius fallback still stops at a stop chokepoint or a steep floor change', () => {
+	const [stopAim, floorAim] = follow(`
+		local xs, ys, zs = {0, 10, 20, 30, 60}, {0, 0, 0, 0, 0}, {0, 0, 0, 0, 0}
+		local aimStop = path(xs, ys, zs, nil, true, nil)
+		local sx, sy = aimStop(5, 40, 2) -- stop at index 2 (x = 10)
+		local aimFloor = path({0, 10, 20, 30, 60}, {0, 0, 0, 0, 0}, {0, 0, 40, 40, 40}, nil, true, nil)
+		local fx, fy = aimFloor(5, 40) -- steep floor jump at index 3 (x = 20)
+		emit({ { sx, sy }, { fx, fy } })
+	`);
+	assert.deepEqual(stopAim, [10, 0], 'never passes stop chokepoint');
+	assert.deepEqual(floorAim, [10, 0], 'never passes steep floor change');
+});
+
+test('drifting across BODY (15 to 25 yd) without sight fades the parallel offset smoothly instead of snapping at 16 yd', () => {
+	const angles = follow(`
+		local xs, ys, zs = {0, 40, 80, 120, 160, 200}, {0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}
+		local out = {}
+		for _, off in ipairs({14, 15, 16, 18, 20, 23, 25}) do
+			local aim = path(xs, ys, zs, nil, true, nil)
+			local ax, ay = aim(40, off)
+			out[#out + 1] = math.deg(math.atan2(off - ay, ax - 40))
+		end
+		emit(out)
+	`);
+	assert.ok(angles[0] < 0.1 && angles[1] < 0.1, `parallel within BODY (<=15 yd): ${angles}`);
+	assert.ok(angles[2] - angles[1] < 8, `smooth transition from 15 to 16 yd (jump ${(angles[2] - angles[1]).toFixed(1)} deg): ${angles}`);
+	for (let i = 1; i < angles.length; i++) {
+		assert.ok(angles[i] >= angles[i - 1] - 0.01, `monotonic fade back toward path: ${angles}`);
+	}
+	assert.ok(angles[angles.length - 1] > 40, `fully pulling back toward path by BODY_FADE (25 yd): ${angles}`);
+});
+
+test('on-path open-ground lookahead reaches up to 70 yd on straights while stopping at a real 90-degree corner', () => {
+	const [farAim, cornerAim] = follow(`
+		local clear = function() return true end
+		-- Straight down -y to a 90-deg corner at (0, -70), then east to (200, -70)
+		local xs, ys, zs = {0, 0, 200}, {0, -70, -70}, {0, 0, 0}
+		local aimFar = path(xs, ys, zs, nil, true, clear)
+		local fx, fy = aimFar(0, 0) -- 70 yd before corner
+		local aimNear = path(xs, ys, zs, nil, true, clear)
+		local nx, ny = aimNear(0, -30) -- 40 yd before corner: must stop at corner, not cut diagonally
+		emit({ { fx, fy }, { nx, ny } })
+	`);
+	assert.ok(Math.abs(farAim[0]) < 0.1 && farAim[1] <= -69.9, `aims 70 yd straight to the corner (${farAim})`);
+	assert.ok(Math.abs(cornerAim[0]) < 0.1 && cornerAim[1] <= -69.9 && cornerAim[1] >= -70.1, `stops at the 90-deg corner instead of cutting across (${cornerAim})`);
+});

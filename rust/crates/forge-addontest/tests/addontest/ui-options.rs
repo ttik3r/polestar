@@ -496,8 +496,9 @@ fn a_registered_page_may_give_its_own_key_which_opens_it_whatever_its_title_a_ke
 fn built_in_controls_write_settings_and_follow_changes_made_elsewhere() {
 	let out = run(r#"
 		UI.ShowOptions("guide")
-		-- The guide window's own settings are on Look > Guide window.
-		ctl("ui.compact"):Click()
+		-- The guide window's own settings are on Look > Guide window; its mode on the Layout tab's Mode cards.
+		O.Select("guidewindow", "Layout")
+		for c, w in pairs(O.view.cache) do if c.kind == "cards" and c.watch and c.watch["ui.compact"] then w.psCardBy.compact:Click() end end
 		local compact = Polestar.Get("ui.compact")
 		Polestar.Set("ui.showNotes", false)
 		local followed = ctl("ui.showNotes"):GetChecked()

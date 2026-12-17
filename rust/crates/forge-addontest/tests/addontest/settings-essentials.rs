@@ -155,7 +155,9 @@ fn a_preset_writes_exactly_its_settings_is_lit_while_they_match_and_its_card_sho
 }
 
 // Every preset of every page writes only settings that exist (a registered default) with a value its row could
-// write (a slider's range, a dropdown's choices), and each is lit right after it is picked.
+// write (a slider's range, a dropdown's choices), and each is lit right after it is picked. A setting with no row of
+// its own (the window's mode, ui.compact and ui.minimal) lives on its cards row: one of that row's cards leaves it at
+// its default, so the row both sets it and puts it back.
 #[test]
 fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once_picked() {
 	let out = run(r#"
@@ -171,8 +173,11 @@ fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once
 						for k, v in pairs(preset.set) do
 							local home
 							for _, h in ipairs(O.AllControls()) do if h.key == k then home = h end end
+							local undo = false
+							for _, other in ipairs(c.presets) do if other.set[k] == nil then undo = true end end
 							if Polestar.GetDefault(k) == nil then bad[#bad + 1] = p.key .. "/" .. preset.value .. ": " .. k .. " has no default"
-							elseif not home then bad[#bad + 1] = p.key .. "/" .. preset.value .. ": " .. k .. " has no row"
+							elseif not home then
+								if not undo then bad[#bad + 1] = p.key .. "/" .. preset.value .. ": " .. k .. " has no row, and no card of its row puts it back" end
 							elseif home.kind == "slider" and (v < home.min - 1e-9 or v > home.max + 1e-9) then
 								bad[#bad + 1] = p.key .. "/" .. preset.value .. ": " .. k .. " = " .. tostring(v) .. " is past its slider"
 							elseif home.kind == "dropdown" then
@@ -266,10 +271,10 @@ const PRESET_ROW: &str = r#"
 "#;
 
 // No layout installed: the row is Polestar's own card alone, its modes beside it (Super compact where the window
-// has that mode, its ui.minimal row).
+// has that mode: its rows on the Compact tab, ui.minimalPill first).
 #[test]
 fn the_presets_row_has_no_layout_card_without_a_layout_installed() {
-	let out = run(&format!("{PRESET_ROW}\nlocal m = {{}}\nfor i, ch in ipairs(mode.psChoices()) do m[i] = ch.value end\nlocal sc = false\nfor _, c in ipairs(Polestar.UI.Options.AllControls()) do if c.key == \"ui.minimal\" then sc = true end end\nemit({{ values = values(), lit = lit(), modes = table.concat(m, \",\"), superCompact = sc }})"));
+	let out = run(&format!("{PRESET_ROW}\nlocal m = {{}}\nfor i, ch in ipairs(mode.psChoices()) do m[i] = ch.value end\nlocal sc = false\nfor _, c in ipairs(Polestar.UI.Options.AllControls()) do if c.key == \"ui.minimalPill\" then sc = true end end\nemit({{ values = values(), lit = lit(), modes = table.concat(m, \",\"), superCompact = sc }})"));
 	assert_eq!(out["values"], "standard");
 	assert_eq!(out["lit"], "standard");
 	let modes = if out["superCompact"] == true { "full,compact,minimal" } else { "full,compact" };

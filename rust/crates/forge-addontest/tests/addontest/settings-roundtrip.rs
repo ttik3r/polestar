@@ -502,7 +502,7 @@ fn a_child_and_a_row_s_detail_setting_are_off_while_the_switch_they_follow_is_of
 // arrow hide, show and reset (Guide > Arrow & routes), /polestar hide arrow (Look > Guide window's Keep the arrow
 // when hidden), /polestar
 // pause on and off and /polestar resume (Pause), /polestar profile <name> (the footer's profile), each read back
-// through its row.
+// through its row (the window's mode through Guide window > Layout's Mode cards, its home).
 #[test]
 fn the_slash_commands_that_set_a_setting_set_what_its_row_shows() {
 	let out = run(r#"
@@ -521,7 +521,7 @@ fn the_slash_commands_that_set_a_setting_set_what_its_row_shows() {
 		cmd("resume"); r.resumed = current(row("Guide:Pause"))
 		P.New("Raid")
 		Polestar.Set("ui.compact", true)
-		cmd("profile raid"); r.profile, r.compact = P.Active(), current(row("ui.compact"))
+		cmd("profile raid"); r.profile, r.compact = P.Active(), current(row("Guide window:Mode"))
 		emit(r)"#);
 	assert_eq!(out["arrowHidden"], false, "/polestar arrow hide: Show arrow off");
 	assert_eq!(out["arrowShown"], true, "/polestar arrow show: on again");
@@ -533,5 +533,5 @@ fn the_slash_commands_that_set_a_setting_set_what_its_row_shows() {
 	assert_eq!(out["toggled"], true, "/polestar pause turns it over");
 	assert_eq!(out["resumed"], false, "/polestar resume");
 	assert_eq!(out["profile"], "Raid", "/polestar profile raid: the profile, whatever the case typed");
-	assert_eq!(out["compact"], false, "and its own settings in the rows");
+	assert_eq!(out["compact"], "full", "and its own settings in the rows: the new profile's window in Full");
 }
