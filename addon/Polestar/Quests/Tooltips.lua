@@ -457,10 +457,11 @@ end
 
 -- Where the icon goes. Replacement nameplate addons hide or restyle Blizzard's
 -- plate and draw their own health bar, so the icon looks for the plate the
--- player actually sees: a known addon's per-unit frame, then any shown child
--- of the base plate that holds a status bar, then Blizzard's own health bar,
--- then the base plate itself. Every access is guarded; a failure falls back
--- to the base plate.
+-- player actually sees: a known addon's per-unit frame, then Blizzard's own
+-- health bar while it shows, then any shown child of the base plate that
+-- holds a status bar, then Blizzard's plate without its bar, then the base
+-- plate itself. Every access is guarded; a failure falls back to the base
+-- plate.
 local ICON_SIZE, ICON_MIN, ICON_MAX = 16, 14, 20
 local ICON_GAP = 3 -- px between the icon and the end of the bar (or the name below it)
 local ICON_LIFT = 5 -- frame levels above the frame the icon sits on
@@ -535,7 +536,15 @@ local function knownPlate(plate, unit)
 	return nil
 end
 
--- The widest shown StatusBar at or up to two levels under `f`.
+-- A frame that clips its children cannot hold the icon, which sits outside
+-- the bar; such frames are other addons' overlays (DoesItDiePlus's kill-icon
+-- window rides a 10000 px bar), never a plate's health bar.
+local function clips(f)
+	return type(f.DoesClipChildren) == "function" and f:DoesClipChildren() and true or false
+end
+
+-- The widest shown StatusBar at or up to two levels under `f`, outside
+-- clipping frames.
 local function statusBarIn(f, depth)
 	if f:IsObjectType("StatusBar") then return f end
 	if depth == 0 then return nil end
@@ -543,7 +552,7 @@ local function statusBarIn(f, depth)
 	local kids = { f:GetChildren() }
 	for i = 1, #kids do
 		local k = kids[i]
-		if not isIcon[k] and shown(k) then
+		if not isIcon[k] and shown(k) and not clips(k) then
 			local bar = statusBarIn(k, depth - 1)
 			local w = bar and bar:GetWidth() * bar:GetHeight()
 			if bar and (not best or w > bestW) then best, bestW = bar, w end
@@ -559,7 +568,7 @@ local function genericPlate(plate)
 	local kids = { plate:GetChildren() }
 	for i = 1, #kids do
 		local k = kids[i]
-		if k ~= plate.UnitFrame and not isIcon[k] and shown(k) then
+		if k ~= plate.UnitFrame and not isIcon[k] and shown(k) and not clips(k) then
 			local b = statusBarIn(k, 2)
 			local a = b and b:GetWidth() * b:GetHeight()
 			if b and (not host or a > area) then host, bar, area = k, b, a end
@@ -581,7 +590,15 @@ end
 -- badge right of the bar, if shown).
 local function locate(plate, unit)
 	local host, bar = knownPlate(plate, unit)
-	if not host then host, bar = genericPlate(plate) end
+	local uf, ufBar
+	if not host then
+		uf, ufBar = blizzardPlate(plate)
+		-- While Blizzard's bar shows, the other children of the base plate are
+		-- overlays other addons hang on it (DoesItDiePlus's damage markers are
+		-- invisible StatusBars there), not a replacement plate: one of those
+		-- hides or fades Blizzard's.
+		if not (ufBar and ufBar:GetAlpha() > 0.01) then host, bar = genericPlate(plate) end
+	end
 	if host then
 		-- Parented to the replacement frame: it follows that frame's alpha and
 		-- scale (non-target fading, target scaling) and hides with it.
@@ -589,9 +606,8 @@ local function locate(plate, unit)
 		local name = shown(host.name) and host.name or nil
 		return host, bar or host, bar, not bar and name or host, true, name, nil
 	end
-	local uf
-	uf, bar = blizzardPlate(plate)
 	if uf then
+		bar = ufBar
 		local name = shown(uf.name) and uf.name or nil
 		local level = shown(uf.PlayerLevelDiffFrame) and uf.PlayerLevelDiffFrame or shown(uf.LevelFrame) and uf.LevelFrame or nil
 		return plate, bar or uf, bar, not bar and name or plate, false, name, level
