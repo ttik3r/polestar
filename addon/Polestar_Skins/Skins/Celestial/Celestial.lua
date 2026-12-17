@@ -821,7 +821,80 @@ local function syncGuideWindow(parts)
 	end
 end
 
+-- Super compact's pills (hooks.guidePill): the rim in brass. A pill 26 px or taller wears the window frame's
+-- brass corners and rails, slim, on a touch of its slate grain, in place of the rim (under 26 px the frame's own rule
+-- is a thin edge alone). Lit (the live goal) at full strength. The star's badge rings in brass.
+local PILL_METAL = { 0.76, 0.60, 0.32 }
+local PILL_CORNER, PILL_EDGE = 12, 3
+local function pillTrim(frame, info)
+	local own = Theme.SkinKit.store(frame)
+	local set = own.pillTrim
+	info.edge = PILL_METAL
+	if not info.on or info.badge or (tonumber(info.height) or 0) < 26 then
+		if set then
+			for _, t in pairs(set) do t:Hide() end
+		end
+		return false
+	end
+	if not set then
+		set = {}
+		for corner, tc in pairs(CORNER_TC) do
+			local c = frame:CreateTexture(nil, "BORDER", nil, 6)
+			c:SetTexture(CHROME .. "corner")
+			c:SetTexCoord(tc[1], tc[2], tc[3], tc[4])
+			set[corner] = c
+		end
+		for _, side in ipairs({ "top", "bot", "left", "right" }) do
+			local t = frame:CreateTexture(nil, "BORDER", nil, 5)
+			t:SetTexture(CHROME .. ((side == "top" or side == "bot") and "edge-h" or "edge-v"))
+			set[side] = t
+		end
+		set.bot:SetTexCoord(0, 1, 1, 0)
+		set.right:SetTexCoord(1, 0, 0, 1)
+		local g = frame:CreateTexture(nil, "BACKGROUND", nil, -6)
+		g:SetTexture(CHROME .. "slate-tile", "REPEAT", "REPEAT")
+		if g.SetHorizTile then g:SetHorizTile(true) end
+		if g.SetVertTile then g:SetVertTile(true) end
+		set.grain = g
+		own.pillTrim = set
+	end
+	local cs, et = PILL_CORNER, PILL_EDGE
+	local a = info.lit and 1 or 0.7
+	for corner in pairs(CORNER_TC) do
+		local c = set[corner]
+		c:ClearAllPoints()
+		c:SetPoint(corner, frame, corner, 0, 0)
+		c:SetSize(cs, cs)
+		c:SetVertexColor(1, 1, 1, a)
+	end
+	set.top:ClearAllPoints()
+	set.top:SetPoint("TOPLEFT", frame, "TOPLEFT", cs, 0)
+	set.top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -cs, 0)
+	set.top:SetHeight(et)
+	set.bot:ClearAllPoints()
+	set.bot:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", cs, 0)
+	set.bot:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -cs, 0)
+	set.bot:SetHeight(et)
+	set.left:ClearAllPoints()
+	set.left:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -cs)
+	set.left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, cs)
+	set.left:SetWidth(et)
+	set.right:ClearAllPoints()
+	set.right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, -cs)
+	set.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, cs)
+	set.right:SetWidth(et)
+	for _, side in ipairs({ "top", "bot", "left", "right" }) do set[side]:SetVertexColor(1, 1, 1, a) end
+	local g = set.grain
+	g:ClearAllPoints()
+	g:SetPoint("TOPLEFT", frame, "TOPLEFT", et, -et)
+	g:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -et, et)
+	g:SetVertexColor(1, 1, 1, 0.30 * min(1, Theme.GroundAlpha()))
+	for _, t in pairs(set) do t:Show() end
+	return true
+end
+
 local HOOKS = {
+	guidePill = pillTrim,
 	guideTitle = function(nav, parts)
 		local kit = Theme.SkinKit
 		local own = kit.store(nav)

@@ -2,6 +2,8 @@
 -- own over the world, edged in the live goal's accent fading to grey across it; the parts around it plain text.
 -- The Pill bar switch (ui.minimalPill) rounds that ground into a pill; off, its corners are square. With
 -- ui.minimalPanels the Journey and While you're here stand on the same ground, unlit (#6661).
+-- A skin dresses each pill and the star's badge its own way (hooks.guidePill, GF.PillDress): its edge colour, or
+-- an edge of its own art in place of the rim.
 
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
@@ -89,9 +91,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 	end
 	-- The rim: the accent on a lit pill (the live goal), else the muted text colour, fading to the muted colour
-	-- at a third of its strength. The ground: the window's, a touch of the accent at a lit pill's left.
+	-- at a third of its strength; a skin's edge colour (p.edge, GF.PillDress) stands in for the muted one. The
+	-- ground: the window's, a touch of the accent at a lit pill's left.
 	local function paint(p)
 		local mr, mg, mb = Theme.Color("textMuted")
+		local e = p.edge
+		if e then mr, mg, mb = e[1], e[2], e[3] end
 		local a = Theme.GroundAlpha()
 		local gr, gg, gb = Theme.Color("bg")
 		if p.lit then
@@ -104,6 +109,28 @@ ns.UI.GuideFrame.Part(function(GF)
 			tint(p.ground, { gr, gg, gb, a }, { gr, gg, gb, a })
 		end
 	end
+	local function sameEdge(a, b)
+		if a == nil or b == nil then return a == b end
+		return a[1] == b[1] and a[2] == b[2] and a[3] == b[3]
+	end
+
+	-- The skin's say on a pill or on the star's badge (Skin API 2, hooks.guidePill(frame, info)). info, the same
+	-- table for a frame each time: on (false once the frame leaves its pill: take your pieces off), lit (the live
+	-- goal), round (ui.minimalPill), height, badge (the star's badge over the card's corner). The skin may set
+	-- info.edge = { r, g, b }: the rim's colour in place of the muted text's (the badge's ring: of the accent).
+	-- -> that colour or nil, and true when the skin drew an edge of its own (its answer true): the house one goes.
+	function GF.PillDress(f, on, lit, round, h, badge)
+		local info = rawget(f, "psPillInfo")
+		if not info then
+			info = {}
+			f.psPillInfo = info
+		end
+		info.on, info.lit, info.round, info.height, info.badge, info.edge = on, lit, round, h, badge or false, nil
+		local ran, drawn = GF.HookValue("guidePill", f, info)
+		local e = info.edge
+		if not (type(e) == "table" and type(e[1]) == "number" and type(e[2]) == "number" and type(e[3]) == "number") then e = nil end
+		return e, ran and drawn == true
+	end
 
 	-- Frame f on a pill (on), lit for the live goal, or off it. Called when f is laid out: the corners follow its
 	-- height then. The transparent style draws none in any look: the goal is outlined text on the world.
@@ -113,6 +140,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			if p then
 				show(p.rim, false)
 				show(p.ground, false)
+				if p.dressed then
+					p.dressed = nil
+					GF.PillDress(f, false, false, false, f:GetHeight())
+				end
 			end
 			return
 		end
@@ -127,11 +158,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		place(p.rim, f, R, 0, h, round)
 		place(p.ground, f, R, 1, h, round)
 		lit = lit and true or false
-		if p.lit ~= lit then
-			p.lit = lit
+		local edge, drawn = GF.PillDress(f, true, lit, round, h)
+		p.dressed = true
+		if p.lit ~= lit or not sameEdge(p.edge, edge) then
+			p.lit, p.edge = lit, edge
 			paint(p)
 		end
-		show(p.rim, true)
+		show(p.rim, not drawn)
 		show(p.ground, true)
 	end
 end)

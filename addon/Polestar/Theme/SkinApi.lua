@@ -96,6 +96,10 @@ LAYOUT_HOOKS.guideJourney, LAYOUT_HOOKS.guideHere = true, true
 -- repainted: cardLayout(frame, kind, width) runs after, kind "headsup". The `card` hook is the card's look and a
 -- skin's alone; this one is its structure, so a layout may set it too.
 HOOKS.cardLayout, LAYOUT_HOOKS.cardLayout = true, true
+-- Super compact's pills and the star's badge over its card (UI/GuideFramePill.lua, GF.PillDress): guidePill(frame,
+-- info) each time one is laid out, info on, lit, round, height, badge. info.edge = { r, g, b } colours the house rim;
+-- answer true and the house rim goes (the skin drew its own edge). Its look, so the skin's alone.
+HOOKS.guidePill = true
 
 local CAPABILITIES = {}
 for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontSizes", "textShadow", "icons", "media.band",

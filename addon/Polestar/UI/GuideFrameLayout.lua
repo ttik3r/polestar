@@ -845,10 +845,18 @@ ns.UI.GuideFrame.Part(function(GF)
 			if W.SeasonalHat then b.Hat = W.SeasonalHat(b, b.Icon, glyph, rawget(b, "Hat")) end
 		end
 		local ground = badge and not GF.Transparent()
-		b.Ring:SetShown(ground)
+		-- The skin's say on the badge (GF.PillDress): its ring's colour, or a ring of its own.
+		local edge, drawn
+		if ground or rawget(b, "psPillInfo") then edge, drawn = GF.PillDress(b, ground, false, true, size, true) end
+		b.Ring:SetShown(ground and not drawn)
 		b.Disc:SetShown(ground)
 		if ground then
-			W.Color(b.Ring, "accent", 0.95)
+			if edge then
+				W.Uncolor(b.Ring)
+				b.Ring:SetVertexColor(edge[1], edge[2], edge[3], 0.95)
+			else
+				W.Color(b.Ring, "accent", 0.95)
+			end
 			W.Color(b.Disc, "bg", 1)
 		end
 		if badge then
