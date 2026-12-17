@@ -254,3 +254,51 @@ ns.RegisterCommand("test", function(rest)
 	ns.Print((L["Test %s in profile %s. /polestar test off goes back to %s."]):format(name, P.Label(profile), P.Label(T.From())))
 	if why then ns.Print(why) end
 end, L["Test a feature from a known start, in a profile of its own: /polestar test <name>, /polestar test off, /polestar test clean"])
+
+-- Dev probe (fork only): the chat channels' order through a login, a character switch or a /reload, for the
+-- Group Finder's /1 question (#6447). From this file's load: every channel notice, join and leave call, and the
+-- channel list each time it changes (polled every 0.25 s for 60 s); saved at logout as
+-- PolestarDB.devChannelTrace[<character>] (the last one per character).
+if GetChannelList and hooksecurefunc and C_Timer then
+	local t0, trace, last = GetTime(), {}, nil
+	local function list()
+		local out, l = {}, { GetChannelList() }
+		for i = 1, #l, 3 do out[#out + 1] = tostring(l[i]) .. ":" .. tostring(l[i + 1]) .. (l[i + 2] and "(off)" or "") end
+		return table.concat(out, " ")
+	end
+	local function add(what)
+		trace[#trace + 1] = string.format("%6.2f %s | %s", GetTime() - t0, what, list())
+	end
+	local f = CreateFrame("Frame")
+	for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "CHAT_MSG_CHANNEL_NOTICE", "CHANNEL_UI_UPDATE", "PLAYER_LOGOUT" }) do
+		f:RegisterEvent(e)
+	end
+	f:SetScript("OnEvent", function(_, e, a1, a2, a3, a4)
+		if e == "ADDON_LOADED" then
+			if a1 == "Polestar" then add("ADDON_LOADED") end
+		elseif e == "PLAYER_ENTERING_WORLD" then
+			add("PEW login=" .. tostring(a1) .. " reload=" .. tostring(a2))
+		elseif e == "CHAT_MSG_CHANNEL_NOTICE" then
+			add("NOTICE " .. tostring(a1) .. " " .. tostring(a4))
+		elseif e == "PLAYER_LOGOUT" then
+			add("LOGOUT")
+			if type(PolestarDB) == "table" then
+				PolestarDB.devChannelTrace = PolestarDB.devChannelTrace or {}
+				PolestarDB.devChannelTrace[(UnitName("player") or "?") .. "-" .. (GetRealmName() or "?")] = trace
+			end
+		else
+			add(e)
+		end
+	end)
+	for _, fn in ipairs({ "JoinTemporaryChannel", "JoinChannelByName", "LeaveChannelByName" }) do
+		if _G[fn] then hooksecurefunc(fn, function(name) add(fn .. " " .. tostring(name)) end) end
+	end
+	local polls = 0
+	local function poll()
+		polls = polls + 1
+		local now = list()
+		if now ~= last then last = now trace[#trace + 1] = string.format("%6.2f list", GetTime() - t0) .. " | " .. now end
+		if polls < 240 then C_Timer.After(0.25, poll) end
+	end
+	poll()
+end
