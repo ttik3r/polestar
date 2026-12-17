@@ -271,6 +271,8 @@ end
 -- Wing doors locked by a key item until the character holds it (#6129:
 -- Stratholme's Service Entrance / Eastwall Gate needs Key to the City,
 -- which drops inside from Magistrate Barthilas, reached through the Main Gate).
+-- Only a key on the character opens the door: one left in the bank does not
+-- (the keyring counts as the bags, see Compat.GetItemCount).
 local WING_KEY = {
 	stratholme = { undead = 12382 },
 }
@@ -278,7 +280,7 @@ local WING_KEY = {
 local function doorLocked(key, d)
 	local map = key and d and d.wing and WING_KEY[key]
 	local item = map and map[d.wing]
-	return item ~= nil and (tonumber(ns.Compat.GetItemCount(item, true)) or 0) <= 0
+	return item ~= nil and (tonumber(ns.Compat.GetItemCount(item)) or 0) <= 0
 end
 
 local function entranceOf(key, s, wings, openOnly)

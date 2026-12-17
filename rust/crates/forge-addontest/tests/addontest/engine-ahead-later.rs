@@ -135,6 +135,52 @@ fn a_pick_up_the_route_takes_right_there_next_claims_no_trip_saved_3652() {
 	assert!(take.contains("Kobold Camp Cleanup") && !take.contains("saves a trip back"), "{lines:?}");
 }
 
+// FuriousFrank (#6647): walking past a giver, While you're here raised "attempt to index field '?' (a nil value)"
+// in Own.carriedTo. The pick-up line holds the later guide's compiled accept at step Own.NEXT_STEP, a step the
+// loaded guide does not have, and an accept a third guide hands in carries `carriedTo`. The line shows, its keep
+// note (once per step of the loaded guide) left out.
+#[test]
+fn a_pick_up_line_whose_quest_a_third_guide_hands_in_shows_without_an_error_6647() {
+	// Westfall's accept of 9 carried to Redridge, which now hands it in: as the compiler writes it (`carriedTo`).
+	let saldean = r#"{ title = "Saldean", goals = { { t = "turnin", quest = 9, title = "The Killing Fields", npc = 233, npcName = "Farmer Saldean", map = 1436, x = 50, y = 50 } } },"#;
+	let edits = [
+		(
+			r#"map = 1429, x = 48.5, y = 42 },
+			{ t = "accept", quest = 61,"#,
+			r#"map = 1429, x = 48.5, y = 42, carriedTo = "test/redridge" },
+			{ t = "accept", quest = 61,"#
+				.to_string(),
+		),
+		(saldean, String::new()),
+		(r#"steps = { { title = "Dughan", goals = { { t = "accept", quest = 106,"#, format!(r#"steps = {{ {saldean} {{ title = "Dughan", goals = {{ {{ t = "accept", quest = 106,"#)),
+	];
+	let mut guides = GUIDES.to_string();
+	for (from, to) in edits {
+		assert_eq!(guides.matches(from).count(), 1, "{from}");
+		guides = guides.replace(from, &to);
+	}
+	let out = run_with(
+		&guides,
+		r#"
+		Polestar.Set("behavior.autoAccept", false)
+		w.moveTo(1429, 48.6, 42.2); stub.advance(0.6); stub.advance(0.6)
+		local carried = {}
+		for _, v in ipairs(E.GetWhileHereList()) do carried[#carried + 1] = tostring(v.carriedTo) end
+		emit({ lines = lines(), carried = table.concat(carried, " ") })
+	"#,
+	);
+	assert_eq!(
+		out,
+		json!({
+			"lines": [
+				"2:1 Take “Kobold Camp Cleanup” from Marshal Dughan: saves a trip back | nil",
+				"-3:9 Take “The Killing Fields” from Marshal Dughan: saves a trip back | For Westfall, later on your route.",
+			],
+			"carried": "nil nil",
+		})
+	);
+}
+
 // The horizon: a guide starting more than HERE_ABOVE levels over the player is out of reach, said in the debug log
 // (Engine.AcceptRefusal) with the guide's name, as is the rule that declines a timed quest of the next guide.
 #[test]

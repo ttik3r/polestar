@@ -222,15 +222,10 @@ step Thoroughly Scavenged Supplies
   tip On the walk west from Nesingwary's camp, a pile of Thoroughly Scavenged Supplies lies by the path: it starts Anything of Value, whose Stolen Shipments lie in the Ruins of Zul'Kunda on the coast ahead.
   accept 97328 object 661516 @31.5,12.85 map 1434
 
-step Bloodscalp Scavengers
-  zone Stranglethorn Vale
-  tip Bloodscalp Scavengers (33-34) camp right beside the scavenged supplies and drop Bloodscalp Ears cleanly without pulling the higher Berserkers deeper in Zul'Kunda.
-  collect 1519 quest 189 npc 702 @31.2,12.8 map 1434
-
 step The Savage Coast: Crystal Spine Basilisks
   zone Stranglethorn Vale
   loop
-  tip Continue west past the scavengers to the Savage Coast rocks for Crystal Spine Basilisks (32-34) — stay along this western strip clear of Kurzen's Compound to the east.
+  tip Continue west past the supplies to the Savage Coast rocks for Crystal Spine Basilisks (32-34): stay along this western strip clear of Kurzen's Compound to the east.
   goto 23.71,16.98 map 1434 r 25
   goto 24.52,16.84 map 1434 r 25
   goto 25.11,17.68 map 1434 r 25
@@ -239,12 +234,13 @@ step The Savage Coast: Crystal Spine Basilisks
 
 step Zimmix Sputterspark
   zone Stranglethorn Vale
-  tip Zimmix Sputterspark is held at the east edge of the Ruins of Zul'Kunda; the southern Stolen Shipments lie around 24.3,12.2. The Bloodscalp Beastmasters and Scouts (34-35) east of Zimmix around 26.3,13.4 carry his Primitive Key: stay along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37).
+  tip Zimmix Sputterspark is held at the east edge of the Ruins of Zul'Kunda; the southern Stolen Shipments lie around 24.3,12.2. Work the Bloodscalp Beastmasters, Mystics, and Scouts (34-35) east of Zimmix around 26.3,13.4 for both Bloodscalp Ears and his Primitive Key, staying along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37). The key is a low drop (~5%): if it still has not dropped once your ears are done, you can skip Zimmix and move on.
   accept 97329 @23.46,12.79           -- Zimmix Sputterspark
   loop
   goto 24.25,12.24 map 1434 r 30
   goto 26.27,13.39 map 1434 r 30
   collect 277953 quest 97328.1        -- Stolen Shipments, in the southern ruins
+  collect 1519 quest 189 npc 699      -- Bloodscalp Ears, alongside Zimmix's key
   collect 277957 quest 97329.1 npc 699 -- Primitive Key, from the Bloodscalp Beastmasters and Scouts east of Zimmix
   turnin 97329
 

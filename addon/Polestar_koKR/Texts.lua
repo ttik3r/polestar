@@ -897,7 +897,6 @@ t.guides["forever/alliance/30-40/04b-stranglethorn-vale"] = (function() return {
 		["Herod's records lie in a hut on the west side of {area:101}: take {quest:328} there."] = "헤로드의 기록은 {area:101} 서쪽 오두막에 있습니다: 그곳에서 {quest:328}을(를) 받으십시오.",
 		["Into {zone:1434}"] = "{zone:1434}(으)로",
 		["Lead {npc:268992} out of the ruins and keep him alive: {npc:4631} in {area:35} takes the news at the end of this loop."] = "{npc:268992}을(를) 폐허 밖으로 데려가 살려 두십시오: 이 순회가 끝날 때 {area:35}의 {npc:4631}이(가) 소식을 받습니다.",
-		["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "해안을 따라 북쪽 언덕 위 폐허로 가십시오: 마지막 석판 두 개가 그곳에 있습니다. 고블린 {npc:268992}은(는) 세 번째 석판 옆 우리에 갇혀 있습니다: 피투성이 트롤이라면 누구든 그의 {item:277957}을(를) 떨어뜨릴 수 있습니다. 도난당한 화물은 폐허 동쪽 끝에 있습니다. 푸른 언덕 쪽지는 떨어지는 대로 주우십시오.\n주의: 피투성이 광전사, 머리사냥꾼, 주술 의사(36-37)가 폐허 중심을 지킵니다: 하나씩 끌어내십시오.",
 		["North-east up the road to the {area:99}, then back south through the jungle."] = "길을 따라 북동쪽의 {area:99}(으)로 간 뒤, 밀림을 지나 다시 남쪽으로 내려오세요.",
 		["Snapjaw Crocolisks"] = "{npc:1152}",
 		["The Lashtail raptors"] = "채찍꼬리랩터",
@@ -2984,7 +2983,6 @@ t.guides["forever/class/hunter/the-hunters-charm"] = (function() return {
 } end)()
 t.guides["forever/class/mage/arcane-refreshment"] = (function() return {
 		["Back to Lydros"] = "리드로스에게 돌아가기",
-		["Fly to Feathermoon (Alliance) or {area:1099} (Horde) and ride to {area:2577} in central {zone:1444}. {npc:14368} waits in the Athenaeum, the library, reached through the West wing, or through the North wing's courtyard doors with a {item:18249} (it drops from the imp Pusillin in the East wing; a {item:18594} also opens them; Blink no longer gets past). Other mages in your group can take it too: share it."] = "얼라이언스는 페더문으로, 호드는 {area:1099}로 날아가 중앙 {zone:1444}의 {area:2577}까지 말을 타고 가세요. {npc:14368}은(는) 서쪽 날개를 지나 또는 {item:18249}으로(를) 열 수 있는 북쪽 날개 뜰 안쪽 도서관 아테나이움에 있습니다. 그 열쇠는 동쪽 날개의 임프 푸실린이 떨어뜨립니다. {item:18594}도 문을 열 수 있고 점멸로는 더 통과할 수 없습니다. 파티의 다른 마법사도 가져갈 수 있으니 나눠 쓰세요.",
 		["Hydrospawn"] = "히드로스폰",
 		["Hydrospawn, a level 57 elite water elemental, lives in the Warpwood Quarter (Dire Maul East): chase the imp Pusillin until he turns to fight, clear the satyr room, then take the spiral ramp down to the pool. A group of five. Frost does nothing to him, so frost mages switch to fire or arcane. His knockback hits everyone within 10 yards, so ranged stand back; at a quarter health he calls Hydrolings. The essence always drops; he does not come back until the instance resets."] = "57레벨 정예 물의 정령 히드로스폰은 굽이나무 지구(혈투의 전장 동쪽)에 있습니다. 임프 푸실린이 돌아서서 싸울 때까지 쫓아가고, 사티로스 방을 정리한 뒤 나선형 경사로를 따라 웅덩이로 내려가십시오. 5인 파티용입니다. 냉기는 통하지 않으니 냉기 마법사는 화염이나 비전으로 바꾸십시오. 이 밀쳐내기 공격은 10미터 안의 모두를 공격하므로 원거리 공격자는 물러서 있으십시오. 생명력이 4분의 1이 되면 작은 물의 정령을 부릅니다. 정수는 항상 떨어지며, 인스턴스가 초기화될 때까지 다시 나타나지 않습니다.",
 		["Shen'dralar reputation"] = "셴드랄라 평판",

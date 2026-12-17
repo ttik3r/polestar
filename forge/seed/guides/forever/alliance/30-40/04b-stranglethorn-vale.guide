@@ -109,7 +109,7 @@ step The jungle ruins
 
 step The Ruins of Zul'Kunda
   zone Stranglethorn Vale
-  tip North along the coast to the ruins on the hill: the last two tablets lie there. Zimmix Sputterspark, a goblin, is caged beside the third tablet: any Bloodscalp can drop his Primitive Key. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.
+  tip North along the coast to the ruins on the hill: the last two tablets lie there. Zimmix Sputterspark, a goblin, is caged beside the third tablet: any Bloodscalp can drop his Primitive Key, though it is a low drop (~5%), so if it still has not dropped once your Bloodscalp Ears are done you can skip Zimmix and move on. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.
   tip Careful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time.
   collect 2007 quest 207.3            -- The Third Troll Legend: Fall of Gurubashi
   accept 97329                        -- Zimmix Sputterspark, in his cage beside the third tablet

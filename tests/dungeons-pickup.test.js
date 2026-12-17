@@ -286,7 +286,7 @@ emit(gotos)
 });
 
 test('#6129: Stratholme Key to the City and entrance avoid the locked Eastwall Gate until the key is held', () => {
-	const [withoutKey, withKey] = runAddon({
+	const [withoutKey, withKey, inBank] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
 		login: true,
@@ -400,6 +400,9 @@ emit(snapshot())
 w.addItem(12382)
 stub.advance(12)
 emit(snapshot())
+w.deposit(12382)
+stub.advance(12)
+emit(snapshot())
 `,
 	}).emitted;
 
@@ -417,4 +420,8 @@ emit(snapshot())
 	assert.deepEqual(withKey.pickupWay, serviceGate, 'with Key to the City held, undead-wing pickup uses Service Entrance');
 	assert.deepEqual(withKey.insideNpc, serviceGate, 'with Key to the City held, InsideEntrance for Barthilas uses Service Entrance');
 	assert.deepEqual(withKey.lookupDrop, serviceGate, 'with Key to the City held, Lookup drop source uses Service Entrance');
+
+	// A key left in the bank cannot open the Service Entrance: the doors go back to the Main Gate.
+	assert.deepEqual(inBank.pickupWay, mainGate, 'with Key to the City in the bank, pickup entrance routes to Main Gate');
+	assert.deepEqual(inBank.insideNpc, mainGate, 'with Key to the City in the bank, InsideEntrance for Barthilas routes to Main Gate');
 });

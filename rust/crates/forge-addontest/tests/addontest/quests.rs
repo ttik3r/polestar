@@ -1505,6 +1505,7 @@ sq.addPlate("nameplate1", 299)
 sq.addPlate("nameplate2", 253)
 emit(Q.NameplateIcons())
 emit(sq.hoverUnit(299))
+emit(Polestar.QuestDB.GetObjectiveRaisers(95301, 1))
 w.progress(95301, 1, 15)
 stub.advance(0.3)
 emit(Q.NameplateIcons())
@@ -1513,7 +1514,8 @@ emit(Q.NameplateIcons())
 	let out = run(&with, script, "w.complete({ 783 })");
 	assert_eq!(out[0], json!(["nameplate1"]), "the Young Wolf is marked, William Pestle is not");
 	assert_eq!(out[1], json!(["?", "[5] Spirits Rise:", "  Marshal McBride 3/15"]), "its tooltip names what it raises and the count");
-	assert_eq!(out[2], json!({}), "no mark once the objective is done");
+	assert_eq!(out[2], json!([{ "id": 299, "name": "Young Wolf" }]), "GetObjectiveRaisers reads raisedBy pairs for #6586");
+	assert_eq!(out[3], json!({}), "no mark once the objective is done");
 	let without = build_db_with(data.path(), &forge_data::questdb::Options { mechanics: Some(data.path().join("none.json")), ..Default::default() });
 	let out = run(&without, script, "w.complete({ 783 })");
 	assert_eq!(out[0], json!({}), "without the link nothing marks the Young Wolf");

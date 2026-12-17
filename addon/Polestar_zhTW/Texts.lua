@@ -1084,7 +1084,6 @@ t.guides["forever/alliance/30-40/04b-stranglethorn-vale"] = (function() return {
 		["In the {object:2164}, if you still carry it"] = "在{object:2164}裡，如果你還帶著",
 		["Into {zone:1434}"] = "進入{zone:1434}",
 		["Lead {npc:268992} out of the ruins and keep him alive: {npc:4631} in {area:35} takes the news at the end of this loop."] = "帶{npc:268992}離開廢墟並保護他活著：{area:35}的{npc:4631}會在這一輪結束時接收消息。",
-		["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "沿海岸向北到山上的廢墟：最後兩塊石板在那裡。哥布林{npc:268992}被關在第三塊石板旁的籠子裡：任何血頂食人妖都可能掉落他的{item:277957}。被盜的貨物在廢墟東緣。掉落的綠色山谷書頁隨手撿起。\n小心：血頂狂戰士、獵頭者和巫醫（36-37）佔據廢墟中心：一次拉一隻。",
 		["North-east up the road to the {area:99}, then back south through the jungle."] = "沿道路向東北前往{area:99}，然後穿過叢林往南回來。",
 		["Snapjaw Crocolisks"] = "鉗嘴鱷魚",
 		["The Lashtail raptors"] = "鞭尾迅猛龍",
@@ -3428,7 +3427,6 @@ t.guides["forever/class/hunter/the-hunters-charm"] = (function() return {
 } end)()
 t.guides["forever/class/mage/arcane-refreshment"] = (function() return {
 		["Back to Lydros"] = "返回博學者萊德羅斯",
-		["Fly to Feathermoon (Alliance) or {area:1099} (Horde) and ride to {area:2577} in central {zone:1444}. {npc:14368} waits in the Athenaeum, the library, reached through the West wing, or through the North wing's courtyard doors with a {item:18249} (it drops from the imp Pusillin in the East wing; a {item:18594} also opens them; Blink no longer gets past). Other mages in your group can take it too: share it."] = "飛往羽月要塞（聯盟）或{area:1099}（部落），再騎馬到{zone:1444}中部的{area:2577}。{npc:14368}在圖書館（Athenaeum）裡等候，可從西區抵達，也可從北區庭院大門進入，但需要{item:18249}（東區的小鬼普希林掉落；{item:18594}也能開啟大門；閃現已無法穿過）。隊伍裡的其他法師也能接：可以共享。",
 		["Hydrospawn"] = "海多斯博恩",
 		["Hydrospawn, a level 57 elite water elemental, lives in the Warpwood Quarter (Dire Maul East): chase the imp Pusillin until he turns to fight, clear the satyr room, then take the spiral ramp down to the pool. A group of five. Frost does nothing to him, so frost mages switch to fire or arcane. His knockback hits everyone within 10 yards, so ranged stand back; at a quarter health he calls Hydrolings. The essence always drops; he does not come back until the instance resets."] = "海多斯博恩是一隻57級精英水元素，住在扭木廣場（厄運之槌東區）：追著小鬼普希林直到他轉身應戰，清掉薩特的房間，然後沿著螺旋坡道下到水池。需要五人小隊。冰霜對他無效，所以冰法要改用火焰或奧術。他的擊退技能會擊中10碼內的所有人，所以遠程要站遠一點；他血量剩四分之一時會召喚小水元素。精華必定掉落；副本重置前他不會再出現。",
 		["Shen'dralar reputation"] = "辛德拉聲望",

@@ -39,7 +39,9 @@
 --       the one a quest of `after` is turned in to or within NEAR seconds of
 --       it (ns.TravelCost); ender: where one among them is turned in when
 --       nothing is left to do once it is taken (no objectives: Earthen Echo,
---       #1748; only items the bags hold: Prehistoric Prism, #1817), or once
+--       #1748; only items the bags hold, less those the trip's turn-ins before
+--       it take: Blackmaw Pouches, #6631, or that it hands over when taken:
+--       Prehistoric Prism's Titan Relic, #1817), or once
 --       its errand is done, this character's side's; errand: for one of this
 --       dungeon's own page quests done outside it, the collect goals of its
 --       objectives when every one is an errand item, one to be had out in the
@@ -167,14 +169,33 @@ local function finished(id, rec)
 end
 
 -- Nothing left to do once quest record `rec` is taken: it has no objectives
--- (a delivery), or only items the bags hold enough of (Prehistoric Prism
--- asks for the Titan Relic that Lost Relic Carry was, #1817).
-local function carried(rec)
+-- (a delivery), or only items the bags hold enough of, less those `owed`
+-- (item -> count) to the trip's turn-ins before it (Ekkal's second Blackmaw
+-- Pouches asks for 5 pouches more than the first takes, #6631), or that it
+-- hands over when taken (the quest database's QuestDB.HandsOver: Prehistoric
+-- Prism, the Titan Relic Prospector Whelgar gives, #1817; never one handed in
+-- at one talk, which is never taken).
+local function handsOver(rec, id)
+	local Q = ns.QuestDB
+	return not rec.direct and Q and Q.IsLoaded() and Q.HandsOver(rec.id, id) or false
+end
+
+local function carried(rec, owed)
 	local C = ns.Compat
 	for _, o in ipairs(rec.objectives or {}) do
-		if not (o.type == "item" and o.id and C.GetItemCount(o.id) >= (o.count or 1)) then return false end
+		if not (o.type == "item" and o.id and (C.GetItemCount(o.id) - (owed and owed[o.id] or 0) >= (o.count or 1)
+			or handsOver(rec, o.id))) then return false end
 	end
 	return true
+end
+
+-- Adds the item objectives of quest record `rec` to `owed` (item -> count): what its turn-in takes from
+-- the bags. `taking`: a follow-up the trip has yet to take, whose item it hands over when taken
+-- (handsOver) comes with it, not from the bags; one in the log has it there already.
+local function owe(owed, rec, taking)
+	for _, o in ipairs(rec and rec.objectives or {}) do
+		if o.type == "item" and o.id and not (taking and handsOver(rec, o.id)) then owed[o.id] = (owed[o.id] or 0) + (o.count or 1) end
+	end
 end
 
 -- Whether the character holds the standing quest record `rec` names (the
@@ -598,8 +619,16 @@ function Dungeons.HandinFollowUps(plan)
 	local out = {}
 	if not (Lk and C and C.FollowUps and #plan.hand > 0) then return out end
 	local p = Lk.PlayerInfo()
-	local handed = {}
-	for _, h in ipairs(plan.hand) do handed[h.quest.id] = h end
+	-- The quest database knows the items a follow-up hands over when taken (carried); it loads
+	-- only while a quest feature wants it, as for the pick-up guide.
+	local Q = ns.QuestDB
+	if Q and Q.Load and not Q.IsLoaded() then Q.Load() end
+	-- owed: the items the trip's turn-ins take, so far (carried).
+	local handed, owed = {}, {}
+	for _, h in ipairs(plan.hand) do
+		handed[h.quest.id] = h
+		owe(owed, h.rec)
+	end
 	local function behind(id) return done(id) or handed[id] ~= nil end
 	local seen = {}
 	-- The places the trip goes anyway (its turn-ins, talk lines and errands,
@@ -694,14 +723,17 @@ function Dungeons.HandinFollowUps(plan)
 					-- Handed in on the same route when nothing is left to do
 					-- once it is taken (Earthen Echo, from Bashana to Muln
 					-- Earthfury, #1748; Prehistoric Prism, the Titan Relic from
-					-- Prospector Whelgar to High Explorer Magellas, #1817), or
+					-- Prospector Whelgar to High Explorer Magellas, #1817; the
+					-- second Blackmaw Pouches only with 5 pouches beyond the
+					-- first's, #6631), or
 					-- once its errand out in the world is done (Unending
 					-- Torment's three Undercity items, #2173), or its talks and
 					-- placed events (talksLeft: Eitrigg's Wisdom's council with
 					-- Eitrigg in Orgrimmar), wherever they are, when that adds
 					-- no more than a breadcrumb may (below).
-					local errand = not carried(f) and errandGoals(plan.dungeon.key, f, giver, p, f.direct) or nil
-					if not (errand or carried(f) or f.direct) then
+					local held = carried(f, owed)
+					local errand = not held and errandGoals(plan.dungeon.key, f, giver, p, f.direct) or nil
+					if not (errand or held or f.direct) then
 						local talks = talksLeft(f.id, f, giver, p)
 						if talks then
 							errand = {}
@@ -719,7 +751,7 @@ function Dungeons.HandinFollowUps(plan)
 						end
 					end
 					local last = errand and errand[#errand]
-					local e = (carried(f) or errand) and Lk.QuestEnd(f["end"], last or giver, p) or nil
+					local e = (held or errand) and Lk.QuestEnd(f["end"], last or giver, p) or nil
 					local ender = e and not e.hostile and endPoint(e) or nil
 					if errand and not ender then errand = nil end
 					-- Its turn-in only when it adds no more than a breadcrumb may
@@ -753,6 +785,7 @@ function Dungeons.HandinFollowUps(plan)
 							detour = ender and cost or nil, turnin = far }
 						if ender then
 							handed[f.id] = { ender = ender }
+							owe(owed, f, true)
 							sources[#sources + 1] = { id = f.id, ender = ender }
 							places[#places + 1] = ender
 						end

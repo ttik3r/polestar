@@ -3357,8 +3357,10 @@ emit({ steps = describe(D.HandinGuide("{KEY}")) })"#);
 // objectives was handed in on the route (#1748), and Prehistoric Prism asks for the Titan Relic. A follow-up is now
 // handed in on the route when nothing is left to do once it is taken (no objectives, or only items the bags hold)
 // and its ender is known: Magellas after Whelgar, whose step hands in Lost Relic Carry before it takes Prehistoric
-// Prism (players' recordings: he does not offer it while Lost Relic Carry is in the log). Without the relic in the
-// bags, or with an ender the Codex does not place, the follow-up is only taken.
+// Prism (players' recordings: he does not offer it while Lost Relic Carry is in the log). Prehistoric Prism asks
+// for the Titan Relic Whelgar hands over when it is taken (287959, the quest database's handed-over items), not
+// the one Lost Relic Carry takes back (270865, #6631). Without the quest database, or with an ender the Codex does
+// not place, the follow-up is only taken.
 #[test]
 fn a_follow_up_asking_only_for_an_item_in_the_bags_is_handed_in_at_its_ender_after_the_stop_that_gives_it_1817_prehistoric_prism() {
 	let (codex, inputs) = fixture_parts();
@@ -3375,22 +3377,30 @@ fn a_follow_up_asking_only_for_an_item_in_the_bags_is_handed_in_at_its_ender_aft
 	c["npcs"]["1077"] = npc(1077, "Prospector Whelgar", 1437, 38.8, 52.4);
 	c["npcs"]["5387"] = npc(5387, "High Explorer Magellas", 1455, 69.9, 18.6);
 	c["items"]["270865"] = json!({ "id": 270865, "name": "Titan Relic", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
-	let quest = |id: i32, title: &str, start: Value, ender: i32, pre_any: &[i32]| {
+	c["items"]["287959"] = json!({ "id": 287959, "name": "Titan Relic", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	let quest = |id: i32, title: &str, start: Value, ender: i32, item: i32, pre_any: &[i32]| {
 		json!({
 			"id": id, "title": title, "level": 31, "minLevel": 24, "faction": "A", "races": null, "classes": null,
 			"start": start, "end": { "npc": [ender], "object": [] },
-			"objectives": [{ "type": "item", "id": 270865, "count": 1, "text": "Titan Relic" }],
+			"objectives": [{ "type": "item", "id": item, "count": 1, "text": "Titan Relic" }],
 			"pre": [], "zone": 1437, "rewards": [], "choices": [], "preAny": pre_any,
 		})
 	};
-	c["quests"]["95810"] = quest(95810, "Lost Relic Carry", json!({ "npc": [], "object": [], "item": [270865] }), 1077, &[]);
-	c["quests"]["98824"] = quest(98824, "Prehistoric Prism", json!({ "npc": [1077], "object": [], "item": [] }), 5387, &[95810]);
+	c["quests"]["95810"] = quest(95810, "Lost Relic Carry", json!({ "npc": [], "object": [], "item": [270865] }), 1077, 270865, &[]);
+	c["quests"]["98824"] = quest(98824, "Prehistoric Prism", json!({ "npc": [1077], "object": [], "item": [] }), 5387, 287959, &[95810]);
 	i["forever"]["quests"]["95810"] = json!({ "area": 209 });
 	i["forever"]["quests"]["98824"] = json!({ "area": 209 });
 	let own = pack_of(&c, &i);
+	// The quest database's record of Prehistoric Prism: field 19, the item it hands over when taken.
+	let records = format!(
+		"{}\nAddRecords(\"quests\", {{ [98824] = {{ \"Prehistoric Prism\", 31, 24, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, 287959 }} }})\n",
+		forge_addontest::questdb::ADD_RECORDS_LUA
+	);
 	let out = run(
 		&own,
-		&k(r#"
+		&format!(
+			"{records}{}",
+			k(r#"
 -- The era frame the guides pack gives Wetlands in game (Ironforge's comes with the addon).
 Polestar.RegisterMapFrames({ era = { [1437] = { c = 0, left = -389.583, right = -4525, top = -2147.917, bottom = -4904.167 } } })
 local function at(def)
@@ -3401,17 +3411,18 @@ local function at(def)
 	end
 	return false
 end
+-- Lost Relic Carry's relic in the bags; the one Prehistoric Prism asks for comes only when it is taken.
 stub.world.addItem(270865, 1)
+local without = describe(D.HandinGuide("{KEY}"))
+Polestar.QuestDB.SetMeta({})
 local def = D.HandinGuide("{KEY}")
 local carried, magellas = describe(def), at(def)
-stub.world.removeItem(270865)
-local without = describe(D.HandinGuide("{KEY}"))
-stub.world.addItem(270865, 1)
 -- Held, so the Codex keeps this record while its ender is changed to an NPC it does not know.
 local prism = Polestar.Codex.Quest(98824)
 prism["end"].npc = { 99999 }
-emit({ carried = carried, magellas = magellas, without = without, unknown = describe(D.HandinGuide("{KEY}")) })"#),
-		Opts { level: 28, race: "Dwarf", faction: "Alliance", cls: "PALADIN", at: None, done: vec![], log: vec![], ready: vec![95810], ..Default::default() },
+emit({ carried = carried, magellas = magellas, without = without, unknown = describe(D.HandinGuide("{KEY}")) })"#)
+		),
+		Opts { level: 28, race: "Dwarf", faction: "Alliance", cls: "PALADIN", at: None, done: vec![], log: vec![], ready: vec![95810], questdb: true, ..Default::default() },
 	)
 	.remove(0);
 	assert_eq!(
@@ -3424,7 +3435,7 @@ emit({ carried = carried, magellas = magellas, without = without, unknown = desc
 	);
 	assert_eq!(out["magellas"], json!({ "npc": 5387, "name": "High Explorer Magellas", "map": 1455, "x": 69.9, "y": 18.6 }), "the arrow on Magellas in Ironforge");
 	let only_taken = json!([{ "title": "Prospector Whelgar", "goals": "turnin:95810 accept:98824" }]);
-	assert_eq!(out["without"], only_taken, "no relic in the bags: Prehistoric Prism still asks for it, so it is only taken");
+	assert_eq!(out["without"], only_taken, "no quest database: nothing says Whelgar hands its relic over, so it is only taken");
 	assert_eq!(out["unknown"], only_taken, "an ender with no known place: no stop for it");
 }
 
@@ -3622,6 +3633,103 @@ emit({ without = without, with = follow(D.HandinGuide("{KEY}")) })"#);
 		run(&own, &script, Opts { level: 20, race: "Scourge", faction: "Horde", cls: "PALADIN", at: Some(UNDERCITY), done: vec![], log: vec![], ready: vec![997290], ..Default::default() }).remove(0);
 	assert_eq!(out["without"], "collect:bag turnin:direct", "no weeds in the bags: the weeds first (counted in the bags), then the hand-in, never an accept: {out}");
 	assert_eq!(out["with"], "turnin:direct", "the weeds in the bags: handed in at one talk: {out}");
+}
+
+// #6631 (fekz, Blackmaw Hold's hand-in guide): Ekkal (235903, Azshara) takes 5 Blackmaw Pouches (273050) for Blackmaw
+// Pouches (97327), then hands in the next Blackmaw Pouches, 96246, at one talk for 5 more (the server's quest data, build 71427:
+// questType 0, 5 pouches). The step read "turn in 97327, accept 96246, turn in 96246" with 5 pouches: the follow-up
+// counted the pouches 97327 had just taken, and its accept could never be done. A follow-up's items are now the
+// bags' less those the trip's turn-ins before it take: with 5 to 9 pouches only 97327 is handed in; with 10, 96246
+// is handed in after it at one talk, never taken.
+#[test]
+fn a_follow_up_is_handed_in_only_with_items_beyond_those_the_trip_s_turn_ins_take_6631_blackmaw_pouches() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["frames"]["1447"] = json!({ "c": 1, "left": -3277.083, "right": -8347.916, "top": 5341.667, "bottom": 1960.417 });
+	c["zones"]["1447"] = json!({ "id": 1447, "name": "Azshara" });
+	c["npcs"]["235903"] = json!({ "id": 235903, "name": "Ekkal", "level": 50, "levelMax": null, "faction": "AH", "rare": false, "elite": false,
+		"boss": false, "instance": null, "roles": [], "spawns": [{ "map": 1447, "x": 42, "y": 38.88, "f": "e" }] });
+	c["items"]["273050"] = json!({ "id": 273050, "name": "Blackmaw Pouch", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	let quest = |id: i32, pre: &[i32]| {
+		json!({
+			"id": id, "title": "Blackmaw Pouches", "level": 60, "minLevel": 55, "faction": null, "races": null, "classes": null,
+			"start": { "npc": [235903], "object": [], "item": [] }, "end": { "npc": [235903], "object": [] },
+			"objectives": [{ "type": "item", "id": 273050, "count": 5, "text": "Blackmaw Pouch" }],
+			"pre": pre, "zone": 1447, "rewards": [], "choices": [], "preAny": pre,
+		})
+	};
+	c["quests"]["97327"] = quest(97327, &[]);
+	c["quests"]["96246"] = quest(96246, &[97327]);
+	c["quests"]["96246"]["direct"] = json!(true);
+	i["forever"]["quests"]["97327"] = json!({ "area": 209 });
+	let own = pack_of(&c, &i);
+	let script = k(r#"
+Polestar.RegisterMapFrames({ era = { [1447] = { c = 1, left = -3277.083, right = -8347.916, top = 5341.667, bottom = 1960.417 } } })
+local function trip(n)
+	stub.world.items[273050] = n
+	local out = {}
+	for _, s in ipairs(D.HandinGuide("{KEY}").steps) do
+		for _, g in ipairs(s.goals) do
+			if g.quest then out[#out + 1] = g.t .. ":" .. g.quest .. (g.direct and ":direct" or "") end
+		end
+	end
+	return table.concat(out, " ")
+end
+emit({ five = trip(5), nine = trip(9), ten = trip(10) })"#);
+	let out = run(&own, &script, Opts { level: 60, race: "Tauren", faction: "Horde", cls: "DRUID", at: None, done: vec![], log: vec![], ready: vec![97327], ..Default::default() }).remove(0);
+	assert_eq!(out["five"], "turnin:97327", "the 5 pouches are 97327's: no accept or hand-in of 96246: {out}");
+	assert_eq!(out["nine"], "turnin:97327", "4 left after 97327, short of 96246's 5: {out}");
+	assert_eq!(out["ten"], "turnin:97327 turnin:96246:direct", "5 left after 97327: 96246 handed in at one talk, never accepted: {out}");
+}
+
+// #6631, the other side of counting: a follow-up whose item its giver hands over when it is taken (the quest
+// database's handed-over items, as Prehistoric Prism's relic, #1817) brings that item itself, so its turn-in takes
+// nothing from the bags. A later follow-up asking for the same item is still handed in with the one already there.
+// Once that quest is taken (in the log, ready: a page quest of the plan), its item is in the bags already and its
+// turn-in takes it: the next one is handed in only with a second.
+#[test]
+fn a_follow_up_that_hands_over_its_own_item_leaves_the_bags_one_for_the_next_6631() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["9047"] = sideless_npc(9047, "Fixture Giver", 1413, 48, 32);
+	c["items"]["90730"] = json!({ "id": 90730, "name": "Fixture Token", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	let token = json!([{ "type": "item", "id": 90730, "count": 1, "text": "Fixture Token" }]);
+	c["quests"]["90720"] = page_quest(90720, "Fixture Start", Value::Null, 9047, 9047);
+	c["quests"]["90721"] = page_quest(90721, "Fixture Gift", Value::Null, 9047, 9047);
+	c["quests"]["90721"]["objectives"] = token.clone();
+	c["quests"]["90721"]["pre"] = json!([90720]);
+	c["quests"]["90722"] = page_quest(90722, "Fixture Spend", Value::Null, 9047, 9047);
+	c["quests"]["90722"]["objectives"] = token;
+	c["quests"]["90722"]["pre"] = json!([90721]);
+	c["quests"]["90722"]["direct"] = json!(true);
+	i["forever"]["quests"]["90720"] = json!({ "area": 209 });
+	let own = pack_of(&c, &i);
+	i["forever"]["quests"]["90721"] = json!({ "area": 209 });
+	let resumed = pack_of(&c, &i);
+	// The quest database's record of 90721: field 19, the item it hands over when taken.
+	let script = format!(
+		"{}\nAddRecords(\"quests\", {{ [90721] = {{ \"Fixture Gift\", 24, 18, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, 90730 }} }})\nPolestar.QuestDB.SetMeta({{}})\n{}",
+		forge_addontest::questdb::ADD_RECORDS_LUA,
+		k(r#"
+local function trip(n)
+	stub.world.items[90730] = n
+	local out = {}
+	for _, s in ipairs(D.HandinGuide("{KEY}").steps) do
+		for _, g in ipairs(s.goals) do
+			if g.quest then out[#out + 1] = g.t .. ":" .. g.quest .. (g.direct and ":direct" or "") end
+		end
+	end
+	return table.concat(out, " ")
+end
+emit({ one = trip(1), two = trip(2) })"#)
+	);
+	let out = run(&own, &script, Opts { at: Some(BARRENS), done: vec![], log: vec![], ready: vec![90720], questdb: true, ..Default::default() }).remove(0);
+	assert_eq!(out["one"], "turnin:90720 accept:90721 turnin:90721 turnin:90722:direct", "90721 brings its own token: the one in the bags is 90722's: {out}");
+	let out = run(&resumed, &script, Opts { at: Some(BARRENS), done: vec![90720], log: vec![], ready: vec![90721], questdb: true, ..Default::default() }).remove(0);
+	assert_eq!(out["one"], "turnin:90721", "90721 taken: the one token in the bags is its own: {out}");
+	assert_eq!(out["two"], "turnin:90721 turnin:90722:direct", "a second token: 90722's: {out}");
 }
 
 /// The fixture's pack after `edit` has changed its codex and journal inputs.

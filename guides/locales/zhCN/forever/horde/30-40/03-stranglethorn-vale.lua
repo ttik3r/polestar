@@ -148,32 +148,28 @@ return {
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
 	["On the walk west from Nesingwary's camp, a pile of {object:661516} lies by the path: it starts {quest:97328}, whose Stolen Shipments lie in the {area:102} on the coast ahead."] = "从奈辛瓦里远征队营地向西走时，路边有一堆{object:661516}：它会开始{quest:97328}，任务所需的被盗的货物就在前方海岸的{area:102}。",
 
-	-- Step 23: Bloodscalp Scavengers
-	-- plural, as words: Bloodscalp Scavengers = {npc:702} Bloodscalp Scavenger
-	["Bloodscalp Scavengers"] = "血顶食腐者",
-	-- {quest:189} Bloodscalp Ears
-	-- plural, as words: Bloodscalp Scavengers = {npc:702} Bloodscalp Scavenger
-	["Bloodscalp Scavengers (33-34) camp right beside the scavenged supplies and drop {quest:189} cleanly without pulling the higher Berserkers deeper in Zul'Kunda."] = "血顶食腐者（33-34级）就扎营在抢来的补给旁。打它们可以拿到{quest:189}，也不会引到祖昆达废墟深处等级更高的血顶狂战士。",
-
-	-- Step 24: The Savage Coast: Crystal Spine Basilisks
+	-- Step 23: The Savage Coast: Crystal Spine Basilisks
 	-- {area:301} The Savage Coast
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
 	["{area:301}: Crystal Spine Basilisks"] = "{area:301}：晶背蜥蜴",
 	-- {area:301} The Savage Coast · {area:101} Kurzen's Compound
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
-	["Continue west past the scavengers to the {area:301} rocks for Crystal Spine Basilisks (32-34) — stay along this western strip clear of {area:101} to the east."] = "经过血顶食腐者的营地后继续向西，到{area:301}的岩石旁击杀晶背蜥蜴（32-34级）。沿西侧这条狭长地带活动，远离东边的{area:101}。",
+	-- was: ["Continue west past the scavengers to the {area:301} rocks for Crystal Spine Basilisks (32-34) — stay along this western strip clear of {area:101} to the east."] = "经过血顶食腐者的营地后继续向西，到{area:301}的岩石旁击杀晶背蜥蜴（32-34级）。沿西侧这条狭长地带活动，远离东边的{area:101}。"
+	["Continue west past the supplies to the {area:301} rocks for Crystal Spine Basilisks (32-34): stay along this western strip clear of {area:101} to the east."] = "",
 
-	-- Step 25: Zimmix Sputterspark
-	-- {npc:268992} Zimmix Sputterspark · {area:102} Ruins of Zul'Kunda · {item:277957} Primitive Key
+	-- Step 24: Zimmix Sputterspark
+	-- {npc:268992} Zimmix Sputterspark · {area:102} Ruins of Zul'Kunda · {quest:189} Bloodscalp Ears · {item:277957} Primitive Key
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
-	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. The Bloodscalp Beastmasters and Scouts (34-35) east of {npc:268992} around 26.3,13.4 carry his {item:277957}: stay along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37)."] = "{npc:268992}被关在{area:102}东缘，被盗的货物在废墟南部（约24.3,12.2）。{npc:268992}以东约26.3,13.4处的血顶兽王和血顶斥候（34-35级）带着他的{item:277957}。只在南缘和东缘活动，避开深处的血顶狂战士和血顶猎头者（36-37级）。",
+	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. Work the Bloodscalp Beastmasters, Mystics, and Scouts (34-35) east of {npc:268992} around 26.3,13.4 for both {quest:189} and his {item:277957}, staying along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37). The key is a low drop (~5%): if it still has not dropped once your ears are done, you can skip {npc:268992} and move on."] = "",
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
 	["Stolen Shipments, in the southern ruins"] = "被盗的货物，在废墟南部",
+	-- {quest:189} Bloodscalp Ears · {npc:268992} Zimmix Sputterspark
+	["{quest:189}, alongside {npc:268992}'s key"] = "",
 	-- {item:277957} Primitive Key · {npc:268992} Zimmix Sputterspark
 	-- plural, as words: Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
 	["{item:277957}, from the Bloodscalp Beastmasters and Scouts east of {npc:268992}"] = "{item:277957}，由{npc:268992}东边的血顶兽王和血顶斥候掉落",
 
-	-- Step 26: Escort Zimmix Sputterspark
+	-- Step 25: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992}"] = "护送{npc:268992}",
 	-- {npc:268992} Zimmix Sputterspark
@@ -181,26 +177,26 @@ return {
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992} out of the ruins and keep him alive: Lozgil takes the news once he is safe."] = "护送{npc:268992}走出废墟并保证他存活：他安全后，罗兹基尔会接收消息。",
 
-	-- Step 27: The Vile Reef
+	-- Step 26: The Vile Reef
 	-- {area:301} The Savage Coast · {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
 	-- was: ["North-west of Grom'gol, swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "在格罗姆高西北方，游到{area:104}西侧最外围（23.5,22.5至24.2,22.4），在海底的{object:58}处拾取{item:4094}。留在西侧外围，远离在东边废墟巡逻的加兹班（40级）。"
 	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
 	["Underwater, outer western reef edge away from Gazban"] = "在水下礁石最西侧的外缘，远离加兹班",
 
-	-- Step 28: Grom'gol
+	-- Step 27: Grom'gol
 	-- {object:3202} Grom'gol · {npc:2497} Nimboya · {npc:2519} Kin'weelay · {area:104} Vile Reef · {area:35} Booty Bay
 	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "",
 	-- {npc:729} Sin'Dall · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "",
 
-	-- Step 29: Fly to Booty Bay
+	-- Step 28: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "飞往{area:35}",
 	-- {object:3202} Grom'gol
 	["{object:3202} flight master"] = "{object:3202} 的飞行管理员。",
 
-	-- Step 30: Booty Bay
+	-- Step 29: Booty Bay
 	-- {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:4631} Wharfmaster Lozgil
 	["{npc:2495}'s shop is in the building east of the inn; {npc:2498} is on the inn's bottom floor, {npc:2496}, {npc:737} and {npc:773} upstairs beside the flight master. {npc:4631} stands on the pier."] = "{npc:2495}的商店在旅店东边的建筑里；{npc:2498}在旅店底层，{npc:2496}、{npc:737}和{npc:773}在楼上飞行管理员旁边。{npc:4631}站在码头上。",
 	-- {npc:2498} Crank Fizzlebub
@@ -211,7 +207,7 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil · {npc:268992} Zimmix Sputterspark
 	["{npc:4631}: {npc:268992} is safe"] = "{npc:4631}：{npc:268992}平安无事",
 
-	-- Step 31: Boat to Ratchet
+	-- Step 30: Boat to Ratchet
 	-- {area:392} Ratchet
 	["Boat to {area:392}"] = "乘船前往{area:392}",
 
@@ -222,6 +218,9 @@ return {
 	-- ["Back south to {object:3202} to hand in {npc:2497}'s tusks before flying to {area:35}."] = "向南返回{object:3202}，把獠牙交给{npc:2497}，再飞往{area:35}。",
 	-- ["Back to {object:3202} to hand in the {area:104} tablet and clear your bags before flying south to {area:35} for the boat to {area:392}."] = "返回{object:3202}，交上从{area:104}带回的石板，清理背包，再向南飞往{area:35}，乘船前往{area:392}。",
 	-- ["Back to {object:3202}."] = "返回{object:3202}。",
+	-- ["Bloodscalp Scavengers"] = "血顶食腐者",
+	-- ["Bloodscalp Scavengers (33-34) camp right beside the scavenged supplies and drop {quest:189} cleanly without pulling the higher Berserkers deeper in Zul'Kunda."] = "血顶食腐者（33-34级）就扎营在抢来的补给旁。打它们可以拿到{quest:189}，也不会引到祖昆达废墟深处等级更高的血顶狂战士。",
+	-- ["Continue west past the scavengers to the {area:301} rocks for Crystal Spine Basilisks (32-34) — stay along this western strip clear of {area:101} to the east."] = "经过血顶食腐者的营地后继续向西，到{area:301}的岩石旁击杀晶背蜥蜴（32-34级）。沿西侧这条狭长地带活动，远离东边的{area:101}。",
 	-- ["Dizzywig's parts go back to Kravel in the {area:439}, off the route: leave them."] = "迪兹维格的零件要送回{area:439}的克拉维尔，不在路线上：别接。",
 	-- ["Dustwallow's quests are 35-38, and {npc:729} (37) is next. Still below 36 after {object:3202}'s hand-ins? The Snapjaw Crocolisks (35-36) line the river just east of the camp, below the Mosh'Ogg hills: kill them until level 36. Leave the Mosh'Ogg ogres (36-37) above them alone."] = "尘泥沼泽的任务是35-38级，接下来还要打{npc:729}（37级）。在{object:3202}交完任务还不到36级？钳嘴鳄鱼（35-36级）就在营地正东的河边、莫什奥格山丘下方，刷到36级再走。别打上方的莫什奥格食人魔（36-37级）。",
 	-- ["Dustwallow's quests are 35-38. Below 36? Keep killing the Mosh'Ogg Brutes and Witch Doctors here until level 36; pull one at a time. Or, with a group, run the {area:796} dungeon (Armory) or the {area:1316} dungeon instead."] = "尘泥沼泽的任务适合35-38级。还没到36级？在这里继续击杀莫什奥格蛮兵和莫什奥格巫医，直到36级；每次只引一只。也可以组队刷{area:796}地下城的武器库或{area:1316}地下城。",
@@ -305,6 +304,7 @@ return {
 	-- ["{npc:2497}: for the {zone:1434} & {zone:1435} guide, at about 40"] = "约40级走{zone:1434}与{zone:1435}路线时，再做{npc:2497}的任务。",
 	-- ["{npc:268992} is held at the east edge of the {area:102}; the Stolen Shipments lie among the ruins around him. The Bloodscalp Scouts, Hunters and Mystics (34-35) there carry his {item:277957}. Then lead him out of the ruins: {npc:4631} in {area:35} takes the news and the shipments.\nCareful: Bloodscalp Berserkers and Headhunters (36-37) and Witch Doctors (37, casters) hold the ruins north and west of {npc:268992}, close to the northern shipments (around 24.9,9.6): pick the shipments in the southern ruins by {npc:268992} first, and pull one at a time if you go north."] = "{npc:268992}被关在{area:102}东边缘；被盗的货物散落在他周围的废墟中。那里的血顶斥候、猎手和秘法师（34-35级）身上带着他的{item:277957}。然后护送他走出废墟：{area:35}的{npc:4631}会接收消息和货物。\n小心：{npc:268992}北边和西边的废墟里有血顶狂战士、猎头者（36-37级）和巫医（37级，施法者），离北边的货物（约24.9,9.6）很近：先拾取{npc:268992}附近南边废墟的货物，如果去北边，一次引一只。",
 	-- ["{npc:268992} is held at the east edge of the {area:102}; the Stolen Shipments lie among the ruins around him. The Bloodscalp Scouts, Hunters and Mystics (34-35) there carry his {item:277957}: {npc:4631} in {area:35} takes the shipments.\nCareful: Bloodscalp Berserkers and Headhunters (36-37) and Witch Doctors (37, casters) hold the ruins north and west of {npc:268992}, close to the northern shipments (around 24.9,9.6): pick the shipments in the southern ruins by {npc:268992} first, and pull one at a time if you go north."] = "{npc:268992}被关在{area:102}的东缘；被盗的货物散落在他周围的废墟中。那里的血顶斥候、猎手和秘法师（34-35）身上有他的{item:277957}：{area:35}的{npc:4631}接收货物。\n小心：血顶狂战士、猎头者（36-37）和巫医（37，施法者）占据{npc:268992}以北和以西的废墟，靠近北边的货物（大约24.9,9.6）：先拿{npc:268992}旁南边废墟里的货物，如果往北走就一次拉一只。",
+	-- ["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. The Bloodscalp Beastmasters and Scouts (34-35) east of {npc:268992} around 26.3,13.4 carry his {item:277957}: stay along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37)."] = "{npc:268992}被关在{area:102}东缘，被盗的货物在废墟南部（约24.3,12.2）。{npc:268992}以东约26.3,13.4处的血顶兽王和血顶斥候（34-35级）带着他的{item:277957}。只在南缘和东缘活动，避开深处的血顶狂战士和血顶猎头者（36-37级）。",
 	-- ["{npc:4723} (38) is inside the Venture Co. house on {area:37}'s west shore, among the geologists: his key opens {object:20691} in the same house, which holds the blueprints for {npc:2496}. Careful: Venture Co. Agents (39) stand in and around the house: clear the doorway before you go in."] = "{npc:4723}（38级）在{area:37}西岸的风险投资公司房屋里，周围都是地质学家：他的钥匙能打开同一栋房屋里的{object:20691}，里面装着给{npc:2496}的蓝图。小心：风险投资公司特工（39级）站在房屋内外：进去之前先清理门口。",
 	-- ["{npc:717}: {npc:729} (37) comes at the end of this guide, from level 36"] = "{npc:717}的任务留到本路线末尾，36级起去打{npc:729}（37级）。",
 	-- ["{npc:717}: {npc:729} (37) waits for the next Stranglethorn visit at 39-40"] = "{npc:717}要你猎杀的{npc:729}（37级），等39-40级再来荆棘谷时打",

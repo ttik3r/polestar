@@ -152,7 +152,12 @@ end
 ns.OnInit(splitSize)
 
 local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Nav\\"
-local DOT_TEXTURE = MEDIA .. "pin-fill"
+local UI_MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\UI\\"
+local function dotTexture(owner, size)
+	local T = ns.Theme
+	if T and T.SharpMedia then return T.SharpMedia("disc", owner, size) end
+	return UI_MEDIA .. "disc-16"
+end
 local SOFT_TEXTURE = MEDIA .. "line-soft" -- feathered across a line's width: the line style's shadow
 local UNDER_ALPHA, SOFT_ALPHA = 0.5, 0.75
 local MINIMAP_LIMIT = 600 -- strokes on the minimap: a full face of breadcrumbs, with room
@@ -457,14 +462,15 @@ end
 -- shadow (a flat core over line-soft) only when their use changes, and start
 -- from the whole texture each time (SPF's pooled zeppelin icon kept old
 -- texture coordinates: NAV_QA C12).
-local function texture(owner, index, dot, soft)
-	local use = dot and "dot" or soft and "soft" or "flat"
+local function texture(owner, index, dot, soft, px)
+	local tex = dot and dotTexture(owner, px) or nil
+	local use = tex or soft and "soft" or "flat"
 	if owner.dots[index] == use then return end
 	owner.dots[index] = use
 	local line, outline = owner.lines[index], owner.outlines[index]
-	if dot then
-		line:SetTexture(DOT_TEXTURE)
-		outline:SetTexture(DOT_TEXTURE)
+	if tex then
+		line:SetTexture(tex)
+		outline:SetTexture(tex)
 	else
 		line:SetColorTexture(1, 1, 1, 1)
 		if soft then outline:SetTexture(SOFT_TEXTURE) else outline:SetColorTexture(1, 1, 1, 1) end
@@ -558,8 +564,9 @@ local function paint(owner, strokes, count)
 			line = owner:CreateLine(nil, "ARTWORK")
 			lines[index], outlines[index] = line, outline
 		end
-		local soft = strokes.soft[index]
-		texture(owner, index, strokes.dot[index], soft)
+		local isDot, soft = strokes.dot[index], strokes.soft[index]
+		local px = isDot and (strokes.under[index] > 0 and outlineK > 0 and strokes.under[index] or strokes.width[index]) or nil
+		texture(owner, index, isDot, soft, px)
 		local x1, y1, x2, y2 = strokes.x1[index], strokes.y1[index], strokes.x2[index], strokes.y2[index]
 		local ux, uy, alpha = strokes.ux[index], strokes.uy[index], strokes.alpha[index] * opacity
 		local thickness = strokes.under[index]

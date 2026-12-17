@@ -40,8 +40,7 @@ test('Horde 30-40/03-stranglethorn-vale: zero grind holds, pins 213/189/97328/97
 	assert.doesNotMatch(g03, /^\s*level 35\b/m);
 	assert.match(g03, /\baccept 1112\b/);
 	assert.match(g03, /goto 46\.3,21\.4 map 1434[\s\S]*?collect 4106 quest 213\.1 npc 1096/);
-	assert.match(g03, /collect 1519 quest 189 npc 702 @31\.2,12\.8 map 1434/);
-	assert.match(g03, /goto 24\.25,12\.24 map 1434[\s\S]*?collect 277953 quest 97328\.1/);
+	assert.match(g03, /goto 24\.25,12\.24 map 1434[\s\S]*?collect 277953 quest 97328\.1[\s\S]*?collect 1519 quest 189 npc 699[\s\S]*?collect 277957 quest 97329\.1 npc 699/);
 	assert.match(g03, /goto 24\.2,22\.4 map 1434[\s\S]*?collect 4094 quest 629\.1/);
 	for (const q of [570, 582, 596, 97453]) {
 		assert.doesNotMatch(g03, new RegExp(`\\b(accept|turnin) ${q}\\b`), `Q${q} deferred out of 30-40/03`);

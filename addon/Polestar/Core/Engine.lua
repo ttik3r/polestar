@@ -179,6 +179,7 @@ end
 -- and its hand-in are behind the player (Betrayed taken early in Orgrimmar and
 -- carried on to Ag'tor's part before the guide reached it, #2461).
 local function questDone(q)
+	if type(q) ~= "number" then return false end
 	return turnedIn[q] or Compat().IsQuestCompleted(q) or Own.chainPast(q) ~= nil
 end
 
@@ -199,7 +200,7 @@ Own.LATER_MAX = 100 -- the most quests followed after one (the longest chain in 
 Own.laterCache = { ids = nil, lists = {} }
 function Own.laterOf(q)
 	local Q = ns.QuestDB
-	if not (Q and Q.IsLoaded and Q.IsLoaded()) then return Own.NO_LATER end
+	if not (type(q) == "number" and Q and Q.IsLoaded and Q.IsLoaded()) then return Own.NO_LATER end
 	local cache, ids = Own.laterCache, Q.QuestIds()
 	if cache.ids ~= ids then
 		cache.ids, cache.lists, cache.ctx = ids, {}, Q.PlayerContext(Compat().GetPlayerInfo())
@@ -1072,6 +1073,14 @@ local function unavailableFor(goal, depth)
 		-- #4505: the Curio-Adorned Necklace once Scraps of Knowledge, the
 		-- start of its chain, was skipped). Own.availabilityQuest finds it.
 		local a = Own.availabilityQuest(goal)
+		-- A guide can gather an item before its quest is available. Only an
+		-- explicit skip follows the unique quest that uses it (#6428).
+		if guide and goal.t == "collect" and not goal.rewardOf then
+			local tool = layoutOf(guide).tools[goal]
+			if tool and (not a or a.quest == tool.quest) and Own.questSkipped(tool.quest) and not questDone(tool.quest) then
+				return Own.skipMark(tool)
+			end
+		end
 		if not a then return nil end
 		-- A reward follows its own quest's skip even with the quest in the log
 		-- or handed in for a different choice.
@@ -3904,6 +3913,7 @@ local function pickFor(goal)
 	end
 	if areaGoal then Own.areaLead[goal] = why == "here" and lead and on or nil end
 	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, angler = angler, rank = areaGoal and rank or nil, tier = tier, safeFrom = safeFrom, safeMap = safeMap, skillFrom = skillFrom, cost = cost, extra = extra, best = best1, rough = rough or nil }
+	if not rough and here and C.GetPlayerWorldPosition then p.pc, p.px, p.py = C.GetPlayerWorldPosition() end
 	picks[goal] = p
 	if areaGoal then Own.applyArea(goal, list[p.i]) end
 	return p
@@ -5322,9 +5332,9 @@ end
 
 -- Objective goals: done when objective `oi` (its line, Own.objectiveLine) is
 -- finished or the quest is ready for turn-in or turned in. Returns done, cur, max.
-local function objectiveState(goal)
+local function objectiveState(goal, s)
 	local q = goal.quest
-	if questDone(q) then return true end
+	if Own.questDoneFor(s, q) then return true end
 	local C = Compat()
 	if not C.IsOnQuest(q) then return false end
 	local cur, max, finished
@@ -6271,11 +6281,11 @@ function Own.handInsOf(s, g, goal)
 	return hit or nil
 end
 
--- Later non-repeatable `turnin ... direct` goals on the route that ask for
--- untied collect goal g's single item (QuestDB.Asks): kept separate from
--- Own.handInsOf because each direct goal is judged by its own goalDone state
--- (never session-wide questDone, so direct repeatable rounds stay open, #4280)
--- and closes the collect once that hand-in goal is done (#6515).
+-- Later `turnin` goals (`direct` or the next round's `repeatable`) on the
+-- route that ask for untied collect goal g's single item (QuestDB.Asks): kept
+-- separate from Own.handInsOf because each goal is judged by its own goalDone
+-- state (never session-wide questDone, so later repeatable rounds stay open,
+-- #4280) and closes the collect once that round's hand-in goal is done (#6515).
 Own.directHandInsFor = setmetatable({}, { __mode = "k" })
 function Own.directHandInDone(s, g, goal)
 	if goal.t ~= "collect" or goal.quest or not goal.item or (goal.count or 1) ~= 1 then return false end
@@ -6284,13 +6294,21 @@ function Own.directHandInDone(s, g, goal)
 		local Q = ns.QuestDB
 		if not (Q and Q.IsLoaded()) then return false end
 		list = false
+		local seenRep
 		for t = s, #guide.steps do
 			local goals = guide.steps[t].goals
 			for j = t == s and g + 1 or 1, #goals do
 				local later = goals[j]
-				if later.t == "turnin" and later.direct and not later.repeatable and later.quest and Q.Asks(later.quest, goal.item) then
-					list = list or {}
-					list[#list + 1], list[#list + 2] = t, j
+				if later.t == "turnin" and (later.direct or later.repeatable) and later.quest and Q.Asks(later.quest, goal.item) then
+					if not later.repeatable then
+						list = list or {}
+						list[#list + 1], list[#list + 2] = t, j
+					elseif not (seenRep and seenRep[later.quest]) then
+						seenRep = seenRep or {}
+						seenRep[later.quest] = true
+						list = list or {}
+						list[#list + 1], list[#list + 2] = t, j
+					end
 				end
 			end
 		end
@@ -6311,16 +6329,24 @@ end
 -- database has answered). Remembered per goal.
 Own.handInGoalsFor = setmetatable({}, { __mode = "k" })
 function Own.handInGoals(s, g, goal)
-	local hit = Own.handInGoalsFor[goal]
+	local steps = guide.steps
+	local bySteps = Own.handInGoalsFor[steps]
+	local hit = bySteps and bySteps[goal]
 	if hit ~= nil then return hit or nil end
 	local qs = Own.handInsOf(s, g, goal)
 	if not qs then
-		if Own.handInsFor[goal] == false then Own.handInGoalsFor[goal] = false end
+		if Own.handInsFor[goal] == false then
+			if not bySteps then
+				bySteps = setmetatable({}, { __mode = "k" })
+				Own.handInGoalsFor[steps] = bySteps
+			end
+			bySteps[goal] = false
+		end
 		return nil
 	end
 	hit = {}
-	for t = s, #guide.steps do
-		local goals = guide.steps[t].goals
+	for t = s, #steps do
+		local goals = steps[t].goals
 		for j = t == s and g + 1 or 1, #goals do
 			local later = goals[j]
 			if later.t == "turnin" and not later.direct and not later.repeatable then
@@ -6333,7 +6359,11 @@ function Own.handInGoals(s, g, goal)
 			end
 		end
 	end
-	Own.handInGoalsFor[goal] = hit
+	if not bySteps then
+		bySteps = setmetatable({}, { __mode = "k" })
+		Own.handInGoalsFor[steps] = bySteps
+	end
+	bySteps[goal] = hit
 	return hit
 end
 
@@ -6353,10 +6383,11 @@ function Own.owedToHandIn(s, g, goal, out)
 	local sk = skippedFor(guide.id)
 	for i = 1, #list, 2 do
 		local t, j = list[i], list[i + 1]
-		local h = guide.steps[t].goals[j]
-		local q = h.quest
-		if not questDone(q) and not (out and out[q]) and not (sk and sk[t]) and not Own.questSkipped(q) and not Own.goalSkipped(t, j)
-			and stepApplies(guide.steps[t]) and goalApplies(h) and not unavailableFor(h) then
+		local step = guide.steps[t]
+		local h = step and step.goals and step.goals[j]
+		local q = h and h.quest
+		if q and not questDone(q) and not (out and out[q]) and not (sk and sk[t]) and not Own.questSkipped(q) and not Own.goalSkipped(t, j)
+			and stepApplies(step) and goalApplies(h) and not unavailableFor(h) then
 			return true
 		end
 	end
@@ -6500,7 +6531,7 @@ function Own.goalDoneLive(s, g, goal)
 	-- A repeatable's accept and work, its round handed in (Own.roundHanded, #3334).
 	if goal.quest and t ~= "turnin" and t ~= "abandon" and Own.roundHanded(s, goal.quest) then return true end
 	if t == "accept" then
-		return C.IsOnQuest(goal.quest) or questDone(goal.quest) or Own.abandonedByGuide(goal.quest, s) or Own.lostHeld(goal.quest, s)
+		return C.IsOnQuest(goal.quest) or Own.questDoneFor(s, goal.quest) or Own.abandonedByGuide(goal.quest, s) or Own.lostHeld(goal.quest, s)
 	elseif t == "turnin" then
 		-- `direct`: only its latched QUEST_TURNED_IN (checked above), the
 		-- completed flag, or a later quest goal of its step done (the Tome of
@@ -6515,11 +6546,11 @@ function Own.goalDoneLive(s, g, goal)
 		if goal.repeatable then return (C.IsQuestCompleted(goal.quest) or Own.rewardCollected(s, goal)) and true or false end
 		return questDone(goal.quest) and true or false
 	elseif t == "complete" then
-		if questDone(goal.quest) or C.IsQuestReadyForTurnIn(goal.quest) then return true end
+		if Own.questDoneFor(s, goal.quest) or C.IsQuestReadyForTurnIn(goal.quest) then return true end
 		local cur, max = Own.completeState(goal.quest)
 		return false, cur, max
 	elseif t == "kill" or t == "interact" or t == "use" then
-		if goal.quest then return objectiveState(goal) end
+		if goal.quest then return objectiveState(goal, s) end
 		local result = guide.steps[s].goals[g + 1]
 		if t == "use" and result and result.t == "collect" and not result.quest and goalApplies(result) then
 			local done = goalDone(s, g + 1, result)
@@ -6537,7 +6568,7 @@ function Own.goalDoneLive(s, g, goal)
 			if not (Own.bagCollect(goal) and C.IsOnQuest(goal.quest)) then
 				local done, cur, max = Own.sharedCollect(goal)
 				if done ~= nil then return done, cur, max, nil, "shared" end
-				return objectiveState(goal)
+				return objectiveState(goal, s)
 			end
 			if C.IsQuestReadyForTurnIn(goal.quest) then return true end
 			return countState(goal)
@@ -6618,7 +6649,7 @@ function Own.goalDoneLive(s, g, goal)
 		-- The quest's objective: its line (`oi`), the ready flag or the
 		-- hand-in; a talk on a line the client does not list yet is latched
 		-- (Own.talkCounts).
-		return objectiveState(goal)
+		return objectiveState(goal, s)
 	elseif t == "talk" or t == "train" or t == "vendor" then
 		-- A talk before handing a quest in (`talkFor`, Lookup: Stormwind Rendezvous's Squire Rowe, #5836):
 		-- done once the quest is handed in; before that, talking to the NPC while holding the quest latches it.
@@ -8621,12 +8652,14 @@ end
 -- Quest work a later guide of the chain hands in (the compiled `carriedTo`,
 -- that guide's id): the guide window says to keep it (UI.CarriedLine), once
 -- per step, on the last such goal of the quest there. Nil for a goal that is
--- not this character's or was skipped. (On Own: the main chunk is at Lua's
--- 200 locals.)
+-- not this character's or was skipped, and for one at no step of the loaded
+-- guide (#6647: a later guide's pick-up line, at Own.NEXT_STEP, holds that
+-- guide's own accept). (On Own: the main chunk is at Lua's 200 locals.)
 function Own.carriedTo(s, g, goal, status)
 	local to = goal.carriedTo
-	if not to or status == "na" or status == "skipped" then return nil end
-	local goals = guide.steps[s].goals
+	local step = to and guide.steps[s]
+	if not step or status == "na" or status == "skipped" then return nil end
+	local goals = step.goals
 	for i = g + 1, #goals do
 		local o = goals[i]
 		if o.carriedTo and o.quest == goal.quest and goalApplies(o) then return nil end
@@ -9471,7 +9504,8 @@ end
 -- else the header's; else the focus group's first open located goal
 -- (blocking, then optional, then notes); else, for a quest's current goal,
 -- the place of the focus group or of the nearest group before it for that
--- quest. The arrow only ever points at a goal the guide window shows. A done
+-- quest; a step waiting for a standing leads to its optional work that
+-- raises it (Own.repAim). The arrow only ever points at a goal the guide window shows. A done
 -- step (no focus, e.g. viewed with Prev) has nothing to point at, even when
 -- optional goals are left open; nor has a Class guide the character cannot
 -- start yet (Own.startGate), or another race's starting zone the player has
@@ -9570,7 +9604,24 @@ function Own.workWaypoint()
 	-- open prior work (Own.priorAim).
 	local qp = cg and goals[cg].quest and Own.questPlace(cg, goals, groups, focus) or nil
 	if qp then return qp end
-	return current == computed and Own.priorAim(current) or nil
+	return current == computed and Own.priorAim(current) or cg and goals[cg].t == "rep" and Own.repAim(goals) or nil
+end
+
+-- A step that waits for a standing (`rep`, which has no place) leads to the
+-- work that raises it, the step's optional goals: the first open one with a
+-- place, in the window's order (#6659: the Runecloth in the bags
+-- and the NPC who takes it, and no arrow). The hand-in is a group of its own
+-- to another NPC, so the `rep` after it takes the focus alone. Never a
+-- purchase: it raises nothing.
+Own.REP_WORK = { turnin = true, collect = true, kill = true, interact = true }
+function Own.repAim(goals)
+	for g, goal in ipairs(goals) do
+		if goal.optional and Own.REP_WORK[goal.t] and not Own.turninHeld(current, goal) and not Own.acceptFirst(current, goal) then
+			local wp = waypointOf(g, goal)
+			if wp then return wp end
+		end
+	end
+	return nil
 end
 
 -- The place of quest goal cg of the live step (`goals` its goals) that has
@@ -12625,6 +12676,19 @@ local function checkArrival()
 		if wg.spots then Spots.repick(wg, c, px, py, "dwell") end
 		hit = true
 	end
+	if wg and wg.candidates and not Own.isAreaGoal(wg) and not Own.takenFrom(wg) and not Compat().IsOnTaxi() then
+		local p = picks[wg]
+		if p and not p.rough and not p.cycled and p.gen == contextGen and p.pc
+			and (p.pc ~= c or (px - p.px) ^ 2 + (py - p.py) ^ 2 >= Own.PICK_MOVE ^ 2) then
+			local N = ns.Nav
+			if ns.Hidden() and (not (N and N.Idle) or N.Idle()) then
+				Own.contextOwed = true
+			else
+				picks[wg] = nil
+				hit = true
+			end
+		end
+	end
 	local sg = Spots.waypointGoal()
 	if sg and Spots.repick(sg, c, px, py) then hit = true end
 	-- The waypoint's gathering area (Own.areaTick): in or out of it, gathers there, mined out, the way in.
@@ -12665,7 +12729,10 @@ local function updateTicker()
 	end
 	use(was or tabs[activeIndex])
 	-- A gathering area as the waypoint: in or out of it, its gathers, mined out, the way in (Own.areaTick).
-	if not need then need = Spots.waypointGoal() ~= nil or (waypoint ~= nil and waypoint.areaCand ~= nil) or (guide ~= nil and current ~= nil and Own.nearPick[guide.steps[current]] ~= nil) or (waypoint ~= nil and waypoint.via ~= nil) end
+	if not need then
+		local cg = Own.waypointGoal()
+		need = Spots.waypointGoal() ~= nil or (cg ~= nil and cg.candidates ~= nil and not Own.isAreaGoal(cg)) or (waypoint ~= nil and waypoint.areaCand ~= nil) or (guide ~= nil and current ~= nil and Own.nearPick[guide.steps[current]] ~= nil) or (waypoint ~= nil and waypoint.via ~= nil)
+	end
 	-- A build of the While-here candidates queued for the next frame
 	-- (Own.hereLater) counts as candidates: the poll starts with the
 	-- evaluation, as when the build ran inside it, and runs that build first
@@ -12927,11 +12994,13 @@ function Own.latchTurnin(questID)
 			for g, goal in ipairs(guide.steps[s].goals) do
 				if goal.t == "turnin" and (goal.direct or goal.repeatable) and goal.quest == questID and goalApplies(goal) then
 					found = true
-					local m = manualFor(guide.id, true)
-					local key = s .. ":" .. g
-					if not m[key] then
-						m[key] = true
-						hit = true
+					if not (goal.repeatable and goal.optional) then
+						local m = manualFor(guide.id, true)
+						local key = s .. ":" .. g
+						if not m[key] then
+							m[key] = true
+							hit = true
+						end
 					end
 				end
 			end
@@ -12939,7 +13008,7 @@ function Own.latchTurnin(questID)
 	end
 	local ahead = not found and computed and layoutOf(guide).turnins[questID]
 	for _, e in ipairs(ahead or NONE) do
-		if e.s >= computed and e.goal.repeatable and stepApplies(e.step) and not isSkipped(e.s) and goalApplies(e.goal) then
+		if e.s >= computed and e.goal.repeatable and not e.goal.optional and stepApplies(e.step) and not isSkipped(e.s) and goalApplies(e.goal) then
 			local m = manualFor(guide.id, true)
 			if not m[e.key] then
 				m[e.key] = true
@@ -12956,6 +13025,29 @@ function Own.latchTurnin(questID)
 	return hit
 end
 
+-- Next applicable compiled `repeatable` turn-in of quest q from step s on, or nil.
+function Own.nextRepeatable(s, q)
+	if not (guide and q) then return nil end
+	local list = layoutOf(guide).turnins[q]
+	if not list then return nil end
+	for i = 1, #list do
+		local e = list[i]
+		if e.s >= s and e.goal.repeatable and goalApplies(e.goal) then return e end
+	end
+	return nil
+end
+
+-- For a quest whose round at step s has a compiled `repeatable` turn-in,
+-- session-wide `turnedIn[q]` from an earlier round must not close this
+-- round's accept or objectives; Own.roundHanded tracks each round by its
+-- own turn-in.
+function Own.questDoneFor(s, q)
+	if s and Own.nextRepeatable(s, q) then
+		return Compat().IsQuestCompleted(q) or Own.chainPast(q) ~= nil
+	end
+	return questDone(q)
+end
+
 -- A repeatable quest's round (#3334): its accept and work at step s are done
 -- once the next turn-in of it (compiled `repeatable`) from s on is stored as
 -- handed in (Own.latchTurnin). The client never flags the quest completed,
@@ -12963,16 +13055,11 @@ end
 -- back to the giver; a guide that repeats the quest (a reputation guide's
 -- rounds) keeps each later round to its own hand-in.
 function Own.roundHanded(s, q)
-	local list = layoutOf(guide).turnins[q]
-	if not list then return false end
-	for i = 1, #list do
-		local e = list[i]
-		if e.s >= s and e.goal.repeatable and goalApplies(e.goal) then
-			local m = manualFor(guide.id)
-			return (m ~= nil and m[e.key] ~= nil) or Own.rewardCollected(e.s, e.goal)
-		end
-	end
-	return false
+	local e = Own.nextRepeatable(s, q)
+	if not e then return false end
+	if e.goal.optional and Compat().IsOnQuest(q) then return false end
+	local m = manualFor(guide.id)
+	return (m ~= nil and m[e.key] ~= nil) or Own.rewardCollected(e.s, e.goal)
 end
 
 -- Whether repeatable turn-in goal of step s hands over an item that a later
@@ -22566,14 +22653,68 @@ function Own.openPriorWork(s, q)
 	return ps, pg, pgoal
 end
 
--- Whether turn-in goal `goal` of step s waits on an objective the player
--- ticked by hand, skipped, or left open earlier in the guide: it keeps the
--- step, but takes neither focus nor the arrow.
-function Own.turninHeld(s, goal)
-	local q = goal.t == "turnin" and goal.quest
-	if not q then return false end
+function Own.turninQuestHeld(s, q)
 	return Own.tickedOpen(q) or Own.skippedOpen(q)
 		or (not Own.alongWork(q)[1] and not ns.CharState().pinnedQuests[q] and Own.openPriorWork(s, q) ~= nil)
+end
+
+function Own.acceptHeld(s, a, depth)
+	local d = (depth or 0) + 1
+	if d > 8 then return false end
+	local parent = tonumber(a.parent)
+	if parent and not Compat().IsOnQuest(parent) and Own.questHeld(s, parent, d) then return true end
+	if type(a.preAll) == "table" then
+		for _, p in ipairs(a.preAll) do
+			if not questDone(p) and Own.questHeld(s, p, d) then return true end
+		end
+	end
+	local any = a.pre
+	if type(any) == "table" and #any > 0 then
+		local anyHeld = false
+		for _, p in ipairs(any) do
+			if questDone(p) then return false end
+			if Own.questHeld(s, p, d) then
+				anyHeld = true
+			elseif Own.coming(p) then
+				return false
+			end
+		end
+		if anyHeld then return true end
+	end
+	return false
+end
+
+function Own.questHeld(s, q, depth)
+	local d = depth or 0
+	if d > 8 or not q or questDone(q) then return false end
+	if Compat().IsOnQuest(q) then return Own.turninQuestHeld(s, q) end
+	local list = guide and layoutOf(guide).accepts[q]
+	if not (list and #list > 0) then return false end
+	local saw = false
+	for _, a in ipairs(list) do
+		if goalApplies(a.goal) then
+			saw = true
+			if not Own.acceptHeld(s, a.goal, d) then return false end
+		end
+	end
+	return saw
+end
+
+-- Whether goal `goal` of step s waits on an objective the player ticked by
+-- hand, skipped, or left open earlier in the guide — either directly (an
+-- unready turn-in) or as a follow-up chained behind one (#6572): it keeps the
+-- step, but takes neither focus nor the arrow.
+function Own.turninHeld(s, goal)
+	local q = goal.quest
+	if not q then return false end
+	if goal.t == "turnin" then
+		if Own.turninQuestHeld(s, q) then return true end
+		return not questDone(q) and not Compat().IsOnQuest(q) and Own.questHeld(s, q, 0)
+	end
+	if goal.t == "accept" then
+		return not questDone(q) and not Compat().IsOnQuest(q) and Own.acceptHeld(s, goal, 0)
+	end
+	return not questDone(q) and not Compat().IsOnQuest(q) and Own.questHeld(s, q, 0)
 end
 
 -- On a live step whose only remaining blocking goals are held unready turn-ins
@@ -23666,6 +23807,7 @@ function Engine.CycleCandidate(stepIndex, goalIndex)
 	local p = pickFor(goal)
 	if #p.list < 2 then return p.i > 0 and p.i or nil end
 	p.i = p.i % #p.list + 1
+	p.cycled = true
 	if Own.isAreaGoal(goal) then
 		Own.setAreaPick(goal, p.list[p.i])
 		Own.applyArea(goal, p.list[p.i])
@@ -24260,6 +24402,7 @@ end
 -- (Own.onHidden). A step reached meanwhile still ranks its goals the first
 -- time: that is the step, not a re-pick.
 Own.CONTEXT_MOVED = 50
+Own.PICK_MOVE = 100
 Own.contextAt = nil -- { map, c, x, y }: where the last zone change re-picked
 Own.contextOwed = false
 function Own.sameContext(event)
@@ -24361,7 +24504,21 @@ end)
 ns.RegisterEvent("QUEST_ACCEPTED", function(_, a, b)
 	local q = type(b) == "number" and b or a
 	if type(q) ~= "number" then return end
+	turnedIn[q] = nil
 	Own.removed[q], Own.wasFailed[q], Own.escortFailed[q], Own.acceptedAt[q] = nil, nil, nil, GetTime()
+	if player then
+		for i = 1, #tabs do
+			use(tabs[i])
+			local m = guide and manualFor(guide.id)
+			local list = m and layoutOf(guide).turnins[q]
+			if list then
+				for _, e in ipairs(list) do
+					if e.goal.repeatable and e.goal.optional and m[e.key] then m[e.key] = nil end
+				end
+			end
+		end
+		useActive()
+	end
 	-- The cast belongs to the previous attempt. Keep the player's own ticks.
 	local cast = "item-cast:" .. q
 	for _, marks in pairs(ns.CharState().manual) do
@@ -25453,6 +25610,7 @@ ns.On("GUIDE_RELEASED", function(def, oldSteps)
 	Own.stepNumbers[oldSteps] = nil
 	Own.guideMetaCache[oldSteps] = nil
 	Own.useGoals[oldSteps] = nil
+	Own.handInGoalsFor[oldSteps] = nil
 	Own.sectionPlans[oldSteps] = nil
 	Own.sectionPlans[def] = nil
 	Own.wayCache[def] = nil
@@ -25486,7 +25644,6 @@ ns.On("GUIDE_RELEASED", function(def, oldSteps)
 			picks[goal] = nil
 			Own.usesFor[goal] = nil
 			Own.handInsFor[goal] = nil
-			Own.handInGoalsFor[goal] = nil
 			Own.directHandInsFor[goal] = nil
 			Own.areaMateOf[goal] = nil
 			Own.areaLead[goal] = nil
@@ -25512,6 +25669,21 @@ ns.On("GUIDE_RELEASED", function(def, oldSteps)
 					Own.areaStandPts[c] = nil
 					Own.standPick[c] = nil
 					Own.areaDirs[c] = nil
+				end
+			end
+		end
+	end
+end)
+
+ns.On("GUIDE_REPLACED", function(id)
+	local g = Guides.Get(id)
+	for _, def in ipairs({ g, g and g.base }) do
+		local steps = def and rawget(def, "steps")
+		if type(steps) == "table" then
+			Own.handInGoalsFor[steps] = nil
+			for _, step in ipairs(steps) do
+				for _, goal in ipairs(step.goals or NONE) do
+					Own.handInsFor[goal] = nil
 				end
 			end
 		end

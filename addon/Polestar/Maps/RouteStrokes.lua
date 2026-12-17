@@ -46,8 +46,8 @@ local LATER_ALPHA = 0.4
 -- Breadcrumbs stop short of each stop's mark: a dot is left out when its rim
 -- would come within STOP_GAP pixels of the mark.
 local STOP_GAP = 2
--- Media/Nav/pin-fill's disc covers 42 of its 64 pixels: a dot's quad is this much wider than the dot.
-local DOT_ART = 64 / 42
+-- Media/UI/disc-{16,32,64} fills its quad: a dot's quad matches its drawn diameter.
+local DOT_ART = 1
 -- Client regions cannot be destroyed: every buffer, and so every painter's pool, is bounded.
 local LIMIT = 4096
 -- A sea crossing with only its two docks bows this share of its length out of the straight line.

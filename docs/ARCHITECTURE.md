@@ -3098,6 +3098,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   name, `Own.respawnNote`), from the failure until the quest is taken again
   (`Own.escortFailed`). The arrow wraps a target's warning at its own width
   with two more lines for it.
+- **Waiting for a standing** (#6659, `Own.repAim`): a `rep` goal has no place,
+  and after an NPC's goals it is a group of its own. While the step waits for
+  it, the arrow leads to the step's first open, placed, optional `turnin`,
+  `collect`, `kill` or `interact`, in the window's order; never to a purchase.
 - **An escort under way** (#5009, `Own.escortAim`): while an escort's work
   (compiled `escort`, not the accept; layoutOf's `escortWork`) in any step of
   the loaded guide applies, is not done and its quest is in the log and not

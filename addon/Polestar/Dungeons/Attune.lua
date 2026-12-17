@@ -269,13 +269,14 @@ local function endPoint(e)
 end
 
 -- The entrance of the instance instance key `key` names, as a point
--- { map, x, y, f, name = instance name } | nil; `wing`: the door of that wing
+-- { map, x, y, f, z?, name = instance name } | nil (`z`: the door's floor, where
+-- floors stack there, #6492); `wing`: the door of that wing
 -- where the instance has one per wing (Dungeons.EntranceFor: Dire Maul's, #5460).
 local function entranceOf(key, wing)
 	local inst = key and Dungeons.Get(key)
 	local e = inst and Dungeons.EntranceFor(key, wing, true)
 	if not located(e) then return nil end
-	return { map = e.map, x = e.x, y = e.y, f = e.f, name = inst.name, kind = inst.kind, instanceMap = inst.map }
+	return { map = e.map, x = e.x, y = e.y, f = e.f, z = e.z, name = inst.name, kind = inst.kind, instanceMap = inst.map }
 end
 
 -- Dungeons.InsideEntrance(kind, id) -> point | nil: where an NPC or object

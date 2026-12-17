@@ -1623,3 +1623,16 @@ test('forever/class/mage/arcane-refreshment.guide: points to the Dire Maul court
 	assert.deepEqual([collect.x, collect.y], [64.8, 30.0]);
 	assert.deepEqual([turnin.x, turnin.y], [62.5, 24.9]);
 });
+
+// #6536 (Ceaser, 5.0.1 Beta): "doesn't say which dire maul to go into". The arrow leads to the North portal
+// (#6299); the tip must name that wing first and not offer the West wing as a way in without the Crescent Key.
+test('forever/class/mage/arcane-refreshment.guide: says which Dire Maul wing to enter for Lydros (#6536)', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/class/mage/arcane-refreshment.guide');
+	const diag = new Diagnostics();
+	const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+	assert.deepEqual(diag.errors, []);
+	const step = ast.steps.find((s) => s.goals.some((g) => g.verb === 'accept' && g.quest === 7463));
+	const tip = [step.note, step.tip].flat().filter(Boolean).join(' ');
+	assert.match(tip, /Go in by the North wing/);
+	assert.match(tip, /West wing[^.]*needs the key/);
+});

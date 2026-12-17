@@ -148,32 +148,27 @@ return {
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
 	["On the walk west from Nesingwary's camp, a pile of {object:661516} lies by the path: it starts {quest:97328}, whose Stolen Shipments lie in the {area:102} on the coast ahead."] = "Nesingwary'nin kampından batıya yürürken patikanın yanında bir {object:661516} yığını var: {quest:97328} görevini başlatıyor; görevin Stolen Shipment'ları ileride kıyıdaki {area:102} harabelerinde.",
 
-	-- Step 23: Bloodscalp Scavengers
-	-- plural, as words: Bloodscalp Scavengers = {npc:702} Bloodscalp Scavenger
-	["Bloodscalp Scavengers"] = "",
-	-- {quest:189} Bloodscalp Ears
-	-- plural, as words: Bloodscalp Scavengers = {npc:702} Bloodscalp Scavenger
-	["Bloodscalp Scavengers (33-34) camp right beside the scavenged supplies and drop {quest:189} cleanly without pulling the higher Berserkers deeper in Zul'Kunda."] = "",
-
-	-- Step 24: The Savage Coast: Crystal Spine Basilisks
+	-- Step 23: The Savage Coast: Crystal Spine Basilisks
 	-- {area:301} The Savage Coast
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
 	["{area:301}: Crystal Spine Basilisks"] = "",
 	-- {area:301} The Savage Coast · {area:101} Kurzen's Compound
 	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
-	["Continue west past the scavengers to the {area:301} rocks for Crystal Spine Basilisks (32-34) — stay along this western strip clear of {area:101} to the east."] = "",
+	["Continue west past the supplies to the {area:301} rocks for Crystal Spine Basilisks (32-34): stay along this western strip clear of {area:101} to the east."] = "",
 
-	-- Step 25: Zimmix Sputterspark
-	-- {npc:268992} Zimmix Sputterspark · {area:102} Ruins of Zul'Kunda · {item:277957} Primitive Key
+	-- Step 24: Zimmix Sputterspark
+	-- {npc:268992} Zimmix Sputterspark · {area:102} Ruins of Zul'Kunda · {quest:189} Bloodscalp Ears · {item:277957} Primitive Key
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
-	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. The Bloodscalp Beastmasters and Scouts (34-35) east of {npc:268992} around 26.3,13.4 carry his {item:277957}: stay along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37)."] = "",
+	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. Work the Bloodscalp Beastmasters, Mystics, and Scouts (34-35) east of {npc:268992} around 26.3,13.4 for both {quest:189} and his {item:277957}, staying along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37). The key is a low drop (~5%): if it still has not dropped once your ears are done, you can skip {npc:268992} and move on."] = "",
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
 	["Stolen Shipments, in the southern ruins"] = "",
+	-- {quest:189} Bloodscalp Ears · {npc:268992} Zimmix Sputterspark
+	["{quest:189}, alongside {npc:268992}'s key"] = "",
 	-- {item:277957} Primitive Key · {npc:268992} Zimmix Sputterspark
 	-- plural, as words: Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
 	["{item:277957}, from the Bloodscalp Beastmasters and Scouts east of {npc:268992}"] = "",
 
-	-- Step 26: Escort Zimmix Sputterspark
+	-- Step 25: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992}"] = "{npc:268992}'a eskortluk et",
 	-- {npc:268992} Zimmix Sputterspark
@@ -181,25 +176,25 @@ return {
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992} out of the ruins and keep him alive: Lozgil takes the news once he is safe."] = "{npc:268992} adlı goblini harabelerden dışarı eskort et ve hayatta tut: güvende olduğunda haberi Lozgil alıyor.",
 
-	-- Step 27: The Vile Reef
+	-- Step 26: The Vile Reef
 	-- {area:301} The Savage Coast · {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
 	["Head south from Zul'Kunda along the {area:301} and swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
 	["Underwater, outer western reef edge away from Gazban"] = "",
 
-	-- Step 28: Grom'gol
+	-- Step 27: Grom'gol
 	-- {object:3202} Grom'gol · {npc:2497} Nimboya · {npc:2519} Kin'weelay · {area:104} Vile Reef · {area:35} Booty Bay
 	["Back south-east to {object:3202} to hand in {npc:2497}'s tusks and {npc:2519}'s {area:104} tablet and clear your bags before flying south to {area:35}."] = "",
 	-- {npc:729} Sin'Dall · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and the {zone:1435} run together on the 38-40 Stranglethorn return."] = "",
 
-	-- Step 29: Fly to Booty Bay
+	-- Step 28: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "{area:35}'e uç",
 	-- {object:3202} Grom'gol
 	["{object:3202} flight master"] = "{object:3202} uçuş ustası",
 
-	-- Step 30: Booty Bay
+	-- Step 29: Booty Bay
 	-- {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:4631} Wharfmaster Lozgil
 	["{npc:2495}'s shop is in the building east of the inn; {npc:2498} is on the inn's bottom floor, {npc:2496}, {npc:737} and {npc:773} upstairs beside the flight master. {npc:4631} stands on the pier."] = "{npc:2495} adlı satıcının dükkânı hanın doğusundaki binada; {npc:2498} hanın alt katında, {npc:2496}, {npc:737} ve {npc:773} üst katta uçuş ustasının yanında. {npc:4631} iskelede duruyor.",
 	-- {npc:2498} Crank Fizzlebub
@@ -210,7 +205,7 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil · {npc:268992} Zimmix Sputterspark
 	["{npc:4631}: {npc:268992} is safe"] = "{npc:4631}: {npc:268992} güvende",
 
-	-- Step 31: Boat to Ratchet
+	-- Step 30: Boat to Ratchet
 	-- {area:392} Ratchet
 	["Boat to {area:392}"] = "",
 

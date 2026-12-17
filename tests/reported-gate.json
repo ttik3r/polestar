@@ -2290,6 +2290,10 @@
 		] },
 		"6497": { "tests": [
 			{"node": "tests/guides-reported-alliance-1-30.test.js", "test": "Ashenvale (#6497): data/places.json pins Alliance Ruuzel (1009.1) to the northern Zoram Strand islet"}
+		] },
+		"6631": { "tests": [
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_follow_up_is_handed_in_only_with_items_beyond_those_the_trip_s_turn_ins_take_6631_blackmaw_pouches" },
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_follow_up_that_hands_over_its_own_item_leaves_the_bags_one_for_the_next_6631" }
 		] }
 	},
 	"seedDrift": {

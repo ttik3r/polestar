@@ -24678,5 +24678,15 @@
 			{ "kind": "recording", "ref": "players' in-game recordings: every character below Neutral with Timbermaw Hold met the Blackmaw furbolgs at Ursolan hostile; only Neutral characters were offered Encroaching Corruption by Furze" }
 		],
 		"note": "Furze at Ursolan offers Encroaching Corruption (86799) only once the character has reached Neutral with Timbermaw Hold (#6383)."
+	},
+	"96246": {
+		"set": {
+			"objectives": [{ "type": "item", "id": 273050, "count": 5, "text": "Blackmaw Pouch" }],
+			"direct": true
+		},
+		"source": [
+			{ "kind": "eg", "ref": "EG Link live client data, build 1.60.1.71427: the server's quest record for 96246 has questType 0 and one objective, item 273050 x5" }
+		],
+		"note": "The second Blackmaw Pouches (96246, Ekkal at the Ruins of Eldarath in Azshara, after 97327) is handed in at one talk for 5 more Blackmaw Pouches and never enters the log. The merged data had no count (read as 1) and no direct flag, so Blackmaw Hold's hand-in guide had players accept it with the pouches 97327 had just taken (#6631)."
 	}
 }

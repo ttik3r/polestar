@@ -422,6 +422,24 @@ function Q.GetItemDroppers(itemID)
 	return out
 end
 
+-- Mobs whose death raises the objective's target (QUEST_RAISED_BY:
+-- Defenders of Darrowshire's spirits rise from ghouls and flayers, #4745).
+-- -> { { id, name }, ... } | nil
+function Q.GetObjectiveRaisers(questID, oi)
+	local r = questID and oi and data.quests[questID]
+	local raised = r and r[QUEST_RAISED_BY]
+	if type(raised) ~= "table" then return nil end
+	local out = {}
+	for i = 1, #raised - 1, 2 do
+		if raised[i] == oi then
+			local id = raised[i + 1]
+			local nrec = id and data.npcs[id]
+			out[#out + 1] = { id = id, name = nrec and named("Npc", id, nrec[1]) or nil }
+		end
+	end
+	return #out > 0 and out or nil
+end
+
 -- How often npc npcID drops item itemID, in percent, or nil when it is not
 -- one of the item's droppers. Makes no table: quest tooltips ask on a hover.
 function Q.GetDropChance(itemID, npcID)

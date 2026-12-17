@@ -1021,11 +1021,12 @@ local function connect(st, swim, mult, k, node, back, want, rescue)
 			table.sort(keys, function(a, b)
 				return (st.ends[a].stamp or 0) < (st.ends[b].stamp or 0)
 			end)
-			local drop = math.max(1, floor(st.endCount / 2))
+			local count = #keys
+			local drop = math.min(count, math.max(1, floor(count / 2)))
 			for i = 1, drop do
 				st.ends[keys[i]] = nil
 			end
-			st.endCount = st.endCount - drop
+			st.endCount = count - drop
 		end
 		st.ends[key] = entry
 		if added then st.endCount = st.endCount + 1 end

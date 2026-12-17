@@ -312,12 +312,18 @@ end
 local function decodeSpawns(t, first, n, heights)
 	local out = {}
 	local zs = heights and split(heights, ",")
+	local p = 0
 	for i = first, n do
-		local g, m = split(t[i], ",")
-		local map, f = tonumber(g[1]), g[2] ~= "" and g[2] or nil
-		for k = 3, m - 1, 2 do
-			local p = #out + 1
-			out[p] = { map = map, x = tonumber(g[k]) / 10, y = tonumber(g[k + 1]) / 10, f = f, z = zs and tonumber(zs[p]) or nil }
+		if t[i] and t[i] ~= "" then
+			local g, m = split(t[i], ",")
+			local map, f = tonumber(g[1]), g[2] ~= "" and g[2] or nil
+			for k = 3, m - 1, 2 do
+				p = p + 1
+				local x, y = tonumber(g[k]), tonumber(g[k + 1])
+				if map and x and y then
+					out[#out + 1] = { map = map, x = x / 10, y = y / 10, f = f, z = zs and tonumber(zs[p]) or nil }
+				end
+			end
 		end
 	end
 	return out

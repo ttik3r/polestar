@@ -428,8 +428,86 @@ local function itemClick(link)
 end
 Hooks.OnItemClick = itemClick
 
+local handleSeq = 0
+local hookedCraft = setmetatable({}, { __mode = "k" })
+local preSeq = setmetatable({}, { __mode = "k" })
+
+local function hookCraftButton(btn, label, getLink)
+	if not (btn and btn.HookScript) or hookedCraft[btn] then return end
+	hookedCraft[btn] = true
+	btn:HookScript("PreClick", function(self)
+		preSeq[self] = handleSeq
+	end)
+	btn:HookScript("OnClick", ns.Hook("hook " .. label .. " Hooks", function(self)
+		local before = preSeq[self]
+		preSeq[self] = nil
+		if before ~= nil then
+			if handleSeq ~= before then return end
+		elseif IsModifiedClick and IsModifiedClick() then
+			return
+		end
+		local ok, link = pcall(getLink, self)
+		if ok and link then itemClick(link) end
+	end))
+end
+
+local function tradeSkillIndex()
+	local f = _G.TradeSkillFrame
+	return (f and f.selectedSkill) or (GetTradeSkillSelectionIndex and GetTradeSkillSelectionIndex())
+end
+
+local function hookCraftButtons()
+	-- Blizzard TradeSkill/Craft reagent slots gate HandleModifiedItemClick on
+	-- IsModifiedClick(), which skips bare Alt+Left-Click (#4204).
+	if GetTradeSkillReagentItemLink then
+		local maxR = type(MAX_TRADE_SKILL_REAGENTS) == "number" and MAX_TRADE_SKILL_REAGENTS or 8
+		for i = 1, maxR do
+			local idx = i
+			hookCraftButton(_G["TradeSkillReagent" .. idx], "TradeSkillReagent", function(self)
+				local skill = tradeSkillIndex()
+				local id = self and self.GetID and self:GetID() or idx
+				return skill and GetTradeSkillReagentItemLink(skill, id)
+			end)
+		end
+	end
+	if GetTradeSkillItemLink then
+		hookCraftButton(_G.TradeSkillSkillIcon, "TradeSkillSkillIcon", function()
+			local skill = tradeSkillIndex()
+			return skill and GetTradeSkillItemLink(skill)
+		end)
+	end
+	if GetCraftReagentItemLink then
+		local maxC = type(MAX_CRAFT_REAGENTS) == "number" and MAX_CRAFT_REAGENTS or 8
+		for i = 1, maxC do
+			local idx = i
+			hookCraftButton(_G["CraftReagent" .. idx], "CraftReagent", function(self)
+				local sel = GetCraftSelectionIndex and GetCraftSelectionIndex()
+				local id = self and self.GetID and self:GetID() or idx
+				return sel and GetCraftReagentItemLink(sel, id)
+			end)
+		end
+	end
+	if GetCraftItemLink then
+		hookCraftButton(_G.CraftIcon, "CraftIcon", function()
+			local sel = GetCraftSelectionIndex and GetCraftSelectionIndex()
+			return sel and GetCraftItemLink(sel)
+		end)
+	end
+end
+
 installers.click = function()
 	if type(HandleModifiedItemClick) == "function" and hooksecurefunc then
-		hooksecurefunc("HandleModifiedItemClick", ns.Hook("hook HandleModifiedItemClick Hooks", itemClick))
+		hooksecurefunc("HandleModifiedItemClick", ns.Hook("hook HandleModifiedItemClick Hooks", function(link)
+			handleSeq = handleSeq + 1
+			itemClick(link)
+		end))
+	end
+	hookCraftButtons()
+	if ns.RegisterEvent then
+		ns.RegisterEvent("ADDON_LOADED", function(_, name)
+			if name == "Blizzard_TradeSkillUI" or name == "Blizzard_CraftUI" then
+				hookCraftButtons()
+			end
+		end)
 	end
 end

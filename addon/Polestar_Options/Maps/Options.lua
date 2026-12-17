@@ -95,6 +95,7 @@ register({
 			help = L["Clears this character's recorded flight durations; estimates are used until they are flown again."],
 			onClick = function()
 				ns.CharState().flightTimes = {}
+				ns.CharState().flightScale = nil
 				ns.Print(L["Learned flight times cleared."])
 			end },
 	},

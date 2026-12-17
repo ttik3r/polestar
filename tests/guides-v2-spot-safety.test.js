@@ -203,15 +203,18 @@ test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Sea
 	assertOnlySpots(spitter, [[61.18, 57.25], [60.99, 66.39], [53.97, 61.45], [53.24, 55.43]], 'Horde 6461.2');
 	assertNearSource(spitter, { npcIds: [4007], maxYd: 10 }, 'Horde 6461.2');
 
-	// Horde 581.1 Bloodscalp Tusks, 635 Pendant of Myzrael AFTER 581, 189 Scavengers immediately after Supplies and before 605 Basilisks
+	// Horde 581.1 Bloodscalp Tusks, 635 Pendant of Myzrael AFTER 581, 189 Ears overlapped with 97329 Zimmix key on the safe eastern Zul'Kunda rim
 	const hStv = compileGuide('forever/horde/30-40/03-stranglethorn-vale.guide');
 	const tusk = goalsOf(hStv, (gl) => gl.t === 'collect' && gl.quest === 581)[0];
 	const pendant = goalsOf(hStv, (gl) => gl.t === 'accept' && gl.quest === 635)[0];
 	const supplies = goalsOf(hStv, (gl) => gl.t === 'accept' && gl.quest === 97328)[0];
 	const ears = goalsOf(hStv, (gl) => gl.t === 'collect' && gl.quest === 189)[0];
+	const zimmixKey = goalsOf(hStv, (gl) => gl.t === 'collect' && gl.quest === 97329)[0];
 	const shard = goalsOf(hStv, (gl) => gl.t === 'collect' && gl.quest === 605)[0];
 	assert.ok(tusk.si < pendant.si, 'Horde STV: Pendant of Myzrael (635) offered after Bloodscalp hunt (581)');
-	assert.ok(supplies.si < ears.si && ears.si < shard.si, 'Horde STV: Bloodscalp Scavengers (189) runs immediately after Supplies (97328) and before Basilisks (605)');
+	assert.ok(supplies.si < shard.si && shard.si < ears.si, 'Horde STV: Supplies (97328) and Basilisks (605) run before Zul\'Kunda Ears/Zimmix step');
+	assert.equal(ears.si, zimmixKey.si, 'Horde STV: Bloodscalp Ears (189) overlaps on the same Zul\'Kunda step as Where\'s the Key? (97329)');
+	assert.equal(ears.goal.npc, 699, 'Horde STV: Bloodscalp Ears (189) targets safe rim Beastmasters (699), clear of Berserkers/Headhunters');
 	assertOnlySpots(tusk.goal, [[25.56, 13.21], [26.31, 11.32], [29.82, 19.1]], 'Horde 581.1');
 	assertNearSource(tusk.goal, { itemId: 3901, maxYd: 10 }, 'Horde 581.1');
 	assertOnlySpots(shard.goal, [[23.71, 16.98], [24.52, 16.84], [25.11, 17.68], [27.09, 18.55]], 'Horde 605.1');

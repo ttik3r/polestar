@@ -494,6 +494,7 @@ end
 ---------------------------------------------------------------------------
 
 function Compat.IsQuestCompleted(questID)
+	if type(questID) ~= "number" then return false end
 	if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
 		return C_QuestLog.IsQuestFlaggedCompleted(questID) and true or false
 	end
@@ -501,6 +502,7 @@ function Compat.IsQuestCompleted(questID)
 end
 
 function Compat.IsOnQuest(questID)
+	if type(questID) ~= "number" then return false end
 	if C_QuestLog and C_QuestLog.IsOnQuest then
 		return C_QuestLog.IsOnQuest(questID) and true or false
 	end
@@ -517,6 +519,7 @@ end
 -- with no lines (talk to someone, deliver an item) has only the flag.
 local COUNTED = { item = true, monster = true }
 function Compat.IsQuestReadyForTurnIn(questID)
+	if type(questID) ~= "number" then return false end
 	if not (C_QuestLog and C_QuestLog.IsOnQuest and C_QuestLog.IsOnQuest(questID)) then return false end
 	if not ((C_QuestLog.ReadyForTurnIn and C_QuestLog.ReadyForTurnIn(questID))
 		or (C_QuestLog.IsComplete and C_QuestLog.IsComplete(questID))) then return false end
@@ -532,6 +535,7 @@ end
 -- an event's NPC killed): C_QuestLog.IsFailed, which Forever's client answers
 -- (the Recorder's `fail` events come from it). False without the API.
 function Compat.IsQuestFailed(questID)
+	if type(questID) ~= "number" then return false end
 	local QL = C_QuestLog
 	if not (QL and QL.IsFailed and QL.IsOnQuest and QL.IsOnQuest(questID)) then return false end
 	return QL.IsFailed(questID) and true or false
@@ -573,6 +577,7 @@ local function placeholderText(text)
 	return hit
 end
 function Compat.GetQuestObjectives(questID)
+	if type(questID) ~= "number" then return nil end
 	if not (C_QuestLog and C_QuestLog.GetQuestObjectives) then return nil end
 	local now, moment = GetTime and GetTime(), ns.Moment and ns.Moment()
 	local memo = now ~= nil and moment ~= nil and questID ~= nil
@@ -628,6 +633,7 @@ function Compat.ObjectiveLabel(text, keepSlain)
 end
 
 function Compat.GetQuestTitle(questID)
+	if type(questID) ~= "number" then return nil end
 	if C_QuestLog and C_QuestLog.GetTitleForQuestID then
 		local t = C_QuestLog.GetTitleForQuestID(questID)
 		if t and t ~= "" then return t end

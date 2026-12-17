@@ -1426,3 +1426,21 @@ emit(out)
 	assert_eq!((o["8870"]["kind"].clone(), o["8870"]["logArea"].clone()), (json!("event"), json!(false)), "filed under the Lunar Festival sort");
 	assert_eq!(o["176"]["kind"], "solo", "nothing marks it: solo");
 }
+
+// #6428: malformed or trailing non-numeric spawn tokens passed to decodeSpawns must not throw on nil / 10.
+#[test]
+fn decode_spawns_skips_non_numeric_coordinates_without_nil_arithmetic_error() {
+	let out = run(
+		r#"
+Polestar.Codex.Register("meta", { version = "1" })
+Polestar.Codex.Register("npc", "\n99901\t\tMalformed Spawn NPC\n", "\n99901\t10;11;H;;;;;1413,,500,bad,520,640;unknown,tag,foo,bar\n")
+local r = Polestar.Codex.Npc(99901)
+emit({ count = r and #r.spawns or -1, x = r and r.spawns[1] and r.spawns[1].x, y = r and r.spawns[1] and r.spawns[1].y })
+"#,
+		"",
+		None,
+	);
+	assert_eq!(out[0]["count"], 1, "valid pair decoded while malformed pairs are skipped: {}", out[0]);
+	assert_eq!(out[0]["x"], 52.0);
+	assert_eq!(out[0]["y"], 64.0);
+}

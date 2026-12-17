@@ -299,3 +299,108 @@ fn the_shipped_azshara_guide_compiles_zorbins_hand_ins_as_repeatable() {
 	seen.sort_unstable();
 	assert_eq!(seen, vec![(7725, true, false), (7726, true, false), (7738, true, false)]);
 }
+
+// Reputation grind steps (Wintersaber Trainers: Frostsaber Provisions 4970) repeat an optional
+// repeatable quest on the same step until the rep target is met. Turning it in on step 3 or on
+// step 4 must not leave the quest's accept, objectives or turn-in stuck as finished on later rounds.
+#[test]
+fn repeatable_reputation_quest_resets_when_reaccepted_and_does_not_latch_optional_grind_rounds() {
+	let guide = r#"
+	Polestar.RegisterGuide({ id = "test/frostsaber", pack = "test", title = "Wintersaber", minLevel = 58, maxLevel = 60, steps = {
+		{ title = "Rivern Frostwind", goals = {
+			{ t = "accept", quest = 4970, title = "Frostsaber Provisions", npc = 10618, npcName = "Rivern Frostwind", map = 1444, x = 44.8, y = 43.4 },
+		} },
+		{ title = "Meat", goals = {
+			{ t = "collect", quest = 4970, title = "Frostsaber Provisions", item = 12622, itemName = "Shardtooth Meat", count = 5, oi = 1, map = 1444, x = 44.3, y = 46.6 },
+			{ t = "collect", quest = 4970, title = "Frostsaber Provisions", item = 12623, itemName = "Chillwind Meat", count = 5, oi = 2, map = 1444, x = 44.3, y = 46.6 },
+		} },
+		{ title = "Back to Rivern", goals = {
+			{ t = "turnin", quest = 4970, title = "Frostsaber Provisions", npc = 10618, npcName = "Rivern Frostwind", map = 1444, x = 44.8, y = 43.4, repeatable = true },
+		} },
+		{ title = "Neutral to Friendly", goals = {
+			{ t = "accept", quest = 4970, title = "Frostsaber Provisions", npc = 10618, npcName = "Rivern Frostwind", map = 1444, x = 44.8, y = 43.4, optional = true },
+			{ t = "collect", quest = 4970, title = "Frostsaber Provisions", item = 12622, itemName = "Shardtooth Meat", count = 5, oi = 1, map = 1444, x = 44.3, y = 46.6, optional = true },
+			{ t = "collect", quest = 4970, title = "Frostsaber Provisions", item = 12623, itemName = "Chillwind Meat", count = 5, oi = 2, map = 1444, x = 44.3, y = 46.6, optional = true },
+			{ t = "turnin", quest = 4970, title = "Frostsaber Provisions", npc = 10618, npcName = "Rivern Frostwind", map = 1444, x = 44.8, y = 43.4, optional = true, repeatable = true },
+			{ t = "rep", faction = 589, factionName = "Wintersaber Trainers", standing = 5 },
+		} },
+	} })
+	"#;
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}w.titles[4970] = \"Frostsaber Provisions\"\nw.repeatable[4970] = true\nw.level = 60\n"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), r#"PolestarCharDB = { schema = 1, guide = "test/frostsaber" }"#.to_string())],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			guide,
+			HELPERS,
+			"stub.login()",
+			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
+			r#"
+			local w = stub.world
+			local function s4()
+				local v = E.GetStepView(4)
+				local gs = {}
+				for i, g in ipairs(v.goals) do gs[i] = { status = g.status, cur = g.cur or 0, max = g.max or 0 } end
+				return { live = E.GetLiveStep(), goals = gs }
+			end
+			-- Round 1: steps 1-3
+			w.accept(4970, { { type = "item", required = 5 }, { type = "item", required = 5 } }); flush()
+			w.finish(4970); flush()
+			w.turnIn(4970); flush()
+			local afterStep3 = s4()
+
+			-- Round 2: re-accept on step 4 (0/5 meat)
+			w.accept(4970, { { type = "item", required = 5 }, { type = "item", required = 5 } }); flush()
+			local round2Accepted = s4()
+
+			-- Finish and turn in round 2 on step 4
+			w.finish(4970); flush()
+			w.turnIn(4970); flush()
+			local afterRound2 = s4()
+			local latchedAfterRound2 = PolestarCharDB.manual["test/frostsaber"] and PolestarCharDB.manual["test/frostsaber"]["4:4"] or false
+
+			-- Round 3: re-accept again, also simulating a stale latch saved from before the fix
+			PolestarCharDB.manual["test/frostsaber"]["4:4"] = true
+			w.accept(4970, { { type = "item", required = 5 }, { type = "item", required = 5 } }); flush()
+			local round3Accepted = s4()
+			local staleCleared = not (PolestarCharDB.manual["test/frostsaber"] and PolestarCharDB.manual["test/frostsaber"]["4:4"])
+
+			emit({
+				afterStep3 = afterStep3,
+				round2Accepted = round2Accepted,
+				afterRound2 = afterRound2,
+				latchedAfterRound2 = latchedAfterRound2,
+				round3Accepted = round3Accepted,
+				staleCleared = staleCleared,
+			})
+			"#,
+		]
+		.join("\n"),
+		..Default::default()
+	})
+	.remove(0);
+
+	assert_eq!(out["afterStep3"]["live"], 4, "advanced to grind step 4: {out}");
+	assert_ne!(out["afterStep3"]["goals"][0]["status"], "done", "step 4 accept stays open after step 3 turn-in: {out}");
+	assert_ne!(out["afterStep3"]["goals"][1]["status"], "done", "step 4 collect 1 stays open after step 3 turn-in: {out}");
+	assert_ne!(out["afterStep3"]["goals"][2]["status"], "done", "step 4 collect 2 stays open after step 3 turn-in: {out}");
+
+	assert_eq!(out["round2Accepted"]["goals"][0]["status"], "done", "round 2 accept is done once in log: {out}");
+	assert_ne!(out["round2Accepted"]["goals"][1]["status"], "done", "round 2 collect 1 tracks from 0/5: {out}");
+	assert_eq!(out["round2Accepted"]["goals"][1]["cur"], 0, "round 2 collect 1 starts at 0: {out}");
+	assert_ne!(out["round2Accepted"]["goals"][2]["status"], "done", "round 2 collect 2 tracks from 0/5: {out}");
+	assert_ne!(out["round2Accepted"]["goals"][3]["status"], "done", "round 2 turn-in waits until ready: {out}");
+
+	assert_eq!(out["latchedAfterRound2"], false, "optional repeatable grind turn-in is not permanently latched: {out}");
+	assert_ne!(out["afterRound2"]["goals"][0]["status"], "done", "step 4 accept reopens after turning in round 2: {out}");
+	assert_ne!(out["afterRound2"]["goals"][1]["status"], "done", "step 4 collect 1 reopens after turning in round 2: {out}");
+	assert_ne!(out["afterRound2"]["goals"][3]["status"], "done", "step 4 turn-in reopens after turning in round 2: {out}");
+
+	assert_eq!(out["staleCleared"], true, "re-accepting clears any stale optional repeatable latch from an older save: {out}");
+	assert_eq!(out["round3Accepted"]["goals"][0]["status"], "done", "round 3 accept is done once in log: {out}");
+	assert_ne!(out["round3Accepted"]["goals"][1]["status"], "done", "round 3 collect 1 tracks from 0/5: {out}");
+	assert_ne!(out["round3Accepted"]["goals"][3]["status"], "done", "round 3 turn-in is not stuck done: {out}");
+}

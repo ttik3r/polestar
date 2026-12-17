@@ -861,3 +861,39 @@ fn a_held_unready_turn_in_lets_ready_goals_go_first_ignores_look_ahead_and_recov
 	);
 	assert_eq!(unplaced, json!({ "live": 6, "wp": "none", "pin": "open" }), "unplaced prior work holds with no arrow: {unplaced}");
 }
+
+// #6572 (The Thirsty Goblin -> In Good Taste): when a step has a held unready turn-in followed by chained follow-up
+// quests (`pre = { 7 }`, then its turn-in and next accept), those follow-ups must also stay held so the arrow
+// redirects back to the open prior work instead of pointing at the NPC for the follow-up accept.
+#[test]
+fn a_follow_up_chained_behind_a_held_turn_in_stays_held_until_the_prior_work_finishes_6572() {
+	let chained_route = ROUTE.replace(
+		r#"{ t = "level", level = 4 },"#,
+		r#"{ t = "accept", quest = 15, title = "Investigate Echo Ridge", npc = 197, npcName = "Marshal McBride", pre = { 7 }, map = 1429, x = 48.9, y = 41.6 },
+			{ t = "turnin", quest = 15, title = "Investigate Echo Ridge", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+			{ t = "accept", quest = 21, title = "Skirmish at Echo Ridge", npc = 197, npcName = "Marshal McBride", pre = { 15 }, map = 1429, x = 48.9, y = 41.6 },"#,
+	);
+	let out = run(
+		&chained_route,
+		"w.complete({ 783 }); w.onQuest(7, { { required = 10, fulfilled = 4 } })",
+		Some(r#"PolestarCharDB = { schema = 1, tabs = { "test/route" }, activeTab = 1, manual = { ["test/route"] = { ["3:2"] = true, ["4:1"] = true } } }"#),
+		r#"
+			local function wp()
+				local x = E.GetWaypoint()
+				return x and (x.stepIndex .. ":" .. x.goalIndex) or "none"
+			end
+			local v1 = E.GetStepView(6)
+			local held = { E.GetLiveStep(), wp(), v1.current or false }
+			stub.world.progress(7, 1, 10); flush()
+			local v2 = E.GetStepView(6)
+			local ready = { E.GetLiveStep(), wp(), v2.current or false }
+			stub.world.turnIn(7); flush()
+			local v3 = E.GetStepView(6)
+			local next_accept = { E.GetLiveStep(), wp(), v3.current or false }
+			emit({ held = held, ready = ready, next = next_accept })
+		"#,
+	);
+	assert_eq!(out["held"], json!([6, "3:2", false]), "chained follow-ups stay held and arrow redirects to open prior work: {out}");
+	assert_eq!(out["ready"], json!([6, "6:1", 1]), "once objectives complete, the turn-in leads: {out}");
+	assert_eq!(out["next"], json!([6, "6:2", 2]), "after turning in, the chained follow-up accept leads: {out}");
+}
