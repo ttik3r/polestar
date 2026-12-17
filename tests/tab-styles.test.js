@@ -800,3 +800,40 @@ emit({ val = val, hasChoice = hasChoice, def = Polestar.GetDefault("guideWindow.
 	assert.equal(out.hasChoice, true, 'Dropdown value must exist in choices() so raw internal key is never shown');
 	assert.equal(out.edgeVal, 'edge', 'Explicit non-default style is still preserved');
 });
+
+test('Lanterns active pill tabs match tab height and hide stacked edge box rim (#6456)', () => {
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\)[\s\S]*$/, `
+Polestar.Set("ui.skin", "lanterns")
+local function inspect(b)
+	local caps, capRims, boxRims, capWidths = 0, 0, 0, {}
+	for _, r in ipairs({ b:GetRegions() }) do
+		if r:GetObjectType() == "Texture" and r:IsShown() then
+			local tex = tostring(r:GetTexture() or "")
+			if tex:find("cap%-rim") then
+				capRims = capRims + 1
+				capWidths[#capWidths + 1] = r:GetWidth()
+			elseif tex:find("cap$") then
+				caps = caps + 1
+				capWidths[#capWidths + 1] = r:GetWidth()
+			elseif tex:find("corner%-rim") then
+				boxRims = boxRims + 1
+			end
+		end
+	end
+	return { h = b:GetHeight(), caps = caps, capRims = capRims, boxRims = boxRims, capWidths = capWidths }
+end
+Polestar.Set("guideWindow.tabStyle", "edge"); draw(); draw()
+local edge = inspect(GF.TabStyleFrames().edge.tabs[1])
+Polestar.Set("guideWindow.tabStyle", "strip"); draw(); draw()
+local strip = inspect(GF.TabStyleFrames().side.tabs[1])
+emit({ edge = edge, strip = strip, skin = Polestar.Theme.SkinId() })`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script }).emitted;
+	assert.equal(out.skin, 'lanterns');
+	assert.equal(out.edge.caps, 2, 'active edge tab draws both pill fill caps');
+	assert.equal(out.edge.capRims, 2, 'active edge tab draws both pill rim caps');
+	assert.equal(out.edge.boxRims, 0, 'active edge tab hides roundFrame corner-rim so rims never stack');
+	assert.deepEqual(out.edge.capWidths, [12.5, 12.5, 12.5, 12.5], 'edge pill cap width tracks 25/2 instead of 10');
+	assert.equal(out.strip.caps, 2);
+	assert.equal(out.strip.capRims, 2);
+	assert.deepEqual(out.strip.capWidths, [15, 15, 15, 15], 'strip pill cap width tracks floor(30/2)');
+});

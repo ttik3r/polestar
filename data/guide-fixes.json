@@ -24597,6 +24597,42 @@
 			"issue": 3996
 		},
 		{
+			"id": "6695-kromgrul-both-cave-mouths",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/04-azshara" },
+			"tip": "Krom'Grul (54) walks the caves and mine tunnels of Dreadmaul Rock, not the hill above them: enter through the north-east cave mouth (82.7, 38.9) or the south-west mouth (75.5, 48.0), which lead into the same tunnels. If he isn't home, clear the ogres around the entrances until he comes back.",
+			"note": "#6695: Dreadmaul Rock has both a north-east cave mouth (82.7, 38.9) and a south-west cave mouth (75.5, 48.0) leading into the same tunnels where Krom'Grul patrols.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#6695: south-west Dreadmaul Rock cave mouth at 75.5,48.0 also reaches Krom'Grul's tunnels" },
+				{ "kind": "recording", "ref": "players' recordings to 2026-12-02: Krom'Grul killed by 41 people inside the caves, at 75-78,38-50" }
+			],
+			"issue": 6695
+		},
+		{
+			"id": "6725-skulk-rock-cave-crates",
+			"faction": "Horde",
+			"at": { "quest": 77, "goal": "objective", "objective": 1, "guide": "forever/horde/40-50/05-the-hinterlands" },
+			"tip": "The crates of Hinterlands Honey Ripple lie around the abandoned Horde camp at Skulk Rock and inside the cave behind it, among the oozes.",
+			"note": "#6725: Horde Supply Crates (object 142151) spawn both around the camp and inside the Skulk Rock cave (6 spawns at z 97.7-126.8 in the game's world data).",
+			"source": [
+				{ "kind": "tdb", "ref": "object 142151 (Horde Supply Crate) has 6 spawns inside the Skulk Rock cave (z 97.7-126.8) in addition to the camp outside" },
+				{ "kind": "in-game-check", "ref": "#6725 (bron): reporter found crates inside the cave at Skulk Rock" }
+			],
+			"issue": 6725
+		},
+		{
+			"id": "6719-long-elegant-feather-gryphons",
+			"faction": "Horde",
+			"at": { "quest": 3123, "goal": "objective", "objective": 1, "guide": "forever/horde/40-50/05-the-hinterlands" },
+			"tip": "Careful: Stealthed wolves and griffons roam the Valorwind Lake area. Long Elegant Feathers drop from Razorbeak Gryphons, Trained Razorbeaks and Razorbeak Skylords (ignore the feathers on the ground) — gather 10 now for Otho's next quest at Revantusk Village.",
+			"note": "#6719: pre-collecting tradable Long Elegant Feather (4589) before accepting Another Message to the Wildhammer (7842) saves a return trip, and naming the gryphons avoids confusion with ground-object feathers.",
+			"source": [
+				{ "kind": "questie", "ref": "item 4589 (Long Elegant Feather) drops from Razorbeak Skylord (2659), Razorbeak Gryphon (2658), and Trained Razorbeak (2657) before accepting quest 7842" },
+				{ "kind": "in-game-check", "ref": "#6719: reporter tried clicking ground feathers because the step line did not name gryphons" }
+			],
+			"issue": 6719
+		},
+		{
 			"id": "4712-sylessa-upstairs-accept",
 			"faction": "Alliance",
 			"at": { "quest": 98208, "goal": "accept", "guide": "forever/alliance/06-wetlands" },
@@ -24851,6 +24887,186 @@
 				}
 			],
 			"issue": 6375
+		},
+		{
+			"id": "6561-felwood-ekkal-report-split",
+			"faction": "Horde",
+			"at": {
+				"quest": 86752,
+				"goal": "accept",
+				"guide": "forever/horde/50-60/02-felwood"
+			},
+			"split": {
+				"title": "Ekkal: Report to Rageroar"
+			},
+			"note": "#6561: Ekkal's step bundles The Legashi Threat (86746) turn-in with picking up Report to Rageroar (86752), which requires Neutral with Timbermaw Hold; splitting 86752 out lets the next record gate only the Neutral follow-up without hiding the Ekkal hand-in.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86752 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6561: Ekkal would not offer Report to Rageroar below Neutral"
+				}
+			],
+			"issue": 6561
+		},
+		{
+			"id": "6561-felwood-ekkal-report-neutral",
+			"faction": "Horde",
+			"at": {
+				"quest": 86752,
+				"goal": "accept",
+				"guide": "forever/horde/50-60/02-felwood"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#6561: Report to Rageroar (86752) requires Neutral with Timbermaw Hold; gate Ekkal's split accept step so Unfriendly or Hostile characters skip straight past Ursolan.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86752 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6561: Ekkal would not offer Report to Rageroar below Neutral"
+				}
+			],
+			"issue": 6561
+		},
+		{
+			"id": "6564-felwood-ursolan-neutral",
+			"faction": "Horde",
+			"at": {
+				"quest": 86799,
+				"goal": "accept",
+				"guide": "forever/horde/50-60/02-felwood"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#6564: Encroaching Corruption (86799) at Furze in Ursolan requires Neutral with Timbermaw Hold; gate the Ursolan step so Unfriendly or Hostile characters do not ride into hostile Blackmaw furbolgs.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86799 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6564: Furze could not be spoken to below Neutral"
+				}
+			],
+			"issue": 6564
+		},
+		{
+			"id": "6564-felwood-graal-neutral",
+			"faction": "Horde",
+			"at": {
+				"quest": 86796,
+				"goal": "accept",
+				"guide": "forever/horde/50-60/02-felwood"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#6564: Later, Satyr (86796) at Graal hands in to Korsa and requires Neutral with Timbermaw Hold; match the Timbermaw Hold reputation guide gate.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86796 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6564: Blackmaw furbolgs at Ursolan and Korsa require Neutral"
+				}
+			],
+			"issue": 6564
+		},
+		{
+			"id": "6561-winterspring-ekkal-report-split",
+			"faction": "Alliance",
+			"at": {
+				"quest": 86752,
+				"goal": "accept",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"split": {
+				"title": "Ekkal: Report to Rageroar"
+			},
+			"note": "#6561: Ekkal's step turns in The Legashi Threat (86746) before picking up Report to Rageroar (86752), which requires Neutral with Timbermaw Hold; split 86752 so the next record gates only the Neutral follow-up.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86752 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6561: Ekkal would not offer Report to Rageroar below Neutral"
+				}
+			],
+			"issue": 6561
+		},
+		{
+			"id": "6561-winterspring-ekkal-report-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 86752,
+				"goal": "accept",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#6561: Report to Rageroar (86752) requires Neutral with Timbermaw Hold; gate Ekkal's split accept step on Alliance Winterspring as well.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86752 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6561: Ekkal would not offer Report to Rageroar below Neutral"
+				}
+			],
+			"issue": 6561
+		},
+		{
+			"id": "6564-winterspring-ursolan-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 86799,
+				"goal": "accept",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#6564: Encroaching Corruption (86799) at Furze in Ursolan requires Neutral with Timbermaw Hold; gate the Ursolan step on Alliance Winterspring as well.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86799 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6564: Furze could not be spoken to below Neutral"
+				}
+			],
+			"issue": 6564
+		},
+		{
+			"id": "6564-winterspring-graal-neutral",
+			"faction": "Alliance",
+			"at": {
+				"quest": 86796,
+				"goal": "accept",
+				"guide": "forever/alliance/50-60/03-winterspring"
+			},
+			"when": "rep \"Timbermaw Hold\" Neutral",
+			"note": "#6564: Later, Satyr (86796) at Graal hands in to Korsa and requires Neutral with Timbermaw Hold; gate it on Alliance Winterspring too.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "forever-db/corrections/quests.json 86796 minRep faction 576 value 0 (Neutral)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6564: Blackmaw furbolgs at Ursolan and Korsa require Neutral"
+				}
+			],
+			"issue": 6564
 		},
 		{
 			"id": "6585-call-of-fire-1525-complete",

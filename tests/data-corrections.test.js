@@ -1533,6 +1533,25 @@ test('A Wee Bit O\' Necromancy (84330) chains from Oi! (84318) and explains spaw
 	assert.deepEqual(corrections.quests[84330].set.preAny, [84319]);
 });
 
+// #6724: Orthas's Paladin chain continues from A Wee Bit O' Necromancy (84330) into Send Me On Me Way (84414) and
+// A Thane's Gratitude (84332), and uses Orthas' Favorite Gold Tooth (227687) to summon Orthas across 84318/84319/84330.
+test("Orthas's Paladin chain links 84414 and 84332 to 84318 and records Gold Tooth summons (#6724)", () => {
+	assert.deepEqual(corrections.quests[84414].set.preAny, [84330]);
+	assert.equal(corrections.quests[84414].set.classes, 2);
+	assert.deepEqual(corrections.quests[84332].set.preAny, [84414]);
+	assert.equal(corrections.quests[84332].set.classes, 2);
+	const mp = require('../data/mechanics-public.json').quests;
+	for (const qid of [84318, 84319, 84330]) {
+		assert.ok(
+			mp[qid].params.some((p) => p.kind === 'summon-by-item' && p.item === 227687 && p.npc === 228619),
+			`quest ${qid} declares Orthas' Favorite Gold Tooth (227687) summon`
+		);
+	}
+	assert.ok(mp[84318].steps.some((s) => s.action === 'use-item' && s.item === 227687));
+	assert.ok(mp[84319].steps.some((s) => s.action === 'use-item' && s.item === 227687));
+	assert.ok(mp[84414].steps.some((s) => s.action === 'interact' && s.target.id === 462236));
+});
+
 // #5567 (Traxinder; #5668, #5835, #6209, #6341): Centaur Pariah (13717) patrols the road south of Mannoroc Coven in
 // southern Desolace (around 42,84 to 52,87, spawn 50.4,86.6, median 46.7,86.7); players arriving at one end think he
 // is missing, so The Pariah's Instructions (7067) carries an accept patrol note on his step.

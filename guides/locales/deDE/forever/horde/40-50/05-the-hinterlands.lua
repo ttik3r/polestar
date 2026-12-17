@@ -227,11 +227,13 @@ return {
 
 	-- Step 45: Skulk Rock
 	-- {item:8684} Hinterlands Honey Ripple · {area:351} Skulk Rock
-	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "Die Kisten mit {item:8684} liegen um das verlassene Hordelager am {area:351}, zwischen den Schlammen.",
+	-- was: ["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "Die Kisten mit {item:8684} liegen um das verlassene Hordelager am {area:351}, zwischen den Schlammen."
+	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351} and inside the cave behind it, among the oozes."] = "",
 
 	-- Step 46: Wildkin Muisek
-	-- {area:1883} Valorwind Lake
-	["Careful: Stealthed wolves and griffons roam the {area:1883} area."] = "Vorsicht: Getarnte Wölfe und Greifen streifen durch die Gegend von {area:1883}.",
+	-- {area:1883} Valorwind Lake · {npc:14738} Otho Moji'ko · {area:3317} Revantusk Village
+	-- plural, as words: Long Elegant Feathers = {item:4589} Long Elegant Feather · Razorbeak Gryphons = {npc:2658} Razorbeak Gryphon · Trained Razorbeaks = {npc:2657} Trained Razorbeak · Razorbeak Skylords = {npc:2659} Razorbeak Skylord
+	["Careful: Stealthed wolves and griffons roam the {area:1883} area. Long Elegant Feathers drop from Razorbeak Gryphons, Trained Razorbeaks and Razorbeak Skylords (ignore the feathers on the ground) — gather 10 now for {npc:14738}'s next quest at {area:3317}."] = "",
 
 	-- Step 47: Agol'watha: finish Vilebranch trolls
 	-- {area:1884} Agol'watha
@@ -445,6 +447,7 @@ return {
 	["Use the {item:3912} on Yenniku"] = "Benutze das {item:3912} auf Yenniku",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Careful: Stealthed wolves and griffons roam the {area:1883} area."] = "Vorsicht: Getarnte Wölfe und Greifen streifen durch die Gegend von {area:1883}.",
 	-- ["East of the road the Ashmane boars and Grunters root on the slopes beside the Redstone basilisks. Stay away from the level 52 Helboars further south."] = "Östlich der Straße wühlen Aschmähneneber und Suhlamane an den Hängen neben den Rotsteinbasilisken. Halte dich von den Höllenebern der Stufe 52 weiter südlich fern.",
 	-- ["Fly to the {area:1497}"] = "Flieg nach {area:1497}",
 	-- ["Fly to {area:75}"] = "Flieg nach {area:75}",
@@ -482,6 +485,7 @@ return {
 	-- ["The big turtles crawl along the beaches north of the village. {npc:2491}'s port bottles lie on these beaches too, but his quest is not on this route. A snapjaw can drop OOX-09/HL's distress beacon, rarely: keep it."] = "Die großen Schildkröten kriechen über die Strände nördlich des Dorfs. Die Portweinflaschen von {npc:2491} liegen auch an diesen Stränden, aber seine Quest ist nicht auf dieser Route. Ein Schnappkiefer kann selten das Notsignal von OOX-09/HL fallen lassen: Behalte es.",
 	-- ["The bloodmages"] = "Die Blutmagier",
 	-- ["The central hills"] = "Die zentralen Hügel",
+	-- ["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "Die Kisten mit {item:8684} liegen um das verlassene Hordelager am {area:351}, zwischen den Schlammen.",
 	-- ["The eastern slopes"] = "Die östlichen Hänge",
 	-- ["The five quests share the same parts: gather them all in one sweep. West of the road the {npc:5982} vultures, Starving Snickerfangs, Scorpok Stingers and Deatheye basilisks share the hills."] = "Die fünf Quests teilen sich dieselben Teile: Sammle alle auf einem Durchgang. Westlich der Straße teilen sich {npc:5982}-Geier, Verhungernde Kicherfänge, Skorpokstecher und Todesaugen-Basilisken die Hügel.",
 	-- ["The five quests share the same parts: gather them all in one sweep. West of the road the {npc:5982} vultures, Starving Snickerfangs, Scorpok Stingers and Deatheye basilisks share the hills.\nEast of the road the Ashmane boars and Grunters root on the slopes beside the Redstone basilisks. Stay away from the level 52 Helboars further south.\nCareful: Scorpok Stingers (50-51) use {spell:5416}; {npc:8301} adds Knockdown. Pull the Stingers one at a time."] = "Die fünf Quests brauchen dieselben Teile: Sammle sie alle in einem Durchgang. Westlich der Straße teilen sich {npc:5982}-Geier, Verhungernde Kicherfänge, Skorpokstecher und Todesaugen-Basilisken die Hügel.\nÖstlich der Straße wühlen die Aschenmähnen-Eber und Grunzer an den Hängen neben den Rotstein-Basilisken. Halte dich von den Höllenebern der Stufe 52 weiter südlich fern.\nVorsicht: Skorpokstecher (50-51) benutzen {spell:5416}; {npc:8301} setzt zusätzlich Niederschlagen ein. Zieh die Stecher einzeln.",

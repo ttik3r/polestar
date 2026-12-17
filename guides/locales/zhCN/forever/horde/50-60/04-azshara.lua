@@ -300,7 +300,7 @@ return {
 
 	-- Step 62: Krom'Grul
 	-- {quest:3822} Krom'Grul · {quest:3821} Dreadmaul Rock
-	["{quest:3822} (54) walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}（54级）在{quest:3821}的洞穴和矿道里来回走动，别在上面的山坡上找。从北侧洞口进去。如果没见到他，就先清掉各个洞口附近的食人魔，等他回来。",
+	["{quest:3822} (54) walks the caves and mine tunnels of {quest:3821}, not the hill above them: enter through the north-east cave mouth (82.7, 38.9) or the south-west mouth (75.5, 48.0), which lead into the same tunnels. If he isn't home, clear the ogres around the entrances until he comes back."] = "",
 	-- {quest:3821} Dreadmaul Rock
 	["{quest:3821} cave"] = "{quest:3821}洞穴",
 
@@ -637,6 +637,7 @@ return {
 	-- ["{npc:8587}: the tome goes to {npc:3326} in {zone:1454}"] = "{npc:8587}：宝典要交给{zone:1454}的{npc:3326}",
 	-- ["{npc:8659}, the {object:172960}"] = "{npc:8659}，在{object:172960}",
 	-- ["{npc:9462} (55-56) stands just north of {area:1762} outside the tunnel."] = "{npc:9462}（55-56级）在隧道外，就站在{area:1762}北边不远处。",
+	-- ["{quest:3822} (54) walks the caves and mine tunnels of {quest:3821}, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back."] = "{quest:3822}（54级）在{quest:3821}的洞穴和矿道里来回走动，别在上面的山坡上找。从北侧洞口进去。如果没见到他，就先清掉各个洞口附近的食人魔，等他回来。",
 	-- ["{quest:5050} goes back to {npc:10778} in the {area:28}: keep it."] = "{quest:5050}要交还给{area:28}的{npc:10778}：留着它。",
 	-- ["{quest:5050} goes back to {npc:10778} in the {zone:1422}: keep it."] = "{quest:5050}要交还给{zone:1422}的{npc:10778}：留着它。",
 	-- ["{quest:91538}: for {npc:8587} in {area:1237}"] = "{quest:91538}：交给{area:1237}的{npc:8587}",

@@ -30,7 +30,8 @@ local GF = Polestar.UI.GuideFrame
 GF.Layout(); if GF.Render then GF.Render() end; stub.advance(0.5)
 local tab = GF.tabs[1]
 assert(tab and tab:IsShown(), "expected active guide tab")
-local rim = tab.psSkin and tab.psSkin.kit and tab.psSkin.kit.pillRim
+local own = Polestar.Theme.SkinKit and Polestar.Theme.SkinKit.store(tab)
+local rim = (own and own.pillRim) or (tab.psSkin and tab.psSkin.kit and tab.psSkin.kit.pillRim)
 assert(rim and rim[1] and rim[2] and rim[3] and rim[4], "expected Lanterns pill rim")
 local normal = {
 	h = tab:GetHeight(),
@@ -40,6 +41,9 @@ local normal = {
 	bottom = rim[4]:GetHeight(),
 }
 tab:SetHeight(22)
+local onSize = tab:GetScript("OnSizeChanged")
+if onSize then onSize(tab, tab:GetWidth(), 22) end
+for _, fn in ipairs((tab.hooks and tab.hooks.OnSizeChanged) or {}) do fn(tab, tab:GetWidth(), 22) end
 local resized = {
 	h = tab:GetHeight(),
 	capL = rim[1]:GetWidth(),

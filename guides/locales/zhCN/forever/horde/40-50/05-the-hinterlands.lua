@@ -225,11 +225,13 @@ return {
 
 	-- Step 45: Skulk Rock
 	-- {item:8684} Hinterlands Honey Ripple · {area:351} Skulk Rock
-	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "一箱箱{item:8684}散落在{area:351}被遗弃的部落营地周围，混在软泥怪中间。",
+	-- was: ["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "一箱箱{item:8684}散落在{area:351}被遗弃的部落营地周围，混在软泥怪中间。"
+	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351} and inside the cave behind it, among the oozes."] = "",
 
 	-- Step 46: Wildkin Muisek
-	-- {area:1883} Valorwind Lake
-	["Careful: Stealthed wolves and griffons roam the {area:1883} area."] = "小心：{area:1883}一带有潜行的狼和狮鹫游荡。",
+	-- {area:1883} Valorwind Lake · {npc:14738} Otho Moji'ko · {area:3317} Revantusk Village
+	-- plural, as words: Long Elegant Feathers = {item:4589} Long Elegant Feather · Razorbeak Gryphons = {npc:2658} Razorbeak Gryphon · Trained Razorbeaks = {npc:2657} Trained Razorbeak · Razorbeak Skylords = {npc:2659} Razorbeak Skylord
+	["Careful: Stealthed wolves and griffons roam the {area:1883} area. Long Elegant Feathers drop from Razorbeak Gryphons, Trained Razorbeaks and Razorbeak Skylords (ignore the feathers on the ground) — gather 10 now for {npc:14738}'s next quest at {area:3317}."] = "",
 
 	-- Step 47: Agol'watha: finish Vilebranch trolls
 	-- {area:1884} Agol'watha
@@ -442,6 +444,7 @@ return {
 	["Use the {item:3912} on Yenniku"] = "对耶尼库使用{item:3912}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Careful: Stealthed wolves and griffons roam the {area:1883} area."] = "小心：{area:1883}一带有潜行的狼和狮鹫游荡。",
 	-- ["East of the road the Ashmane boars and Grunters root on the slopes beside the Redstone basilisks. Stay away from the level 52 Helboars further south."] = "在道路东边，灰鬃野猪和格朗特在红石蜥蜴旁的山坡上拱土。远离更南边52级的地狱野猪。",
 	-- ["Fly to the {area:1497}"] = "飞往{area:1497}",
 	-- ["Fly to {area:75}"] = "飞往{area:75}",
@@ -481,6 +484,7 @@ return {
 	-- ["The big turtles crawl along the beaches north of the village. {npc:2491}'s port bottles lie on these beaches too, but his quest is not on this route. A snapjaw can drop OOX-09/HL's distress beacon, rarely: keep it."] = "大海龟沿着村庄北边的海滩爬行。{npc:2491}的酒瓶也在这些海滩上，但他的任务不在本路线上。钳嘴龟可能掉落OOX-09/HL定位器，但很少见：留着它。",
 	-- ["The bloodmages"] = "血法师",
 	-- ["The central hills"] = "中部山丘",
+	-- ["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "一箱箱{item:8684}散落在{area:351}被遗弃的部落营地周围，混在软泥怪中间。",
 	-- ["The eastern slopes"] = "东部山坡",
 	-- ["The five quests share the same parts: gather them all in one sweep. West of the road the {npc:5982} vultures, Starving Snickerfangs, Scorpok Stingers and Deatheye basilisks share the hills."] = "这五个任务需要的是同样的部件：一趟全部收集齐。在道路西边，{npc:5982}秃鹫、饥饿的弯牙土狼、厚甲毒刺蝎和死眼蜥蜴共处于山丘上。",
 	-- ["The five quests share the same parts: gather them all in one sweep. West of the road the {npc:5982} vultures, Starving Snickerfangs, Scorpok Stingers and Deatheye basilisks share the hills.\nEast of the road the Ashmane boars and Grunters root on the slopes beside the Redstone basilisks. Stay away from the level 52 Helboars further south.\nCareful: Scorpok Stingers (50-51) use {spell:5416}; {npc:8301} adds Knockdown. Pull the Stingers one at a time."] = "这五个任务需要同一批怪物的身体部件：一次扫荡全部收齐。道路西侧的丘陵中，{npc:5982}秃鹫、饥饿的弯牙土狼、厚甲毒刺蝎和死眼蜥蜴共同出没。\n道路东侧的斜坡上，灰鬃野猪和格朗特与石化蜥蜴一起活动。避开更南侧52级的地狱野猪。\n小心：厚甲毒刺蝎（50-51级）会使用{spell:5416}；{npc:8301}还会使用击倒。一次只引一只毒刺蝎。",

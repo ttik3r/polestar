@@ -227,11 +227,13 @@ return {
 
 	-- Step 45: Skulk Rock
 	-- {item:8684} Hinterlands Honey Ripple · {area:351} Skulk Rock
-	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "Las cajas de {item:8684} están alrededor del campamento abandonado de la Horda en {area:351}, entre los mocos.",
+	-- was: ["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "Las cajas de {item:8684} están alrededor del campamento abandonado de la Horda en {area:351}, entre los mocos."
+	["The crates of {item:8684} lie around the abandoned Horde camp at {area:351} and inside the cave behind it, among the oozes."] = "",
 
 	-- Step 46: Wildkin Muisek
-	-- {area:1883} Valorwind Lake
-	["Careful: Stealthed wolves and griffons roam the {area:1883} area."] = "Cuidado: Lobos y grifos en sigilo rondan la zona de {area:1883}.",
+	-- {area:1883} Valorwind Lake · {npc:14738} Otho Moji'ko · {area:3317} Revantusk Village
+	-- plural, as words: Long Elegant Feathers = {item:4589} Long Elegant Feather · Razorbeak Gryphons = {npc:2658} Razorbeak Gryphon · Trained Razorbeaks = {npc:2657} Trained Razorbeak · Razorbeak Skylords = {npc:2659} Razorbeak Skylord
+	["Careful: Stealthed wolves and griffons roam the {area:1883} area. Long Elegant Feathers drop from Razorbeak Gryphons, Trained Razorbeaks and Razorbeak Skylords (ignore the feathers on the ground) — gather 10 now for {npc:14738}'s next quest at {area:3317}."] = "",
 
 	-- Step 47: Agol'watha: finish Vilebranch trolls
 	-- {area:1884} Agol'watha
@@ -445,6 +447,7 @@ return {
 	["Use the {item:3912} on Yenniku"] = "Usa {item:3912} en Yenniku",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Careful: Stealthed wolves and griffons roam the {area:1883} area."] = "Cuidado: Lobos y grifos en sigilo rondan la zona de {area:1883}.",
 	-- ["East of the road the Ashmane boars and Grunters root on the slopes beside the Redstone basilisks. Stay away from the level 52 Helboars further south."] = "Al este del camino, los jabalíes Cenicrín y los Gruñones hozan en las laderas junto a los basiliscos Rocarroja. Aléjate de los Jabinfernos de nivel 52, más al sur.",
 	-- ["Fly to the {area:1497}"] = "Vuela a {area:1497}",
 	-- ["Fly to {area:75}"] = "Vuela a {area:75}",
@@ -482,6 +485,7 @@ return {
 	-- ["The big turtles crawl along the beaches north of the village. {npc:2491}'s port bottles lie on these beaches too, but his quest is not on this route. A snapjaw can drop OOX-09/HL's distress beacon, rarely: keep it."] = "Las tortugas grandes se arrastran por las playas al norte del poblado. Las botellas de oporto de {npc:2491} también están en estas playas, pero su misión no está en esta ruta. Un quijaforte puede soltar el localizador de emergencia de OOX-09/HL, pero rara vez: guárdalo.",
 	-- ["The bloodmages"] = "Los magos de sangre",
 	-- ["The central hills"] = "Las colinas centrales",
+	-- ["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "Las cajas de {item:8684} están alrededor del campamento abandonado de la Horda en {area:351}, entre los mocos.",
 	-- ["The eastern slopes"] = "Las laderas del este",
 	-- ["The five quests share the same parts: gather them all in one sweep. West of the road the {npc:5982} vultures, Starving Snickerfangs, Scorpok Stingers and Deatheye basilisks share the hills."] = "Las cinco misiones piden las mismas partes: reúnelas todas en un solo recorrido. Al oeste del camino, los buitres {npc:5982}, las Hienas risitas famélicas ({npc:5984}), los Aguijoneros Scorpok ({npc:5988}) y los basiliscos Ojo de la Muerte comparten las colinas.",
 	-- ["The five quests share the same parts: gather them all in one sweep. West of the road the {npc:5982} vultures, Starving Snickerfangs, Scorpok Stingers and Deatheye basilisks share the hills.\nEast of the road the Ashmane boars and Grunters root on the slopes beside the Redstone basilisks. Stay away from the level 52 Helboars further south.\nCareful: Scorpok Stingers (50-51) use {spell:5416}; {npc:8301} adds Knockdown. Pull the Stingers one at a time."] = "Las cinco misiones comparten las mismas partes: júntalas todas de una pasada. Al oeste del camino, los buitres {npc:5982}, las hienas risitas famélicas, los aguijoneros Scorpok y los basiliscos Ojomuerte comparten las colinas.\nAl este del camino, los jabalíes y gruñidores Crin de Ceniza hozan en las laderas junto a los basiliscos Piedrarroja. Mantente lejos de los jabinfernos de nivel 52 más al sur.\nCuidado: Los aguijoneros Scorpok (50-51) usan {spell:5416}; {npc:8301} además derriba. Atrae a los aguijoneros de uno en uno.",

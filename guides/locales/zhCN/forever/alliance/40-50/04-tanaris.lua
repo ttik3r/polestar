@@ -142,12 +142,7 @@ return {
 	-- {quest:3042} Troll Temper · {npc:7804} Trenton Lighthammer
 	["The {quest:3042}: {npc:7804}, in town."] = "{quest:3042}：{npc:7804}，在镇上。",
 
-	-- Step 25: Challenge of the Desert Wolf
-	-- {area:976} Gadgetzan · {npc:222856} Odd Totem
-	["Ride south-west out of {area:976} to the {npc:222856} at 43.0,41.3, take its challenge and run north-east to the second totem at 45.7,37.7."] = "从{area:976}往西南出城，前往（43.0,41.3）处的{npc:222856}，接受挑战后往东北跑，到达（45.7,37.7）处的第二座图腾。",
-	["Reach Old Totem"] = "抵达第二座怪异图腾",
-
-	-- Step 26: The Broken Pillar
+	-- Step 25: The Broken Pillar
 	-- {area:1938} Broken Pillar
 	["The {area:1938}"] = "{area:1938}",
 	-- {area:1938} Broken Pillar · {npc:7771} Marvon Rivetseeker · {quest:3161} Gahz'ridian
@@ -157,14 +152,14 @@ return {
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {zone:1452} Winterspring
 	["{npc:7771}: the {item:10556} is in {area:392}, on the {zone:1452} guide's pass, which hands it in here: keep it"] = "{npc:7771}：先留着任务。{item:10556}在{area:392}，按{zone:1452}指南途经那里时再拿，之后回这里交任务",
 
-	-- Step 27: Dunemaul Compound
+	-- Step 26: Dunemaul Compound
 	-- plural, as words: Dunemaul Ogres = {npc:5471} Dunemaul Ogre
 	-- was: ["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "向西南前往食人魔营地，只在南端打砂槌食人魔（45-46级）。营地里的砂槌蛮兵、砂槌执行者和{npc:12046}留到安戈洛指南再打。"
 	["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and Gor'marok inside wait for the Un'Goro guide."] = "",
 	-- {item:278186} Brilliantly Polished Bangle
 	["{item:278186}, from any Dunemaul ogre"] = "{item:278186}，任意砂槌食人魔掉落",
 
-	-- Step 28: Thistleshrub Dew Collectors
+	-- Step 27: Thistleshrub Dew Collectors
 	-- plural, as words: Thistleshrub Dew Collectors = {npc:5481} Thistleshrub Dew Collector
 	["Thistleshrub Dew Collectors"] = "灌木露水收集者",
 	-- {area:980} Thistleshrub Valley · {item:8428} Laden Dew Gland
@@ -172,12 +167,12 @@ return {
 	-- was: ["Ride west to the northern rim of {quest:3362} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "向西前往{quest:3362}北缘（28.2,62.9）附近，从外围逐个引出灌木露水收集者（47-48级）击杀，直到拿到{item:8428}。谷地深处的灌木塑根者（49-50级）留到安戈洛指南再打。"
 	["Ride west to the northern rim of {area:980} around 28.2,62.9 and pull Thistleshrub Dew Collectors (47-48) singly from the outer edge until you get a {item:8428}; leave the Rootshapers (49-50) deeper in the valley for the Un'Goro guide."] = "",
 
-	-- Step 29: Tooga
+	-- Step 28: Tooga
 	-- {npc:5955} Tooga · {area:980} Thistleshrub Valley
 	-- was: ["The little turtle {npc:5955} wanders the west edge of the {quest:3362} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "小海龟{npc:5955}在{quest:3362}西缘的几个地点之间游荡：箭头会从一个点带到下一个点，直到你找到他。从边缘带走他，别去招惹蓟草（48-50）。"
 	["The little turtle {npc:5955} wanders the west edge of the {area:980} between several spots: the arrow goes from one to the next until you find him. Take him from the edge and leave the Thistleshrubs (48-50) alone."] = "",
 
-	-- Step 30: Tooga's escort
+	-- Step 29: Tooga's escort
 	-- {npc:5955} Tooga
 	["{npc:5955}'s escort"] = "{npc:5955}的护送",
 	-- {npc:5955} Tooga · {npc:6015} Torta · {area:977} Steamwheedle Port
@@ -185,20 +180,20 @@ return {
 	-- {npc:5955} Tooga
 	["{npc:5955}, beside her: Oasis"] = "{npc:5955}，在她旁边：绿洲",
 
-	-- Step 31: Steamwheedle Port
+	-- Step 30: Steamwheedle Port
 	-- {npc:6015} Torta · {area:977} Steamwheedle Port
 	["From {npc:6015}, {area:977} is just west along the shore."] = "从{npc:6015}处沿海岸向西不远就是{area:977}。",
 
-	-- Step 32: Caliph Scorpidsting
+	-- Step 31: Caliph Scorpidsting
 	-- {area:985} Waterspring Field · {npc:7847} Caliph Scorpidsting
 	-- plural, as words: Wastewander Rogues = {npc:5615} Wastewander Rogue
 	["Ride south-east to {area:985}. {npc:7847} stands in the middle of the southern Wastewander camp: clear around him first.\nCareful: Two stealthed Wastewander Rogues travel with him wherever he goes. At his spawn camp, two shadowmages and their minions are close enough to join a fight with him. Out by the towers you can fight him without them."] = "向东南骑行前往{area:985}。{npc:7847}站在南部废土营地中央：先清理他周围的敌人。\n小心：他走到哪里都有两名潜行的废土游荡者跟随。在他的刷新营地里，两名暗影法师及其仆从离得很近，会加入战斗。到塔楼附近就可以避开他们，单独与他交战。",
 
-	-- Step 33: Gadgetzan
+	-- Step 32: Gadgetzan
 	-- {quest:2641} Sprinkle's Secret Ingredient · {item:8526} Violet Tragan · {zone:1425} Hinterlands
 	["{quest:2641}: {item:8526} in the {zone:1425} lake, next guide"] = "{quest:2641}：{item:8526}在{zone:1425}的湖里，下一篇指南再去采",
 
-	-- Step 34: Fly to Talrendis Point
+	-- Step 33: Fly to Talrendis Point
 	-- {area:3137} Talrendis Point
 	["Fly to {area:3137}"] = "飞往{area:3137}",
 	-- {area:3137} Talrendis Point · {zone:1447} Azshara
@@ -206,13 +201,13 @@ return {
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "{area:976}的飞行管理员",
 
-	-- Step 35: Fly to Astranaar
+	-- Step 34: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "飞往{area:415}",
 	-- {area:415} Astranaar · {zone:1447} Azshara
 	["Fly north to {area:415} to clear south-west {zone:1447}'s level 45-48 quests before crossing to the Eastern Kingdoms."] = "向北飞往{area:415}，先做完{zone:1447}西南部的45-48级任务，再渡海去东部王国。",
 
-	-- Step 36: Into Azshara
+	-- Step 35: Into Azshara
 	-- {zone:1447} Azshara
 	["Into {zone:1447}"] = "进入{zone:1447}",
 	-- {area:415} Astranaar · {area:2358} Forest Song · {zone:1447} Azshara · {npc:11548} Loh'atu · {area:3137} Talrendis Point · {area:1235} Shadowsong Shrine
@@ -220,24 +215,24 @@ return {
 	-- {area:1235} Shadowsong Shrine
 	["East along the road to {area:1235}"] = "沿道路向东前往{area:1235}",
 
-	-- Step 37: Shadowsong Shrine
+	-- Step 36: Shadowsong Shrine
 	-- {npc:11548} Loh'atu · {zone:1440} Ashenvale · {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	["{npc:11548} stands on the {zone:1440} border; {area:1235} lies just east, south of {area:3137}."] = "{npc:11548}站在{zone:1440}边界上。往东走不远就是{area:1235}，位于{area:3137}以南。",
 
-	-- Step 39: Highborne ghosts
+	-- Step 38: Highborne ghosts
 	["Highborne ghosts"] = "上层精灵的亡魂",
 	-- {area:1235} Shadowsong Shrine · {area:3137} Talrendis Point
 	-- plural, as words: Highborne Apparitions = {npc:6116} Highborne Apparition
 	["The Highborne Apparitions (45-46) and Lichlings (46-47) haunt the ruins of {area:1235} just south-east of {area:3137}."] = "{area:3137}东南边不远处就是{area:1235}，废墟中游荡着上层精灵的幻影（45-46级）和上层精灵鬼巫（46-47级）。",
 
-	-- Step 40: Mosshoof Runners
+	-- Step 39: Mosshoof Runners
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["Mosshoof Runners"] = "苔蹄奔跑者",
 	-- {area:3137} Talrendis Point
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner · Mosshoof Stags = {npc:8760} Mosshoof Stag
 	["The Mosshoof Runners (45-47) graze the hills north-east of {area:3137}, on the way to the satyrs; stay south-west of the Mosshoof Stags (49-51) further north."] = "去萨特营地的路上，{area:3137}东北方的山坡上有苔蹄奔跑者（45-47级）在吃草。再往北是苔蹄雄鹿（49-51级）的活动范围，留在它们的西南面。",
 
-	-- Step 41: Azshara: kill these as you meet them
+	-- Step 40: Azshara: kill these as you meet them
 	-- {zone:1447} Azshara
 	["{zone:1447}: kill these as you meet them"] = "{zone:1447}：沿途击杀以下目标",
 	-- {npc:222478} Sentinel Keldara Sunblade
@@ -245,18 +240,18 @@ return {
 	-- {npc:222478} Sentinel Keldara Sunblade
 	["{npc:222478}, in the camp"] = "{npc:222478}，在营地中",
 
-	-- Step 42: The western shore
+	-- Step 41: The western shore
 	["The western shore"] = "西海岸",
 	-- plural, as words: Spitelash Warriors = {npc:6190} Spitelash Warrior
 	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the south-western shore north-east of the satyrs, clear of the northern high-level camps."] = "恶鞭战士（46-47级）和恶鞭尖啸者（47-48级）盘踞在这一带的西南海岸，就在萨特营地的东北方。在这里打，避开北面的高级怪营地。",
 
-	-- Step 43: Talrendis Point
+	-- Step 42: Talrendis Point
 	-- {area:3137} Talrendis Point · {zone:1447} Azshara · {zone:1452} Winterspring
 	["Ride back south-west to {area:3137}. Leave the higher-level {zone:1447} follow-ups (88809, 88821, 89013) until the unified {zone:1447} pass on the {zone:1452} guide."] = "",
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
 	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457} on the {zone:1448} guide: keep it"] = "{npc:239822}：接取“{quest:92345}”后先留着，按{zone:1448}指南到{zone:1457}时交给{npc:4217}",
 
-	-- Step 45: Fly to Auberdine
+	-- Step 44: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "飞往{area:442}",
 	-- {area:3137} Talrendis Point · {area:442} Auberdine · {area:150} Menethil Harbor · {area:271} Southshore · {area:348} Aerie Peak
@@ -264,17 +259,17 @@ return {
 	-- {area:3137} Talrendis Point
 	["{area:3137} flight master"] = "{area:3137}的飞行管理员",
 
-	-- Step 46: Boat to Menethil Harbor
+	-- Step 45: Boat to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Boat to {area:150}"] = "乘船前往{area:150}",
 
-	-- Step 47: Fly to Southshore
+	-- Step 46: Fly to Southshore
 	-- {area:271} Southshore
 	["Fly to {area:271}"] = "飞往{area:271}",
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "{area:150}的飞行管理员",
 
-	-- Step 48: Southshore
+	-- Step 47: Southshore
 	-- {npc:3980} Raleigh the Devout
 	["{npc:3980} preaches by the inn."] = "{npc:3980}在旅店旁布道。",
 	-- {npc:3980} Raleigh the Devout
@@ -282,11 +277,11 @@ return {
 	-- {area:796} Scarlet Monastery
 	["Raleigh's next errand is in the {area:796}: skip it."] = "虔诚的莱雷恩的下一个差事在{area:796}：跳过。",
 
-	-- Step 49: Loremaster Dibbs
+	-- Step 48: Loremaster Dibbs
 	-- {npc:2277} Loremaster Dibbs · {area:271} Southshore
 	["{npc:2277} stands in {area:271}, by the inn."] = "{npc:2277}在{area:271}的旅店旁。",
 
-	-- Step 50: Orphan Matron Aria
+	-- Step 49: Orphan Matron Aria
 	-- {area:271} Southshore · {npc:34365} Orphan Matron Aria · {area:279} Dalaran · {area:1438} Nethergarde Keep · {zone:1427} Searing Gorge · {quest:96609} A Taste of Home · {npc:29049} Arille Azuregaze · {zone:1447} Azshara
 	["Ride north-west from {area:271} past the border to {npc:34365} outside {area:279}: her message goes to {area:1438}, where the {zone:1427} guide lands. Grab {quest:96609} from {npc:29049} right beside the walls for the Blood Elves in {zone:1447}."] = "从{area:271}向西北越过边界，前往{area:279}城外找{npc:34365}。她要你把口信捎到{area:1438}，按{zone:1427}指南走时会飞到那里。再找城墙边的{npc:29049}接取“{quest:96609}”，之后去{zone:1447}打血精灵。",
 	-- {npc:34365} Orphan Matron Aria · {quest:96797} The Orphan · {npc:266524} Lieutenant Connar · {area:1438} Nethergarde Keep
@@ -294,11 +289,11 @@ return {
 	-- {npc:29049} Arille Azuregaze · {quest:96609} A Taste of Home · {item:274966} Silvermoon Shimmerwine · {zone:1447} Azshara
 	["{npc:29049}: {quest:96609}, {item:274966} from {zone:1447}'s Blood Elves on 50-60/03-winterspring"] = "{npc:29049}：接取“{quest:96609}”，到50-60级指南《冬泉谷》时，再去{zone:1447}打血精灵，获取{item:274966}",
 
-	-- Step 51: Hinterlands
+	-- Step 50: Hinterlands
 	-- {area:271} Southshore · {zone:1425} Hinterlands · {area:348} Aerie Peak
 	["Ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "从{area:271}沿路向东北进入{zone:1425}，过了边界不远就是{area:348}。",
 
-	-- Step 52: Aerie Peak
+	-- Step 51: Aerie Peak
 	-- {npc:5635} Falstad Wildhammer · {quest:1450} Gryphon Master Talonaxe · {npc:7884} Fraggar Thundermantle · {npc:270054} Tove Redstone · {area:349} Wildhammer Keep
 	["{npc:5635} holds court at the top, {quest:1450} tends the aviary, {npc:7884} stands inside, and {npc:270054} waits in {area:349}."] = "{npc:5635}在山顶接见来客，{quest:1450}负责照看狮鹫巢，{npc:7884}站在里面，{npc:270054}在{area:349}等你。",
 	-- {quest:1450} Gryphon Master Talonaxe
@@ -325,6 +320,7 @@ return {
 	-- ["Hearth to {area:976}."] = "用炉石返回{area:976}。",
 	-- ["No flight path to {area:348} yet: ride north-east out of {area:271} on the road into the {zone:1425}; {area:348} sits just past the border."] = "还没有{area:348}的飞行路线？从{area:271}沿路向东北骑进{zone:1425}；{area:348}就在边界另一边不远处。",
 	-- ["Portal to {zone:1438}"] = "通往{zone:1438}的传送门",
+	-- ["Reach Old Totem"] = "抵达第二座怪异图腾",
 	-- ["Ride back south-west to {area:3137}."] = "向西南返回{area:3137}。",
 	-- ["Ride back west to {area:976}."] = "向西骑回{area:976}。",
 	-- ["Ride back west to {area:976}: {npc:11758} stands on the east side of town, where you come in."] = "向西骑行返回{area:976}：{npc:11758}就在进城处的镇子东侧。",
@@ -340,6 +336,7 @@ return {
 	-- ["Ride south to the dig camp at the {area:1938}. {npc:7771} hands you a detector helm: wear it to see the {quest:3161} mounds, which lie thick in the sand around the camp and south-west toward the ogres."] = "向南骑到{area:1938}的挖掘营地。{npc:7771}会给你一顶探测头盔：戴上它才能看到{quest:3161}土堆，营地周围和向西南通往食人魔的沙地里到处都是。",
 	-- ["Ride south-east off the {area:439} into {area:440}. {area:976} is just inside the border."] = "向东南骑出{area:439}进入{area:440}。{area:976}就在边界内。",
 	-- ["Ride south-east to {area:985}. {npc:7847} stands in the middle of the southern Wastewander camp: clear around him first."] = "向东南骑到{area:985}。{npc:7847}站在南边废土营地的中央：先清理他周围。",
+	-- ["Ride south-west out of {area:976} to the {npc:222856} at 43.0,41.3, take its challenge and run north-east to the second totem at 45.7,37.7."] = "从{area:976}往西南出城，前往（43.0,41.3）处的{npc:222856}，接受挑战后往东北跑，到达（45.7,37.7）处的第二座图腾。",
 	-- ["Ride south-west to the ogre compound and keep to its south end (Dunemaul Ogres, 45-46); the Brutes, Enforcers and {npc:12046} inside wait for the Un'Goro guide."] = "向西南前往食人魔营地，只在南端打砂槌食人魔（45-46级）。营地里的砂槌蛮兵、砂槌执行者和{npc:12046}留到安戈洛指南再打。",
 	-- ["Ride south-west to the ogre compound and keep to its south end; the compound's quest waits for the Un'Goro guide.\nWhy the grind to 47: {npc:5955} waits at the edge of the {quest:3362} (mobs of 48-50). Grind it on the Dunemaul Ogres (45-46) at the compound's south end, the safer camp, not on the Brutes and Enforcers (46-48) inside."] = "向西南骑到食人魔营地，待在它的南端；营地的任务留到安戈洛指南再做。\n为什么要刷到47级：{npc:5955}在{quest:3362}边缘等候（怪物48-50级）。在营地南端较安全的地方刷砂槌食人魔（45-46级），不要去打里面的蛮兵和执行者（46-48级）。",
 	-- ["Ride south-west to the ogre compound. Brutes and Enforcers (46-48) fill it; {npc:12046} (49) stands in the middle with guards around him: clear them first.\nWhy the grind to 47: the {quest:3362} comes next, with mobs of 48-50 and quests of level 50. Grind it on the Dunemaul Ogres (45-46) at the compound's south end, the safer camp, not on the Brutes."] = "向西南骑到砂槌营地。里面满是砂槌蛮兵和砂槌执行者（46-48级）；{npc:12046}（49级）站在中间，周围有卫兵：先清理卫兵。\n为什么要刷到47级：接下来是{quest:3362}，那里的怪物是48-50级，任务是50级。在营地南端较安全的营地刷砂槌食人魔（45-46级），不要刷砂槌蛮兵。",

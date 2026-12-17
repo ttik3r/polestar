@@ -11,9 +11,8 @@ next forever/alliance/40-50/05-the-hinterlands
 # into this file.
 # Added here: Goblin Sponsorship and The Eighteenth Pilot (1183, 1186, on the Mirage Raceway stop), The Super Egg-O-Matic
 # (2741, direct turn-in of Feralas's Hippogryph Egg), The Super Snapper FX (2944, non-combat snapshot of Gammerita on the
-# Hinterlands shore), Gnomish Garbage (97536, desert refuse drop between Gadgetzan and Steamwheedle Port), Challenge of
-# the Desert Wolf (95753, Odd Totem run on the way to Broken Pillar), and Friz's Steamwheedle Port / Gadgetzan chain
-# (95296, 95383, 95312, 95321).
+# Hinterlands shore), Gnomish Garbage (97536, desert refuse drop between Gadgetzan and Steamwheedle Port), and Friz's
+# Steamwheedle Port / Gadgetzan chain (95296, 95383, 95312, 95321).
 # Order: Rut'theran Village and Darnassus run at the end of 40-50/03-feralas (with hearth back to Feathermoon). After
 # Gadgetzan's desert loop, this guide flies north to Astranaar to sweep south-west Azshara's level 45-48 quests
 # (5535, 5536, 88807, 88857, 89001, plus 92345 for Darnassus; the later Azshara follow-ups 88809, 88821, 89013 are
@@ -228,13 +227,6 @@ step Trenton Lighthammer
   turnin 3042                         -- Trenton Lighthammer
 
 # ---------------------------------------------------------------- The deep desert
-
-step Challenge of the Desert Wolf
-  zone Tanaris
-  tip Ride south-west out of Gadgetzan to the Odd Totem at 43.0,41.3, take its challenge and run north-east to the second totem at 45.7,37.7.
-  accept 95753                        -- Odd Totem
-  complete 95753 @45.7,37.7 map 1446  -- Reach Old Totem
-  turnin 95753                        -- Odd Totem
 
 step The Broken Pillar
   tip The dig camp is at the Broken Pillar, to the south. Marvon's detector helm reveals the Gahz'ridian mounds around the camp and south-west toward the ogres: when one mound is dug, the next appears nearby.

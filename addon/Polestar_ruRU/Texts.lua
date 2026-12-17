@@ -5977,7 +5977,6 @@ t.guides["forever/horde/40-50/05-the-hinterlands"] = (function() return {
 		["The Bloodsail ships"] = "Корабли Кровавого Паруса",
 		["The Dark Iron Lookouts stand on the ridges around the sentry towers south of the Cauldron; about one in ten carries the {item:18960}."] = "Наблюдатели из клана Черного Железа стоят на хребтах у сторожевых башен к югу от Котлована; {item:18960} – примерно у каждого десятого.",
 		["The Steamsmiths' furnaces"] = "Горны кузнецов",
-		["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "Ящики ({item:8684}) лежат у заброшенного лагеря Орды ({area:351}), среди слизней.",
 		["The pirates' second wave"] = "Вторая волна пиратов",
 		["The pirates' ships"] = "Корабли пиратов",
 		["The secret lies on the {area:307}, above the beach."] = "Секрет лежит здесь: {area:307}, над пляжем.",

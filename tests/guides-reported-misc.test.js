@@ -960,6 +960,32 @@ test('every Kernda hand-in of a Timbermaw totem shows only from Neutral with the
 	assert.deepEqual(bare, []);
 });
 
+test('Ursolan and Ekkal Neutral-gated Timbermaw accepts show only from Neutral (#6561, #6564)', () => {
+	const GATE = 'rep "Timbermaw Hold" Neutral';
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const bare = [];
+	for (const file of allGuides()) {
+		const steps = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8').split(/\n(?=step )/);
+		let neutral = false;
+		for (const step of steps) {
+			if (neutral) continue;
+			if (/^\s+rep (576|"Timbermaw Hold") Neutral\s*(--.*)?$/m.test(step)) neutral = true;
+			for (const q of [86752, 86799, 86796]) {
+				if (!new RegExp(`^\\s+accept ${q}\\b`, 'm').test(step)) continue;
+				const own = step.split('\n').some((l) => l.trim() === `when ${GATE}`);
+				const id = file.replace(/\.guide$/, '');
+				const whenFix = fixes.some((r) => r.at && r.at.quest === q && r.at.goal === 'accept' && r.at.guide === id && r.when === GATE);
+				const splitFirst =
+					q !== 86752 ||
+					/^\s+accept 86752\b/m.test(step.split('\n').find((l) => /^\s+(accept|turnin|kill|collect|use|complete)\s/.test(l)) || '') ||
+					fixes.some((r) => r.at && r.at.quest === q && r.at.goal === 'accept' && r.at.guide === id && r.split);
+				if (!own && !(whenFix && splitFirst)) bare.push(`${file}: accept ${q}`);
+			}
+		}
+	}
+	assert.deepEqual(bare, []);
+});
+
 
 test('#5434: Timbermaw Hold reputation: the grind to Neutral comes before the level-58 Winterfall Village', { skip }, () => {
 	const list = goals('forever/reputation/timbermaw-hold.guide');

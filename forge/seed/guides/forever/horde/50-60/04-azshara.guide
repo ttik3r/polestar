@@ -467,7 +467,7 @@ step Krom'Grul
   when onquest 3822
   when level>=53
   zone Burning Steppes
-  tip Krom'Grul (54) walks the caves and mine tunnels of Dreadmaul Rock, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back.
+  tip Krom'Grul (54) walks the caves and mine tunnels of Dreadmaul Rock, not the hill above them: enter through the north-east cave mouth (82.7, 38.9) or the south-west mouth (75.5, 48.0), which lead into the same tunnels. If he isn't home, clear the ogres around the entrances until he comes back.
   goto 82.7,38.9 map 1428 era "Dreadmaul Rock cave"
   collect 11058 quest 3822 @79.7,47.4 map 1428 era -- Below ground
 

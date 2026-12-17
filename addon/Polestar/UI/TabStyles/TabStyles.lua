@@ -445,8 +445,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			b.psMenuAt = bottom and { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -2 }
 				or { point = "BOTTOMLEFT", relPoint = "TOPLEFT", x = 0, y = 2 }
+			b:SetSize(EDGE_W, i == active and EDGE_ON_H or EDGE_H)
 			fillTab(b, i, tabs[i], active)
-			b:SetSize(EDGE_W, b.psActive and EDGE_ON_H or EDGE_H)
 			b:ClearAllPoints()
 			-- The active tab stands on the window's edge, the window's lines
 			-- cut under it (cutUnder); the others just past those lines.

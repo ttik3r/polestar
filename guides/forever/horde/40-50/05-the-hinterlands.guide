@@ -324,11 +324,11 @@ step Shaol'watha: Vilebranch trolls
   kill 4467 quest 7844.2 upto 8
 
 step Skulk Rock
-  tip The crates of Hinterlands Honey Ripple lie around the abandoned Horde camp at Skulk Rock, among the oozes.
+  tip The crates of Hinterlands Honey Ripple lie around the abandoned Horde camp at Skulk Rock and inside the cave behind it, among the oozes.
   collect 8684 quest 77.1
 
 step Wildkin Muisek
-  tip Careful: Stealthed wolves and griffons roam the Valorwind Lake area.
+  tip Careful: Stealthed wolves and griffons roam the Valorwind Lake area. Long Elegant Feathers drop from Razorbeak Gryphons, Trained Razorbeaks and Razorbeak Skylords (ignore the feathers on the ground) — gather 10 now for Otho's next quest at Revantusk Village.
   collect 9594 quest 3123.1
   use 9618 quest 3123.1 @61.0,42.8 map 1425
   collect 4589 x10 "Long Elegant Feather"

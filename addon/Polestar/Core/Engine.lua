@@ -4963,17 +4963,18 @@ function Spots.repick(goal, c, px, py, moveOn)
 	local cap = not manual and Spots.cap(goal)
 	local lvl = goal.lvl
 	if cur and not c and not moveOn then return false end
-	if cur and not moveOn and Spots.busy(now) then return false end
-	local curD = cur and c and Spots.edge(goal, cur, c, px, py)
-	-- On another continent nothing is measurable: the spot holds (ranking by
-	-- list order alone would walk to the next spot at every poll).
-	if cur and not curD and not moveOn then return false end
 	if c and spread then
 		for _, s in ipairs(spots) do
 			local d = Spots.edge(goal, s, c, px, py)
 			if d and d <= reach then Spots.seen[s] = now end
 		end
 	end
+	local busy = exact and (UnitAffectingCombat and UnitAffectingCombat("player")) or (not exact and Spots.busy(now))
+	if cur and not moveOn and busy then return false end
+	local curD = cur and c and Spots.edge(goal, cur, c, px, py)
+	-- On another continent nothing is measurable: the spot holds (ranking by
+	-- list order alone would walk to the next spot at every poll).
+	if cur and not curD and not moveOn then return false end
 	if not moveOn and cur then
 		if Spots.pinned[goal] == cur then
 			if not (curD and curD <= reach) then return false end

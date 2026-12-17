@@ -6004,7 +6004,6 @@ t.guides["forever/horde/40-50/05-the-hinterlands"] = (function() return {
 		["The Bloodsail ships"] = "붉은해적단 배",
 		["The Dark Iron Lookouts stand on the ridges around the sentry towers south of the Cauldron; about one in ten carries the {item:18960}."] = "검은무쇠단 망꾼은 용광로 남쪽 감시탑 주변 능선에 서 있습니다. 열 명 중 한 명 정도가 {item:18960}을(를) 지니고 있습니다.",
 		["The Steamsmiths' furnaces"] = "증기기술자의 용광로",
-		["The crates of {item:8684} lie around the abandoned Horde camp at {area:351}, among the oozes."] = "{item:8684} 상자는 {area:351}의 버려진 호드 야영지 주변, 수액괴물 사이에 있습니다.",
 		["The pirates' second wave"] = "해적의 두 번째 무리",
 		["The pirates' ships"] = "해적선",
 		["The secret lies on the {area:307}, above the beach."] = "비밀은 해변 위쪽 {area:307}에 있습니다.",

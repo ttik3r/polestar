@@ -6509,6 +6509,48 @@
 		],
 		"note": "A Wee Bit O' Necromancy (84330) follows Oh No Ye Don't! (84319) in Orthas's Paladin chain. The merged quest data lacked its prerequisite, so Lookup opened 84330 as a single step without the earlier chain (#5298)."
 	},
+	"84332": {
+		"set": {
+			"classes": 2,
+			"minLevel": 54,
+			"pre": [],
+			"preAny": [
+				84414
+			]
+		},
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "84332 (A Thane's Gratitude): Paladin (classes 2), min_level 54, prereq 84414 (Send Me On Me Way)"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' recordings (3 level-60 Paladins): accepted and turned in at object 462236 right after 84414 (#6724)"
+			}
+		],
+		"note": "A Thane's Gratitude (84332) concludes Orthas's Paladin chain after Send Me On Me Way (84414). The merged quest data lacked its prerequisite, so the class rewards table and Lookup disconnected it from Oi! (84318) (#6724)."
+	},
+	"84414": {
+		"set": {
+			"classes": 2,
+			"minLevel": 54,
+			"pre": [],
+			"preAny": [
+				84330
+			]
+		},
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "84414 (Send Me On Me Way): Paladin (classes 2), min_level 54, prereq 84330 (A Wee Bit O' Necromancy)"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' recordings (3 level-60 Paladins): accepted at npc 229018 and turned in at object 462236 after 84330 (#6724)"
+			}
+		],
+		"note": "Send Me On Me Way (84414) follows A Wee Bit O' Necromancy (84330) in Orthas's Paladin chain. The merged quest data lacked its prerequisite, disconnecting quests 4-5 from Oi! (84318) (#6724)."
+	},
 	"84395": {
 		"set": {
 			"start": {

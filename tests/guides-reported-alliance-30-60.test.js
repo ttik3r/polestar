@@ -4145,13 +4145,13 @@ describe('alliance-40-50 route rework', () => {
 		assert.ok(a7733 < c7733 && c7733 < t7733, '7733 accepted at Pratt, collected at Rage Scar Hold, turned in at Feathermoon on 02-felwood');
 	});
 
-	test('04-tanaris: adds 1183/1186/2741/97536/95753/2944/95296 chain and SW Azshara sweep, removes 47.06 grind', { skip }, () => {
+	test('04-tanaris: adds 1183/1186/2741/97536/2944/95296 chain and SW Azshara sweep, removes 47.06 grind', { skip }, () => {
 		const list = goals('forever/alliance/40-50/04-tanaris.guide');
 		assert.ok(!list.some(({ goal }) => goal.t === 'level'), 'no 47.06 Dunemaul grind');
 		at(list, 'turnin 1183', is('turnin', 1183));
 		at(list, 'turnin 2741', is('turnin', 2741));
 		at(list, 'turnin 97536', is('turnin', 97536));
-		at(list, 'turnin 95753', is('turnin', 95753));
+		// 95753 (Challenge of the Desert Wolf) is Shaman-only and was removed in #6560/#6708.
 		at(list, 'accept 2944', is('accept', 2944));
 		at(list, 'turnin 95321', is('turnin', 95321));
 		at(list, 'turnin 1052', is('turnin', 1052));
@@ -4381,4 +4381,11 @@ test('Felsteed breadcrumbs close with 4490 and gate on !knows 5784 (#6589)', () 
 	assert.equal(byId.get('6589-felsteed-3631-split')?.split?.title, 'Orgrimmar: Summon Felsteed');
 	assert.equal(byId.get('6589-felsteed-3631-when')?.when, '!knows 5784');
 	assert.equal(byId.get('6589-felsteed-4490-when')?.when, '!knows 5784');
+});
+
+// #6708 / #6723 (Iced Guardian, Asymptomatix): Challenge of the Desert Wolf (95753) is Shaman-only (classes mask 64);
+// #6577 skipped it in data/route-fixes.json, and this removes the step from the shipped Alliance Tanaris guide too.
+test('forever/alliance/40-50/04-tanaris.guide: does not include Shaman-only Challenge of the Desert Wolf (95753) (#6708)', () => {
+	const g = goals('forever/alliance/40-50/04-tanaris.guide');
+	assert.equal(g.some(({ goal }) => goal.quest === 95753), false, '95753 removed from 04-tanaris.guide');
 });

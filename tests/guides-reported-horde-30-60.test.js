@@ -3933,3 +3933,22 @@ test('Badlands (#6517): data/places.json and data/guide-fixes.json send Supplies
 	const tip = read('guide-fixes.json').fixes.find((f) => f.at && f.at.quest === 97663 && f.at.goal === 'complete' && f.tip);
 	assert.match((tip && tip.tip) || '', /Dustbowl.*Etched Stones/);
 });
+
+// #6725 (bron) & #6719: Horde Hinterlands Skulk Rock crates also spawn inside the cave, and Wildkin Muisek clarifies
+// that pre-collected Long Elegant Feathers (4589) drop from Razorbeak Gryphons/Skylords (not ground feathers).
+test('Horde Hinterlands (#6725, #6719): Skulk Rock notes the cave crates and Wildkin Muisek names gryphons for Long Elegant Feathers', () => {
+	const g = goals('forever/horde/40-50/05-the-hinterlands.guide');
+	const skulk = g[at(g, 'collect 8684 (77.1)', (x) => x.t === 'collect' && x.quest === 77)];
+	assert.match([skulk.step.tip, skulk.step.note].flat().filter(Boolean).join(' '), /inside the cave/i);
+	const wildkin = g[at(g, 'collect 4589 (Long Elegant Feather)', (x) => x.t === 'collect' && x.item === 4589)];
+	assert.match([wildkin.step.tip, wildkin.step.note].flat().filter(Boolean).join(' '), /Razorbeak Gryphons.*ignore the feathers on the ground/i);
+});
+
+// #6695: Krom'Grul's Dreadmaul Rock tunnels can be entered from either the north-east (82.7, 38.9) or south-west (75.5, 48.0) mouth.
+test("Horde Burning Steppes (#6695): Krom'Grul tip mentions both Dreadmaul Rock cave mouths", () => {
+	const g = goals('forever/horde/50-60/04-azshara.guide');
+	const kg = g[at(g, 'collect 11058 (3822)', (x) => x.t === 'collect' && x.quest === 3822)];
+	const tip = [kg.step.tip, kg.step.note].flat().filter(Boolean).join(' ');
+	assert.match(tip, /82\.7,\s*38\.9/);
+	assert.match(tip, /75\.5,\s*48\.0/);
+});

@@ -1580,19 +1580,22 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			anchor,
 		});
 	}
-	// Records that move goals or steps after the others, so a tip or `when` set on a goal's step goes
-	// with it (a copied class step keeps its `when`); a step's walk once the steps stand where they go;
-	// background records last: their mention tips join the tips the other records set (a tip record
-	// replaces every tip of its step).
+	// Splits first so a `tip` or `when` added on the split-off goal hits only that new step; then
+	// records that add conditions or tips on a goal's step; then `follows`/`step` moves (`when`
+	// travels with a copied class step); a step's walk once the steps stand where they go; background
+	// records last: their mention tips join the tips the other records set (a tip record replaces every
+	// tip of its step).
 	recs.sort_by_key(|x| {
 		if x.r.get("background").is_some() {
-			3
+			4
 		} else if x.r.get("way").is_some() {
+			3
+		} else if ["follows", "step"].iter().any(|k| x.r.get(*k).is_some()) {
 			2
-		} else if ["follows", "split", "step"].iter().any(|k| x.r.get(*k).is_some()) {
-			1
-		} else {
+		} else if x.r.get("split").is_some() {
 			0
+		} else {
+			1
 		}
 	});
 	let mut rows = Vec::new();
@@ -2629,6 +2632,24 @@ mod tests {
 		let (again, states) = fix_all(&[("forever/a.guide", &out[0])], &fixes);
 		assert_eq!(again[0], out[0]);
 		assert_eq!(states, ["redundant", "redundant", "redundant"]);
+	}
+
+	#[test]
+	fn split_runs_before_when_so_gate_hits_only_the_split_piece_6561() {
+		let seed = "guide forever/a\nzone Felwood\n\nstep Ekkal\n  turnin 86746                            -- Ekkal\n  accept 86752\n";
+		let fixes = json!({ "fixes": [
+			{ "id": "ekkal-split", "at": { "quest": 86752, "goal": "accept" }, "split": { "title": "Ekkal: Report to Rageroar" } },
+			{ "id": "ekkal-when", "at": { "quest": 86752, "goal": "accept" }, "when": "rep \"Timbermaw Hold\" Neutral" }
+		] });
+		let (out, states) = fix_all(&[("forever/a.guide", seed)], &fixes);
+		assert_eq!(
+			out[0],
+			"guide forever/a\nzone Felwood\n\nstep Ekkal\n  turnin 86746                            -- Ekkal\n\nstep Ekkal: Report to Rageroar\n  when rep \"Timbermaw Hold\" Neutral\n  accept 86752\n"
+		);
+		assert_eq!(states, ["applied", "applied"]);
+		let (again, states) = fix_all(&[("forever/a.guide", &out[0])], &fixes);
+		assert_eq!(again[0], out[0]);
+		assert_eq!(states, ["redundant", "redundant"]);
 	}
 
 	#[test]

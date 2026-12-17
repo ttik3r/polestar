@@ -272,10 +272,24 @@ local function ground(frame, token)
 	return r, g, b, alpha
 end
 
+local function hideBox(own)
+	if own.ground then for _, t in ipairs(own.ground) do t:Hide() end end
+	if own.rim then for _, t in ipairs(own.rim) do t:Hide() end end
+	for _, l in ipairs(LIGHTS) do
+		for _, t in pairs(own["light:" .. l.key] or {}) do t:Hide() end
+	end
+	own.lit = nil
+end
+
 -- A window or a panel: rounded ground and rim, then the mood's lights.
 local function roundFrame(token)
 	return function(frame, base, kit)
 		if frame.psBare then return kit.bare(frame) end
+		local own = kit.store(frame)
+		if frame.psActive and frame.psParts and frame.psParts.style == "edge" then
+			hideBox(own)
+			return
+		end
 		tintAll(rounded(frame, kit, "ground", "corner", false, "BACKGROUND", -7), ground(frame, token))
 		local er, eg, eb, ea = Theme.Color("windowBorder")
 		if frame.psNoBorder then ea = 0 end
@@ -329,12 +343,14 @@ local function pill(frame, kit, key, rim, layer, sub)
 			t:SetPoint("BOTTOMRIGHT", r, "BOTTOMLEFT", 0, 0)
 			set[3] = t
 		end
-		if frame.HookScript then
+		own[key] = set
+		if not own.pillSized and frame.HookScript then
+			own.pillSized = true
 			frame:HookScript("OnSizeChanged", function()
-				syncPill(frame, set, rim)
+				if own.pill then syncPill(frame, own.pill, false) end
+				if own.pillRim then syncPill(frame, own.pillRim, true) end
 			end)
 		end
-		own[key] = set
 	end
 	syncPill(frame, set, rim)
 	return set
@@ -408,6 +424,7 @@ local function guideTab(button, parts, active)
 	if parts.selected then parts.selected:Hide() end
 	if parts.bar then parts.bar:Hide() end
 	if active then
+		if parts and parts.style == "edge" then hideBox(own) end
 		local ar, ag, ab = Theme.Accent()
 		tintAll(fill, ar, ag, ab, 0.2)
 		tintAll(rim, ar, ag, ab, 0.85)
