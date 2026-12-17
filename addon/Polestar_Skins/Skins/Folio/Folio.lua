@@ -785,16 +785,17 @@ local function syncGuideWindow(parts)
 	end
 end
 
--- Super compact's pills (hooks.guidePill): the rim in brass. A pill 26 px or taller wears the window frame's
--- walnut and brass corners and rails, slim, on a touch of its leather grain, in place of the rim (under 26 px the frame's own rule
--- is a thin edge alone). Lit (the live goal) at full strength. The star's badge rings in brass.
+-- Super compact's pills (hooks.guidePill): the rim 2 px of brass, and the star's badge ringed the same, so it
+-- sits on the rim like a clasp. Off the Pill bar (square corners) a pill 26 px or taller wears the window frame's
+-- walnut and brass corners and rails, slim, on a touch of its leather grain, in place of the rim (under 26 px the frame's own rule is
+-- a thin edge alone); the Pill bar keeps its round rim. Lit (the live goal) at full strength.
 local PILL_METAL = { 0.74, 0.56, 0.28 }
 local PILL_CORNER, PILL_EDGE = 12, 3
 local function pillTrim(frame, info)
 	local own = Theme.SkinKit.store(frame)
 	local set = own.pillTrim
-	info.edge = PILL_METAL
-	if not info.on or info.badge or (tonumber(info.height) or 0) < 26 then
+	info.edge, info.wide = PILL_METAL, true
+	if not info.on or info.badge or info.round or (tonumber(info.height) or 0) < 26 then
 		if set then
 			for _, t in pairs(set) do t:Hide() end
 		end

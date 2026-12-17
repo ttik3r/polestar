@@ -117,19 +117,20 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- The skin's say on a pill or on the star's badge (Skin API 2, hooks.guidePill(frame, info)). info, the same
 	-- table for a frame each time: on (false once the frame leaves its pill: take your pieces off), lit (the live
 	-- goal), round (ui.minimalPill), height, badge (the star's badge over the card's corner). The skin may set
-	-- info.edge = { r, g, b }: the rim's colour in place of the muted text's (the badge's ring: of the accent).
-	-- -> that colour or nil, and true when the skin drew an edge of its own (its answer true): the house one goes.
+	-- info.edge = { r, g, b }: the rim's colour in place of the muted text's (the badge's ring: of the accent), and
+	-- info.wide = true: the rim (the ring) 2 px wide, not 1. -> that colour or nil, true when the skin drew an edge
+	-- of its own (its answer true: the house one goes), and the rim's width.
 	function GF.PillDress(f, on, lit, round, h, badge)
 		local info = rawget(f, "psPillInfo")
 		if not info then
 			info = {}
 			f.psPillInfo = info
 		end
-		info.on, info.lit, info.round, info.height, info.badge, info.edge = on, lit, round, h, badge or false, nil
+		info.on, info.lit, info.round, info.height, info.badge, info.edge, info.wide = on, lit, round, h, badge or false, nil, nil
 		local ran, drawn = GF.HookValue("guidePill", f, info)
 		local e = info.edge
 		if not (type(e) == "table" and type(e[1]) == "number" and type(e[2]) == "number" and type(e[3]) == "number") then e = nil end
-		return e, ran and drawn == true
+		return e, ran and drawn == true, info.wide == true and 2 or 1
 	end
 
 	-- Frame f on a pill (on), lit for the live goal, or off it. Called when f is laid out: the corners follow its
@@ -156,9 +157,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local R = min(GF.PILL_R, floor(h / 2))
 		local round = GF.PillRound()
 		place(p.rim, f, R, 0, h, round)
-		place(p.ground, f, R, 1, h, round)
 		lit = lit and true or false
-		local edge, drawn = GF.PillDress(f, true, lit, round, h)
+		local edge, drawn, rim = GF.PillDress(f, true, lit, round, h)
+		place(p.ground, f, R, rim, h, round)
 		p.dressed = true
 		if p.lit ~= lit or not sameEdge(p.edge, edge) then
 			p.lit, p.edge = lit, edge

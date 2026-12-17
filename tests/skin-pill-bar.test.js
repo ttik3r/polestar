@@ -95,10 +95,11 @@ test('the Pill bar keeps its pill shape and its own ground in every skin, with n
 	assert.ok(list(out.slim.chrome).length > list(base.standard.chrome).length, "off the Pill bar the skin's own live-goal dress stays (Celestial)");
 });
 
-// The top three looks dress super compact like their window (hooks.guidePill): their metal on the rim and the star's
-// badge ring, and on a tall pill (All objectives' card) the window frame's corners and rails in place of the rim, on
-// a touch of its grain. Polestar's own keeps the house rim and accent. The Transparent style and a switch to a look
-// without the hook take the frame off and give the rim back.
+// The top three looks dress super compact like their window (hooks.guidePill): a 2 px rim of their metal and the
+// star's badge ringed the same. The Pill bar keeps its round rim; off it, a tall pill (All objectives' card) wears
+// the window frame's corners and rails in place of the rim, on a touch of its grain. Polestar's own keeps the house
+// 1 px rim and accent. The Transparent style and a switch to a look without the hook take the frame off and give
+// the rim back.
 const DRESS = `
 local w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
@@ -139,9 +140,13 @@ local function snap()
 	local row
 	for _, r in ipairs(GF.rows) do if r:IsShown() and rawget(r, "psPill") and r.psPill.ground.top:IsShown() then row = r end end
 	local rp = row and row.psPill
+	local inset
+	if p then inset = select(4, p.ground.c.TOPLEFT:GetPoint(1)) end
+	local _, _, _, disc = m.Disc:GetPoint(1)
 	return { cardH = card:GetHeight(), cardRim = p and p.rim.top:IsShown() or false, cardGround = p and p.ground.top:IsShown() or false,
-		cardCorners = corners(card), ring = m.Ring:IsShown() and rgb(m.Ring) or "hidden",
-		row = row and { h = row:GetHeight(), rim = rp.rim.top:IsShown(), right = rgb(rp.rim.c.TOPRIGHT), corners = corners(row) } or false }
+		cardRound = p and p.ground.c.TOPLEFT:GetTexture() ~= p.ground.top:GetTexture() or false, cardInset = inset or 0,
+		cardRight = p and rgb(p.rim.c.TOPRIGHT) or "none", cardCorners = corners(card), ring = m.Ring:IsShown() and rgb(m.Ring) or "hidden",
+		disc = disc or 0, row = row and { h = row:GetHeight(), rim = rp.rim.top:IsShown(), right = rgb(rp.rim.c.TOPRIGHT), corners = corners(row) } or false }
 end
 local out = {}
 for _, id in ipairs({ "celestial", "obsidian", "folio", "polestar" }) do
@@ -152,10 +157,12 @@ for _, id in ipairs({ "celestial", "obsidian", "folio", "polestar" }) do
 	Polestar.Set("ui.minimal", true)
 	Polestar.Set("ui.minimalPill", true)
 	Polestar.Set("ui.minimalGoals", true)
-	local all = snap()
+	local pill = snap()
+	Polestar.Set("ui.minimalPill", false)
+	local square = snap()
 	Polestar.Set("ui.minimalGoals", false)
 	local one = snap()
-	out[id] = { all = all, one = one, accent = string.format("%.2f %.2f %.2f", Theme.Accent()), muted = string.format("%.2f %.2f %.2f", Theme.Color("textMuted")) }
+	out[id] = { pill = pill, square = square, one = one, accent = string.format("%.2f %.2f %.2f", Theme.Accent()), muted = string.format("%.2f %.2f %.2f", Theme.Color("textMuted")) }
 end
 Polestar.Set("ui.skin", "celestial")
 Polestar.Set("ui.minimalGoals", true)
@@ -178,18 +185,21 @@ test('Celestial, Obsidian and Folio dress the super compact pills and badge like
 	const metal = { celestial: '0.76 0.60 0.32', obsidian: '0.68 0.74 0.84', folio: '0.74 0.56 0.28' };
 	for (const [id, rgb] of Object.entries(metal)) {
 		const o = out[id];
-		assert.ok(o.all.cardH >= 26, `${id}: All objectives' card is a tall pill (${o.all.cardH})`);
-		assert.deepEqual([o.all.cardGround, o.all.cardRim, o.all.cardCorners], [true, false, 4], `${id}: the card wears the frame's four corners in place of the rim, on its ground`);
-		assert.equal(o.all.ring, rgb, `${id}: the badge rings in the skin's metal`);
+		assert.ok(o.pill.cardH >= 26, `${id}: All objectives' card is a tall pill (${o.pill.cardH})`);
+		assert.deepEqual([o.pill.cardRound, o.pill.cardRim, o.pill.cardCorners, o.pill.cardRight, o.pill.cardInset], [true, true, 0, rgb, 2],
+			`${id}: the Pill bar keeps its round rim, 2 px of the metal, no frame corners`);
+		assert.deepEqual([o.pill.ring, o.pill.disc], [rgb, 2], `${id}: the badge rings in the metal, 2 px`);
+		assert.deepEqual([o.square.cardGround, o.square.cardRim, o.square.cardCorners], [true, false, 4], `${id}: off the Pill bar the card wears the frame's four corners in place of the rim`);
 		assert.ok(o.one.row, `${id}: one goal on its own pill`);
 		if (o.one.row.h < 26) {
 			assert.deepEqual([o.one.row.rim, o.one.row.right, o.one.row.corners], [true, rgb, 0], `${id}: a one-line pill keeps a thin rim, in the metal`);
 		} else {
-			assert.deepEqual([o.one.row.rim, o.one.row.corners], [false, 4], `${id}: a tall goal pill wears the frame`);
+			assert.deepEqual([o.one.row.rim, o.one.row.corners], [false, 4], `${id}: a tall square goal pill wears the frame`);
 		}
 	}
 	const own = out.polestar;
-	assert.deepEqual([own.all.cardRim, own.all.cardCorners, own.all.ring], [true, 0, own.accent], "Polestar's own: the house rim and the accent ring");
+	assert.deepEqual([own.pill.cardRim, own.pill.cardCorners, own.pill.ring, own.pill.cardInset, own.pill.disc], [true, 0, own.accent, 1, 1], "Polestar's own: the house 1 px rim and the accent ring");
+	assert.deepEqual([own.square.cardRim, own.square.cardCorners], [true, 0], "Polestar's own: no frame off the Pill bar either");
 	assert.equal(own.one.row.right, own.muted, "Polestar's own: the rim fades to the muted text colour");
 	assert.deepEqual([out.transparent.cardGround, out.transparent.cardRim, out.transparent.cardCorners, out.transparent.ring], [false, false, 0, 'hidden'], 'Transparent: no ground, rim, frame or ring');
 	assert.deepEqual([out.left.cardRim, out.left.cardCorners], [true, 0], 'leaving Celestial takes its frame off and gives the rim back');
